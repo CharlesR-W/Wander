@@ -86,8 +86,17 @@ func _rebuild() -> void:
 		if skip_walls.contains(k): continue
 		var wd: Dictionary = walls[k]
 		var along: Vector3 = wd["along"]
-		var sz: Vector3 = along.abs() * float(wd["len"]) + Vector3(0, H, 0) + (Vector3.ONE - along.abs() - Vector3.UP) * t
-		_box(_csg, "Wall_" + k, wd["c"], sz, wall_material)
+		# n/s walls run the full outer width to close the corners. Where the e/w wall is skipped the
+		# neighbouring room's wall fills that corner, so stop 2 mm short of its face: a coplanar end
+		# face z-fights when the two rooms use different wall materials.
+		var wlen: float = wd["len"]
+		var wc: Vector3 = wd["c"]
+		if k == "n" or k == "s":
+			var cut := t + 0.002
+			if skip_walls.contains("e"): wlen -= cut; wc.x -= cut / 2.0
+			if skip_walls.contains("w"): wlen -= cut; wc.x += cut / 2.0
+		var sz: Vector3 = along.abs() * wlen + Vector3(0, H, 0) + (Vector3.ONE - along.abs() - Vector3.UP) * t
+		_box(_csg, "Wall_" + k, wc, sz, wall_material)
 	# openings (subtract)
 	for i in openings.size():
 		var o: Dictionary = openings[i]
@@ -148,12 +157,15 @@ func _build_trim(walls: Dictionary) -> void:
 		var fw := frame_width
 		var depth := thickness + 0.04
 		var c: Vector3 = wd["c"] + along * float(o.get("at", 0.0))
+		# The casing sits on the wall around the opening and reaches `ln` into it, so the cut
+		# faces of the wall (the reveal) are lined with trim instead of showing wall material.
+		var ln := 0.012
 		for side in [-1.0, 1.0]:
-			var p: Vector3 = c + along * side * (w / 2 + fw / 2)
+			var p: Vector3 = c + along * side * (w / 2 + fw / 2 - ln / 2)
 			p.y = sill + h / 2 + fw / 2 - (fw / 2 if sill > 0.05 else 0.0)
-			_box(_csg, "Jamb", p, along.abs() * fw + Vector3(0, h + fw + (fw if sill > 0.05 else 0.0), 0) + across * depth, trim_material)
-		var top: Vector3 = c; top.y = sill + h + fw / 2
-		_box(_csg, "Head", top, along.abs() * (w + 2 * fw) + Vector3(0, fw, 0) + across * depth, trim_material)
+			_box(_csg, "Jamb", p, along.abs() * (fw + ln) + Vector3(0, h + fw + (fw if sill > 0.05 else 0.0), 0) + across * depth, trim_material)
+		var top: Vector3 = c; top.y = sill + h + fw / 2 - ln / 2
+		_box(_csg, "Head", top, along.abs() * (w + 2 * fw) + Vector3(0, fw + ln, 0) + across * depth, trim_material)
 		if sill > 0.05:
-			var bot: Vector3 = c; bot.y = sill - fw / 2
-			_box(_csg, "Sill", bot, along.abs() * (w + 2 * fw) + Vector3(0, fw, 0) + across * (depth + 0.06), trim_material)
+			var bot: Vector3 = c; bot.y = sill - fw / 2 + ln / 2
+			_box(_csg, "Sill", bot, along.abs() * (w + 2 * fw) + Vector3(0, fw + ln, 0) + across * (depth + 0.06), trim_material)

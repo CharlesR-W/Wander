@@ -13,7 +13,7 @@ from .paths import CAGE_ROOT, GODOT, ROOT
 
 NOISE = re.compile(r"xkbcomp|Symbol map|Multiple symbols|Using last definition|Using F2|ignoring XF86|Errors from xkbcomp"
                    r"|^\s*$|wlr_xdg_surface|failed to read Wayland events|Couldn't get Vulkan surface capabilities"
-                   r"|swap_chain_resize|^Godot Engine v|^Vulkan |^\s+at: |\[INFO\]|xdg-toplevel-icon|XDG activation|FIFO protocol|glamor|parse RenderingServer meshes at runtime|were leaked at exit|instances were leaked|Wayland client error code 32|\[ERROR\] \[xwayland")
+                   r"|swap_chain_resize|^Godot Engine v|^Vulkan |^\s+at: |\[INFO\]|xdg-toplevel-icon|XDG activation|FIFO protocol|glamor|parse RenderingServer meshes at runtime|were leaked at exit|Pages in use exist at exit|BUG: Unreferenced static string|resources still in use at exit|instances were leaked|Wayland client error code 32|\[ERROR\] \[xwayland")
 
 
 def gpu_args() -> list[str]:

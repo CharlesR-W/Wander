@@ -4,43 +4,590 @@
 [ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
 [ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
 [ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://core/kit/door.gd" id="door"]
+[ext_resource type="Script" path="res://core/kit/note.gd" id="note"]
+[ext_resource type="Texture2D" path="res://places/night-office/materials/troffer.png" id="troffer"]
+[ext_resource type="AudioStream" path="res://places/night-office/audio/room_tone.ogg" id="tone"]
+[ext_resource type="AudioStream" path="res://places/night-office/audio/fluoro_hum.ogg" id="hum"]
+[ext_resource type="AudioStream" path="res://places/night-office/audio/pc_fan.ogg" id="fan"]
+[ext_resource type="AudioStream" path="res://places/night-office/audio/clock_tick.ogg" id="tick"]
+[ext_resource type="Material" path="res://places/night-office/materials/blinds.tres" id="blinds"]
+[ext_resource type="PackedScene" path="res://assets/library/models/WetFloorSign_01/WetFloorSign_01.gltf" id="wetsign"]
+[ext_resource type="PackedScene" path="res://assets/library/models/wooden_bookshelf_worn/wooden_bookshelf_worn.gltf" id="shelf"]
+[ext_resource type="Texture2D" path="res://places/night-office/art/year_planner.png" id="plannertex"]
+[ext_resource type="Texture2D" path="res://places/night-office/art/safety_poster.png" id="postertex"]
 [ext_resource type="Environment" path="res://places/night-office/look.tres" id="look"]
+[ext_resource type="Material" path="res://places/night-office/materials/wall_beige.tres" id="wall"]
+[ext_resource type="Material" path="res://places/night-office/materials/ceiling_tile.tres" id="ceil"]
+[ext_resource type="Material" path="res://places/night-office/materials/carpet_blue.tres" id="carpet"]
+[ext_resource type="Material" path="res://places/night-office/materials/trim.tres" id="trim"]
+[ext_resource type="Material" path="res://places/night-office/materials/door_wood.tres" id="wood"]
+[ext_resource type="Material" path="res://places/night-office/materials/knob.tres" id="knob"]
+[ext_resource type="Material" path="res://places/night-office/materials/glass.tres" id="glass"]
+[ext_resource type="Material" path="res://places/night-office/materials/darkwall.tres" id="darkwall"]
+[ext_resource type="Material" path="res://places/night-office/materials/paper.tres" id="paper"]
+[ext_resource type="Material" path="res://places/night-office/materials/crt.tres" id="crtmat"]
+[ext_resource type="PackedScene" path="res://places/night-office/props/door_slab.tscn" id="slab"]
+[ext_resource type="PackedScene" path="res://places/night-office/props/filing_cabinet.tscn" id="cabinet"]
+[ext_resource type="PackedScene" path="res://places/night-office/props/crt.tscn" id="crt"]
+[ext_resource type="PackedScene" path="res://assets/library/models/metal_office_desk/metal_office_desk.gltf" id="desk"]
+[ext_resource type="PackedScene" path="res://assets/library/models/calathea_orbifolia_01/calathea_orbifolia_01.gltf" id="plant"]
+[ext_resource type="PackedScene" path="res://assets/library/models/korean_fire_extinguisher_01/korean_fire_extinguisher_01.gltf" id="exting"]
+[ext_resource type="PackedScene" path="res://assets/library/models/wall_clock/wall_clock.gltf" id="clock"]
+[ext_resource type="Material" path="res://places/night-office/materials/vent.tres" id="vent"]
+[ext_resource type="Material" path="res://places/night-office/materials/pot_white.tres" id="pot"]
+[ext_resource type="Material" path="res://places/night-office/materials/cabinet.tres" id="cabmat"]
+[ext_resource type="Texture2D" path="res://places/night-office/art/noticeboard.png" id="noticetex"]
+[ext_resource type="PackedScene" path="res://assets/library/models/cardboard_box_01/cardboard_box_01.gltf" id="box"]
+[ext_resource type="PackedScene" path="res://assets/library/models/SchoolChair_01/SchoolChair_01.gltf" id="chair"]
 
-[sub_resource type="StandardMaterial3D" id="grey"]
-albedo_color = Color(0.55, 0.55, 0.55, 1)
+[sub_resource type="QuadMesh" id="noticequad"]
+size = Vector2(1.2, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="noticemat"]
+albedo_texture = ExtResource("noticetex")
 roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="plannermat"]
+albedo_texture = ExtResource("plannertex")
+roughness = 0.5
+
+[sub_resource type="QuadMesh" id="posterquad"]
+size = Vector2(0.5, 0.75)
+
+[sub_resource type="StandardMaterial3D" id="postermat"]
+albedo_texture = ExtResource("postertex")
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="exitbox"]
+albedo_color = Color(0.05, 0.05, 0.05, 1)
+roughness = 0.5
+
+[sub_resource type="BoxShape3D" id="colDesk"]
+size = Vector3(0.95, 0.8, 2.0)
+
+[sub_resource type="BoxShape3D" id="colShelf"]
+size = Vector3(1.38, 2.06, 0.58)
+
+[sub_resource type="BoxShape3D" id="colEndBoxes"]
+size = Vector3(0.55, 0.7, 1.25)
+
+[sub_resource type="BoxShape3D" id="colOfficeBoxes"]
+size = Vector3(1.25, 0.6, 0.6)
+
+[sub_resource type="BoxShape3D" id="doorshape"]
+size = Vector3(0.88, 2.08, 0.045)
+
+[sub_resource type="BoxShape3D" id="noteshape"]
+size = Vector3(0.3, 0.1, 0.36)
 
 [node name="NightOffice" type="Node3D"]
 script = ExtResource("place")
 title = "Night Office"
+bed = ExtResource("tone")
+bed_volume_db = -20.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = ExtResource("look")
 
+[node name="Corridor" type="Node3D" parent="."]
+script = ExtResource("room")
+size = Vector3(2.4, 2.7, 17)
+openings = [{"wall": "w", "at": 5.6, "w": 2.6, "h": 1.35, "sill": 0.95}, {"wall": "w", "at": 2.9, "w": 0.9, "h": 2.1}, {"wall": "w", "at": -2.2, "w": 1.4, "h": 1.1, "sill": 1.05}, {"wall": "w", "at": -4.9, "w": 0.9, "h": 2.1}, {"wall": "e", "at": 6.0, "w": 0.9, "h": 2.1}, {"wall": "e", "at": 2.6, "w": 1.4, "h": 1.1, "sill": 1.05}, {"wall": "e", "at": -0.5, "w": 0.9, "h": 2.1}, {"wall": "e", "at": -5.6, "w": 0.9, "h": 2.1}, {"wall": "n", "at": 0.0, "w": 0.9, "h": 2.1}, {"wall": "s", "at": 0.0, "w": 0.9, "h": 2.1}]
+floor_material = ExtResource("carpet")
+wall_material = ExtResource("wall")
+ceiling_material = ExtResource("ceil")
+trim_material = ExtResource("trim")
+baseboard_height = 0.12
+footstep = "carpet"
+
+[node name="Office" type="Node3D" parent="."]
+position = Vector3(-3.4, 0, 4.2)
+script = ExtResource("room")
+size = Vector3(4, 2.7, 6.4)
+skip_walls = "e"
+floor_material = ExtResource("carpet")
+wall_material = ExtResource("wall")
+ceiling_material = ExtResource("ceil")
+trim_material = ExtResource("trim")
+baseboard_height = 0.12
+footstep = "carpet"
+
+[node name="DoorW2" parent="." instance=ExtResource("slab")]
+position = Vector3(-1.3, 0, -4.9)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="DoorE1" parent="." instance=ExtResource("slab")]
+position = Vector3(1.3, 0, 6.0)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="DoorE2" parent="." instance=ExtResource("slab")]
+position = Vector3(1.3, 0, -0.5)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="DoorE3" parent="." instance=ExtResource("slab")]
+position = Vector3(1.3, 0, -5.6)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="DoorN" parent="." instance=ExtResource("slab")]
+position = Vector3(0, 0, -8.6)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="DoorS" parent="." instance=ExtResource("slab")]
+position = Vector3(0, 0, 8.6)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="OfficeDoor" type="Node3D" parent="."]
+position = Vector3(-1.26, 0, 2.46)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("door")
+open_angle = -88.0
+start_open = true
+
+[node name="Body" type="AnimatableBody3D" parent="OfficeDoor"]
+sync_to_physics = false
+
+[node name="Shape" type="CollisionShape3D" parent="OfficeDoor/Body"]
+position = Vector3(0.44, 1.05, 0)
+shape = SubResource("doorshape")
+
+[node name="Slab" type="CSGBox3D" parent="OfficeDoor/Body"]
+position = Vector3(0.44, 1.05, 0)
+size = Vector3(0.88, 2.08, 0.045)
+material = ExtResource("wood")
+
+[node name="KnobA" type="CSGSphere3D" parent="OfficeDoor/Body"]
+position = Vector3(0.8, 1.0, 0.07)
+radius = 0.03
+material = ExtResource("knob")
+
+[node name="KnobB" type="CSGSphere3D" parent="OfficeDoor/Body"]
+position = Vector3(0.8, 1.0, -0.07)
+radius = 0.03
+material = ExtResource("knob")
+
+[node name="GlassW1" type="CSGBox3D" parent="."]
+position = Vector3(-1.3, 1.625, 5.6)
+size = Vector3(0.01, 1.35, 2.6)
+material = ExtResource("glass")
+
+[node name="MullionW1" type="CSGBox3D" parent="."]
+position = Vector3(-1.3, 1.625, 5.6)
+size = Vector3(0.1, 1.35, 0.06)
+material = ExtResource("trim")
+
+[node name="GlassW2" type="CSGBox3D" parent="."]
+position = Vector3(-1.3, 1.6, -2.2)
+size = Vector3(0.01, 1.1, 1.4)
+material = ExtResource("glass")
+
+[node name="GlassE1" type="CSGBox3D" parent="."]
+position = Vector3(1.3, 1.6, 2.6)
+size = Vector3(0.01, 1.1, 1.4)
+material = ExtResource("glass")
+
+[node name="Panel1" type="Node3D" parent="."]
+position = Vector3(0, 2.7, 4.5)
+script = ExtResource("fixture")
+color = Color(0.88, 1, 0.93, 1)
+energy = 1.9
+light_range = 6.5
+panel_size = Vector2(1.2, 0.6)
+source_glow = 0.9
+source_texture = ExtResource("troffer")
+hum = ExtResource("hum")
+
+
+[node name="Panel2" type="Node3D" parent="."]
+position = Vector3(0, 2.7, -0.9)
+script = ExtResource("fixture")
+color = Color(0.88, 1, 0.93, 1)
+energy = 0.9
+light_range = 6.0
+panel_size = Vector2(1.2, 0.6)
+source_glow = 0.9
+source_texture = ExtResource("troffer")
+hum = ExtResource("hum")
+
+
+[node name="Panel3" type="Node3D" parent="."]
+position = Vector3(0, 2.7, -5.1)
+script = ExtResource("fixture")
+color = Color(0.88, 1, 0.93, 1)
+energy = 0.25
+light_range = 4.5
+panel_size = Vector2(1.2, 0.6)
+source_glow = 0.9
+source_texture = ExtResource("troffer")
+hum = ExtResource("hum")
+flicker = 0.3
+
+[node name="Bounce1" type="OmniLight3D" parent="."]
+position = Vector3(0, 0.5, 4.5)
+light_color = Color(0.8, 0.76, 0.62, 1)
+light_energy = 0.45
+light_specular = 0.0
+omni_range = 3.8
+
+[node name="Bounce2" type="OmniLight3D" parent="."]
+position = Vector3(0, 0.5, -0.9)
+light_color = Color(0.8, 0.76, 0.62, 1)
+light_energy = 0.22
+light_specular = 0.0
+omni_range = 3.5
+
+[node name="OfficePanelOff" type="CSGBox3D" parent="."]
+position = Vector3(-3.3, 2.69, 3.9)
+size = Vector3(0.6, 0.02, 1.2)
+material = ExtResource("crtmat")
+
+[node name="CorridorCabinet" parent="." instance=ExtResource("cabinet")]
+position = Vector3(-0.96, 0, 1.75)
+
+[node name="CorridorBox" parent="." instance=ExtResource("box")]
+position = Vector3(-0.95, 1.32, 1.72)
+rotation_degrees = Vector3(0, 96, 0)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="Plant" parent="." instance=ExtResource("plant")]
+position = Vector3(0.84, 0.5, -3.2)
+rotation_degrees = Vector3(0, 40, 0)
+scale = Vector3(1.9, 1.9, 1.9)
+
+[node name="calathea_orbifolia_01_a" parent="Plant" index="0"]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 75, 0)
+
+[node name="calathea_orbifolia_01_b" parent="Plant" index="1"]
+position = Vector3(0, 0.04, 0)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="calathea_orbifolia_01_c" parent="Plant" index="2"]
+position = Vector3(0, 0.02, 0)
+rotation_degrees = Vector3(6, 150, 0)
+
+[node name="calathea_orbifolia_01_d" parent="Plant" index="3"]
+position = Vector3(0, 0.08, 0)
+rotation_degrees = Vector3(-5, 220, 0)
+
+[node name="calathea_orbifolia_01_e" parent="Plant" index="4"]
+position = Vector3(0, 0.1, 0)
+rotation_degrees = Vector3(4, 290, 0)
+
+
+[node name="Planter" type="CSGCylinder3D" parent="."]
+position = Vector3(0.84, 0.26, -3.2)
+use_collision = true
+radius = 0.2
+height = 0.52
+sides = 20
+material = ExtResource("pot")
+
+[node name="OfficeCab1" parent="." instance=ExtResource("cabinet")]
+position = Vector3(-5.08, 0, 3.3)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="OfficeCab2" parent="." instance=ExtResource("cabinet")]
+position = Vector3(-5.08, 0, 3.77)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="OfficeCab3" parent="." instance=ExtResource("cabinet")]
+position = Vector3(-5.08, 0, 4.24)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Desk" parent="." instance=ExtResource("desk")]
+position = Vector3(-3.6, 0, 4.0)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CRT" parent="." instance=ExtResource("crt")]
+position = Vector3(-3.72, 0.79, 4.25)
+rotation_degrees = Vector3(0, 62, 0)
+
+[node name="Chair" parent="." instance=ExtResource("chair")]
+position = Vector3(-2.7, 0, 4.0)
+rotation_degrees = Vector3(0, -115, 0)
+
+[node name="Note" type="StaticBody3D" parent="."]
+position = Vector3(-3.45, 0.795, 3.35)
+rotation_degrees = Vector3(0, 12, 0)
+script = ExtResource("note")
+prompt = "Read memo"
+text = "MEMO  —  Facilities, 3rd floor
+
+Dana,
+
+The ballast at the far end of the hall is going again. If you switch the corridor lights off it won't come back on, so just leave them. Nobody is here to mind.
+
+Last one out, lock the stairwell door.
+
+— R."
+
+[node name="Shape" type="CollisionShape3D" parent="Note"]
+position = Vector3(0, 0.05, 0)
+shape = SubResource("noteshape")
+
+[node name="Paper" type="CSGBox3D" parent="Note"]
+position = Vector3(0, 0.002, 0)
+size = Vector3(0.21, 0.003, 0.297)
+material = ExtResource("paper")
+
+[node name="NoticeBoard" type="MeshInstance3D" parent="."]
+position = Vector3(1.185, 1.45, 0.9)
+rotation_degrees = Vector3(0, -90, 0)
+mesh = SubResource("noticequad")
+surface_material_override/0 = SubResource("noticemat")
+
+[node name="NoticeBack" type="CSGBox3D" parent="."]
+position = Vector3(1.195, 1.45, 0.9)
+size = Vector3(0.012, 0.83, 1.23)
+material = ExtResource("cabmat")
+
+[node name="Clock" parent="." instance=ExtResource("clock")]
+position = Vector3(1.2, 2.15, 4.4)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Extinguisher" parent="." instance=ExtResource("exting")]
+position = Vector3(-1.04, 0, -0.5)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Vent1" type="CSGBox3D" parent="."]
+position = Vector3(-0.9, 2.695, 2.1)
+size = Vector3(0.58, 0.012, 0.58)
+material = ExtResource("vent")
+
+[node name="Vent2" type="CSGBox3D" parent="."]
+position = Vector3(0.9, 2.695, -3.3)
+size = Vector3(0.58, 0.012, 0.58)
+material = ExtResource("vent")
+
+[node name="SwitchOffice" type="CSGBox3D" parent="."]
+position = Vector3(-1.19, 1.2, 2.2)
+size = Vector3(0.012, 0.115, 0.075)
+material = ExtResource("crtmat")
+
+[node name="SwitchE1" type="CSGBox3D" parent="."]
+position = Vector3(1.19, 1.2, 5.3)
+size = Vector3(0.012, 0.115, 0.075)
+material = ExtResource("crtmat")
+
+[node name="SwitchE2" type="CSGBox3D" parent="."]
+position = Vector3(1.19, 1.2, 0.2)
+size = Vector3(0.012, 0.115, 0.075)
+material = ExtResource("crtmat")
+
+[node name="SwitchW2" type="CSGBox3D" parent="."]
+position = Vector3(-1.19, 1.2, -4.2)
+size = Vector3(0.012, 0.115, 0.075)
+material = ExtResource("crtmat")
+
+[node name="SwitchE3" type="CSGBox3D" parent="."]
+position = Vector3(1.19, 1.2, -4.9)
+size = Vector3(0.012, 0.115, 0.075)
+material = ExtResource("crtmat")
+
+[node name="BlindsE1" type="CSGBox3D" parent="."]
+position = Vector3(1.36, 1.6, 2.6)
+size = Vector3(0.01, 1.12, 1.42)
+material = ExtResource("blinds")
+
+[node name="BlindsW2" type="CSGBox3D" parent="."]
+position = Vector3(-1.36, 1.6, -2.2)
+size = Vector3(0.01, 1.12, 1.42)
+material = ExtResource("blinds")
+
+[node name="PcFan" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(-3.7, 0.9, 4.2)
+stream = ExtResource("fan")
+volume_db = -16.0
+unit_size = 1.5
+max_distance = 9.0
+autoplay = true
+
+[node name="ClockTick" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(1.15, 2.15, 4.4)
+stream = ExtResource("tick")
+volume_db = -14.0
+unit_size = 1.5
+max_distance = 7.0
+autoplay = true
+
+[node name="Planner" type="MeshInstance3D" parent="."]
+position = Vector3(-5.39, 1.9, 3.77)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("noticequad")
+surface_material_override/0 = SubResource("plannermat")
+
+[node name="Poster" type="MeshInstance3D" parent="."]
+position = Vector3(1.19, 1.5, -1.95)
+rotation_degrees = Vector3(0, -90, 0)
+mesh = SubResource("posterquad")
+surface_material_override/0 = SubResource("postermat")
+
+[node name="ExitSign" type="CSGBox3D" parent="."]
+position = Vector3(0, 2.34, -8.46)
+size = Vector3(0.36, 0.17, 0.06)
+material = SubResource("exitbox")
+
+[node name="ExitText" type="Label3D" parent="ExitSign"]
+position = Vector3(0, 0, 0.032)
+pixel_size = 0.0022
+modulate = Color(1, 0.16, 0.1, 1)
+outline_modulate = Color(0.25, 0, 0, 1)
+text = "EXIT"
+font_size = 56
+outline_size = 4
+
+[node name="ExitGlow" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.3, -8.15)
+light_color = Color(1, 0.2, 0.12, 1)
+light_energy = 0.1
+omni_range = 2.4
+
+[node name="WetSign" parent="." instance=ExtResource("wetsign")]
+position = Vector3(0.6, 0, -6.2)
+rotation_degrees = Vector3(0, 25, 0)
+
+[node name="EndBox1" parent="." instance=ExtResource("box")]
+position = Vector3(0.85, 0, -7.95)
+rotation_degrees = Vector3(0, 8, 0)
+
+[node name="EndBox2" parent="." instance=ExtResource("box")]
+position = Vector3(0.82, 0.335, -7.93)
+rotation_degrees = Vector3(0, -14, 0)
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="EndBox3" parent="." instance=ExtResource("box")]
+position = Vector3(0.8, 0, -7.3)
+rotation_degrees = Vector3(0, 80, 0)
+
+[node name="EndChair" parent="." instance=ExtResource("chair")]
+position = Vector3(-0.8, 0, -7.75)
+rotation_degrees = Vector3(0, 70, 0)
+
+[node name="Shelf" parent="." instance=ExtResource("shelf")]
+position = Vector3(-4.3, 0, 7.1)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="OfficeBox1" parent="." instance=ExtResource("box")]
+position = Vector3(-2.0, 0, 6.9)
+rotation_degrees = Vector3(0, 20, 0)
+
+[node name="OfficeBox2" parent="." instance=ExtResource("box")]
+position = Vector3(-2.05, 0.335, 6.88)
+rotation_degrees = Vector3(0, -30, 0)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="OfficeBox3" parent="." instance=ExtResource("box")]
+position = Vector3(-2.7, 0, 7.0)
+rotation_degrees = Vector3(0, 95, 0)
+
+[node name="ColDesk" type="StaticBody3D" parent="."]
+position = Vector3(-3.6, 0.4, 4.0)
+
+[node name="Shape" type="CollisionShape3D" parent="ColDesk"]
+shape = SubResource("colDesk")
+
+[node name="ColShelf" type="StaticBody3D" parent="."]
+position = Vector3(-4.3, 1.03, 7.1)
+
+[node name="Shape" type="CollisionShape3D" parent="ColShelf"]
+shape = SubResource("colShelf")
+
+[node name="ColEndBoxes" type="StaticBody3D" parent="."]
+position = Vector3(0.83, 0.35, -7.65)
+
+[node name="Shape" type="CollisionShape3D" parent="ColEndBoxes"]
+shape = SubResource("colEndBoxes")
+
+[node name="ColOfficeBoxes" type="StaticBody3D" parent="."]
+position = Vector3(-2.35, 0.3, 6.95)
+
+[node name="Shape" type="CollisionShape3D" parent="ColOfficeBoxes"]
+shape = SubResource("colOfficeBoxes")
+
 [node name="Spawn" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+position = Vector3(0.1, 0, 7.7)
 script = ExtResource("marker")
 kind = "spawn"
 
-[node name="Room1" type="Node3D" parent="."]
-script = ExtResource("room")
-size = Vector3(5, 2.8, 6)
-floor_material = SubResource("grey")
-wall_material = SubResource("grey")
-ceiling_material = SubResource("grey")
+[node name="ShotCorridor" type="Marker3D" parent="."]
+position = Vector3(0.1, 1.62, 7.7)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 1.3, -8)
+note = "the concept view: down the corridor from the spawn end"
 
-[node name="Light1" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)
-script = ExtResource("fixture")
+[node name="ShotWindow" type="Marker3D" parent="."]
+position = Vector3(0.6, 1.62, 6.9)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-4.2, 0.9, 3.9)
+note = "through the interior window into the dark office"
 
-[node name="ShotEntry" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 2.5)
+[node name="ShotMid" type="Marker3D" parent="."]
+position = Vector3(0.25, 1.62, 4.4)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.2, 1.2, -8.5)
+note = "past the office door: cabinet, plant, dark far end"
+
+[node name="ShotOffice" type="Marker3D" parent="."]
+position = Vector3(-2.3, 1.62, 1.8)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-4.2, 0.8, 4.6)
+note = "inside the office: desk, CRT glow, cabinets"
+
+[node name="ShotBack" type="Marker3D" parent="."]
+position = Vector3(0, 1.62, -7.6)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 1.4, 8.5)
+note = "look back from the dark end"
+
+[node name="ShotConceptFov" type="Marker3D" parent="."]
+position = Vector3(0.1, 1.62, 7.9)
 script = ExtResource("marker")
 aim = true
-aim_at = Vector3(0, 1.4, -3)
-note = "first view on entering"
+aim_at = Vector3(0, 1.4, -8)
+fov = 56.0
+note = "same place as the spawn but at a narrower, concept-like FOV (the player sees 72)"
 
-[node name="WpFar" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+[node name="ShotEnd" type="Marker3D" parent="."]
+position = Vector3(0, 1.62, -3.6)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 1.4, -8.5)
+note = "the dark far end: flickering panel, exit sign"
+
+[node name="WpMid" type="Marker3D" parent="."]
+position = Vector3(0, 0, 0)
 script = ExtResource("marker")
 kind = "waypoint"
+
+[node name="WpEnd" type="Marker3D" parent="."]
+position = Vector3(0, 0, -7.6)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="WpDoor" type="Marker3D" parent="."]
+position = Vector3(-0.4, 0, 2.9)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="WpOffice" type="Marker3D" parent="."]
+position = Vector3(-2.4, 0, 2.6)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="WpDesk" type="Marker3D" parent="."]
+position = Vector3(-2.5, 0, 5.8)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[editable path="Plant"]

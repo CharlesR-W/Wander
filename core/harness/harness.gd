@@ -155,8 +155,11 @@ func _task_plan() -> void:
 	env.environment = Environment.new()
 	env.environment.background_mode = Environment.BG_COLOR
 	env.environment.background_color = Color(0.03, 0.03, 0.04)
+	var saved_envs := []   # the plan is drawn with a flat environment; put the place's look back afterwards
 	for we in _all(_scene):
-		if we is WorldEnvironment: we.environment = env.environment
+		if we is WorldEnvironment:
+			saved_envs.append([we, we.environment])
+			we.environment = env.environment
 	if not _all(_scene).any(func(x): return x is WorldEnvironment): _scene.add_child(env)
 	var cam := _camera()
 	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
@@ -177,6 +180,8 @@ func _task_plan() -> void:
 			markers.append({"kind": g, "name": String(m.name), "pos": _v3(m.global_position), "yaw_deg": rad_to_deg(m.global_rotation.y), "fov": m.get("fov")})
 	report["plan"] = {"path": p, "center": [c.x, c.z], "size_m": size, "px": [vp.x, vp.y], "cut_y": cut, "bounds": [_v3(aabb.position), _v3(aabb.end)], "markers": markers}
 	# restore
+	for e in saved_envs: e[0].environment = e[1]
+	if env.is_inside_tree(): env.queue_free()
 	for o in overrides: o[0].material_override = o[1]
 	for n in hidden:
 		if is_instance_valid(n): n.visible = true

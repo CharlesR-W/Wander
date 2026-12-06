@@ -16,6 +16,13 @@ extends Node3D
 	set(v): energy = v; _queue()
 @export var light_range := 7.0:
 	set(v): light_range = v; _queue()
+## Brightness of the visible source relative to the light it casts. Lower it when the fixture
+## face blows out to white; raise it for a glowing source that lights little.
+@export_range(0.0, 4.0) var source_glow := 1.0:
+	set(v): source_glow = v; _queue()
+## Optional picture of the source's face (panel only): diffuser, tubes, frame. Stretched over the panel.
+@export var source_texture: Texture2D:
+	set(v): source_texture = v; _queue()
 @export var shadows := true:
 	set(v): shadows = v; _queue()
 @export var cord := 0.6:
@@ -46,7 +53,7 @@ func _emissive(e: float) -> StandardMaterial3D:
 	m.albedo_color = color
 	m.emission_enabled = true
 	m.emission = color
-	m.emission_energy_multiplier = e
+	m.emission_energy_multiplier = e * source_glow
 	return m
 
 func _mesh(mesh: Mesh, pos: Vector3, mat: Material) -> MeshInstance3D:
@@ -68,6 +75,13 @@ func _rebuild() -> void:
 		"panel":
 			var q := BoxMesh.new(); q.size = Vector3(panel_size.x, 0.02, panel_size.y)
 			_mat = _emissive(3.0 * energy)
+			if source_texture:
+				_mat.albedo_texture = source_texture
+				_mat.emission_texture = source_texture
+				_mat.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY   # default is ADD, which washes the picture out to white
+				_mat.uv1_triplanar = true   # object-space projection: no dependence on BoxMesh UVs
+				_mat.uv1_scale = Vector3(1.0 / panel_size.x, 1.0, 1.0 / panel_size.y)
+				_mat.uv1_offset = Vector3(0.5, 0.5, 0.5)
 			_mesh(q, Vector3(0, -0.01, 0), _mat)
 			var s := SpotLight3D.new()
 			s.rotation_degrees = Vector3(-90, 0, 0)
@@ -135,4 +149,4 @@ func _process(delta: float) -> void:
 		n = randf_range(0.0, 0.5)
 	n *= 1.0 - flicker * 0.1 * (0.5 + 0.5 * sin(_t * 120.0))
 	_light.light_energy = energy * n
-	if _mat: _mat.emission_energy_multiplier = 3.0 * energy * n
+	if _mat: _mat.emission_energy_multiplier = 3.0 * energy * n * source_glow

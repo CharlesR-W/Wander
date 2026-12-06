@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://places/night-office/materials/blinds.png" id="albedo"]
+
+[resource]
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(20, 20, 20)
+albedo_color = Color(0.6, 0.62, 0.66, 1)
+albedo_texture = ExtResource("albedo")
+roughness = 0.6
