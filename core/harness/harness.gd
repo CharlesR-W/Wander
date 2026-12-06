@@ -84,16 +84,16 @@ func _views() -> Array:
 	var views := []
 	var spawn := _scene.find_child("Spawn", true, false) as Node3D
 	if spawn:
-		views.append({"name": "00_spawn", "xf": Transform3D(Basis(Vector3.UP, spawn.global_rotation.y), spawn.global_position + Vector3(0, 1.62, 0)), "fov": 72.0, "note": "player spawn view"})
+		views.append({"name": "00_spawn", "xf": Transform3D(Basis(Vector3.UP, spawn.global_rotation.y), spawn.global_position + Vector3(0, 1.62, 0)), "fov": float(spawn.get("fov") if spawn.get("fov") != null else 60.0), "note": "player spawn view"})
 	for m in get_tree().get_nodes_in_group("shot"):
 		views.append({"name": String(m.name), "xf": m.global_transform, "fov": m.fov, "note": m.note})
 	for v in job.get("views", []):
 		var pos := Vector3(v["pos"][0], v["pos"][1], v["pos"][2])
 		var look := Vector3(v["look"][0], v["look"][1], v["look"][2])
-		views.append({"name": v.get("name", "view"), "xf": Transform3D.IDENTITY.translated(pos).looking_at(look, Vector3.UP), "fov": v.get("fov", 72.0), "note": "ad hoc"})
+		views.append({"name": v.get("name", "view"), "xf": Transform3D.IDENTITY.translated(pos).looking_at(look, Vector3.UP), "fov": v.get("fov", 60.0), "note": "ad hoc"})
 	var only: Array = job.get("only", [])
 	if only.size() > 0:
-		views = views.filter(func(v): return v["name"] in only)
+		views = views.filter(func(v): return v["name"] in only or v["note"] == "ad hoc")
 	return views
 
 func _camera() -> Camera3D:

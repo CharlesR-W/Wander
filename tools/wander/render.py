@@ -55,12 +55,13 @@ def _job(args, slug: str, tasks: list[str], out: Path, **extra) -> dict:
     return job
 
 
-def _execute(args, slug, tasks, label, **extra):
+def _execute(args, slug, tasks, label, link=True, **extra):
     probs = godot.import_assets()
     d = _run_dir(slug, label)
     report, more = godot.run_job(_job(args, slug, tasks, d, **extra))
     probs += [p for p in more if p not in probs]
-    _link(slug, label, d)
+    if link:
+        _link(slug, label, d)
     return d, report, probs
 
 
@@ -101,7 +102,8 @@ def cmd_shots(args):
         name, pos, look = v.split(":")
         views.append({"name": name, "pos": [float(x) for x in pos.split(",")], "look": [float(x) for x in look.split(",")]})
     tasks = ["shots"] + (["plan"] if not args.no_plan else [])
-    d, report, probs = _execute(args, args.slug, tasks, "shots", only=only, views=views)
+    partial = bool(only or views)
+    d, report, probs = _execute(args, args.slug, tasks, "shots", link=not partial, only=only, views=views)
     shots = report.get("shots", [])
     print(f"GPU: {report.get('gpu')}  run: {d}")
     for s in shots:
@@ -110,7 +112,8 @@ def cmd_shots(args):
         print("contact sheet:", contact_sheet([(s["name"], Path(s["path"])) for s in shots], d / "sheet.png"))
     if "plan" in report:
         print("plan:", draw_plan(report["plan"], d / "plan_annotated.png"))
-    prev = place_dir(args.slug) / "_shots" / "shots-prev"
+    # full runs compare with the previous full run; partial runs with the latest full run
+    prev = place_dir(args.slug) / "_shots" / ("shots" if partial else "shots-prev")
     if prev.exists() and shots:
         ab = ab_sheet(prev.resolve(), d)
         if ab:

@@ -22,7 +22,8 @@ def cmd_concept(args):
     sub = "art" if args.art else "concept"
     out = d / sub
     out.mkdir(exist_ok=True)
-    style = (d / "style.md").read_text().strip() if (d / "style.md").exists() and not args.no_style else ""
+    use_style = not args.no_style and (not args.art or args.style)
+    style = (d / "style.md").read_text().strip() if (d / "style.md").exists() and use_style else ""
     stamp = time.strftime("%Y%m%d-%H%M%S")
     name = args.name or stamp
     files = [out / (f"{name}.png" if args.n == 1 else f"{name}-{i + 1}.png") for i in range(args.n)]
@@ -76,4 +77,5 @@ def register(sub):
     p.add_argument("--aspect", help="e.g. 16:9, 2:3, 1:1")
     p.add_argument("--name", help="output file stem")
     p.add_argument("--no-style", action="store_true", help="ignore the place's style.md")
+    p.add_argument("--style", action="store_true", help="with --art: apply style.md anyway (off by default for --art)")
     p.set_defaults(func=cmd_concept)

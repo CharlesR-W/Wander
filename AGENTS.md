@@ -40,6 +40,7 @@ Everything below is meant to keep you looking at the picture.
 | `concept <slug> "<prompt>" --art [--aspect 2:3]` | flat 2D in-game art (poster, painting, sign, note, label, backdrop) → `art/` |
 | `asset search <words> [--type texture\|model\|hdri]` | CC0 Poly Haven / ambientCG search; **look at the contact-sheet PNG it prints** |
 | `asset get <id>` / `asset list` | download; textures become world-triplanar `.tres` materials |
+| `info <model.gltf>` | a model's size, base offset and parts (models are often *sets* of variants), plus a collision box to use |
 | `shots <slug> [--only A,B] [--view name:x,y,z:lx,ly,lz] [--quality high]` | off-screen renders of every shot marker + spawn view, contact sheet, annotated plan, **A/B vs previous run** |
 | `plan <slug>` | top-down height-coded plan: walls light, floors dark, 1 m grid, markers |
 | `walk <slug>` | drives the real player controller from Spawn to each waypoint in order; reports stuck/fell/no-path; walkthrough frames + route on the plan |
@@ -99,8 +100,9 @@ Keep a dated one-line-per-session status log at the bottom of `brief.md`.
 
 ## Building with the kit
 
-Place scenes are text. Edit them directly, keeping `ext_resource` ids unique. Use
-`aim = true` + `aim_at = Vector3(...)` on markers instead of hand-writing rotation matrices. Kit
+Place scenes are text. Edit them directly, keeping `ext_resource` ids unique. Write
+`position = Vector3(...)` and `rotation_degrees = Vector3(...)` instead of `Transform3D(...)`
+matrices; both are valid in `.tscn`. Use `aim = true` + `aim_at = Vector3(...)` on markers. Kit
 scripts live in `core/kit/`. Read a script's header comment before using it.
 
 | node (script) | use |
@@ -113,7 +115,7 @@ scripts live in `core/kit/`. Read a script's header comment before using it.
 | marker (`core/kit/markers.gd`) | `kind` = `spawn` (node named `Spawn`), `shot`, or `waypoint` |
 | `narration.gd` (Area3D) | plays a line and subtitle on entering |
 | `note.gd` (StaticBody3D) | readable text on [E] |
-| `door.gd` | hinged door on [E]. The node origin is the hinge |
+| `door.gd` | hinged door on [E]. The node origin is the hinge. Its solid part should be an `AnimatableBody3D` with `sync_to_physics = false`, or `start_open` is ignored. `walk` opens every unlocked door before walking. A door left ajar must open about 88° or more to count as passable |
 | `ambient_zone.gd` (Area3D) | ambience loop that fades in while the player is inside |
 
 Adjacent rooms leave a gap of exactly `thickness` between their interiors. The opening goes in one
@@ -123,7 +125,7 @@ room's wall and the other room lists that wall in `skip_walls`. Always check the
 
 | thing | size |
 |---|---|
-| eye height | 1.62 (player capsule r 0.3, h 1.75) |
+| eye height / FOV | 1.62 (player capsule r 0.3, h 1.75) / 60° vertical, about 90° horizontal like Source; markers default to 60 too |
 | door | 0.9 × 2.1 (double door 1.6–1.8) |
 | ceiling | home 2.5–2.8 · office 2.7–3.0 · institutional 3–4.5 · hall 6+ |
 | corridor width | 1.2 home · 1.8–2.4 office/school |
@@ -141,6 +143,15 @@ The player cannot step up ledges taller than about 0.15 m. Use `Stairs` or ramps
 consistent. Texture scale comes from the asset's physical size. If bricks look giant, fix
 `uv1_scale` in the `.tres`. For a place-specific variant (tint, roughness), copy the `.tres` into
 `places/<slug>/materials/` and edit the copy. Flat colours are fine for small painted details.
+
+- World triplanar textures *swim* on anything that moves, such as doors. Give movers a copy with
+  `uv1_world_triplanar = false`.
+- Grain direction can't be rotated in triplanar. Rotate the image itself if wood grain or carpet
+  runs the wrong way.
+- Emission textures default to ADD, which washes screens and signs to white. Set
+  `emission_operator = 1` (multiply) or use `emission_texture` with a dark `emission`.
+- Library textures can carry surprises, such as glossy grid bars that streak under every light. Look
+  at a full-size shot, then fix roughness in your local copy.
 
 ### Lighting and the frame-time budget
 
@@ -161,7 +172,16 @@ volumetric fog, no SSIL. The player also sees the place at medium, so `shots` ma
 ### Props and 2D art
 
 CC0 models: `asset search chair --type model`. Poly Haven models are realistic and fit the Source
-look. Instance the `.gltf` as a child of the place scene. Check its scale in a shot.
+look. Instance the `.gltf` as a child of the place scene. Run `wander info <path>` first: it shows the
+size, whether the base sits at y = 0, and whether the file is a *set* of several variants laid out
+side by side. Use `[editable path="..."]` in the `.tscn` to hide unwanted parts of an instanced
+model. That is fine; just don't rewrite the model's own internals. Models have **no collision**.
+Give anything the player shouldn't walk through a `StaticBody3D` + `BoxShape3D` (size from
+`info`). `walk` builds its navmesh from visual meshes plus colliders, so it can walk "through"
+props the player can, or route around props the player can't. Treat its results accordingly.
+
+Poly Haven is thin on period and office props (no CRT or filing cabinet). Build those from a few
+CSG boxes with good materials, and use `--art` images for their screens and labels.
 
 GPT-image is best for concept art and for flat 2D in-game art: posters, paintings, signs, book
 covers, labels, notes and backdrops seen through windows (`--art`). It is poor at tileable PBR
@@ -169,6 +189,7 @@ textures, so use CC0 texture libraries for those.
 
 ### Sound
 
+Ambience, hum and bed streams are forced to loop at runtime, whatever their import flags say.
 Footsteps come from `core/audio/footsteps/<kind>/`, chosen by the floor's `footstep` meta (Room
 `footstep`). `AmbientZone` and `AudioStreamPlayer3D` handle ambience. A quiet room tone in every
 space matters more than music. If no CC0 loop fits, ask the user, or synthesize one with ffmpeg

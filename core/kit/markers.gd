@@ -13,7 +13,7 @@ extends Marker3D
 	set(v): aim = v; _apply_aim()
 @export var aim_at := Vector3.ZERO:
 	set(v): aim_at = v; _apply_aim()
-@export var fov := 72.0
+@export var fov := 60.0   ## vertical degrees; player uses 60 (~90 horizontal at 16:9, like Source)
 @export_multiline var note := ""   ## what this view/goal is for (helps reviewers)
 
 func _ready() -> void:

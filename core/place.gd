@@ -15,7 +15,7 @@ func _ready() -> void:
 	Wander.apply_quality(self)
 	if bed:
 		var p := AudioStreamPlayer.new()
-		p.stream = bed
+		p.stream = Wander.looped(bed)
 		p.volume_db = bed_volume_db
 		p.autoplay = true
 		add_child(p)

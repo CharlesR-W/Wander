@@ -144,6 +144,16 @@ func _process(_d: float) -> void:
 	if _fps.visible:
 		_fps.text = "%d fps  %.1f ms  [%s]  %s" % [Engine.get_frames_per_second(), 1000.0 / maxf(Engine.get_frames_per_second(), 1), quality, RenderingServer.get_video_adapter_name()]
 
+## Returns the stream with looping on (ambience/hum/beds), whatever its import settings say.
+func looped(s: AudioStream) -> AudioStream:
+	if s == null: return null
+	if s is AudioStreamOggVorbis or s is AudioStreamMP3:
+		s.loop = true
+	elif s is AudioStreamWAV and s.loop_mode == AudioStreamWAV.LOOP_DISABLED:
+		s.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		s.loop_end = int(s.get_length() * s.mix_rate)
+	return s
+
 func set_prompt(text: String) -> void:
 	_prompt.text = text
 

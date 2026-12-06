@@ -10,7 +10,7 @@ var _inside := false
 
 func _ready() -> void:
 	_player = AudioStreamPlayer.new()
-	_player.stream = stream
+	_player.stream = Wander.looped(stream)
 	_player.volume_db = -60
 	add_child(_player)
 	body_entered.connect(func(b): if b.is_in_group("player"): _set_inside(true))
