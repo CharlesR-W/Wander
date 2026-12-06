@@ -5,7 +5,9 @@ extends CharacterBody3D
 @export var walk_speed := 2.4
 @export var sprint_speed := 4.0
 @export var crouch_speed := 1.2
-@export var mouse_sensitivity := 0.0022
+@export var mouse_sensitivity := 0.0035
+@export var zoom_fov := 30.0   ## right mouse held
+@export var zoom_speed := 10.0
 @export var eye_height := 1.62
 @export var crouch_eye_height := 0.95
 @export var bob_amount := 0.025
@@ -26,11 +28,13 @@ var _step_phase := 0.0
 var _crouching := false
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _focus: Node = null
+var _base_fov := 60.0
 
 func _ready() -> void:
 	add_to_group("player")
 	ray.target_position = Vector3(0, 0, -interact_distance)
 	head.position.y = eye_height
+	_base_fov = camera.fov
 	if not Harness.active:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -38,8 +42,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Harness.active:
 		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		rotate_y(-event.relative.x * mouse_sensitivity)
-		_pitch = clampf(_pitch - event.relative.y * mouse_sensitivity, -1.45, 1.45)
+		var sens := mouse_sensitivity * (camera.fov / _base_fov)  # slower aim while zoomed
+		rotate_y(-event.relative.x * sens)
+		_pitch = clampf(_pitch - event.relative.y * sens, -1.45, 1.45)
 		head.rotation.x = _pitch
 	elif event.is_action_pressed("pause"):
 		if Wander.is_note_open():
@@ -88,6 +93,8 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= _gravity * delta
 	move_and_slide()
 	_update_head(delta, hv.length())
+	var zoom := Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) and not Harness.active
+	camera.fov = lerpf(camera.fov, zoom_fov if zoom else _base_fov, clampf(zoom_speed * delta, 0, 1))
 	_update_focus()
 
 func _update_head(delta: float, hspeed: float) -> void:

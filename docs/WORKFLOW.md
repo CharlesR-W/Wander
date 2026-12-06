@@ -23,7 +23,8 @@ Notes for you, the user. Agent instructions are in `AGENTS.md`.
    | WASD | move |
    | Shift | faster |
    | Ctrl | crouch |
-   | E or click | interact |
+   | E or left click | interact |
+| right mouse (hold) | zoom |
    | F2 | quality level |
    | F3 | fps |
    | F11 | fullscreen |
