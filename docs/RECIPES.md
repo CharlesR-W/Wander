@@ -37,7 +37,9 @@ concept. Read its `place.tscn` and `brief.md` for how the kit, fixtures, materia
 - **Quaternius** (quaternius.com) and **Kenney** (kenney.nl): CC0 low-poly models and packs, which
   fill the props Poly Haven lacks. Kenney downloads need a browser User-Agent and Referer header.
 - **Sketchfab**: a huge range, including period props; filter by CC0 or CC-BY. CC-BY requires credit,
-  so log the author in `assets/LICENSES.csv`. The API needs the user's token, so ask for it.
+  so log the author in `assets/LICENSES.csv`. API token: `SKETCHFAB_API_TOKEN` in `.env.local` (gitignored;
+  load with `set -a && source .env.local && set +a`).
 - **Sonniss GDC bundles** (royalty-free SFX) and **freesound.org** (filter CC0): ambience and foley.
+  Freesound key: `FREESOUND_API_KEY` in `.env.local` (pass as `token=`).
 - Don't rip assets from commercial games (Source/HL2 etc.): their licences don't allow it.
 Record every non-CC0 asset's licence and author in `assets/LICENSES.csv`.
