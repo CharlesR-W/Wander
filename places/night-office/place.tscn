@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Environment" path="res://places/night-office/look.tres" id="look"]
+
+[sub_resource type="StandardMaterial3D" id="grey"]
+albedo_color = Color(0.55, 0.55, 0.55, 1)
+roughness = 0.9
+
+[node name="NightOffice" type="Node3D"]
+script = ExtResource("place")
+title = "Night Office"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("look")
+
+[node name="Spawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+script = ExtResource("marker")
+kind = "spawn"
+
+[node name="Room1" type="Node3D" parent="."]
+script = ExtResource("room")
+size = Vector3(5, 2.8, 6)
+floor_material = SubResource("grey")
+wall_material = SubResource("grey")
+ceiling_material = SubResource("grey")
+
+[node name="Light1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)
+script = ExtResource("fixture")
+
+[node name="ShotEntry" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 2.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 1.4, -3)
+note = "first view on entering"
+
+[node name="WpFar" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+script = ExtResource("marker")
+kind = "waypoint"
