@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/shared/materials/cabinet.tres" id="body"]
+[ext_resource type="Material" path="res://assets/shared/materials/knob.tres" id="dark"]
+[ext_resource type="Material" path="res://assets/shared/materials/paper.tres" id="paper"]
+
+[sub_resource type="StandardMaterial3D" id="front"]
+albedo_color = Color(0.66, 0.64, 0.54, 1)
+roughness = 0.4
+metallic = 0.2
+
+[node name="FilingCabinet" type="Node3D"]
+
+[node name="Body" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.66, 0)
+use_collision = true
+size = Vector3(0.46, 1.32, 0.62)
+material = ExtResource("body")
+
+[node name="Drawer1" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.19, 0.316)
+size = Vector3(0.42, 0.285, 0.02)
+material = SubResource("front")
+
+[node name="Handle1" type="CSGBox3D" parent="Drawer1"]
+position = Vector3(0, 0.06, 0.018)
+size = Vector3(0.11, 0.014, 0.02)
+material = ExtResource("dark")
+
+[node name="Label1" type="CSGBox3D" parent="Drawer1"]
+position = Vector3(0, -0.02, 0.011)
+size = Vector3(0.075, 0.034, 0.004)
+material = ExtResource("paper")
+
+[node name="Drawer2" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.50, 0.316)
+size = Vector3(0.42, 0.285, 0.02)
+material = SubResource("front")
+
+[node name="Handle2" type="CSGBox3D" parent="Drawer2"]
+position = Vector3(0, 0.06, 0.018)
+size = Vector3(0.11, 0.014, 0.02)
+material = ExtResource("dark")
+
+[node name="Label2" type="CSGBox3D" parent="Drawer2"]
+position = Vector3(0, -0.02, 0.011)
+size = Vector3(0.075, 0.034, 0.004)
+material = ExtResource("paper")
+
+[node name="Drawer3" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.81, 0.316)
+size = Vector3(0.42, 0.285, 0.02)
+material = SubResource("front")
+
+[node name="Handle3" type="CSGBox3D" parent="Drawer3"]
+position = Vector3(0, 0.06, 0.018)
+size = Vector3(0.11, 0.014, 0.02)
+material = ExtResource("dark")
+
+[node name="Label3" type="CSGBox3D" parent="Drawer3"]
+position = Vector3(0, -0.02, 0.011)
+size = Vector3(0.075, 0.034, 0.004)
+material = ExtResource("paper")
+
+[node name="Drawer4" type="CSGBox3D" parent="."]
+position = Vector3(0, 1.12, 0.316)
+size = Vector3(0.42, 0.285, 0.02)
+material = SubResource("front")
+
+[node name="Handle4" type="CSGBox3D" parent="Drawer4"]
+position = Vector3(0, 0.06, 0.018)
+size = Vector3(0.11, 0.014, 0.02)
+material = ExtResource("dark")
+
+[node name="Label4" type="CSGBox3D" parent="Drawer4"]
+position = Vector3(0, -0.02, 0.011)
+size = Vector3(0.075, 0.034, 0.004)
+material = ExtResource("paper")

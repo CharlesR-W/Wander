@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/shared/materials/crt.tres" id="crt"]
+
+[ext_resource type="Texture2D" path="res://assets/shared/art/crt_screen.png" id="scr"]
+
+[sub_resource type="QuadMesh" id="quad"]
+size = Vector2(0.29, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="screen"]
+albedo_texture = ExtResource("scr")
+emission_texture = ExtResource("scr")
+emission_operator = 1
+albedo_color = Color(0, 0, 0, 1)
+roughness = 0.15
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 2.2
+
+[node name="CRT" type="Node3D"]
+
+[node name="Base" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.02, 0)
+size = Vector3(0.26, 0.04, 0.26)
+material = ExtResource("crt")
+
+[node name="Bezel" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.215, 0.14)
+size = Vector3(0.38, 0.33, 0.1)
+material = ExtResource("crt")
+
+[node name="Tube" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.21, -0.06)
+size = Vector3(0.31, 0.27, 0.3)
+material = ExtResource("crt")
+
+[node name="Screen" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.225, 0.1915)
+mesh = SubResource("quad")
+surface_material_override/0 = SubResource("screen")
+
+[node name="Keyboard" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.015, 0.42)
+size = Vector3(0.44, 0.03, 0.16)
+material = ExtResource("crt")
+
+[node name="Glow" type="OmniLight3D" parent="."]
+position = Vector3(0, 0.3, 0.75)
+light_color = Color(0.6, 0.7, 0.88, 1)
+light_energy = 0.35
+omni_range = 4.5

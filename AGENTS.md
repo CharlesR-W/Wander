@@ -11,6 +11,14 @@ but 2,200 lines of procedural GDScript produced untextured grey boxes in near-bl
 effort went into save systems, packaging and validation gates. **The picture is the product.**
 Everything below is meant to keep you looking at the picture.
 
+## Before you start
+
+- Read `docs/RECIPES.md` and look in `assets/shared/` and `wander asset list`. Don't rebuild a
+  prop, fetch a texture or synthesize a loop that already exists.
+- `places/night-office/` is a finished worked example. Skim its `place.tscn` to see the kit in use.
+- When you make something reusable (a prop, a material, an ambience loop, a fixture trick), put it
+  in `assets/shared/` and add a line to `docs/RECIPES.md`. The next agent starts where you stopped.
+
 ## Golden rules
 
 1. **Small and finished beats big and grey.** 2–5 spaces, a 2–10 minute slow walk. Make one space
