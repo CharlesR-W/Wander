@@ -1,0 +1,9 @@
+.godot/
+places/*/_shots/
+assets/library/**/_cache/
+tools/.venv/
+__pycache__/
+*.tmp
+/build/
+# CC0 downloads are re-fetchable from assets/LICENSES.csv (`wander asset get <id>`)
+assets/library/

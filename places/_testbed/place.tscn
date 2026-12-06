@@ -1,0 +1,122 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://core/kit/stairs.gd" id="stairs"]
+[ext_resource type="Material" path="res://assets/library/textures/brick_wall_001/brick_wall_001.tres" id="brick"]
+[ext_resource type="Material" path="res://assets/library/textures/Concrete049/Concrete049.tres" id="concrete"]
+[ext_resource type="PackedScene" path="res://assets/library/models/wooden_stool_01/wooden_stool_01.gltf" id="stool"]
+
+[sub_resource type="StandardMaterial3D" id="trim"]
+albedo_color = Color(0.25, 0.2, 0.16, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="plaster"]
+albedo_color = Color(0.75, 0.72, 0.66, 1)
+roughness = 0.9
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.02, 0.025, 0.035, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.3, 0.32, 0.38, 1)
+ambient_light_energy = 0.15
+tonemap_mode = 4
+ssao_enabled = true
+ssil_enabled = true
+glow_enabled = true
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.02
+
+[node name="Testbed" type="Node3D"]
+script = ExtResource("place")
+title = "Testbed"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Spawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+script = ExtResource("marker")
+kind = "spawn"
+
+[node name="RoomA" type="Node3D" parent="."]
+script = ExtResource("room")
+size = Vector3(5, 2.8, 6)
+openings = [{"wall": "e", "at": 1.0, "w": 0.9, "h": 2.1}, {"wall": "n", "at": 0.0, "w": 1.4, "h": 1.3, "sill": 0.9}]
+floor_material = ExtResource("concrete")
+wall_material = ExtResource("brick")
+ceiling_material = SubResource("plaster")
+trim_material = SubResource("trim")
+
+[node name="RoomB" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7, 0, 0)
+script = ExtResource("room")
+size = Vector3(6, 2.8, 6)
+skip_walls = "w"
+floor_material = ExtResource("concrete")
+wall_material = SubResource("plaster")
+ceiling_material = SubResource("plaster")
+trim_material = SubResource("trim")
+has_ceiling = false
+
+[node name="StairsB" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 1.6)
+script = ExtResource("stairs")
+rise = 1.4
+run = 2.2
+material = ExtResource("concrete")
+
+[node name="Landing" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0.7, -1.5)
+use_collision = true
+size = Vector3(1.6, 1.4, 1.8)
+material = ExtResource("concrete")
+
+[node name="PanelA" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)
+script = ExtResource("fixture")
+
+[node name="BulbB" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.2, 0)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(1, 0.75, 0.45, 1)
+energy = 1.5
+
+[node name="Moon" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.94, 0.34, 0, -0.34, 0.94, 0, 3.2, -5)
+script = ExtResource("fixture")
+kind = "window"
+color = Color(0.6, 0.7, 1, 1)
+energy = 3.0
+light_range = 12.0
+
+[node name="Stool" parent="." instance=ExtResource("stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -1.5)
+
+[node name="ShotEntry" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.62, 2.6)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(2.4, 1.2, -1)
+note = "first view of the room"
+
+[node name="WpDoor" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 1)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="ShotRoomB" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 1.62, 1.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(7.5, 1.2, -1.5)
+note = "through the door to the stairs"
+
+[node name="WpLanding" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 1.4, -1.5)
+script = ExtResource("marker")
+kind = "waypoint"

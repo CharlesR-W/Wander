@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Entry point for the Wander CLI. Run `./wander --help`.
+here="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+exec uv run --quiet --project "$here/tools" wander "$@"
