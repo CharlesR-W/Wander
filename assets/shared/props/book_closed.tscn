@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/book_prop.gd" id="book"]
+
+[node name="BookClosed" type="MeshInstance3D"]
+script = ExtResource("book")
+seed = 3

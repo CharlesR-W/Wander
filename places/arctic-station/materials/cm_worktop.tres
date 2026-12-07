@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3]
+
+; Commons: solid birch worktop, table and shelves (ambientCG Wood090B). Grain runs along world X.
+[ext_resource type="Texture2D" path="res://assets/library/textures/Wood090B/Wood090B_2K-JPG_Color.jpg" id="albedo"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Wood090B/Wood090B_2K-JPG_Roughness.jpg" id="rough"]
+
+[resource]
+texture_filter = 5
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_triplanar_sharpness = 4.0
+uv1_scale = Vector3(0.7, 0.7, 0.7)
+albedo_color = Color(1.05, 1.0, 0.95, 1)
+albedo_texture = ExtResource("albedo")
+roughness = 0.6
+roughness_texture = ExtResource("rough")
+roughness_texture_channel = 0

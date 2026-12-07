@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" load_steps=1 format=3]
+
+; L-1 lightbox diffuser: an unshaded pale grey sheet just in front of the kit panel, so the pane reads as a grey-white panel while the unshadowed light behind it still lights the room.
+[resource]
+shading_mode = 0
+albedo_color = Color(0.6, 0.63, 0.67, 1)

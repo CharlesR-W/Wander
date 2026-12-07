@@ -37,6 +37,7 @@ func apply_quality(place: Node) -> void:
 	var vp := get_viewport()
 	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR
 	vp.scaling_3d_scale = q["scale"]
+	if OS.get_environment("WANDER_SCALE") != "": vp.scaling_3d_scale = float(OS.get_environment("WANDER_SCALE"))   # one-off override for comparisons
 	vp.positional_shadow_atlas_size = q["shadow_atlas"]
 	for we in place.find_children("*", "WorldEnvironment", true, false):
 		var env: Environment = we.environment

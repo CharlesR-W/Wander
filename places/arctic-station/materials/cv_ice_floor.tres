@@ -1,0 +1,33 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shared/materials/ice.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Snow006/Snow006_2K-JPG_Color.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Snow006/Snow006_2K-JPG_NormalGL.jpg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/shared/materials/ice_cracks.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Ice004/Ice004_2K-JPG_Color.jpg" id="5"]
+
+; Cavern wing: cavern floor. Copy of assets/shared/materials/ice_floor.tres without the fine crack
+; network, which drew a tiled web of lines over the dark floor.
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/albedo_tex = ExtResource("2")
+shader_parameter/normal_tex = ExtResource("3")
+shader_parameter/crack_tex = ExtResource("4")
+shader_parameter/core_tex = ExtResource("5")
+shader_parameter/tex_scale = 0.4
+shader_parameter/tint = Color(0.95, 0.96, 0.97, 1)
+shader_parameter/albedo_contrast = 0.6
+shader_parameter/normal_strength = 0.7
+shader_parameter/roughness = 0.75
+shader_parameter/specular = 0.35
+shader_parameter/crack_amount = 0.04
+shader_parameter/fine_amount = 0.0
+shader_parameter/crack_glow = 0.3
+shader_parameter/textured = true
+shader_parameter/lens_amount = 0.0
+shader_parameter/band_amount = 0.0
+shader_parameter/wrap = 0.25
+shader_parameter/depth_fade = 1.0
+shader_parameter/depth_mid = Color(0.3, 0.58, 1, 1)
+shader_parameter/abyss = Color(0, 0.04, 0.14, 1)

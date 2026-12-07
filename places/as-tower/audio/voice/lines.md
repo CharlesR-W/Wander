@@ -1,0 +1,1 @@
+- **radio1** (bf_emma): Automatic weather station, report follows. Wind east north-east, twenty two knots, gusting thirty one. Visibility, four hundred metres in blowing snow. Air temperature, minus thirty one. Pressure, nine eight eight, falling slowly. Cloud, overcast at one thousand two hundred feet. Next report, on the hour. Report ends.

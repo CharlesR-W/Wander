@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3]
+
+; Observatory maze shelving: the library's oak veneer (Poly Haven oak_veneer_01, CC0, mipmapped copy lib_oak_diff.jpg)
+; stained toward the observatory's dark oak floor so walls, terrace and floor read as one timber family.
+[ext_resource type="Texture2D" path="res://places/arctic-station/materials/lib_oak_diff.jpg" id="albedo"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/oak_veneer_01/oak_veneer_01_nor_gl_2k.jpg" id="normal"]
+
+[resource]
+resource_name = "obs_shelf_oak"
+texture_filter = 5
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_triplanar_sharpness = 4.0
+uv1_scale = Vector3(0.8, 0.8, 0.8)
+albedo_color = Color(0.62, 0.5, 0.42, 1)
+albedo_texture = ExtResource("albedo")
+roughness = 0.6
+normal_enabled = true
+normal_scale = 0.4
+normal_texture = ExtResource("normal")

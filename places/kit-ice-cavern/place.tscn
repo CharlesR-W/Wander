@@ -1,0 +1,236 @@
+; Testbed for IceCavern (core/kit/ice_cavern.gd): two chambers at different floor levels joined by a
+; ramped passage, a tall slot and a low squeeze looping through a side chamber, a fissure across the
+; hall floor, pillars, blobs, an ice shelf ramp, and two airlock portals with their bulkhead plates.
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/ice_cavern.gd" id="cavern"]
+[ext_resource type="Script" path="res://core/kit/env_zone.gd" id="envzone"]
+[ext_resource type="Environment" path="res://places/kit-ice-cavern/look.tres" id="look"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/cv_ice_wall.tres" id="icewall"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/cv_ice_floor.tres" id="icefloor"]
+[ext_resource type="Material" path="res://assets/shared/materials/white_steel.tres" id="steel"]
+
+[sub_resource type="BoxShape3D" id="cavebox"]
+size = Vector3(100, 40, 90)
+
+[node name="KitIceCavern" type="Node3D"]
+script = ExtResource("place")
+title = "Kit: ice cavern"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("look")
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(0, 0, 7)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(0, 0, -10)
+
+[node name="Cavern" type="Node3D" parent="."]
+script = ExtResource("cavern")
+dark_below = 3.0
+chambers = [{"center": Vector3(0, 0, 0), "size": Vector3(24, 10, 20), "squareness": 4.0}, {"center": Vector3(0, 4, -42), "size": Vector3(30, 14, 22), "squareness": 4.0}, {"center": Vector3(-38, 0, -1), "size": Vector3(11, 6.5, 12), "squareness": 3.0, "rot": 15.0}]
+passages = [{"points": [Vector3(0, 0, -7), Vector3(0, 0, -12), Vector3(3, 4, -28), Vector3(3, 4, -34)], "w": 3.6, "h": 4.5}, {"points": [Vector3(-9, 0, 4), Vector3(-18, 0, 5), Vector3(-24, 0, 2), Vector3(-34, 0, 3)], "w": 2.6, "h": 12.0, "squareness": 4.0}, {"points": [Vector3(-35, 0, -5), Vector3(-29, 0, -9), Vector3(-19, 0, -8.5), Vector3(-9, 0, -5)], "w": 3.2, "h": 2.4}, {"points": [Vector3(-2, -8, -45), Vector3(14, -8, -47)], "w": 4.0, "h": 14.5, "squareness": 4.0}]
+solids = [{"kind": "pillar", "base": Vector3(-5, 0, -3), "top": 10.0, "r": 0.9, "flare": 1.2}, {"kind": "pillar", "base": Vector3(6.5, 0, 4), "top": 10.0, "r": 1.1, "flare": 1.4}, {"kind": "pillar", "base": Vector3(9, 4, -37), "top": 18.0, "r": 1.0, "flare": 1.5}, {"kind": "blob", "center": Vector3(-6.5, 0.4, 6), "size": Vector3(3.4, 2.2, 2.6)}, {"kind": "blob", "center": Vector3(10, 5, -51), "size": Vector3(4.5, 2.6, 3.2), "rot": Vector3(10, 30, 6), "sharp": true}, {"kind": "shelf", "points": [Vector3(-9.5, 4, -34), Vector3(-9.5, 7, -46), Vector3(-5.5, 7, -50)], "w": 4.0, "bottom": 0.0}]
+portals = [{"pos": Vector3(0, 0, 10), "normal": Vector3(0, 0, -1), "w": 2.0, "h": 2.8, "margin": 0.8, "air": 2.5}, {"pos": Vector3(12, 4.5, -2), "normal": Vector3(-1, 0, 0), "w": 2.2, "h": 2.6, "margin": 0.8, "air": 2.5}]
+clear = [AABB(9, 4.5, -3.6, 2.8, 2.8, 3.2)]
+flat_spots = [Vector3(0, 7, 2.5), Vector3(-6, -6, 1.5), Vector3(-1, -38, 2)]
+wall_material = ExtResource("icewall")
+floor_material = ExtResource("icefloor")
+visual_layers = 524288
+
+[node name="PlateSouth" type="CSGBox3D" parent="."]
+position = Vector3(0, 1.8, 10)
+size = Vector3(3.6, 3.6, 0.12)
+material = ExtResource("steel")
+
+[node name="PlateEast" type="CSGBox3D" parent="."]
+position = Vector3(12, 6.2, -2)
+size = Vector3(0.12, 3.4, 3.8)
+material = ExtResource("steel")
+
+[node name="BalconyEast" type="CSGBox3D" parent="."]
+position = Vector3(10.6, 4.4, -2)
+size = Vector3(2.8, 0.2, 2.6)
+material = ExtResource("steel")
+
+[node name="LightA1" type="OmniLight3D" parent="."]
+position = Vector3(-3, 6, 3)
+light_color = Color(0.95, 0.97, 1, 1)
+light_energy = 1.2
+light_volumetric_fog_energy = 0.0
+omni_range = 18.0
+omni_attenuation = 0.8
+
+[node name="LightA2" type="OmniLight3D" parent="."]
+position = Vector3(7, 3, -4)
+light_color = Color(1, 0.9, 0.75, 1)
+light_energy = 1.0
+light_volumetric_fog_energy = 0.0
+omni_range = 12.0
+omni_attenuation = 0.8
+
+[node name="LightRamp" type="OmniLight3D" parent="."]
+position = Vector3(1.5, 4.5, -20)
+light_color = Color(0.95, 0.97, 1, 1)
+light_energy = 0.8
+light_volumetric_fog_energy = 0.0
+omni_range = 10.0
+
+[node name="LightB1" type="OmniLight3D" parent="."]
+position = Vector3(-4, 11, -40)
+light_color = Color(0.95, 0.97, 1, 1)
+light_energy = 1.6
+light_volumetric_fog_energy = 0.0
+omni_range = 24.0
+omni_attenuation = 0.8
+
+[node name="LightB2" type="OmniLight3D" parent="."]
+position = Vector3(8, 6.5, -48)
+light_color = Color(1, 0.9, 0.75, 1)
+light_energy = 1.0
+light_volumetric_fog_energy = 0.0
+omni_range = 12.0
+
+[node name="LightSlot" type="OmniLight3D" parent="."]
+position = Vector3(-22, 4, 2.5)
+light_color = Color(0.85, 0.92, 1, 1)
+light_energy = 0.8
+light_volumetric_fog_energy = 0.0
+omni_range = 10.0
+
+[node name="LightC" type="OmniLight3D" parent="."]
+position = Vector3(-38, 3.5, -1)
+light_color = Color(1, 0.9, 0.75, 1)
+light_energy = 1.0
+light_volumetric_fog_energy = 0.0
+omni_range = 10.0
+
+[node name="LightSqueeze" type="OmniLight3D" parent="."]
+position = Vector3(-24, 1.7, -8.6)
+light_color = Color(0.95, 0.97, 1, 1)
+light_energy = 1.2
+light_volumetric_fog_energy = 0.0
+omni_range = 7.0
+
+[node name="ShotEntry" type="Marker3D" parent="."]
+position = Vector3(0, 1.62, 8)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 3, -8)
+note = "from the south airlock: chamber A, pillars, ramp mouth"
+
+[node name="ShotLookBack" type="Marker3D" parent="."]
+position = Vector3(-2, 1.62, -4)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(4, 2, 10)
+note = "look back at the floor-level portal plate and the east wall portal + balcony"
+
+[node name="ShotEastPortal" type="Marker3D" parent="."]
+position = Vector3(2, 1.62, 3)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(12, 5.5, -2)
+note = "portal 4.5 m up the east wall: plate edges buried, balcony clear"
+
+[node name="ShotRamp" type="Marker3D" parent="."]
+position = Vector3(0, 1.62, -9)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(3, 4.5, -30)
+note = "up the ramped passage to the hall"
+
+[node name="ShotHall" type="Marker3D" parent="."]
+position = Vector3(2, 5.62, -33)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(2, 4, -48)
+note = "hall: fissure across the floor, pillar, sharp block, shelf ramp"
+
+[node name="ShotFissure" type="Marker3D" parent="."]
+position = Vector3(-4, 5.62, -43)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(10, -1, -47)
+note = "down into the fissure: fades to black"
+
+[node name="ShotShelf" type="Marker3D" parent="."]
+position = Vector3(-6, 8.62, -49)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(6, 4, -36)
+note = "from the top of the shelf ramp back over the hall"
+
+[node name="ShotSlot" type="Marker3D" parent="."]
+position = Vector3(-12, 1.62, 4.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-24, 3, 2)
+note = "into the tall narrow slot"
+
+[node name="ShotSqueeze" type="Marker3D" parent="."]
+position = Vector3(-32, 1.62, -7)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-19, 1.2, -8.5)
+note = "into the low squeeze"
+
+[node name="WpSlot" type="Marker3D" parent="."]
+position = Vector3(-18, 0, 5)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 1
+
+[node name="WpSlotEnd" type="Marker3D" parent="."]
+position = Vector3(-30, 0, 2.8)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 2
+
+[node name="WpSideChamber" type="Marker3D" parent="."]
+position = Vector3(-38, 0, -1)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 3
+
+[node name="WpSqueeze" type="Marker3D" parent="."]
+position = Vector3(-24, 0, -8.7)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 4
+
+[node name="WpBackInA" type="Marker3D" parent="."]
+position = Vector3(-6, 0, -6)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 5
+
+[node name="WpRamp" type="Marker3D" parent="."]
+position = Vector3(1.5, 2, -20)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 6
+
+[node name="WpHall" type="Marker3D" parent="."]
+position = Vector3(-1, 4, -38)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 7
+
+[node name="WpShelfTop" type="Marker3D" parent="."]
+position = Vector3(-7.5, 7, -48.5)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 8
+
+[node name="CaveEnv" type="Area3D" parent="."]
+position = Vector3(-10, 4, -20)
+script = ExtResource("envzone")
+overrides = {"ssao_enabled": false, "volumetric_fog_enabled": false, "fog_enabled": true, "fog_mode": 0, "fog_density": 0.012, "fog_light_color": Color(0.2, 0.24, 0.3, 1), "fog_light_energy": 1.0, "fog_sky_affect": 0.0}
+
+[node name="Shape" type="CollisionShape3D" parent="CaveEnv"]
+shape = SubResource("cavebox")

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/shelf_run.gd" id="shelf"]
+
+[sub_resource type="StandardMaterial3D" id="white_steel_flat"]
+albedo_color = Color(0.86, 0.87, 0.86, 1)
+roughness = 0.6
+
+[node name="BookshelfBayWhite" type="Node3D"]
+script = ExtResource("shelf")
+length = 0.95
+divider_thickness = 0.025
+frame_material = SubResource("white_steel_flat")
+side_edge_material = SubResource("white_steel_flat")

@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/ladder.gd" id="ladder"]
+[ext_resource type="Material" path="res://assets/shared/materials/white_steel.tres" id="steel"]
+
+[node name="Ladder" type="Node3D"]
+script = ExtResource("ladder")
+height = 2.4
+material = ExtResource("steel")

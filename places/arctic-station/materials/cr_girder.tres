@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3]
+
+; Crossing: the guideway's painted steel: mid grey, so the structure reads as a dark line in the
+; white-out (white steel vanished at 15 m in the storm). World triplanar like white_steel.tres.
+[ext_resource type="Texture2D" path="res://assets/library/textures/Metal032/Metal032_2K-JPG_Roughness.jpg" id="rough"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Metal032/Metal032_2K-JPG_NormalGL.jpg" id="normal"]
+
+[resource]
+albedo_color = Color(0.44, 0.46, 0.48, 1)
+roughness = 0.85
+roughness_texture = ExtResource("rough")
+roughness_texture_channel = 0
+normal_enabled = true
+normal_scale = 0.3
+normal_texture = ExtResource("normal")
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_triplanar_sharpness = 4.0
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+texture_filter = 5

@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Observatory: dark graphite steel for the glass floor's curbs and mullions, so the snow below is the bright thing.
+
+[resource]
+resource_name = "obs_frame_dark"
+albedo_color = Color(0.17, 0.18, 0.19, 1)
+metallic = 0.35
+roughness = 0.5

@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Far room v4: window and door-glazing frames, warm dark grey powder-coated steel.
+[resource]
+albedo_color = Color(0.2, 0.2, 0.195, 1)
+roughness = 0.45

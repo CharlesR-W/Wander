@@ -1,0 +1,266 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://core/kit/walkway.gd" id="walkway"]
+[ext_resource type="Script" path="res://core/kit/steel_stairs.gd" id="sstairs"]
+[ext_resource type="Script" path="res://core/kit/curved_stairs.gd" id="cstairs"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/ladder.tscn" id="ladder"]
+[ext_resource type="Environment" path="res://places/kit-steel/look.tres" id="look"]
+[ext_resource type="Material" path="res://assets/shared/materials/white_steel.tres" id="steel"]
+[ext_resource type="Material" path="res://assets/shared/materials/steel_grating.tres" id="grating"]
+[ext_resource type="Material" path="res://assets/library/textures/Concrete049/Concrete049.tres" id="floor"]
+[ext_resource type="Material" path="res://assets/shared/materials/birch_tread.tres" id="birch"]
+[ext_resource type="Material" path="res://assets/library/textures/plastered_wall/plastered_wall.tres" id="wall"]
+
+[node name="KitSteel" type="Node3D"]
+script = ExtResource("place")
+title = "Kit: structural steel"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("look")
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(0, 0, 7.5)
+script = ExtResource("marker")
+kind = "spawn"
+
+[node name="Hall" type="Node3D" parent="."]
+script = ExtResource("room")
+size = Vector3(24, 7, 18)
+thickness = 0.3
+floor_material = ExtResource("floor")
+wall_material = ExtResource("wall")
+ceiling_material = ExtResource("wall")
+
+[node name="Gallery" type="Node3D" parent="."]
+position = Vector3(-11.9, 3.2, -8.1)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("walkway")
+length = 23.8
+width = 1.8
+deck_material = ExtResource("birch")
+panel_length = 2.4
+steel_material = ExtResource("steel")
+rail_left = false
+gaps = [{"side": "r", "at": 17.9, "w": 1.1}, {"side": "r", "at": 8.95, "w": 1.4}]
+legs = "r"
+leg_height = 3.2
+leg_skip = PackedVector2Array(4.0, 9.8)
+brackets = "l"
+balusters = true
+
+[node name="StairA" type="Node3D" parent="."]
+position = Vector3(6, 0, -2.52)
+script = ExtResource("sstairs")
+rise = 3.2
+run = 4.68
+width = 1.0
+tread_material = ExtResource("grating")
+steel_material = ExtResource("steel")
+
+[node name="UStair" type="Node3D" parent="."]
+position = Vector3(-5, 0, -7.2)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("cstairs")
+rise = 3.2
+inner_radius = 1.4
+width = 1.3
+sweep = 180.0
+tread_material = ExtResource("birch")
+balusters = true
+steel_material = ExtResource("steel")
+
+[node name="Catwalk" type="Node3D" parent="."]
+position = Vector3(2, 2.4, 4)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("walkway")
+length = 9.0
+width = 1.0
+deck_material = ExtResource("grating")
+steel_material = ExtResource("steel")
+rail_end = true
+gaps = [{"side": "r", "at": 7.5, "w": 0.7}]
+legs = "lr"
+leg_height = 2.4
+
+[node name="CatwalkStair" type="Node3D" parent="."]
+position = Vector3(-1.64, 0, 4)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("sstairs")
+rise = 2.4
+run = 3.64
+width = 1.0
+tread_material = ExtResource("grating")
+steel_material = ExtResource("steel")
+
+[node name="Ladder" parent="." instance=ExtResource("ladder")]
+position = Vector3(9.5, 0, 4.68)
+
+[node name="LightNW" type="Node3D" parent="."]
+position = Vector3(-6, 7, -3)
+script = ExtResource("fixture")
+color = Color(1, 0.98, 0.95, 1)
+energy = 6.0
+light_range = 12.0
+
+[node name="LightNE" type="Node3D" parent="."]
+position = Vector3(6, 7, -3)
+script = ExtResource("fixture")
+color = Color(1, 0.98, 0.95, 1)
+energy = 6.0
+light_range = 12.0
+
+[node name="LightSW" type="Node3D" parent="."]
+position = Vector3(-6, 7, 4.5)
+script = ExtResource("fixture")
+color = Color(1, 0.98, 0.95, 1)
+energy = 6.0
+light_range = 12.0
+
+[node name="LightSE" type="Node3D" parent="."]
+position = Vector3(6, 7, 4.5)
+script = ExtResource("fixture")
+color = Color(1, 0.98, 0.95, 1)
+energy = 6.0
+light_range = 12.0
+
+[node name="ShotHall" type="Marker3D" parent="."]
+position = Vector3(10.5, 1.62, 8.3)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-4, 2.6, -6)
+note = "overview: gallery, both stairs, catwalk"
+
+[node name="ShotStair" type="Marker3D" parent="."]
+position = Vector3(3.6, 1.62, 1.8)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(6, 2, -5)
+note = "straight open-riser stair up to the gallery"
+
+[node name="ShotUFront" type="Marker3D" parent="."]
+position = Vector3(-5, 1.62, 2.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-5, 2.0, -7)
+note = "U stair from the hall"
+
+[node name="ShotUTop" type="Marker3D" parent="."]
+position = Vector3(-2.95, 4.82, -8.3)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-5.5, 1.5, -4.5)
+note = "top of the U, looking down it"
+
+[node name="ShotGallery" type="Marker3D" parent="."]
+position = Vector3(-10.8, 4.82, -8.1)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(10, 4.3, -7.4)
+note = "walking along the gallery"
+
+[node name="ShotUnderCatwalk" type="Marker3D" parent="."]
+position = Vector3(4.2, 1.62, 6.8)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(7.5, 2.3, 2.5)
+note = "eye level, walking under the catwalk"
+
+[node name="ShotCatwalk" type="Marker3D" parent="."]
+position = Vector3(2.6, 4.02, 4)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(11, 3.3, 4)
+note = "on the catwalk"
+
+[node name="ShotRailClose" type="Marker3D" parent="."]
+position = Vector3(5, 4.02, 3.85)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(6.2, 2.7, 4.5)
+note = "close-up of railing and grating"
+
+[node name="ShotLadder" type="Marker3D" parent="."]
+position = Vector3(8.6, 1.62, 7.2)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(9.5, 2.0, 4.6)
+note = "ladder up to the catwalk"
+
+[node name="Wp01StairFoot" type="Marker3D" parent="."]
+position = Vector3(6, 0, -1.6)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="Wp015StairMid" type="Marker3D" parent="."]
+position = Vector3(6, 1.6, -4.9)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="Wp02StairTop" type="Marker3D" parent="."]
+position = Vector3(6, 3.2, -8.1)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="Wp03GalleryEast" type="Marker3D" parent="."]
+position = Vector3(11, 3.2, -8.1)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="Wp04GalleryWest" type="Marker3D" parent="."]
+position = Vector3(-10.5, 3.2, -8.1)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="Wp05UTop" type="Marker3D" parent="."]
+position = Vector3(-2.95, 3.2, -7.8)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="Wp06UMid" type="Marker3D" parent="."]
+position = Vector3(-5, 1.7, -5.15)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="Wp07UBottom" type="Marker3D" parent="."]
+position = Vector3(-7, 0, -8.2)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="Wp08UTopAgain" type="Marker3D" parent="."]
+position = Vector3(-2.95, 3.2, -8.1)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="Wp09UnderGallery" type="Marker3D" parent="."]
+position = Vector3(0, 0, -8.2)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="Wp10UnderCatwalk" type="Marker3D" parent="."]
+position = Vector3(6.5, 0, 4)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="Wp11CatStairFoot" type="Marker3D" parent="."]
+position = Vector3(-2.3, 0, 4)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="Wp12CatwalkMid" type="Marker3D" parent="."]
+position = Vector3(6.5, 2.4, 4)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="Wp13CatwalkEnd" type="Marker3D" parent="."]
+position = Vector3(10.6, 2.4, 4)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="Wp14Down" type="Marker3D" parent="."]
+position = Vector3(-2.5, 0, 6)
+script = ExtResource("marker")
+kind = "waypoint"

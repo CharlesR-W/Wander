@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://places/arctic-station/art/l1_glass_snow.png" id="albedo"]
+
+; L-1 lantern: snow lying on the roof glass (a drift along the eave, art/l1_glass_snow.png), unshaded and two-sided; dimmed with the weather by l1_skylight.gd `panes`.
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.5
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.86, 0.88, 0.92, 1)
+albedo_texture = ExtResource("albedo")
+uv1_scale = Vector3(1, -1, 1)
+uv1_offset = Vector3(0, 1, 0)

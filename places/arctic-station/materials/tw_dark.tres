@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3]
+; Tower: dark charcoal plastic / powder coat (radio case, monitor bezels, chair).
+[resource]
+albedo_color = Color(0.11, 0.115, 0.12, 1)
+roughness = 0.55

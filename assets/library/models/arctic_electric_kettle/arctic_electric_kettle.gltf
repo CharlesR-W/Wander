@@ -1,0 +1,331 @@
+{
+  "accessors": [
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 1916,
+      "max": [
+        5.274621963500977,
+        16.59196662902832,
+        5.272731304168701
+      ],
+      "min": [
+        -5.274621963500977,
+        -0.5004048347473145,
+        -10.318721771240234
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 22992,
+      "componentType": 5126,
+      "count": 1916,
+      "max": [
+        0.9996379017829895,
+        1.0,
+        0.9999995827674866
+      ],
+      "min": [
+        -0.9998517036437988,
+        -1.0,
+        -0.9978151321411133
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "componentType": 5126,
+      "count": 1916,
+      "max": [
+        1.5929903984069824,
+        1.0
+      ],
+      "min": [
+        -0.031175673007965088,
+        0.0
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "componentType": 5125,
+      "count": 3771,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 45984,
+      "componentType": 5126,
+      "count": 903,
+      "max": [
+        5.215404987335205,
+        15.151525497436523,
+        5.21806526184082
+      ],
+      "min": [
+        -5.215404987335205,
+        2.3885858058929443,
+        -5.268757343292236
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 56820,
+      "componentType": 5126,
+      "count": 903,
+      "max": [
+        0.9979124069213867,
+        0.9498419761657715,
+        0.9996435046195984
+      ],
+      "min": [
+        -0.9979168176651001,
+        -0.17606189846992493,
+        -0.9796872735023499
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 15328,
+      "componentType": 5126,
+      "count": 903,
+      "max": [
+        0.9483266472816467,
+        0.9155614376068115
+      ],
+      "min": [
+        0.03895449638366699,
+        7.867813110351563e-06
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 15084,
+      "componentType": 5125,
+      "count": 1692,
+      "type": "SCALAR"
+    }
+  ],
+  "asset": {
+    "extras": {
+      "author": "Andrew.Mischenko (https://sketchfab.com/Andrew.Mischenko)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/electric-kettle-d3258646c9884e66a77aab21049af932",
+      "title": "Electric Kettle"
+    },
+    "generator": "Sketchfab-16.75.0",
+    "version": "2.0"
+  },
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteLength": 21852,
+      "name": "floatBufferViews",
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteLength": 22552,
+      "byteOffset": 21852,
+      "byteStride": 8,
+      "name": "floatBufferViews",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 67656,
+      "byteOffset": 44404,
+      "byteStride": 12,
+      "name": "floatBufferViews",
+      "target": 34962
+    }
+  ],
+  "buffers": [
+    {
+      "byteLength": 112060,
+      "uri": "scene.bin"
+    }
+  ],
+  "extensionsRequired": [
+    "KHR_materials_pbrSpecularGlossiness"
+  ],
+  "extensionsUsed": [
+    "KHR_materials_pbrSpecularGlossiness"
+  ],
+  "materials": [
+    {
+      "doubleSided": true,
+      "extensions": {
+        "KHR_materials_pbrSpecularGlossiness": {
+          "diffuseFactor": [
+            0.012987,
+            0.012987,
+            0.012987,
+            1.0
+          ],
+          "glossinessFactor": 0.011011389867840749,
+          "specularFactor": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "name": "kettle_material"
+    },
+    {
+      "doubleSided": true,
+      "extensions": {
+        "KHR_materials_pbrSpecularGlossiness": {
+          "diffuseFactor": [
+            0.09976637908770641,
+            0.0941603949812815,
+            0.0941603949812815,
+            1.0
+          ],
+          "glossinessFactor": 0.885861280487805,
+          "specularFactor": [
+            0.3248856707317074,
+            0.3248856707317074,
+            0.3248856707317074
+          ]
+        }
+      },
+      "name": "metal_material"
+    }
+  ],
+  "meshes": [
+    {
+      "name": "electric_kettle_kettle_material_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 1,
+            "POSITION": 0,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "material": 0,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "electric_kettle_metal_material_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 5,
+            "POSITION": 4,
+            "TEXCOORD_0": 6
+          },
+          "indices": 7,
+          "material": 1,
+          "mode": 4
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "children": [
+        1
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        3.828568672208042e-16,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        3.828568672208042e-16,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "name": "Sketchfab_model"
+    },
+    {
+      "children": [
+        2
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "name": "49ac0b4d35ff48e1a8aca4e50844b1c5.fbx"
+    },
+    {
+      "children": [
+        3
+      ],
+      "name": "RootNode"
+    },
+    {
+      "children": [
+        4,
+        5
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.201772928237915,
+        0.0,
+        1.0
+      ],
+      "name": "electric_kettle"
+    },
+    {
+      "mesh": 0,
+      "name": "electric_kettle_kettle_material_0"
+    },
+    {
+      "mesh": 1,
+      "name": "electric_kettle_metal_material_0"
+    }
+  ],
+  "scene": 0,
+  "scenes": [
+    {
+      "name": "Sketchfab_Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ]
+}

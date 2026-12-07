@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/ice_formation.gd" id="1"]
+[ext_resource type="Material" path="res://assets/shared/materials/ice_white.tres" id="2"]
+
+[node name="TerraceA" type="Node3D"]
+script = ExtResource("1")
+kind = "terrace"
+seed = 3
+radius = 5.0
+stretch = Vector2(1.3, 1.0)
+levels = 3
+step_height = 0.9
+material = ExtResource("2")

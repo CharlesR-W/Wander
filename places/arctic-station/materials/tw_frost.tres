@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+
+; Tower lookout copy of lib_frost.tres (lighter). Library back aisle: frost on the lower panes (lib_frost.png, procedural ImageMagick noise: speckled crystals
+; thickening toward the bottom edge, alpha). One per QuadMesh (UV.y = 0 at the top), against the glass.
+[ext_resource type="Texture2D" path="res://places/arctic-station/materials/lib_frost.png" id="tex"]
+
+[resource]
+transparency = 1
+cull_mode = 0
+albedo_texture = ExtResource("tex")
+albedo_color = Color(0.9, 0.94, 1, 0.3)
+roughness = 0.55
+texture_filter = 5

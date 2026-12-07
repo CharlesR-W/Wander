@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Far room v3: flat painted ceiling, a touch grey.
+[resource]
+albedo_color = Color(0.76, 0.765, 0.76, 1)
+roughness = 0.9
+metallic = 0.0

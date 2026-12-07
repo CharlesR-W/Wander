@@ -1,0 +1,3614 @@
+{
+ "ObsShotArrive": {
+  "groups": {
+   "Alcove": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "AlcoveBench": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "AlcoveIceLamp": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "AlcoveIndoors": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "AlcoveLight": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "AlcoveVent": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "AlcoveVentGrille": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "BayBook": {
+    "draws": 6,
+    "n": 2,
+    "prims": 320,
+    "shadow_draws": 0
+   },
+   "BayChair": {
+    "draws": 0,
+    "n": 2,
+    "prims": 2412,
+    "shadow_draws": 0
+   },
+   "BayDesk": {
+    "draws": 0,
+    "n": 2,
+    "prims": 1848,
+    "shadow_draws": 0
+   },
+   "BayLamp": {
+    "draws": 2,
+    "n": 2,
+    "prims": 5796,
+    "shadow_draws": 0
+   },
+   "BayLampLight": {
+    "draws": 4,
+    "n": 2,
+    "prims": 9984,
+    "shadow_draws": 0
+   },
+   "BeaconCrown": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "BeaconEast": {
+    "draws": 2,
+    "n": 1,
+    "prims": 170,
+    "shadow_draws": 0
+   },
+   "BeaconWest": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "CallBoxA": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Catalogue": {
+    "draws": 2,
+    "n": 1,
+    "prims": 652,
+    "shadow_draws": 0
+   },
+   "CollarFooting": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Column": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ColumnCap": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Columns": {
+    "draws": 1,
+    "n": 1,
+    "prims": 1280,
+    "shadow_draws": 0
+   },
+   "DeckFrame": {
+    "draws": 1,
+    "n": 1,
+    "prims": 2662,
+    "shadow_draws": 0
+   },
+   "DeckGlass": {
+    "draws": 1,
+    "n": 1,
+    "prims": 436,
+    "shadow_draws": 0
+   },
+   "DomeFrame": {
+    "draws": 1,
+    "n": 1,
+    "prims": 27800,
+    "shadow_draws": 0
+   },
+   "DomeGlass": {
+    "draws": 1,
+    "n": 1,
+    "prims": 14076,
+    "shadow_draws": 0
+   },
+   "DomeIndoors": {
+    "draws": 0,
+    "n": 16,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "DomeTicks": {
+    "draws": 0,
+    "n": 2,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "DomeTone": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "DomeWind": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "DoorFrame": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "DoorLamp": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Drum": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "DrumIndoors": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "DrumLight": {
+    "draws": 0,
+    "n": 2,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "EastChairA": {
+    "draws": 0,
+    "n": 1,
+    "prims": 1712,
+    "shadow_draws": 0
+   },
+   "EastChairB": {
+    "draws": 0,
+    "n": 1,
+    "prims": 1712,
+    "shadow_draws": 0
+   },
+   "FaceStack": {
+    "draws": 4,
+    "n": 4,
+    "prims": 432,
+    "shadow_draws": 0
+   },
+   "Forecourt": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Furniture": {
+    "draws": 1,
+    "n": 1,
+    "prims": 140,
+    "shadow_draws": 0
+   },
+   "GlassSkirt": {
+    "draws": 2,
+    "n": 2,
+    "prims": 976,
+    "shadow_draws": 0
+   },
+   "HatchRail": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "HatchRing": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "HelixH": {
+    "draws": 0,
+    "n": 3,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "HelixRail": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "HelixWalk": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "IceFace": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "IcePane": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Kitchen": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Ledge": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Lobby": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LobbyBench": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LobbyCeiling": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LobbyDown": {
+    "draws": 0,
+    "n": 2,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LobbyIndoors": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LobbyLight": {
+    "draws": 0,
+    "n": 2,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LobbySwitch": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LobbyTone": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LoungeChair": {
+    "draws": 0,
+    "n": 2,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LoungeLamp": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LoungeLampLight": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "MazeFrame": {
+    "draws": 1,
+    "n": 1,
+    "prims": 1340,
+    "shadow_draws": 0
+   },
+   "NookChair": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsLandingA": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotAlcove": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotAlongFace": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotArrive": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotDesk": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotDoor": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotDrumUp": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotEmerge": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotFromNorth": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotFromTerrace": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotGlassClearing": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotGlassFloor": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotKitchen": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotLobby": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotLounge": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotMazeAxis": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotMazeBack": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotMazeRow": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotOutside": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotPorch": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotRim": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotStairUp": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotTerrace": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotTerraceDown": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotTerraceDownN": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotTerraceSeats": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotToCar": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotTunnelNorth": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotTunnelSouth": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotUnderDeck": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsWp": {
+    "draws": 0,
+    "n": 27,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Parapet": {
+    "draws": 4,
+    "n": 1,
+    "prims": 676,
+    "shadow_draws": 0
+   },
+   "Pendant": {
+    "draws": 6,
+    "n": 6,
+    "prims": 24960,
+    "shadow_draws": 0
+   },
+   "PendantShade": {
+    "draws": 5,
+    "n": 6,
+    "prims": 240,
+    "shadow_draws": 0
+   },
+   "Plant": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Plinth": {
+    "draws": 1,
+    "n": 1,
+    "prims": 1072,
+    "shadow_draws": 0
+   },
+   "Porch": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "PorchDoor": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "PorchFloor": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "PorchFooting": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "PorchGasket": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "PorchGlass": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "PorchIndoors": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ReadBook": {
+    "draws": 6,
+    "n": 2,
+    "prims": 196,
+    "shadow_draws": 0
+   },
+   "ReadChairN": {
+    "draws": 0,
+    "n": 3,
+    "prims": 3618,
+    "shadow_draws": 0
+   },
+   "ReadChairS": {
+    "draws": 0,
+    "n": 3,
+    "prims": 3618,
+    "shadow_draws": 0
+   },
+   "ReadTable": {
+    "draws": 0,
+    "n": 2,
+    "prims": 1848,
+    "shadow_draws": 0
+   },
+   "Ridge": {
+    "draws": 10,
+    "n": 11,
+    "prims": 7946,
+    "shadow_draws": 0
+   },
+   "RimBench": {
+    "draws": 2,
+    "n": 1,
+    "prims": 1782,
+    "shadow_draws": 0
+   },
+   "RoomRug": {
+    "draws": 1,
+    "n": 1,
+    "prims": 12,
+    "shadow_draws": 0
+   },
+   "Rug": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "SkirtPosts": {
+    "draws": 1,
+    "n": 1,
+    "prims": 516,
+    "shadow_draws": 0
+   },
+   "SnowApron": {
+    "draws": 2,
+    "n": 1,
+    "prims": 528,
+    "shadow_draws": 0
+   },
+   "SouthBook": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "SouthChair": {
+    "draws": 0,
+    "n": 3,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "SouthTable": {
+    "draws": 0,
+    "n": 2,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Stack": {
+    "draws": 189,
+    "n": 23,
+    "prims": 21496,
+    "shadow_draws": 0
+   },
+   "StairCap": {
+    "draws": 2,
+    "n": 2,
+    "prims": 24,
+    "shadow_draws": 0
+   },
+   "StairCapTop": {
+    "draws": 2,
+    "n": 2,
+    "prims": 24,
+    "shadow_draws": 0
+   },
+   "StairNookChair": {
+    "draws": 1,
+    "n": 1,
+    "prims": 1928,
+    "shadow_draws": 0
+   },
+   "StairRail": {
+    "draws": 2,
+    "n": 2,
+    "prims": 408,
+    "shadow_draws": 0
+   },
+   "TableBook": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Tail": {
+    "draws": 17,
+    "n": 20,
+    "prims": 5304,
+    "shadow_draws": 0
+   },
+   "Terrace": {
+    "draws": 2,
+    "n": 1,
+    "prims": 312,
+    "shadow_draws": 0
+   },
+   "TerraceChairA": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TerraceChairB": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TerraceLamp": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TerraceLampLight": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TerraceStair": {
+    "draws": 1,
+    "n": 1,
+    "prims": 124,
+    "shadow_draws": 0
+   },
+   "TopLanding": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Tunnel": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TunnelFelt": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TunnelFloor": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TunnelFrames": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TunnelIndoors": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TunnelLight": {
+    "draws": 0,
+    "n": 12,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TunnelServices": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TunnelSwitchN": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TunnelSwitchS": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TunnelTone": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "UnderBank": {
+    "draws": 15,
+    "n": 26,
+    "prims": 10370,
+    "shadow_draws": 0
+   },
+   "UnderGlow": {
+    "draws": 0,
+    "n": 6,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "UnderSnow": {
+    "draws": 1,
+    "n": 1,
+    "prims": 708,
+    "shadow_draws": 0
+   },
+   "UnderStrip": {
+    "draws": 2,
+    "n": 2,
+    "prims": 968,
+    "shadow_draws": 0
+   },
+   "UndergroundLayer": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Whiteboard": {
+    "draws": 6,
+    "n": 1,
+    "prims": 3146,
+    "shadow_draws": 0
+   },
+   "WindowSeat": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   }
+  },
+  "total": [
+   324,
+   292194,
+   0
+  ]
+ },
+ "ObsShotMazeAxis": {
+  "groups": {
+   "Alcove": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "AlcoveBench": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "AlcoveIceLamp": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "AlcoveIndoors": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "AlcoveLight": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "AlcoveVent": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "AlcoveVentGrille": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "BayBook": {
+    "draws": 3,
+    "n": 2,
+    "prims": 160,
+    "shadow_draws": 0
+   },
+   "BayChair": {
+    "draws": 0,
+    "n": 2,
+    "prims": 1206,
+    "shadow_draws": 0
+   },
+   "BayDesk": {
+    "draws": 0,
+    "n": 2,
+    "prims": 924,
+    "shadow_draws": 0
+   },
+   "BayLamp": {
+    "draws": 2,
+    "n": 2,
+    "prims": 2898,
+    "shadow_draws": 0
+   },
+   "BayLampLight": {
+    "draws": 2,
+    "n": 2,
+    "prims": 4992,
+    "shadow_draws": 0
+   },
+   "BeaconCrown": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "BeaconEast": {
+    "draws": 2,
+    "n": 1,
+    "prims": 170,
+    "shadow_draws": 0
+   },
+   "BeaconWest": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "CallBoxA": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Catalogue": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "CollarFooting": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Column": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ColumnCap": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Columns": {
+    "draws": 1,
+    "n": 1,
+    "prims": 1280,
+    "shadow_draws": 0
+   },
+   "DeckFrame": {
+    "draws": 1,
+    "n": 1,
+    "prims": 2662,
+    "shadow_draws": 0
+   },
+   "DeckGlass": {
+    "draws": 1,
+    "n": 1,
+    "prims": 436,
+    "shadow_draws": 0
+   },
+   "DomeFrame": {
+    "draws": 1,
+    "n": 1,
+    "prims": 27800,
+    "shadow_draws": 0
+   },
+   "DomeGlass": {
+    "draws": 1,
+    "n": 1,
+    "prims": 14076,
+    "shadow_draws": 0
+   },
+   "DomeIndoors": {
+    "draws": 0,
+    "n": 16,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "DomeTicks": {
+    "draws": 0,
+    "n": 2,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "DomeTone": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "DomeWind": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "DoorFrame": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "DoorLamp": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Drum": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "DrumIndoors": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "DrumLight": {
+    "draws": 0,
+    "n": 2,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "EastChairA": {
+    "draws": 0,
+    "n": 1,
+    "prims": 1712,
+    "shadow_draws": 0
+   },
+   "EastChairB": {
+    "draws": 0,
+    "n": 1,
+    "prims": 1712,
+    "shadow_draws": 0
+   },
+   "FaceStack": {
+    "draws": 0,
+    "n": 4,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Forecourt": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Furniture": {
+    "draws": 1,
+    "n": 1,
+    "prims": 140,
+    "shadow_draws": 0
+   },
+   "GlassSkirt": {
+    "draws": 2,
+    "n": 2,
+    "prims": 976,
+    "shadow_draws": 0
+   },
+   "HatchRail": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "HatchRing": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "HelixH": {
+    "draws": 0,
+    "n": 3,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "HelixRail": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "HelixWalk": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "IceFace": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "IcePane": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Kitchen": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Ledge": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Lobby": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LobbyBench": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LobbyCeiling": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LobbyDown": {
+    "draws": 0,
+    "n": 2,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LobbyIndoors": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LobbyLight": {
+    "draws": 0,
+    "n": 2,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LobbySwitch": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LobbyTone": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LoungeChair": {
+    "draws": 0,
+    "n": 2,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LoungeLamp": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LoungeLampLight": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "MazeFrame": {
+    "draws": 1,
+    "n": 1,
+    "prims": 1340,
+    "shadow_draws": 0
+   },
+   "NookChair": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsLandingA": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotAlcove": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotAlongFace": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotArrive": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotDesk": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotDoor": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotDrumUp": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotEmerge": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotFromNorth": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotFromTerrace": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotGlassClearing": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotGlassFloor": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotKitchen": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotLobby": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotLounge": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotMazeAxis": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotMazeBack": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotMazeRow": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotOutside": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotPorch": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotRim": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotStairUp": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotTerrace": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotTerraceDown": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotTerraceDownN": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotTerraceSeats": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotToCar": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotTunnelNorth": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotTunnelSouth": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotUnderDeck": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsWp": {
+    "draws": 0,
+    "n": 27,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Parapet": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Pendant": {
+    "draws": 3,
+    "n": 6,
+    "prims": 14976,
+    "shadow_draws": 0
+   },
+   "PendantShade": {
+    "draws": 3,
+    "n": 6,
+    "prims": 144,
+    "shadow_draws": 0
+   },
+   "Plant": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Plinth": {
+    "draws": 1,
+    "n": 1,
+    "prims": 1072,
+    "shadow_draws": 0
+   },
+   "Porch": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "PorchDoor": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "PorchFloor": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "PorchFooting": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "PorchGasket": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "PorchGlass": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "PorchIndoors": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ReadBook": {
+    "draws": 3,
+    "n": 2,
+    "prims": 36,
+    "shadow_draws": 0
+   },
+   "ReadChairN": {
+    "draws": 0,
+    "n": 3,
+    "prims": 3618,
+    "shadow_draws": 0
+   },
+   "ReadChairS": {
+    "draws": 0,
+    "n": 3,
+    "prims": 1206,
+    "shadow_draws": 0
+   },
+   "ReadTable": {
+    "draws": 0,
+    "n": 2,
+    "prims": 1848,
+    "shadow_draws": 0
+   },
+   "Ridge": {
+    "draws": 7,
+    "n": 11,
+    "prims": 4952,
+    "shadow_draws": 0
+   },
+   "RimBench": {
+    "draws": 2,
+    "n": 1,
+    "prims": 1782,
+    "shadow_draws": 0
+   },
+   "RoomRug": {
+    "draws": 1,
+    "n": 1,
+    "prims": 12,
+    "shadow_draws": 0
+   },
+   "Rug": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "SkirtPosts": {
+    "draws": 1,
+    "n": 1,
+    "prims": 516,
+    "shadow_draws": 0
+   },
+   "SnowApron": {
+    "draws": 2,
+    "n": 1,
+    "prims": 528,
+    "shadow_draws": 0
+   },
+   "SouthBook": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "SouthChair": {
+    "draws": 0,
+    "n": 3,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "SouthTable": {
+    "draws": 0,
+    "n": 2,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Stack": {
+    "draws": 128,
+    "n": 23,
+    "prims": 28150,
+    "shadow_draws": 0
+   },
+   "StairCap": {
+    "draws": 0,
+    "n": 2,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "StairCapTop": {
+    "draws": 0,
+    "n": 2,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "StairNookChair": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "StairRail": {
+    "draws": 0,
+    "n": 2,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TableBook": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Tail": {
+    "draws": 7,
+    "n": 20,
+    "prims": 2184,
+    "shadow_draws": 0
+   },
+   "Terrace": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TerraceChairA": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TerraceChairB": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TerraceLamp": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TerraceLampLight": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TerraceStair": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TopLanding": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Tunnel": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TunnelFelt": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TunnelFloor": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TunnelFrames": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TunnelIndoors": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TunnelLight": {
+    "draws": 0,
+    "n": 12,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TunnelServices": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TunnelSwitchN": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TunnelSwitchS": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TunnelTone": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "UnderBank": {
+    "draws": 11,
+    "n": 26,
+    "prims": 7726,
+    "shadow_draws": 0
+   },
+   "UnderGlow": {
+    "draws": 0,
+    "n": 6,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "UnderSnow": {
+    "draws": 1,
+    "n": 1,
+    "prims": 708,
+    "shadow_draws": 0
+   },
+   "UnderStrip": {
+    "draws": 2,
+    "n": 2,
+    "prims": 968,
+    "shadow_draws": 0
+   },
+   "UndergroundLayer": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Whiteboard": {
+    "draws": 6,
+    "n": 1,
+    "prims": 3146,
+    "shadow_draws": 0
+   },
+   "WindowSeat": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   }
+  },
+  "total": [
+   212,
+   262678,
+   0
+  ]
+ },
+ "ObsShotTerrace": {
+  "groups": {
+   "Alcove": {
+    "draws": 4,
+    "n": 1,
+    "prims": 240,
+    "shadow_draws": 0
+   },
+   "AlcoveBench": {
+    "draws": 2,
+    "n": 1,
+    "prims": 44,
+    "shadow_draws": 0
+   },
+   "AlcoveIceLamp": {
+    "draws": 2,
+    "n": 1,
+    "prims": 4992,
+    "shadow_draws": 0
+   },
+   "AlcoveIndoors": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "AlcoveLight": {
+    "draws": 2,
+    "n": 1,
+    "prims": 1600,
+    "shadow_draws": 0
+   },
+   "AlcoveVent": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "AlcoveVentGrille": {
+    "draws": 1,
+    "n": 1,
+    "prims": 12,
+    "shadow_draws": 0
+   },
+   "BayBook": {
+    "draws": 0,
+    "n": 2,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "BayChair": {
+    "draws": 0,
+    "n": 2,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "BayDesk": {
+    "draws": 0,
+    "n": 2,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "BayLamp": {
+    "draws": 0,
+    "n": 2,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "BayLampLight": {
+    "draws": 0,
+    "n": 2,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "BeaconCrown": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "BeaconEast": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "BeaconWest": {
+    "draws": 2,
+    "n": 1,
+    "prims": 170,
+    "shadow_draws": 0
+   },
+   "CallBoxA": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Catalogue": {
+    "draws": 2,
+    "n": 1,
+    "prims": 652,
+    "shadow_draws": 0
+   },
+   "CollarFooting": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Column": {
+    "draws": 1,
+    "n": 1,
+    "prims": 80,
+    "shadow_draws": 0
+   },
+   "ColumnCap": {
+    "draws": 1,
+    "n": 1,
+    "prims": 80,
+    "shadow_draws": 0
+   },
+   "Columns": {
+    "draws": 1,
+    "n": 1,
+    "prims": 1280,
+    "shadow_draws": 0
+   },
+   "DeckFrame": {
+    "draws": 1,
+    "n": 1,
+    "prims": 2662,
+    "shadow_draws": 0
+   },
+   "DeckGlass": {
+    "draws": 1,
+    "n": 1,
+    "prims": 436,
+    "shadow_draws": 0
+   },
+   "DomeFrame": {
+    "draws": 1,
+    "n": 1,
+    "prims": 27800,
+    "shadow_draws": 0
+   },
+   "DomeGlass": {
+    "draws": 1,
+    "n": 1,
+    "prims": 14076,
+    "shadow_draws": 0
+   },
+   "DomeIndoors": {
+    "draws": 0,
+    "n": 16,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "DomeTicks": {
+    "draws": 0,
+    "n": 2,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "DomeTone": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "DomeWind": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "DoorFrame": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "DoorLamp": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Drum": {
+    "draws": 1,
+    "n": 1,
+    "prims": 384,
+    "shadow_draws": 0
+   },
+   "DrumIndoors": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "DrumLight": {
+    "draws": 0,
+    "n": 2,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "EastChairA": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "EastChairB": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "FaceStack": {
+    "draws": 17,
+    "n": 4,
+    "prims": 3048,
+    "shadow_draws": 0
+   },
+   "Forecourt": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Furniture": {
+    "draws": 1,
+    "n": 1,
+    "prims": 140,
+    "shadow_draws": 0
+   },
+   "GlassSkirt": {
+    "draws": 2,
+    "n": 2,
+    "prims": 976,
+    "shadow_draws": 0
+   },
+   "HatchRail": {
+    "draws": 1,
+    "n": 1,
+    "prims": 2172,
+    "shadow_draws": 0
+   },
+   "HatchRing": {
+    "draws": 2,
+    "n": 1,
+    "prims": 384,
+    "shadow_draws": 0
+   },
+   "HelixH": {
+    "draws": 2,
+    "n": 3,
+    "prims": 8016,
+    "shadow_draws": 0
+   },
+   "HelixRail": {
+    "draws": 1,
+    "n": 1,
+    "prims": 5420,
+    "shadow_draws": 0
+   },
+   "HelixWalk": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "IceFace": {
+    "draws": 1,
+    "n": 1,
+    "prims": 12,
+    "shadow_draws": 0
+   },
+   "IcePane": {
+    "draws": 1,
+    "n": 1,
+    "prims": 12,
+    "shadow_draws": 0
+   },
+   "Kitchen": {
+    "draws": 17,
+    "n": 1,
+    "prims": 3222,
+    "shadow_draws": 0
+   },
+   "Ledge": {
+    "draws": 2,
+    "n": 1,
+    "prims": 214,
+    "shadow_draws": 0
+   },
+   "Lobby": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LobbyBench": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LobbyCeiling": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LobbyDown": {
+    "draws": 0,
+    "n": 2,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LobbyIndoors": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LobbyLight": {
+    "draws": 0,
+    "n": 2,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LobbySwitch": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LobbyTone": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LoungeChair": {
+    "draws": 0,
+    "n": 2,
+    "prims": 3424,
+    "shadow_draws": 0
+   },
+   "LoungeLamp": {
+    "draws": 0,
+    "n": 1,
+    "prims": 924,
+    "shadow_draws": 0
+   },
+   "LoungeLampLight": {
+    "draws": 1,
+    "n": 1,
+    "prims": 768,
+    "shadow_draws": 0
+   },
+   "MazeFrame": {
+    "draws": 1,
+    "n": 1,
+    "prims": 1340,
+    "shadow_draws": 0
+   },
+   "NookChair": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsLandingA": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotAlcove": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotAlongFace": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotArrive": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotDesk": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotDoor": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotDrumUp": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotEmerge": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotFromNorth": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotFromTerrace": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotGlassClearing": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotGlassFloor": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotKitchen": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotLobby": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotLounge": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotMazeAxis": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotMazeBack": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotMazeRow": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotOutside": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotPorch": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotRim": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotStairUp": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotTerrace": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotTerraceDown": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotTerraceDownN": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotTerraceSeats": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotToCar": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotTunnelNorth": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotTunnelSouth": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotUnderDeck": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsWp": {
+    "draws": 0,
+    "n": 27,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Parapet": {
+    "draws": 4,
+    "n": 1,
+    "prims": 676,
+    "shadow_draws": 0
+   },
+   "Pendant": {
+    "draws": 2,
+    "n": 6,
+    "prims": 4992,
+    "shadow_draws": 0
+   },
+   "PendantShade": {
+    "draws": 1,
+    "n": 6,
+    "prims": 48,
+    "shadow_draws": 0
+   },
+   "Plant": {
+    "draws": 3,
+    "n": 1,
+    "prims": 12734,
+    "shadow_draws": 0
+   },
+   "Plinth": {
+    "draws": 1,
+    "n": 1,
+    "prims": 1072,
+    "shadow_draws": 0
+   },
+   "Porch": {
+    "draws": 2,
+    "n": 1,
+    "prims": 324,
+    "shadow_draws": 0
+   },
+   "PorchDoor": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "PorchFloor": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "PorchFooting": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "PorchGasket": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "PorchGlass": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "PorchIndoors": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ReadBook": {
+    "draws": 0,
+    "n": 2,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ReadChairN": {
+    "draws": 0,
+    "n": 3,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ReadChairS": {
+    "draws": 0,
+    "n": 3,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ReadTable": {
+    "draws": 0,
+    "n": 2,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Ridge": {
+    "draws": 3,
+    "n": 11,
+    "prims": 2284,
+    "shadow_draws": 0
+   },
+   "RimBench": {
+    "draws": 2,
+    "n": 1,
+    "prims": 1782,
+    "shadow_draws": 0
+   },
+   "RoomRug": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Rug": {
+    "draws": 1,
+    "n": 1,
+    "prims": 12,
+    "shadow_draws": 0
+   },
+   "SkirtPosts": {
+    "draws": 1,
+    "n": 1,
+    "prims": 516,
+    "shadow_draws": 0
+   },
+   "SnowApron": {
+    "draws": 2,
+    "n": 1,
+    "prims": 528,
+    "shadow_draws": 0
+   },
+   "SouthBook": {
+    "draws": 3,
+    "n": 1,
+    "prims": 160,
+    "shadow_draws": 0
+   },
+   "SouthChair": {
+    "draws": 2,
+    "n": 3,
+    "prims": 2260,
+    "shadow_draws": 0
+   },
+   "SouthTable": {
+    "draws": 1,
+    "n": 2,
+    "prims": 1848,
+    "shadow_draws": 0
+   },
+   "Stack": {
+    "draws": 39,
+    "n": 23,
+    "prims": 2244,
+    "shadow_draws": 0
+   },
+   "StairCap": {
+    "draws": 2,
+    "n": 2,
+    "prims": 24,
+    "shadow_draws": 0
+   },
+   "StairCapTop": {
+    "draws": 2,
+    "n": 2,
+    "prims": 24,
+    "shadow_draws": 0
+   },
+   "StairNookChair": {
+    "draws": 0,
+    "n": 1,
+    "prims": 1712,
+    "shadow_draws": 0
+   },
+   "StairRail": {
+    "draws": 2,
+    "n": 2,
+    "prims": 408,
+    "shadow_draws": 0
+   },
+   "TableBook": {
+    "draws": 3,
+    "n": 1,
+    "prims": 36,
+    "shadow_draws": 0
+   },
+   "Tail": {
+    "draws": 6,
+    "n": 20,
+    "prims": 1872,
+    "shadow_draws": 0
+   },
+   "Terrace": {
+    "draws": 2,
+    "n": 1,
+    "prims": 312,
+    "shadow_draws": 0
+   },
+   "TerraceChairA": {
+    "draws": 0,
+    "n": 1,
+    "prims": 1928,
+    "shadow_draws": 0
+   },
+   "TerraceChairB": {
+    "draws": 0,
+    "n": 1,
+    "prims": 1928,
+    "shadow_draws": 0
+   },
+   "TerraceLamp": {
+    "draws": 0,
+    "n": 1,
+    "prims": 924,
+    "shadow_draws": 0
+   },
+   "TerraceLampLight": {
+    "draws": 1,
+    "n": 1,
+    "prims": 768,
+    "shadow_draws": 0
+   },
+   "TerraceStair": {
+    "draws": 1,
+    "n": 1,
+    "prims": 124,
+    "shadow_draws": 0
+   },
+   "TopLanding": {
+    "draws": 2,
+    "n": 1,
+    "prims": 40,
+    "shadow_draws": 0
+   },
+   "Tunnel": {
+    "draws": 3,
+    "n": 1,
+    "prims": 168,
+    "shadow_draws": 0
+   },
+   "TunnelFelt": {
+    "draws": 2,
+    "n": 1,
+    "prims": 108,
+    "shadow_draws": 0
+   },
+   "TunnelFloor": {
+    "draws": 1,
+    "n": 1,
+    "prims": 12,
+    "shadow_draws": 0
+   },
+   "TunnelFrames": {
+    "draws": 1,
+    "n": 1,
+    "prims": 1416,
+    "shadow_draws": 0
+   },
+   "TunnelIndoors": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TunnelLight": {
+    "draws": 11,
+    "n": 12,
+    "prims": 132,
+    "shadow_draws": 0
+   },
+   "TunnelServices": {
+    "draws": 1,
+    "n": 1,
+    "prims": 116,
+    "shadow_draws": 0
+   },
+   "TunnelSwitchN": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TunnelSwitchS": {
+    "draws": 6,
+    "n": 1,
+    "prims": 128,
+    "shadow_draws": 0
+   },
+   "TunnelTone": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "UnderBank": {
+    "draws": 10,
+    "n": 26,
+    "prims": 6640,
+    "shadow_draws": 0
+   },
+   "UnderGlow": {
+    "draws": 0,
+    "n": 6,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "UnderSnow": {
+    "draws": 1,
+    "n": 1,
+    "prims": 708,
+    "shadow_draws": 0
+   },
+   "UnderStrip": {
+    "draws": 2,
+    "n": 2,
+    "prims": 968,
+    "shadow_draws": 0
+   },
+   "UndergroundLayer": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Whiteboard": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "WindowSeat": {
+    "draws": 1,
+    "n": 1,
+    "prims": 104,
+    "shadow_draws": 0
+   }
+  },
+  "total": [
+   214,
+   263386,
+   0
+  ]
+ },
+ "ObsShotTerraceDown": {
+  "groups": {
+   "Alcove": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "AlcoveBench": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "AlcoveIceLamp": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "AlcoveIndoors": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "AlcoveLight": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "AlcoveVent": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "AlcoveVentGrille": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "BayBook": {
+    "draws": 10,
+    "n": 2,
+    "prims": 8740,
+    "shadow_draws": 0
+   },
+   "BayChair": {
+    "draws": 4,
+    "n": 2,
+    "prims": 10832,
+    "shadow_draws": 0
+   },
+   "BayDesk": {
+    "draws": 4,
+    "n": 2,
+    "prims": 10268,
+    "shadow_draws": 0
+   },
+   "BayLamp": {
+    "draws": 6,
+    "n": 2,
+    "prims": 14216,
+    "shadow_draws": 0
+   },
+   "BayLampLight": {
+    "draws": 8,
+    "n": 2,
+    "prims": 18404,
+    "shadow_draws": 0
+   },
+   "BeaconCrown": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "BeaconEast": {
+    "draws": 2,
+    "n": 1,
+    "prims": 170,
+    "shadow_draws": 0
+   },
+   "BeaconWest": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "CallBoxA": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Catalogue": {
+    "draws": 6,
+    "n": 1,
+    "prims": 9072,
+    "shadow_draws": 0
+   },
+   "CollarFooting": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Column": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ColumnCap": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Columns": {
+    "draws": 1,
+    "n": 1,
+    "prims": 1280,
+    "shadow_draws": 0
+   },
+   "DeckFrame": {
+    "draws": 1,
+    "n": 1,
+    "prims": 2662,
+    "shadow_draws": 0
+   },
+   "DeckGlass": {
+    "draws": 1,
+    "n": 1,
+    "prims": 436,
+    "shadow_draws": 0
+   },
+   "DomeFrame": {
+    "draws": 1,
+    "n": 1,
+    "prims": 27800,
+    "shadow_draws": 0
+   },
+   "DomeGlass": {
+    "draws": 1,
+    "n": 1,
+    "prims": 14076,
+    "shadow_draws": 0
+   },
+   "DomeIndoors": {
+    "draws": 4,
+    "n": 16,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "DomeTicks": {
+    "draws": 4,
+    "n": 2,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "DomeTone": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "DomeWind": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "DoorFrame": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "DoorLamp": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Drum": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "DrumIndoors": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "DrumLight": {
+    "draws": 0,
+    "n": 2,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "EastChairA": {
+    "draws": 4,
+    "n": 1,
+    "prims": 10132,
+    "shadow_draws": 0
+   },
+   "EastChairB": {
+    "draws": 4,
+    "n": 1,
+    "prims": 10132,
+    "shadow_draws": 0
+   },
+   "FaceStack": {
+    "draws": 14,
+    "n": 4,
+    "prims": 12842,
+    "shadow_draws": 0
+   },
+   "Forecourt": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Furniture": {
+    "draws": 1,
+    "n": 1,
+    "prims": 140,
+    "shadow_draws": 0
+   },
+   "GlassSkirt": {
+    "draws": 2,
+    "n": 2,
+    "prims": 976,
+    "shadow_draws": 0
+   },
+   "HatchRail": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "HatchRing": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "HelixH": {
+    "draws": 0,
+    "n": 3,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "HelixRail": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "HelixWalk": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "IceFace": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "IcePane": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Kitchen": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Ledge": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Lobby": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LobbyBench": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "LobbyCeiling": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "LobbyDown": {
+    "draws": 4,
+    "n": 2,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "LobbyIndoors": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "LobbyLight": {
+    "draws": 4,
+    "n": 2,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "LobbySwitch": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "LobbyTone": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "LoungeChair": {
+    "draws": 4,
+    "n": 2,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "LoungeLamp": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "LoungeLampLight": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "MazeFrame": {
+    "draws": 1,
+    "n": 1,
+    "prims": 1340,
+    "shadow_draws": 0
+   },
+   "NookChair": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsLandingA": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "ObsShotAlcove": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsShotAlongFace": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsShotArrive": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsShotDesk": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsShotDoor": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsShotDrumUp": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsShotEmerge": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsShotFromNorth": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsShotFromTerrace": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsShotGlassClearing": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsShotGlassFloor": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsShotKitchen": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsShotLobby": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsShotLounge": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsShotMazeAxis": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsShotMazeBack": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsShotMazeRow": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsShotOutside": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsShotPorch": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsShotRim": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsShotStairUp": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsShotTerrace": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsShotTerraceDown": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsShotTerraceDownN": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsShotTerraceSeats": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsShotToCar": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsShotTunnelNorth": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsShotTunnelSouth": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsShotUnderDeck": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ObsWp": {
+    "draws": 4,
+    "n": 27,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "Parapet": {
+    "draws": 4,
+    "n": 1,
+    "prims": 676,
+    "shadow_draws": 0
+   },
+   "Pendant": {
+    "draws": 12,
+    "n": 6,
+    "prims": 38372,
+    "shadow_draws": 0
+   },
+   "PendantShade": {
+    "draws": 10,
+    "n": 6,
+    "prims": 8708,
+    "shadow_draws": 0
+   },
+   "Plant": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Plinth": {
+    "draws": 1,
+    "n": 1,
+    "prims": 1072,
+    "shadow_draws": 0
+   },
+   "Porch": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "PorchDoor": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "PorchFloor": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "PorchFooting": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "PorchGasket": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "PorchGlass": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "PorchIndoors": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "ReadBook": {
+    "draws": 10,
+    "n": 2,
+    "prims": 8616,
+    "shadow_draws": 0
+   },
+   "ReadChairN": {
+    "draws": 4,
+    "n": 3,
+    "prims": 12038,
+    "shadow_draws": 0
+   },
+   "ReadChairS": {
+    "draws": 4,
+    "n": 3,
+    "prims": 12038,
+    "shadow_draws": 0
+   },
+   "ReadTable": {
+    "draws": 4,
+    "n": 2,
+    "prims": 10268,
+    "shadow_draws": 0
+   },
+   "Ridge": {
+    "draws": 11,
+    "n": 11,
+    "prims": 8388,
+    "shadow_draws": 0
+   },
+   "RimBench": {
+    "draws": 6,
+    "n": 1,
+    "prims": 10202,
+    "shadow_draws": 0
+   },
+   "RoomRug": {
+    "draws": 5,
+    "n": 1,
+    "prims": 8432,
+    "shadow_draws": 0
+   },
+   "Rug": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "SkirtPosts": {
+    "draws": 1,
+    "n": 1,
+    "prims": 516,
+    "shadow_draws": 0
+   },
+   "SnowApron": {
+    "draws": 2,
+    "n": 1,
+    "prims": 528,
+    "shadow_draws": 0
+   },
+   "SouthBook": {
+    "draws": 7,
+    "n": 1,
+    "prims": 8580,
+    "shadow_draws": 0
+   },
+   "SouthChair": {
+    "draws": 5,
+    "n": 3,
+    "prims": 11962,
+    "shadow_draws": 0
+   },
+   "SouthTable": {
+    "draws": 4,
+    "n": 2,
+    "prims": 10268,
+    "shadow_draws": 0
+   },
+   "Stack": {
+    "draws": 191,
+    "n": 23,
+    "prims": 26836,
+    "shadow_draws": 0
+   },
+   "StairCap": {
+    "draws": 2,
+    "n": 2,
+    "prims": 24,
+    "shadow_draws": 0
+   },
+   "StairCapTop": {
+    "draws": 1,
+    "n": 2,
+    "prims": 12,
+    "shadow_draws": 0
+   },
+   "StairNookChair": {
+    "draws": 5,
+    "n": 1,
+    "prims": 10348,
+    "shadow_draws": 0
+   },
+   "StairRail": {
+    "draws": 2,
+    "n": 2,
+    "prims": 408,
+    "shadow_draws": 0
+   },
+   "TableBook": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Tail": {
+    "draws": 16,
+    "n": 20,
+    "prims": 4992,
+    "shadow_draws": 0
+   },
+   "Terrace": {
+    "draws": 2,
+    "n": 1,
+    "prims": 312,
+    "shadow_draws": 0
+   },
+   "TerraceChairA": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TerraceChairB": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TerraceLamp": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TerraceLampLight": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TerraceStair": {
+    "draws": 1,
+    "n": 1,
+    "prims": 124,
+    "shadow_draws": 0
+   },
+   "TopLanding": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Tunnel": {
+    "draws": 3,
+    "n": 1,
+    "prims": 168,
+    "shadow_draws": 0
+   },
+   "TunnelFelt": {
+    "draws": 2,
+    "n": 1,
+    "prims": 108,
+    "shadow_draws": 0
+   },
+   "TunnelFloor": {
+    "draws": 1,
+    "n": 1,
+    "prims": 12,
+    "shadow_draws": 0
+   },
+   "TunnelFrames": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TunnelIndoors": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "TunnelLight": {
+    "draws": 0,
+    "n": 12,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TunnelServices": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "TunnelSwitchN": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "TunnelSwitchS": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "TunnelTone": {
+    "draws": 4,
+    "n": 1,
+    "prims": 8420,
+    "shadow_draws": 0
+   },
+   "UnderBank": {
+    "draws": 14,
+    "n": 26,
+    "prims": 9622,
+    "shadow_draws": 0
+   },
+   "UnderGlow": {
+    "draws": 0,
+    "n": 6,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "UnderSnow": {
+    "draws": 1,
+    "n": 1,
+    "prims": 708,
+    "shadow_draws": 0
+   },
+   "UnderStrip": {
+    "draws": 2,
+    "n": 2,
+    "prims": 968,
+    "shadow_draws": 0
+   },
+   "UndergroundLayer": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   },
+   "Whiteboard": {
+    "draws": 10,
+    "n": 1,
+    "prims": 11566,
+    "shadow_draws": 0
+   },
+   "WindowSeat": {
+    "draws": 0,
+    "n": 1,
+    "prims": 0,
+    "shadow_draws": 0
+   }
+  },
+  "total": [
+   343,
+   311772,
+   0
+  ]
+ }
+}

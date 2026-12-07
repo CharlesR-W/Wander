@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/ice_formation.gd" id="1"]
+[ext_resource type="Material" path="res://assets/shared/materials/ice_white.tres" id="2"]
+
+[node name="CrystalClusterA" type="Node3D"]
+script = ExtResource("1")
+kind = "crystals"
+seed = 2
+radius = 4.0
+height = 10.0
+min_height = 3.0
+piece_size = 1.15
+count = 7
+lean = 32.0
+core_fraction = 0.3
+material = ExtResource("2")

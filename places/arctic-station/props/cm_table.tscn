@@ -1,0 +1,19 @@
+[gd_scene format=3]
+; Commons: the shared Mission-style reading table mesh (assets/shared/props/reading_table.tscn) in the commons'
+; plain birch. 1.90 x 0.88 m, top at 0.75, long axis X, origin = floor under the centre.
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/furniture/reading_table.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/cm_furniture_wood.tres" id="wood"]
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(1.9, 0.75, 0.88)
+
+[node name="CmTable" type="StaticBody3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("wood")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.375, 0)
+shape = SubResource("shape")

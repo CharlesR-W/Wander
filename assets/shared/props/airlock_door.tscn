@@ -1,0 +1,643 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/Metal032/Metal032_2K-JPG_Roughness.jpg" id="paint_rough"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Metal032/Metal032_2K-JPG_NormalGL.jpg" id="paint_normal"]
+[ext_resource type="Script" path="res://core/kit/slide_door.gd" id="script"]
+[ext_resource type="Material" path="res://assets/shared/materials/white_steel.tres" id="steel"]
+[ext_resource type="Texture2D" path="res://assets/shared/art/signage/airlock_sign.png" id="sign_tex"]
+[ext_resource type="Texture2D" path="res://assets/shared/art/signage/hazard_stripe.png" id="hazard_tex"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/DiamondPlate003/DiamondPlate003_2K-JPG_Color.jpg" id="dp_diff"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/DiamondPlate003/DiamondPlate003_2K-JPG_NormalGL.jpg" id="dp_nor"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/sfx/airlock_hiss.ogg" id="snd_hiss"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/sfx/arctic_door_latch.ogg" id="snd_thunk"]
+
+[sub_resource type="StandardMaterial3D" id="Enamel"]
+albedo_color = Color(0.88, 0.89, 0.88, 1)
+roughness = 0.75
+roughness_texture = ExtResource("paint_rough")
+normal_enabled = true
+normal_scale = 0.25
+normal_texture = ExtResource("paint_normal")
+uv1_triplanar = true
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+metallic_specular = 0.2
+
+[sub_resource type="StandardMaterial3D" id="Frame_grey"]
+albedo_color = Color(0.3, 0.32, 0.33, 1)
+roughness = 0.6
+metallic = 0.4
+normal_enabled = true
+normal_scale = 0.2
+normal_texture = ExtResource("paint_normal")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="Rubber"]
+albedo_color = Color(0.05, 0.056, 0.06, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Stainless"]
+albedo_color = Color(0.66, 0.68, 0.68, 1)
+metallic = 0.85
+roughness = 0.34
+normal_enabled = true
+normal_scale = 0.15
+normal_texture = ExtResource("paint_normal")
+uv1_triplanar = true
+uv1_scale = Vector3(2, 2, 2)
+
+[sub_resource type="StandardMaterial3D" id="Diamond_plate"]
+albedo_color = Color(0.8, 0.82, 0.82, 1)
+albedo_texture = ExtResource("dp_diff")
+metallic = 0.8
+roughness = 0.4
+normal_enabled = true
+normal_texture = ExtResource("dp_nor")
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+
+[sub_resource type="StandardMaterial3D" id="Glass"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.75, 0.85, 0.86, 0.07)
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="Sign"]
+albedo_texture = ExtResource("sign_tex")
+roughness = 0.5
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="Hazard"]
+albedo_texture = ExtResource("hazard_tex")
+roughness = 0.7
+texture_filter = 5
+uv1_triplanar = true
+uv1_scale = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="Button_green"]
+albedo_color = Color(0.1, 0.48, 0.24, 1)
+roughness = 0.3
+emission_enabled = true
+emission = Color(0.1, 0.8, 0.35, 1)
+emission_energy_multiplier = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Box_yellow"]
+albedo_color = Color(0.93, 0.68, 0.05, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="Status_lamp"]
+resource_local_to_scene = true
+albedo_color = Color(0.1, 0.6, 0.2, 1)
+roughness = 0.2
+emission_enabled = true
+emission = Color(0.15, 1, 0.35, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="CylinderMesh" id="cyl_0p035_0p02_16"]
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.02
+radial_segments = 16
+rings = 1
+
+[sub_resource type="BoxShape3D" id="shape_1p3_2p225_0p13"]
+size = Vector3(1.3, 2.225, 0.13)
+
+[sub_resource type="BoxMesh" id="box_0p48_0p54_0p016"]
+size = Vector3(0.48, 0.54, 0.016)
+
+[sub_resource type="QuadMesh" id="quad_0p24_0p36"]
+size = Vector2(0.24, 0.36)
+
+[sub_resource type="BoxShape3D" id="shape_1p36_1p96_0p36"]
+size = Vector3(1.36, 1.96, 0.36)
+
+[sub_resource type="BoxShape3D" id="shape_0p12_2p28_0p25"]
+size = Vector3(0.12, 2.28, 0.25)
+
+[sub_resource type="BoxShape3D" id="shape_0p09_0p14_0p36"]
+size = Vector3(0.09, 0.14, 0.36)
+
+[node name="AirlockDoor" type="Node3D"]
+script = ExtResource("script")
+
+[node name="Frame" type="CSGCombiner3D" parent="."]
+
+[node name="b1" type="CSGBox3D" parent="Frame"]
+position = Vector3(-0.691, 1.14, 0)
+size = Vector3(0.12, 2.28, 0.25)
+material = ExtResource("steel")
+
+[node name="b2" type="CSGBox3D" parent="Frame"]
+position = Vector3(0.691, 1.14, -0.1)
+size = Vector3(0.12, 2.28, 0.05)
+material = ExtResource("steel")
+
+[node name="b3" type="CSGBox3D" parent="Frame"]
+position = Vector3(0.691, 1.14, 0.1)
+size = Vector3(0.12, 2.28, 0.05)
+material = ExtResource("steel")
+
+[node name="b4" type="CSGBox3D" parent="Frame"]
+position = Vector3(-0.7305, 1.21, -0.1335)
+size = Vector3(0.199, 2.42, 0.017)
+material = SubResource("Frame_grey")
+
+[node name="b5" type="CSGBox3D" parent="Frame"]
+position = Vector3(0.7305, 1.21, -0.1335)
+size = Vector3(0.199, 2.42, 0.017)
+material = SubResource("Frame_grey")
+
+[node name="b6" type="CSGBox3D" parent="Frame"]
+position = Vector3(0, 2.3325, -0.1335)
+size = Vector3(1.66, 0.175, 0.017)
+material = SubResource("Frame_grey")
+
+[node name="b7" type="CSGBox3D" parent="Frame"]
+position = Vector3(-0.7305, 1.21, 0.1335)
+size = Vector3(0.199, 2.42, 0.017)
+material = SubResource("Frame_grey")
+
+[node name="b8" type="CSGBox3D" parent="Frame"]
+position = Vector3(0.7305, 1.21, 0.1335)
+size = Vector3(0.199, 2.42, 0.017)
+material = SubResource("Frame_grey")
+
+[node name="b9" type="CSGBox3D" parent="Frame"]
+position = Vector3(0, 2.3325, 0.1335)
+size = Vector3(1.66, 0.175, 0.017)
+material = SubResource("Frame_grey")
+
+[node name="b10" type="CSGBox3D" parent="Frame"]
+position = Vector3(0, 2.3375, 0)
+size = Vector3(1.502, 0.165, 0.25)
+material = ExtResource("steel")
+
+[node name="b11" type="CSGBox3D" parent="Frame"]
+position = Vector3(0, 2.23, -0.0955)
+size = Vector3(1.502, 0.05, 0.059)
+material = SubResource("Rubber")
+
+[node name="b12" type="CSGBox3D" parent="Frame"]
+position = Vector3(0, 2.23, 0.0955)
+size = Vector3(1.502, 0.05, 0.059)
+material = SubResource("Rubber")
+
+[node name="b13" type="CSGBox3D" parent="Frame"]
+position = Vector3(-0.638, 1.13, 0)
+size = Vector3(0.028, 2.24, 0.18)
+material = SubResource("Rubber")
+
+[node name="b14" type="CSGBox3D" parent="Frame"]
+position = Vector3(0, 2.245, 0)
+size = Vector3(1.3, 0.02, 0.18)
+material = SubResource("Rubber")
+
+[node name="b15" type="CSGBox3D" parent="Frame"]
+position = Vector3(0.6425, 1.13, -0.074)
+size = Vector3(0.035, 2.24, 0.012)
+material = SubResource("Rubber")
+
+[node name="b16" type="CSGBox3D" parent="Frame"]
+position = Vector3(0.6425, 1.13, 0.074)
+size = Vector3(0.035, 2.24, 0.012)
+material = SubResource("Rubber")
+
+[node name="b17" type="CSGBox3D" parent="Frame"]
+position = Vector3(0.615, 2.52, 0.005)
+size = Vector3(2.89, 0.2, 0.31)
+material = SubResource("Enamel")
+
+[node name="b18" type="CSGBox3D" parent="Frame"]
+position = Vector3(0.615, 2.43, 0.005)
+size = Vector3(2.89, 0.02, 0.32)
+material = SubResource("Frame_grey")
+
+[node name="b19" type="CSGBox3D" parent="Frame"]
+position = Vector3(0.615, 2.61, 0.005)
+size = Vector3(2.89, 0.02, 0.32)
+material = SubResource("Frame_grey")
+
+[node name="c20" type="CSGCylinder3D" parent="Frame"]
+position = Vector3(-0.6, 2.52, -0.152)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.008
+height = 0.006
+sides = 8
+material = SubResource("Stainless")
+
+[node name="c21" type="CSGCylinder3D" parent="Frame"]
+position = Vector3(-0.6, 2.52, 0.162)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.008
+height = 0.006
+sides = 8
+material = SubResource("Stainless")
+
+[node name="c22" type="CSGCylinder3D" parent="Frame"]
+position = Vector3(0.2, 2.52, -0.152)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.008
+height = 0.006
+sides = 8
+material = SubResource("Stainless")
+
+[node name="c23" type="CSGCylinder3D" parent="Frame"]
+position = Vector3(0.2, 2.52, 0.162)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.008
+height = 0.006
+sides = 8
+material = SubResource("Stainless")
+
+[node name="c24" type="CSGCylinder3D" parent="Frame"]
+position = Vector3(1, 2.52, -0.152)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.008
+height = 0.006
+sides = 8
+material = SubResource("Stainless")
+
+[node name="c25" type="CSGCylinder3D" parent="Frame"]
+position = Vector3(1, 2.52, 0.162)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.008
+height = 0.006
+sides = 8
+material = SubResource("Stainless")
+
+[node name="c26" type="CSGCylinder3D" parent="Frame"]
+position = Vector3(1.8, 2.52, -0.152)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.008
+height = 0.006
+sides = 8
+material = SubResource("Stainless")
+
+[node name="c27" type="CSGCylinder3D" parent="Frame"]
+position = Vector3(1.8, 2.52, 0.162)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.008
+height = 0.006
+sides = 8
+material = SubResource("Stainless")
+
+[node name="b28" type="CSGBox3D" parent="Frame"]
+position = Vector3(-0.45, 2.52, -0.16)
+size = Vector3(0.11, 0.11, 0.025)
+material = SubResource("Frame_grey")
+
+[node name="b29" type="CSGBox3D" parent="Frame"]
+position = Vector3(-0.45, 2.52, 0.17)
+size = Vector3(0.11, 0.11, 0.025)
+material = SubResource("Frame_grey")
+
+[node name="b30" type="CSGBox3D" parent="Frame"]
+position = Vector3(0, 0.006, 0)
+size = Vector3(1.38, 0.012, 0.32)
+material = SubResource("Diamond_plate")
+
+[node name="b31" type="CSGBox3D" parent="Frame"]
+position = Vector3(-0.73, 1.15, -0.157)
+size = Vector3(0.085, 0.13, 0.03)
+material = SubResource("Box_yellow")
+
+[node name="c32" type="CSGCylinder3D" parent="Frame"]
+position = Vector3(-0.73, 1.16, -0.174)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.026
+height = 0.006
+sides = 16
+material = SubResource("Rubber")
+
+[node name="c33" type="CSGCylinder3D" parent="Frame"]
+position = Vector3(-0.73, 1.16, -0.181)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.019
+height = 0.012
+sides = 16
+material = SubResource("Button_green")
+
+[node name="b34" type="CSGBox3D" parent="Frame"]
+position = Vector3(-0.73, 1.15, 0.157)
+size = Vector3(0.085, 0.13, 0.03)
+material = SubResource("Box_yellow")
+
+[node name="c35" type="CSGCylinder3D" parent="Frame"]
+position = Vector3(-0.73, 1.16, 0.174)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.026
+height = 0.006
+sides = 16
+material = SubResource("Rubber")
+
+[node name="c36" type="CSGCylinder3D" parent="Frame"]
+position = Vector3(-0.73, 1.16, 0.181)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.019
+height = 0.012
+sides = 16
+material = SubResource("Button_green")
+
+[node name="b37" type="CSGBox3D" parent="Frame"]
+position = Vector3(-0.656, 1.12, -0.143)
+size = Vector3(0.04, 2.2, 0.002)
+material = SubResource("Hazard")
+
+[node name="b38" type="CSGBox3D" parent="Frame"]
+position = Vector3(0.656, 1.12, -0.143)
+size = Vector3(0.04, 2.2, 0.002)
+material = SubResource("Hazard")
+
+[node name="b39" type="CSGBox3D" parent="Frame"]
+position = Vector3(-0.656, 1.12, 0.143)
+size = Vector3(0.04, 2.2, 0.002)
+material = SubResource("Hazard")
+
+[node name="b40" type="CSGBox3D" parent="Frame"]
+position = Vector3(0.656, 1.12, 0.143)
+size = Vector3(0.04, 2.2, 0.002)
+material = SubResource("Hazard")
+
+[node name="StatusLamp" type="MeshInstance3D" parent="."]
+position = Vector3(-0.45, 2.52, 0.185)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("cyl_0p035_0p02_16")
+material_override = SubResource("Status_lamp")
+cast_shadow = 0
+
+[node name="StatusLamp2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.45, 2.52, -0.175)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("cyl_0p035_0p02_16")
+material_override = SubResource("Status_lamp")
+cast_shadow = 0
+
+[node name="Leaf" type="AnimatableBody3D" parent="."]
+position = Vector3(0, 0, 0)
+sync_to_physics = true
+
+[node name="Collision" type="CollisionShape3D" parent="Leaf"]
+position = Vector3(0, 1.115, 0)
+shape = SubResource("shape_1p3_2p225_0p13")
+
+[node name="Body" type="CSGCombiner3D" parent="Leaf"]
+
+[node name="Shell" type="CSGPolygon3D" parent="Leaf/Body"]
+position = Vector3(0, 1.115, 0.065)
+polygon = PackedVector2Array(-0.567, -1.115, 0.567, -1.115, 0.65, -1.032, 0.65, 1.032, 0.567, 1.115, -0.567, 1.115, -0.65, 1.032, -0.65, -1.032)
+depth = 0.13
+material = SubResource("Enamel")
+
+[node name="b1" type="CSGBox3D" parent="Leaf/Body"]
+position = Vector3(0, 2.2025, -0.0655)
+size = Vector3(1.24, 0.025, 0.011)
+material = SubResource("Stainless")
+
+[node name="b2" type="CSGBox3D" parent="Leaf/Body"]
+position = Vector3(-0.6275, 1.1, -0.0655)
+size = Vector3(0.025, 2.14, 0.011)
+material = SubResource("Stainless")
+
+[node name="b3" type="CSGBox3D" parent="Leaf/Body"]
+position = Vector3(0.6275, 1.1, -0.0655)
+size = Vector3(0.025, 2.14, 0.011)
+material = SubResource("Stainless")
+
+[node name="b4" type="CSGBox3D" parent="Leaf/Body"]
+position = Vector3(0, 0.19, -0.0655)
+size = Vector3(1.22, 0.24, 0.011)
+material = SubResource("Stainless")
+
+[node name="b5" type="CSGBox3D" parent="Leaf/Body"]
+position = Vector3(0, 0.3175, -0.0655)
+size = Vector3(1.22, 0.015, 0.011)
+material = SubResource("Frame_grey")
+
+[node name="b6" type="CSGBox3D" parent="Leaf/Body"]
+position = Vector3(0, 2.2025, 0.0655)
+size = Vector3(1.24, 0.025, 0.011)
+material = SubResource("Stainless")
+
+[node name="b7" type="CSGBox3D" parent="Leaf/Body"]
+position = Vector3(-0.6275, 1.1, 0.0655)
+size = Vector3(0.025, 2.14, 0.011)
+material = SubResource("Stainless")
+
+[node name="b8" type="CSGBox3D" parent="Leaf/Body"]
+position = Vector3(0.6275, 1.1, 0.0655)
+size = Vector3(0.025, 2.14, 0.011)
+material = SubResource("Stainless")
+
+[node name="b9" type="CSGBox3D" parent="Leaf/Body"]
+position = Vector3(0, 0.19, 0.0655)
+size = Vector3(1.22, 0.24, 0.011)
+material = SubResource("Stainless")
+
+[node name="b10" type="CSGBox3D" parent="Leaf/Body"]
+position = Vector3(0, 0.3175, 0.0655)
+size = Vector3(1.22, 0.015, 0.011)
+material = SubResource("Frame_grey")
+
+[node name="b11" type="CSGBox3D" parent="Leaf/Body"]
+position = Vector3(0, 2.1725, -0.0645)
+size = Vector3(1.23, 0.035, 0.009)
+material = SubResource("Rubber")
+
+[node name="b12" type="CSGBox3D" parent="Leaf/Body"]
+position = Vector3(-0.5975, 1.24, -0.0645)
+size = Vector3(0.035, 1.83, 0.009)
+material = SubResource("Rubber")
+
+[node name="b13" type="CSGBox3D" parent="Leaf/Body"]
+position = Vector3(0.5975, 1.24, -0.0645)
+size = Vector3(0.035, 1.83, 0.009)
+material = SubResource("Rubber")
+
+[node name="b14" type="CSGBox3D" parent="Leaf/Body"]
+position = Vector3(0, 2.1725, 0.0645)
+size = Vector3(1.23, 0.035, 0.009)
+material = SubResource("Rubber")
+
+[node name="b15" type="CSGBox3D" parent="Leaf/Body"]
+position = Vector3(-0.5975, 1.24, 0.0645)
+size = Vector3(0.035, 1.83, 0.009)
+material = SubResource("Rubber")
+
+[node name="b16" type="CSGBox3D" parent="Leaf/Body"]
+position = Vector3(0.5975, 1.24, 0.0645)
+size = Vector3(0.035, 1.83, 0.009)
+material = SubResource("Rubber")
+
+[node name="b17" type="CSGBox3D" parent="Leaf/Body"]
+position = Vector3(-0.655, 1.11, 0)
+size = Vector3(0.02, 2.14, 0.09)
+material = SubResource("Rubber")
+
+[node name="Bezel" type="CSGPolygon3D" parent="Leaf/Body"]
+position = Vector3(0.105, 1.529, 0.08)
+polygon = PackedVector2Array(-0.204, -0.3, 0.204, -0.3, 0.275, -0.229, 0.275, 0.229, 0.204, 0.3, -0.204, 0.3, -0.275, 0.229, -0.275, -0.229)
+depth = 0.16
+material = SubResource("Frame_grey")
+
+[node name="WindowHole" type="CSGPolygon3D" parent="Leaf/Body"]
+position = Vector3(0.105, 1.529, 0.1)
+polygon = PackedVector2Array(-0.179, -0.26, 0.179, -0.26, 0.235, -0.204, 0.235, 0.204, 0.179, 0.26, -0.179, 0.26, -0.235, 0.204, -0.235, -0.204)
+depth = 0.2
+material = SubResource("Rubber")
+operation = 2
+
+[node name="c18" type="CSGCylinder3D" parent="Leaf/Body"]
+position = Vector3(-0.5, 1.1, -0.08)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.045
+height = 0.03
+sides = 16
+material = SubResource("Stainless")
+
+[node name="c19" type="CSGCylinder3D" parent="Leaf/Body"]
+position = Vector3(-0.5, 1.1, -0.1)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.02
+height = 0.03
+sides = 10
+material = SubResource("Frame_grey")
+
+[node name="b20" type="CSGBox3D" parent="Leaf/Body"]
+position = Vector3(-0.39, 1.1, -0.118)
+size = Vector3(0.26, 0.032, 0.026)
+material = SubResource("Stainless")
+
+[node name="c21" type="CSGCylinder3D" parent="Leaf/Body"]
+position = Vector3(-0.27, 1.1, -0.118)
+rotation_degrees = Vector3(0, 0, 90)
+radius = 0.022
+height = 0.07
+sides = 10
+material = SubResource("Rubber")
+
+[node name="c22" type="CSGCylinder3D" parent="Leaf/Body"]
+position = Vector3(-0.53, 0.72, -0.12)
+radius = 0.016
+height = 0.42
+sides = 12
+material = SubResource("Stainless")
+
+[node name="c23" type="CSGCylinder3D" parent="Leaf/Body"]
+position = Vector3(-0.53, 0.55, -0.093)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.011
+height = 0.055
+sides = 8
+material = SubResource("Stainless")
+
+[node name="c24" type="CSGCylinder3D" parent="Leaf/Body"]
+position = Vector3(-0.53, 0.89, -0.093)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.011
+height = 0.055
+sides = 8
+material = SubResource("Stainless")
+
+[node name="c25" type="CSGCylinder3D" parent="Leaf/Body"]
+position = Vector3(-0.5, 1.1, 0.08)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.045
+height = 0.03
+sides = 16
+material = SubResource("Stainless")
+
+[node name="c26" type="CSGCylinder3D" parent="Leaf/Body"]
+position = Vector3(-0.5, 1.1, 0.1)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.02
+height = 0.03
+sides = 10
+material = SubResource("Frame_grey")
+
+[node name="b27" type="CSGBox3D" parent="Leaf/Body"]
+position = Vector3(-0.39, 1.1, 0.118)
+size = Vector3(0.26, 0.032, 0.026)
+material = SubResource("Stainless")
+
+[node name="c28" type="CSGCylinder3D" parent="Leaf/Body"]
+position = Vector3(-0.27, 1.1, 0.118)
+rotation_degrees = Vector3(0, 0, 90)
+radius = 0.022
+height = 0.07
+sides = 10
+material = SubResource("Rubber")
+
+[node name="c29" type="CSGCylinder3D" parent="Leaf/Body"]
+position = Vector3(-0.53, 0.72, 0.12)
+radius = 0.016
+height = 0.42
+sides = 12
+material = SubResource("Stainless")
+
+[node name="c30" type="CSGCylinder3D" parent="Leaf/Body"]
+position = Vector3(-0.53, 0.55, 0.093)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.011
+height = 0.055
+sides = 8
+material = SubResource("Stainless")
+
+[node name="c31" type="CSGCylinder3D" parent="Leaf/Body"]
+position = Vector3(-0.53, 0.89, 0.093)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.011
+height = 0.055
+sides = 8
+material = SubResource("Stainless")
+
+[node name="Pane" type="MeshInstance3D" parent="Leaf"]
+position = Vector3(0.105, 1.529, 0)
+mesh = SubResource("box_0p48_0p54_0p016")
+material_override = SubResource("Glass")
+cast_shadow = 0
+
+[node name="SignFront" type="MeshInstance3D" parent="Leaf"]
+position = Vector3(0.105, 0.86, 0.0655)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("quad_0p24_0p36")
+material_override = SubResource("Sign")
+cast_shadow = 0
+
+[node name="SignBack" type="MeshInstance3D" parent="Leaf"]
+position = Vector3(0.105, 0.86, -0.0655)
+rotation_degrees = Vector3(0, 180, 0)
+mesh = SubResource("quad_0p24_0p36")
+material_override = SubResource("Sign")
+cast_shadow = 0
+
+[node name="Threshold" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="Clearance" type="CollisionShape3D" parent="Threshold"]
+position = Vector3(0, 0.98, 0)
+shape = SubResource("shape_1p36_1p96_0p36")
+
+[node name="FixedControl" type="StaticBody3D" parent="."]
+
+[node name="Jamb" type="CollisionShape3D" parent="FixedControl"]
+position = Vector3(-0.691, 1.14, 0)
+shape = SubResource("shape_0p12_2p28_0p25")
+
+[node name="Buttons" type="CollisionShape3D" parent="FixedControl"]
+position = Vector3(-0.73, 1.15, 0)
+shape = SubResource("shape_0p09_0p14_0p36")
+
+[node name="Hiss" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 2.4, 0)
+stream = ExtResource("snd_hiss")
+unit_size = 2
+max_distance = 20
+
+[node name="Thunk" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(-0.6, 1.1, 0)
+stream = ExtResource("snd_thunk")
+unit_size = 2
+max_distance = 20

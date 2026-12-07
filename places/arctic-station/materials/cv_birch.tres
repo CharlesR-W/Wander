@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" load_steps=4 format=3]
+
+; Cavern room: birch ply lining, a copy of assets/shared birch_ply at a 1.67 m tile with a weak normal (smaller tiles and the full normal read as weave or burlap at room scale).
+[ext_resource type="Texture2D" path="res://assets/shared/materials/birch_ply_diff.jpg" id="albedo"]
+[ext_resource type="Texture2D" path="res://assets/shared/materials/birch_ply_nor.jpg" id="normal"]
+[ext_resource type="Texture2D" path="res://assets/shared/materials/birch_ply_rough.jpg" id="roughness"]
+
+[resource]
+texture_filter = 5
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_triplanar_sharpness = 4.0
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+albedo_texture = ExtResource("albedo")
+roughness = 0.75
+normal_enabled = true
+normal_scale = 0.18
+normal_texture = ExtResource("normal")
+roughness_texture = ExtResource("roughness")
+roughness_texture_channel = 0

@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3]
+
+; Cavern room: limed oak boards, a paler copy of lc_oak_floor (cv_oak_albedo.png = lc_oak_albedo -modulate 128,78, gamma 1.08)
+[ext_resource type="Texture2D" path="res://places/arctic-station/materials/cv_oak_albedo.png" id="a"]
+[ext_resource type="Texture2D" path="res://places/arctic-station/materials/lc_oak_normal.png" id="n"]
+
+[resource]
+texture_filter = 5
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_triplanar_sharpness = 4.0
+uv1_scale = Vector3(0.8333333, 0.8333333, 0.8333333)
+albedo_color = Color(1, 0.98, 0.95, 1)
+albedo_texture = ExtResource("a")
+roughness = 0.6
+normal_enabled = true
+normal_scale = 0.6
+normal_texture = ExtResource("n")

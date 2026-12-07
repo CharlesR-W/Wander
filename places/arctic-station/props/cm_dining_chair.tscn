@@ -1,0 +1,78 @@
+; Commons: a plain wooden dining chair (CSG, 11 boxes, one collision box).
+; Origin = floor under the centre of the seat; the sitter faces +Z, the back is toward -Z.
+; Seat 0.42 x 0.40 at 0.45, back posts to 0.86.
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://places/arctic-station/materials/cm_chair_wood.tres" id="paint"]
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(0.44, 0.86, 0.44)
+
+[node name="DiningChair" type="Node3D"]
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.43, 0)
+shape = SubResource("shape")
+
+[node name="Wood" type="CSGCombiner3D" parent="."]
+
+[node name="Seat" type="CSGBox3D" parent="Wood"]
+position = Vector3(0, 0.44, 0.005)
+size = Vector3(0.42, 0.024, 0.41)
+material = ExtResource("paint")
+
+[node name="Apron" type="CSGBox3D" parent="Wood"]
+position = Vector3(0, 0.395, 0.005)
+size = Vector3(0.37, 0.07, 0.36)
+material = ExtResource("paint")
+
+[node name="LegFL" type="CSGBox3D" parent="Wood"]
+position = Vector3(-0.18, 0.214, 0.17)
+size = Vector3(0.034, 0.428, 0.034)
+material = ExtResource("paint")
+
+[node name="LegFR" type="CSGBox3D" parent="Wood"]
+position = Vector3(0.18, 0.214, 0.17)
+size = Vector3(0.034, 0.428, 0.034)
+material = ExtResource("paint")
+
+[node name="PostBL" type="CSGBox3D" parent="Wood"]
+position = Vector3(-0.18, 0.43, -0.18)
+rotation_degrees = Vector3(-4, 0, 0)
+size = Vector3(0.034, 0.86, 0.034)
+material = ExtResource("paint")
+
+[node name="PostBR" type="CSGBox3D" parent="Wood"]
+position = Vector3(0.18, 0.43, -0.18)
+rotation_degrees = Vector3(-4, 0, 0)
+size = Vector3(0.034, 0.86, 0.034)
+material = ExtResource("paint")
+
+[node name="RailTop" type="CSGBox3D" parent="Wood"]
+position = Vector3(0, 0.8, -0.205)
+rotation_degrees = Vector3(-4, 0, 0)
+size = Vector3(0.36, 0.075, 0.02)
+material = ExtResource("paint")
+
+[node name="RailMid" type="CSGBox3D" parent="Wood"]
+position = Vector3(0, 0.645, -0.194)
+rotation_degrees = Vector3(-4, 0, 0)
+size = Vector3(0.36, 0.045, 0.02)
+material = ExtResource("paint")
+
+[node name="StretchL" type="CSGBox3D" parent="Wood"]
+position = Vector3(-0.18, 0.14, -0.005)
+size = Vector3(0.018, 0.022, 0.35)
+material = ExtResource("paint")
+
+[node name="StretchR" type="CSGBox3D" parent="Wood"]
+position = Vector3(0.18, 0.14, -0.005)
+size = Vector3(0.018, 0.022, 0.35)
+material = ExtResource("paint")
+
+[node name="StretchF" type="CSGBox3D" parent="Wood"]
+position = Vector3(0, 0.2, 0.17)
+size = Vector3(0.33, 0.022, 0.018)
+material = ExtResource("paint")

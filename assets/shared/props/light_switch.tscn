@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="AudioStream" path="res://assets/shared/audio/sfx/arctic_light_switch.ogg" id="click"]
+[ext_resource type="Script" path="res://core/kit/light_switch.gd" id="script"]
+[ext_resource type="Material" path="res://assets/shared/materials/white_steel.tres" id="steel"]
+
+[sub_resource type="StandardMaterial3D" id="Rubber"]
+albedo_color = Color(0.055, 0.064, 0.067, 1)
+roughness = 0.84
+metallic = 0
+
+[sub_resource type="StandardMaterial3D" id="Satin_alloy"]
+albedo_color = Color(0.54, 0.58, 0.58, 1)
+roughness = 0.32
+metallic = 0.73
+
+[sub_resource type="BoxMesh" id="box_0p055_0p071_0p006"]
+size = Vector3(0.055, 0.071, 0.006)
+
+[sub_resource type="BoxMesh" id="box_0p047_0p062_0p016"]
+size = Vector3(0.047, 0.062, 0.016)
+
+[sub_resource type="BoxMesh" id="box_0p006_0p006_0p002"]
+size = Vector3(0.006, 0.006, 0.002)
+
+[sub_resource type="BoxMesh" id="box_0p004_0p001_0p001"]
+size = Vector3(0.004, 0.001, 0.001)
+
+[sub_resource type="BoxShape3D" id="shape_0p112_0p16_0p045"]
+size = Vector3(0.112, 0.16, 0.045)
+
+[node name="LightSwitch" type="StaticBody3D"]
+script = ExtResource("script")
+click = ExtResource("click")
+
+[node name="Gasket" type="CSGPolygon3D" parent="."]
+position = Vector3(0, 0, 0.008)
+polygon = PackedVector2Array(-0.0415, -0.075, 0.0415, -0.075, 0.0475, -0.069, 0.0475, 0.069, 0.0415, 0.075, -0.0415, 0.075, -0.0475, 0.069, -0.0475, -0.069)
+depth = 0.01
+material = SubResource("Rubber")
+operation = 0
+
+[node name="Faceplate" type="CSGPolygon3D" parent="."]
+position = Vector3(0, 0, 0.022)
+polygon = PackedVector2Array(-0.04, -0.073, 0.04, -0.073, 0.046, -0.067, 0.046, 0.067, 0.04, 0.073, -0.04, 0.073, -0.046, 0.067, -0.046, -0.067)
+depth = 0.014
+material = ExtResource("steel")
+operation = 0
+
+[node name="RockerRecess" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.024)
+mesh = SubResource("box_0p055_0p071_0p006")
+material_override = SubResource("Rubber")
+
+[node name="Rocker" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.033)
+mesh = SubResource("box_0p047_0p062_0p016")
+material_override = ExtResource("steel")
+rotation_degrees = Vector3(-9, 0, 0)
+
+[node name="Screw0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.058, 0.023)
+mesh = SubResource("box_0p006_0p006_0p002")
+material_override = SubResource("Satin_alloy")
+
+[node name="Slot0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.058, 0.0242)
+mesh = SubResource("box_0p004_0p001_0p001")
+material_override = SubResource("Rubber")
+
+[node name="Screw1" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.058, 0.023)
+mesh = SubResource("box_0p006_0p006_0p002")
+material_override = SubResource("Satin_alloy")
+
+[node name="Slot1" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.058, 0.0242)
+mesh = SubResource("box_0p004_0p001_0p001")
+material_override = SubResource("Rubber")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0, 0.025)
+shape = SubResource("shape_0p112_0p16_0p045")
+
+[node name="Click" type="AudioStreamPlayer3D" parent="."]
+volume_db = -14
+max_distance = 5

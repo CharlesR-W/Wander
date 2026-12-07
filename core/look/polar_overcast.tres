@@ -1,0 +1,78 @@
+[gd_resource type="Environment" load_steps=4 format=3]
+
+[ext_resource type="Shader" path="res://core/look/polar_sky.gdshader" id="sky_shader"]
+
+[sub_resource type="ShaderMaterial" id="sky_mat"]
+shader = ExtResource("sky_shader")
+shader_parameter/top_color = Color(0.66, 0.68, 0.72, 1)
+shader_parameter/horizon_color = Color(0.8, 0.81, 0.83, 1)
+shader_parameter/ground_color = Color(0.8, 0.81, 0.83, 1)
+shader_parameter/horizon_sharpness = 1.5
+shader_parameter/energy = 1.0
+shader_parameter/sun_disc = 0.0
+shader_parameter/sun_halo = 0.0
+shader_parameter/sun_halo_power = 8.0
+shader_parameter/sun_horizon_tint = Color(1, 1, 1, 1)
+shader_parameter/sun_horizon_glow = 0.0
+shader_parameter/cloud_cover = 1.0
+shader_parameter/cloud_color = Color(0.7, 0.72, 0.75, 1)
+shader_parameter/stars = 0.0
+shader_parameter/aurora = 0.0
+shader_parameter/aurora_color = Color(0.35, 0.95, 0.65, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[resource]
+resource_name = "polar_overcast"
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 4
+ssao_enabled = true
+ssao_radius = 1.2
+ssao_intensity = 1.4
+glow_enabled = true
+fog_enabled = true
+fog_mode = 1
+volumetric_fog_enabled = true
+volumetric_fog_length = 64.0
+adjustment_enabled = true
+ambient_light_energy = 1.0
+tonemap_exposure = 1.0
+fog_light_color = Color(0.78, 0.79, 0.81, 1)
+fog_density = 1.0
+fog_depth_begin = 30.0
+fog_depth_end = 700.0
+fog_depth_curve = 0.9
+fog_sky_affect = 0.3
+fog_sun_scatter = 0.0
+volumetric_fog_density = 0.008
+volumetric_fog_albedo = Color(0.9, 0.91, 0.93, 1)
+volumetric_fog_emission = Color(0, 0, 0, 1)
+volumetric_fog_emission_energy = 1.0
+volumetric_fog_ambient_inject = 1.0
+volumetric_fog_anisotropy = 0.3
+volumetric_fog_sky_affect = 0.3
+glow_intensity = 0.5
+glow_bloom = 0.02
+glow_hdr_threshold = 1.4
+adjustment_contrast = 1.0
+adjustment_saturation = 0.85
+metadata/doc = "Overcast with hail: flat grey-white sky, no shadows, hail falling."
+metadata/sun_rotation = Vector3(-35, 150, 0)
+metadata/sun_color = Color(0.9, 0.92, 0.95, 1)
+metadata/sun_energy = 0.0
+metadata/sun_shadow_opacity = 0.0
+metadata/sun_angular = 2.0
+metadata/sun_fog_energy = 0.0
+metadata/precip_amount = 0.55
+metadata/precip_fall = 7.0
+metadata/precip_wind = Vector3(1.5, 0, 0.8)
+metadata/precip_size = Vector2(0.012, 0.09)
+metadata/precip_color = Color(0.95, 0.96, 1, 0.75)
+metadata/precip_glow = 0.8
+metadata/indoor_light = Color(0.7, 0.72, 0.76, 1)
+metadata/indoor_light_energy = 0.3
+metadata/precip_height = -1.0

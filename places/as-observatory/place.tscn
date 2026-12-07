@@ -1,0 +1,135 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://core/kit/weather.gd" id="weather"]
+[ext_resource type="Script" path="res://core/kit/indoors.gd" id="indoors"]
+[ext_resource type="Script" path="res://core/kit/snowfield.gd" id="snowfield"]
+[ext_resource type="Script" path="res://core/kit/ice_crevasse.gd" id="crevasse"]
+[ext_resource type="Material" path="res://assets/shared/materials/ice_crevasse.tres" id="icecrev"]
+[ext_resource type="Material" path="res://assets/shared/materials/snow.tres" id="snow"]
+[ext_resource type="Material" path="res://assets/shared/materials/white_steel.tres" id="steel"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/obs_rubber.tres" id="rubber"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_wind_light.ogg" id="wind_light"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_hail_on_glass.ogg" id="hail"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_blizzard_howl.ogg" id="howl"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/observatory.tscn" id="wing"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/rail_car.tscn" id="car"]
+
+[sub_resource type="StandardMaterial3D" id="standin"]
+albedo_color = Color(0.78, 0.79, 0.8, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="window_warm"]
+albedo_color = Color(0.2, 0.17, 0.13, 1)
+emission_enabled = true
+emission = Color(1, 0.8, 0.55, 1)
+emission_energy_multiplier = 2.0
+
+[node name="AsObservatory" type="Node3D"]
+script = ExtResource("place")
+title = "Arctic Station: Observatory (dev)"
+metadata/nav_partition = 2
+
+[node name="Weather" type="Node3D" parent="."]
+script = ExtResource("weather")
+state = "blizzard"
+sound_clear = ExtResource("wind_light")
+sound_overcast_hail = ExtResource("hail")
+sound_blizzard = ExtResource("howl")
+sound_night = ExtResource("wind_light")
+
+[node name="Snowfield" type="Node3D" parent="."]
+position = Vector3(60, 0, -10)
+script = ExtResource("snowfield")
+size = 220.0
+cell = 2.0
+flat_areas = Array[Rect2]([Rect2(-71, -84, 36, 32), Rect2(-70, -8, 20, 16)])
+holes = Array[Rect2]([Rect2(-215, -172, 310, 96), Rect2(-65.2, -81.6, 27.6, 27.6)])
+material = ExtResource("snow")
+
+[node name="Crevasse" type="Node3D" parent="."]
+position = Vector3(0, 0, -116)
+script = ExtResource("crevasse")
+length = 260.0
+width = 50.0
+width_variation = 2.0
+depth = 45.0
+zigzag = 0.0
+rim_width = 3.0
+ridge_height = 9.5
+ridge_plateau = 14.0
+ridge_back = 25.0
+portals = [{"x0": -2.6, "x1": 5.6, "y0": -1.5, "y1": 7.0, "z": -25.0}]
+wall_material = ExtResource("icecrev")
+rim_material = ExtResource("snow")
+
+[node name="Observatory" parent="." instance=ExtResource("wing")]
+position = Vector3(0, 0, -84)
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(0, -6, -6.0)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(0, -6, -30)
+
+[node name="SpineStub" type="Node3D" parent="."]
+position = Vector3(0, -6, -6.2)
+script = ExtResource("room")
+size = Vector3(6, 3, 2.4)
+thickness = 0.3
+openings = [{"wall": "n", "at": 0.0, "w": 2.0, "h": 2.4, "frame": false}]
+floor_material = ExtResource("rubber")
+wall_material = ExtResource("steel")
+ceiling_material = ExtResource("steel")
+
+[node name="SpineStubLight" type="Node3D" parent="."]
+position = Vector3(1.5, -3.0, -6.2)
+script = ExtResource("fixture")
+color = Color(0.95, 0.97, 1, 1)
+energy = 0.8
+shadows = false
+panel_size = Vector2(0.6, 0.6)
+
+[node name="SpineStubIndoors" type="Node3D" parent="."]
+position = Vector3(0, -6, -6.2)
+script = ExtResource("indoors")
+size = Vector3(6, 3, 2.4)
+sky_visible = false
+daylight = 0.0
+
+[node name="RailCarStandIn" parent="." instance=ExtResource("car")]
+position = Vector3(0, 0.8824, -91.911)
+travel = Vector3(0, 0, -47.228)
+duration = 120.0
+landing_a = NodePath("../Observatory/ObsLandingA")
+
+[node name="BaseStandIn" type="CSGCombiner3D" parent="."]
+
+[node name="Commons" type="CSGBox3D" parent="BaseStandIn"]
+position = Vector3(0, 2.1, 0)
+size = Vector3(14.6, 4.2, 10.6)
+material = SubResource("standin")
+
+[node name="Library" type="CSGBox3D" parent="BaseStandIn"]
+position = Vector3(79.5, 3.6, 0)
+size = Vector3(144, 7.2, 9.0)
+material = SubResource("standin")
+
+[node name="Tower" type="CSGBox3D" parent="BaseStandIn"]
+position = Vector3(154.6, 9.0, 0)
+size = Vector3(5.5, 18, 5.5)
+material = SubResource("standin")
+
+[node name="WindowW" type="CSGBox3D" parent="BaseStandIn"]
+position = Vector3(-2.0, 1.6, -5.32)
+size = Vector3(1.2, 1.0, 0.06)
+material = SubResource("window_warm")
+
+[node name="WindowE" type="CSGBox3D" parent="BaseStandIn"]
+position = Vector3(3.5, 1.6, -5.32)
+size = Vector3(1.2, 1.0, 0.06)
+material = SubResource("window_warm")

@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3]
+
+; Library centre: oiled oak floorboards (Poly Haven oak_wood_planks, CC0) for the warm room on the
+; platform. Planks turned to run north-south along the arm (lc_textures.py). World triplanar, 1.2 m tile.
+[ext_resource type="Texture2D" path="res://places/arctic-station/materials/lc_oak_albedo.png" id="a"]
+[ext_resource type="Texture2D" path="res://places/arctic-station/materials/lc_oak_normal.png" id="n"]
+
+[resource]
+texture_filter = 5
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_triplanar_sharpness = 4.0
+uv1_scale = Vector3(0.8333333, 0.8333333, 0.8333333)
+albedo_color = Color(0.92, 0.9, 0.88, 1)
+albedo_texture = ExtResource("a")
+roughness = 0.72
+normal_enabled = true
+normal_scale = 0.6
+normal_texture = ExtResource("n")

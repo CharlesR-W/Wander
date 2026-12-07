@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+; Outline (obstruction-style) light for buildings seen from far off in the storm: a small emissive lens
+; (r 0.09) plus a camera-facing glow disc (cr_far_halo: 2.4 m, unfogged, keeps a minimum angular size so it
+; stays a readable dot out to 300 m, a soft dark ring so it reads against bright storm fog, fades with
+; distance) so the station's outline reads from the far room and rail; the disc fades out inside `near_fade`
+; (30 m), leaving the lens. Cool cyan, steady (the station's outline colour, 2026-12-07). No Light3D.
+; Origin = lens centre. Per instance: Halo's instance_shader... not needed; edit the materials on a copy
+; for another colour, or set `blink_period` on the halo material (0 = steady).
+
+[ext_resource type="Shader" path="res://places/arctic-station/materials/cr_far_halo.gdshader" id="halo"]
+
+[sub_resource type="StandardMaterial3D" id="lens"]
+albedo_color = Color(0, 0, 0, 1)
+emission_enabled = true
+emission = Color(0.15, 0.8, 1, 1)
+emission_energy_multiplier = 60.0
+
+[sub_resource type="SphereMesh" id="lens_mesh"]
+material = SubResource("lens")
+radius = 0.09
+height = 0.18
+radial_segments = 12
+rings = 6
+
+[sub_resource type="ShaderMaterial" id="halo_mat"]
+shader = ExtResource("halo")
+shader_parameter/color = Color(0.15, 0.8, 1, 1)
+shader_parameter/energy = 4.0
+shader_parameter/sharpness = 7.0
+shader_parameter/fade_distance = 500.0
+shader_parameter/blink_period = 0.0
+shader_parameter/blink_on = 0.35
+shader_parameter/near_fade = 30.0
+shader_parameter/min_angle = 0.02
+shader_parameter/quad_size = 2.4
+shader_parameter/ring_dark = 0.4
+shader_parameter/ring_inner = 0.28
+shader_parameter/ring_outer = 0.75
+
+[sub_resource type="QuadMesh" id="halo_mesh"]
+material = SubResource("halo_mat")
+size = Vector2(2.4, 2.4)
+
+[node name="Beacon" type="Node3D"]
+
+[node name="Lens" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("lens_mesh")
+
+[node name="Halo" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("halo_mesh")

@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Far room v4: kitchen fronts, fridge, whiteboard frame: off-white lacquer.
+[resource]
+albedo_color = Color(0.84, 0.835, 0.81, 1)
+roughness = 0.35

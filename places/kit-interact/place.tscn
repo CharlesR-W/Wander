@@ -1,0 +1,605 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Environment" path="res://places/kit-interact/look.tres" id="look"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/airlock_door.tscn" id="slide"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/rail_car.tscn" id="rail"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/light_switch.tscn" id="switch"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/rail_call_box.tscn" id="callbox"]
+[ext_resource type="Material" path="res://assets/library/textures/OfficeCeiling001/OfficeCeiling001.tres" id="ceiling"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/room_tone.ogg" id="tone"]
+[ext_resource type="Material" path="res://assets/shared/materials/white_steel.tres" id="steel"]
+[ext_resource type="Material" path="res://assets/library/textures/Snow001/Snow001.tres" id="ice"]
+[ext_resource type="Material" path="res://assets/library/textures/Ice004/Ice004.tres" id="blue_ice"]
+[ext_resource type="Material" path="res://assets/library/textures/rubber_tiles/rubber_tiles.tres" id="tiles"]
+
+[sub_resource type="StandardMaterial3D" id="Rubber"]
+albedo_color = Color(0.055, 0.064, 0.067, 1)
+roughness = 0.84
+metallic = 0
+
+[sub_resource type="StandardMaterial3D" id="Satin_alloy"]
+albedo_color = Color(0.54, 0.58, 0.58, 1)
+roughness = 0.32
+metallic = 0.73
+
+[sub_resource type="StandardMaterial3D" id="Medium_grey"]
+albedo_color = Color(0.36, 0.4, 0.41, 1)
+roughness = 0.56
+metallic = 0.32
+
+[sub_resource type="StandardMaterial3D" id="Laminated_glass"]
+albedo_color = Color(0.75, 0.85, 0.85, 0.055)
+roughness = 0.5
+metallic = 0
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="Control_blue"]
+albedo_color = Color(0.06, 0.26, 0.34, 1)
+roughness = 0.36
+metallic = 0.24
+
+[sub_resource type="BoxMesh" id="box_1p91_1p44_0p02"]
+size = Vector3(1.91, 1.44, 0.02)
+
+[sub_resource type="BoxShape3D" id="shape_1p91_1p44_0p035"]
+size = Vector3(1.91, 1.44, 0.035)
+
+[sub_resource type="BoxMesh" id="box_0p03_0p37_0p03"]
+size = Vector3(0.03, 0.37, 0.03)
+
+[sub_resource type="BoxMesh" id="box_0p26_0p032_0p23"]
+size = Vector3(0.26, 0.032, 0.23)
+
+[sub_resource type="BoxMesh" id="box_1p28_0p06_0p74"]
+size = Vector3(1.28, 0.06, 0.74)
+
+[sub_resource type="BoxMesh" id="box_0p1_0p686_0p62"]
+size = Vector3(0.1, 0.686, 0.62)
+
+[sub_resource type="BoxShape3D" id="shape_1p28_0p72_0p74"]
+size = Vector3(1.28, 0.72, 0.74)
+
+[sub_resource type="BoxMesh" id="box_0p14_0p16_33p92"]
+size = Vector3(0.14, 0.16, 33.92)
+
+[sub_resource type="BoxMesh" id="box_0p065_0p22_33p92"]
+size = Vector3(0.065, 0.22, 33.92)
+
+[sub_resource type="BoxMesh" id="box_0p27_0p07_33p92"]
+size = Vector3(0.27, 0.07, 33.92)
+
+[sub_resource type="BoxMesh" id="box_2p33_0p155_0p145"]
+size = Vector3(2.33, 0.155, 0.145)
+
+[sub_resource type="BoxMesh" id="box_4_11p2_52"]
+size = Vector3(4, 11.2, 52)
+
+[sub_resource type="BoxMesh" id="box_20_0p6_44"]
+size = Vector3(20, 0.6, 44)
+
+[sub_resource type="BoxMesh" id="box_16_11_10"]
+size = Vector3(16, 11, 10)
+
+[sub_resource type="BoxMesh" id="box_18_1p06_10p34"]
+size = Vector3(18, 1.06, 10.34)
+
+[sub_resource type="BoxMesh" id="box_7p5_3p18_10p3"]
+size = Vector3(7.5, 3.18, 10.3)
+
+[sub_resource type="BoxMesh" id="box_0p09_1p02_33p9"]
+size = Vector3(0.09, 1.02, 33.9)
+
+[sub_resource type="BoxMesh" id="box_0p3_0p075_33p9"]
+size = Vector3(0.3, 0.075, 33.9)
+
+[sub_resource type="BoxMesh" id="box_0p018_2p85_0p012"]
+size = Vector3(0.018, 2.85, 0.012)
+
+[sub_resource type="BoxMesh" id="box_0p57_0p015_0p012"]
+size = Vector3(0.57, 0.015, 0.012)
+
+[node name="KitInteract" type="Node3D"]
+script = ExtResource("place")
+title = "Crevasse transfer"
+bed = ExtResource("tone")
+bed_volume_db = -25
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = ExtResource("look")
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(-0.7, 0.02, 6.9)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(0, 1.4, 1.88)
+
+[node name="ServiceRoom" type="Node3D" parent="."]
+position = Vector3(0, 0, 5)
+script = ExtResource("room")
+size = Vector3(5.4, 2.86, 6)
+openings = [{"wall":"n","w":1.37,"h":2.29,"frame":false}]
+skip_walls = ""
+floor_material = ExtResource("tiles")
+wall_material = ExtResource("steel")
+ceiling_material = ExtResource("ceiling")
+trim_material = SubResource("Medium_grey")
+
+[node name="PressureLobby" type="Node3D" parent="."]
+position = Vector3(0, 0, 0.6)
+script = ExtResource("room")
+size = Vector3(3.4, 2.64, 2.4)
+openings = [{"wall":"n","w":1.37,"h":2.29,"frame":false}]
+skip_walls = "s"
+floor_material = ExtResource("tiles")
+wall_material = ExtResource("steel")
+ceiling_material = ExtResource("ceiling")
+trim_material = SubResource("Medium_grey")
+
+[node name="NearDock" type="Node3D" parent="."]
+position = Vector3(0, 0, -3.8)
+script = ExtResource("room")
+size = Vector3(6.4, 3, 6)
+openings = [{"wall":"n","w":1.37,"h":2.29,"frame":false}, {"wall":"n","at":-2.16,"w":1.91,"h":1.44,"sill":0.76}]
+skip_walls = "s"
+floor_material = ExtResource("tiles")
+wall_material = ExtResource("steel")
+ceiling_material = ExtResource("ceiling")
+trim_material = SubResource("Medium_grey")
+
+[node name="FarDock" type="Node3D" parent="."]
+position = Vector3(0, 0, -43.3)
+script = ExtResource("room")
+size = Vector3(4, 2.75, 5)
+openings = [{"wall":"s","w":1.37,"h":2.29,"frame":false}]
+skip_walls = ""
+floor_material = ExtResource("tiles")
+wall_material = ExtResource("steel")
+ceiling_material = ExtResource("ceiling")
+trim_material = SubResource("Medium_grey")
+
+[node name="InnerSeal" parent="." instance=ExtResource("slide")]
+position = Vector3(0, 0, 1.9)
+interlock = NodePath("../OuterSeal")
+auto_close = 4.5
+
+[node name="OuterSeal" parent="." instance=ExtResource("slide")]
+position = Vector3(0, 0, -0.7)
+interlock = NodePath("../InnerSeal")
+auto_close = 4.5
+
+[node name="LandingA" parent="." instance=ExtResource("slide")]
+position = Vector3(0, 0, -6.9)
+locked = true
+
+[node name="LandingB" parent="." instance=ExtResource("slide")]
+position = Vector3(0, 0, -40.7)
+locked = true
+
+[node name="Cabin" parent="." instance=ExtResource("rail")]
+position = Vector3(0, 0, -8.805)
+travel = Vector3(0, 0, -30)
+landing_a = NodePath("../LandingA")
+landing_b = NodePath("../LandingB")
+
+[node name="CallA" parent="." instance=ExtResource("callbox")]
+position = Vector3(-1.05, 1.15, -6.8)
+car = NodePath("../Cabin")
+
+[node name="CallB" parent="." instance=ExtResource("callbox")]
+position = Vector3(1.05, 1.15, -40.8)
+rotation_degrees = Vector3(0, 180, 0)
+car = NodePath("../Cabin")
+dock = "B"
+
+[node name="ObservationPane" type="MeshInstance3D" parent="."]
+position = Vector3(-2.16, 1.48, -6.9)
+mesh = SubResource("box_1p91_1p44_0p02")
+material_override = SubResource("Laminated_glass")
+
+[node name="ObservationGuard" type="StaticBody3D" parent="."]
+
+[node name="Pane" type="CollisionShape3D" parent="ObservationGuard"]
+position = Vector3(-2.16, 1.48, -6.9)
+shape = SubResource("shape_1p91_1p44_0p035")
+
+[node name="PanelOne" type="Node3D" parent="." groups=["service_lights"]]
+position = Vector3(-1, 2.85, 4)
+script = ExtResource("fixture")
+kind = "panel"
+color = Color(0.94,0.96,1,1)
+energy = 1
+source_glow = 0.65
+light_range = 5.5
+
+[node name="PanelTwo" type="Node3D" parent="." groups=["service_lights"]]
+position = Vector3(1, 2.85, 6.3)
+script = ExtResource("fixture")
+kind = "panel"
+color = Color(0.94,0.96,1,1)
+energy = 1
+source_glow = 0.65
+light_range = 5.5
+
+[node name="DeskLamp" type="Node3D" parent="."]
+position = Vector3(1.85, 1.18, 2.5)
+script = ExtResource("fixture")
+kind = "lamp"
+color = Color(1,0.79,0.55,1)
+energy = 0.52
+source_glow = 0.65
+light_range = 5.5
+clickable = true
+
+[node name="LampStem" type="MeshInstance3D" parent="."]
+position = Vector3(1.85, 0.93, 2.5)
+mesh = SubResource("box_0p03_0p37_0p03")
+material_override = SubResource("Satin_alloy")
+
+[node name="LampBase" type="MeshInstance3D" parent="."]
+position = Vector3(1.85, 0.76, 2.5)
+mesh = SubResource("box_0p26_0p032_0p23")
+material_override = SubResource("Medium_grey")
+
+[node name="Worktop" type="MeshInstance3D" parent="."]
+position = Vector3(1.88, 0.715, 2.38)
+mesh = SubResource("box_1p28_0p06_0p74")
+material_override = SubResource("Medium_grey")
+
+[node name="DeskPedestal0" type="MeshInstance3D" parent="."]
+position = Vector3(1.38, 0.343, 2.38)
+mesh = SubResource("box_0p1_0p686_0p62")
+material_override = ExtResource("steel")
+
+[node name="DeskPedestal1" type="MeshInstance3D" parent="."]
+position = Vector3(2.38, 0.343, 2.38)
+mesh = SubResource("box_0p1_0p686_0p62")
+material_override = ExtResource("steel")
+
+[node name="WorktopCollision" type="StaticBody3D" parent="."]
+
+[node name="Top" type="CollisionShape3D" parent="WorktopCollision"]
+position = Vector3(1.88, 0.36, 2.38)
+shape = SubResource("shape_1p28_0p72_0p74")
+
+[node name="CircuitSwitch" parent="." instance=ExtResource("switch")]
+position = Vector3(-1.13, 1.2, 2.003)
+fixtures = Array[NodePath]([NodePath("../DeskLamp")])
+fixture_group = "service_lights"
+
+[node name="LobbyPanel" type="Node3D" parent="."]
+position = Vector3(0, 2.63, 0.6)
+script = ExtResource("fixture")
+kind = "panel"
+color = Color(0.94,0.96,1,1)
+energy = 0.81
+source_glow = 0.65
+light_range = 5.5
+
+[node name="PlatformLamp" type="Node3D" parent="."]
+position = Vector3(0.75, 2.99, -4.2)
+script = ExtResource("fixture")
+kind = "panel"
+color = Color(0.94,0.96,1,1)
+energy = 1.4
+source_glow = 0.65
+light_range = 5.5
+
+[node name="ReceivingLamp" type="Node3D" parent="."]
+position = Vector3(0, 2.74, -43)
+script = ExtResource("fixture")
+kind = "panel"
+color = Color(0.94,0.96,1,1)
+energy = 0.96
+source_glow = 0.65
+light_range = 5.5
+
+[node name="RunningRail0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.87, -0.48, -23.8)
+mesh = SubResource("box_0p14_0p16_33p92")
+material_override = SubResource("Satin_alloy")
+
+[node name="RailWeb0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.87, -0.66, -23.8)
+mesh = SubResource("box_0p065_0p22_33p92")
+material_override = SubResource("Medium_grey")
+
+[node name="RailFoot0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.87, -0.78, -23.8)
+mesh = SubResource("box_0p27_0p07_33p92")
+material_override = SubResource("Rubber")
+
+[node name="RunningRail1" type="MeshInstance3D" parent="."]
+position = Vector3(0.87, -0.48, -23.8)
+mesh = SubResource("box_0p14_0p16_33p92")
+material_override = SubResource("Satin_alloy")
+
+[node name="RailWeb1" type="MeshInstance3D" parent="."]
+position = Vector3(0.87, -0.66, -23.8)
+mesh = SubResource("box_0p065_0p22_33p92")
+material_override = SubResource("Medium_grey")
+
+[node name="RailFoot1" type="MeshInstance3D" parent="."]
+position = Vector3(0.87, -0.78, -23.8)
+mesh = SubResource("box_0p27_0p07_33p92")
+material_override = SubResource("Rubber")
+
+[node name="Sleeper0" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.88, -7.48)
+mesh = SubResource("box_2p33_0p155_0p145")
+material_override = SubResource("Medium_grey")
+
+[node name="Sleeper1" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.88, -9.8)
+mesh = SubResource("box_2p33_0p155_0p145")
+material_override = SubResource("Medium_grey")
+
+[node name="Sleeper2" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.88, -12.12)
+mesh = SubResource("box_2p33_0p155_0p145")
+material_override = SubResource("Medium_grey")
+
+[node name="Sleeper3" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.88, -14.44)
+mesh = SubResource("box_2p33_0p155_0p145")
+material_override = SubResource("Medium_grey")
+
+[node name="Sleeper4" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.88, -16.76)
+mesh = SubResource("box_2p33_0p155_0p145")
+material_override = SubResource("Medium_grey")
+
+[node name="Sleeper5" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.88, -19.08)
+mesh = SubResource("box_2p33_0p155_0p145")
+material_override = SubResource("Medium_grey")
+
+[node name="Sleeper6" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.88, -21.4)
+mesh = SubResource("box_2p33_0p155_0p145")
+material_override = SubResource("Medium_grey")
+
+[node name="Sleeper7" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.88, -23.72)
+mesh = SubResource("box_2p33_0p155_0p145")
+material_override = SubResource("Medium_grey")
+
+[node name="Sleeper8" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.88, -26.04)
+mesh = SubResource("box_2p33_0p155_0p145")
+material_override = SubResource("Medium_grey")
+
+[node name="Sleeper9" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.88, -28.36)
+mesh = SubResource("box_2p33_0p155_0p145")
+material_override = SubResource("Medium_grey")
+
+[node name="Sleeper10" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.88, -30.68)
+mesh = SubResource("box_2p33_0p155_0p145")
+material_override = SubResource("Medium_grey")
+
+[node name="Sleeper11" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.88, -33)
+mesh = SubResource("box_2p33_0p155_0p145")
+material_override = SubResource("Medium_grey")
+
+[node name="Sleeper12" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.88, -35.32)
+mesh = SubResource("box_2p33_0p155_0p145")
+material_override = SubResource("Medium_grey")
+
+[node name="Sleeper13" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.88, -37.64)
+mesh = SubResource("box_2p33_0p155_0p145")
+material_override = SubResource("Medium_grey")
+
+[node name="Sleeper14" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.88, -39.96)
+mesh = SubResource("box_2p33_0p155_0p145")
+material_override = SubResource("Medium_grey")
+
+[node name="CutWall0" type="MeshInstance3D" parent="."]
+position = Vector3(-7.6, -5.1, -23.8)
+mesh = SubResource("box_4_11p2_52")
+material_override = ExtResource("ice")
+rotation_degrees = Vector3(0, -5, 9)
+
+[node name="CutWall1" type="MeshInstance3D" parent="."]
+position = Vector3(7.6, -5.1, -23.8)
+mesh = SubResource("box_4_11p2_52")
+material_override = ExtResource("ice")
+rotation_degrees = Vector3(0, 5, -9)
+
+[node name="TrenchFloor" type="MeshInstance3D" parent="."]
+position = Vector3(0, -10.8, -23.8)
+mesh = SubResource("box_20_0p6_44")
+material_override = ExtResource("blue_ice")
+
+[node name="Abutment0" type="MeshInstance3D" parent="."]
+position = Vector3(0, -5.73, -2.1)
+mesh = SubResource("box_16_11_10")
+material_override = ExtResource("ice")
+
+[node name="Abutment1" type="MeshInstance3D" parent="."]
+position = Vector3(0, -5.73, -45.6)
+mesh = SubResource("box_16_11_10")
+material_override = ExtResource("ice")
+
+[node name="ReceiverApron" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.47, -45.67)
+mesh = SubResource("box_18_1p06_10p34")
+material_override = ExtResource("ice")
+
+[node name="ReceiverShoulder0" type="MeshInstance3D" parent="."]
+position = Vector3(-6, 1.36, -45.67)
+mesh = SubResource("box_7p5_3p18_10p3")
+material_override = ExtResource("ice")
+
+[node name="ReceiverShoulder1" type="MeshInstance3D" parent="."]
+position = Vector3(6, 1.36, -45.67)
+mesh = SubResource("box_7p5_3p18_10p3")
+material_override = ExtResource("ice")
+
+[node name="GirderWeb0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.91, -1.46, -23.8)
+mesh = SubResource("box_0p09_1p02_33p9")
+material_override = SubResource("Medium_grey")
+
+[node name="GirderFlange0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.91, -2, -23.8)
+mesh = SubResource("box_0p3_0p075_33p9")
+material_override = SubResource("Satin_alloy")
+
+[node name="GirderWeb1" type="MeshInstance3D" parent="."]
+position = Vector3(0.91, -1.46, -23.8)
+mesh = SubResource("box_0p09_1p02_33p9")
+material_override = SubResource("Medium_grey")
+
+[node name="GirderFlange1" type="MeshInstance3D" parent="."]
+position = Vector3(0.91, -2, -23.8)
+mesh = SubResource("box_0p3_0p075_33p9")
+material_override = SubResource("Satin_alloy")
+
+[node name="Daylight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-54, -34, 0)
+light_color = Color(0.98,0.97,0.94,1)
+light_energy = 0.68
+light_specular = 0.12
+shadow_enabled = true
+directional_shadow_max_distance = 54
+
+[node name="LinerJoint0" type="MeshInstance3D" parent="."]
+position = Vector3(-2.15, 1.43, 2.005)
+mesh = SubResource("box_0p018_2p85_0p012")
+material_override = SubResource("Medium_grey")
+
+[node name="LinerJoint1" type="MeshInstance3D" parent="."]
+position = Vector3(1.11, 1.43, 2.005)
+mesh = SubResource("box_0p018_2p85_0p012")
+material_override = SubResource("Medium_grey")
+
+[node name="LinerJoint2" type="MeshInstance3D" parent="."]
+position = Vector3(2.56, 1.43, 2.005)
+mesh = SubResource("box_0p018_2p85_0p012")
+material_override = SubResource("Medium_grey")
+
+[node name="SwitchLegend" type="Label3D" parent="."]
+position = Vector3(-1.13, 1.349, 2.014)
+text = "LIGHTS"
+font_size = 64
+pixel_size = 0.00065
+outline_size = 0
+double_sided = false
+rotation_degrees = Vector3(0, 0, 0)
+modulate = Color(0.115, 0.15, 0.17, 1)
+
+[node name="RoomSign" type="Label3D" parent="."]
+position = Vector3(-1.69, 1.66, 2.015)
+text = "AIRLOCK   02"
+font_size = 64
+pixel_size = 0.00155
+outline_size = 0
+double_sided = false
+rotation_degrees = Vector3(0, 0, 0)
+modulate = Color(0.115, 0.15, 0.17, 1)
+
+[node name="DoorStripe" type="MeshInstance3D" parent="."]
+position = Vector3(-1.69, 1.574, 2.008)
+mesh = SubResource("box_0p57_0p015_0p012")
+material_override = SubResource("Control_blue")
+
+[node name="Lights" type="Marker3D" parent="."]
+position = Vector3(-1.85, 1.4, 2.96)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-1.19, 1.27, 2.01)
+fov = 39
+
+[node name="Airlock" type="Marker3D" parent="."]
+position = Vector3(-1.18, 1.53, 4.8)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0.02, 1.25, 1.9)
+fov = 55
+
+[node name="InsideCar" type="Marker3D" parent="."]
+position = Vector3(0.66, 1.61, -7.53)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-0.25, 0.87, -9.23)
+fov = 76
+
+[node name="DockView" type="Marker3D" parent="."]
+position = Vector3(-2.91, 1.67, -6.41)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-0.42, 1.09, -8.85)
+fov = 68
+
+[node name="Switch" type="Marker3D" parent="."]
+position = Vector3(-1.15, 0, 3.25)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="PressureLobbyCentre" type="Marker3D" parent="."]
+position = Vector3(0, 0, 0.62)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="Dispatch" type="Marker3D" parent="."]
+position = Vector3(0, 0, -5.25)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="BoardCar" type="Marker3D" parent="."]
+position = Vector3(0.09, 0, -8.82)
+script = ExtResource("marker")
+kind = "waypoint"
+metadata/ride_car = NodePath("../Cabin")
+
+[node name="FarRoom" type="Marker3D" parent="."]
+position = Vector3(0, 0, -43.8)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="CarForward" type="Marker3D" parent="."]
+position = Vector3(0.35, 1.62, -7.45)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-0.15, 1.15, -10.6)
+fov = 70
+
+[node name="CarPanel" type="Marker3D" parent="."]
+position = Vector3(0.45, 1.55, -9.85)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(1.09, 1.2, -10.33)
+fov = 45
+
+[node name="ThroughCar" type="Marker3D" parent="."]
+position = Vector3(0, 1.62, -5.6)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 1.5, -40)
+fov = 60
+
+[node name="CarOutside" type="Marker3D" parent="."]
+position = Vector3(-4.2, 0.9, -13.8)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 0.6, -8.8)
+fov = 60
+
+[node name="AirlockClose" type="Marker3D" parent="."]
+position = Vector3(0.75, 1.55, 3.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-0.1, 1.3, 1.9)
+fov = 55

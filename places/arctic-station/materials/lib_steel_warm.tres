@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Library furniture and gallery steel: warm off-white (cream) satin enamel, so the stairs, rails, chairs,
+; tables and trolleys sit with the walnut instead of glaring. The vault frame keeps lib_steel (station white).
+[resource]
+albedo_color = Color(0.72, 0.67, 0.58, 1)
+roughness = 0.6

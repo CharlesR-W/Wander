@@ -1,0 +1,364 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Station music candidates</title><style>
+:root{--bg:#f4f3f0;--fg:#1d1d1b;--mut:#6b6a66;--card:#fff;--line:#dddbd5;--acc:#2f5d7c}
+@media (prefers-color-scheme:dark){:root{--bg:#17191b;--fg:#e6e4df;--mut:#9a9893;--card:#202326;--line:#33373b;--acc:#8fb8d6}}
+body{background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,sans-serif;margin:0;padding:24px 16px 80px}
+main{max-width:860px;margin:auto} h1{font-size:22px;margin:0 0 6px} h2{font-size:18px;margin:28px 0 2px}
+.tone{color:var(--mut);margin:0 0 10px} .lead{color:var(--mut)}
+.cand{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0}
+.cand.short{border-left:4px solid var(--acc)} .top{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.name{font-weight:600;min-width:120px} .tag{font-size:12px;color:var(--acc);border:1px solid var(--acc);border-radius:10px;padding:0 7px}
+audio{height:32px;flex:1;min-width:220px} .vote label{margin-right:8px;font-size:14px}
+.meta{color:var(--mut);font-size:13px;margin-top:4px} details{font-size:13px;color:var(--mut)} details p{margin:4px 0}
+#bar{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding:8px 16px;display:flex;gap:10px;align-items:center}
+#out{flex:1;font:12px monospace;height:34px} button{font:inherit;padding:4px 12px}
+</style></head><body><main>
+<h1>Arctic station: music candidates</h1>
+<p class="lead">Eight areas, six generated loops each, all centred on D so they can crossfade. Each loop is about 77 s, mastered to −30 LUFS (quieter than room tone will be). Shortlisted loops come first, chosen by measurement only: <b>nobody has listened to these yet</b>. Players start at 30% volume; listen with something playing over them, as you would in game. Mark keep, maybe or no, then copy the text at the bottom back to the agent.</p>
+<section><h2>Arrival</h2><p class='tone'>Outside in the storm: almost nothing, a low unstable drone under the wind.</p>
+<div class="cand short" data-id="arrival/05">
+ <div class="top"><span class="name">arrival/05</span><span class="tag">shortlist</span>
+  <audio controls loop preload="none" src="candidates/arrival/05.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="arrival/05" value="keep">keep</label><label><input type="radio" name="arrival/05" value="maybe">maybe</label><label><input type="radio" name="arrival/05" value="no">no</label></span></div>
+ <div class="meta">Flags: none · pulse 0.116 · LRA 3.1 LU · join 0.99 · 1–4 kHz 0% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 1020, cfg 1)</summary><p>Minimal dark ambient: a single low organ-like tone on D with slow beating detuned partials, cold and grey, extremely sparse and continuous.</p></details>
+</div>
+<div class="cand short" data-id="arrival/03">
+ <div class="top"><span class="name">arrival/03</span><span class="tag">shortlist</span>
+  <audio controls loop preload="none" src="candidates/arrival/03.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="arrival/03" value="keep">keep</label><label><input type="radio" name="arrival/03" value="maybe">maybe</label><label><input type="radio" name="arrival/03" value="no">no</label></span></div>
+ <div class="meta">Flags: none · pulse 0.215 · LRA 4.3 LU · join 1.05 · 1–4 kHz 0% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 1010, cfg 1)</summary><p>Deep sub-bass hum centred on D that slowly drifts in and out of tune, thin airy noise above it, bleak polar emptiness. Static, no rhythm, no events.</p></details>
+</div>
+<div class="cand short" data-id="arrival/04">
+ <div class="top"><span class="name">arrival/04</span><span class="tag">shortlist</span>
+  <audio controls loop preload="none" src="candidates/arrival/04.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="arrival/04" value="keep">keep</label><label><input type="radio" name="arrival/04" value="maybe">maybe</label><label><input type="radio" name="arrival/04" value="no">no</label></span></div>
+ <div class="meta">Flags: regular pulse · pulse 0.582 · LRA 5.3 LU · join 1.07 · 1–4 kHz 0% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 1011, with negative prompt, cfg 3)</summary><p>Deep sub-bass hum centred on D that slowly drifts in and out of tune, thin airy noise above it, bleak polar emptiness. Static, no rhythm, no events.</p></details>
+</div>
+<div class="cand" data-id="arrival/01">
+ <div class="top"><span class="name">arrival/01</span>
+  <audio controls loop preload="none" src="candidates/arrival/01.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="arrival/01" value="keep">keep</label><label><input type="radio" name="arrival/01" value="maybe">maybe</label><label><input type="radio" name="arrival/01" value="no">no</label></span></div>
+ <div class="meta">Flags: many attacks · pulse 0.162 · LRA 4.6 LU · join 0.99 · 1–4 kHz 0% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 1000, cfg 1)</summary><p>A barely-there low drone on D, unstable and wavering, like a distant engine heard through a blizzard. Very sparse, dark, cold, no melody, no beat, constant level.</p></details>
+</div>
+<div class="cand" data-id="arrival/02">
+ <div class="top"><span class="name">arrival/02</span>
+  <audio controls loop preload="none" src="candidates/arrival/02.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="arrival/02" value="keep">keep</label><label><input type="radio" name="arrival/02" value="maybe">maybe</label><label><input type="radio" name="arrival/02" value="no">no</label></span></div>
+ <div class="meta">Flags: many attacks · pulse 0.091 · LRA 7.2 LU · join 1.03 · 1–4 kHz 0% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 1001, with negative prompt, cfg 3)</summary><p>A barely-there low drone on D, unstable and wavering, like a distant engine heard through a blizzard. Very sparse, dark, cold, no melody, no beat, constant level.</p></details>
+</div>
+<div class="cand" data-id="arrival/06">
+ <div class="top"><span class="name">arrival/06</span>
+  <audio controls loop preload="none" src="candidates/arrival/06.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="arrival/06" value="keep">keep</label><label><input type="radio" name="arrival/06" value="maybe">maybe</label><label><input type="radio" name="arrival/06" value="no">no</label></span></div>
+ <div class="meta">Flags: regular pulse, many attacks · pulse 0.541 · LRA 4.2 LU · join 1.91 · 1–4 kHz 0% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 1021, with negative prompt, cfg 3)</summary><p>Minimal dark ambient: a single low organ-like tone on D with slow beating detuned partials, cold and grey, extremely sparse and continuous.</p></details>
+</div></section><section><h2>Commons</h2><p class='tone'>Commons and living quarters: plain, lived-in, faint warmth.</p>
+<div class="cand short" data-id="commons/05">
+ <div class="top"><span class="name">commons/05</span><span class="tag">shortlist</span>
+  <audio controls loop preload="none" src="candidates/commons/05.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="commons/05" value="keep">keep</label><label><input type="radio" name="commons/05" value="maybe">maybe</label><label><input type="radio" name="commons/05" value="no">no</label></span></div>
+ <div class="meta">Flags: none · pulse 0.07 · LRA 1.7 LU · join 1.08 · 1–4 kHz 1% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 2020, cfg 1)</summary><p>Warm low string pad sustaining D and A, soft and domestic, faint tape warmth, static and steady, no melody, no percussion.</p></details>
+</div>
+<div class="cand short" data-id="commons/06">
+ <div class="top"><span class="name">commons/06</span><span class="tag">shortlist</span>
+  <audio controls loop preload="none" src="candidates/commons/06.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="commons/06" value="keep">keep</label><label><input type="radio" name="commons/06" value="maybe">maybe</label><label><input type="radio" name="commons/06" value="no">no</label></span></div>
+ <div class="meta">Flags: none · pulse 0.063 · LRA 2.2 LU · join 1.0 · 1–4 kHz 2% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 2021, with negative prompt, cfg 3)</summary><p>Warm low string pad sustaining D and A, soft and domestic, faint tape warmth, static and steady, no melody, no percussion.</p></details>
+</div>
+<div class="cand short" data-id="commons/01">
+ <div class="top"><span class="name">commons/01</span><span class="tag">shortlist</span>
+  <audio controls loop preload="none" src="candidates/commons/01.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="commons/01" value="keep">keep</label><label><input type="radio" name="commons/01" value="maybe">maybe</label><label><input type="radio" name="commons/01" value="no">no</label></span></div>
+ <div class="meta">Flags: none · pulse 0.073 · LRA 3.6 LU · join 0.98 · 1–4 kHz 0% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 2000, cfg 1)</summary><p>Soft warm ambient pad on D, gentle and plain, like a quiet kitchen at night. Slow, still, low in the mix, no melody, no beat.</p></details>
+</div>
+<div class="cand" data-id="commons/02">
+ <div class="top"><span class="name">commons/02</span>
+  <audio controls loop preload="none" src="candidates/commons/02.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="commons/02" value="keep">keep</label><label><input type="radio" name="commons/02" value="maybe">maybe</label><label><input type="radio" name="commons/02" value="no">no</label></span></div>
+ <div class="meta">Flags: regular pulse, many attacks, loudness swings · pulse 0.36 · LRA 9.1 LU · join 1.08 · 1–4 kHz 0% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 2001, with negative prompt, cfg 3)</summary><p>Soft warm ambient pad on D, gentle and plain, like a quiet kitchen at night. Slow, still, low in the mix, no melody, no beat.</p></details>
+</div>
+<div class="cand" data-id="commons/03">
+ <div class="top"><span class="name">commons/03</span>
+  <audio controls loop preload="none" src="candidates/commons/03.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="commons/03" value="keep">keep</label><label><input type="radio" name="commons/03" value="maybe">maybe</label><label><input type="radio" name="commons/03" value="no">no</label></span></div>
+ <div class="meta">Flags: none · pulse 0.159 · LRA 3.8 LU · join 1.05 · 1–4 kHz 1% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 2010, cfg 1)</summary><p>Calm homely drone, warm analog synth pad holding a D major chord with soft felt texture, very slow breathing swells, continuous, unobtrusive background.</p></details>
+</div>
+<div class="cand" data-id="commons/04">
+ <div class="top"><span class="name">commons/04</span>
+  <audio controls loop preload="none" src="candidates/commons/04.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="commons/04" value="keep">keep</label><label><input type="radio" name="commons/04" value="maybe">maybe</label><label><input type="radio" name="commons/04" value="no">no</label></span></div>
+ <div class="meta">Flags: none · pulse 0.173 · LRA 5.1 LU · join 1.12 · 1–4 kHz 0% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 2011, with negative prompt, cfg 3)</summary><p>Calm homely drone, warm analog synth pad holding a D major chord with soft felt texture, very slow breathing swells, continuous, unobtrusive background.</p></details>
+</div></section><section><h2>Library</h2><p class='tone'>Library: the warmest place, warmth that doesn&#x27;t quite succeed; a warm, slightly unresolved pad.</p>
+<div class="cand short" data-id="library/05">
+ <div class="top"><span class="name">library/05</span><span class="tag">shortlist</span>
+  <audio controls loop preload="none" src="candidates/library/05.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="library/05" value="keep">keep</label><label><input type="radio" name="library/05" value="maybe">maybe</label><label><input type="radio" name="library/05" value="no">no</label></span></div>
+ <div class="meta">Flags: none · pulse 0.074 · LRA 2.9 LU · join 1.07 · 1–4 kHz 0% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 3020, cfg 1)</summary><p>Soft analog pad on D with warm low mids and a faint cold shimmer on top, hopeful yet unresolved, static harmony, background ambience for reading.</p></details>
+</div>
+<div class="cand short" data-id="library/03">
+ <div class="top"><span class="name">library/03</span><span class="tag">shortlist</span>
+  <audio controls loop preload="none" src="candidates/library/03.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="library/03" value="keep">keep</label><label><input type="radio" name="library/03" value="maybe">maybe</label><label><input type="radio" name="library/03" value="no">no</label></span></div>
+ <div class="meta">Flags: none · pulse 0.124 · LRA 1.6 LU · join 1.04 · 1–4 kHz 3% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 3010, cfg 1)</summary><p>Gentle warm drone of bowed strings and soft organ holding a Dsus2 chord that never resolves, cozy but wistful, snow outside, very slow and still.</p></details>
+</div>
+<div class="cand short" data-id="library/02">
+ <div class="top"><span class="name">library/02</span><span class="tag">shortlist</span>
+  <audio controls loop preload="none" src="candidates/library/02.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="library/02" value="keep">keep</label><label><input type="radio" name="library/02" value="maybe">maybe</label><label><input type="radio" name="library/02" value="no">no</label></span></div>
+ <div class="meta">Flags: many attacks · pulse 0.131 · LRA 6.2 LU · join 1.03 · 1–4 kHz 0% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 3001, with negative prompt, cfg 3)</summary><p>Warm ambient pad on D with an unresolved suspended second, wooden and soft, slightly melancholic, slow swells like breathing, no melody, no beat, continuous.</p></details>
+</div>
+<div class="cand" data-id="library/01">
+ <div class="top"><span class="name">library/01</span>
+  <audio controls loop preload="none" src="candidates/library/01.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="library/01" value="keep">keep</label><label><input type="radio" name="library/01" value="maybe">maybe</label><label><input type="radio" name="library/01" value="no">no</label></span></div>
+ <div class="meta">Flags: many attacks, loudness swings · pulse 0.142 · LRA 10.8 LU · join 1.0 · 1–4 kHz 0% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 3000, cfg 1)</summary><p>Warm ambient pad on D with an unresolved suspended second, wooden and soft, slightly melancholic, slow swells like breathing, no melody, no beat, continuous.</p></details>
+</div>
+<div class="cand" data-id="library/04">
+ <div class="top"><span class="name">library/04</span>
+  <audio controls loop preload="none" src="candidates/library/04.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="library/04" value="keep">keep</label><label><input type="radio" name="library/04" value="maybe">maybe</label><label><input type="radio" name="library/04" value="no">no</label></span></div>
+ <div class="meta">Flags: regular pulse, many attacks, loudness swings · pulse 0.382 · LRA 10.6 LU · join 1.06 · 1–4 kHz 1% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 3011, with negative prompt, cfg 3)</summary><p>Gentle warm drone of bowed strings and soft organ holding a Dsus2 chord that never resolves, cozy but wistful, snow outside, very slow and still.</p></details>
+</div>
+<div class="cand" data-id="library/06">
+ <div class="top"><span class="name">library/06</span>
+  <audio controls loop preload="none" src="candidates/library/06.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="library/06" value="keep">keep</label><label><input type="radio" name="library/06" value="maybe">maybe</label><label><input type="radio" name="library/06" value="no">no</label></span></div>
+ <div class="meta">Flags: many attacks · pulse 0.064 · LRA 5.5 LU · join 1.02 · 1–4 kHz 0% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 3021, with negative prompt, cfg 3)</summary><p>Soft analog pad on D with warm low mids and a faint cold shimmer on top, hopeful yet unresolved, static harmony, background ambience for reading.</p></details>
+</div></section><section><h2>Observatory</h2><p class='tone'>Observatory: a glass dome over snow; open, airy, glassy, slow.</p>
+<div class="cand short" data-id="observatory/01">
+ <div class="top"><span class="name">observatory/01</span><span class="tag">shortlist</span>
+  <audio controls loop preload="none" src="candidates/observatory/01.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="observatory/01" value="keep">keep</label><label><input type="radio" name="observatory/01" value="maybe">maybe</label><label><input type="radio" name="observatory/01" value="no">no</label></span></div>
+ <div class="meta">Flags: none · pulse 0.109 · LRA 2.5 LU · join 1.0 · 1–4 kHz 1% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 4000, cfg 1)</summary><p>Airy glassy ambient pad on D, open and spacious, soft high harmonics like wet fingers on glass, very slow, no melody, no beat, continuous.</p></details>
+</div>
+<div class="cand short" data-id="observatory/03">
+ <div class="top"><span class="name">observatory/03</span><span class="tag">shortlist</span>
+  <audio controls loop preload="none" src="candidates/observatory/03.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="observatory/03" value="keep">keep</label><label><input type="radio" name="observatory/03" value="maybe">maybe</label><label><input type="radio" name="observatory/03" value="no">no</label></span></div>
+ <div class="meta">Flags: none · pulse 0.156 · LRA 6.9 LU · join 1.02 · 1–4 kHz 2% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 4010, cfg 1)</summary><p>Wide spacious drone in D with crystalline shimmer and long reverb, bright cold light through glass, weightless and calm, static.</p></details>
+</div>
+<div class="cand short" data-id="observatory/05">
+ <div class="top"><span class="name">observatory/05</span><span class="tag">shortlist</span>
+  <audio controls loop preload="none" src="candidates/observatory/05.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="observatory/05" value="keep">keep</label><label><input type="radio" name="observatory/05" value="maybe">maybe</label><label><input type="radio" name="observatory/05" value="no">no</label></span></div>
+ <div class="meta">Flags: many attacks · pulse 0.164 · LRA 3.2 LU · join 1.03 · 1–4 kHz 3% · key C shifted +2 · 77.0 s loop</div>
+ <details><summary>Prompt (seed 4020, cfg 1)</summary><p>Soft breathy synth pad holding D and A with gentle glass harmonica overtones, slowly evolving, open sky, serene, no rhythm.</p></details>
+</div>
+<div class="cand" data-id="observatory/02">
+ <div class="top"><span class="name">observatory/02</span>
+  <audio controls loop preload="none" src="candidates/observatory/02.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="observatory/02" value="keep">keep</label><label><input type="radio" name="observatory/02" value="maybe">maybe</label><label><input type="radio" name="observatory/02" value="no">no</label></span></div>
+ <div class="meta">Flags: regular pulse, many attacks, strong 1–4 kHz (may mask speech) · pulse 0.507 · LRA 8.0 LU · join 0.99 · 1–4 kHz 18% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 4001, with negative prompt, cfg 3)</summary><p>Airy glassy ambient pad on D, open and spacious, soft high harmonics like wet fingers on glass, very slow, no melody, no beat, continuous.</p></details>
+</div>
+<div class="cand" data-id="observatory/04">
+ <div class="top"><span class="name">observatory/04</span>
+  <audio controls loop preload="none" src="candidates/observatory/04.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="observatory/04" value="keep">keep</label><label><input type="radio" name="observatory/04" value="maybe">maybe</label><label><input type="radio" name="observatory/04" value="no">no</label></span></div>
+ <div class="meta">Flags: many attacks, loudness swings · pulse 0.23 · LRA 6.8 LU · join 1.21 · 1–4 kHz 6% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 4011, with negative prompt, cfg 3)</summary><p>Wide spacious drone in D with crystalline shimmer and long reverb, bright cold light through glass, weightless and calm, static.</p></details>
+</div>
+<div class="cand" data-id="observatory/06">
+ <div class="top"><span class="name">observatory/06</span>
+  <audio controls loop preload="none" src="candidates/observatory/06.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="observatory/06" value="keep">keep</label><label><input type="radio" name="observatory/06" value="maybe">maybe</label><label><input type="radio" name="observatory/06" value="no">no</label></span></div>
+ <div class="meta">Flags: many attacks, strong 1–4 kHz (may mask speech) · pulse 0.095 · LRA 5.1 LU · join 1.01 · 1–4 kHz 13% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 4021, with negative prompt, cfg 3)</summary><p>Soft breathy synth pad holding D and A with gentle glass harmonica overtones, slowly evolving, open sky, serene, no rhythm.</p></details>
+</div></section><section><h2>Rail</h2><p class='tone'>Rail ride over the crevasse in a white-out: suspended, a low drone, tension without threat.</p>
+<div class="cand short" data-id="rail/04">
+ <div class="top"><span class="name">rail/04</span><span class="tag">shortlist</span>
+  <audio controls loop preload="none" src="candidates/rail/04.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="rail/04" value="keep">keep</label><label><input type="radio" name="rail/04" value="maybe">maybe</label><label><input type="radio" name="rail/04" value="no">no</label></span></div>
+ <div class="meta">Flags: none · pulse 0.11 · LRA 2.0 LU · join 1.04 · 1–4 kHz 1% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 5011, with negative prompt, cfg 3)</summary><p>Dark ambient drone, sustained low cello and synth on D, hovering and suspended, quiet unease that never resolves or grows, continuous.</p></details>
+</div>
+<div class="cand short" data-id="rail/03">
+ <div class="top"><span class="name">rail/03</span><span class="tag">shortlist</span>
+  <audio controls loop preload="none" src="candidates/rail/03.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="rail/03" value="keep">keep</label><label><input type="radio" name="rail/03" value="maybe">maybe</label><label><input type="radio" name="rail/03" value="no">no</label></span></div>
+ <div class="meta">Flags: none · pulse 0.064 · LRA 5.5 LU · join 1.01 · 1–4 kHz 1% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 5010, cfg 1)</summary><p>Dark ambient drone, sustained low cello and synth on D, hovering and suspended, quiet unease that never resolves or grows, continuous.</p></details>
+</div>
+<div class="cand short" data-id="rail/06">
+ <div class="top"><span class="name">rail/06</span><span class="tag">shortlist</span>
+  <audio controls loop preload="none" src="candidates/rail/06.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="rail/06" value="keep">keep</label><label><input type="radio" name="rail/06" value="maybe">maybe</label><label><input type="radio" name="rail/06" value="no">no</label></span></div>
+ <div class="meta">Flags: none · pulse 0.071 · LRA 6.1 LU · join 1.18 · 1–4 kHz 2% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 5021, with negative prompt, cfg 3)</summary><p>Low airy drone on D with slowly sliding high harmonics, floating over a void, tense but calm, static intensity, no rhythm.</p></details>
+</div>
+<div class="cand" data-id="rail/01">
+ <div class="top"><span class="name">rail/01</span>
+  <audio controls loop preload="none" src="candidates/rail/01.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="rail/01" value="keep">keep</label><label><input type="radio" name="rail/01" value="maybe">maybe</label><label><input type="radio" name="rail/01" value="no">no</label></span></div>
+ <div class="meta">Flags: many attacks, loudness swings · pulse 0.331 · LRA 11.0 LU · join 1.01 · 1–4 kHz 0% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 5000, cfg 1)</summary><p>Suspended low drone on D with a faint unresolved fifth, held tension without threat, white-out, slow and steady, no melody, no beat, no build.</p></details>
+</div>
+<div class="cand" data-id="rail/02">
+ <div class="top"><span class="name">rail/02</span>
+  <audio controls loop preload="none" src="candidates/rail/02.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="rail/02" value="keep">keep</label><label><input type="radio" name="rail/02" value="maybe">maybe</label><label><input type="radio" name="rail/02" value="no">no</label></span></div>
+ <div class="meta">Flags: many attacks · pulse 0.083 · LRA 7.1 LU · join 1.06 · 1–4 kHz 0% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 5001, with negative prompt, cfg 3)</summary><p>Suspended low drone on D with a faint unresolved fifth, held tension without threat, white-out, slow and steady, no melody, no beat, no build.</p></details>
+</div>
+<div class="cand" data-id="rail/05">
+ <div class="top"><span class="name">rail/05</span>
+  <audio controls loop preload="none" src="candidates/rail/05.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="rail/05" value="keep">keep</label><label><input type="radio" name="rail/05" value="maybe">maybe</label><label><input type="radio" name="rail/05" value="no">no</label></span></div>
+ <div class="meta">Flags: many attacks · pulse 0.119 · LRA 5.0 LU · join 1.05 · 1–4 kHz 6% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 5020, cfg 1)</summary><p>Low airy drone on D with slowly sliding high harmonics, floating over a void, tense but calm, static intensity, no rhythm.</p></details>
+</div></section><section><h2>Far room</h2><p class='tone'>Far room: a clean room never used; a quiet heartbreak. Near silence, one very faint sustained tone.</p>
+<div class="cand short" data-id="far-room/05">
+ <div class="top"><span class="name">far-room/05</span><span class="tag">shortlist</span>
+  <audio controls loop preload="none" src="candidates/far-room/05.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="far-room/05" value="keep">keep</label><label><input type="radio" name="far-room/05" value="maybe">maybe</label><label><input type="radio" name="far-room/05" value="no">no</label></span></div>
+ <div class="meta">Flags: none · pulse 0.119 · LRA 0.8 LU · join 1.0 · 1–4 kHz 1% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 6020, cfg 1)</summary><p>Extremely minimal soft drone on D, a quiet held organ note in an empty room, gentle sadness, nothing happens, constant level.</p></details>
+</div>
+<div class="cand short" data-id="far-room/06">
+ <div class="top"><span class="name">far-room/06</span><span class="tag">shortlist</span>
+  <audio controls loop preload="none" src="candidates/far-room/06.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="far-room/06" value="keep">keep</label><label><input type="radio" name="far-room/06" value="maybe">maybe</label><label><input type="radio" name="far-room/06" value="no">no</label></span></div>
+ <div class="meta">Flags: none · pulse 0.316 · LRA 7.4 LU · join 1.02 · 1–4 kHz 0% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 6021, with negative prompt, cfg 3)</summary><p>Extremely minimal soft drone on D, a quiet held organ note in an empty room, gentle sadness, nothing happens, constant level.</p></details>
+</div>
+<div class="cand short" data-id="far-room/04">
+ <div class="top"><span class="name">far-room/04</span><span class="tag">shortlist</span>
+  <audio controls loop preload="none" src="candidates/far-room/04.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="far-room/04" value="keep">keep</label><label><input type="radio" name="far-room/04" value="maybe">maybe</label><label><input type="radio" name="far-room/04" value="no">no</label></span></div>
+ <div class="meta">Flags: many attacks · pulse 0.325 · LRA 6.2 LU · join 1.04 · 1–4 kHz 1% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 6011, with negative prompt, cfg 3)</summary><p>Near-silent ambient: one quiet sine-like pad note on A, very soft room air around it, still and tender, continuous.</p></details>
+</div>
+<div class="cand" data-id="far-room/01">
+ <div class="top"><span class="name">far-room/01</span>
+  <audio controls loop preload="none" src="candidates/far-room/01.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="far-room/01" value="keep">keep</label><label><input type="radio" name="far-room/01" value="maybe">maybe</label><label><input type="radio" name="far-room/01" value="no">no</label></span></div>
+ <div class="meta">Flags: many attacks, loudness swings · pulse 0.089 · LRA 15.2 LU · join 1.08 · 1–4 kHz 0% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 6000, cfg 1)</summary><p>A single very faint sustained tone on D, almost silent, soft and pure, tender and lonely, no movement, no melody, no beat.</p></details>
+</div>
+<div class="cand" data-id="far-room/02">
+ <div class="top"><span class="name">far-room/02</span>
+  <audio controls loop preload="none" src="candidates/far-room/02.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="far-room/02" value="keep">keep</label><label><input type="radio" name="far-room/02" value="maybe">maybe</label><label><input type="radio" name="far-room/02" value="no">no</label></span></div>
+ <div class="meta">Flags: regular pulse, many attacks, loudness swings · pulse 0.642 · LRA 14.5 LU · join 1.12 · 1–4 kHz 3% · key A · 77.0 s loop</div>
+ <details><summary>Prompt (seed 6001, with negative prompt, cfg 3)</summary><p>A single very faint sustained tone on D, almost silent, soft and pure, tender and lonely, no movement, no melody, no beat.</p></details>
+</div>
+<div class="cand" data-id="far-room/03">
+ <div class="top"><span class="name">far-room/03</span>
+  <audio controls loop preload="none" src="candidates/far-room/03.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="far-room/03" value="keep">keep</label><label><input type="radio" name="far-room/03" value="maybe">maybe</label><label><input type="radio" name="far-room/03" value="no">no</label></span></div>
+ <div class="meta">Flags: many attacks · pulse 0.108 · LRA 3.0 LU · join 1.0 · 1–4 kHz 0% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 6010, cfg 1)</summary><p>Near-silent ambient: one quiet sine-like pad note on A, very soft room air around it, still and tender, continuous.</p></details>
+</div></section><section><h2>Cavern</h2><p class='tone'>Ice cavern: a vast safe natural wonder; a long reverberant tone, deep and cold but not ominous.</p>
+<div class="cand short" data-id="cavern/03">
+ <div class="top"><span class="name">cavern/03</span><span class="tag">shortlist</span>
+  <audio controls loop preload="none" src="candidates/cavern/03.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="cavern/03" value="keep">keep</label><label><input type="radio" name="cavern/03" value="maybe">maybe</label><label><input type="radio" name="cavern/03" value="no">no</label></span></div>
+ <div class="meta">Flags: none · pulse 0.18 · LRA 2.5 LU · join 1.03 · 1–4 kHz 1% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 7010, cfg 1)</summary><p>Deep cathedral-like ambient pad on D with enormous natural reverb, cold crystalline overtones, awe and calm, static and continuous.</p></details>
+</div>
+<div class="cand short" data-id="cavern/04">
+ <div class="top"><span class="name">cavern/04</span><span class="tag">shortlist</span>
+  <audio controls loop preload="none" src="candidates/cavern/04.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="cavern/04" value="keep">keep</label><label><input type="radio" name="cavern/04" value="maybe">maybe</label><label><input type="radio" name="cavern/04" value="no">no</label></span></div>
+ <div class="meta">Flags: none · pulse 0.08 · LRA 4.2 LU · join 1.1 · 1–4 kHz 0% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 7011, with negative prompt, cfg 3)</summary><p>Deep cathedral-like ambient pad on D with enormous natural reverb, cold crystalline overtones, awe and calm, static and continuous.</p></details>
+</div>
+<div class="cand short" data-id="cavern/06">
+ <div class="top"><span class="name">cavern/06</span><span class="tag">shortlist</span>
+  <audio controls loop preload="none" src="candidates/cavern/06.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="cavern/06" value="keep">keep</label><label><input type="radio" name="cavern/06" value="maybe">maybe</label><label><input type="radio" name="cavern/06" value="no">no</label></span></div>
+ <div class="meta">Flags: none · pulse 0.104 · LRA 3.5 LU · join 1.06 · 1–4 kHz 0% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 7021, with negative prompt, cfg 3)</summary><p>Low sustained bowed tone on D echoing in a giant frozen cavern, soft icy shimmer high above, grand but gentle, no rhythm, no build.</p></details>
+</div>
+<div class="cand" data-id="cavern/01">
+ <div class="top"><span class="name">cavern/01</span>
+  <audio controls loop preload="none" src="candidates/cavern/01.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="cavern/01" value="keep">keep</label><label><input type="radio" name="cavern/01" value="maybe">maybe</label><label><input type="radio" name="cavern/01" value="no">no</label></span></div>
+ <div class="meta">Flags: none · pulse 0.113 · LRA 4.3 LU · join 1.03 · 1–4 kHz 6% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 7000, cfg 1)</summary><p>Vast reverberant drone on D in a huge ice cave, deep and cold but peaceful and wondrous, long slow swells, no melody, no beat.</p></details>
+</div>
+<div class="cand" data-id="cavern/02">
+ <div class="top"><span class="name">cavern/02</span>
+  <audio controls loop preload="none" src="candidates/cavern/02.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="cavern/02" value="keep">keep</label><label><input type="radio" name="cavern/02" value="maybe">maybe</label><label><input type="radio" name="cavern/02" value="no">no</label></span></div>
+ <div class="meta">Flags: regular pulse, many attacks, loudness swings, strong 1–4 kHz (may mask speech) · pulse 0.518 · LRA 14.8 LU · join 1.07 · 1–4 kHz 33% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 7001, with negative prompt, cfg 3)</summary><p>Vast reverberant drone on D in a huge ice cave, deep and cold but peaceful and wondrous, long slow swells, no melody, no beat.</p></details>
+</div>
+<div class="cand" data-id="cavern/05">
+ <div class="top"><span class="name">cavern/05</span>
+  <audio controls loop preload="none" src="candidates/cavern/05.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="cavern/05" value="keep">keep</label><label><input type="radio" name="cavern/05" value="maybe">maybe</label><label><input type="radio" name="cavern/05" value="no">no</label></span></div>
+ <div class="meta">Flags: regular pulse · pulse 0.396 · LRA 4.9 LU · join 1.01 · 1–4 kHz 11% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 7020, cfg 1)</summary><p>Low sustained bowed tone on D echoing in a giant frozen cavern, soft icy shimmer high above, grand but gentle, no rhythm, no build.</p></details>
+</div></section><section><h2>Cavern room</h2><p class='tone'>The room above the cavern: the nicest room, used as a workroom that faces away from its view; near silence, related to the far room.</p>
+<div class="cand short" data-id="cavern-room/06">
+ <div class="top"><span class="name">cavern-room/06</span><span class="tag">shortlist</span>
+  <audio controls loop preload="none" src="candidates/cavern-room/06.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="cavern-room/06" value="keep">keep</label><label><input type="radio" name="cavern-room/06" value="maybe">maybe</label><label><input type="radio" name="cavern-room/06" value="no">no</label></span></div>
+ <div class="meta">Flags: none · pulse 0.141 · LRA 7.5 LU · join 1.08 · 1–4 kHz 0% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 8021, with negative prompt, cfg 3)</summary><p>Very minimal quiet drone on D with a hint of warmth and a distant cold echo beneath, tender and unspoken, constant level.</p></details>
+</div>
+<div class="cand short" data-id="cavern-room/05">
+ <div class="top"><span class="name">cavern-room/05</span><span class="tag">shortlist</span>
+  <audio controls loop preload="none" src="candidates/cavern-room/05.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="cavern-room/05" value="keep">keep</label><label><input type="radio" name="cavern-room/05" value="maybe">maybe</label><label><input type="radio" name="cavern-room/05" value="no">no</label></span></div>
+ <div class="meta">Flags: none · pulse 0.245 · LRA 6.8 LU · join 1.05 · 1–4 kHz 1% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 8020, cfg 1)</summary><p>Very minimal quiet drone on D with a hint of warmth and a distant cold echo beneath, tender and unspoken, constant level.</p></details>
+</div>
+<div class="cand short" data-id="cavern-room/03">
+ <div class="top"><span class="name">cavern-room/03</span><span class="tag">shortlist</span>
+  <audio controls loop preload="none" src="candidates/cavern-room/03.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="cavern-room/03" value="keep">keep</label><label><input type="radio" name="cavern-room/03" value="maybe">maybe</label><label><input type="radio" name="cavern-room/03" value="no">no</label></span></div>
+ <div class="meta">Flags: loudness swings · pulse 0.303 · LRA 10.3 LU · join 1.04 · 1–4 kHz 0% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 8010, cfg 1)</summary><p>Near-silent soft pad on D and A, warm but distant, like a lamp left on in a quiet room, still and continuous.</p></details>
+</div>
+<div class="cand" data-id="cavern-room/01">
+ <div class="top"><span class="name">cavern-room/01</span>
+  <audio controls loop preload="none" src="candidates/cavern-room/01.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="cavern-room/01" value="keep">keep</label><label><input type="radio" name="cavern-room/01" value="maybe">maybe</label><label><input type="radio" name="cavern-room/01" value="no">no</label></span></div>
+ <div class="meta">Flags: many attacks · pulse 0.066 · LRA 0.5 LU · join 1.04 · 1–4 kHz 2% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 8000, cfg 1)</summary><p>A faint warm sustained tone on D, almost silent, quiet and plain, a little sad, held steady, no melody, no beat.</p></details>
+</div>
+<div class="cand" data-id="cavern-room/02">
+ <div class="top"><span class="name">cavern-room/02</span>
+  <audio controls loop preload="none" src="candidates/cavern-room/02.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="cavern-room/02" value="keep">keep</label><label><input type="radio" name="cavern-room/02" value="maybe">maybe</label><label><input type="radio" name="cavern-room/02" value="no">no</label></span></div>
+ <div class="meta">Flags: regular pulse, many attacks, loudness swings · pulse 0.519 · LRA 18.4 LU · join 1.03 · 1–4 kHz 0% · key D · 77.0 s loop</div>
+ <details><summary>Prompt (seed 8001, with negative prompt, cfg 3)</summary><p>A faint warm sustained tone on D, almost silent, quiet and plain, a little sad, held steady, no melody, no beat.</p></details>
+</div>
+<div class="cand" data-id="cavern-room/04">
+ <div class="top"><span class="name">cavern-room/04</span>
+  <audio controls loop preload="none" src="candidates/cavern-room/04.ogg"></audio>
+  <span class="vote"><label><input type="radio" name="cavern-room/04" value="keep">keep</label><label><input type="radio" name="cavern-room/04" value="maybe">maybe</label><label><input type="radio" name="cavern-room/04" value="no">no</label></span></div>
+ <div class="meta">Flags: many attacks · pulse 0.12 · LRA 3.4 LU · join 1.0 · 1–4 kHz 0% · key A · 77.0 s loop</div>
+ <details><summary>Prompt (seed 8011, with negative prompt, cfg 3)</summary><p>Near-silent soft pad on D and A, warm but distant, like a lamp left on in a quiet room, still and continuous.</p></details>
+</div></section>
+<p class="lead">Measures: pulse = beat regularity (0–1, lower is better); LRA = loudness range; join = spectral jump at the loop point relative to the rest (1 is seamless); 1–4 kHz = share of energy where speech lives. Generated with Stable Audio 3 medium on Modal. Prompts and seeds are in candidates.json.</p>
+</main>
+<div id="bar"><textarea id="out" readonly></textarea><button id="copy">Copy</button></div>
+<script>
+const K='arctic-music-votes';let v={};try{v=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+document.querySelectorAll('audio').forEach(a=>{a.volume=0.3;a.addEventListener('play',()=>document.querySelectorAll('audio').forEach(b=>{if(b!==a)b.pause()}))});
+function render(){const o=document.getElementById('out');const e=Object.entries(v).sort();o.value=e.length?e.map(([k,x])=>k+': '+x).join('\n'):'(no marks yet)'}
+document.querySelectorAll('input[type=radio]').forEach(r=>{if(v[r.name]===r.value)r.checked=true;r.addEventListener('change',()=>{v[r.name]=r.value;try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}render()})});
+document.getElementById('copy').onclick=()=>{const o=document.getElementById('out');o.select();navigator.clipboard?.writeText(o.value)};render();
+</script></body></html>

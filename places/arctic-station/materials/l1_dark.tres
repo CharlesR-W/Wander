@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" load_steps=1 format=3]
+
+; L-1 black rubber and plastic (handles, feet, seals).
+[resource]
+albedo_color = Color(0.05, 0.05, 0.055, 1)
+roughness = 0.6
+metallic = 0

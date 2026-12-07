@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://assets/shared/materials/steel_grating.gdshader" id="sh"]
+[ext_resource type="Texture2D" path="res://assets/shared/materials/steel_grating_albedo.png" id="alb"]
+[ext_resource type="Texture2D" path="res://assets/shared/materials/steel_grating_normal.png" id="nrm"]
+[ext_resource type="Texture2D" path="res://assets/shared/materials/steel_grating_rough.png" id="rgh"]
+
+[resource]
+shader = ExtResource("sh")
+shader_parameter/albedo_tex = ExtResource("alb")
+shader_parameter/normal_tex = ExtResource("nrm")
+shader_parameter/rough_tex = ExtResource("rgh")
+shader_parameter/tile_m = 0.2
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/metallic = 0.2
+shader_parameter/normal_strength = 0.4
+shader_parameter/see_through = true
+shader_parameter/grazing_close = 0.8
+shader_parameter/lod_close = 0.22
+shader_parameter/far_color = Color(0.5, 0.51, 0.52, 1)

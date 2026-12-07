@@ -1,0 +1,91 @@
+[gd_resource type="Environment" load_steps=4 format=3]
+
+[ext_resource type="Shader" path="res://core/look/polar_sky.gdshader" id="sky_shader"]
+
+[sub_resource type="ShaderMaterial" id="sky_mat"]
+shader = ExtResource("sky_shader")
+shader_parameter/top_color = Color(0.012, 0.014, 0.02, 1)
+shader_parameter/horizon_color = Color(0.025, 0.028, 0.035, 1)
+shader_parameter/ground_color = Color(0.02, 0.022, 0.028, 1)
+shader_parameter/horizon_sharpness = 1.2
+shader_parameter/energy = 1.0
+shader_parameter/sun_disc = 0.0
+shader_parameter/sun_halo = 0.0
+shader_parameter/sun_halo_power = 8.0
+shader_parameter/sun_horizon_tint = Color(1, 1, 1, 1)
+shader_parameter/sun_horizon_glow = 0.0
+shader_parameter/cloud_cover = 1.0
+shader_parameter/cloud_color = Color(0.02, 0.022, 0.028, 1)
+shader_parameter/stars = 0.0
+shader_parameter/aurora = 0.0
+shader_parameter/aurora_color = Color(0.35, 0.95, 0.65, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[resource]
+resource_name = "polar_night_storm"
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 4
+ssao_enabled = true
+ssao_radius = 1.2
+ssao_intensity = 1.4
+glow_enabled = true
+fog_enabled = true
+fog_mode = 1
+volumetric_fog_enabled = true
+volumetric_fog_length = 64.0
+adjustment_enabled = true
+ambient_light_energy = 1.0
+tonemap_exposure = 1.5
+fog_light_color = Color(0.022, 0.025, 0.032, 1)
+fog_density = 1.0
+fog_depth_begin = 20.0
+fog_depth_end = 180.0
+fog_depth_curve = 0.7
+fog_sky_affect = 1.0
+fog_sun_scatter = 0.0
+volumetric_fog_density = 0.024
+volumetric_fog_albedo = Color(0.95, 0.96, 1, 1)
+volumetric_fog_emission = Color(0, 0, 0, 1)
+volumetric_fog_emission_energy = 1.0
+volumetric_fog_ambient_inject = 0.15
+volumetric_fog_anisotropy = 0.2
+volumetric_fog_sky_affect = 0.6
+glow_intensity = 0.7
+glow_bloom = 0.03
+glow_hdr_threshold = 0.9
+adjustment_contrast = 0.95
+adjustment_saturation = 0.8
+metadata/doc = "Storm, night: the same breathing blizzard in the dark. No moon; flakes and fog show only where lamps reach them."
+metadata/sun_rotation = Vector3(-20, 150, 0)
+metadata/sun_color = Color(0.9, 0.9, 0.95, 1)
+metadata/sun_energy = 0.0
+metadata/sun_shadow_opacity = 0.0
+metadata/sun_angular = 2.0
+metadata/sun_fog_energy = 0.0
+metadata/precip_amount = 0.75
+metadata/precip_fall = 1.6
+metadata/precip_wind = Vector3(12, 0, 3.5)
+metadata/precip_size = Vector2(0.02, 0.4)
+metadata/precip_color = Color(0.85, 0.87, 0.92, 0.9)
+metadata/precip_glow = 0.02
+metadata/indoor_light = Color(0.15, 0.17, 0.22, 1)
+metadata/indoor_light_energy = 0.08
+metadata/precip_height = -1.0
+metadata/storm = 1.0
+metadata/gust_vfog = Vector2(0.2, 2.6)
+metadata/gust_fog_end = Vector2(2.8, 0.35)
+metadata/gust_precip = Vector2(0.35, 1.33)
+metadata/gust_wind = Vector2(0.55, 1.35)
+metadata/gust_db = Vector2(-7, 3)
+metadata/drift_amount = 0.8
+metadata/drift_height = 0.8
+metadata/drift_size = Vector2(0.04, 1.0)
+metadata/drift_color = Color(0.75, 0.77, 0.82, 0.25)
+metadata/drift_glow = 0.015
+metadata/lamp_snow = 1.0
+metadata/outdoor_ssao = false

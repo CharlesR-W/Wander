@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Far room v4: flat white plaster ceiling and cornice.
+[resource]
+albedo_color = Color(0.88, 0.875, 0.86, 1)
+roughness = 0.92

@@ -1,0 +1,601 @@
+; Dev place for rail line v2 (docs/arctic-prep/RAIL_V2.md). Written by author_place.py: edit that.
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/weather.gd" id="weather"]
+[ext_resource type="Script" path="res://core/kit/snowfield.gd" id="snowfield"]
+[ext_resource type="Material" path="res://assets/shared/materials/snow.tres" id="snow"]
+[ext_resource type="Material" path="res://assets/shared/materials/white_steel.tres" id="steel"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_wind_light.ogg" id="wind_light"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_hail_on_glass.ogg" id="hail"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_blizzard_howl.ogg" id="howl"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/arrival.tscn" id="arrival"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/commons.tscn" id="commons"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/library.tscn" id="library"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/library_centre.tscn" id="libc"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/tower.tscn" id="tower"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/observatory.tscn" id="obs"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/far_room.tscn" id="farroom"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/rail_car.tscn" id="car"]
+[ext_resource type="Script" path="res://places/as-crossing-v2/far_cull.gd" id="farcull"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/crossing_v2.tscn" id="crossing"]
+[ext_resource type="Script" path="res://places/as-crossing/nav_sync.gd" id="navsync"]
+[ext_resource type="Script" path="res://places/as-crossing/car_pose.gd" id="pose"]
+[ext_resource type="Shader" path="res://places/arctic-station/materials/cr_far_halo.gdshader" id="farhalo"]
+
+[sub_resource type="ShaderMaterial" id="bs_halo"]
+shader = ExtResource("farhalo")
+shader_parameter/color = Color(0.15, 0.8, 1, 1)
+shader_parameter/energy = 4.0
+shader_parameter/sharpness = 7.0
+shader_parameter/fade_distance = 500.0
+shader_parameter/near_fade = 30.0
+shader_parameter/min_angle = 0.02
+shader_parameter/quad_size = 2.4
+shader_parameter/ring_dark = 0.4
+
+[sub_resource type="QuadMesh" id="bs_quad"]
+size = Vector2(2.4, 2.4)
+material = SubResource("bs_halo")
+
+
+[node name="AsCrossingV2" type="Node3D"]
+script = ExtResource("place")
+title = "Arctic Station: Crossing v2 (dev)"
+metadata/nav_partition = 2
+
+[node name="Weather" type="Node3D" parent="."]
+script = ExtResource("weather")
+state = "blizzard"
+sound_clear = ExtResource("wind_light")
+sound_overcast_hail = ExtResource("hail")
+sound_blizzard = ExtResource("howl")
+sound_night = ExtResource("wind_light")
+
+[node name="Snowfield" type="Node3D" parent="."]
+position = Vector3(60, 0, -100)
+script = ExtResource("snowfield")
+size = 400
+cell = 2
+dunes = 0.8
+hollows = 1.0
+flat_areas = Array[Rect2]([Rect2(-74.6, 84, 24.9, 28.6), Rect2(-94.7, 140.3, 9.4, 9.4), Rect2(-55.7, 92.8, 150.4, 14.4), Rect2(12.5, 78.75, 14, 20.25), Rect2(88.1, 93.5, 13, 13), Rect2(-57, 128, 9, 10), Rect2(-71, 6, 36, 32), Rect2(-70, 82, 20, 16), Rect2(-67.4, -171.6, 14.8, 12.6), Rect2(-63, -162, 6, 172), Rect2(-63, -15.083, 28, 24.083), Rect2(-68.13, -33.167, 30.24, 24.084), Rect2(-78.26, -51.25, 40.48, 24.083), Rect2(-81, -69.333, 42, 24.083), Rect2(-83.13, -87.417, 31.24, 24.084), Rect2(-83.26, -105.5, 33.48, 24.083), Rect2(-83, -123.583, 42, 24.083), Rect2(-78.13, -141.667, 41.24, 24.084), Rect2(-66.26, -159.75, 37.48, 24.083), Rect2(-53, -177.833, 27, 24.083), Rect2(-48.13, -195.917, 22.24, 24.084), Rect2(-46.26, -214, 20.48, 24.083), Rect2(-116, -104, 38, 42), Rect2(-53, -103, 33, 39)])
+holes = Array[Rect2]([Rect2(-65.2, 8.4, 27.6, 27.6), Rect2(-60, -12.083, 22, 18.083), Rect2(-65.13, -30.267, 24.24, 18.184), Rect2(-75.26, -48.25, 34.48, 18.083), Rect2(-78, -66.333, 36, 18.083), Rect2(-80.13, -84.517, 25.24, 18.184), Rect2(-80.26, -102.5, 27.48, 18.083), Rect2(-80, -120.583, 36, 18.083), Rect2(-75.13, -138.667, 35.24, 18.084), Rect2(-63.26, -156.75, 31.48, 18.083), Rect2(-50, -174.833, 21, 18.083), Rect2(-45.13, -192.917, 16.24, 18.084), Rect2(-43.26, -211, 14.48, 18.083), Rect2(-113, -101, 32, 36), Rect2(-50, -100, 27, 33)])
+material = ExtResource("snow")
+
+[node name="Arrival" parent="." instance=ExtResource("arrival")]
+
+[node name="Commons" parent="." instance=ExtResource("commons")]
+
+[node name="Library" parent="." instance=ExtResource("library")]
+position = Vector3(79.5, 0, 0)
+
+[node name="LibraryCentre" parent="." instance=ExtResource("libc")]
+position = Vector3(79.5, 0, 0)
+
+[node name="Tower" parent="." instance=ExtResource("tower")]
+position = Vector3(154.6, 0, 0)
+
+[node name="Observatory" parent="." instance=ExtResource("obs")]
+position = Vector3(0, 0, -84)
+
+[node name="Crossing" parent="." instance=ExtResource("crossing")]
+position = Vector3(0, 0, -116)
+
+[node name="CallBoxA" parent="Observatory"]
+car = NodePath("../../Crossing/RailCar")
+
+[node name="NavSync" type="Node" parent="."]
+script = ExtResource("navsync")
+
+[node name="CarPose" type="Node" parent="."]
+script = ExtResource("pose")
+car = NodePath("../Crossing/RailCar")
+
+[node name="CrossWp1200Board" parent="Crossing"]
+order = 950
+
+[node name="CrossWp1201Arrive" parent="Crossing"]
+order = 951
+
+[node name="ArrWpApproach" parent="Arrival"]
+kind = "shot"
+
+[node name="ArrWpBoot" parent="Arrival"]
+kind = "shot"
+
+[node name="ArrWpDoorOut" parent="Arrival"]
+kind = "shot"
+
+[node name="ArrWpRope" parent="Arrival"]
+kind = "shot"
+
+[node name="ArrWpHut" parent="Arrival"]
+kind = "shot"
+
+[node name="ArrWpBack" parent="Arrival"]
+kind = "shot"
+
+[node name="ArrWpCommonsDoor" parent="Arrival"]
+kind = "shot"
+
+[node name="CmWp201" parent="Commons"]
+kind = "shot"
+
+[node name="CmWp202" parent="Commons"]
+kind = "shot"
+
+[node name="CmWp203" parent="Commons"]
+kind = "shot"
+
+[node name="CmWp204" parent="Commons"]
+kind = "shot"
+
+[node name="CmWp701" parent="Commons"]
+kind = "shot"
+
+[node name="CmWp702" parent="Commons"]
+kind = "shot"
+
+[node name="LibWp301" parent="Library/Markers"]
+kind = "shot"
+
+[node name="LibWp302" parent="Library/Markers"]
+kind = "shot"
+
+[node name="LibWp303" parent="Library/Markers"]
+kind = "shot"
+
+[node name="LibWp304" parent="Library/Markers"]
+kind = "shot"
+
+[node name="LibWp305" parent="Library/Markers"]
+kind = "shot"
+
+[node name="LibWp306" parent="Library/Markers"]
+kind = "shot"
+
+[node name="LibWp307" parent="Library/Markers"]
+kind = "shot"
+
+[node name="LibWp308" parent="Library/Markers"]
+kind = "shot"
+
+[node name="LibWp309" parent="Library/Markers"]
+kind = "shot"
+
+[node name="LibWp310" parent="Library/Markers"]
+kind = "shot"
+
+[node name="LibWp501" parent="Library/Markers"]
+kind = "shot"
+
+[node name="LibWp502" parent="Library/Markers"]
+kind = "shot"
+
+[node name="LibWp503" parent="Library/Markers"]
+kind = "shot"
+
+[node name="LibWp504" parent="Library/Markers"]
+kind = "shot"
+
+[node name="LibWp505" parent="Library/Markers"]
+kind = "shot"
+
+[node name="LibWp506" parent="Library/Markers"]
+kind = "shot"
+
+[node name="LibWp507" parent="Library/Markers"]
+kind = "shot"
+
+[node name="LibWp508" parent="Library/Markers"]
+kind = "shot"
+
+[node name="LibWp509" parent="Library/Markers"]
+kind = "shot"
+
+[node name="LibWp510" parent="Library/Markers"]
+kind = "shot"
+
+[node name="LibWp511" parent="Library/Markers"]
+kind = "shot"
+
+[node name="LibWp601" parent="Library/Markers"]
+kind = "shot"
+
+[node name="LibWp701" parent="Library/Markers"]
+kind = "shot"
+
+[node name="LibWp702" parent="Library/Markers"]
+kind = "shot"
+
+[node name="LcWp1West" parent="LibraryCentre"]
+kind = "shot"
+
+[node name="LcWp2Pit" parent="LibraryCentre"]
+kind = "shot"
+
+[node name="LcWp3East" parent="LibraryCentre"]
+kind = "shot"
+
+[node name="LcWp4Pit" parent="LibraryCentre"]
+kind = "shot"
+
+[node name="LcWp5Wing" parent="LibraryCentre"]
+kind = "shot"
+
+[node name="LcWp6Landing" parent="LibraryCentre"]
+kind = "shot"
+
+[node name="LcWp7GalSW" parent="LibraryCentre"]
+kind = "shot"
+
+[node name="LcWp8GalSE" parent="LibraryCentre"]
+kind = "shot"
+
+[node name="LcWp9GalNE" parent="LibraryCentre"]
+kind = "shot"
+
+[node name="LcWp10GalNW" parent="LibraryCentre"]
+kind = "shot"
+
+[node name="LcWp45Kitchen" parent="LibraryCentre"]
+kind = "shot"
+
+[node name="TwWp601" parent="Tower/Markers"]
+kind = "shot"
+
+[node name="TwWp602" parent="Tower/Markers"]
+kind = "shot"
+
+[node name="TwWp603" parent="Tower/Markers"]
+kind = "shot"
+
+[node name="TwWp604" parent="Tower/Markers"]
+kind = "shot"
+
+[node name="TwWp605" parent="Tower/Markers"]
+kind = "shot"
+
+[node name="TwWp606" parent="Tower/Markers"]
+kind = "shot"
+
+[node name="TwWp607" parent="Tower/Markers"]
+kind = "shot"
+
+[node name="TwWp608" parent="Tower/Markers"]
+kind = "shot"
+
+[node name="TwWp609" parent="Tower/Markers"]
+kind = "shot"
+
+[node name="TwWp611" parent="Tower/Markers"]
+kind = "shot"
+
+[node name="TwWp612" parent="Tower/Markers"]
+kind = "shot"
+
+[node name="ObsWp901" parent="Observatory"]
+kind = "shot"
+
+[node name="ObsWp902" parent="Observatory"]
+kind = "shot"
+
+[node name="ObsWp903" parent="Observatory"]
+kind = "shot"
+
+[node name="ObsWp904" parent="Observatory"]
+kind = "shot"
+
+[node name="ObsWp905" parent="Observatory"]
+kind = "shot"
+
+[node name="ObsWp906" parent="Observatory"]
+kind = "shot"
+
+[node name="ObsWp907" parent="Observatory"]
+kind = "shot"
+
+[node name="ObsWp908" parent="Observatory"]
+kind = "shot"
+
+[node name="ObsWp909" parent="Observatory"]
+kind = "shot"
+
+[node name="ObsWp910" parent="Observatory"]
+kind = "shot"
+
+[node name="ObsWp911" parent="Observatory"]
+kind = "shot"
+
+[node name="ObsWp912" parent="Observatory"]
+kind = "shot"
+
+[node name="ObsWp913" parent="Observatory"]
+kind = "shot"
+
+[node name="ObsWp914" parent="Observatory"]
+kind = "shot"
+
+[node name="ObsWp915" parent="Observatory"]
+kind = "shot"
+
+[node name="ObsWp916" parent="Observatory"]
+kind = "shot"
+
+[node name="ObsWp917" parent="Observatory"]
+kind = "shot"
+
+[node name="ObsWp918" parent="Observatory"]
+kind = "shot"
+
+[node name="ObsWp919" parent="Observatory"]
+kind = "shot"
+
+[node name="ObsWp920" parent="Observatory"]
+kind = "shot"
+
+[node name="ObsWp921" parent="Observatory"]
+kind = "shot"
+
+[node name="ObsWp922" parent="Observatory"]
+kind = "shot"
+
+[node name="ObsWp923" parent="Observatory"]
+kind = "shot"
+
+[node name="ObsWp1301" parent="Observatory"]
+kind = "shot"
+
+[node name="ObsWp1302" parent="Observatory"]
+kind = "shot"
+
+[node name="ObsWp1303" parent="Observatory"]
+kind = "shot"
+
+[node name="ObsWp1304" parent="Observatory"]
+kind = "shot"
+
+[node name="FarCull" type="Node" parent="."]
+script = ExtResource("farcull")
+wings = Array[NodePath]([NodePath("../Arrival"), NodePath("../Commons"), NodePath("../Library"), NodePath("../LibraryCentre"), NodePath("../Observatory")])
+
+[node name="BeaconStudy" type="Node3D" parent="."]
+
+[node name="DomeCrown" type="MeshInstance3D" parent="BeaconStudy"]
+position = Vector3(8.6, 12.4, -77.8)
+mesh = SubResource("bs_quad")
+cast_shadow = 0
+
+[node name="DomeW" type="MeshInstance3D" parent="BeaconStudy"]
+position = Vector3(-4.72, 2.9, -77.8)
+mesh = SubResource("bs_quad")
+cast_shadow = 0
+
+[node name="DomeE" type="MeshInstance3D" parent="BeaconStudy"]
+position = Vector3(21.92, 2.9, -77.8)
+mesh = SubResource("bs_quad")
+cast_shadow = 0
+
+[node name="Mast" type="MeshInstance3D" parent="BeaconStudy"]
+position = Vector3(-6.4, 7.3, -4.4)
+mesh = SubResource("bs_quad")
+cast_shadow = 0
+
+[node name="VaultW" type="MeshInstance3D" parent="BeaconStudy"]
+position = Vector3(7.5, 8.6, 0)
+mesh = SubResource("bs_quad")
+cast_shadow = 0
+
+[node name="VaultC" type="MeshInstance3D" parent="BeaconStudy"]
+position = Vector3(79.5, 8.6, 0)
+mesh = SubResource("bs_quad")
+cast_shadow = 0
+
+[node name="VaultE" type="MeshInstance3D" parent="BeaconStudy"]
+position = Vector3(151.5, 8.6, 0)
+mesh = SubResource("bs_quad")
+cast_shadow = 0
+
+[node name="Tower" type="MeshInstance3D" parent="BeaconStudy"]
+position = Vector3(157.3, 22.7, -2.7)
+mesh = SubResource("bs_quad")
+cast_shadow = 0
+
+[node name="FarRoom" parent="." instance=ExtResource("farroom")]
+position = Vector3(0, 0.8824, -262)
+
+[node name="DockStub" parent="FarRoom"]
+position = Vector3(0, -200, 0)
+visible = false
+
+[node name="Proof" type="CSGCombiner3D" parent="."]
+
+[node name="Plinth" type="CSGBox3D" parent="Proof"]
+position = Vector3(0, -0.0088, -265.3)
+size = Vector3(8.8, 1.1824, 6.6)
+material = ExtResource("steel")
+
+[node name="LbChair" type="Marker3D" parent="."]
+position = Vector3(-1.91, 2.0824, -265.35)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(70, 7, -30)
+fov = 60
+note = "seated in the table chair, toward the base"
+
+[node name="LbBench" type="Marker3D" parent="."]
+position = Vector3(-1.2, 2.5024, -267.6)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(70, 7, -30)
+fov = 60
+note = "standing at the bench / back of the room, toward the base"
+
+[node name="LbWinW" type="Marker3D" parent="."]
+position = Vector3(-2.6, 2.5024, -262.8)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(70, 7, -30)
+fov = 60
+note = "standing at the west window, toward the base"
+
+[node name="LbWinE" type="Marker3D" parent="."]
+position = Vector3(2.6, 2.5024, -262.8)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(70, 7, -30)
+fov = 60
+note = "standing at the east window, toward the base"
+
+[node name="LbWinWZoom" type="Marker3D" parent="."]
+position = Vector3(-2.6, 2.5024, -262.8)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(8.6, 8, -77.8)
+fov = 30
+note = "west window, zoomed (right mouse), the dome"
+
+[node name="LbWinEZoom" type="Marker3D" parent="."]
+position = Vector3(2.6, 2.5024, -262.8)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(60, 7, -20)
+fov = 30
+note = "east window, zoomed, dome to tower"
+
+[node name="LbOutside" type="Marker3D" parent="."]
+position = Vector3(6, 2.5024, -259)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(70, 7, -30)
+fov = 60
+note = "outside the far room's south-east corner (eye 1.6 above its floor): the open view"
+
+[node name="BkDomeNE" type="Marker3D" parent="."]
+position = Vector3(17, 2.5024, -86)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(20, -6, -125)
+fov = 60
+note = "blockout: from the dome's north-east glass over the rift's south end"
+
+[node name="BkHigh" type="Marker3D" parent="."]
+position = Vector3(40, 30, -70)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 0, -190)
+fov = 60
+note = "blockout: high over the base's north edge, the whole line and rift"
+
+[node name="BkHighN" type="Marker3D" parent="."]
+position = Vector3(-30, 25, -300)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(5, 0, -170)
+fov = 60
+note = "blockout: high from the north-west, back along the line to the base"
+
+[node name="BkRimSpan1" type="Marker3D" parent="."]
+position = Vector3(-12, 1.7, -140)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, -8, -160)
+fov = 60
+note = "blockout: on the west rim at the first void span"
+
+[node name="BkDown1" type="Marker3D" parent="."]
+position = Vector3(2.5, 2.0824, -152)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0.5, -30, -158)
+fov = 60
+note = "blockout: down from beside the line at mid first span"
+
+[node name="RideE1" type="Marker3D" parent="."]
+position = Vector3(0.5, 2.5024, -120)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(30, -3, -128)
+fov = 60
+note = "ride stand-in (no car): east over the rift's first bend"
+
+[node name="RideDown2" type="Marker3D" parent="."]
+position = Vector3(0, 2.5024, -152)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0.5, -30, -158)
+fov = 60
+note = "ride stand-in: straight down at the first void span"
+
+[node name="RideW3" type="Marker3D" parent="."]
+position = Vector3(0, 2.5024, -190)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-30, -5, -196)
+fov = 60
+note = "ride stand-in: west across the rift"
+
+[node name="RideFwd4" type="Marker3D" parent="."]
+position = Vector3(0, 2.5024, -215)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 1, -262)
+fov = 60
+note = "ride stand-in: forward over the second span to the far room"
+
+[node name="RideBack5" type="Marker3D" parent="."]
+position = Vector3(0, 2.5024, -245)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(5, 1, -95)
+fov = 60
+note = "ride stand-in: back along the line to the base"
+
+[node name="DepthRimW" type="Marker3D" parent="."]
+position = Vector3(-13, 1.7, -146)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(8, -15, -152)
+fov = 60
+note = "depth section: from the west rim across and down to the far wall"
+
+[node name="DepthAlong" type="Marker3D" parent="."]
+position = Vector3(16.5, 2.2, -112)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-2, -20, -158)
+fov = 60
+note = "depth section: along the rift from its first bend"
+
+[node name="DepthLong" type="Marker3D" parent="."]
+position = Vector3(22, 3.5, -112)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-12, -8, -200)
+fov = 60
+note = "depth section: far along the rift, across the fog-range boundary"
+
+[node name="DepthRimE" type="Marker3D" parent="."]
+position = Vector3(17, 1.7, -146)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-4, -20, -150)
+fov = 60
+note = "depth section: from the east rim down to the west wall and its ledges"
+
+[node name="LbFromDome" type="Marker3D" parent="."]
+position = Vector3(8.6, 2.5024, -91)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 3, -262)
+fov = 30
+note = "from the dome's north glass, zoomed: the far room at the line's end"
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(0, 0.8824, -263.5)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(0, 0.8824, -259)

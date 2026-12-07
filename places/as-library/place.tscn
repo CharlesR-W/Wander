@@ -1,0 +1,193 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/weather.gd" id="weather"]
+[ext_resource type="Script" path="res://core/kit/snowfield.gd" id="snowfield"]
+[ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://core/kit/indoors.gd" id="indoors"]
+[ext_resource type="Script" path="res://core/kit/glass_vault.gd" id="vault"]
+[ext_resource type="Script" path="res://core/kit/snow_drift.gd" id="drift"]
+[ext_resource type="Script" path="res://core/kit/steel_stairs.gd" id="stairs"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/library.tscn" id="wing"]
+[ext_resource type="Material" path="res://assets/shared/materials/glass_clear.tres" id="glass"]
+[ext_resource type="Material" path="res://assets/shared/materials/white_steel.tres" id="steel"]
+[ext_resource type="Material" path="res://assets/shared/materials/birch_ply.tres" id="birch"]
+[ext_resource type="Material" path="res://assets/shared/materials/birch_tread.tres" id="birchtread"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/lib_snow.tres" id="snow"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_wind_light.ogg" id="wind_light"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_hail_on_glass.ogg" id="hail"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_blizzard_howl.ogg" id="howl"]
+
+[sub_resource type="StandardMaterial3D" id="stub_wall"]
+albedo_color = Color(0.78, 0.77, 0.74, 1)
+roughness = 0.9
+
+[node name="AsLibrary" type="Node3D"]
+script = ExtResource("place")
+title = "Arctic Station: Library (dev)"
+blurb = "Dev place for the library wing: the wing at its origin, weather, snowfield, stand-ins for the commons, tower and library_centre."
+
+[node name="Weather" type="Node3D" parent="."]
+script = ExtResource("weather")
+state = "blizzard"
+sound_clear = ExtResource("wind_light")
+sound_overcast_hail = ExtResource("hail")
+sound_blizzard = ExtResource("howl")
+sound_night = ExtResource("wind_light")
+
+[node name="Snowfield" type="Node3D" parent="."]
+script = ExtResource("snowfield")
+position = Vector3(-19.5, 0, -10)
+size = 220.0
+cell = 2.0
+flat_areas = Array[Rect2]([Rect2(-55.5, 3, 150, 14), Rect2(9.5, -18, 20, 24), Rect2(-70, 2, 20, 16), Rect2(89, 4, 12.5, 12)])
+holes = Array[Rect2]([Rect2(13.3, -5.2, 12.4, 27.4), Rect2(-52.5, 6.5, 144, 1.0), Rect2(-52.5, 12.5, 144, 1.0)])
+
+[node name="Library" parent="." instance=ExtResource("wing")]
+
+[node name="Spawn" type="Marker3D" parent="."]
+script = ExtResource("marker")
+position = Vector3(-70.5, 0, 0)
+kind = "spawn"
+aim = true
+aim_at = Vector3(0, 0, 0)
+
+[node name="StandIns" type="Node3D" parent="."]
+
+[node name="CommonsStub" type="Node3D" parent="StandIns"]
+script = ExtResource("room")
+position = Vector3(-75.5, 0, 0)
+size = Vector3(6, 3.2, 6)
+thickness = 0.3
+openings = [{"wall": "e", "at": 0.0, "w": 1.8, "h": 2.4, "frame": false}]
+floor_material = ExtResource("birch")
+wall_material = SubResource("stub_wall")
+ceiling_material = SubResource("stub_wall")
+
+[node name="CommonsLight" type="Node3D" parent="StandIns"]
+script = ExtResource("fixture")
+position = Vector3(-75.5, 3.19, 0)
+kind = "dome"
+energy = 1.5
+color = Color(1, 0.93, 0.82, 1)
+light_range = 7.0
+
+[node name="CommonsIndoors" type="Node3D" parent="StandIns"]
+script = ExtResource("indoors")
+position = Vector3(-75.5, 0, 0)
+size = Vector3(6.6, 3.5, 6.6)
+daylight = 0.0
+sky_visible = false
+
+[node name="TowerStub" type="Node3D" parent="StandIns"]
+script = ExtResource("room")
+position = Vector3(75.1, 0, 0)
+size = Vector3(5.3, 7, 5.3)
+thickness = 0.25
+openings = [{"wall": "w", "at": 0.0, "w": 1.0, "h": 2.2, "frame": false}, {"wall": "w", "at": -2.025, "w": 1.0, "h": 2.2, "sill": 3.4, "frame": false}]
+floor_material = ExtResource("steel")
+wall_material = SubResource("stub_wall")
+ceiling_material = SubResource("stub_wall")
+
+[node name="TowerC2" type="CSGBox3D" parent="StandIns"]
+position = Vector3(73.2, 3.3, -2.025)
+size = Vector3(2.4, 0.2, 1.25)
+use_collision = true
+material = ExtResource("steel")
+
+[node name="TowerLight" type="Node3D" parent="StandIns"]
+script = ExtResource("fixture")
+position = Vector3(75.1, 6.99, 0)
+kind = "dome"
+energy = 1.2
+color = Color(1, 0.97, 0.92, 1)
+light_range = 8.0
+
+[node name="TowerIndoors" type="Node3D" parent="StandIns"]
+script = ExtResource("indoors")
+position = Vector3(75.1, 0, 0)
+size = Vector3(5.9, 7.3, 5.9)
+daylight = 0.0
+sky_visible = false
+
+[node name="CentreArm" type="Node3D" parent="StandIns"]
+script = ExtResource("vault")
+position = Vector3(0, -0.68, -7.5)
+length = 15.0
+width = 12.0
+wall_height = 6.08
+rise = 2.7
+end_s = "open"
+end_n = "glazed"
+has_floor = true
+crossings = [{"at": 7.5, "side": "ew", "width": 6.8, "wall_height": 6.08, "rise": 2.7, "groin": false}]
+glass_material = ExtResource("glass")
+frame_material = ExtResource("steel")
+floor_material = ExtResource("birch")
+snow_height = 3.68
+snow_ends = "n"
+snow_relief = 0.0
+snow_material = ExtResource("snow")
+
+[node name="CentreArmSouth" type="Node3D" parent="StandIns"]
+script = ExtResource("vault")
+position = Vector3(0, -0.68, 6)
+length = 12.0
+width = 12.0
+wall_height = 6.08
+rise = 2.7
+end_n = "open"
+end_s = "glazed"
+has_floor = true
+crossings = [{"at": -6.0, "side": "ew", "width": 6.8, "wall_height": 6.08, "rise": 2.7, "groin": false}]
+glass_material = ExtResource("glass")
+frame_material = ExtResource("steel")
+floor_material = ExtResource("birch")
+snow_height = 3.68
+snow_ends = "s"
+snow_relief = 0.0
+snow_material = ExtResource("snow")
+
+[node name="CentrePit" type="CSGBox3D" parent="StandIns"]
+position = Vector3(0, -0.78, 0)
+size = Vector3(12, 0.2, 6.8)
+use_collision = true
+material = ExtResource("birch")
+
+[node name="CentreRampW" type="CSGBox3D" parent="StandIns"]
+position = Vector3(-5.1, -0.393, 0)
+rotation_degrees = Vector3(0, 0, -20.6955)
+size = Vector3(1.9242, 0.1, 6.8)
+use_collision = true
+material = ExtResource("birch")
+
+[node name="CentreRampE" type="CSGBox3D" parent="StandIns"]
+position = Vector3(5.1, -0.393, 0)
+rotation_degrees = Vector3(0, 0, 20.6955)
+size = Vector3(1.9242, 0.1, 6.8)
+use_collision = true
+material = ExtResource("birch")
+
+[node name="CentreMezzanine" type="CSGBox3D" parent="StandIns"]
+position = Vector3(0, 3.2, 0)
+size = Vector3(12, 0.4, 6.8)
+use_collision = true
+material = ExtResource("birch")
+
+[node name="CentreLamp" type="Node3D" parent="StandIns"]
+script = ExtResource("fixture")
+position = Vector3(0, 2.2, 0)
+kind = "bulb"
+cord = 0.6
+energy = 2.0
+color = Color(1, 0.86, 0.68, 1)
+light_range = 9.0
+shadows = false
+
+[node name="CentreIndoors" type="Node3D" parent="StandIns"]
+script = ExtResource("indoors")
+position = Vector3(0, -0.68, -1.5)
+size = Vector3(12, 9.4, 27)
+daylight = 0.3

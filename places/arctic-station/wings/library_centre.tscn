@@ -1,0 +1,2436 @@
+; Library centre wing v3 (docs/arctic-prep/CENTRE_V3.md). Wing origin = master (79.5, 0, 0),
+; translation only: local = master - (79.5, 0, 0). +X east, -Z north, Y up.
+; The room sits across the nave: broad steps down (x +-4.2..6) into a sunken living room (-0.68) under a
+; timber mezzanine (+3.4, x -6..6, z -3.4..3.4) on which the four galleries end. North of the nave a
+; 12 x 11.6 m double-height glass stem (GlassVault, floor -0.68) holds the horseshoe stair turned round
+; (landing on the mezzanine's north edge), a table in its U, and the kitchen corner at the north end.
+; Lower glass below the drift line is panelled to +3.0. Arms' timber (lib_*) for floors, fascias, rails;
+; warmer lc_wood_mid / lc_dark_timber for the lived-in parts.
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/glass_vault.gd" id="vault"]
+[ext_resource type="Script" path="res://core/kit/curved_stairs.gd" id="cstairs"]
+[ext_resource type="Script" path="res://core/kit/steel_stairs.gd" id="sstairs"]
+[ext_resource type="Script" path="res://core/kit/railing.gd" id="railing"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/indoors.gd" id="indoors"]
+[ext_resource type="Script" path="res://core/kit/ambient_zone.gd" id="zone"]
+[ext_resource type="Script" path="res://core/kit/shelf_run.gd" id="shelf"]
+[ext_resource type="PackedScene" path="res://assets/library/models/potted_plant_02/potted_plant_02.gltf" id="plant2"]
+[ext_resource type="PackedScene" path="res://assets/library/models/arctic_handheld_radio/arctic_handheld_radio.gltf" id="radio"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/light_switch.tscn" id="switch"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/book_closed.tscn" id="book_closed"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/book_open.tscn" id="book_open"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/book_face_down.tscn" id="book_down"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/book_stack.tscn" id="book_stack"]
+[ext_resource type="PackedScene" path="res://assets/library/models/arctic_reading_armchair/arctic_reading_armchair.gltf" id="armchair"]
+[ext_resource type="PackedScene" path="res://assets/library/models/arctic_plywood_chair/arctic_plywood_chair.gltf" id="plychair"]
+[ext_resource type="PackedScene" path="res://assets/library/models/arctic_sleeping_bag/arctic_sleeping_bag.gltf" id="bag"]
+[ext_resource type="PackedScene" path="res://assets/library/models/arctic_electric_kettle/arctic_electric_kettle.gltf" id="kettle"]
+[ext_resource type="PackedScene" path="res://assets/library/models/arctic_white_mug/arctic_white_mug.gltf" id="mug"]
+[ext_resource type="PackedScene" path="res://assets/library/models/potted_plant_04/potted_plant_04.gltf" id="plant"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/lib_glass.tres" id="glass"]
+[ext_resource type="Material" path="res://assets/shared/materials/white_steel.tres" id="steel"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/lib_snow.tres" id="snowdrift"]
+[ext_resource type="Material" path="res://assets/shared/materials/birch_ply.tres" id="ply"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/lc_wood_mid.tres" id="oak"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/lc_island_paint.tres" id="paint"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/lc_rug.tres" id="rug"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/lc_wool.tres" id="wool"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/lc_stainless.tres" id="stainless"]
+[ext_resource type="Texture2D" path="res://places/arctic-station/art/lc_whiteboard-1.png" id="wb1"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_room_quiet.ogg" id="quiet"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_wind_muffled.ogg" id="glasswind"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_fridge_hum.ogg" id="fridge"]
+[ext_resource type="Script" path="res://core/kit/stairs.gd" id="stairs"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/lib_floor.tres" id="darkfloor"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/lib_fascia.tres" id="timber"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/lib_oak.tres" id="shelfoak"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/lc_wall_paint.tres" id="wallpaint"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/lc_carpet.tres" id="carpet"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/lc_furniture_walnut.tres" id="fwalnut"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/lc_furniture_oak.tres" id="foak"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/lc_dark_timber.tres" id="housetimber"]
+[ext_resource type="Texture2D" path="res://places/arctic-station/art/lc_catalogue.png" id="catalogue"]
+[ext_resource type="PackedScene" path="res://assets/library/models/wooden_stool_01/wooden_stool_01.gltf" id="stool"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/reading_table_walnut.tscn" id="rtable_w"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/reading_chair_walnut.tscn" id="rchair_w"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/reading_armchair.tscn" id="rarm"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/reading_armchair_walnut.tscn" id="rarm_w"]
+[ext_resource type="PackedScene" path="res://assets/library/models/arctic_sofa/arctic_sofa.gltf" id="sofa"]
+[ext_resource type="Texture2D" path="res://assets/library/models/arctic_sofa/textures/material_0_baseColor.png" id="sofatex"]
+[ext_resource type="PackedScene" path="res://assets/library/models/coffee_table_round_01/coffee_table_round_01.gltf" id="coffeetable"]
+[ext_resource type="PackedScene" path="res://assets/library/models/side_table_01/side_table_01.gltf" id="sidetable"]
+
+[sub_resource type="StandardMaterial3D" id="black"]
+albedo_color = Color(0.07, 0.07, 0.075, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="plastic"]
+albedo_color = Color(0.86, 0.855, 0.83, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="board1"]
+albedo_texture = ExtResource("wb1")
+roughness = 0.3
+texture_filter = 5
+
+[sub_resource type="QuadMesh" id="boardquad"]
+size = Vector2(2.4, 1.35)
+
+[sub_resource type="StandardMaterial3D" id="enamel"]
+cull_mode = 2
+albedo_color = Color(0.2, 0.27, 0.24, 1)
+roughness = 0.35
+
+[sub_resource type="CylinderMesh" id="shade"]
+top_radius = 0.04
+bottom_radius = 0.22
+height = 0.2
+cap_bottom = false
+radial_segments = 32
+
+[sub_resource type="StandardMaterial3D" id="lampglow"]
+albedo_color = Color(1, 0.9, 0.75, 1)
+emission_enabled = true
+emission = Color(1, 0.8, 0.55, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="StandardMaterial3D" id="waterglass"]
+transparency = 1
+albedo_color = Color(0.85, 0.92, 0.95, 0.25)
+roughness = 0.05
+metallic_specular = 0.8
+
+[sub_resource type="StandardMaterial3D" id="towel"]
+albedo_color = Color(0.55, 0.64, 0.74, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="tin"]
+albedo_color = Color(0.55, 0.12, 0.1, 1)
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="mat_foam"]
+albedo_color = Color(0.26, 0.33, 0.42, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="felt"]
+albedo_color = Color(0.45, 0.44, 0.42, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="cotton"]
+albedo_color = Color(0.86, 0.85, 0.82, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="nylon"]
+albedo_color = Color(0.3, 0.34, 0.22, 1)
+roughness = 0.6
+
+[sub_resource type="BoxShape3D" id="screenshape"]
+size = Vector3(0.3, 1.7, 1.7)
+
+[sub_resource type="BoxShape3D" id="islandshape"]
+size = Vector3(1.66, 0.9, 0.86)
+
+[sub_resource type="BoxShape3D" id="chairshape"]
+size = Vector3(0.72, 0.75, 0.7)
+
+[sub_resource type="BoxShape3D" id="tableshape"]
+size = Vector3(1.0, 0.45, 0.56)
+
+[sub_resource type="StandardMaterial3D" id="cardfront"]
+albedo_texture = ExtResource("catalogue")
+roughness = 0.7
+texture_filter = 5
+
+[sub_resource type="QuadMesh" id="cardquad"]
+size = Vector2(0.86, 1.29)
+
+[sub_resource type="StandardMaterial3D" id="stoveglow"]
+albedo_color = Color(0.2, 0.06, 0.02, 1)
+emission_enabled = true
+emission = Color(1, 0.42, 0.12, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="StandardMaterial3D" id="iron"]
+albedo_color = Color(0.11, 0.105, 0.1, 1)
+roughness = 0.55
+metallic = 0.6
+
+[sub_resource type="BoxShape3D" id="worktable"]
+size = Vector3(3.2, 0.75, 1.0)
+
+[sub_resource type="BoxShape3D" id="readtable"]
+size = Vector3(0.9, 0.75, 1.8)
+
+[sub_resource type="BoxShape3D" id="carrel"]
+size = Vector3(0.6, 0.75, 1.4)
+
+[sub_resource type="BoxShape3D" id="chest"]
+size = Vector3(0.9, 0.85, 1.4)
+
+[sub_resource type="BoxShape3D" id="stove"]
+size = Vector3(0.6, 0.8, 0.55)
+
+[sub_resource type="BoxShape3D" id="cabinet"]
+size = Vector3(0.95, 1.35, 0.45)
+
+[sub_resource type="BoxShape3D" id="centrezone"]
+size = Vector3(12, 9, 27.45)
+
+
+[sub_resource type="BoxShape3D" id="sofashape"]
+size = Vector3(2.2, 0.8, 0.86)
+
+[sub_resource type="StandardMaterial3D" id="sofacloth"]
+albedo_color = Color(0.6, 0.31, 0.21, 1)
+albedo_texture = ExtResource("sofatex")
+roughness = 0.95
+
+[sub_resource type="BoxShape3D" id="counter"]
+size = Vector3(4.8, 0.9, 0.62)
+
+[sub_resource type="BoxShape3D" id="coffeeshape"]
+size = Vector3(1.3, 0.49, 1.3)
+
+[node name="LibraryCentre" type="Node3D"]
+
+[node name="Arm" type="Node3D" parent="."]
+position = Vector3(0, -0.68, -7.5)
+script = ExtResource("vault")
+length = 15.0
+width = 12.0
+wall_height = 6.08
+rise = 2.7
+transoms = PackedFloat32Array(3.98)
+crossings = [{"at": 7.5, "side": "ew", "width": 6.8, "wall_height": 6.08, "rise": 2.7, "groin": false}]
+rib_spacing = 1.5
+column_every = 3
+column_size = Vector2(0.28, 0.28)
+frame_shadows = false
+end_n = "glazed"
+end_s = "open"
+has_floor = true
+footstep = "wood"
+glass_material = ExtResource("glass")
+frame_material = ExtResource("steel")
+floor_material = ExtResource("darkfloor")
+snow_height = 3.68
+snow_ends = "n"
+snow_spread = 4.0
+snow_relief = 0.1
+snow_seed = 41
+snow_material = ExtResource("snowdrift")
+chunk_length = 15.0
+
+[node name="ArmSouth" type="Node3D" parent="."]
+position = Vector3(0, -0.68, 6)
+script = ExtResource("vault")
+length = 12.0
+width = 12.0
+wall_height = 6.08
+rise = 2.7
+transoms = PackedFloat32Array(3.98)
+crossings = [{"at": -6.0, "side": "ew", "width": 6.8, "wall_height": 6.08, "rise": 2.7, "groin": false}]
+rib_spacing = 1.5
+column_every = 3
+column_size = Vector2(0.28, 0.28)
+frame_shadows = false
+end_n = "open"
+end_s = "glazed"
+has_floor = true
+footstep = "wood"
+glass_material = ExtResource("glass")
+frame_material = ExtResource("steel")
+floor_material = ExtResource("darkfloor")
+snow_height = 3.68
+snow_ends = "s"
+snow_spread = 4.0
+snow_relief = 0.1
+snow_seed = 43
+snow_material = ExtResource("snowdrift")
+chunk_length = 12.0
+
+[node name="Hall" type="Node3D" parent="."]
+
+[node name="Horseshoe" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 180, 0)
+position = Vector3(0, 0, -20.4)
+
+[node name="LegEast" type="Node3D" parent="Horseshoe"]
+position = Vector3(3, -0.68, -9.28)
+script = ExtResource("sstairs")
+rise = 2.38
+run = 3.92
+width = 1.6
+step_height = 0.17
+tread_material = ExtResource("timber")
+steel_material = ExtResource("oak")
+rail_left = false
+rail_right = false
+footstep = "wood"
+
+[node name="CurveEast" type="Node3D" parent="Horseshoe"]
+position = Vector3(0, 1.53, -13.2)
+script = ExtResource("cstairs")
+rise = 1.87
+inner_radius = 2.2
+width = 1.6
+sweep = 75.0
+mirror = false
+step_height = 0.17
+tread_material = ExtResource("timber")
+steel_material = ExtResource("oak")
+rail_inner = false
+rail_outer = false
+footstep = "wood"
+
+[node name="LegWest" type="Node3D" parent="Horseshoe"]
+position = Vector3(-3, -0.68, -9.28)
+script = ExtResource("sstairs")
+rise = 2.38
+run = 3.92
+width = 1.6
+step_height = 0.17
+tread_material = ExtResource("timber")
+steel_material = ExtResource("oak")
+rail_left = false
+rail_right = false
+footstep = "wood"
+
+[node name="CurveWest" type="Node3D" parent="Horseshoe"]
+position = Vector3(0, 1.53, -13.2)
+script = ExtResource("cstairs")
+rise = 1.87
+inner_radius = 2.2
+width = 1.6
+sweep = 75.0
+mirror = true
+step_height = 0.17
+tread_material = ExtResource("timber")
+steel_material = ExtResource("oak")
+rail_inner = false
+rail_outer = false
+footstep = "wood"
+
+[node name="RailInner" type="Node3D" parent="Horseshoe"]
+script = ExtResource("railing")
+points = PackedVector3Array(-2.150, -0.680, -9.230, -2.150, 1.530, -12.920, -2.150, 1.700, -13.200, -2.139, 1.842, -13.413, -2.108, 1.983, -13.624, -2.056, 2.125, -13.830, -1.983, 2.267, -14.031, -1.891, 2.408, -14.223, -1.781, 2.550, -14.405, -1.652, 2.692, -14.575, -1.508, 2.833, -14.732, -1.349, 2.975, -14.874, -1.177, 3.117, -14.999, -0.993, 3.258, -15.107, -0.799, 3.400, -15.196, -0.556, 3.400, -15.277, -0.373, 3.400, -15.317, -0.187, 3.400, -15.342, 0.000, 3.400, -15.350, 0.187, 3.400, -15.342, 0.373, 3.400, -15.317, 0.556, 3.400, -15.277, 0.799, 3.400, -15.196, 0.993, 3.258, -15.107, 1.177, 3.117, -14.999, 1.349, 2.975, -14.874, 1.508, 2.833, -14.732, 1.652, 2.692, -14.575, 1.781, 2.550, -14.405, 1.891, 2.408, -14.223, 1.983, 2.267, -14.031, 2.056, 2.125, -13.830, 2.108, 1.983, -13.624, 2.139, 1.842, -13.413, 2.150, 1.700, -13.200, 2.150, 1.530, -12.920, 2.150, -0.680, -9.230)
+height = 0.95
+balusters = true
+baluster_spacing = 0.13
+post_spacing = 1.4
+toe_board = false
+material = ExtResource("timber")
+
+[node name="RailOuterEast" type="Node3D" parent="Horseshoe"]
+script = ExtResource("railing")
+points = PackedVector3Array(3.850, -0.680, -9.230, 3.850, 1.530, -12.920, 3.850, 1.700, -13.200, 3.831, 1.842, -13.581, 3.775, 1.983, -13.959, 3.681, 2.125, -14.329, 3.551, 2.267, -14.687, 3.386, 2.408, -15.032, 3.188, 2.550, -15.358, 2.959, 2.692, -15.663, 2.701, 2.833, -15.944, 2.416, 2.975, -16.198, 2.107, 3.117, -16.422, 1.778, 3.258, -16.615, 1.431, 3.400, -16.774, 0.996, 3.400, -16.919, 1.720, 3.400, -17.000)
+height = 0.95
+balusters = true
+baluster_spacing = 0.13
+post_spacing = 1.4
+toe_board = false
+material = ExtResource("timber")
+
+[node name="NewelEast21" type="CSGBox3D" parent="Horseshoe"]
+position = Vector3(2.15, -0.13, -9.24)
+size = Vector3(0.12, 1.1, 0.12)
+material = ExtResource("timber")
+
+[node name="NewelEast38" type="CSGBox3D" parent="Horseshoe"]
+position = Vector3(3.85, -0.13, -9.24)
+size = Vector3(0.12, 1.1, 0.12)
+material = ExtResource("timber")
+
+[node name="RailOuterWest" type="Node3D" parent="Horseshoe"]
+script = ExtResource("railing")
+points = PackedVector3Array(-3.850, -0.680, -9.230, -3.850, 1.530, -12.920, -3.850, 1.700, -13.200, -3.831, 1.842, -13.581, -3.775, 1.983, -13.959, -3.681, 2.125, -14.329, -3.551, 2.267, -14.687, -3.386, 2.408, -15.032, -3.188, 2.550, -15.358, -2.959, 2.692, -15.663, -2.701, 2.833, -15.944, -2.416, 2.975, -16.198, -2.107, 3.117, -16.422, -1.778, 3.258, -16.615, -1.431, 3.400, -16.774, -0.996, 3.400, -16.919, -1.720, 3.400, -17.000)
+height = 0.95
+balusters = true
+baluster_spacing = 0.13
+post_spacing = 1.4
+toe_board = false
+material = ExtResource("timber")
+
+[node name="NewelWest21" type="CSGBox3D" parent="Horseshoe"]
+position = Vector3(-2.15, -0.13, -9.24)
+size = Vector3(0.12, 1.1, 0.12)
+material = ExtResource("timber")
+
+[node name="NewelWest38" type="CSGBox3D" parent="Horseshoe"]
+position = Vector3(-3.85, -0.13, -9.24)
+size = Vector3(0.12, 1.1, 0.12)
+material = ExtResource("timber")
+
+[node name="Landing" type="CSGPolygon3D" parent="Horseshoe"]
+position = Vector3(0, 3.1, 0)
+rotation_degrees = Vector3(90, 0, 0)
+polygon = PackedVector2Array(-0.569, -15.325, -0.382, -15.367, -0.192, -15.392, 0.000, -15.400, 0.192, -15.392, 0.382, -15.367, 0.569, -15.325, 0.984, -16.871, 0.984, -17.100, -0.984, -17.100, -0.984, -16.871)
+depth = 0.3
+material = ExtResource("timber")
+use_collision = true
+metadata/footstep = "wood"
+
+[node name="LowRoom" type="Node3D" parent="."]
+
+[node name="WorkTable" type="Node3D" parent="LowRoom"]
+position = Vector3(0, -0.68, 7.4)
+
+[node name="Open" parent="LowRoom/WorkTable" instance=ExtResource("book_open")]
+position = Vector3(-0.45, 0.75, 0.12)
+rotation_degrees = Vector3(0, 8, 0)
+
+[node name="Stack" parent="LowRoom/WorkTable" instance=ExtResource("book_stack")]
+position = Vector3(0.62, 0.75, -0.2)
+rotation_degrees = Vector3(0, -12, 0)
+
+[node name="Mug" parent="LowRoom/WorkTable" instance=ExtResource("mug")]
+position = Vector3(0.2, 0.75, 0.28)
+scale = Vector3(0.006, 0.006, 0.006)
+
+[node name="ChartRoll" type="CSGCylinder3D" parent="LowRoom/WorkTable"]
+position = Vector3(-0.2, 0.785, -0.3)
+radius = 0.035
+height = 0.7
+material = SubResource("cotton")
+sides = 16
+rotation_degrees = Vector3(90, 0, 80)
+
+[node name="PendantW" type="Node3D" parent="LowRoom" groups=["lc_low_lights"]]
+position = Vector3(0.3, 1.95, 1.45)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(1, 0.86, 0.68, 1)
+energy = 1.5
+light_range = 5.5
+cord = 0.85
+shadows = true
+power_children = true
+
+[node name="Shade" type="MeshInstance3D" parent="LowRoom/PendantW"]
+position = Vector3(0, 0.06, 0)
+mesh = SubResource("shade")
+surface_material_override/0 = SubResource("enamel")
+cast_shadow = 2
+
+[node name="PendantE" type="Node3D" parent="LowRoom" groups=["lc_low_lights"]]
+position = Vector3(-2.4, 1.95, -1.9)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(1, 0.86, 0.68, 1)
+energy = 1.3
+light_range = 5.5
+cord = 0.85
+shadows = false
+power_children = true
+
+[node name="Shade" type="MeshInstance3D" parent="LowRoom/PendantE"]
+position = Vector3(0, 0.06, 0)
+mesh = SubResource("shade")
+surface_material_override/0 = SubResource("enamel")
+cast_shadow = 0
+
+[node name="MapChest" type="Node3D" parent="LowRoom"]
+position = Vector3(-5.2, -0.68, -11.7)
+
+[node name="Body" type="CSGBox3D" parent="LowRoom/MapChest"]
+position = Vector3(0, 0.425, 0)
+size = Vector3(0.9, 0.85, 1.4)
+material = ExtResource("timber")
+
+[node name="Drawer0" type="CSGBox3D" parent="LowRoom/MapChest"]
+position = Vector3(0.455, 0.12, 0)
+size = Vector3(0.012, 0.13, 1.32)
+material = ExtResource("timber")
+
+[node name="Pull0" type="CSGBox3D" parent="LowRoom/MapChest"]
+position = Vector3(0.47, 0.12, 0)
+size = Vector3(0.02, 0.02, 0.18)
+material = ExtResource("stainless")
+
+[node name="Drawer1" type="CSGBox3D" parent="LowRoom/MapChest"]
+position = Vector3(0.455, 0.27, 0)
+size = Vector3(0.012, 0.13, 1.32)
+material = ExtResource("timber")
+
+[node name="Pull1" type="CSGBox3D" parent="LowRoom/MapChest"]
+position = Vector3(0.47, 0.27, 0)
+size = Vector3(0.02, 0.02, 0.18)
+material = ExtResource("stainless")
+
+[node name="Drawer2" type="CSGBox3D" parent="LowRoom/MapChest"]
+position = Vector3(0.455, 0.42, 0)
+size = Vector3(0.012, 0.13, 1.32)
+material = ExtResource("timber")
+
+[node name="Pull2" type="CSGBox3D" parent="LowRoom/MapChest"]
+position = Vector3(0.47, 0.42, 0)
+size = Vector3(0.02, 0.02, 0.18)
+material = ExtResource("stainless")
+
+[node name="Drawer3" type="CSGBox3D" parent="LowRoom/MapChest"]
+position = Vector3(0.455, 0.57, 0)
+size = Vector3(0.012, 0.13, 1.32)
+material = ExtResource("timber")
+
+[node name="Pull3" type="CSGBox3D" parent="LowRoom/MapChest"]
+position = Vector3(0.47, 0.57, 0)
+size = Vector3(0.02, 0.02, 0.18)
+material = ExtResource("stainless")
+
+[node name="Drawer4" type="CSGBox3D" parent="LowRoom/MapChest"]
+position = Vector3(0.455, 0.72, 0)
+size = Vector3(0.012, 0.13, 1.32)
+material = ExtResource("timber")
+
+[node name="Pull4" type="CSGBox3D" parent="LowRoom/MapChest"]
+position = Vector3(0.47, 0.72, 0)
+size = Vector3(0.02, 0.02, 0.18)
+material = ExtResource("stainless")
+
+[node name="Solid" type="StaticBody3D" parent="LowRoom/MapChest"]
+
+[node name="Shape" type="CollisionShape3D" parent="LowRoom/MapChest/Solid"]
+position = Vector3(0, 0.425, 0)
+shape = SubResource("chest")
+
+[node name="Rolls" parent="LowRoom/MapChest" instance=ExtResource("book_stack")]
+position = Vector3(0, 0.85, 0.3)
+rotation_degrees = Vector3(0, 80, 0)
+
+[node name="Catalogue" type="Node3D" parent="LowRoom"]
+rotation_degrees = Vector3(0, 180, 0)
+position = Vector3(4.4, -0.68, -14.45)
+
+[node name="Body" type="CSGBox3D" parent="LowRoom/Catalogue"]
+position = Vector3(0, 0.675, 0)
+size = Vector3(0.95, 1.35, 0.45)
+material = ExtResource("timber")
+
+[node name="Front" type="MeshInstance3D" parent="LowRoom/Catalogue"]
+position = Vector3(0, 0.68, -0.227)
+rotation_degrees = Vector3(0, 180, 0)
+mesh = SubResource("cardquad")
+surface_material_override/0 = SubResource("cardfront")
+
+[node name="Plinth" type="CSGBox3D" parent="LowRoom/Catalogue"]
+position = Vector3(0, 0.03, -0.01)
+size = Vector3(0.9, 0.06, 0.43)
+material = SubResource("black")
+
+[node name="Solid" type="StaticBody3D" parent="LowRoom/Catalogue"]
+
+[node name="Shape" type="CollisionShape3D" parent="LowRoom/Catalogue/Solid"]
+position = Vector3(0, 0.675, 0)
+shape = SubResource("cabinet")
+
+[node name="CatMug" parent="LowRoom/Catalogue" instance=ExtResource("mug")]
+position = Vector3(0.25, 1.35, 0.05)
+scale = Vector3(0.006, 0.006, 0.006)
+
+[node name="Stove" type="Node3D" parent="LowRoom"]
+position = Vector3(-4.6, -0.68, 4.5)
+
+[node name="Body" type="CSGBox3D" parent="LowRoom/Stove"]
+position = Vector3(0, 0.43, 0)
+size = Vector3(0.55, 0.62, 0.5)
+material = SubResource("iron")
+
+[node name="Top" type="CSGBox3D" parent="LowRoom/Stove"]
+position = Vector3(0, 0.755, 0)
+size = Vector3(0.6, 0.03, 0.55)
+material = SubResource("iron")
+
+[node name="Foot0" type="CSGBox3D" parent="LowRoom/Stove"]
+position = Vector3(0.22, 0.06, 0.19)
+size = Vector3(0.05, 0.12, 0.05)
+material = SubResource("iron")
+
+[node name="Foot1" type="CSGBox3D" parent="LowRoom/Stove"]
+position = Vector3(0.22, 0.06, -0.19)
+size = Vector3(0.05, 0.12, 0.05)
+material = SubResource("iron")
+
+[node name="Foot2" type="CSGBox3D" parent="LowRoom/Stove"]
+position = Vector3(-0.22, 0.06, 0.19)
+size = Vector3(0.05, 0.12, 0.05)
+material = SubResource("iron")
+
+[node name="Foot3" type="CSGBox3D" parent="LowRoom/Stove"]
+position = Vector3(-0.22, 0.06, -0.19)
+size = Vector3(0.05, 0.12, 0.05)
+material = SubResource("iron")
+
+[node name="Window" type="CSGBox3D" parent="LowRoom/Stove"]
+position = Vector3(0, 0.42, 0.252)
+size = Vector3(0.32, 0.2, 0.01)
+material = SubResource("stoveglow")
+
+[node name="Flue" type="CSGCylinder3D" parent="LowRoom/Stove"]
+position = Vector3(0, 4.03, 0)
+radius = 0.075
+height = 6.6
+material = SubResource("iron")
+sides = 16
+
+[node name="Glow" type="OmniLight3D" parent="LowRoom/Stove"]
+position = Vector3(0, 0.45, 0.6)
+light_color = Color(1, 0.52, 0.22, 1)
+light_energy = 0.9
+omni_range = 3.2
+omni_attenuation = 1.6
+
+[node name="Solid" type="StaticBody3D" parent="LowRoom/Stove"]
+
+[node name="Shape" type="CollisionShape3D" parent="LowRoom/Stove/Solid"]
+position = Vector3(0, 0.4, 0)
+shape = SubResource("stove")
+
+[node name="LogBasket" type="CSGBox3D" parent="LowRoom"]
+position = Vector3(-4, -0.5, 5.2)
+size = Vector3(0.45, 0.36, 0.35)
+material = SubResource("felt")
+
+[node name="LowShelfRun" type="Node3D" parent="LowRoom"]
+rotation_degrees = Vector3(0, 90, 0)
+position = Vector3(-5.32, -0.68, -4.1)
+script = ExtResource("shelf")
+length = 4.6
+height = 2.2
+levels = 7
+seed = 101
+frame_material = ExtResource("shelfoak")
+side_edge_material = ExtResource("shelfoak")
+shelf_material = ExtResource("shelfoak")
+edge_material = ExtResource("shelfoak")
+
+[node name="LowShelfRun2" type="Node3D" parent="LowRoom"]
+position = Vector3(5.32, -0.68, -8.7)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("shelf")
+length = 4.6
+height = 2.2
+levels = 7
+seed = 102
+frame_material = ExtResource("shelfoak")
+side_edge_material = ExtResource("shelfoak")
+shelf_material = ExtResource("shelfoak")
+edge_material = ExtResource("shelfoak")
+
+[node name="HallFurniture" type="Node3D" parent="."]
+
+[node name="CourtTable" type="Node3D" parent="HallFurniture"]
+position = Vector3(0, -0.68, -9)
+
+[node name="Open" parent="HallFurniture/CourtTable" instance=ExtResource("book_open")]
+position = Vector3(0.1, 0.75, 0.35)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Closed" parent="HallFurniture/CourtTable" instance=ExtResource("book_closed")]
+position = Vector3(-0.2, 0.75, -0.4)
+rotation_degrees = Vector3(0, 20, 0)
+
+[node name="CourtLampBase" type="CSGCylinder3D" parent="HallFurniture/CourtTable"]
+position = Vector3(0.25, 0.76, -0.65)
+radius = 0.09
+height = 0.02
+material = SubResource("black")
+sides = 16
+
+[node name="CourtLampStem" type="CSGCylinder3D" parent="HallFurniture/CourtTable"]
+position = Vector3(0.25, 0.96, -0.65)
+radius = 0.01
+height = 0.42
+material = SubResource("black")
+sides = 16
+
+[node name="CourtLamp" type="Node3D" parent="HallFurniture/CourtTable"]
+position = Vector3(0.25, 1.22, -0.65)
+script = ExtResource("fixture")
+kind = "lamp"
+color = Color(1, 0.84, 0.64, 1)
+energy = 1.2
+light_range = 4.5
+source_glow = 0.9
+shadows = false
+clickable = true
+
+[node name="CarrelWest" type="Node3D" parent="HallFurniture"]
+position = Vector3(-5.15, 3.4, 0)
+
+[node name="CarrelLampWestBase" type="CSGCylinder3D" parent="HallFurniture/CarrelWest"]
+position = Vector3(-0.12, 0.76, -0.45)
+radius = 0.09
+height = 0.02
+material = SubResource("black")
+sides = 16
+
+[node name="CarrelLampWestStem" type="CSGCylinder3D" parent="HallFurniture/CarrelWest"]
+position = Vector3(-0.12, 0.95, -0.45)
+radius = 0.01
+height = 0.4
+material = SubResource("black")
+sides = 16
+
+[node name="CarrelLampWest" type="Node3D" parent="HallFurniture/CarrelWest"]
+position = Vector3(-0.12, 1.2, -0.45)
+script = ExtResource("fixture")
+kind = "lamp"
+color = Color(1, 0.84, 0.64, 1)
+energy = 1
+light_range = 3.5
+source_glow = 0.9
+shadows = false
+clickable = true
+
+[node name="Books" parent="HallFurniture/CarrelWest" instance=ExtResource("book_stack")]
+position = Vector3(-0.1, 0.75, 0.45)
+
+[node name="FloorLampBase" type="CSGCylinder3D" parent="HallFurniture"]
+position = Vector3(-1.25, -0.67, 2.85)
+radius = 0.15
+height = 0.02
+material = SubResource("black")
+sides = 16
+
+[node name="FloorLampStem" type="CSGCylinder3D" parent="HallFurniture"]
+position = Vector3(-1.25, 0.02, 2.85)
+radius = 0.011
+height = 1.36
+material = SubResource("black")
+sides = 16
+
+[node name="FloorLamp" type="Node3D" parent="HallFurniture"]
+position = Vector3(-1.25, 0.77, 2.85)
+script = ExtResource("fixture")
+kind = "lamp"
+color = Color(1, 0.84, 0.64, 1)
+energy = 1.3
+light_range = 5.0
+source_glow = 0.9
+shadows = false
+clickable = true
+
+[node name="ApronPlant" parent="HallFurniture" instance=ExtResource("plant2")]
+position = Vector3(5.1, -0.68, 11.3)
+
+[node name="Island" type="Node3D" parent="."]
+position = Vector3(-2.9, -0.68, 10)
+
+[node name="Kick" type="CSGBox3D" parent="Island"]
+position = Vector3(0, 0.05, 0)
+size = Vector3(1.48, 0.1, 0.68)
+material = SubResource("black")
+
+[node name="Carcass" type="CSGCombiner3D" parent="Island"]
+
+[node name="Body" type="CSGBox3D" parent="Island/Carcass"]
+position = Vector3(0, 0.48, 0)
+size = Vector3(1.56, 0.76, 0.76)
+material = ExtResource("paint")
+
+[node name="Niche" type="CSGBox3D" parent="Island/Carcass"]
+operation = 2
+position = Vector3(0.66, 0.5, 0.06)
+size = Vector3(0.3, 0.62, 0.56)
+material = ExtResource("oak")
+
+[node name="NicheShelf" type="CSGBox3D" parent="Island"]
+position = Vector3(0.66, 0.5, 0.06)
+size = Vector3(0.28, 0.02, 0.56)
+material = ExtResource("oak")
+
+[node name="Top" type="CSGCombiner3D" parent="Island"]
+
+[node name="Slab" type="CSGBox3D" parent="Island/Top"]
+position = Vector3(0, 0.88, 0)
+size = Vector3(1.66, 0.04, 0.86)
+material = ExtResource("oak")
+
+[node name="Sink" type="CSGBox3D" parent="Island/Top"]
+operation = 2
+position = Vector3(-0.4, 0.8, 0.04)
+size = Vector3(0.48, 0.2, 0.36)
+material = ExtResource("stainless")
+
+[node name="DoorA" type="CSGBox3D" parent="Island"]
+position = Vector3(-0.585, 0.42, -0.39)
+size = Vector3(0.375, 0.6, 0.02)
+material = ExtResource("paint")
+
+[node name="DoorB" type="CSGBox3D" parent="Island"]
+position = Vector3(-0.195, 0.42, -0.39)
+size = Vector3(0.375, 0.6, 0.02)
+material = ExtResource("paint")
+
+[node name="FridgeDoor" type="CSGBox3D" parent="Island"]
+position = Vector3(0.39, 0.5, -0.39)
+size = Vector3(0.765, 0.76, 0.02)
+material = ExtResource("paint")
+
+[node name="Drawer" type="CSGBox3D" parent="Island"]
+position = Vector3(-0.39, 0.8, -0.39)
+size = Vector3(0.765, 0.13, 0.02)
+material = ExtResource("paint")
+
+[node name="HandleA" type="CSGBox3D" parent="Island"]
+position = Vector3(-0.45, 0.66, -0.405)
+size = Vector3(0.012, 0.12, 0.018)
+material = ExtResource("stainless")
+
+[node name="HandleB" type="CSGBox3D" parent="Island"]
+position = Vector3(-0.33, 0.66, -0.405)
+size = Vector3(0.012, 0.12, 0.018)
+material = ExtResource("stainless")
+
+[node name="HandleDrawer" type="CSGBox3D" parent="Island"]
+position = Vector3(-0.39, 0.8, -0.405)
+size = Vector3(0.14, 0.012, 0.018)
+material = ExtResource("stainless")
+
+[node name="HandleFridge" type="CSGBox3D" parent="Island"]
+position = Vector3(0.06, 0.62, -0.405)
+size = Vector3(0.012, 0.2, 0.018)
+material = ExtResource("stainless")
+
+[node name="TowelRail" type="CSGCylinder3D" parent="Island"]
+position = Vector3(0.15, 0.76, 0.42)
+rotation_degrees = Vector3(0, 0, 90)
+radius = 0.008
+height = 0.8
+material = ExtResource("stainless")
+
+[node name="TeaTowel" type="CSGBox3D" parent="Island"]
+position = Vector3(0.3, 0.56, 0.428)
+rotation_degrees = Vector3(0, 0, 2)
+size = Vector3(0.34, 0.42, 0.008)
+material = SubResource("towel")
+
+[node name="Tap" type="CSGCylinder3D" parent="Island"]
+position = Vector3(-0.4, 1.06, -0.3)
+radius = 0.014
+height = 0.32
+material = ExtResource("stainless")
+
+[node name="Spout" type="CSGCylinder3D" parent="Island"]
+position = Vector3(-0.4, 1.21, -0.21)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.011
+height = 0.18
+material = ExtResource("stainless")
+
+[node name="Board" type="CSGBox3D" parent="Island"]
+position = Vector3(0.05, 0.91, -0.1)
+rotation_degrees = Vector3(0, 7, 0)
+size = Vector3(0.42, 0.02, 0.27)
+material = ExtResource("oak")
+
+[node name="Tin" type="CSGCylinder3D" parent="Island"]
+position = Vector3(0.68, 0.96, -0.25)
+radius = 0.05
+height = 0.12
+material = SubResource("tin")
+
+[node name="Kettle" parent="Island" instance=ExtResource("kettle")]
+position = Vector3(0.5, 0.889, 0.05)
+rotation_degrees = Vector3(0, -30, 0)
+scale = Vector3(0.016, 0.016, 0.016)
+
+[node name="Mug1" parent="Island" instance=ExtResource("mug")]
+position = Vector3(0.18, 0.898, 0.22)
+scale = Vector3(0.006, 0.006, 0.006)
+
+[node name="Mug2" parent="Island" instance=ExtResource("mug")]
+position = Vector3(-0.05, 0.898, 0.28)
+rotation_degrees = Vector3(0, 120, 0)
+scale = Vector3(0.006, 0.006, 0.006)
+
+[node name="Plant" parent="Island" instance=ExtResource("plant")]
+position = Vector3(-0.72, 0.9, 0.28)
+
+[node name="NicheBooks" parent="Island" instance=ExtResource("book_stack")]
+position = Vector3(0.66, 0.19, 0.06)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Body" type="StaticBody3D" parent="Island"]
+
+[node name="Shape" type="CollisionShape3D" parent="Island/Body"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("islandshape")
+
+[node name="Fridge" type="AudioStreamPlayer3D" parent="Island"]
+max_distance = 10.0
+position = Vector3(0.39, 0.4, -0.3)
+stream = ExtResource("fridge")
+volume_db = -22.0
+unit_size = 1.5
+autoplay = true
+
+[node name="IslandSwitch" parent="Island" instance=ExtResource("switch")]
+position = Vector3(-0.785, 0.7, 0)
+rotation_degrees = Vector3(0, -90, 0)
+fixture_group = &"lc_room_lights"
+
+[node name="Pendant" type="Node3D" parent="Island" groups=["lc_room_lights"]]
+shadows = false
+position = Vector3(0, 1.75, 0)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(1, 0.86, 0.68, 1)
+energy = 2.2
+light_range = 6.5
+cord = 5.4
+power_children = true
+
+[node name="Shade" type="MeshInstance3D" parent="Island/Pendant"]
+position = Vector3(0, 0.06, 0)
+mesh = SubResource("shade")
+surface_material_override/0 = SubResource("enamel")
+cast_shadow = 2
+
+[node name="Sitting" type="Node3D" parent="."]
+position = Vector3(-1.2, 3.4, 0)
+
+[node name="Rug" type="CSGBox3D" parent="Sitting"]
+position = Vector3(0, 0.004, 0.1)
+rotation_degrees = Vector3(0, 3, 0)
+size = Vector3(2.1, 0.008, 1.5)
+material = ExtResource("rug")
+
+[node name="Table" type="Node3D" parent="Sitting"]
+position = Vector3(0.1, 0, 0.1)
+rotation_degrees = Vector3(0, 4, 0)
+
+[node name="OpenBook" parent="Sitting/Table" instance=ExtResource("book_open")]
+position = Vector3(3, 0.45, 0.42)
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="DownBook" parent="Sitting/Table" instance=ExtResource("book_down")]
+position = Vector3(3, 0.45, 0.42)
+rotation_degrees = Vector3(0, -25, 0)
+
+[node name="TableMug" parent="Sitting/Table" instance=ExtResource("mug")]
+position = Vector3(3, 0.45, 0.418)
+scale = Vector3(0.006, 0.006, 0.006)
+
+[node name="Body" type="StaticBody3D" parent="Sitting/Table"]
+
+[node name="Shape" type="CollisionShape3D" parent="Sitting/Table/Body"]
+position = Vector3(0, 0.225, 0)
+shape = SubResource("tableshape")
+
+[node name="FloorBooks" parent="Sitting" instance=ExtResource("book_stack")]
+position = Vector3(-1.35, 0.008, -0.6)
+rotation_degrees = Vector3(0, 20, 0)
+
+[node name="LampBase" type="CSGCylinder3D" parent="Sitting"]
+position = Vector3(-1.55, 0.01, 1.05)
+radius = 0.15
+height = 0.02
+material = SubResource("black")
+
+[node name="LampStem" type="CSGCylinder3D" parent="Sitting"]
+position = Vector3(-1.55, 0.7, 1.05)
+radius = 0.011
+height = 1.36
+material = SubResource("black")
+
+[node name="FloorLamp" type="Node3D" parent="Sitting"]
+position = Vector3(-1.55, 1.45, 1.05)
+script = ExtResource("fixture")
+kind = "lamp"
+color = Color(1, 0.84, 0.64, 1)
+energy = 1.3
+light_range = 5.0
+source_glow = 0.9
+shadows = false
+clickable = true
+
+[node name="LowShelf" type="Node3D" parent="."]
+position = Vector3(1.2, 3.4, -1.3)
+script = ExtResource("shelf")
+length = 1.9
+height = 0.95
+levels = 3
+seed = 77
+extras_chance = 0.3
+frame_material = ExtResource("shelfoak")
+side_edge_material = ExtResource("shelfoak")
+shelf_material = ExtResource("shelfoak")
+edge_material = ExtResource("shelfoak")
+
+[node name="ShelfPlant" parent="LowShelf" instance=ExtResource("plant2")]
+position = Vector3(1.55, 0.95, 0.16)
+
+[node name="ShelfRadio" parent="LowShelf" instance=ExtResource("radio")]
+position = Vector3(0.45, 0.95, 0.18)
+rotation_degrees = Vector3(0, 15, 0)
+scale = Vector3(0.0005, 0.0005, 0.0005)
+
+[node name="ShelfMug" parent="LowShelf" instance=ExtResource("mug")]
+position = Vector3(0.85, 0.952, 0.2)
+scale = Vector3(0.006, 0.006, 0.006)
+
+[node name="LowShelf2" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, -90, 0)
+position = Vector3(5.32, -0.68, 4)
+script = ExtResource("shelf")
+length = 1.9
+height = 0.95
+levels = 3
+seed = 78
+extras_chance = 0.3
+frame_material = ExtResource("shelfoak")
+side_edge_material = ExtResource("shelfoak")
+shelf_material = ExtResource("shelfoak")
+edge_material = ExtResource("shelfoak")
+
+[node name="Records" type="CSGBox3D" parent="LowShelf2"]
+position = Vector3(0.6, 1.1, 0.16)
+size = Vector3(0.32, 0.31, 0.3)
+material = ExtResource("oak")
+
+[node name="SleepingCorner" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 90, 0)
+position = Vector3(4.75, 3.4, 0.3)
+
+[node name="Bag" parent="SleepingCorner" instance=ExtResource("bag")]
+position = Vector3(-0.1, 0.47, 0.2)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(0.8, 1, 1)
+
+[node name="Mattress" type="CSGBox3D" parent="SleepingCorner"]
+position = Vector3(-0.05, 0.34, 0.15)
+size = Vector3(1.95, 0.12, 0.8)
+material = SubResource("mat_foam")
+
+[node name="PillowHead" type="CSGCombiner3D" parent="SleepingCorner"]
+position = Vector3(0.92, 0.46, 0.2)
+
+[node name="Core" type="CSGBox3D" parent="SleepingCorner/PillowHead"]
+size = Vector3(0.353, 0.059, 0.490)
+material = SubResource("cotton")
+
+[node name="Puff" type="CSGSphere3D" parent="SleepingCorner/PillowHead"]
+scale = Vector3(0.570, 0.220, 0.791)
+radius = 0.3
+radial_segments = 16
+rings = 8
+material = SubResource("cotton")
+
+[node name="PillowBack1" type="CSGCombiner3D" parent="SleepingCorner"]
+position = Vector3(0.72, 0.57, -0.47)
+rotation_degrees = Vector3(62, 4, 0)
+
+[node name="Core" type="CSGBox3D" parent="SleepingCorner/PillowBack1"]
+size = Vector3(0.541, 0.081, 0.427)
+material = SubResource("felt")
+
+[node name="Puff" type="CSGSphere3D" parent="SleepingCorner/PillowBack1"]
+scale = Vector3(0.874, 0.300, 0.690)
+radius = 0.3
+radial_segments = 16
+rings = 8
+material = SubResource("felt")
+
+[node name="PillowBack2" type="CSGCombiner3D" parent="SleepingCorner"]
+position = Vector3(0.18, 0.56, -0.5)
+rotation_degrees = Vector3(66, -6, 3)
+
+[node name="Core" type="CSGBox3D" parent="SleepingCorner/PillowBack2"]
+size = Vector3(0.513, 0.076, 0.399)
+material = SubResource("cotton")
+
+[node name="Puff" type="CSGSphere3D" parent="SleepingCorner/PillowBack2"]
+scale = Vector3(0.828, 0.280, 0.644)
+radius = 0.3
+radial_segments = 16
+rings = 8
+material = SubResource("cotton")
+
+[node name="PillowBack3" type="CSGCombiner3D" parent="SleepingCorner"]
+position = Vector3(-0.38, 0.54, -0.51)
+rotation_degrees = Vector3(70, 5, -4)
+
+[node name="Core" type="CSGBox3D" parent="SleepingCorner/PillowBack3"]
+size = Vector3(0.484, 0.076, 0.353)
+material = ExtResource("wool")
+
+[node name="Puff" type="CSGSphere3D" parent="SleepingCorner/PillowBack3"]
+scale = Vector3(0.782, 0.280, 0.570)
+radius = 0.3
+radial_segments = 16
+rings = 8
+material = ExtResource("wool")
+
+[node name="ScreenLeaf1" type="CSGBox3D" parent="SleepingCorner"]
+position = Vector3(1.3, 0.85, -0.42)
+rotation_degrees = Vector3(0, 28, 0)
+size = Vector3(0.018, 1.7, 0.62)
+material = ExtResource("ply")
+
+[node name="ScreenLeaf2" type="CSGBox3D" parent="SleepingCorner"]
+position = Vector3(1.3, 0.85, 0.12)
+rotation_degrees = Vector3(0, -28, 0)
+size = Vector3(0.018, 1.7, 0.62)
+material = ExtResource("ply")
+
+[node name="ScreenLeaf3" type="CSGBox3D" parent="SleepingCorner"]
+position = Vector3(1.3, 0.85, 0.66)
+rotation_degrees = Vector3(0, 28, 0)
+size = Vector3(0.018, 1.7, 0.62)
+material = ExtResource("ply")
+
+[node name="ScreenBody" type="StaticBody3D" parent="SleepingCorner"]
+position = Vector3(1.3, 0.85, 0.12)
+
+[node name="Shape" type="CollisionShape3D" parent="SleepingCorner/ScreenBody"]
+shape = SubResource("screenshape")
+
+[node name="BedFrame" type="CSGBox3D" parent="SleepingCorner"]
+position = Vector3(-0.05, 0.14, 0.15)
+size = Vector3(2.1, 0.28, 0.95)
+material = ExtResource("timber")
+use_collision = true
+
+[node name="Nightstand" type="CSGBox3D" parent="SleepingCorner"]
+position = Vector3(1.0, 0.2, 0.68)
+size = Vector3(0.38, 0.4, 0.36)
+material = ExtResource("shelfoak")
+
+[node name="FoamMat" type="CSGCylinder3D" parent="SleepingCorner"]
+position = Vector3(-1.15, 0.09, -0.5)
+rotation_degrees = Vector3(0, 0, 90)
+radius = 0.09
+height = 0.6
+material = SubResource("mat_foam")
+
+[node name="Blanket" type="CSGBox3D" parent="SleepingCorner"]
+position = Vector3(-0.95, 0.04, 0.5)
+rotation_degrees = Vector3(0, -8, 0)
+size = Vector3(0.48, 0.08, 0.36)
+material = ExtResource("wool")
+
+[node name="LampBase" type="CSGCylinder3D" parent="SleepingCorner"]
+position = Vector3(1.0, 0.42, 0.66)
+radius = 0.07
+height = 0.04
+material = SubResource("plastic")
+
+[node name="LampGlow" type="CSGCylinder3D" parent="SleepingCorner"]
+position = Vector3(1.0, 0.515, 0.66)
+radius = 0.064
+height = 0.15
+material = SubResource("lampglow")
+
+[node name="LampLight" type="OmniLight3D" parent="SleepingCorner"]
+position = Vector3(0.95, 0.62, 0.6)
+light_color = Color(1, 0.8, 0.56, 1)
+light_energy = 1.0
+omni_range = 3.0
+omni_attenuation = 1.4
+
+[node name="Water" type="CSGCylinder3D" parent="SleepingCorner"]
+position = Vector3(0.9, 0.455, 0.78)
+radius = 0.035
+height = 0.11
+material = SubResource("waterglass")
+
+[node name="SlipperL" type="CSGBox3D" parent="SleepingCorner"]
+position = Vector3(-1.45, 0.022, 0.75)
+rotation_degrees = Vector3(0, 14, 0)
+size = Vector3(0.26, 0.045, 0.095)
+material = SubResource("felt")
+
+[node name="SlipperR" type="CSGBox3D" parent="SleepingCorner"]
+position = Vector3(-1.4, 0.022, 0.88)
+rotation_degrees = Vector3(0, 4, 0)
+size = Vector3(0.26, 0.045, 0.095)
+material = SubResource("felt")
+
+[node name="Book" parent="SleepingCorner" instance=ExtResource("book_closed")]
+position = Vector3(0.6, 0, 0.78)
+rotation_degrees = Vector3(0, 18, 0)
+
+
+[node name="Sound" type="Node3D" parent="."]
+
+[node name="defaultMaterial" parent="SleepingCorner/Bag/Sketchfab_model/Collada visual scene group/Cube_001" index="0"]
+material_override = SubResource("nylon")
+
+[node name="StepsWest" type="Node3D" parent="Hall"]
+position = Vector3(-4.2, -0.68, 0)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("stairs")
+rise = 0.68
+run = 1.8
+width = 6.8
+step_height = 0.17
+material = ExtResource("darkfloor")
+footstep = "wood"
+
+[node name="NosingWest" type="CSGBox3D" parent="Hall"]
+position = Vector3(-5.98, -0.005, 0)
+size = Vector3(0.05, 0.03, 6.8)
+material = ExtResource("stainless")
+
+[node name="ParapetWest" type="CSGBox3D" parent="Hall"]
+position = Vector3(-5.1, 0.11, -3.45)
+size = Vector3(1.8, 1.58, 0.1)
+material = ExtResource("oak")
+use_collision = true
+
+[node name="ParapetCapWest" type="CSGBox3D" parent="Hall"]
+position = Vector3(-5.1, 0.92, -3.45)
+size = Vector3(1.86, 0.05, 0.16)
+material = ExtResource("housetimber")
+
+[node name="StepsEast" type="Node3D" parent="Hall"]
+position = Vector3(4.2, -0.68, 0)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("stairs")
+rise = 0.68
+run = 1.8
+width = 6.8
+step_height = 0.17
+material = ExtResource("darkfloor")
+footstep = "wood"
+
+[node name="NosingEast" type="CSGBox3D" parent="Hall"]
+position = Vector3(5.98, -0.005, 0)
+size = Vector3(0.05, 0.03, 6.8)
+material = ExtResource("stainless")
+
+[node name="ParapetEast" type="CSGBox3D" parent="Hall"]
+position = Vector3(5.1, 0.11, -3.45)
+size = Vector3(1.8, 1.58, 0.1)
+material = ExtResource("oak")
+use_collision = true
+
+[node name="ParapetCapEast" type="CSGBox3D" parent="Hall"]
+position = Vector3(5.1, 0.92, -3.45)
+size = Vector3(1.86, 0.05, 0.16)
+material = ExtResource("housetimber")
+
+[node name="PitFloor" type="CSGBox3D" parent="Hall"]
+position = Vector3(0, -0.78, 0)
+size = Vector3(12, 0.2, 6.8)
+material = ExtResource("darkfloor")
+use_collision = true
+metadata/footstep = "wood"
+
+[node name="WingIndoors" type="Node3D" parent="."]
+position = Vector3(0, -0.68, -9.35)
+script = ExtResource("indoors")
+size = Vector3(12.3, 9, 11.9)
+daylight = 0.35
+base_ambient = Color(0.66, 0.6, 0.54, 1)
+base_ambient_energy = 0.1
+
+[node name="PitIndoors" type="Node3D" parent="."]
+position = Vector3(0, -0.68, 0)
+script = ExtResource("indoors")
+size = Vector3(12, 3.68, 6.6)
+daylight = 0.1
+base_ambient = Color(0.7, 0.58, 0.46, 1)
+base_ambient_energy = 0.1
+storm_cast = 0.12
+
+[node name="MezzIndoors" type="Node3D" parent="."]
+position = Vector3(0, 3, 0)
+script = ExtResource("indoors")
+size = Vector3(12, 5.3, 6.6)
+daylight = 0.18
+base_ambient = Color(0.7, 0.58, 0.46, 1)
+base_ambient_energy = 0.1
+storm_cast = 0.2
+
+[node name="Mezzanine" type="Node3D" parent="."]
+
+[node name="Slab" type="CSGBox3D" parent="Mezzanine"]
+position = Vector3(0, 3.17, 0)
+size = Vector3(12, 0.34, 6.8)
+material = ExtResource("oak")
+
+[node name="Floor" type="CSGBox3D" parent="Mezzanine"]
+position = Vector3(0, 3.37, 0)
+size = Vector3(12, 0.06, 6.8)
+material = ExtResource("darkfloor")
+use_collision = true
+metadata/footstep = "wood"
+
+[node name="FasciaN" type="CSGBox3D" parent="Mezzanine"]
+position = Vector3(0, 3.15, -3.44)
+size = Vector3(12.08, 0.5, 0.08)
+material = ExtResource("timber")
+
+[node name="FasciaW" type="CSGBox3D" parent="Mezzanine"]
+position = Vector3(-6, 3.15, 0)
+size = Vector3(0.08, 0.5, 3.3)
+material = ExtResource("timber")
+
+[node name="FasciaE" type="CSGBox3D" parent="Mezzanine"]
+position = Vector3(6, 3.15, 0)
+size = Vector3(0.08, 0.5, 3.3)
+material = ExtResource("timber")
+
+[node name="BeamW" type="CSGBox3D" parent="Mezzanine"]
+position = Vector3(-4.25, 2.87, 0)
+size = Vector3(0.18, 0.26, 6.8)
+material = ExtResource("housetimber")
+
+[node name="PostWN" type="CSGBox3D" parent="Mezzanine"]
+position = Vector3(-4.25, 1.16, -3.25)
+size = Vector3(0.16, 3.68, 0.16)
+material = ExtResource("housetimber")
+use_collision = true
+
+[node name="PostWS" type="CSGBox3D" parent="Mezzanine"]
+position = Vector3(-4.25, 1.16, 3.25)
+size = Vector3(0.16, 3.68, 0.16)
+material = ExtResource("housetimber")
+use_collision = true
+
+[node name="BeamE" type="CSGBox3D" parent="Mezzanine"]
+position = Vector3(4.25, 2.87, 0)
+size = Vector3(0.18, 0.26, 6.8)
+material = ExtResource("housetimber")
+
+[node name="PostEN" type="CSGBox3D" parent="Mezzanine"]
+position = Vector3(4.25, 1.16, -3.25)
+size = Vector3(0.16, 3.68, 0.16)
+material = ExtResource("housetimber")
+use_collision = true
+
+[node name="PostES" type="CSGBox3D" parent="Mezzanine"]
+position = Vector3(4.25, 1.16, 3.25)
+size = Vector3(0.16, 3.68, 0.16)
+material = ExtResource("housetimber")
+use_collision = true
+
+[node name="Joist0" type="CSGBox3D" parent="Mezzanine"]
+position = Vector3(0, 2.9, -2.2)
+size = Vector3(12, 0.2, 0.12)
+material = ExtResource("housetimber")
+
+[node name="Joist1" type="CSGBox3D" parent="Mezzanine"]
+position = Vector3(0, 2.9, 0)
+size = Vector3(12, 0.2, 0.12)
+material = ExtResource("housetimber")
+
+[node name="Joist2" type="CSGBox3D" parent="Mezzanine"]
+position = Vector3(0, 2.9, 2.2)
+size = Vector3(12, 0.2, 0.12)
+material = ExtResource("housetimber")
+
+[node name="MezzPendantW" type="Node3D" parent="Mezzanine"]
+position = Vector3(-1.2, 5.3, 0)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(1, 0.84, 0.64, 1)
+energy = 2.0
+light_range = 6.5
+cord = 0.95
+shadows = false
+power_children = true
+
+[node name="Shade" type="MeshInstance3D" parent="Mezzanine/MezzPendantW"]
+position = Vector3(0, 0.06, 0)
+mesh = SubResource("shade")
+surface_material_override/0 = SubResource("enamel")
+cast_shadow = 2
+
+[node name="MezzPendantE" type="Node3D" parent="Mezzanine"]
+position = Vector3(3, 5.3, 0.6)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(1, 0.84, 0.64, 1)
+energy = 2.0
+light_range = 6.5
+cord = 0.95
+shadows = false
+power_children = true
+
+[node name="Shade" type="MeshInstance3D" parent="Mezzanine/MezzPendantE"]
+position = Vector3(0, 0.06, 0)
+mesh = SubResource("shade")
+surface_material_override/0 = SubResource("enamel")
+cast_shadow = 2
+
+[node name="RailNW" type="Node3D" parent="Mezzanine"]
+position = Vector3(-6, 3.4, -3.4)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("railing")
+length = 5.0
+height = 1.0
+balusters = true
+baluster_spacing = 0.14
+post_spacing = 1.25
+material = ExtResource("timber")
+
+[node name="RailNE" type="Node3D" parent="Mezzanine"]
+position = Vector3(1, 3.4, -3.4)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("railing")
+length = 5.0
+height = 1.0
+balusters = true
+baluster_spacing = 0.14
+post_spacing = 1.25
+material = ExtResource("timber")
+
+[node name="RailW" type="Node3D" parent="Mezzanine"]
+position = Vector3(-5.95, 3.4, 1.65)
+script = ExtResource("railing")
+length = 3.3
+height = 1.0
+balusters = true
+baluster_spacing = 0.14
+post_spacing = 1.25
+material = ExtResource("timber")
+
+[node name="RailE" type="Node3D" parent="Mezzanine"]
+position = Vector3(5.95, 3.4, 1.65)
+script = ExtResource("railing")
+length = 3.3
+height = 1.0
+balusters = true
+baluster_spacing = 0.14
+post_spacing = 1.25
+material = ExtResource("timber")
+
+[node name="Living" type="Node3D" parent="."]
+
+[node name="SofaBody" type="StaticBody3D" parent="Living"]
+position = Vector3(0.3, -0.28, 2.75)
+
+[node name="Shape" type="CollisionShape3D" parent="Living/SofaBody"]
+shape = SubResource("sofashape")
+
+[node name="CoffeeBody" type="StaticBody3D" parent="Living"]
+position = Vector3(0.3, -0.435, 1.45)
+
+[node name="Shape" type="CollisionShape3D" parent="Living/CoffeeBody"]
+shape = SubResource("coffeeshape")
+
+[node name="CoffeeBooks" parent="Living" instance=ExtResource("book_stack")]
+position = Vector3(0.05, -0.19, 1.35)
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="CoffeeMug" parent="Living" instance=ExtResource("mug")]
+position = Vector3(0.6, -0.19, 1.55)
+scale = Vector3(0.006, 0.006, 0.006)
+
+[node name="Turntable" type="CSGBox3D" parent="Living"]
+position = Vector3(5.48, 0.32, 4.7)
+size = Vector3(0.44, 0.1, 0.34)
+material = ExtResource("oak")
+
+[node name="Platter" type="CSGCylinder3D" parent="Living"]
+position = Vector3(5.48, 0.375, 4.68)
+radius = 0.15
+height = 0.012
+sides = 24
+material = SubResource("black")
+
+[node name="Record" type="CSGCylinder3D" parent="Living"]
+position = Vector3(5.48, 0.383, 4.68)
+radius = 0.148
+height = 0.004
+sides = 24
+material = SubResource("black")
+
+[node name="ToneArm" type="CSGBox3D" parent="Living"]
+position = Vector3(5.4, 0.4, 4.72)
+size = Vector3(0.02, 0.015, 0.2)
+material = ExtResource("stainless")
+
+[node name="Speaker" type="CSGBox3D" parent="Living"]
+position = Vector3(5.48, 0.44, 5.55)
+size = Vector3(0.24, 0.34, 0.22)
+material = ExtResource("housetimber")
+
+[node name="Panelling" type="CSGCombiner3D" parent="."]
+
+[node name="PanelW" type="CSGBox3D" parent="Panelling"]
+position = Vector3(-5.69, 1.16, -9.12)
+size = Vector3(0.04, 3.68, 11.44)
+material = ExtResource("oak")
+
+[node name="CapW" type="CSGBox3D" parent="Panelling"]
+position = Vector3(-5.64, 2.93, -9.12)
+size = Vector3(0.08, 0.1, 11.44)
+material = ExtResource("housetimber")
+
+[node name="SkirtW" type="CSGBox3D" parent="Panelling"]
+position = Vector3(-5.655, -0.6, -9.12)
+size = Vector3(0.03, 0.16, 11.44)
+material = ExtResource("housetimber")
+
+[node name="BattenW0" type="CSGBox3D" parent="Panelling"]
+position = Vector3(-5.66, 1.16, -4.5)
+size = Vector3(0.03, 3.68, 0.07)
+material = ExtResource("housetimber")
+
+[node name="BattenW1" type="CSGBox3D" parent="Panelling"]
+position = Vector3(-5.66, 1.16, -6)
+size = Vector3(0.03, 3.68, 0.07)
+material = ExtResource("housetimber")
+
+[node name="BattenW2" type="CSGBox3D" parent="Panelling"]
+position = Vector3(-5.66, 1.16, -7.5)
+size = Vector3(0.03, 3.68, 0.07)
+material = ExtResource("housetimber")
+
+[node name="BattenW3" type="CSGBox3D" parent="Panelling"]
+position = Vector3(-5.66, 1.16, -9)
+size = Vector3(0.03, 3.68, 0.07)
+material = ExtResource("housetimber")
+
+[node name="BattenW4" type="CSGBox3D" parent="Panelling"]
+position = Vector3(-5.66, 1.16, -10.5)
+size = Vector3(0.03, 3.68, 0.07)
+material = ExtResource("housetimber")
+
+[node name="BattenW5" type="CSGBox3D" parent="Panelling"]
+position = Vector3(-5.66, 1.16, -12)
+size = Vector3(0.03, 3.68, 0.07)
+material = ExtResource("housetimber")
+
+[node name="BattenW6" type="CSGBox3D" parent="Panelling"]
+position = Vector3(-5.66, 1.16, -13.5)
+size = Vector3(0.03, 3.68, 0.07)
+material = ExtResource("housetimber")
+
+[node name="PanelE" type="CSGBox3D" parent="Panelling"]
+position = Vector3(5.69, 1.16, -9.12)
+size = Vector3(0.04, 3.68, 11.44)
+material = ExtResource("oak")
+
+[node name="CapE" type="CSGBox3D" parent="Panelling"]
+position = Vector3(5.64, 2.93, -9.12)
+size = Vector3(0.08, 0.1, 11.44)
+material = ExtResource("housetimber")
+
+[node name="SkirtE" type="CSGBox3D" parent="Panelling"]
+position = Vector3(5.655, -0.6, -9.12)
+size = Vector3(0.03, 0.16, 11.44)
+material = ExtResource("housetimber")
+
+[node name="BattenE0" type="CSGBox3D" parent="Panelling"]
+position = Vector3(5.66, 1.16, -4.5)
+size = Vector3(0.03, 3.68, 0.07)
+material = ExtResource("housetimber")
+
+[node name="BattenE1" type="CSGBox3D" parent="Panelling"]
+position = Vector3(5.66, 1.16, -6)
+size = Vector3(0.03, 3.68, 0.07)
+material = ExtResource("housetimber")
+
+[node name="BattenE2" type="CSGBox3D" parent="Panelling"]
+position = Vector3(5.66, 1.16, -7.5)
+size = Vector3(0.03, 3.68, 0.07)
+material = ExtResource("housetimber")
+
+[node name="BattenE3" type="CSGBox3D" parent="Panelling"]
+position = Vector3(5.66, 1.16, -9)
+size = Vector3(0.03, 3.68, 0.07)
+material = ExtResource("housetimber")
+
+[node name="BattenE4" type="CSGBox3D" parent="Panelling"]
+position = Vector3(5.66, 1.16, -10.5)
+size = Vector3(0.03, 3.68, 0.07)
+material = ExtResource("housetimber")
+
+[node name="BattenE5" type="CSGBox3D" parent="Panelling"]
+position = Vector3(5.66, 1.16, -12)
+size = Vector3(0.03, 3.68, 0.07)
+material = ExtResource("housetimber")
+
+[node name="BattenE6" type="CSGBox3D" parent="Panelling"]
+position = Vector3(5.66, 1.16, -13.5)
+size = Vector3(0.03, 3.68, 0.07)
+material = ExtResource("housetimber")
+
+[node name="PanelN" type="CSGBox3D" parent="Panelling"]
+position = Vector3(0, 1.16, -14.82)
+size = Vector3(11.4, 3.68, 0.04)
+material = ExtResource("oak")
+
+[node name="CapN" type="CSGBox3D" parent="Panelling"]
+position = Vector3(0, 2.93, -14.77)
+size = Vector3(11.4, 0.1, 0.08)
+material = ExtResource("housetimber")
+
+[node name="BattenN0" type="CSGBox3D" parent="Panelling"]
+position = Vector3(-3, 1.16, -14.79)
+size = Vector3(0.07, 3.68, 0.03)
+material = ExtResource("housetimber")
+
+[node name="BattenN1" type="CSGBox3D" parent="Panelling"]
+position = Vector3(0, 1.16, -14.79)
+size = Vector3(0.07, 3.68, 0.03)
+material = ExtResource("housetimber")
+
+[node name="BattenN2" type="CSGBox3D" parent="Panelling"]
+position = Vector3(3, 1.16, -14.79)
+size = Vector3(0.07, 3.68, 0.03)
+material = ExtResource("housetimber")
+
+[node name="WingSconceW" type="Node3D" parent="Panelling"]
+position = Vector3(-5.6, 2.1, -6.5)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("fixture")
+kind = "sconce"
+color = Color(1, 0.82, 0.6, 1)
+energy = 0.8
+light_range = 4.5
+shadows = false
+
+[node name="WingSconceE" type="Node3D" parent="Panelling"]
+position = Vector3(5.6, 2.1, -6.5)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("fixture")
+kind = "sconce"
+color = Color(1, 0.82, 0.6, 1)
+energy = 0.8
+light_range = 4.5
+shadows = false
+
+[node name="LcShotCommons" type="Marker3D" parent="."]
+position = Vector3(-71.6, 1.62, 0)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 2.5, 0)
+note = "from the commons doorway: the centre room closing the far end of the west half"
+
+[node name="LcShotArriveWest" type="Marker3D" parent="."]
+position = Vector3(-22, 1.62, 0.9)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 0.6, 0)
+note = "along the nave from the west arm, arriving at the centre room"
+
+[node name="LcShotArriveEast" type="Marker3D" parent="."]
+position = Vector3(22, 1.62, -0.9)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 0.6, 0)
+note = "along the nave from the east arm, arriving at the centre room"
+
+[node name="LcShotGallery" type="Marker3D" parent="."]
+position = Vector3(-14, 5.02, 2.75)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 4.3, 0.4)
+note = "along the south-west gallery, arriving at the mezzanine"
+
+[node name="LcShotPit" type="Marker3D" parent="."]
+position = Vector3(-5.8, 1.62, -2.6)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(1, 0.1, 1.8)
+note = "top of the west steps: down into the living room"
+
+[node name="LcShotLiving" type="Marker3D" parent="."]
+position = Vector3(2.9, 0.94, -2.7)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.6, 0.3, 2.4)
+note = "in the living room, toward the sofa and stove"
+
+[node name="LcShotWing" type="Marker3D" parent="."]
+position = Vector3(0.6, 0.94, -1)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 2.6, -12)
+note = "from the living room into the stair wing"
+
+[node name="LcShotStairFoot" type="Marker3D" parent="."]
+position = Vector3(3.2, 0.94, -14)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.6, 2.6, -3)
+note = "from the kitchen end: the stair and the mezzanine"
+
+[node name="LcShotMezz" type="Marker3D" parent="."]
+position = Vector3(-3.4, 5.02, -2.8)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(4.6, 3.7, 1.2)
+note = "on the mezzanine: chairs and the daybed"
+
+[node name="LcShotDesk" type="Marker3D" parent="."]
+position = Vector3(-3.3, 5.02, 1.1)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-30, 2.6, -0.6)
+note = "over the writing table down the west arm"
+
+[node name="LcShotLanding" type="Marker3D" parent="."]
+position = Vector3(0.4, 5.02, -2.9)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 1.6, -13)
+note = "from the top landing over the wing"
+
+[node name="LcShotAerial" type="Marker3D" parent="."]
+position = Vector3(24, 17, -28)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 2.5, -4)
+note = "outside, high: the stem meeting the nave"
+
+[node name="LcWp1West" type="Marker3D" parent="."]
+position = Vector3(-9, 0, 0.5)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 10
+
+[node name="LcWp2Pit" type="Marker3D" parent="."]
+position = Vector3(-1.5, -0.68, -1.8)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 20
+
+[node name="LcWp3East" type="Marker3D" parent="."]
+position = Vector3(9, 0, -0.5)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 30
+
+[node name="LcWp4Pit" type="Marker3D" parent="."]
+position = Vector3(2.5, -0.68, -2)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 40
+
+[node name="LcWp5Wing" type="Marker3D" parent="."]
+position = Vector3(-1.8, -0.68, -12.3)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 60
+
+[node name="LcWp6Landing" type="Marker3D" parent="."]
+position = Vector3(0, 3.4, -2.8)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 70
+
+[node name="LcWp7GalSW" type="Marker3D" parent="."]
+position = Vector3(-9, 3.4, 2.75)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 80
+
+[node name="LcWp8GalSE" type="Marker3D" parent="."]
+position = Vector3(9, 3.4, 2.75)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 90
+
+[node name="LcWp9GalNE" type="Marker3D" parent="."]
+position = Vector3(9, 3.4, -2.75)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 100
+
+[node name="LcWp10GalNW" type="Marker3D" parent="."]
+position = Vector3(-9, 3.4, -2.75)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 110
+
+[node name="SouthIndoors" type="Node3D" parent="."]
+position = Vector3(0, -0.68, 7.7)
+script = ExtResource("indoors")
+size = Vector3(12.3, 9, 8.9)
+daylight = 0.3
+base_ambient = Color(0.7, 0.58, 0.46, 1)
+base_ambient_energy = 0.1
+storm_cast = 0.2
+
+[node name="ParapetSWest" type="CSGBox3D" parent="Hall"]
+position = Vector3(-5.1, 0.11, 3.45)
+size = Vector3(1.8, 1.58, 0.1)
+material = ExtResource("oak")
+use_collision = true
+
+[node name="ParapetCapSWest" type="CSGBox3D" parent="Hall"]
+position = Vector3(-5.1, 0.92, 3.45)
+size = Vector3(1.86, 0.05, 0.16)
+material = ExtResource("housetimber")
+
+[node name="ParapetSEast" type="CSGBox3D" parent="Hall"]
+position = Vector3(5.1, 0.11, 3.45)
+size = Vector3(1.8, 1.58, 0.1)
+material = ExtResource("oak")
+use_collision = true
+
+[node name="ParapetCapSEast" type="CSGBox3D" parent="Hall"]
+position = Vector3(5.1, 0.92, 3.45)
+size = Vector3(1.86, 0.05, 0.16)
+material = ExtResource("housetimber")
+
+[node name="FasciaS" type="CSGBox3D" parent="Mezzanine"]
+position = Vector3(0, 3.15, 3.44)
+size = Vector3(12.08, 0.5, 0.08)
+material = ExtResource("timber")
+
+[node name="RailS" type="Node3D" parent="Mezzanine"]
+position = Vector3(-6, 3.4, 3.4)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("railing")
+length = 12.0
+height = 1.0
+balusters = true
+baluster_spacing = 0.14
+post_spacing = 1.5
+material = ExtResource("timber")
+
+[node name="Canopy" type="CSGCombiner3D" parent="Mezzanine"]
+
+[node name="Boards" type="CSGBox3D" parent="Mezzanine/Canopy"]
+position = Vector3(0, 6.27, 0)
+size = Vector3(9.6, 0.04, 5.8)
+material = ExtResource("oak")
+
+[node name="Rib0" type="CSGBox3D" parent="Mezzanine/Canopy"]
+position = Vector3(-4.8, 6.19, 0)
+size = Vector3(0.06, 0.12, 5.8)
+material = ExtResource("housetimber")
+
+[node name="Rib2" type="CSGBox3D" parent="Mezzanine/Canopy"]
+position = Vector3(-2.4, 6.19, 0)
+size = Vector3(0.06, 0.12, 5.8)
+material = ExtResource("housetimber")
+
+[node name="Rib4" type="CSGBox3D" parent="Mezzanine/Canopy"]
+position = Vector3(0, 6.19, 0)
+size = Vector3(0.06, 0.12, 5.8)
+material = ExtResource("housetimber")
+
+[node name="Rib6" type="CSGBox3D" parent="Mezzanine/Canopy"]
+position = Vector3(2.4, 6.19, 0)
+size = Vector3(0.06, 0.12, 5.8)
+material = ExtResource("housetimber")
+
+[node name="Rib8" type="CSGBox3D" parent="Mezzanine/Canopy"]
+position = Vector3(4.8, 6.19, 0)
+size = Vector3(0.06, 0.12, 5.8)
+material = ExtResource("housetimber")
+
+[node name="EdgeN" type="CSGBox3D" parent="Mezzanine/Canopy"]
+position = Vector3(0, 6.2, -2.93)
+size = Vector3(9.68, 0.2, 0.06)
+material = ExtResource("housetimber")
+
+[node name="EdgeS" type="CSGBox3D" parent="Mezzanine/Canopy"]
+position = Vector3(0, 6.2, 2.93)
+size = Vector3(9.68, 0.2, 0.06)
+material = ExtResource("housetimber")
+
+[node name="EdgeW" type="CSGBox3D" parent="Mezzanine/Canopy"]
+position = Vector3(-4.84, 6.2, 0)
+size = Vector3(0.06, 0.2, 5.86)
+material = ExtResource("housetimber")
+
+[node name="EdgeE" type="CSGBox3D" parent="Mezzanine/Canopy"]
+position = Vector3(4.84, 6.2, 0)
+size = Vector3(0.06, 0.2, 5.86)
+material = ExtResource("housetimber")
+
+[node name="Rod0" type="CSGBox3D" parent="Mezzanine/Canopy"]
+position = Vector3(-3.5, 6.85, -2)
+size = Vector3(0.02, 1.1, 0.02)
+material = ExtResource("stainless")
+
+[node name="Rod1" type="CSGBox3D" parent="Mezzanine/Canopy"]
+position = Vector3(3.5, 6.85, -2)
+size = Vector3(0.02, 1.1, 0.02)
+material = ExtResource("stainless")
+
+[node name="Rod2" type="CSGBox3D" parent="Mezzanine/Canopy"]
+position = Vector3(-3.5, 6.85, 2)
+size = Vector3(0.02, 1.1, 0.02)
+material = ExtResource("stainless")
+
+[node name="Rod3" type="CSGBox3D" parent="Mezzanine/Canopy"]
+position = Vector3(3.5, 6.85, 2)
+size = Vector3(0.02, 1.1, 0.02)
+material = ExtResource("stainless")
+
+[node name="Sofa" parent="Living" instance=ExtResource("sofa")]
+position = Vector3(0.3, -0.284, 2.75)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="CoffeeTable" parent="Living" instance=ExtResource("coffeetable")]
+position = Vector3(0.3, -0.68, 1.45)
+
+[node name="SideTable" parent="Living" instance=ExtResource("sidetable")]
+position = Vector3(1.85, -0.68, 2.8)
+
+[node name="ConsoleBody" type="CSGBox3D" parent="Living"]
+position = Vector3(0.3, -0.31, 3.55)
+size = Vector3(2.2, 0.74, 0.4)
+material = ExtResource("oak")
+use_collision = true
+
+[node name="ConsoleTop" type="CSGBox3D" parent="Living"]
+position = Vector3(0.3, 0.075, 3.55)
+size = Vector3(2.26, 0.04, 0.44)
+material = ExtResource("housetimber")
+
+[node name="ConsoleLamp" type="Node3D" parent="Living"]
+position = Vector3(-0.45, 0.1, 3.55)
+script = ExtResource("fixture")
+kind = "lamp"
+color = Color(1, 0.8, 0.58, 1)
+energy = 0.9
+light_range = 4.0
+shadows = false
+
+[node name="ConsoleBooks" parent="Living" instance=ExtResource("book_stack")]
+position = Vector3(0.9, 0.095, 3.5)
+rotation_degrees = Vector3(0, -8, 0)
+
+[node name="DiningPendant" type="Node3D" parent="LowRoom"]
+shadows = false
+position = Vector3(0, 1.45, 7.4)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(1, 0.84, 0.64, 1)
+energy = 2.0
+light_range = 6.0
+cord = 6.6
+power_children = true
+
+[node name="Shade" type="MeshInstance3D" parent="LowRoom/DiningPendant"]
+position = Vector3(0, 0.06, 0)
+mesh = SubResource("shade")
+surface_material_override/0 = SubResource("enamel")
+cast_shadow = 2
+
+[node name="Kitchen" type="Node3D" parent="."]
+
+[node name="Base" type="CSGBox3D" parent="Kitchen"]
+position = Vector3(-3, -0.25, 11.5)
+size = Vector3(4.8, 0.86, 0.6)
+material = ExtResource("oak")
+
+[node name="Kick" type="CSGBox3D" parent="Kitchen"]
+position = Vector3(-3, -0.63, 11.22)
+size = Vector3(4.8, 0.1, 0.04)
+material = ExtResource("housetimber")
+
+[node name="Top" type="CSGBox3D" parent="Kitchen"]
+position = Vector3(-3, 0.2, 11.48)
+size = Vector3(4.86, 0.04, 0.66)
+material = ExtResource("stainless")
+
+[node name="Seam0" type="CSGBox3D" parent="Kitchen"]
+position = Vector3(-4.8, -0.25, 11.195)
+size = Vector3(0.012, 0.7, 0.012)
+material = ExtResource("housetimber")
+
+[node name="Seam1" type="CSGBox3D" parent="Kitchen"]
+position = Vector3(-4.2, -0.25, 11.195)
+size = Vector3(0.012, 0.7, 0.012)
+material = ExtResource("housetimber")
+
+[node name="Seam2" type="CSGBox3D" parent="Kitchen"]
+position = Vector3(-3.6, -0.25, 11.195)
+size = Vector3(0.012, 0.7, 0.012)
+material = ExtResource("housetimber")
+
+[node name="Seam3" type="CSGBox3D" parent="Kitchen"]
+position = Vector3(-3, -0.25, 11.195)
+size = Vector3(0.012, 0.7, 0.012)
+material = ExtResource("housetimber")
+
+[node name="Seam4" type="CSGBox3D" parent="Kitchen"]
+position = Vector3(-2.4, -0.25, 11.195)
+size = Vector3(0.012, 0.7, 0.012)
+material = ExtResource("housetimber")
+
+[node name="Seam5" type="CSGBox3D" parent="Kitchen"]
+position = Vector3(-1.8, -0.25, 11.195)
+size = Vector3(0.012, 0.7, 0.012)
+material = ExtResource("housetimber")
+
+[node name="Seam6" type="CSGBox3D" parent="Kitchen"]
+position = Vector3(-1.2, -0.25, 11.195)
+size = Vector3(0.012, 0.7, 0.012)
+material = ExtResource("housetimber")
+
+[node name="Shelf0" type="CSGBox3D" parent="Kitchen"]
+position = Vector3(-3, 1, 11.66)
+size = Vector3(4.8, 0.04, 0.3)
+material = ExtResource("housetimber")
+
+[node name="Shelf1" type="CSGBox3D" parent="Kitchen"]
+position = Vector3(-3, 1.45, 11.66)
+size = Vector3(4.8, 0.04, 0.3)
+material = ExtResource("housetimber")
+
+[node name="Splash" type="CSGBox3D" parent="Kitchen"]
+position = Vector3(-3, 0.6, 11.79)
+size = Vector3(4.8, 0.8, 0.02)
+material = ExtResource("oak")
+
+[node name="ShelfMug0" parent="Kitchen" instance=ExtResource("mug")]
+position = Vector3(-4.9, 1.02, 11.62)
+scale = Vector3(0.006, 0.006, 0.006)
+
+[node name="ShelfMug1" parent="Kitchen" instance=ExtResource("mug")]
+position = Vector3(-4.6, 1.02, 11.62)
+scale = Vector3(0.006, 0.006, 0.006)
+
+[node name="ShelfMug2" parent="Kitchen" instance=ExtResource("mug")]
+position = Vector3(-4.3, 1.02, 11.62)
+scale = Vector3(0.006, 0.006, 0.006)
+
+[node name="ShelfMug3" parent="Kitchen" instance=ExtResource("mug")]
+position = Vector3(-2.2, 1.02, 11.62)
+scale = Vector3(0.006, 0.006, 0.006)
+
+[node name="ShelfMug4" parent="Kitchen" instance=ExtResource("mug")]
+position = Vector3(-1.9, 1.02, 11.62)
+scale = Vector3(0.006, 0.006, 0.006)
+
+[node name="Jar0" type="CSGCylinder3D" parent="Kitchen"]
+position = Vector3(-3.6, 1.56, 11.64)
+radius = 0.06
+height = 0.18
+sides = 12
+material = SubResource("tin")
+
+[node name="Jar1" type="CSGCylinder3D" parent="Kitchen"]
+position = Vector3(-3.4, 1.56, 11.64)
+radius = 0.06
+height = 0.18
+sides = 12
+material = SubResource("tin")
+
+[node name="Jar2" type="CSGCylinder3D" parent="Kitchen"]
+position = Vector3(-3.2, 1.56, 11.64)
+radius = 0.06
+height = 0.18
+sides = 12
+material = SubResource("tin")
+
+[node name="Jar3" type="CSGCylinder3D" parent="Kitchen"]
+position = Vector3(-1.2, 1.56, 11.64)
+radius = 0.06
+height = 0.18
+sides = 12
+material = SubResource("tin")
+
+[node name="Body" type="StaticBody3D" parent="Kitchen"]
+position = Vector3(-3, -0.23, 11.5)
+
+[node name="Shape" type="CollisionShape3D" parent="Kitchen/Body"]
+shape = SubResource("counter")
+
+[node name="UnderShelfLight" type="Node3D" parent="Kitchen"]
+position = Vector3(-3, 0.95, 11.6)
+script = ExtResource("fixture")
+kind = "panel"
+color = Color(1, 0.82, 0.62, 1)
+energy = 0.5
+light_range = 2.5
+shadows = false
+
+[node name="SouthShelfE" type="Node3D" parent="."]
+position = Vector3(5.32, -0.68, 6.5)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("shelf")
+length = 4.3
+height = 2.3
+levels = 7
+seed = 141
+frame_material = ExtResource("shelfoak")
+side_edge_material = ExtResource("shelfoak")
+shelf_material = ExtResource("shelfoak")
+edge_material = ExtResource("shelfoak")
+
+[node name="SouthShelfW" type="Node3D" parent="."]
+position = Vector3(-5.32, -0.68, 9.4)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("shelf")
+length = 3.2
+height = 2.3
+levels = 7
+seed = 142
+frame_material = ExtResource("shelfoak")
+side_edge_material = ExtResource("shelfoak")
+shelf_material = ExtResource("shelfoak")
+edge_material = ExtResource("shelfoak")
+
+[node name="PanelSW" type="CSGBox3D" parent="Panelling"]
+position = Vector3(-5.69, 1.16, 7.62)
+size = Vector3(0.04, 3.68, 8.44)
+material = ExtResource("oak")
+
+[node name="CapSW" type="CSGBox3D" parent="Panelling"]
+position = Vector3(-5.64, 2.93, 7.62)
+size = Vector3(0.08, 0.1, 8.44)
+material = ExtResource("housetimber")
+
+[node name="SkirtSW" type="CSGBox3D" parent="Panelling"]
+position = Vector3(-5.655, -0.6, 7.62)
+size = Vector3(0.03, 0.16, 8.44)
+material = ExtResource("housetimber")
+
+[node name="BattenSW0" type="CSGBox3D" parent="Panelling"]
+position = Vector3(-5.66, 1.16, 4.5)
+size = Vector3(0.03, 3.68, 0.07)
+material = ExtResource("housetimber")
+
+[node name="BattenSW1" type="CSGBox3D" parent="Panelling"]
+position = Vector3(-5.66, 1.16, 6)
+size = Vector3(0.03, 3.68, 0.07)
+material = ExtResource("housetimber")
+
+[node name="BattenSW2" type="CSGBox3D" parent="Panelling"]
+position = Vector3(-5.66, 1.16, 7.5)
+size = Vector3(0.03, 3.68, 0.07)
+material = ExtResource("housetimber")
+
+[node name="BattenSW3" type="CSGBox3D" parent="Panelling"]
+position = Vector3(-5.66, 1.16, 9)
+size = Vector3(0.03, 3.68, 0.07)
+material = ExtResource("housetimber")
+
+[node name="BattenSW4" type="CSGBox3D" parent="Panelling"]
+position = Vector3(-5.66, 1.16, 10.5)
+size = Vector3(0.03, 3.68, 0.07)
+material = ExtResource("housetimber")
+
+[node name="SouthSconceW" type="Node3D" parent="Panelling"]
+position = Vector3(-5.6, 2.1, 8)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("fixture")
+kind = "sconce"
+color = Color(1, 0.82, 0.6, 1)
+energy = 0.7
+light_range = 4.5
+shadows = false
+
+[node name="PanelSE" type="CSGBox3D" parent="Panelling"]
+position = Vector3(5.69, 1.16, 7.62)
+size = Vector3(0.04, 3.68, 8.44)
+material = ExtResource("oak")
+
+[node name="CapSE" type="CSGBox3D" parent="Panelling"]
+position = Vector3(5.64, 2.93, 7.62)
+size = Vector3(0.08, 0.1, 8.44)
+material = ExtResource("housetimber")
+
+[node name="SkirtSE" type="CSGBox3D" parent="Panelling"]
+position = Vector3(5.655, -0.6, 7.62)
+size = Vector3(0.03, 0.16, 8.44)
+material = ExtResource("housetimber")
+
+[node name="BattenSE0" type="CSGBox3D" parent="Panelling"]
+position = Vector3(5.66, 1.16, 4.5)
+size = Vector3(0.03, 3.68, 0.07)
+material = ExtResource("housetimber")
+
+[node name="BattenSE1" type="CSGBox3D" parent="Panelling"]
+position = Vector3(5.66, 1.16, 6)
+size = Vector3(0.03, 3.68, 0.07)
+material = ExtResource("housetimber")
+
+[node name="BattenSE2" type="CSGBox3D" parent="Panelling"]
+position = Vector3(5.66, 1.16, 7.5)
+size = Vector3(0.03, 3.68, 0.07)
+material = ExtResource("housetimber")
+
+[node name="BattenSE3" type="CSGBox3D" parent="Panelling"]
+position = Vector3(5.66, 1.16, 9)
+size = Vector3(0.03, 3.68, 0.07)
+material = ExtResource("housetimber")
+
+[node name="BattenSE4" type="CSGBox3D" parent="Panelling"]
+position = Vector3(5.66, 1.16, 10.5)
+size = Vector3(0.03, 3.68, 0.07)
+material = ExtResource("housetimber")
+
+[node name="SouthSconceE" type="Node3D" parent="Panelling"]
+position = Vector3(5.6, 2.1, 8)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("fixture")
+kind = "sconce"
+color = Color(1, 0.82, 0.6, 1)
+energy = 0.7
+light_range = 4.5
+shadows = false
+
+[node name="PanelSEnd" type="CSGBox3D" parent="Panelling"]
+position = Vector3(0, 1.16, 11.82)
+size = Vector3(11.4, 3.68, 0.04)
+material = ExtResource("oak")
+
+[node name="CapSEnd" type="CSGBox3D" parent="Panelling"]
+position = Vector3(0, 2.93, 11.77)
+size = Vector3(11.4, 0.1, 0.08)
+material = ExtResource("housetimber")
+
+[node name="BattenSEnd0" type="CSGBox3D" parent="Panelling"]
+position = Vector3(0.6, 1.16, 11.79)
+size = Vector3(0.07, 3.68, 0.03)
+material = ExtResource("housetimber")
+
+[node name="BattenSEnd1" type="CSGBox3D" parent="Panelling"]
+position = Vector3(3, 1.16, 11.79)
+size = Vector3(0.07, 3.68, 0.03)
+material = ExtResource("housetimber")
+
+[node name="LandingFill" type="OmniLight3D" parent="Horseshoe"]
+position = Vector3(0, 1.4, -15.2)
+light_color = Color(1, 0.8, 0.6, 1)
+light_energy = 0.7
+omni_range = 5.5
+shadow_enabled = false
+
+[node name="NorthShelfWall" type="Node3D" parent="."]
+position = Vector3(-4, -0.68, -14.46)
+script = ExtResource("shelf")
+length = 7.6
+height = 2.6
+levels = 8
+seed = 143
+frame_material = ExtResource("shelfoak")
+side_edge_material = ExtResource("shelfoak")
+shelf_material = ExtResource("shelfoak")
+edge_material = ExtResource("shelfoak")
+
+[node name="LcShotSouth" type="Marker3D" parent="."]
+position = Vector3(-2.2, 0.94, -2.6)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(1, 0.5, 9.5)
+note = "from the living room south into the dining room and kitchen"
+
+[node name="LcShotKitchen" type="Marker3D" parent="."]
+position = Vector3(3.4, 0.94, 10.9)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-2.5, 0.8, 0)
+note = "from the kitchen end back across the dining table to the living room"
+
+[node name="LcWp45Kitchen" type="Marker3D" parent="."]
+position = Vector3(1.5, -0.68, 10.2)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 50
+
+[node name="Object_4" parent="Living/Sofa/Sketchfab_model/root/GLTF_SceneRootNode/_0" index="0"]
+material_override = SubResource("sofacloth")
+
+[node name="Carpet" type="CSGBox3D" parent="Living"]
+metadata/footstep = "carpet"
+use_collision = true
+position = Vector3(0, -0.675, 1.45)
+size = Vector3(8.3, 0.01, 3.8)
+material = ExtResource("carpet")
+
+[node name="Table" parent="LowRoom/WorkTable" instance=ExtResource("rtable_w")]
+
+[node name="DinChair0" parent="LowRoom" instance=ExtResource("rchair_w")]
+position = Vector3(-0.45, -0.68, 8.05)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="DinChair1" parent="LowRoom" instance=ExtResource("rchair_w")]
+position = Vector3(0.45, -0.68, 8.05)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="ChairN" parent="LowRoom" instance=ExtResource("rchair_w")]
+position = Vector3(-0.45, -0.68, 6.75)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="ChairS" parent="LowRoom" instance=ExtResource("rchair_w")]
+position = Vector3(0.5, -0.68, 6.72)
+rotation_degrees = Vector3(0, 172, 0)
+
+[node name="DinChair2" parent="LowRoom" instance=ExtResource("rchair_w")]
+position = Vector3(-1.3, -0.68, 7.4)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Table" parent="HallFurniture/CourtTable" instance=ExtResource("rtable_w")]
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CourtChairW" parent="HallFurniture" instance=ExtResource("rchair_w")]
+position = Vector3(-0.75, -0.68, -9.4)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CourtChairE" parent="HallFurniture" instance=ExtResource("rchair_w")]
+position = Vector3(0.75, -0.68, -8.6)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Table" parent="HallFurniture/CarrelWest" instance=ExtResource("rtable_w")]
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarrelChairWest" parent="HallFurniture" instance=ExtResource("rchair_w")]
+position = Vector3(-4.45, 3.4, 0)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="ApronArmchair" parent="HallFurniture" instance=ExtResource("rarm_w")]
+position = Vector3(-1.95, -0.68, 1.25)
+rotation_degrees = Vector3(0, -110, 0)
+
+[node name="ArmchairLow" parent="LowRoom" instance=ExtResource("rarm_w")]
+position = Vector3(2.5, -0.68, 1.2)
+rotation_degrees = Vector3(0, 110, 0)
+
+[node name="ListenChair" parent="Living" instance=ExtResource("rarm")]
+position = Vector3(3.9, -0.68, 4.9)
+rotation_degrees = Vector3(0, -57, 0)
+
+[node name="Top" type="CSGBox3D" parent="Sitting/Table"]
+position = Vector3(0, 0.425, 0)
+size = Vector3(1, 0.05, 0.56)
+material = ExtResource("housetimber")
+
+[node name="EndW" type="CSGBox3D" parent="Sitting/Table"]
+position = Vector3(-0.42, 0.2, 0)
+size = Vector3(0.07, 0.4, 0.46)
+material = ExtResource("housetimber")
+
+[node name="EndE" type="CSGBox3D" parent="Sitting/Table"]
+position = Vector3(0.42, 0.2, 0)
+size = Vector3(0.07, 0.4, 0.46)
+material = ExtResource("housetimber")
+
+[node name="Shelf" type="CSGBox3D" parent="Sitting/Table"]
+position = Vector3(0, 0.1, 0)
+size = Vector3(0.8, 0.03, 0.44)
+material = ExtResource("housetimber")
+
+[node name="ChairA" parent="Sitting" instance=ExtResource("rarm")]
+position = Vector3(-1.12, 0, 0.3)
+rotation_degrees = Vector3(0, -100, 0)
+
+[node name="ChairB" parent="Sitting" instance=ExtResource("rarm")]
+position = Vector3(1.12, 0, -0.5)
+rotation_degrees = Vector3(0, 124, 0)
+
+[node name="CentreTone" type="Area3D" parent="Sound"]
+position = Vector3(0, 3.8, -1.575)
+script = ExtResource("zone")
+stream = ExtResource("quiet")
+volume_db = -21.0
+
+[node name="Shape" type="CollisionShape3D" parent="Sound/CentreTone"]
+shape = SubResource("centrezone")
+
+[node name="CentreWind" type="Area3D" parent="Sound"]
+position = Vector3(0, 3.8, -1.575)
+script = ExtResource("zone")
+stream = ExtResource("glasswind")
+volume_db = -21.0
+
+[node name="Shape" type="CollisionShape3D" parent="Sound/CentreWind"]
+shape = SubResource("centrezone")
+
+[node name="Mesh" parent="LowRoom/WorkTable/Table" index="0"]
+surface_material_override/0 = ExtResource("fwalnut")
+
+[editable path="LowRoom/WorkTable/Table"]
+
+[node name="Mesh" parent="LowRoom/DinChair0" index="0"]
+surface_material_override/0 = ExtResource("fwalnut")
+
+[editable path="LowRoom/DinChair0"]
+
+[node name="Mesh" parent="LowRoom/DinChair1" index="0"]
+surface_material_override/0 = ExtResource("fwalnut")
+
+[editable path="LowRoom/DinChair1"]
+
+[node name="Mesh" parent="LowRoom/ChairN" index="0"]
+surface_material_override/0 = ExtResource("fwalnut")
+
+[editable path="LowRoom/ChairN"]
+
+[node name="Mesh" parent="LowRoom/ChairS" index="0"]
+surface_material_override/0 = ExtResource("fwalnut")
+
+[editable path="LowRoom/ChairS"]
+
+[node name="Mesh" parent="LowRoom/DinChair2" index="0"]
+surface_material_override/0 = ExtResource("fwalnut")
+
+[editable path="LowRoom/DinChair2"]
+
+[node name="Mesh" parent="HallFurniture/CourtTable/Table" index="0"]
+surface_material_override/0 = ExtResource("fwalnut")
+
+[editable path="HallFurniture/CourtTable/Table"]
+
+[node name="Mesh" parent="HallFurniture/CourtChairW" index="0"]
+surface_material_override/0 = ExtResource("fwalnut")
+
+[editable path="HallFurniture/CourtChairW"]
+
+[node name="Mesh" parent="HallFurniture/CourtChairE" index="0"]
+surface_material_override/0 = ExtResource("fwalnut")
+
+[editable path="HallFurniture/CourtChairE"]
+
+[node name="Mesh" parent="HallFurniture/CarrelWest/Table" index="0"]
+surface_material_override/0 = ExtResource("fwalnut")
+
+[editable path="HallFurniture/CarrelWest/Table"]
+
+[node name="Mesh" parent="HallFurniture/CarrelChairWest" index="0"]
+surface_material_override/0 = ExtResource("fwalnut")
+
+[editable path="HallFurniture/CarrelChairWest"]
+
+[node name="Mesh" parent="HallFurniture/ApronArmchair" index="0"]
+surface_material_override/0 = ExtResource("fwalnut")
+
+[editable path="HallFurniture/ApronArmchair"]
+
+[node name="Mesh" parent="LowRoom/ArmchairLow" index="0"]
+surface_material_override/0 = ExtResource("fwalnut")
+
+[editable path="LowRoom/ArmchairLow"]
+
+[node name="Mesh" parent="Living/ListenChair" index="0"]
+surface_material_override/0 = ExtResource("foak")
+
+[editable path="Living/ListenChair"]
+
+[node name="Mesh" parent="Sitting/ChairA" index="0"]
+surface_material_override/0 = ExtResource("foak")
+
+[editable path="Sitting/ChairA"]
+
+[node name="Mesh" parent="Sitting/ChairB" index="0"]
+surface_material_override/0 = ExtResource("foak")
+
+[editable path="Sitting/ChairB"]
+
+[editable path="SleepingCorner/Bag"]
+
+[editable path="Living/Sofa"]

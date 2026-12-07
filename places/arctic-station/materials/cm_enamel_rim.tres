@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Commons: dark blue rim of the enamelware plates on the dresser (white plates, blue edge).
+[resource]
+albedo_color = Color(0.1, 0.15, 0.27, 1)
+roughness = 0.3

@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/Concrete046/Concrete046_2K-JPG_Color.jpg" id="albedo"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Concrete046/Concrete046_2K-JPG_NormalGL.jpg" id="normal"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Concrete046/Concrete046_2K-JPG_Roughness.jpg" id="rough"]
+
+; Cavern wing: L-2 hallway floor, sealed pale concrete (ambientCG Concrete046).
+[resource]
+texture_filter = 5
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_triplanar_sharpness = 4.0
+uv1_scale = Vector3(0.4167, 0.4167, 0.4167)
+albedo_color = Color(0.62, 0.63, 0.64, 1)
+albedo_texture = ExtResource("albedo")
+normal_enabled = true
+normal_texture = ExtResource("normal")
+normal_scale = 0.5
+roughness = 0.6
+roughness_texture = ExtResource("rough")
+roughness_texture_channel = 0

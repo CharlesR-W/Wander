@@ -1,0 +1,133 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Environment" path="res://places/furniture-test/look.tres" id="look"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/lib_carpet.tres" id="carpet"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/lib_panel.tres" id="wall"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/lib_fascia.tres" id="trim"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/reading_table_walnut.tscn" id="table_w"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/reading_chair_walnut.tscn" id="chair_w"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/reading_armchair_walnut.tscn" id="arm_w"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/reading_table.tscn" id="table"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/reading_chair.tscn" id="chair"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/reading_armchair.tscn" id="arm"]
+
+[sub_resource type="StandardMaterial3D" id="ceil"]
+albedo_color = Color(0.2, 0.17, 0.14, 1)
+roughness = 0.9
+
+[node name="FurnitureTest" type="Node3D"]
+script = ExtResource("place")
+title = "Furniture Test"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("look")
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(0, 0, 3)
+script = ExtResource("marker")
+kind = "spawn"
+
+[node name="Room1" type="Node3D" parent="."]
+script = ExtResource("room")
+size = Vector3(8, 3.2, 8)
+floor_material = ExtResource("carpet")
+wall_material = ExtResource("wall")
+ceiling_material = SubResource("ceil")
+trim_material = ExtResource("trim")
+footstep = "carpet"
+
+[node name="Pendant" type="Node3D" parent="."]
+position = Vector3(0, 2.2, 0)
+script = ExtResource("fixture")
+kind = "bulb"
+energy = 2.0
+color = Color(1, 0.86, 0.68, 1)
+cord = 1.0
+
+[node name="LampL" type="Node3D" parent="."]
+position = Vector3(-2.2, 1.4, -1.6)
+script = ExtResource("fixture")
+kind = "lamp"
+energy = 1.6
+color = Color(1, 0.78, 0.52, 1)
+
+[node name="LampR" type="Node3D" parent="."]
+position = Vector3(2.4, 1.4, 1.2)
+script = ExtResource("fixture")
+kind = "lamp"
+energy = 1.4
+color = Color(1, 0.78, 0.52, 1)
+shadows = false
+
+[node name="Table" parent="." instance=ExtResource("table")]
+
+[node name="ChairN" parent="." instance=ExtResource("chair")]
+position = Vector3(-0.4, 0, -0.62)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="ChairS" parent="." instance=ExtResource("chair")]
+position = Vector3(0.45, 0, 0.6)
+rotation_degrees = Vector3(0, -8, 0)
+
+[node name="ChairSolo" parent="." instance=ExtResource("chair")]
+position = Vector3(2.0, 0, 0.9)
+rotation_degrees = Vector3(0, 145, 0)
+
+[node name="Armchair" parent="." instance=ExtResource("arm")]
+position = Vector3(-2.1, 0, 0.9)
+rotation_degrees = Vector3(0, -150, 0)
+
+[node name="ArmchairW" parent="." instance=ExtResource("arm_w")]
+position = Vector3(-2.6, 0, -2.6)
+rotation_degrees = Vector3(0, -150, 0)
+
+[node name="TableW" parent="." instance=ExtResource("table_w")]
+position = Vector3(1.4, 0, -2.7)
+
+[node name="ChairW" parent="." instance=ExtResource("chair_w")]
+position = Vector3(1.0, 0, -2.1)
+rotation_degrees = Vector3(0, 10, 0)
+
+[node name="ShotFront" type="Marker3D" parent="."]
+position = Vector3(0, 1.62, 3.2)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 0.5, 0)
+note = "all props from the front"
+
+[node name="ShotLow" type="Marker3D" parent="."]
+position = Vector3(-1.0, 1.3, 2.4)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-2.1, 0.45, 0.9)
+note = "armchair close"
+
+[node name="ShotChair" type="Marker3D" parent="."]
+position = Vector3(2.9, 1.3, 2.6)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(2.0, 0.45, 0.9)
+note = "chair close"
+
+[node name="ShotTable" type="Marker3D" parent="."]
+position = Vector3(1.9, 1.62, -1.9)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 0.6, 0)
+note = "table and chairs, from the far corner"
+
+[node name="ShotWalnut" type="Marker3D" parent="."]
+position = Vector3(0.2, 1.5, 0.2)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-0.2, 0.55, -2.6)
+note = "walnut variants"
+
+[node name="WpFar" type="Marker3D" parent="."]
+position = Vector3(0, 0, -3)
+script = ExtResource("marker")
+kind = "waypoint"

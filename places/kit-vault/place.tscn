@@ -1,0 +1,265 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/glass_vault.gd" id="vault"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Environment" path="res://places/kit-vault/look.tres" id="look"]
+[ext_resource type="Material" path="res://assets/shared/materials/glass_clear.tres" id="glass"]
+[ext_resource type="Material" path="res://assets/shared/materials/white_steel.tres" id="steel"]
+[ext_resource type="Material" path="res://assets/shared/materials/snow_drift.tres" id="snow"]
+[ext_resource type="Material" path="res://places/kit-vault/materials/floor_pale.tres" id="floor"]
+
+[sub_resource type="StandardMaterial3D" id="ground_snow"]
+albedo_color = Color(0.93, 0.95, 0.98, 1)
+roughness = 0.95
+
+[sub_resource type="PlaneMesh" id="ground_plane"]
+size = Vector2(170, 170)
+
+[node name="KitVault" type="Node3D"]
+script = ExtResource("place")
+title = "Kit Vault"
+blurb = "Testbed for GlassVault + SnowBank: a 150 m glass vault with a crossing wing at mid-length."
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("look")
+
+[node name="GroundSnow" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.05, 0)
+mesh = SubResource("ground_plane")
+surface_material_override/0 = SubResource("ground_snow")
+
+[node name="Library" type="Node3D" parent="."]
+script = ExtResource("vault")
+length = 150.0
+chunk_length = 25.0
+width = 9.0
+wall_height = 4.2
+rise = 3.6
+wall_rib_every = 2
+crossings = [{"at": 0.0, "side": "ew"}, {"at": 40.0, "side": "e", "width": 6.0, "wall_height": 3.2, "rise": 2.4}]
+end_n = "glazed"
+end_s = "solid"
+end_doors = [{"end": "n", "at": 0.0, "w": 1.8, "h": 2.4}, {"end": "s", "at": 0.0, "w": 1.8, "h": 2.4}]
+footstep = "concrete"
+glass_material = ExtResource("glass")
+frame_material = ExtResource("steel")
+floor_material = ExtResource("floor")
+snow_height = 2.8
+snow_ends = "n"
+snow_peak = 7.3
+snow_windward = "e"
+snow_shadows = true
+snow_material = ExtResource("snow")
+
+[node name="Crossing" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("vault")
+length = 36.0
+width = 9.0
+wall_height = 4.2
+rise = 3.6
+wall_rib_every = 2
+crossings = [{"at": 0.0, "side": "ew", "groin": false}]
+footstep = "concrete"
+glass_material = ExtResource("glass")
+frame_material = ExtResource("steel")
+floor_material = ExtResource("floor")
+snow_height = 2.6
+snow_ends = "ns"
+snow_seed = 7
+snow_material = ExtResource("snow")
+
+[node name="TWing" type="Node3D" parent="."]
+position = Vector3(7, 0, 40)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("vault")
+length = 14.0
+width = 6.0
+wall_height = 3.2
+rise = 2.4
+vault_panels = 12
+wall_rib_every = 2
+crossings = [{"at": 7.0, "side": "ew", "groin": false, "width": 9.0, "wall_height": 4.2, "rise": 3.6, "panels": 16}]
+end_s = "open"
+end_n = "solid"
+end_doors = [{"end": "n", "at": 0.0, "w": 0.9, "h": 2.1}]
+glass_material = ExtResource("glass")
+frame_material = ExtResource("steel")
+floor_material = ExtResource("floor")
+snow_height = 2.6
+snow_ends = "n"
+snow_seed = 13
+snow_material = ExtResource("snow")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-62, 35, 0)
+light_color = Color(0.96, 0.97, 1, 1)
+light_energy = 0.7
+shadow_enabled = true
+shadow_blur = 2.0
+directional_shadow_mode = 0
+directional_shadow_max_distance = 40.0
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="Pendant1" type="Node3D" parent="Lights"]
+position = Vector3(0, 5.2, -66)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(0.97, 0.98, 1, 1)
+energy = 2.0
+light_range = 9.0
+cord = 2.5
+
+[node name="Pendant2" type="Node3D" parent="Lights"]
+position = Vector3(0, 5.2, -48)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(0.97, 0.98, 1, 1)
+energy = 2.0
+light_range = 9.0
+cord = 2.5
+shadows = false
+
+[node name="Pendant3" type="Node3D" parent="Lights"]
+position = Vector3(0, 5.2, -30)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(0.97, 0.98, 1, 1)
+energy = 2.0
+light_range = 9.0
+cord = 2.5
+shadows = false
+
+[node name="Pendant4" type="Node3D" parent="Lights"]
+position = Vector3(0, 5.2, -12)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(0.97, 0.98, 1, 1)
+energy = 2.0
+light_range = 9.0
+cord = 2.5
+
+[node name="Pendant5" type="Node3D" parent="Lights"]
+position = Vector3(0, 5.2, 12)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(0.97, 0.98, 1, 1)
+energy = 2.0
+light_range = 9.0
+cord = 2.5
+shadows = false
+
+[node name="Pendant6" type="Node3D" parent="Lights"]
+position = Vector3(0, 5.2, 30)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(0.97, 0.98, 1, 1)
+energy = 2.0
+light_range = 9.0
+cord = 2.5
+shadows = false
+
+[node name="Pendant7" type="Node3D" parent="Lights"]
+position = Vector3(0, 5.2, 48)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(0.97, 0.98, 1, 1)
+energy = 2.0
+light_range = 9.0
+cord = 2.5
+shadows = false
+
+[node name="Pendant8" type="Node3D" parent="Lights"]
+position = Vector3(0, 5.2, 66)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(0.97, 0.98, 1, 1)
+energy = 2.0
+light_range = 9.0
+cord = 2.5
+shadows = false
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(0, 0, -72)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("marker")
+kind = "spawn"
+
+[node name="ShotEntry" type="Marker3D" parent="."]
+position = Vector3(0, 1.62, -73)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 3.2, 0)
+note = "entry, looking down the full length"
+
+[node name="ShotMid" type="Marker3D" parent="."]
+position = Vector3(-2, 1.62, -16)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(1, 3.6, 10)
+note = "approaching the crossing"
+
+[node name="ShotSnow" type="Marker3D" parent="."]
+position = Vector3(3.4, 1.62, -40)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(4.5, 1.35, -38.6)
+note = "snow against glass at about 1 m"
+
+[node name="ShotUp" type="Marker3D" parent="."]
+position = Vector3(0, 1.62, -50)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 7.8, -45)
+note = "looking up at the crown"
+
+[node name="ShotJunction" type="Marker3D" parent="."]
+position = Vector3(-3.5, 1.62, -5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(4, 5.5, 1)
+note = "the groin where the wing crosses"
+
+[node name="ShotWing" type="Marker3D" parent="."]
+position = Vector3(16, 1.62, 1.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 3.5, -1)
+note = "from the wing looking back into the main hall"
+
+[node name="ShotTee" type="Marker3D" parent="."]
+position = Vector3(-3.5, 1.62, 33)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(6, 3.6, 40)
+note = "T junction: a narrower, lower wing meeting the main hall from the east"
+
+[node name="ShotEmpty" type="Marker3D" parent="."]
+position = Vector3(0, 1.62, 500)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 1.62, 900)
+note = "perf baseline: nothing in view (sky, fog, post only)"
+
+[node name="WpCrossing" type="Marker3D" parent="."]
+position = Vector3(0, 0, 0)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="WpWing" type="Marker3D" parent="."]
+position = Vector3(16, 0, 0)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="WpTee" type="Marker3D" parent="."]
+position = Vector3(10, 0, 40)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="WpFar" type="Marker3D" parent="."]
+position = Vector3(0, 0, 70)
+script = ExtResource("marker")
+kind = "waypoint"

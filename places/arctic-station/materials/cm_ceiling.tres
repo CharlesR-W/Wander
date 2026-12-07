@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Commons: flat white emulsion ceiling and kitchen soffit. No texture: the plaster normal map read
+; as a dotted moire under grazing light at night.
+[resource]
+albedo_color = Color(0.88, 0.88, 0.86, 1)
+roughness = 0.95

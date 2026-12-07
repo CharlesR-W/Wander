@@ -7,7 +7,7 @@ import shutil
 from .paths import PLACES, ROOT
 
 TEMPLATE = ROOT / "core" / "templates" / "place"
-LOOKS = ["interior_night", "interior_day", "overcast", "dusk", "void"]
+LOOKS = ["interior_night", "interior_day", "overcast", "dusk", "void", "polar_clear", "polar_overcast", "polar_blizzard", "polar_night"]
 
 
 def cmd_new(args):

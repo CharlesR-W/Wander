@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" load_steps=4 format=3]
+
+; Birch plywood for stair treads and gallery decks built by the steel kit (walkway, steel_stairs,
+; curved_stairs). Same textures as birch_ply.tres, but mesh-UV mapped (the kit writes UVs in metres
+; along each tread), so the grain follows every wedge tread of a curved stair instead of the world.
+; 0.5 m tile. Don't use on CSG (its UVs aren't in metres): use birch_ply.tres there.
+[ext_resource type="Texture2D" path="res://assets/shared/materials/birch_ply_diff.jpg" id="albedo"]
+[ext_resource type="Texture2D" path="res://assets/shared/materials/birch_ply_nor.jpg" id="normal"]
+[ext_resource type="Texture2D" path="res://assets/shared/materials/birch_ply_rough.jpg" id="roughness"]
+
+[resource]
+texture_filter = 5
+uv1_scale = Vector3(2, 2, 2)
+albedo_texture = ExtResource("albedo")
+roughness = 0.7
+roughness_texture = ExtResource("roughness")
+roughness_texture_channel = 0
+normal_enabled = true
+normal_scale = 0.5
+normal_texture = ExtResource("normal")

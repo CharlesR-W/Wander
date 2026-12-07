@@ -1,0 +1,60 @@
+[gd_resource type="StandardMaterial3D" load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/Snow008A/Snow008A_2K-JPG_Color.jpg" id="albedo"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Snow008A/Snow008A_2K-JPG_NormalGL.jpg" id="normal"]
+
+[sub_resource type="FastNoiseLite" id="macro_noise"]
+noise_type = 1
+frequency = 0.012
+fractal_octaves = 4
+fractal_lacunarity = 2.3
+
+[sub_resource type="Gradient" id="macro_ramp"]
+offsets = PackedFloat32Array(0.25, 0.75)
+colors = PackedColorArray(0.84, 0.85, 0.87, 1, 1, 1, 1, 1)
+
+[sub_resource type="NoiseTexture2D" id="macro_albedo"]
+width = 256
+height = 256
+seamless = true
+color_ramp = SubResource("macro_ramp")
+noise = SubResource("macro_noise")
+
+[sub_resource type="FastNoiseLite" id="scour_noise"]
+noise_type = 1
+seed = 11
+frequency = 0.02
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="macro_normal"]
+width = 256
+height = 256
+seamless = true
+as_normal_map = true
+bump_strength = 6.0
+noise = SubResource("scour_noise")
+
+[resource]
+resource_name = "obs_snow_under"
+metadata/doc = "Observatory: snow under the glass floor. Copy of assets/shared/materials/snow.tres with finer ripples (~1.4 m tiles), stronger normals and a cooler tint, because it is seen from 1-2 m away under a grazing strip light."
+texture_filter = 5
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_triplanar_sharpness = 4.0
+uv1_scale = Vector3(1.1, 1.1, 1.1)
+uv2_triplanar = true
+uv2_world_triplanar = true
+uv2_triplanar_sharpness = 4.0
+uv2_scale = Vector3(0.025, 0.025, 0.025)
+albedo_color = Color(0.74, 0.79, 0.88, 1)
+albedo_texture = ExtResource("albedo")
+metallic_specular = 0.55
+roughness = 0.62
+normal_enabled = true
+normal_scale = 1.8
+normal_texture = ExtResource("normal")
+detail_enabled = true
+detail_blend_mode = 3
+detail_uv_layer = 1
+detail_albedo = SubResource("macro_albedo")
+detail_normal = SubResource("macro_normal")

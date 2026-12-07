@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+; Commons windows: the far room's storm glass (grey, rime in the corners, hail ticking), a little lighter
+; than fr_glass because these are house windows. Per pane: instance parameter `pane_size`. The wing's
+; StormGlass node (lib_storm_light.gd) scales `tint` down at night so the panes go dark. The pane quad faces
+; OUT of the room. Seen from outside (front face) it is thinner than fr_glass (outside_alpha 0.28) so the lit
+; room shows through; a second node (wings/cm_storm_glass.gd) darkens `outside_color` at night.
+[ext_resource type="Shader" path="res://places/arctic-station/materials/fr_glass.gdshader" id="s"]
+
+[resource]
+shader = ExtResource("s")
+shader_parameter/tint = Color(0.34, 0.36, 0.37, 1)
+shader_parameter/base_alpha = 0.32
+shader_parameter/rime_alpha = 0.55
+shader_parameter/rime_color = Color(0.5, 0.53, 0.56, 1)
+shader_parameter/outside_color = Color(0.46, 0.48, 0.5, 1)
+shader_parameter/outside_alpha = 0.28

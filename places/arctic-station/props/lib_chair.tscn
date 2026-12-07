@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+; Library chair: oak seat and back rail on a white steel frame. Seat 0.45 m. Origin = floor under the
+; seat centre; the sitter faces -Z (back rest at +Z).
+
+[ext_resource type="Material" path="res://places/arctic-station/materials/lib_oak.tres" id="oak"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/lib_steel_warm.tres" id="steel"]
+
+[sub_resource type="BoxMesh" id="seat"]
+size = Vector3(0.44, 0.03, 0.42)
+
+[sub_resource type="BoxMesh" id="back"]
+size = Vector3(0.42, 0.16, 0.02)
+
+[sub_resource type="BoxMesh" id="leg"]
+size = Vector3(0.025, 0.435, 0.025)
+
+[sub_resource type="BoxMesh" id="post"]
+size = Vector3(0.025, 0.86, 0.025)
+
+[sub_resource type="BoxMesh" id="rail"]
+size = Vector3(0.4, 0.02, 0.02)
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(0.46, 0.86, 0.46)
+
+[node name="LibChair" type="StaticBody3D"]
+
+[node name="Seat" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("seat")
+surface_material_override/0 = ExtResource("oak")
+
+[node name="Back" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.76, 0.205)
+rotation_degrees = Vector3(-8, 0, 0)
+mesh = SubResource("back")
+surface_material_override/0 = ExtResource("oak")
+
+[node name="LegFL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.2, 0.2175, -0.19)
+mesh = SubResource("leg")
+surface_material_override/0 = ExtResource("steel")
+
+[node name="LegFR" type="MeshInstance3D" parent="."]
+position = Vector3(0.2, 0.2175, -0.19)
+mesh = SubResource("leg")
+surface_material_override/0 = ExtResource("steel")
+
+[node name="PostL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.2, 0.43, 0.19)
+mesh = SubResource("post")
+surface_material_override/0 = ExtResource("steel")
+
+[node name="PostR" type="MeshInstance3D" parent="."]
+position = Vector3(0.2, 0.43, 0.19)
+mesh = SubResource("post")
+surface_material_override/0 = ExtResource("steel")
+
+[node name="RailF" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.16, -0.19)
+mesh = SubResource("rail")
+surface_material_override/0 = ExtResource("steel")
+
+[node name="RailB" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.16, 0.19)
+mesh = SubResource("rail")
+surface_material_override/0 = ExtResource("steel")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.43, 0)
+shape = SubResource("shape")

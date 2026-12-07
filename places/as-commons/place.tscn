@@ -1,0 +1,195 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/weather.gd" id="weather"]
+[ext_resource type="Script" path="res://core/kit/snowfield.gd" id="snowfield"]
+[ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://core/kit/indoors.gd" id="indoors"]
+[ext_resource type="Script" path="res://core/kit/glass_vault.gd" id="vault"]
+[ext_resource type="Script" path="res://core/kit/shelf_run.gd" id="shelf"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/commons.tscn" id="wing"]
+[ext_resource type="Material" path="res://assets/shared/materials/glass_clear.tres" id="glass"]
+[ext_resource type="Material" path="res://assets/shared/materials/white_steel.tres" id="steel"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/lib_oak.tres" id="oak"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/lib_snow.tres" id="libsnow"]
+[ext_resource type="Material" path="res://assets/library/textures/Rubber001/Rubber001.tres" id="rubber"]
+[ext_resource type="Material" path="res://assets/library/textures/Concrete046/Concrete046.tres" id="concrete"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_wind_light.ogg" id="wind_light"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_hail_on_glass.ogg" id="hail"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_blizzard_howl.ogg" id="howl"]
+
+[sub_resource type="StandardMaterial3D" id="stub_wall"]
+albedo_color = Color(0.82, 0.82, 0.8, 1)
+roughness = 0.85
+
+[node name="AsCommons" type="Node3D"]
+script = ExtResource("place")
+title = "Arctic Station: Commons (dev)"
+blurb = "Dev place for the commons wing: the wing at the origin, weather, snowfield, and stand-ins for the boot room, the library vault and the L-1 shaft top."
+
+[node name="Weather" type="Node3D" parent="."]
+script = ExtResource("weather")
+state = "blizzard"
+sound_clear = ExtResource("wind_light")
+sound_overcast_hail = ExtResource("hail")
+sound_blizzard = ExtResource("howl")
+sound_night = ExtResource("wind_light")
+
+[node name="Snowfield" type="Node3D" parent="."]
+script = ExtResource("snowfield")
+position = Vector3(60, 0, -10)
+size = 220.0
+cell = 2.0
+flat_areas = Array[Rect2]([Rect2(-74.6, 1.7, 24.9, 16.6), Rect2(-61.8, 12, 10.6, 10.6), Rect2(-55.7, 2.7, 150.4, 14.6), Rect2(-58.9, -6, 9.2, 13.7)])
+
+[node name="Commons" parent="." instance=ExtResource("wing")]
+
+[node name="Spawn" type="Marker3D" parent="."]
+script = ExtResource("marker")
+position = Vector3(3.5, 0, 8.3)
+kind = "spawn"
+aim = true
+aim_at = Vector3(3.5, 1.5, 0)
+
+[node name="StandIns" type="Node3D" parent="."]
+
+[node name="BootRoom" type="Node3D" parent="StandIns"]
+script = ExtResource("room")
+position = Vector3(3.5, 0, 7.3)
+size = Vector3(4, 2.7, 4)
+thickness = 0.3
+skip_walls = "n"
+openings = [{"wall": "s", "at": -0.9, "w": 1.0, "h": 2.1}, {"wall": "s", "at": 1.1, "w": 1.2, "h": 1.0, "sill": 0.9}]
+floor_material = ExtResource("rubber")
+wall_material = SubResource("stub_wall")
+ceiling_material = SubResource("stub_wall")
+footstep = "concrete"
+has_ceiling = false
+
+[node name="BootRoomCeiling" type="CSGBox3D" parent="StandIns"]
+position = Vector3(3.5, 2.85, 7.451)
+size = Vector3(4.6, 0.3, 4.298)
+material = SubResource("stub_wall")
+
+[node name="BootRoomLight" type="Node3D" parent="StandIns"]
+position = Vector3(3.5, 2.7, 7.3)
+script = ExtResource("fixture")
+kind = "dome"
+energy = 0.8
+light_range = 5.0
+shadows = false
+
+[node name="BootRoomIndoors" type="Node3D" parent="StandIns"]
+position = Vector3(3.5, 0, 7.3)
+script = ExtResource("indoors")
+size = Vector3(4, 2.7, 4)
+daylight = 0.3
+
+[node name="ShaftTop" type="Node3D" parent="StandIns"]
+script = ExtResource("room")
+position = Vector3(5.7, 0, -9.0)
+size = Vector3(2.6, 3.5, 7.4)
+thickness = 0.3
+skip_walls = "s"
+floor_material = ExtResource("concrete")
+wall_material = SubResource("stub_wall")
+ceiling_material = SubResource("stub_wall")
+
+[node name="ShaftLight" type="Node3D" parent="StandIns"]
+position = Vector3(5.7, 3.5, -6.2)
+script = ExtResource("fixture")
+kind = "dome"
+energy = 0.5
+light_range = 4.0
+shadows = false
+
+[node name="ShaftIndoors" type="Node3D" parent="StandIns"]
+position = Vector3(5.7, 0, -9.0)
+script = ExtResource("indoors")
+size = Vector3(2.6, 3.5, 7.4)
+daylight = 0.0
+
+[node name="LibraryVault" type="Node3D" parent="StandIns"]
+script = ExtResource("vault")
+position = Vector3(79.5, 0, 0)
+rotation_degrees = Vector3(0, 90, 0)
+length = 144.0
+width = 8.0
+wall_height = 5.4
+rise = 3.0
+transoms = PackedFloat32Array(3.3)
+crossings = [{"at": 0.0, "side": "e", "width": 8.0, "wall_height": 5.4, "rise": 3.0, "groin": true}]
+rib_spacing = 1.5
+column_every = 3
+end_n = "solid"
+end_s = "open"
+end_doors = [{"end": "n", "at": 0.0, "w": 1.8, "h": 2.4}]
+end_thickness = 0.2
+footstep = "wood"
+glass_material = ExtResource("glass")
+frame_material = ExtResource("steel")
+floor_material = ExtResource("oak")
+snow_height = 3.0
+snow_relief = 0.0
+snow_material = ExtResource("libsnow")
+
+[node name="LibraryIndoors" type="Node3D" parent="StandIns"]
+position = Vector3(79.5, 0, 0)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("indoors")
+size = Vector3(7.6, 8.2, 144)
+daylight = 1.0
+
+[node name="ShelfN0" type="Node3D" parent="StandIns"]
+script = ExtResource("shelf")
+position = Vector3(7.64, 0, -3.68)
+length = 2.85
+seed = 3
+
+[node name="ShelfN1" type="Node3D" parent="StandIns"]
+script = ExtResource("shelf")
+position = Vector3(12.14, 0, -3.68)
+length = 2.85
+seed = 4
+
+[node name="ShelfN2" type="Node3D" parent="StandIns"]
+script = ExtResource("shelf")
+position = Vector3(16.64, 0, -3.68)
+length = 2.85
+seed = 5
+
+[node name="ShelfN3" type="Node3D" parent="StandIns"]
+script = ExtResource("shelf")
+position = Vector3(21.14, 0, -3.68)
+length = 2.85
+seed = 6
+
+[node name="ShelfS0" type="Node3D" parent="StandIns"]
+script = ExtResource("shelf")
+position = Vector3(10.49, 0, 3.68)
+rotation_degrees = Vector3(0, 180, 0)
+length = 2.85
+seed = 7
+
+[node name="ShelfS1" type="Node3D" parent="StandIns"]
+script = ExtResource("shelf")
+position = Vector3(14.99, 0, 3.68)
+rotation_degrees = Vector3(0, 180, 0)
+length = 2.85
+seed = 8
+
+[node name="ShelfS2" type="Node3D" parent="StandIns"]
+script = ExtResource("shelf")
+position = Vector3(19.49, 0, 3.68)
+rotation_degrees = Vector3(0, 180, 0)
+length = 2.85
+seed = 9
+
+[node name="ShelfS3" type="Node3D" parent="StandIns"]
+script = ExtResource("shelf")
+position = Vector3(23.99, 0, 3.68)
+rotation_degrees = Vector3(0, 180, 0)
+length = 2.85
+seed = 10

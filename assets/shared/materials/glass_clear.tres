@@ -1,0 +1,47 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[sub_resource type="Shader" id="glass_clear_shader"]
+code = "// Clear crystalline glass, cheap: ONE unshaded alpha-blended layer, no lights, no shadows,
+// no screen reads. Nearly invisible face-on; at grazing angles it fades to a pale sky
+// reflection, and a faint fake reflection (brighter where the reflected ray points at the sky)
+// keeps big panes reading as glass. Tune per place in a local copy (night: lower reflect_energy).
+shader_type spatial;
+render_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabled;
+
+uniform vec4 tint : source_color = vec4(0.80, 0.90, 0.93, 1.0);
+uniform vec4 sky_reflect : source_color = vec4(0.92, 0.95, 1.0, 1.0);
+uniform vec4 ground_reflect : source_color = vec4(0.55, 0.58, 0.62, 1.0);
+uniform float base_alpha : hint_range(0.0, 1.0) = 0.035;
+uniform float edge_alpha : hint_range(0.0, 1.0) = 0.4;
+uniform float fresnel_power = 3.0;
+uniform float reflect_energy = 1.0;
+// Pane edges (GlassVault supplies UV = metres across the facet / position in bays, UV2 = pane
+// size): a thin brighter, greener band where you see the glass edge and sealant at each frame.
+uniform vec4 edge_tint : source_color = vec4(0.78, 0.88, 0.86, 1.0);
+uniform float edge_width = 0.05;
+uniform float edge_alpha_add : hint_range(0.0, 1.0) = 0.25;
+// Seen from OUTSIDE (back faces: GlassVault glass faces inward), e.g. a neighbouring wing's wall
+// seen edge-on through our own glass at a junction: scale the grazing reflection down, or that
+// sliver of pane turns into an opaque pale wedge against the snow and sky.
+uniform float outside_reflect : hint_range(0.0, 1.0) = 0.15;
+
+void fragment() {
+	float ndv = clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0);
+	float f = pow(1.0 - ndv, fresnel_power) * (FRONT_FACING ? 1.0 : outside_reflect);
+	vec3 r = (INV_VIEW_MATRIX * vec4(reflect(-VIEW, NORMAL), 0.0)).xyz;
+	vec3 refl = mix(ground_reflect.rgb, sky_reflect.rgb, smoothstep(-0.25, 0.35, r.y)) * reflect_energy;
+	float e = 0.0;
+	if (UV2.x > 0.0) {
+		float dx = min(UV.x, UV2.x - UV.x);
+		float fz = fract(UV.y);
+		float dz = min(fz, 1.0 - fz) * UV2.y;
+		e = 1.0 - smoothstep(0.0, edge_width, min(dx, dz));
+	}
+	ALBEDO = mix(mix(tint.rgb, refl, clamp(f * 1.5, 0.0, 1.0)), edge_tint.rgb, e * 0.6);
+	ALPHA = mix(base_alpha, edge_alpha, f) + e * edge_alpha_add;
+}
+"
+
+[resource]
+render_priority = 0
+shader = SubResource("glass_clear_shader")

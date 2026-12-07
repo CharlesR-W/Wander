@@ -1,0 +1,284 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/ice_cave.gd" id="cave"]
+[ext_resource type="Script" path="res://core/kit/ice_crevasse.gd" id="crevasse"]
+[ext_resource type="Script" path="res://core/kit/cold_zone.gd" id="cold"]
+[ext_resource type="Script" path="res://core/kit/env_zone.gd" id="envzone"]
+[ext_resource type="Material" path="res://assets/shared/materials/ice_crevasse.tres" id="icecrev"]
+[ext_resource type="Environment" path="res://places/kit-ice/look.tres" id="look"]
+[ext_resource type="Material" path="res://assets/shared/materials/ice_white.tres" id="ice"]
+[ext_resource type="Material" path="res://assets/shared/materials/ice_floor.tres" id="icefloor"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/floodlight.tscn" id="flood"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/ice/cavern_haze.tscn" id="haze"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/ice/hex_columns_a.tscn" id="colsA"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/ice/hex_columns_b.tscn" id="colsB"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/ice/crystal_cluster_a.tscn" id="crysA"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/ice/crystal_cluster_b.tscn" id="crysB"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/ice/terrace_a.tscn" id="terrA"]
+
+[sub_resource type="StandardMaterial3D" id="steel"]
+albedo_color = Color(0.82, 0.83, 0.84, 1)
+roughness = 0.5
+metallic = 0.3
+
+[sub_resource type="BoxShape3D" id="coldbox"]
+size = Vector3(40, 14, 30)
+
+[node name="KitIce" type="Node3D"]
+script = ExtResource("place")
+title = "Kit: ice"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("look")
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(10, 0, 6)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(-10, 0, 0)
+
+[node name="Cave" type="Node3D" parent="."]
+script = ExtResource("cave")
+openings = [{"wall": "e", "at": 0.0, "sill": 4.5, "w": 2.2, "h": 2.6, "depth": 1.5, "margin": 2.5}, {"wall": "n", "at": 8.0, "sill": 0.0, "w": 1.8, "h": 2.4, "depth": 1.5, "margin": 2.0}, {"wall": "w", "at": 4.0, "sill": 1.96, "w": 1.8, "h": 2.2, "depth": 1.5, "margin": 2.0}]
+wall_material = ExtResource("ice")
+squareness = 5.0
+floor_material = ExtResource("icefloor")
+keep_clear = [AABB(17, 4.3, -14, 1.2, 1.4, 13)]
+
+[node name="DoorEastPlaceholder" type="CSGBox3D" parent="."]
+position = Vector3(21.5, 5.8, 0)
+size = Vector3(0.1, 2.6, 2.2)
+material = SubResource("steel")
+
+[node name="C3Standin" type="CSGBox3D" parent="."]
+position = Vector3(17.6, 4.4, -7.5)
+size = Vector3(1.2, 0.2, 13)
+material = SubResource("steel")
+
+[node name="ShotC3" type="Marker3D" parent="."]
+position = Vector3(8, 1.62, -12)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(18, 4.5, -7)
+note = "catwalk C3 stand-in 1.8 m off the east wall (keep_clear): no ice through the deck"
+
+[node name="DoorNorthPlaceholder" type="CSGBox3D" parent="."]
+position = Vector3(8, 1.2, -16.5)
+size = Vector3(1.8, 2.4, 0.1)
+material = SubResource("steel")
+
+[node name="DoorWestPlaceholder" type="CSGBox3D" parent="."]
+position = Vector3(-21.5, 3.06, 4)
+size = Vector3(0.1, 2.2, 1.8)
+material = SubResource("steel")
+
+[node name="Haze" parent="." instance=ExtResource("haze")]
+position = Vector3(0, 5, 0)
+size = Vector3(44, 14, 34)
+
+[node name="ColumnsA" parent="." instance=ExtResource("colsA")]
+position = Vector3(12, 0, -8)
+rotation_degrees = Vector3(0, -15, 0)
+
+[node name="ColumnsB" parent="." instance=ExtResource("colsB")]
+position = Vector3(-3, 0, -12)
+
+[node name="CrystalsA" parent="." instance=ExtResource("crysA")]
+position = Vector3(-12, 0, 11)
+
+[node name="CrystalsB" parent="." instance=ExtResource("crysB")]
+position = Vector3(3, 0, 11)
+
+[node name="TerraceA" parent="." instance=ExtResource("terrA")]
+position = Vector3(-14, 0, -3)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="FillW" type="OmniLight3D" parent="."]
+position = Vector3(-10, 7, 0)
+light_color = Color(0.95, 0.97, 1, 1)
+light_energy = 0.8
+light_volumetric_fog_energy = 0.0
+omni_range = 26.0
+omni_attenuation = 0.6
+
+[node name="FillE" type="OmniLight3D" parent="."]
+position = Vector3(10, 7, 2)
+light_color = Color(0.95, 0.97, 1, 1)
+light_energy = 0.8
+light_volumetric_fog_energy = 0.0
+omni_range = 26.0
+omni_attenuation = 0.6
+
+[node name="Flood1" parent="." instance=ExtResource("flood")]
+position = Vector3(-6, 0, 8)
+rotation_degrees = Vector3(0, -150, 0)
+tilt = 6.0
+
+[node name="Flood2" parent="." instance=ExtResource("flood")]
+position = Vector3(6.5, 0, -2.5)
+rotation_degrees = Vector3(0, -45, 0)
+
+[node name="Flood3" parent="." instance=ExtResource("flood")]
+position = Vector3(-14, 0, -6)
+rotation_degrees = Vector3(0, 110, 0)
+tilt = 3.0
+
+[node name="Flood4" parent="." instance=ExtResource("flood")]
+position = Vector3(14, 0, 9)
+rotation_degrees = Vector3(0, -60, 0)
+tilt = 4.0
+
+[node name="Flood5" parent="." instance=ExtResource("flood")]
+position = Vector3(-4, 0, 4)
+rotation_degrees = Vector3(0, 131, 0)
+tilt = 12.0
+shadows = true
+
+[node name="ShotDoorway" type="Marker3D" parent="."]
+position = Vector3(19.4, 6.12, 0)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-6, 1.5, 2)
+note = "from the high east airlock (compare r2-ice-cavern-1)"
+
+[node name="ShotFloorA" type="Marker3D" parent="."]
+position = Vector3(10, 1.62, 9)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-14, 3, -8)
+note = "floor level, across the cavern"
+
+[node name="ShotFloorB" type="Marker3D" parent="."]
+position = Vector3(-6, 1.62, 3)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(12, 4, 6)
+note = "floor level, looking back to the airlock"
+
+[node name="ShotCore" type="Marker3D" parent="."]
+position = Vector3(8.5, 1.62, -1.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(12, 2.2, -8)
+note = "close-up of hex columns with blue cores"
+
+[node name="ShotCrystals" type="Marker3D" parent="."]
+position = Vector3(-6, 1.62, 5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-12, 3.5, 11)
+note = "big crystal cluster against the south wall"
+
+[node name="WpA" type="Marker3D" parent="."]
+position = Vector3(-6, 0, -9)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="WpB" type="Marker3D" parent="."]
+position = Vector3(-8, 0, 7)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="WpC" type="Marker3D" parent="."]
+position = Vector3(15, 0, 1)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="Cold" type="Area3D" parent="."]
+position = Vector3(0, 6, 0)
+script = ExtResource("cold")
+preview = false
+
+[node name="Shape" type="CollisionShape3D" parent="Cold"]
+shape = SubResource("coldbox")
+
+[node name="CavernEnv" type="Area3D" parent="."]
+position = Vector3(0, 6, 0)
+script = ExtResource("envzone")
+overrides = {"ssao_enabled": false, "volumetric_fog_enabled": false, "fog_enabled": true, "fog_density": 0.012, "fog_light_color": Color(0.36, 0.43, 0.52, 1), "fog_light_energy": 1.0, "fog_sky_affect": 0.0}
+
+[node name="Shape" type="CollisionShape3D" parent="CavernEnv"]
+shape = SubResource("coldbox")
+
+[node name="ShotEastSill" type="Marker3D" parent="."]
+position = Vector3(12, 1.62, -3)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(20, 5, 0)
+note = "east airlock opening (sill 4.5 m) from the floor: sill and reveal must be closed"
+
+[node name="ShotWestDoor" type="Marker3D" parent="."]
+position = Vector3(-10, 1.62, 6)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-20, 3, 4)
+note = "west raised opening (sill 1.96, head 4.16 m): shares grid rows with the east sill"
+
+[node name="Outdoors" type="Node3D" parent="."]
+position = Vector3(0, 0, 250)
+
+[node name="Sun" type="DirectionalLight3D" parent="Outdoors"]
+rotation_degrees = Vector3(-22, -35, 0)
+light_color = Color(1, 0.97, 0.93, 1)
+light_energy = 1.2
+light_cull_mask = 2
+light_volumetric_fog_energy = 0.0
+
+[node name="Crevasse" type="Node3D" parent="Outdoors"]
+script = ExtResource("crevasse")
+wall_material = ExtResource("icecrev")
+rim_material = ExtResource("icefloor")
+visual_layers = 3
+
+[node name="ShotCrevasseEdge" type="Marker3D" parent="Outdoors"]
+position = Vector3(-20, 3, -14)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(25, -14, 252)
+note = "3 m above the crevasse edge, looking in and along it"
+
+[node name="ShotCrevasseCar" type="Marker3D" parent="Outdoors"]
+position = Vector3(0, 3, 0)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(30, -25, 250)
+note = "mid-crossing, from the rail car, looking down the chasm"
+
+[node name="Crossing" type="Node3D" parent="Outdoors"]
+position = Vector3(0, 0, 400)
+script = ExtResource("crevasse")
+length = 260.0
+width = 50.0
+width_variation = 2.0
+depth = 45.0
+zigzag = 0.0
+rim_width = 3.0
+ridge_height = 9.5
+portals = [{"x0": -2.6, "x1": 5.6, "y0": -1.5, "y1": 7.0, "z": -25.0}]
+wall_material = ExtResource("icecrev")
+rim_material = ExtResource("icefloor")
+visual_layers = 3
+
+[node name="ShotRidgeCar" type="Marker3D" parent="Outdoors/Crossing"]
+position = Vector3(0, 4.6, 0)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 3, 625)
+note = "crossing: from the rail car, the north cliff and far-room portal"
+
+[node name="ShotRidgeEnd" type="Marker3D" parent="Outdoors/Crossing"]
+position = Vector3(0, 4.6, 0)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(130, 1, 650)
+note = "crossing: along the crevasse to the east tip (R16: no far-bank ground)"
+
+[node name="ShotRidgeSouth" type="Marker3D" parent="Outdoors/Crossing"]
+position = Vector3(-40, 1.7, 40)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-130, 4, 640)
+note = "crossing: from the near bank toward the west tip"

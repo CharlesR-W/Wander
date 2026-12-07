@@ -1,0 +1,28 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+; Cavern wing: cavern walls. Copy of assets/shared/materials/ice_white.tres tuned for a dark cavern:
+; no fine crack network (it read as water caustics up close), sparser and larger fractures, fewer
+; glassy lenses, deeper blue where the ice is thick, frost kept so raking light whitens it.
+[ext_resource type="Shader" path="res://assets/shared/materials/ice.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/shared/materials/ice_cracks.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Ice004/Ice004_2K-JPG_Color.jpg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/shared/materials/ice_scallops.png" id="6"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/scallop_tex = ExtResource("6")
+shader_parameter/crack_tex = ExtResource("4")
+shader_parameter/core_tex = ExtResource("5")
+shader_parameter/fine_amount = 0.0
+shader_parameter/crack_amount = 0.12
+shader_parameter/crack_scale = 0.04
+shader_parameter/lens_amount = 0.06
+shader_parameter/clear_roughness = 0.3
+shader_parameter/body_deep = Color(0.03, 0.15, 0.38, 1)
+shader_parameter/cavity_thickness = 1.8
+shader_parameter/core_glow = 0.0
+shader_parameter/vertex_core = 0.6
+shader_parameter/depth_fade = 1.0
+shader_parameter/depth_mid = Color(0.3, 0.58, 1, 1)
+shader_parameter/abyss = Color(0, 0.04, 0.14, 1)

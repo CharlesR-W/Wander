@@ -49,10 +49,10 @@ Everything below is meant to keep you looking at the picture.
 | `asset search <words> [--type texture\|model\|hdri]` | CC0 Poly Haven / ambientCG search; **look at the contact-sheet PNG it prints** |
 | `asset get <id>` / `asset list` | download; textures become world-triplanar `.tres` materials |
 | `info <model.gltf>` | a model's size, base offset and parts (models are often *sets* of variants), plus a collision box to use |
-| `shots <slug> [--only A,B] [--view name:x,y,z:lx,ly,lz] [--quality high]` | off-screen renders of every shot marker + spawn view, contact sheet, annotated plan, **A/B vs previous run** |
+| `shots <slug> [--only A,B] [--view name:x,y,z:lx,ly,lz] [--quality high] [--draft]` | off-screen renders of every shot marker + spawn view, contact sheet, annotated plan, **A/B vs previous run**. `--draft` is a quick look for iteration: half resolution, 20 settle frames, kept and compared apart from full runs |
 | `plan <slug>` | top-down height-coded plan: walls light, floors dark, 1 m grid, markers |
 | `walk <slug>` | drives the real player controller from Spawn to each waypoint in order; reports stuck/fell/no-path; walkthrough frames + route on the plan |
-| `perf <slug> [--sweep]` | frame time per view; `--sweep` shows the cost of each effect |
+| `perf <slug> [--only A,B] [--view …] [--sweep] [--profile] [--draws groups] [--present]` | Intel frame time per view, measured off-screen. `--sweep` costs each effect; `--profile` gives per-pass GPU ms; `--draws Path,Path/*` counts the draws each node group adds (untimed); `--present` uses the presenting loop instead. `--view` adds to the markers: without `--only` every marker is timed too (arctic-station: 10+ min) |
 | `bake <slug>` | bakes `VoxelGI` nodes (optional; see Lighting) |
 | `voice <slug> <id> "<text>" [--voice bm_george]` | Kokoro TTS line → `audio/voice/<id>.ogg` |
 | `check [slug]` | import + load; script/scene errors. Run after every hand edit of a `.tscn` or `.gd` |
@@ -60,7 +60,13 @@ Everything below is meant to keep you looking at the picture.
 
 Renders happen off-screen in a headless compositor (`cage`), so they never touch the user's desktop.
 Each run is saved under `places/<slug>/_shots/<timestamp>-<task>/`, with symlinks `shots` and
-`shots-prev` (likewise `walk`, `plan`). A shots run takes about 15–20 s.
+`shots-prev` (likewise `walk`, `plan`; drafts use `shots-draft`). A full shots run takes about
+10 s on the NVIDIA lane and 20–40 s on the Intel lane; a `--draft` takes about 5 s. Use drafts
+while moving things around, and judge the picture on a full run.
+
+All agents share two render lanes, so a run may wait its turn. `perf` (all its modes except
+`--draws`) and `bake` take every lane for as long as they run (a minute or more) and stop everyone else's renders
+meanwhile: run them at milestones, not after each change.
 
 ## Workflow
 
@@ -123,7 +129,7 @@ scripts live in `core/kit/`. Read a script's header comment before using it.
 | marker (`core/kit/markers.gd`) | `kind` = `spawn` (node named `Spawn`), `shot`, or `waypoint` |
 | `narration.gd` (Area3D) | plays a line and subtitle on entering |
 | `note.gd` (StaticBody3D) | readable text on [E] |
-| `door.gd` | hinged door on [E]. The node origin is the hinge. Its solid part should be an `AnimatableBody3D` with `sync_to_physics = false`, or `start_open` is ignored. `walk` opens every unlocked door before walking. A door left ajar must open about 88° or more to count as passable |
+| `door.gd` | hinged door on [E]. The node origin is the hinge. Its solid part should be an `AnimatableBody3D` with `sync_to_physics = false`, or `start_open` is ignored. `walk` opens every unlocked hinged door before walking; sliding airlock doors (`slide_door.gd`) are instead operated during the walk the way the player would, so a stuck interlock fails the leg. A door left ajar must open about 88° or more to count as passable |
 | `ambient_zone.gd` (Area3D) | ambience loop that fades in while the player is inside |
 
 Adjacent rooms leave a gap of exactly `thickness` between their interiors. The opening goes in one
@@ -163,14 +169,19 @@ consistent. Texture scale comes from the asset's physical size. If bricks look g
 
 ### Lighting and the frame-time budget
 
-The laptop has an Intel UHD 630 and a Quadro P620. Both are weak. Measured on the testbed at
-1600×900: about 70 ms/frame at full resolution with every effect on, and about 30–40 ms at the
-default render scale of 0.6 (FSR upscaling). The game has quality levels (`low`, `medium` default,
+The laptop has an Intel UHD 630 and a Quadro P620. Both are weak. On the Intel GPU at 1600×900,
+medium, night-office measures 32–35 ms/frame (off-screen `perf`, the figure to budget against;
+before 2026-12-07 `perf` presented through a broken swapchain and read 10–22 ms slower). The
+default render scale is 0.6 (FSR upscaling). The game has quality levels (`low`, `medium` default,
 `high`, `ultra`; F2 cycles in game, `--quality` in the CLI). Author for **medium**: SSAO, glow,
 volumetric fog, no SSIL. The player also sees the place at medium, so `shots` matches play.
 
 - Budget roughly 6–10 shadowed lights visible at once, and set `shadows = false` on fills.
-  `perf --sweep` shows what is expensive.
+  `perf --sweep` shows what is expensive, `perf --profile` which pass it is in.
+- The frame is GPU-bound, and per-pixel lighting is the biggest cost: every light whose range
+  covers a pixel is evaluated there, shadowed or not. Measured in arctic-station: the library's
+  own lights cost 11.5 ms of a 45 ms view; shadows, probes, decals and snow particles cost 0–2.5 ms
+  each. Fewer lights with longer ranges beat many small ones (docs/RECIPES.md "Frame time").
 - Fake bounce light with a few dim unshadowed `OmniLight3D`s of the surface's colour rather than
   relying on SSIL.
 - `VoxelGI` + `wander bake` gives real bounce for a small interior. Test the cost with `perf`.
@@ -221,6 +232,30 @@ space matters more than music. If no CC0 loop fits, ask the user, or synthesize 
   shots, plan, walk, perf, sweep and bake. It writes `report.json` and PNGs.
 - `tools/wander/godot.py`: runs Godot inside headless `cage`
   (`~/.local/opt/cage-root`, extracted without root). It kills Godot on fatal script errors and
-  if it hangs at exit.
+  if it hangs at exit. Its header comment records the measurements behind what follows.
+  - Lanes: one on the NVIDIA Quadro P620 and one on the Intel UHD 630, handed out in arrival
+    order through `.godot-queue.lock`. The NVIDIA lane runs Godot with `--display-driver x11`
+    (cage's own Xwayland; under Wayland the card has no present queue there) and
+    `VK_DRIVER_FILES` set to the NVIDIA ICD. If an NVIDIA run leaves no usable report, the job is
+    run again on Intel, the failed log is kept as `godot.nvidia.log`, and the lane rests for
+    10 minutes. Pictures from the two GPUs differ by less than 0.5/255 on average.
+  - Off-screen jobs (everything except `bake` and `perf --present`) do not present: the harness
+    turns the render loop off and draws each frame itself, and Godot runs with `--fixed-fps 30`,
+    so 60 settle frames are always 2 s of scene time whatever the machine load. `perf` (and
+    `--sweep`, `--floor`, `--profile`) always uses the Intel GPU (the one the player uses) and takes
+    every lane plus the import lock, so no other job's CPU or driver load skews it.
+  - Presenting on Intel inside cage needs cage's GLES2 renderer: under its default pixman renderer
+    the Vulkan surface is lost every frame (VK_ERROR_SURFACE_LOST_KHR) and frames read 10–22 ms
+    slow. `bake` and `perf --present` get the GLES2 renderer (`godot.py` `_intel_present_env`).
+  - The harness seeds Godot's global random generator (job `seed`, default 1), so Weather's gusts and
+    fixture flicker repeat exactly: two runs of the same views give identical storm shots.
+  - The first shot or perf view of a run first captures every ReflectionProbe in view
+    (`_capture_probes_in_view`); otherwise `Indoors` ambient arrives late and a shot depends on
+    the markers rendered before it.
+  - The asset import before each run is skipped while a fingerprint of the tree matches the last
+    clean import (`.godot/wander-import-stamp`). Editing an existing `.tscn` or `.tres` needs no
+    import; a new or changed asset or script does (about 8 s, twice for a new asset).
+  - Overrides: `WANDER_GPU=intel` or `nvidia` (one run alone on that GPU), `WANDER_PRESENT=1`
+    (old presenting loop), `WANDER_IMPORT=always` (force the import).
 - Godot binary: `~/.local/opt/godot/Godot_v4.7.2-stable_linux.x86_64` (override with `WANDER_GODOT`).
-  `WANDER_GPU=1` selects the NVIDIA card.
+  For `play`, `WANDER_GPU=1` passes `--gpu-index 1` (the NVIDIA card on the desktop).

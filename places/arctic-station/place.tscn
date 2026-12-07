@@ -1,0 +1,373 @@
+; Arctic Station, assembled (2026-12-06; docs/arctic-prep/ASSEMBLY.md). This scene only INSTANCES the ten wings at
+; their master origins (MASTER_PLAN §1; +X east, -Z north, Y 0 = snow), holds the one global Weather, Snowfield and
+; Spawn, and wires the cross-wing references by instance overrides. Never copy wing content into this file: wings
+; keep changing and the instances pick that up.
+; Rail line: v1 (Crossing at z -116, FarRoom at (0, 0.8824, -141)). To swap in v2 (docs/arctic-prep/RAIL_V2.md),
+; change the "crossing" and "farroom" ext_resources / positions in the RAIL LINE block and the far-room snowfield hole.
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/weather.gd" id="weather"]
+[ext_resource type="Script" path="res://core/kit/snowfield.gd" id="snowfield"]
+[ext_resource type="Script" path="res://core/kit/weather_trigger.gd" id="wtrigger"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_blizzard_howl.ogg" id="howl"]
+[ext_resource type="Script" path="res://places/arctic-station/station_manager.gd" id="manager"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/arrival.tscn" id="arrival"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/commons.tscn" id="commons"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/library.tscn" id="library"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/library_centre.tscn" id="centre"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/tower.tscn" id="tower"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/l1.tscn" id="l1"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/observatory.tscn" id="observatory"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/crossing.tscn" id="crossing"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/far_room.tscn" id="farroom"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/cavern.tscn" id="cavern"]
+[ext_resource type="Shader" path="res://places/arctic-station/materials/cr_far_halo.gdshader" id="sb_farhalo"]
+
+[sub_resource type="ShaderMaterial" id="sb_halo"]
+shader = ExtResource("sb_farhalo")
+shader_parameter/color = Color(0.15, 0.8, 1, 1)
+shader_parameter/energy = 4.0
+shader_parameter/sharpness = 7.0
+shader_parameter/fade_distance = 500.0
+shader_parameter/near_fade = 30.0
+shader_parameter/min_angle = 0.02
+shader_parameter/quad_size = 2.4
+shader_parameter/ring_dark = 0.4
+shader_parameter/ring_inner = 0.28
+shader_parameter/ring_outer = 0.75
+
+[sub_resource type="QuadMesh" id="sb_quad"]
+size = Vector2(2.4, 2.4)
+material = SubResource("sb_halo")
+
+[sub_resource type="StandardMaterial3D" id="sb_lens"]
+albedo_color = Color(0, 0, 0, 1)
+emission_enabled = true
+emission = Color(0.15, 0.8, 1, 1)
+emission_energy_multiplier = 60.0
+
+[sub_resource type="SphereMesh" id="sb_lens_mesh"]
+material = SubResource("sb_lens")
+radius = 0.09
+height = 0.18
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="sb_post_mat"]
+albedo_color = Color(0.18, 0.19, 0.2, 1)
+roughness = 0.6
+metallic = 0.6
+
+[sub_resource type="CylinderMesh" id="sb_post"]
+material = SubResource("sb_post_mat")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.5
+radial_segments = 8
+
+[sub_resource type="BoxShape3D" id="dock_a_gap"]
+size = Vector3(1.4, 0.04, 0.3)
+
+[sub_resource type="BoxShape3D" id="wb_box"]
+size = Vector3(8, 3, 2)
+
+[sub_resource type="BoxOccluder3D" id="occ0"]
+size = Vector3(550, 0.2, 47.2)
+
+[sub_resource type="BoxOccluder3D" id="occ1"]
+size = Vector3(550, 0.2, 84.7)
+
+[sub_resource type="BoxOccluder3D" id="occ2"]
+size = Vector3(263, 0.2, 8.6)
+
+[sub_resource type="BoxOccluder3D" id="occ3"]
+size = Vector3(6.8, 0.2, 8.6)
+
+[sub_resource type="BoxOccluder3D" id="occ4"]
+size = Vector3(272.4, 0.2, 8.6)
+
+[sub_resource type="BoxOccluder3D" id="occ5"]
+size = Vector3(4, 0.2, 0.6)
+
+[sub_resource type="BoxOccluder3D" id="occ6"]
+size = Vector3(4, 0.2, 4)
+
+[node name="ArcticStation" type="Node3D"]
+script = ExtResource("place")
+title = "Arctic Station"
+blurb = "A research station in a blizzard: boot room, commons, a 144 m glass library, a tower, L-1, an observatory, a rail car over a crevasse to a far room, and an ice cavern."
+metadata/nav_partition = 2
+
+[node name="Weather" type="Node3D" parent="."]
+script = ExtResource("weather")
+state = "blizzard"
+change_only_when_unseen = true
+advance_sequence = PackedStringArray("blizzard", "night_storm")
+sound_blizzard = ExtResource("howl")
+volume_db = -8.0
+indoor_volume_db = -12.0
+indoor_cutoff_hz = 600.0
+
+; Holes and flat areas in Snowfield-local XZ (= master - (60, -10)); master ranges in docs/arctic-prep/ASSEMBLY.md.
+; holes: library back-aisle glass strips x2, library centre, observatory, crossing (crevasse rim), far room (v1),
+;        L-1 shaft, L-1 light well.
+; flat_areas: commons+boot room+shaft top (arrival dev), hut, library, library centre north, tower, observatory drum
+;        (arrival dev), arrival patch, commons, L-1 lantern kerb (+2 m), shaft-top enclosure, tower, observatory,
+;        crossing, far room.
+[node name="Snowfield" type="Node3D" parent="."]
+position = Vector3(60, 0, -10)
+script = ExtResource("snowfield")
+size = 220.0
+cell = 2.0
+flat_areas = Array[Rect2]([Rect2(-74.6, -6, 24.9, 28.6), Rect2(-94.7, 50.3, 9.4, 9.4), Rect2(-55.7, 2.8, 150.4, 14.4), Rect2(12.5, -11.25, 14, 20.25), Rect2(88.1, 3.5, 13, 13), Rect2(-65, -77, 10, 10), Rect2(-57, 38, 9, 10), Rect2(-71.7, 4.6, 19.1, 10.8), Rect2(-68.7, -4.4, 7.4, 7.4), Rect2(-55.9, -3, 3.2, 8), Rect2(89, 4, 12.5, 12), Rect2(-71, -84, 36, 32), Rect2(-218, -175, 316, 102), Rect2(-66.5, -139.7, 13, 10.7)])
+holes = Array[Rect2]([Rect2(-52.5, 6.5, 144, 1), Rect2(-52.5, 12.5, 144, 1), Rect2(13.3, -5.2, 12.4, 27.4), Rect2(-65.2, -81.6, 27.6, 27.6), Rect2(-215, -172, 310, 96), Rect2(-64.5, -137.7, 9, 6.7), Rect2(-55.75, -2.85, 2.9, 7.7), Rect2(-66.6, -2.3, 3.2, 3.2)])
+dunes = 0.8
+hollows = 1.0
+sastrugi = 0.0
+far_relief = 8.0
+relief_margin = 18.0
+wind = Vector2(12, 3.5)
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(14, -0.43, 62)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(2.6, 0, 9.6)
+
+; ---------------------------------------------------------------- station outline beacons
+; The look back from the far room and the rail: "the faint outline of it through the grey, with a few
+; external outlining lights": cool cyan far halos (cr_far_halo: keeps a minimum angular size out to
+; 300 m, dark ring so it reads against bright storm fog, fades out inside 30 m). Master-owned, so no
+; wing edits, and outside every wing so station_manager's region hiding never touches it. The wings' own
+; beacons (props/fr_beacon.tscn: dome, mast, corners, tower, hut, far room) use the same halo; these three
+; add the library vault, which has none: a lens on a short post on the roof ridge.
+[node name="StationBeacons" type="Node3D" parent="."]
+
+
+
+
+
+
+[node name="VaultW" type="MeshInstance3D" parent="StationBeacons"]
+position = Vector3(7.5, 8.6, 0)
+cast_shadow = 0
+mesh = SubResource("sb_quad")
+
+[node name="Lens" type="MeshInstance3D" parent="StationBeacons/VaultW"]
+cast_shadow = 0
+mesh = SubResource("sb_lens_mesh")
+
+[node name="Post" type="MeshInstance3D" parent="StationBeacons/VaultW"]
+position = Vector3(0, -0.3, 0)
+mesh = SubResource("sb_post")
+
+[node name="VaultC" type="MeshInstance3D" parent="StationBeacons"]
+position = Vector3(79.5, 8.6, 0)
+cast_shadow = 0
+mesh = SubResource("sb_quad")
+
+[node name="Lens" type="MeshInstance3D" parent="StationBeacons/VaultC"]
+cast_shadow = 0
+mesh = SubResource("sb_lens_mesh")
+
+[node name="Post" type="MeshInstance3D" parent="StationBeacons/VaultC"]
+position = Vector3(0, -0.3, 0)
+mesh = SubResource("sb_post")
+
+[node name="VaultE" type="MeshInstance3D" parent="StationBeacons"]
+position = Vector3(150.8, 8.6, 0)
+cast_shadow = 0
+mesh = SubResource("sb_quad")
+
+[node name="Lens" type="MeshInstance3D" parent="StationBeacons/VaultE"]
+cast_shadow = 0
+mesh = SubResource("sb_lens_mesh")
+
+[node name="Post" type="MeshInstance3D" parent="StationBeacons/VaultE"]
+position = Vector3(0, -0.3, 0)
+mesh = SubResource("sb_post")
+
+; ---------------------------------------------------------------- frame time (station_manager.gd header)
+[node name="StationManager" type="Node" parent="."]
+script = ExtResource("manager")
+wings = Array[NodePath]([NodePath("../Arrival"), NodePath("../Commons"), NodePath("../Library"), NodePath("../LibraryCentre"), NodePath("../Tower"), NodePath("../L1"), NodePath("../Observatory"), NodePath("../Cavern"), NodePath("../Crossing"), NodePath("../FarRoom")])
+far_cull_skip = Array[NodePath]([NodePath("../Tower")])
+
+; Occlusion slab under the snow (top y -1.3: below the library centre's sunken floors at -0.9, above L-1's
+; top at -1.5). Seen from the surface it hides everything underground (L-1, the cavern, the observatory
+; tunnel); seen from underground it hides the surface. Gaps: the L-1 shaft (x 3.8..7.6, z -13.3..-4.7) and
+; the light well (x -7..-3, z -12.7..-8.7). It stops at z -60.5, short of the observatory bowl and the
+; crevasse, which are open. Occluders only cull whole objects entirely behind them, so nothing that can be
+; seen pops. Needs rendering/occlusion_culling/use_occlusion_culling.
+[node name="Occluders" type="Node3D" parent="."]
+
+[node name="Slab0" type="OccluderInstance3D" parent="Occluders"]
+position = Vector3(5, -1.4, -36.9)
+occluder = SubResource("occ0")
+
+[node name="Slab1" type="OccluderInstance3D" parent="Occluders"]
+position = Vector3(5, -1.4, 37.65)
+occluder = SubResource("occ1")
+
+[node name="Slab2" type="OccluderInstance3D" parent="Occluders"]
+position = Vector3(-138.5, -1.4, -9)
+occluder = SubResource("occ2")
+
+[node name="Slab3" type="OccluderInstance3D" parent="Occluders"]
+position = Vector3(0.4, -1.4, -9)
+occluder = SubResource("occ3")
+
+[node name="Slab4" type="OccluderInstance3D" parent="Occluders"]
+position = Vector3(143.8, -1.4, -9)
+occluder = SubResource("occ4")
+
+[node name="Slab5" type="OccluderInstance3D" parent="Occluders"]
+position = Vector3(-5, -1.4, -13)
+occluder = SubResource("occ5")
+
+[node name="Slab6" type="OccluderInstance3D" parent="Occluders"]
+position = Vector3(-5, -1.4, -6.7)
+occluder = SubResource("occ6")
+
+; ---------------------------------------------------------------- surface
+[node name="Arrival" parent="." instance=ExtResource("arrival")]
+
+[node name="Commons" parent="." instance=ExtResource("commons")]
+
+[node name="Library" parent="." instance=ExtResource("library")]
+position = Vector3(79.5, 0, 0)
+
+[node name="LibraryCentre" parent="." instance=ExtResource("centre")]
+position = Vector3(79.5, 0, 0)
+
+[node name="Tower" parent="." instance=ExtResource("tower")]
+position = Vector3(154.6, 0, 0)
+
+; ---------------------------------------------------------------- underground
+[node name="L1" parent="." instance=ExtResource("l1")]
+position = Vector3(0, -6, 0)
+
+[node name="Observatory" parent="." instance=ExtResource("observatory")]
+position = Vector3(0, 0, -84)
+
+[node name="Cavern" parent="." instance=ExtResource("cavern")]
+position = Vector3(-112, -23, -6.2)
+
+; ---------------------------------------------------------------- RAIL LINE (v1)
+[node name="Crossing" parent="." instance=ExtResource("crossing")]
+position = Vector3(0, 0, -116)
+
+[node name="FarRoom" parent="." instance=ExtResource("farroom")]
+position = Vector3(0, 0.882353, -141)
+
+; ---------------------------------------------------------------- cross-wing wiring (instance overrides)
+; Observatory call box A sends the crossing's car (the crossing's landing_a already points at ObsLandingA).
+[node name="CallBoxA" parent="Observatory"]
+car = NodePath("../../Crossing/RailCar")
+
+; Dock A seam: 0.1 m open gap between the observatory porch floor (ends z -90.0) and the docked car's threshold
+; (starts -90.1). The player steps over it, but the walk navmesh joins it or not depending on voxel alignment.
+; A collision-only plate, top flush with both floors (+0.8824). Belongs in the crossing or observatory generator.
+[node name="DockAGapPlate" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.8624, -90.05)
+
+[node name="Shape" type="CollisionShape3D" parent="DockAGapPlate"]
+shape = SubResource("dock_a_gap")
+
+; The walk navmesh doesn't join the porch to the docked car's cabin (the doorway region comes out as an island in
+; the bake; collision is clear and the player walks through). A navigation-only link for `wander walk`.
+[node name="DockALink" type="NavigationLink3D" parent="."]
+start_position = Vector3(0, 0.8824, -89.3)
+end_position = Vector3(0, 0.8824, -91.4)
+
+; Dock B: same seam at the far room. Since the far room's 22:33 rebuild the walk navmesh doesn't join the docked
+; car (floor +0.98) to the far room (+0.88) either (walk 137/143, all six far-room legs no_nav_path).
+; Navigation-only link; the walk still drives the real controller across. Belongs in the crossing/far-room source.
+[node name="DockBLink" type="NavigationLink3D" parent="."]
+start_position = Vector3(0, 0.98, -139.9)
+end_position = Vector3(0, 0.8824, -142.2)
+
+; Crossing call box B: the wing puts it on the far room's west pilaster (master x -1.585..-1.165); move it to the
+; free strip at master x -1.06. Fix belongs in places/as-crossing/author_crossing.py.
+[node name="CallB" parent="Crossing"]
+position = Vector3(-1.06, 2.0324, -25.3)
+
+; The far room's DockStub stands where the real car docks: out of the way and hidden (MASTER_PLAN §1).
+[node name="DockStub" parent="FarRoom"]
+position = Vector3(0, -200, 0)
+visible = false
+
+; Route orders (MASTER_PLAN §8): far room 1..5 -> 1101..1105.
+[node name="FarWpDock" parent="FarRoom"]
+order = 1101
+
+[node name="FarWpBench" parent="FarRoom"]
+order = 1102
+
+[node name="FarWpNW" parent="FarRoom"]
+order = 1103
+
+[node name="FarWpKitchen" parent="FarRoom"]
+order = 1104
+
+[node name="FarWpReturn" parent="FarRoom"]
+order = 1105
+
+; Library centre 10..110 -> 401..411; the library's own pit waypoint (601, clashes with the tower) -> 400.
+[node name="LibWp601" parent="Library/Markers"]
+order = 400
+
+[node name="LcWp1West" parent="LibraryCentre"]
+order = 401
+
+[node name="LcWp2Pit" parent="LibraryCentre"]
+order = 402
+
+[node name="LcWp3East" parent="LibraryCentre"]
+order = 403
+
+[node name="LcWp4Pit" parent="LibraryCentre"]
+order = 404
+
+[node name="LcWp45Kitchen" parent="LibraryCentre"]
+order = 405
+
+[node name="LcWp5Wing" parent="LibraryCentre"]
+order = 406
+
+[node name="LcWp6Landing" parent="LibraryCentre"]
+order = 407
+
+[node name="LcWp7GalSW" parent="LibraryCentre"]
+order = 408
+
+[node name="LcWp8GalSE" parent="LibraryCentre"]
+order = 409
+
+[node name="LcWp9GalNE" parent="LibraryCentre"]
+order = 410
+
+[node name="LcWp10GalNW" parent="LibraryCentre"]
+order = 411
+
+; Sky advance triggers (MASTER_PLAN §5). WA: L-1's placeholder Area3D gets the trigger script here.
+[node name="WeatherTriggerWA" parent="L1"]
+script = ExtResource("wtrigger")
+monitoring = true
+mode = "advance"
+once = false
+
+; WB: the far room's north half, away from the doorway (no wing provides it).
+[node name="SkyAdvanceWB" type="Area3D" parent="FarRoom"]
+position = Vector3(0, 1.5, -4.8)
+collision_layer = 0
+monitorable = false
+script = ExtResource("wtrigger")
+mode = "advance"
+once = false
+
+[node name="Shape" type="CollisionShape3D" parent="FarRoom/SkyAdvanceWB"]
+shape = SubResource("wb_box")

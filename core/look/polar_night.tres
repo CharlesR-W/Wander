@@ -1,0 +1,78 @@
+[gd_resource type="Environment" load_steps=4 format=3]
+
+[ext_resource type="Shader" path="res://core/look/polar_sky.gdshader" id="sky_shader"]
+
+[sub_resource type="ShaderMaterial" id="sky_mat"]
+shader = ExtResource("sky_shader")
+shader_parameter/top_color = Color(0.006, 0.01, 0.03, 1)
+shader_parameter/horizon_color = Color(0.03, 0.045, 0.09, 1)
+shader_parameter/ground_color = Color(0.03, 0.04, 0.07, 1)
+shader_parameter/horizon_sharpness = 3.0
+shader_parameter/energy = 1.0
+shader_parameter/sun_disc = 6.0
+shader_parameter/sun_halo = 0.15
+shader_parameter/sun_halo_power = 200.0
+shader_parameter/sun_horizon_tint = Color(0.6, 0.7, 1, 1)
+shader_parameter/sun_horizon_glow = 0.0
+shader_parameter/cloud_cover = 0.0
+shader_parameter/cloud_color = Color(0.05, 0.06, 0.08, 1)
+shader_parameter/stars = 1.0
+shader_parameter/aurora = 0.22
+shader_parameter/aurora_color = Color(0.3, 0.9, 0.6, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[resource]
+resource_name = "polar_night"
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 4
+ssao_enabled = true
+ssao_radius = 1.2
+ssao_intensity = 1.4
+glow_enabled = true
+fog_enabled = true
+fog_mode = 1
+volumetric_fog_enabled = true
+volumetric_fog_length = 64.0
+adjustment_enabled = true
+ambient_light_energy = 1.0
+tonemap_exposure = 1.6
+fog_light_color = Color(0.03, 0.045, 0.09, 1)
+fog_density = 1.0
+fog_depth_begin = 60.0
+fog_depth_end = 1500.0
+fog_depth_curve = 1.2
+fog_sky_affect = 0.0
+fog_sun_scatter = 0.0
+volumetric_fog_density = 0.004
+volumetric_fog_albedo = Color(0.85, 0.9, 1, 1)
+volumetric_fog_emission = Color(0, 0, 0, 1)
+volumetric_fog_emission_energy = 1.0
+volumetric_fog_ambient_inject = 0.5
+volumetric_fog_anisotropy = 0.5
+volumetric_fog_sky_affect = 0.0
+glow_intensity = 0.7
+glow_bloom = 0.03
+glow_hdr_threshold = 1.0
+adjustment_contrast = 1.05
+adjustment_saturation = 0.75
+metadata/doc = "Clear polar night: deep blue sky, stars, a faint aurora, moonlit snow."
+metadata/sun_rotation = Vector3(-28, 210, 0)
+metadata/sun_color = Color(0.62, 0.72, 1, 1)
+metadata/sun_energy = 0.12
+metadata/sun_shadow_opacity = 1.0
+metadata/sun_angular = 0.5
+metadata/sun_fog_energy = 1.0
+metadata/precip_amount = 0.12
+metadata/precip_fall = 0.25
+metadata/precip_wind = Vector3(6, 0, 2)
+metadata/precip_size = Vector2(0.006, 0.12)
+metadata/precip_color = Color(0.6, 0.66, 0.8, 0.5)
+metadata/precip_glow = 0.15
+metadata/indoor_light = Color(0.15, 0.18, 0.3, 1)
+metadata/indoor_light_energy = 0.12
+metadata/precip_height = 1.2

@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Library white painted steel: plain satin enamel, no textures. (white_steel.tres's brushed-metal
+; maps speckle at distance on thin ribs and cost a triplanar fetch per pixel over the whole vault.)
+[resource]
+albedo_color = Color(0.8, 0.805, 0.8, 1)
+roughness = 0.85

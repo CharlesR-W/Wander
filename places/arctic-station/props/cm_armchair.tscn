@@ -1,0 +1,21 @@
+[gd_scene format=3]
+; Commons: the shared Mission-style reading armchair mesh (assets/shared/props/reading_armchair.tscn) in the commons'
+; plain birch and slate wool. origin = floor under the seat centre, sitter faces -Z, arms 0.625.
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/furniture/reading_armchair.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/cm_furniture_wood.tres" id="wood"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/cm_upholstery.tres" id="cloth"]
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(0.799, 0.911, 0.812)
+
+[node name="CmArmchair" type="StaticBody3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("wood")
+surface_material_override/1 = ExtResource("cloth")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.4555, 0.0334)
+shape = SubResource("shape")

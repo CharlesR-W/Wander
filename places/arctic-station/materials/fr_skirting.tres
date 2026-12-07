@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Far room v3: black rubber skirting and bulkhead cage.
+[resource]
+albedo_color = Color(0.075, 0.075, 0.078, 1)
+roughness = 0.55
+metallic = 0.0

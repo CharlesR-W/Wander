@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/Tiles011/Tiles011_2K-JPG_Color.jpg" id="albedo"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Tiles011/Tiles011_2K-JPG_NormalGL.jpg" id="normal"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Tiles011/Tiles011_2K-JPG_Roughness.jpg" id="roughness"]
+
+; L-1 bathroom wall tiles: ambientCG Tiles011 (CC0), 0.2 x 0.1 m brick-bond tiles.
+[resource]
+texture_filter = 5
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_triplanar_sharpness = 8
+uv1_scale = Vector3(1.25, 1.25, 1.25)
+albedo_color = Color(0.96, 0.97, 0.97, 1)
+albedo_texture = ExtResource("albedo")
+normal_enabled = true
+normal_texture = ExtResource("normal")
+normal_scale = 0.8
+roughness_texture = ExtResource("roughness")
+roughness_texture_channel = 0

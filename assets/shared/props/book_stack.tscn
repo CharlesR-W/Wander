@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/book_prop.gd" id="book"]
+
+[node name="BookStack" type="Node3D"]
+
+[node name="Book1" type="MeshInstance3D" parent="."]
+script = ExtResource("book")
+seed = 21
+size = Vector3(0.19, 0.038, 0.265)
+
+[node name="Book2" type="MeshInstance3D" parent="."]
+position = Vector3(0.006, 0.038, -0.004)
+rotation_degrees = Vector3(0, 4, 0)
+script = ExtResource("book")
+seed = 22
+size = Vector3(0.165, 0.028, 0.24)
+
+[node name="Book3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.004, 0.066, 0.003)
+rotation_degrees = Vector3(0, -3, 0)
+script = ExtResource("book")
+seed = 23
+size = Vector3(0.155, 0.022, 0.225)
+
+[node name="Book4" type="MeshInstance3D" parent="."]
+position = Vector3(0.008, 0.088, 0.0)
+rotation_degrees = Vector3(0, 9, 0)
+script = ExtResource("book")
+seed = 24
+size = Vector3(0.13, 0.016, 0.198)

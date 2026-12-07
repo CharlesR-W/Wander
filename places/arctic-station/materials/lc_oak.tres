@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3]
+
+; Library centre: oiled oak for furniture and the island's stave worktop (oak_wood_planks, grain E-W).
+[ext_resource type="Texture2D" path="res://assets/library/textures/oak_wood_planks/oak_wood_planks_diff_2k.jpg" id="a"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/oak_wood_planks/oak_wood_planks_rough_2k.jpg" id="r"]
+
+[resource]
+texture_filter = 5
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_triplanar_sharpness = 6.0
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+albedo_color = Color(0.95, 0.9, 0.85, 1)
+albedo_texture = ExtResource("a")
+roughness_texture = ExtResource("r")
+roughness_texture_channel = 0

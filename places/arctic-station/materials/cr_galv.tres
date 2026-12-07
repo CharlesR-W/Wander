@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3]
+
+; Crossing: galvanised tension rods and bracing. ambientCG Metal011 (CC0), metallic kept low so it
+; does not go black away from a reflection probe.
+[ext_resource type="Texture2D" path="res://assets/library/textures/Metal011/Metal011_1K-JPG_Color.jpg" id="albedo"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Metal011/Metal011_1K-JPG_Roughness.jpg" id="roughness"]
+
+[resource]
+texture_filter = 5
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(2, 2, 2)
+albedo_color = Color(0.8, 0.82, 0.85, 1)
+albedo_texture = ExtResource("albedo")
+metallic = 0.1
+roughness = 0.55
+roughness_texture = ExtResource("roughness")
+roughness_texture_channel = 0

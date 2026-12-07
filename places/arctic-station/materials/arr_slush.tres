@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3]
+; Arrival: wet snow knocked off boots, melting on the mat (glossy, slightly translucent-looking white).
+[resource]
+albedo_color = Color(0.86, 0.89, 0.93, 1)
+roughness = 0.15

@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/ice_formation.gd" id="1"]
+[ext_resource type="Material" path="res://assets/shared/materials/ice_glassy.tres" id="2"]
+
+[node name="HexColumnsB" type="Node3D"]
+script = ExtResource("1")
+kind = "columns"
+seed = 4
+radius = 2.2
+stretch = Vector2(1.4, 0.8)
+height = 2.6
+min_height = 0.3
+piece_size = 0.45
+cascade = 0.4
+core_fraction = 0.15
+material = ExtResource("2")

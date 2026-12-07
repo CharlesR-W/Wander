@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+; Library reading table: solid oak top 2.0 x 0.85 at 0.75 m, white steel square-tube frame.
+; Origin = floor under the table's centre; long side along X.
+
+[ext_resource type="Material" path="res://places/arctic-station/materials/lib_oak.tres" id="oak"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/lib_steel_warm.tres" id="steel"]
+
+[sub_resource type="BoxMesh" id="top"]
+size = Vector3(2.0, 0.035, 0.85)
+
+[sub_resource type="BoxMesh" id="leg"]
+size = Vector3(0.04, 0.715, 0.04)
+
+[sub_resource type="BoxMesh" id="rail_long"]
+size = Vector3(1.8, 0.06, 0.02)
+
+[sub_resource type="BoxMesh" id="rail_short"]
+size = Vector3(0.02, 0.06, 0.65)
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(2.0, 0.75, 0.85)
+
+[node name="LibTable" type="StaticBody3D"]
+
+[node name="Top" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.7325, 0)
+mesh = SubResource("top")
+surface_material_override/0 = ExtResource("oak")
+
+[node name="Leg1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.92, 0.3575, -0.35)
+mesh = SubResource("leg")
+surface_material_override/0 = ExtResource("steel")
+
+[node name="Leg2" type="MeshInstance3D" parent="."]
+position = Vector3(0.92, 0.3575, -0.35)
+mesh = SubResource("leg")
+surface_material_override/0 = ExtResource("steel")
+
+[node name="Leg3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.92, 0.3575, 0.35)
+mesh = SubResource("leg")
+surface_material_override/0 = ExtResource("steel")
+
+[node name="Leg4" type="MeshInstance3D" parent="."]
+position = Vector3(0.92, 0.3575, 0.35)
+mesh = SubResource("leg")
+surface_material_override/0 = ExtResource("steel")
+
+[node name="RailN" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.685, -0.35)
+mesh = SubResource("rail_long")
+surface_material_override/0 = ExtResource("steel")
+
+[node name="RailS" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.685, 0.35)
+mesh = SubResource("rail_long")
+surface_material_override/0 = ExtResource("steel")
+
+[node name="RailW" type="MeshInstance3D" parent="."]
+position = Vector3(-0.92, 0.685, 0)
+mesh = SubResource("rail_short")
+surface_material_override/0 = ExtResource("steel")
+
+[node name="RailE" type="MeshInstance3D" parent="."]
+position = Vector3(0.92, 0.685, 0)
+mesh = SubResource("rail_short")
+surface_material_override/0 = ExtResource("steel")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.375, 0)
+shape = SubResource("shape")

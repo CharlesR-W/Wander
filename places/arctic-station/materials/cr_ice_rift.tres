@@ -1,0 +1,29 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://places/arctic-station/materials/cr_ice_rift.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Marble012/Marble012_2K-JPG_Color.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Marble012/Marble012_2K-JPG_NormalGL.jpg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/shared/materials/ice_cracks.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Ice004/Ice004_2K-JPG_Color.jpg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Snow008A/Snow008A_2K-JPG_Color.jpg" id="6"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/albedo_tex = ExtResource("2")
+shader_parameter/normal_tex = ExtResource("3")
+shader_parameter/crack_tex = ExtResource("4")
+shader_parameter/core_tex = ExtResource("5")
+shader_parameter/tex_scale = 0.08
+shader_parameter/crack_scale = 0.03
+shader_parameter/crack_depth = 0.8
+shader_parameter/depth_fade = 1.0
+shader_parameter/snow_tex = ExtResource("6")
+shader_parameter/depth_blue_range = Vector2(0.7, 0.985)
+shader_parameter/depth_mid = Color(0.38, 0.62, 0.95, 1)
+shader_parameter/vertex_core = 0.45
+shader_parameter/core_scale = 0.1
+shader_parameter/roughness = 0.5
+shader_parameter/specular = 0.4
+shader_parameter/strata_strength = 0.22
+shader_parameter/strata_spacing = 1.6

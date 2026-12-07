@@ -1,0 +1,100 @@
+[gd_scene format=3]
+
+; Mobile whiteboard on a white steel A-frame with castors. Board 1.8 x 1.2, centre at 1.45 m.
+; Origin = floor centre; the written face looks toward +Z. Art: places/arctic-station/art/lib_whiteboard.png
+; (override `Face`'s albedo_texture per instance through the material if wanted).
+
+[ext_resource type="Material" path="res://places/arctic-station/materials/lib_steel_warm.tres" id="steel"]
+[ext_resource type="Texture2D" path="res://places/arctic-station/art/lib_whiteboard.png" id="art"]
+
+[sub_resource type="StandardMaterial3D" id="face_mat"]
+albedo_texture = ExtResource("art")
+roughness = 0.25
+
+[sub_resource type="QuadMesh" id="face"]
+material = SubResource("face_mat")
+size = Vector2(1.76, 1.16)
+
+[sub_resource type="BoxMesh" id="board"]
+size = Vector3(1.82, 1.22, 0.025)
+
+[sub_resource type="BoxMesh" id="tray"]
+size = Vector3(1.6, 0.02, 0.06)
+
+[sub_resource type="BoxMesh" id="upright"]
+size = Vector3(0.035, 1.95, 0.035)
+
+[sub_resource type="BoxMesh" id="foot"]
+size = Vector3(0.04, 0.04, 0.6)
+
+[sub_resource type="CylinderMesh" id="castor"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.025
+
+[sub_resource type="StandardMaterial3D" id="rubber"]
+albedo_color = Color(0.08, 0.08, 0.08, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(1.95, 2.0, 0.6)
+
+[node name="LibWhiteboard" type="StaticBody3D"]
+
+[node name="Board" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.45, 0)
+mesh = SubResource("board")
+surface_material_override/0 = ExtResource("steel")
+
+[node name="Face" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.45, 0.0135)
+mesh = SubResource("face")
+
+[node name="Tray" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.83, 0.04)
+mesh = SubResource("tray")
+surface_material_override/0 = ExtResource("steel")
+
+[node name="UprightL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.95, 1.0, 0)
+mesh = SubResource("upright")
+surface_material_override/0 = ExtResource("steel")
+
+[node name="UprightR" type="MeshInstance3D" parent="."]
+position = Vector3(0.95, 1.0, 0)
+mesh = SubResource("upright")
+surface_material_override/0 = ExtResource("steel")
+
+[node name="FootL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.95, 0.06, 0)
+mesh = SubResource("foot")
+surface_material_override/0 = ExtResource("steel")
+
+[node name="FootR" type="MeshInstance3D" parent="."]
+position = Vector3(0.95, 0.06, 0)
+mesh = SubResource("foot")
+surface_material_override/0 = ExtResource("steel")
+
+[node name="C1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.95, 0.0275, 0.27)
+mesh = SubResource("castor")
+surface_material_override/0 = SubResource("rubber")
+
+[node name="C2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.95, 0.0275, -0.27)
+mesh = SubResource("castor")
+surface_material_override/0 = SubResource("rubber")
+
+[node name="C3" type="MeshInstance3D" parent="."]
+position = Vector3(0.95, 0.0275, 0.27)
+mesh = SubResource("castor")
+surface_material_override/0 = SubResource("rubber")
+
+[node name="C4" type="MeshInstance3D" parent="."]
+position = Vector3(0.95, 0.0275, -0.27)
+mesh = SubResource("castor")
+surface_material_override/0 = SubResource("rubber")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.0, 0)
+shape = SubResource("shape")

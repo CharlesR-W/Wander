@@ -1,0 +1,380 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://core/kit/weather.gd" id="weather"]
+[ext_resource type="Script" path="res://core/kit/indoors.gd" id="indoors"]
+[ext_resource type="Script" path="res://core/kit/snowfield.gd" id="snowfield"]
+[ext_resource type="Script" path="res://core/kit/snow_drift.gd" id="drift"]
+[ext_resource type="Material" path="res://places/kit-polar/materials/white_steel.tres" id="steel"]
+[ext_resource type="Material" path="res://places/kit-polar/materials/grey_felt.tres" id="felt"]
+[ext_resource type="Material" path="res://assets/library/textures/plywood/plywood.tres" id="plywood"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_wind_light.ogg" id="wind_light"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_hail_on_glass.ogg" id="hail"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_blizzard_howl.ogg" id="howl"]
+[ext_resource type="Script" path="res://places/kit-polar/props/far_ridge.gd" id="ridge"]
+[ext_resource type="Material" path="res://assets/shared/materials/glass_clear.tres" id="glass"]
+
+[sub_resource type="StandardMaterial3D" id="ridge_mat"]
+albedo_color = Color(0.12, 0.125, 0.135, 1)
+roughness = 0.95
+
+[node name="KitPolar" type="Node3D"]
+script = ExtResource("place")
+title = "Kit: polar exterior"
+blurb = "Testbed for Weather, Snowfield, SnowDrift and Indoors."
+
+[node name="Weather" type="Node3D" parent="."]
+script = ExtResource("weather")
+state = "blizzard"
+sound_clear = ExtResource("wind_light")
+sound_overcast_hail = ExtResource("hail")
+sound_blizzard = ExtResource("howl")
+sound_night = ExtResource("wind_light")
+
+[node name="Snowfield" type="Node3D" parent="."]
+script = ExtResource("snowfield")
+size = 120.0
+flat_areas = Array[Rect2]([Rect2(-6.5, -5, 13, 10), Rect2(-20, -8, 8, 8)])
+holes = Array[Rect2]([Rect2(12, -14, 3, 6)])
+dunes = 0.8
+sastrugi = 0.12
+hollows = 1.0
+
+[node name="Hut" type="Node3D" parent="."]
+script = ExtResource("room")
+size = Vector3(8, 3, 5)
+thickness = 0.25
+openings = [{"wall": "s", "at": -1.5, "w": 0.9, "h": 2.1}, {"wall": "s", "at": 1.9, "w": 1.3, "h": 1.0, "sill": 1.05}]
+floor_material = ExtResource("plywood")
+wall_material = ExtResource("steel")
+ceiling_material = ExtResource("steel")
+trim_material = ExtResource("felt")
+footstep = "wood"
+
+[node name="HutIndoors" type="Node3D" parent="Hut"]
+script = ExtResource("indoors")
+size = Vector3(8, 3, 5)
+daylight = 0.5
+
+[node name="Door" type="CSGBox3D" parent="Hut"]
+position = Vector3(-1.5, 1.05, 2.6)
+size = Vector3(0.88, 2.08, 0.06)
+material = ExtResource("steel")
+use_collision = true
+
+[node name="Handle" type="CSGBox3D" parent="Hut/Door"]
+position = Vector3(0.32, -0.05, 0.05)
+size = Vector3(0.03, 0.35, 0.04)
+material = ExtResource("felt")
+
+[node name="Table" type="CSGBox3D" parent="Hut"]
+position = Vector3(1.9, 0.72, 2.05)
+size = Vector3(1.4, 0.06, 0.6)
+material = ExtResource("plywood")
+use_collision = true
+
+[node name="Shelf" type="CSGBox3D" parent="Hut"]
+position = Vector3(3.6, 1.0, 0.5)
+size = Vector3(0.35, 2.0, 2.4)
+material = ExtResource("plywood")
+
+[node name="Lamp" type="Node3D" parent="Hut"]
+position = Vector3(2.35, 1.12, 2.1)
+script = ExtResource("fixture")
+kind = "lamp"
+color = Color(1, 0.8, 0.55, 1)
+energy = 1.2
+light_range = 6.0
+
+[node name="Ceiling" type="Node3D" parent="Hut"]
+position = Vector3(-1.5, 3.0, 0)
+script = ExtResource("fixture")
+color = Color(0.95, 0.97, 1, 1)
+energy = 0.6
+shadows = false
+
+[node name="DoorLampShade" type="CSGCylinder3D" parent="Hut"]
+position = Vector3(-1.5, 2.52, 2.97)
+radius = 0.2
+height = 0.08
+material = ExtResource("steel")
+
+[node name="DoorLamp" type="Node3D" parent="Hut"]
+position = Vector3(-1.5, 2.45, 2.95)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(1, 0.93, 0.82, 1)
+energy = 1.6
+light_range = 8.0
+cord = 0.06
+
+[node name="RoofSnow" type="Node3D" parent="Hut"]
+position = Vector3(0, 3.24, 0)
+script = ExtResource("drift")
+kind = "mound"
+length = 8.6
+reach = 2.85
+height = 0.35
+sink = 0.0
+roughness = 0.04
+follow_ground = false
+collision = false
+
+[node name="DriftSouthL" type="Node3D" parent="Hut"]
+position = Vector3(-2.95, 0, 2.75)
+script = ExtResource("drift")
+length = 2.6
+reach = 4.0
+height = 1.5
+taper = 1.4
+seed = 2
+
+[node name="DriftSouthR" type="Node3D" parent="Hut"]
+position = Vector3(1.85, 0, 2.75)
+script = ExtResource("drift")
+length = 4.8
+reach = 4.0
+height = 0.9
+taper = 1.6
+seed = 3
+
+[node name="DriftEast" type="Node3D" parent="Hut"]
+position = Vector3(4.25, 0, 0)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("drift")
+length = 5.4
+reach = 5.5
+height = 2.0
+taper = 2.0
+seed = 4
+
+[node name="DriftWest" type="Node3D" parent="Hut"]
+position = Vector3(-4.25, 0, 0)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("drift")
+length = 5.4
+reach = 4.5
+height = 1.6
+taper = 2.0
+seed = 5
+
+[node name="DriftNorth" type="Node3D" parent="Hut"]
+position = Vector3(0, 0, -2.75)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("drift")
+length = 8.4
+reach = 7.0
+height = 2.6
+taper = 2.5
+seed = 6
+
+[node name="Dune1" type="Node3D" parent="."]
+position = Vector3(-7, 0, 12)
+rotation_degrees = Vector3(0, 20, 0)
+script = ExtResource("drift")
+kind = "dune"
+length = 14.0
+reach = 6.0
+height = 1.6
+taper = 5.0
+seed = 7
+
+[node name="Mound1" type="Node3D" parent="."]
+position = Vector3(9, 0, 14)
+script = ExtResource("drift")
+kind = "mound"
+length = 9.0
+reach = 4.0
+height = 0.8
+seed = 8
+
+[node name="FarRidge" type="Node3D" parent="."]
+script = ExtResource("ridge")
+position = Vector3(0, -2, -650)
+polygon = PackedVector2Array(-700.0, -5.0, -664.4, 27.8, -621.6, 18.9, -593.6, 16.4, -527.3, 13.7, -467.8, 6.2, -418.7, 11.4, -385.9, 11.1, -351.3, 23.6, -289.0, 15.8, -227.9, 4.0, -189.0, 4.0, -131.1, 5.9, -66.5, 7.1, -14.2, 27.9, 33.6, 27.4, 79.9, 27.1, 146.9, 33.0, 196.6, 20.5, 262.5, 26.3, 327.2, 38.7, 375.1, 37.1, 427.0, 36.6, 459.3, 30.3, 520.8, 12.6, 547.9, 15.0, 585.6, 6.6, 631.8, 4.0, 700.0, 4.0, 700.0, -5.0)
+depth = 60.0
+material = SubResource("ridge_mat")
+
+[node name="GlassRoom" type="Node3D" parent="."]
+position = Vector3(-16.0, 0, -4.0)
+
+[node name="Floor" type="CSGBox3D" parent="GlassRoom"]
+position = Vector3(0, -0.1, 0)
+size = Vector3(6.3, 0.2, 5.3)
+material = ExtResource("plywood")
+use_collision = true
+
+[node name="Roof" type="CSGBox3D" parent="GlassRoom"]
+position = Vector3(0, 3.21, 0)
+size = Vector3(6.0, 0.02, 5.0)
+material = ExtResource("glass")
+use_collision = true
+
+[node name="RoofBeam" type="CSGBox3D" parent="GlassRoom"]
+position = Vector3(0, 3.14, 0)
+size = Vector3(6.0, 0.12, 0.12)
+material = ExtResource("steel")
+
+[node name="GlassN" type="CSGBox3D" parent="GlassRoom"]
+position = Vector3(0, 1.6, -2.5)
+size = Vector3(6.0, 3.2, 0.02)
+material = ExtResource("glass")
+use_collision = true
+
+[node name="GlassS" type="CSGBox3D" parent="GlassRoom"]
+position = Vector3(0, 1.6, 2.5)
+size = Vector3(6.0, 3.2, 0.02)
+material = ExtResource("glass")
+use_collision = true
+
+[node name="GlassE" type="CSGBox3D" parent="GlassRoom"]
+position = Vector3(3.0, 1.6, 0)
+size = Vector3(0.02, 3.2, 5.0)
+material = ExtResource("glass")
+use_collision = true
+
+[node name="GlassW" type="CSGBox3D" parent="GlassRoom"]
+position = Vector3(-3.0, 1.6, 0)
+size = Vector3(0.02, 3.2, 5.0)
+material = ExtResource("glass")
+use_collision = true
+
+[node name="Mullion1" type="CSGBox3D" parent="GlassRoom"]
+position = Vector3(-3.0, 1.6, -2.5)
+size = Vector3(0.08, 3.2, 0.08)
+material = ExtResource("steel")
+
+[node name="Mullion2" type="CSGBox3D" parent="GlassRoom"]
+position = Vector3(-3.0, 1.6, 2.5)
+size = Vector3(0.08, 3.2, 0.08)
+material = ExtResource("steel")
+
+[node name="Mullion3" type="CSGBox3D" parent="GlassRoom"]
+position = Vector3(0, 1.6, -2.5)
+size = Vector3(0.08, 3.2, 0.08)
+material = ExtResource("steel")
+
+[node name="Mullion4" type="CSGBox3D" parent="GlassRoom"]
+position = Vector3(0, 1.6, 2.5)
+size = Vector3(0.08, 3.2, 0.08)
+material = ExtResource("steel")
+
+[node name="Mullion5" type="CSGBox3D" parent="GlassRoom"]
+position = Vector3(3.0, 1.6, -2.5)
+size = Vector3(0.08, 3.2, 0.08)
+material = ExtResource("steel")
+
+[node name="Mullion6" type="CSGBox3D" parent="GlassRoom"]
+position = Vector3(3.0, 1.6, 2.5)
+size = Vector3(0.08, 3.2, 0.08)
+material = ExtResource("steel")
+
+[node name="GlassIndoors" type="Node3D" parent="GlassRoom"]
+script = ExtResource("indoors")
+size = Vector3(5.9, 3.2, 4.9)
+daylight = 1.0
+
+[node name="ShotGlass" type="Marker3D" parent="."]
+position = Vector3(-17.5, 1.62, -5.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 1.2, 2)
+note = "inside the glass room, out through the glass toward the hut"
+
+[node name="ShotGlassUp" type="Marker3D" parent="."]
+position = Vector3(-16, 1.62, -4)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-13, 4.5, -1)
+note = "inside the glass room, up through the glass roof (no snow may fall inside)"
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(-1, 1.2, 30)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(-1, 0, 0)
+
+[node name="ShotArrival" type="Marker3D" parent="."]
+position = Vector3(-1.5, 1.62, 26)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0.5, 1.0, 0)
+note = "arrival: compare with concept r2-arrival-1"
+
+[node name="ShotDoor" type="Marker3D" parent="."]
+position = Vector3(-8.5, 1.62, 9.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-0.5, 1.4, 3)
+note = "near the door along the wall: compare r2-arrival-2"
+
+[node name="ShotInside" type="Marker3D" parent="."]
+position = Vector3(1.2, 1.45, -1.2)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(2.6, 1.2, 8)
+note = "from inside, past the lamp, out of the window"
+
+[node name="ShotHole" type="Marker3D" parent="."]
+position = Vector3(11, 2.4, -2)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(13.5, -1.0, -11)
+note = "Snowfield hole test (testbed only)"
+
+[node name="ShotWide" type="Marker3D" parent="."]
+position = Vector3(24, 3.2, 22)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 1.0, 0)
+note = "wide: hut, drifts and the snowfield dissolving into the sky"
+
+[node name="WpDoor" type="Marker3D" parent="."]
+position = Vector3(-1.5, 0, 4.0)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="WpDriftTop" type="Marker3D" parent="."]
+position = Vector3(5.2, 1.2, 0.3)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="WpBehind" type="Marker3D" parent="."]
+position = Vector3(0, 0, -12)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="WpDune" type="Marker3D" parent="."]
+position = Vector3(-7, 1.77, 12)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="FogTestBox" type="Node3D" parent="."]
+position = Vector3(35, 0, -20)
+script = ExtResource("indoors")
+size = Vector3(6, 4, 6)
+reflections = false
+
+[node name="FogTestPostBehind" type="CSGBox3D" parent="."]
+position = Vector3(35, 2, -45)
+size = Vector3(1.2, 6, 1.2)
+material = ExtResource("felt")
+
+[node name="FogTestPostBeside" type="CSGBox3D" parent="."]
+position = Vector3(43, 2, -45)
+size = Vector3(1.2, 6, 1.2)
+material = ExtResource("felt")
+
+[node name="FogTestFrameIn" type="CSGBox3D" parent="."]
+position = Vector3(35, 2, -22.6)
+size = Vector3(0.3, 4, 0.3)
+material = ExtResource("felt")
+
+[node name="FogTestFrameOut" type="CSGBox3D" parent="."]
+position = Vector3(43, 2, -22.6)
+size = Vector3(0.3, 4, 0.3)
+material = ExtResource("felt")

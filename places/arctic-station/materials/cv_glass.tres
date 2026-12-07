@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Cavern room: the long window onto the ice. Dark-tinted glass: the dimly lit chamber shows through,
+; subdued, with the room's lamps faintly reflected on top.
+[resource]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.02, 0.025, 0.03, 0.26)
+metallic_specular = 0.6
+roughness = 0.04

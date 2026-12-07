@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3]
+
+; Commons exterior: the arrival wing's insulated sandwich panels (arr_clad_*: 2.4 m tile, joint every 1.2 m),
+; so the commons facade matches the boot room. World triplanar.
+[ext_resource type="Texture2D" path="res://places/arctic-station/materials/arr_clad_albedo.png" id="albedo"]
+[ext_resource type="Texture2D" path="res://places/arctic-station/materials/arr_clad_normal.png" id="normal"]
+
+[resource]
+texture_filter = 5
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_triplanar_sharpness = 8.0
+uv1_scale = Vector3(0.4167, 0.4167, 0.4167)
+albedo_texture = ExtResource("albedo")
+roughness = 0.6
+normal_enabled = true
+normal_texture = ExtResource("normal")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/shelf_run.gd" id="shelf"]
+
+[node name="BookshelfBay" type="Node3D"]
+script = ExtResource("shelf")
+length = 0.95

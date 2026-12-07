@@ -1,0 +1,210 @@
+; Dev place for the library_centre wing. The wing sits at this scene's origin, so this frame = wing
+; frame = master - (79.5, 0, 0). Stand-ins (NOT part of the wing): the main vault configured as master
+; plan §2.3 with the CENTRE_V2 crossing (width 12; no shelves), short gallery decks at the four platform corners with their inner-edge posts,
+; an Indoors for the vault, and a lit commons box beyond the west end door.
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/glass_vault.gd" id="vault"]
+[ext_resource type="Script" path="res://core/kit/walkway.gd" id="walkway"]
+[ext_resource type="Script" path="res://core/kit/weather.gd" id="weather"]
+[ext_resource type="Script" path="res://core/kit/snowfield.gd" id="snowfield"]
+[ext_resource type="Script" path="res://core/kit/indoors.gd" id="indoors"]
+[ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://places/arctic-station/wings/lib_storm_light.gd" id="stormlight"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/lib_floor.tres" id="libfloor"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/lib_oak.tres" id="liboak"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/library_centre.tscn" id="wing"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/lib_glass.tres" id="glass"]
+[ext_resource type="Material" path="res://assets/shared/materials/white_steel.tres" id="steel"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/lib_snow.tres" id="snowdrift"]
+[ext_resource type="Material" path="res://assets/shared/materials/birch_tread.tres" id="tread"]
+[ext_resource type="Material" path="res://assets/library/textures/Plastic013A/Plastic013A.tres" id="lino"]
+[ext_resource type="Material" path="res://assets/library/textures/PaintedPlaster017/PaintedPlaster017.tres" id="plaster"]
+[ext_resource type="Material" path="res://assets/library/textures/OfficeCeiling001/OfficeCeiling001.tres" id="ceiling"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/lc_oak_floor.tres" id="oakfloor"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_wind_light.ogg" id="wind_light"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_hail_on_glass.ogg" id="hail"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_blizzard_howl.ogg" id="howl"]
+
+[node name="AsLibraryCentre" type="Node3D"]
+script = ExtResource("place")
+title = "Arctic Station: Library Centre"
+blurb = "Dev place for the library_centre wing, with a stand-in main vault."
+
+[node name="Weather" type="Node3D" parent="."]
+script = ExtResource("weather")
+state = "blizzard"
+sound_clear = ExtResource("wind_light")
+sound_overcast_hail = ExtResource("hail")
+sound_blizzard = ExtResource("howl")
+sound_night = ExtResource("wind_light")
+
+[node name="Snowfield" type="Node3D" parent="."]
+script = ExtResource("snowfield")
+size = 170.0
+flat_areas = Array[Rect2]([Rect2(-80, -7, 160, 14), Rect2(-10, -19, 20, 35)])
+holes = Array[Rect2]([Rect2(-6.2, -15.2, 12.4, 27.4)])
+
+[node name="StandInVault" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("vault")
+length = 144.0
+width = 6.8
+wall_height = 5.4
+rise = 2.7
+transoms = PackedFloat32Array(3.3)
+crossings = [{"at": 0.0, "side": "ew", "width": 12.0, "wall_height": 5.4, "rise": 2.7, "groin": true}]
+rib_spacing = 1.5
+column_every = 3
+end_n = "solid"
+end_s = "open"
+end_doors = [{"end": "n", "at": 0.0, "w": 1.8, "h": 2.4}]
+end_thickness = 0.2
+glass_material = ExtResource("glass")
+frame_material = ExtResource("steel")
+has_floor = false
+end_wall_material = ExtResource("steel")
+snow_height = 3.0
+snow_relief = 0.1
+snow_material = ExtResource("snowdrift")
+chunk_length = 24.0
+
+[node name="StandInVaultIndoorsW" type="Node3D" parent="."]
+position = Vector3(-38.9, 0, 0)
+script = ExtResource("indoors")
+size = Vector3(65.8, 8.4, 7.4)
+daylight = 0.45
+storm_cast = 0.25
+base_ambient = Color(0.78, 0.7, 0.6, 1)
+base_ambient_energy = 0.1
+
+[node name="StandInVaultIndoorsE" type="Node3D" parent="."]
+position = Vector3(38.9, 0, 0)
+script = ExtResource("indoors")
+size = Vector3(65.8, 8.4, 7.4)
+daylight = 0.45
+storm_cast = 0.25
+base_ambient = Color(0.78, 0.7, 0.6, 1)
+base_ambient_energy = 0.1
+
+[node name="StandInFloorW" type="CSGBox3D" parent="."]
+position = Vector3(-39, -0.1, 0)
+size = Vector3(66, 0.2, 6.8)
+material = ExtResource("libfloor")
+use_collision = true
+metadata/footstep = "wood"
+
+[node name="StandInFloorE" type="CSGBox3D" parent="."]
+position = Vector3(39, -0.1, 0)
+size = Vector3(66, 0.2, 6.8)
+material = ExtResource("libfloor")
+use_collision = true
+metadata/footstep = "wood"
+
+[node name="GalleryNW" type="Node3D" parent="."]
+position = Vector3(-6, 3.4, -2.525)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("walkway")
+length = 20.0
+width = 1.75
+deck_material = ExtResource("tread")
+steel_material = ExtResource("steel")
+rail_right = false
+brackets = "r"
+balusters = true
+
+[node name="GallerySW" type="Node3D" parent="."]
+position = Vector3(-6, 3.4, 2.525)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("walkway")
+length = 20.0
+width = 1.75
+deck_material = ExtResource("tread")
+steel_material = ExtResource("steel")
+rail_left = false
+brackets = "l"
+balusters = true
+
+[node name="GalleryNE" type="Node3D" parent="."]
+position = Vector3(6, 3.4, -2.525)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("walkway")
+length = 20.0
+width = 1.75
+deck_material = ExtResource("tread")
+steel_material = ExtResource("steel")
+rail_left = false
+brackets = "l"
+balusters = true
+
+[node name="GallerySE" type="Node3D" parent="."]
+position = Vector3(6, 3.4, 2.525)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("walkway")
+length = 20.0
+width = 1.75
+deck_material = ExtResource("tread")
+steel_material = ExtResource("steel")
+rail_right = false
+brackets = "r"
+balusters = true
+
+[node name="StandInCommons" type="Node3D" parent="."]
+position = Vector3(-79.5, 0, 0)
+script = ExtResource("room")
+size = Vector3(14, 3.2, 10)
+thickness = 0.3
+skip_walls = "e"
+floor_material = ExtResource("oakfloor")
+wall_material = ExtResource("plaster")
+ceiling_material = ExtResource("ceiling")
+
+[node name="CommonsLight" type="Node3D" parent="."]
+position = Vector3(-76, 3.2, 0)
+script = ExtResource("fixture")
+kind = "dome"
+color = Color(1, 0.93, 0.84, 1)
+energy = 2.0
+light_range = 8.0
+shadows = false
+
+[node name="LibraryCentre" parent="." instance=ExtResource("wing")]
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(-20, 0, 0)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(0, 0, 0)
+
+[node name="StormLight" type="Node" parent="."]
+script = ExtResource("stormlight")
+snow_material = ExtResource("snowdrift")
+glass_material = ExtResource("glass")
+
+[node name="CasesNW" type="CSGBox3D" parent="."]
+position = Vector3(-16, 1.6, -1.92)
+size = Vector3(20, 3.2, 0.5)
+material = ExtResource("liboak")
+use_collision = true
+
+[node name="CasesSW" type="CSGBox3D" parent="."]
+position = Vector3(-16, 1.6, 1.92)
+size = Vector3(20, 3.2, 0.5)
+material = ExtResource("liboak")
+use_collision = true
+
+[node name="CasesNE" type="CSGBox3D" parent="."]
+position = Vector3(16, 1.6, -1.92)
+size = Vector3(20, 3.2, 0.5)
+material = ExtResource("liboak")
+use_collision = true
+
+[node name="CasesSE" type="CSGBox3D" parent="."]
+position = Vector3(16, 1.6, 1.92)
+size = Vector3(20, 3.2, 0.5)
+material = ExtResource("liboak")
+use_collision = true

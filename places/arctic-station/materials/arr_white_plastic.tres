@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3]
+; Arrival: white UV-stable plastic (radiation shields, radome, logger case, vane fin, paper).
+[resource]
+albedo_color = Color(0.88, 0.89, 0.88, 1)
+roughness = 0.45

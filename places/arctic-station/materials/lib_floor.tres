@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+
+; Library boards: dark oiled oak running the length of the hall (gallery decks, the border under the
+; shelves). Albedo = Poly Haven oak_wood_planks (CC0) darkened, warm (lib_floor_diff.jpg, own mipmapped copy).
+; Albedo only (no normal: library normals have no mipmaps and shimmer at length).
+[ext_resource type="Texture2D" path="res://places/arctic-station/materials/lib_floor_diff.jpg" id="albedo"]
+
+[resource]
+texture_filter = 5
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_triplanar_sharpness = 4.0
+uv1_scale = Vector3(0.8333333, 0.8333333, 0.8333333)
+albedo_texture = ExtResource("albedo")
+roughness = 0.42

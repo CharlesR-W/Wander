@@ -1,0 +1,160 @@
+[gd_scene format=3]
+
+; Dev place for the far-room wing, in MASTER coordinates, rail v2: the wing stands on open snow at
+; (0, 0.8824, -262) (docs/arctic-prep/RAIL_V2.md). Around it, light stand-ins for what it sees: the
+; blizzard (Weather), the guideway's last 30 m, the docked rail car, and the base 180-300 m south
+; (observatory dome r 14 at (8.6, -77.8), commons, library, tower) with cool outline lights.
+; The v1 cliff version of this place is kept as place_v1_cliff.tscn.txt. For the look-back with the
+; real wings use places/as-far-room-v2/.
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/weather.gd" id="weather"]
+[ext_resource type="Script" path="res://core/kit/snowfield.gd" id="snowfield"]
+[ext_resource type="Material" path="res://assets/shared/materials/snow.tres" id="snow"]
+[ext_resource type="Material" path="res://assets/shared/materials/white_steel.tres" id="steel"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_wind_light.ogg" id="wind_light"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_hail_on_glass.ogg" id="hail"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_blizzard_howl.ogg" id="howl"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/far_room.tscn" id="wing"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/rail_car.tscn" id="car"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/props/fr_beacon.tscn" id="beacon"]
+[ext_resource type="Script" path="res://places/as-far-room/dev_car_at_b.gd" id="devcar"]
+
+[sub_resource type="StandardMaterial3D" id="standin"]
+albedo_color = Color(0.74, 0.75, 0.77, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="sphere_glass"]
+albedo_color = Color(0.62, 0.64, 0.66, 1)
+roughness = 0.25
+
+[node name="AsFarRoom" type="Node3D"]
+script = ExtResource("place")
+title = "Arctic Station: Far Room (dev)"
+metadata/nav_partition = 2
+
+[node name="Weather" type="Node3D" parent="."]
+script = ExtResource("weather")
+state = "blizzard"
+sound_clear = ExtResource("wind_light")
+sound_overcast_hail = ExtResource("hail")
+sound_blizzard = ExtResource("howl")
+sound_night = ExtResource("wind_light")
+
+[node name="Snowfield" type="Node3D" parent="."]
+position = Vector3(40, 0, -140)
+script = ExtResource("snowfield")
+size = 340.0
+cell = 2.0
+flat_areas = Array[Rect2]([Rect2(-48, -133, 16, 18), Rect2(-48, 134, 16, 12)])
+material = ExtResource("snow")
+
+[node name="Guideway" type="CSGCombiner3D" parent="."]
+
+[node name="GirderW" type="CSGBox3D" parent="Guideway"]
+position = Vector3(-0.88, -0.96, -245)
+size = Vector3(0.4, 2.5, 30)
+material = ExtResource("steel")
+
+[node name="GirderE" type="CSGBox3D" parent="Guideway"]
+position = Vector3(0.88, -0.96, -245)
+size = Vector3(0.4, 2.5, 30)
+material = ExtResource("steel")
+
+[node name="RailW" type="CSGBox3D" parent="Guideway"]
+position = Vector3(-0.88, 0.3624, -245)
+size = Vector3(0.08, 0.15, 30)
+material = ExtResource("steel")
+
+[node name="RailE" type="CSGBox3D" parent="Guideway"]
+position = Vector3(0.88, 0.3624, -245)
+size = Vector3(0.08, 0.15, 30)
+material = ExtResource("steel")
+
+[node name="FarRoom" parent="." instance=ExtResource("wing")]
+position = Vector3(0, 0.8824, -262)
+
+[node name="DockStub" parent="FarRoom"]
+position = Vector3(0, -200, 0)
+
+[node name="RailCar" parent="." instance=ExtResource("car")]
+position = Vector3(0, 0.8824, -260.195)
+script = ExtResource("devcar")
+travel = Vector3(0, 0, 170)
+duration = 130.0
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(0, 0.8824, -260.4)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(0, 2.38, -268)
+
+[node name="FromDome" type="Marker3D" parent="."]
+position = Vector3(6, 3.5, -92)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 2, -262)
+note = "from the dome's north glass: the far room at the end of the line"
+
+[node name="FromNearSE" type="Marker3D" parent="."]
+position = Vector3(14, 1.7, -245)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 2, -265)
+note = "exterior from the south-east, 20 m out"
+
+[node name="FromNW" type="Marker3D" parent="."]
+position = Vector3(-16, 3.5, -282)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 1, -264)
+note = "exterior from the north-west: the drift"
+
+[node name="BaseStandIn" type="CSGCombiner3D" parent="."]
+
+[node name="ObsSphere" type="CSGSphere3D" parent="BaseStandIn"]
+position = Vector3(8.6, 0, -77.8)
+radius = 14.0
+radial_segments = 32
+rings = 16
+material = SubResource("sphere_glass")
+
+[node name="Commons" type="CSGBox3D" parent="BaseStandIn"]
+position = Vector3(0, 2.1, 0)
+size = Vector3(14.6, 4.2, 10.6)
+material = SubResource("standin")
+
+[node name="Library" type="CSGBox3D" parent="BaseStandIn"]
+position = Vector3(79.5, 3.6, 0)
+size = Vector3(144, 7.2, 9.0)
+material = SubResource("standin")
+
+[node name="Tower" type="CSGBox3D" parent="BaseStandIn"]
+position = Vector3(154.6, 9.0, 0)
+size = Vector3(5.5, 18, 5.5)
+material = SubResource("standin")
+
+[node name="OutlineLights" type="Node3D" parent="."]
+
+[node name="ObsCrown" parent="OutlineLights" instance=ExtResource("beacon")]
+position = Vector3(8.6, 14.2, -77.8)
+
+[node name="ObsEast" parent="OutlineLights" instance=ExtResource("beacon")]
+position = Vector3(22.7, 0.6, -77.8)
+
+[node name="ObsWest" parent="OutlineLights" instance=ExtResource("beacon")]
+position = Vector3(-5.5, 0.6, -77.8)
+
+[node name="CommonsNW" parent="OutlineLights" instance=ExtResource("beacon")]
+position = Vector3(-7.4, 4.35, -5.4)
+
+[node name="CommonsNE" parent="OutlineLights" instance=ExtResource("beacon")]
+position = Vector3(7.4, 4.35, -5.4)
+
+[node name="TowerTop" parent="OutlineLights" instance=ExtResource("beacon")]
+position = Vector3(154.6, 18.15, 0)

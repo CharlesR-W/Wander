@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Far room v3: light grey polycarbonate (bulkhead base, junction box, switch back box).
+[resource]
+albedo_color = Color(0.58, 0.59, 0.6, 1)
+roughness = 0.5
+metallic = 0.0

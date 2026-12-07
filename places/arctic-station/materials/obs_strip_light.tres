@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Observatory: the cool LED strip under the glass floor's inner curb (unshaded, so it reads as the light source).
+
+[resource]
+resource_name = "obs_strip_light"
+shading_mode = 0
+albedo_color = Color(0.86, 0.93, 1, 1)

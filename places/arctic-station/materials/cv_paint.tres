@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/PaintedPlaster017/PaintedPlaster017_2K-JPG_Color.jpg" id="albedo"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/PaintedPlaster017/PaintedPlaster017_2K-JPG_NormalGL.jpg" id="normal"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/PaintedPlaster017/PaintedPlaster017_2K-JPG_Roughness.jpg" id="rough"]
+
+; Cavern wing: L-2 hallway upper wall, cool off-white emulsion on block (ambientCG PaintedPlaster017).
+[resource]
+texture_filter = 5
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_triplanar_sharpness = 4.0
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+albedo_color = Color(0.8, 0.82, 0.82, 1)
+albedo_texture = ExtResource("albedo")
+normal_enabled = true
+normal_texture = ExtResource("normal")
+normal_scale = 0.5
+roughness_texture = ExtResource("rough")
+roughness_texture_channel = 0

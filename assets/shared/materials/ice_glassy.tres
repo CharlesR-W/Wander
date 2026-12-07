@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shared/materials/ice.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/shared/materials/ice_cracks.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Ice004/Ice004_2K-JPG_Color.jpg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/shared/materials/ice_scallops.png" id="6"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/scallop_tex = ExtResource("6")
+shader_parameter/crack_tex = ExtResource("4")
+shader_parameter/core_tex = ExtResource("5")
+shader_parameter/frost = 0.4
+shader_parameter/frost_up = 0.5
+shader_parameter/lens_amount = 0.3
+shader_parameter/thickness = 0.45
+shader_parameter/crack_amount = 0.4
+shader_parameter/normal_strength = 0.12

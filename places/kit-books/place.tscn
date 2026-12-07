@@ -1,0 +1,401 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://core/kit/shelf_run.gd" id="shelf"]
+[ext_resource type="Environment" path="res://places/kit-books/look.tres" id="look"]
+[ext_resource type="Material" path="res://assets/shared/materials/white_steel.tres" id="steel"]
+[ext_resource type="Material" path="res://assets/shared/materials/birch_ply.tres" id="birch"]
+[ext_resource type="Material" path="res://assets/library/textures/PaintedPlaster017/PaintedPlaster017.tres" id="plaster"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/book_open.tscn" id="bopen"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/book_closed.tscn" id="bclosed"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/book_face_down.tscn" id="bdown"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/book_stack.tscn" id="bstack"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/bookshelf_bay.tscn" id="bay"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/bookshelf_bay_white.tscn" id="baywhite"]
+
+[sub_resource type="StandardMaterial3D" id="lino"]
+albedo_color = Color(0.66, 0.67, 0.66, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="white"]
+albedo_color = Color(0.88, 0.88, 0.87, 1)
+roughness = 0.85
+
+[node name="KitBooks" type="Node3D"]
+script = ExtResource("place")
+title = "Kit Books"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("look")
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(0, 0, 37)
+script = ExtResource("marker")
+kind = "spawn"
+
+[node name="Hall" type="Node3D" parent="."]
+script = ExtResource("room")
+size = Vector3(3.7, 5.6, 76)
+floor_material = SubResource("lino")
+wall_material = ExtResource("plaster")
+ceiling_material = SubResource("white")
+footstep = "tile"
+
+[node name="ShelvesWestLow" type="Node3D" parent="."]
+position = Vector3(-1.53, 0, 38)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("shelf")
+length = 76.0
+seed = 11
+
+[node name="ShelvesEastLow" type="Node3D" parent="."]
+position = Vector3(1.53, 0, -38)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("shelf")
+length = 76.0
+seed = 12
+
+[node name="ShelvesWestUp" type="Node3D" parent="."]
+position = Vector3(-1.53, 2.7, 38)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("shelf")
+length = 76.0
+seed = 13
+
+[node name="ShelvesEastUp" type="Node3D" parent="."]
+position = Vector3(1.53, 2.7, -38)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("shelf")
+length = 76.0
+seed = 14
+
+[node name="GalleryWest" type="CSGBox3D" parent="."]
+position = Vector3(-1.2, 2.625, 0)
+size = Vector3(1.3, 0.15, 76)
+use_collision = true
+material = ExtResource("birch")
+
+[node name="RailWest" type="CSGBox3D" parent="."]
+position = Vector3(-0.57, 3.7, 0)
+size = Vector3(0.04, 0.04, 76)
+material = ExtResource("steel")
+
+[node name="KickWest" type="CSGBox3D" parent="."]
+position = Vector3(-0.56, 2.72, 0)
+size = Vector3(0.012, 0.2, 76)
+material = ExtResource("steel")
+
+[node name="GalleryEast" type="CSGBox3D" parent="."]
+position = Vector3(1.2, 2.625, 0)
+size = Vector3(1.3, 0.15, 76)
+use_collision = true
+material = ExtResource("birch")
+
+[node name="RailEast" type="CSGBox3D" parent="."]
+position = Vector3(0.57, 3.7, 0)
+size = Vector3(0.04, 0.04, 76)
+material = ExtResource("steel")
+
+[node name="KickEast" type="CSGBox3D" parent="."]
+position = Vector3(0.56, 2.72, 0)
+size = Vector3(0.012, 0.2, 76)
+material = ExtResource("steel")
+
+[node name="Ceil1" type="Node3D" parent="."]
+position = Vector3(0, 5.58, -34)
+script = ExtResource("fixture")
+color = Color(1, 0.98, 0.95, 1)
+energy = 2.5
+light_range = 9.0
+shadows = false
+panel_size = Vector2(0.3, 2.4)
+
+[node name="Ceil2" type="Node3D" parent="."]
+position = Vector3(0, 5.58, -26)
+script = ExtResource("fixture")
+color = Color(1, 0.98, 0.95, 1)
+energy = 2.5
+light_range = 9.0
+shadows = false
+panel_size = Vector2(0.3, 2.4)
+
+[node name="Ceil3" type="Node3D" parent="."]
+position = Vector3(0, 5.58, -18)
+script = ExtResource("fixture")
+color = Color(1, 0.98, 0.95, 1)
+energy = 2.5
+light_range = 9.0
+shadows = false
+panel_size = Vector2(0.3, 2.4)
+
+[node name="Ceil4" type="Node3D" parent="."]
+position = Vector3(0, 5.58, -10)
+script = ExtResource("fixture")
+color = Color(1, 0.98, 0.95, 1)
+energy = 2.5
+light_range = 9.0
+shadows = false
+panel_size = Vector2(0.3, 2.4)
+
+[node name="Ceil5" type="Node3D" parent="."]
+position = Vector3(0, 5.58, -2)
+script = ExtResource("fixture")
+color = Color(1, 0.98, 0.95, 1)
+energy = 2.5
+light_range = 9.0
+shadows = false
+panel_size = Vector2(0.3, 2.4)
+
+[node name="Ceil6" type="Node3D" parent="."]
+position = Vector3(0, 5.58, 6)
+script = ExtResource("fixture")
+color = Color(1, 0.98, 0.95, 1)
+energy = 2.5
+light_range = 9.0
+shadows = false
+panel_size = Vector2(0.3, 2.4)
+
+[node name="Ceil7" type="Node3D" parent="."]
+position = Vector3(0, 5.58, 14)
+script = ExtResource("fixture")
+color = Color(1, 0.98, 0.95, 1)
+energy = 2.5
+light_range = 9.0
+shadows = false
+panel_size = Vector2(0.3, 2.4)
+
+[node name="Ceil8" type="Node3D" parent="."]
+position = Vector3(0, 5.58, 22)
+script = ExtResource("fixture")
+color = Color(1, 0.98, 0.95, 1)
+energy = 2.5
+light_range = 9.0
+shadows = false
+panel_size = Vector2(0.3, 2.4)
+
+[node name="Ceil9" type="Node3D" parent="."]
+position = Vector3(0, 5.58, 30)
+script = ExtResource("fixture")
+color = Color(1, 0.98, 0.95, 1)
+energy = 2.5
+light_range = 9.0
+shadows = false
+panel_size = Vector2(0.3, 2.4)
+
+[node name="Soffit1" type="Node3D" parent="."]
+position = Vector3(-0.95, 2.54, -36)
+script = ExtResource("fixture")
+color = Color(1, 0.98, 0.95, 1)
+energy = 1.4
+light_range = 5.5
+shadows = false
+panel_size = Vector2(0.15, 1.2)
+
+[node name="Soffit2" type="Node3D" parent="."]
+position = Vector3(0.95, 2.54, -30)
+script = ExtResource("fixture")
+color = Color(1, 0.98, 0.95, 1)
+energy = 1.4
+light_range = 5.5
+shadows = false
+panel_size = Vector2(0.15, 1.2)
+
+[node name="Soffit3" type="Node3D" parent="."]
+position = Vector3(-0.95, 2.54, -24)
+script = ExtResource("fixture")
+color = Color(1, 0.98, 0.95, 1)
+energy = 1.4
+light_range = 5.5
+shadows = false
+panel_size = Vector2(0.15, 1.2)
+
+[node name="Soffit4" type="Node3D" parent="."]
+position = Vector3(0.95, 2.54, -18)
+script = ExtResource("fixture")
+color = Color(1, 0.98, 0.95, 1)
+energy = 1.4
+light_range = 5.5
+shadows = false
+panel_size = Vector2(0.15, 1.2)
+
+[node name="Soffit5" type="Node3D" parent="."]
+position = Vector3(-0.95, 2.54, -12)
+script = ExtResource("fixture")
+color = Color(1, 0.98, 0.95, 1)
+energy = 1.4
+light_range = 5.5
+shadows = false
+panel_size = Vector2(0.15, 1.2)
+
+[node name="Soffit6" type="Node3D" parent="."]
+position = Vector3(0.95, 2.54, -6)
+script = ExtResource("fixture")
+color = Color(1, 0.98, 0.95, 1)
+energy = 1.4
+light_range = 5.5
+shadows = false
+panel_size = Vector2(0.15, 1.2)
+
+[node name="Soffit7" type="Node3D" parent="."]
+position = Vector3(-0.95, 2.54, 0)
+script = ExtResource("fixture")
+color = Color(1, 0.98, 0.95, 1)
+energy = 1.4
+light_range = 5.5
+shadows = false
+panel_size = Vector2(0.15, 1.2)
+
+[node name="Soffit8" type="Node3D" parent="."]
+position = Vector3(0.95, 2.54, 6)
+script = ExtResource("fixture")
+color = Color(1, 0.98, 0.95, 1)
+energy = 1.4
+light_range = 5.5
+shadows = false
+panel_size = Vector2(0.15, 1.2)
+
+[node name="Soffit9" type="Node3D" parent="."]
+position = Vector3(-0.95, 2.54, 12)
+script = ExtResource("fixture")
+color = Color(1, 0.98, 0.95, 1)
+energy = 1.4
+light_range = 5.5
+shadows = false
+panel_size = Vector2(0.15, 1.2)
+
+[node name="Soffit10" type="Node3D" parent="."]
+position = Vector3(0.95, 2.54, 18)
+script = ExtResource("fixture")
+color = Color(1, 0.98, 0.95, 1)
+energy = 1.4
+light_range = 5.5
+shadows = false
+panel_size = Vector2(0.15, 1.2)
+
+[node name="Soffit11" type="Node3D" parent="."]
+position = Vector3(-0.95, 2.54, 24)
+script = ExtResource("fixture")
+color = Color(1, 0.98, 0.95, 1)
+energy = 1.4
+light_range = 5.5
+shadows = false
+panel_size = Vector2(0.15, 1.2)
+
+[node name="Soffit12" type="Node3D" parent="."]
+position = Vector3(0.95, 2.54, 30)
+script = ExtResource("fixture")
+color = Color(1, 0.98, 0.95, 1)
+energy = 1.4
+light_range = 5.5
+shadows = true
+panel_size = Vector2(0.15, 1.2)
+
+[node name="Soffit13" type="Node3D" parent="."]
+position = Vector3(-0.95, 2.54, 36)
+script = ExtResource("fixture")
+color = Color(1, 0.98, 0.95, 1)
+energy = 1.4
+light_range = 5.5
+shadows = true
+panel_size = Vector2(0.15, 1.2)
+
+[node name="Table" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.71, 29)
+size = Vector3(0.9, 0.03, 0.6)
+use_collision = true
+material = ExtResource("birch")
+
+[node name="TableBase" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.35, 29)
+size = Vector3(0.06, 0.7, 0.06)
+material = ExtResource("steel")
+
+[node name="TableFoot" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.01, 29)
+size = Vector3(0.5, 0.02, 0.4)
+material = ExtResource("steel")
+
+[node name="BookOpen" parent="." instance=ExtResource("bopen")]
+position = Vector3(-0.1, 0.725, 29.08)
+rotation_degrees = Vector3(0, 6, 0)
+
+[node name="BookFaceDown" parent="." instance=ExtResource("bdown")]
+position = Vector3(0.3, 0.725, 28.95)
+rotation_degrees = Vector3(0, -70, 0)
+
+[node name="BookStack" parent="." instance=ExtResource("bstack")]
+position = Vector3(-0.32, 0.725, 28.86)
+rotation_degrees = Vector3(0, 80, 0)
+
+[node name="BookClosed" parent="." instance=ExtResource("bclosed")]
+position = Vector3(0.18, 0.725, 29.18)
+rotation_degrees = Vector3(0, -15, 0)
+
+[node name="EndBay" parent="." instance=ExtResource("bay")]
+position = Vector3(-0.95, 0, -37.68)
+
+[node name="EndBayWhite" parent="." instance=ExtResource("baywhite")]
+position = Vector3(0.0, 0, -37.68)
+seed = 5
+
+[node name="ShotEndBays" type="Marker3D" parent="."]
+position = Vector3(0.0, 1.62, -35.0)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 1.1, -38)
+note = "single bays: wood (default) and the white-steel variant"
+
+[node name="ShotTable" type="Marker3D" parent="."]
+position = Vector3(0.15, 1.35, 29.85)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 0.72, 29)
+note = "loose books on a small table"
+
+[node name="ShotAisle" type="Marker3D" parent="."]
+position = Vector3(0, 1.62, 36.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 1.5, -38)
+note = "down the 75 m lower aisle"
+
+[node name="ShotGallery" type="Marker3D" parent="."]
+position = Vector3(-1.0, 4.32, 36.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-0.6, 3.6, -38)
+note = "down the upper gallery"
+
+[node name="ShotBay" type="Marker3D" parent="."]
+position = Vector3(-0.7, 1.62, 22.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(1.53, 1.15, 20.6)
+note = "walking-distance oblique of a bay"
+
+[node name="ShotClose" type="Marker3D" parent="."]
+position = Vector3(0.93, 1.45, 18.2)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(1.6, 1.25, 17.8)
+note = "close-up at 0.6 m"
+
+[node name="ShotLookBack" type="Marker3D" parent="."]
+position = Vector3(0.3, 1.62, -20)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-1.2, 2.4, 0)
+note = "both levels, oblique, mid-library"
+
+[node name="WpMid" type="Marker3D" parent="."]
+position = Vector3(0, 0, 0)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="WpFar" type="Marker3D" parent="."]
+position = Vector3(0, 0, -36)
+script = ExtResource("marker")
+kind = "waypoint"

@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[sub_resource type="FogMaterial" id="fog"]
+density = 0.02
+albedo = Color(0.93, 0.96, 1, 1)
+emission = Color(0.02, 0.025, 0.035, 1)
+edge_fade = 0.15
+
+[node name="CavernHaze" type="FogVolume"]
+size = Vector3(40, 12, 30)
+material = SubResource("fog")

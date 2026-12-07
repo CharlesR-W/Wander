@@ -1,0 +1,2878 @@
+; Arrival wing (2026-12-06): the approach through the blizzard, the boot room, the guide rope, the
+; instrument hut, the outdoor bounds and the exterior faces the approach sees (cladding over the commons,
+; laundry and boot-room walls; the commons-roof weather mast). Wing origin = master (0, 0, 0), so
+; positions here are master coordinates. Generated once by a scratch helper, then edited by hand.
+; Global Weather, Snowfield and Spawn live in place.tscn (dev: places/as-arrival).
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/snow_drift.gd" id="drift"]
+[ext_resource type="Script" path="res://core/kit/indoors.gd" id="indoors"]
+[ext_resource type="Script" path="res://core/kit/ambient_zone.gd" id="tone"]
+[ext_resource type="Script" path="res://places/arctic-station/props/arr_storm_door.gd" id="door"]
+[ext_resource type="Script" path="res://places/arctic-station/props/arr_wind_zone.gd" id="wind"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/light_switch.tscn" id="switch"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/props/fr_beacon.tscn" id="beacon"]
+[ext_resource type="Shader" path="res://places/arctic-station/materials/arr_halo.gdshader" id="halo"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/cm_cladding.tres" id="cmclad"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/arr_hut_clad.tres" id="hutclad"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/arr_door.tres" id="leaf"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/arr_galv.tres" id="galv"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/arr_rope.tres" id="rope"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/arr_flag.tres" id="flag"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/arr_black.tres" id="black"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/arr_wet_mat.tres" id="wetmat"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/arr_slush.tres" id="slush"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/arr_wall.tres" id="wall"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/arr_frost.tres" id="frost"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/arr_bamboo.tres" id="bamboo"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/arr_fleece.tres" id="fleece"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/arr_wool.tres" id="wool"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/arr_frost_in.tres" id="frostin"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/arr_reflect.tres" id="reflect"]
+[ext_resource type="Texture2D" path="res://places/arctic-station/art/arr_signout_board.png" id="signout"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_screen_rattle.ogg" id="rattle"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/arr_white_plastic.tres" id="plastic"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/arr_shell_red.tres" id="shell"]
+[ext_resource type="Material" path="res://assets/shared/materials/birch_ply.tres" id="birch"]
+[ext_resource type="Material" path="res://assets/shared/materials/white_steel.tres" id="steel"]
+[ext_resource type="Material" path="res://assets/library/textures/Rubber001/Rubber001.tres" id="rubber"]
+[ext_resource type="Material" path="res://assets/shared/materials/glass_clear.tres" id="glass"]
+[ext_resource type="Material" path="res://assets/shared/materials/snow.tres" id="snowlit"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/arr_glass_warm.tres" id="glasswarm"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/arr_glass_lit.tres" id="glasslit"]
+[ext_resource type="Texture2D" path="res://places/arctic-station/materials/arr_prints_albedo.png" id="prints_a"]
+[ext_resource type="Texture2D" path="res://places/arctic-station/materials/arr_prints_normal.png" id="prints_n"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_blizzard_howl.ogg" id="howl"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_blizzard_field.ogg" id="field"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_wind_light.ogg" id="breeze"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_wind_muffled.ogg" id="muffled"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_hvac_soft.ogg" id="hvac"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/sfx/arctic_door_latch.ogg" id="latch"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/pc_fan.ogg" id="fan"]
+[ext_resource type="AudioStream" path="res://places/arctic-station/audio/fr_radiator_tick.ogg" id="tick"]
+[ext_resource type="PackedScene" path="res://assets/library/models/rubber_boots/rubber_boots.gltf" id="wellies"]
+[ext_resource type="PackedScene" path="res://assets/library/models/korean_fire_extinguisher_01/korean_fire_extinguisher_01.gltf" id="extinguisher"]
+
+[sub_resource type="CylinderMesh" id="post_mesh"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 1.6
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="pole_mesh"]
+top_radius = 0.014
+bottom_radius = 0.018
+height = 2.3
+radial_segments = 6
+rings = 1
+
+[sub_resource type="QuadMesh" id="flag_mesh"]
+size = Vector2(0.36, 0.24)
+center_offset = Vector3(0.18, 0, 0)
+
+[sub_resource type="CylinderMesh" id="eye_mesh"]
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.03
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxShape3D" id="leaf_shape"]
+size = Vector3(0.96, 2.06, 0.08)
+
+[sub_resource type="BoxMesh" id="leaf_mesh"]
+size = Vector3(0.96, 2.06, 0.08)
+
+[sub_resource type="BoxMesh" id="pane_mesh"]
+size = Vector3(1.16, 0.46, 0.012)
+
+[sub_resource type="QuadMesh" id="frost_quad"]
+size = Vector2(1.16, 0.46)
+
+[sub_resource type="SphereMesh" id="lens_mesh"]
+radius = 0.085
+height = 0.13
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="lens_mat"]
+shading_mode = 0
+albedo_color = Color(1, 0.8, 0.55, 1)
+emission_enabled = true
+emission = Color(1, 0.7, 0.4, 1)
+emission_energy_multiplier = 18.0
+
+[sub_resource type="ShaderMaterial" id="DoorHalo_mat"]
+shader = ExtResource("halo")
+shader_parameter/color = Color(1, 0.74, 0.46, 1)
+shader_parameter/energy = 0.9
+shader_parameter/quad_scale = 220.0
+
+[sub_resource type="QuadMesh" id="DoorHalo_mesh"]
+material = SubResource("DoorHalo_mat")
+size = Vector2(0.01, 0.01)
+
+[sub_resource type="ShaderMaterial" id="WindowHalo_mat"]
+shader = ExtResource("halo")
+shader_parameter/color = Color(1, 0.7, 0.42, 1)
+shader_parameter/energy = 0.45
+shader_parameter/quad_scale = 260.0
+
+[sub_resource type="QuadMesh" id="WindowHalo_mesh"]
+material = SubResource("WindowHalo_mat")
+size = Vector2(0.01, 0.01)
+
+[sub_resource type="QuadMesh" id="board_mesh"]
+size = Vector2(0.9, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="board_mat"]
+albedo_texture = ExtResource("signout")
+roughness = 0.85
+texture_filter = 5
+
+[sub_resource type="BoxShape3D" id="boot_box"]
+size = Vector3(4, 2.7, 4)
+
+[sub_resource type="BoxMesh" id="hutpane_mesh"]
+size = Vector3(0.58, 0.48, 0.01)
+
+[sub_resource type="BoxShape3D" id="hutstep_shape"]
+size = Vector3(1.0, 0.1, 0.75)
+
+[sub_resource type="BoxShape3D" id="hutleaf_shape"]
+size = Vector3(0.88, 1.97, 0.07)
+
+[sub_resource type="BoxMesh" id="hutleaf_mesh"]
+size = Vector3(0.88, 1.97, 0.07)
+
+[sub_resource type="SphereMesh" id="led_mesh"]
+radius = 0.006
+height = 0.012
+radial_segments = 6
+rings = 3
+
+[sub_resource type="StandardMaterial3D" id="led_mat"]
+shading_mode = 0
+albedo_color = Color(0.3, 1, 0.4, 1)
+
+[sub_resource type="BoxShape3D" id="hut_box"]
+size = Vector3(3, 2.4, 3)
+
+[sub_resource type="CylinderMesh" id="tape_mesh"]
+top_radius = 0.027
+bottom_radius = 0.027
+height = 0.1
+radial_segments = 8
+rings = 1
+
+[sub_resource type="Curve3D" id="curve_GuideRopeLine"]
+_data = {"points": PackedVector3Array(0.0000, 0.0000, 0.0000, -0.9273, -0.1600, 0.9636, 1.6000, 0.9550, 10.6000, 0.9273, -0.1600, -0.9636, -0.9273, -0.1600, 0.9636, -1.1818, 0.9730, 13.4909, 0.9273, -0.1600, -0.9636, -0.9273, -0.1600, 0.9636, -3.9636, 1.1920, 16.3818, 0.9273, -0.1600, -0.9636, -0.9273, -0.1600, 0.9636, -6.7455, 1.3840, 19.2727, 0.9273, -0.1600, -0.9636, -0.9273, -0.1600, 0.9636, -9.5273, 1.9470, 22.1636, 0.9273, -0.1600, -0.9636, -0.9273, -0.1600, 0.9636, -12.3091, 2.1270, 25.0545, 0.9273, -0.1600, -0.9636, -0.9273, -0.1600, 0.9636, -15.0909, 1.6110, 27.9455, 0.9273, -0.1600, -0.9636, -0.9273, -0.1600, 0.9636, -17.8727, 1.2690, 30.8364, 0.9273, -0.1600, -0.9636, -0.9273, -0.1600, 0.9636, -20.6545, 1.1380, 33.7273, 0.9273, -0.1600, -0.9636, -0.9273, -0.1600, 0.9636, -23.4364, 1.0140, 36.6182, 0.9273, -0.1600, -0.9636, -0.9273, -0.1600, 0.9636, -26.2182, 0.9310, 39.5091, 0.9273, -0.1600, -0.9636, 0.0000, 0.0000, 0.0000, -29.0000, 0.9270, 42.4000), "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)}
+point_count = 12
+
+[sub_resource type="Curve3D" id="curve_BoundRope0"]
+_data = {"points": PackedVector3Array(0.0000, 0.0000, 0.0000, 2.5000, -0.2933, 0.0000, -45.0000, 0.3240, 75.0000, -2.5000, -0.2933, 0.0000, 2.5000, -0.2933, 0.0000, -37.5000, -0.0140, 75.0000, -2.5000, -0.2933, 0.0000, 2.5000, -0.2933, 0.0000, -30.0000, -0.6930, 75.0000, -2.5000, -0.2933, 0.0000, 2.5000, -0.2933, 0.0000, -22.5000, -0.1650, 75.0000, -2.5000, -0.2933, 0.0000, 2.5000, -0.2933, 0.0000, -15.0000, 0.5660, 75.0000, -2.5000, -0.2933, 0.0000, 2.5000, -0.2933, 0.0000, -7.5000, 0.7380, 75.0000, -2.5000, -0.2933, 0.0000, 2.5000, -0.2933, 0.0000, 0.0000, 1.0690, 75.0000, -2.5000, -0.2933, 0.0000, 2.5000, -0.2933, 0.0000, 7.5000, 0.8430, 75.0000, -2.5000, -0.2933, 0.0000, 2.5000, -0.2933, 0.0000, 15.0000, 0.6720, 75.0000, -2.5000, -0.2933, 0.0000, 2.5000, -0.2933, 0.0000, 22.5000, 1.0420, 75.0000, -2.5000, -0.2933, 0.0000, 2.5000, -0.2933, 0.0000, 30.0000, 1.0090, 75.0000, -2.5000, -0.2933, 0.0000, 2.5000, -0.2933, 0.0000, 37.5000, 1.1950, 75.0000, -2.5000, -0.2933, 0.0000, 0.0000, 0.0000, 0.0000, 45.0000, 1.4810, 75.0000), "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)}
+point_count = 13
+
+[sub_resource type="Curve3D" id="curve_BoundRope1"]
+_data = {"points": PackedVector3Array(0.0000, 0.0000, 0.0000, 0.0000, -0.2933, 2.6389, -45.0000, 1.8930, -20.0000, 0.0000, -0.2933, -2.6389, 0.0000, -0.2933, 2.6389, -45.0000, 2.1630, -12.0833, 0.0000, -0.2933, -2.6389, 0.0000, -0.2933, 2.6389, -45.0000, 2.2540, -4.1667, 0.0000, -0.2933, -2.6389, 0.0000, -0.2933, 2.6389, -45.0000, 1.6760, 3.7500, 0.0000, -0.2933, -2.6389, 0.0000, -0.2933, 2.6389, -45.0000, 1.5900, 11.6667, 0.0000, -0.2933, -2.6389, 0.0000, -0.2933, 2.6389, -45.0000, 0.5510, 19.5833, 0.0000, -0.2933, -2.6389, 0.0000, -0.2933, 2.6389, -45.0000, 0.6720, 27.5000, 0.0000, -0.2933, -2.6389, 0.0000, -0.2933, 2.6389, -45.0000, 1.0560, 35.4167, 0.0000, -0.2933, -2.6389, 0.0000, -0.2933, 2.6389, -45.0000, 0.7450, 43.3333, 0.0000, -0.2933, -2.6389, 0.0000, -0.2933, 2.6389, -45.0000, 0.3550, 51.2500, 0.0000, -0.2933, -2.6389, 0.0000, -0.2933, 2.6389, -45.0000, 0.1000, 59.1667, 0.0000, -0.2933, -2.6389, 0.0000, -0.2933, 2.6389, -45.0000, -0.3940, 67.0833, 0.0000, -0.2933, -2.6389, 0.0000, 0.0000, 0.0000, -45.0000, 0.3240, 75.0000), "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)}
+point_count = 13
+
+[sub_resource type="Curve3D" id="curve_BoundRope2"]
+_data = {"points": PackedVector3Array(0.0000, 0.0000, 0.0000, 2.5000, -0.2933, 0.0000, -45.0000, 1.8930, -20.0000, -2.5000, -0.2933, 0.0000, 2.5000, -0.2933, 0.0000, -37.5000, 1.7130, -20.0000, -2.5000, -0.2933, 0.0000, 2.5000, -0.2933, 0.0000, -30.0000, 1.6020, -20.0000, -2.5000, -0.2933, 0.0000, 2.5000, -0.2933, 0.0000, -22.5000, 1.7180, -20.0000, -2.5000, -0.2933, 0.0000, 2.5000, -0.2933, 0.0000, -15.0000, 1.1650, -20.0000, -2.5000, -0.2933, 0.0000, 2.5000, -0.2933, 0.0000, -7.5000, 1.1350, -20.0000, -2.5000, -0.2933, 0.0000, 2.5000, -0.2933, 0.0000, 0.0000, 1.0800, -20.0000, -2.5000, -0.2933, 0.0000, 2.5000, -0.2933, 0.0000, 7.5000, 1.0560, -20.0000, -2.5000, -0.2933, 0.0000, 2.5000, -0.2933, 0.0000, 15.0000, 1.1380, -20.0000, -2.5000, -0.2933, 0.0000, 2.5000, -0.2933, 0.0000, 22.5000, 1.7330, -20.0000, -2.5000, -0.2933, 0.0000, 2.5000, -0.2933, 0.0000, 30.0000, 1.4980, -20.0000, -2.5000, -0.2933, 0.0000, 2.5000, -0.2933, 0.0000, 37.5000, 1.5370, -20.0000, -2.5000, -0.2933, 0.0000, 0.0000, 0.0000, 0.0000, 45.0000, 1.1490, -20.0000), "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)}
+point_count = 13
+
+[sub_resource type="Curve3D" id="curve_BoundRope3"]
+_data = {"points": PackedVector3Array(0.0000, 0.0000, 0.0000, 0.0000, -0.2933, 2.6000, 45.0000, 1.1490, -20.0000, 0.0000, -0.2933, -2.6000, 0.0000, -0.2933, 2.6000, 45.0000, 1.1750, -12.2000, 0.0000, -0.2933, -2.6000, 0.0000, 0.0000, 0.0000, 45.0000, 0.9690, -4.4000), "tilts": PackedFloat32Array(0, 0, 0)}
+point_count = 3
+
+[sub_resource type="Curve3D" id="curve_BoundRope4"]
+_data = {"points": PackedVector3Array(0.0000, 0.0000, 0.0000, 0.0000, -0.2933, 2.6148, 45.0000, 0.9680, 4.4000, 0.0000, -0.2933, -2.6148, 0.0000, -0.2933, 2.6148, 45.0000, 1.1440, 12.2444, 0.0000, -0.2933, -2.6148, 0.0000, -0.2933, 2.6148, 45.0000, 1.8630, 20.0889, 0.0000, -0.2933, -2.6148, 0.0000, -0.2933, 2.6148, 45.0000, 1.6580, 27.9333, 0.0000, -0.2933, -2.6148, 0.0000, -0.2933, 2.6148, 45.0000, 1.5070, 35.7778, 0.0000, -0.2933, -2.6148, 0.0000, -0.2933, 2.6148, 45.0000, 1.9960, 43.6222, 0.0000, -0.2933, -2.6148, 0.0000, -0.2933, 2.6148, 45.0000, 1.9140, 51.4667, 0.0000, -0.2933, -2.6148, 0.0000, -0.2933, 2.6148, 45.0000, 1.7260, 59.3111, 0.0000, -0.2933, -2.6148, 0.0000, -0.2933, 2.6148, 45.0000, 1.8850, 67.1556, 0.0000, -0.2933, -2.6148, 0.0000, 0.0000, 0.0000, 45.0000, 1.4810, 75.0000), "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0)}
+point_count = 10
+
+[sub_resource type="MultiMesh" id="poles_mm"]
+transform_format = 1
+instance_count = 48
+mesh = SubResource("pole_mesh")
+buffer = PackedFloat32Array(1.0000, 0.0000, 0.0000, -45.0000, 0.0000, 1.0000, 0.0000, 0.0740, 0.0000, 0.0000, 1.0000, 75.0000, 1.0000, 0.0000, 0.0000, -37.5000, 0.0000, 1.0000, 0.0000, -0.2640, 0.0000, 0.0000, 1.0000, 75.0000, 1.0000, 0.0000, 0.0000, -30.0000, 0.0000, 1.0000, 0.0000, -0.9430, 0.0000, 0.0000, 1.0000, 75.0000, 1.0000, 0.0000, 0.0000, -22.5000, 0.0000, 1.0000, 0.0000, -0.4150, 0.0000, 0.0000, 1.0000, 75.0000, 1.0000, 0.0000, 0.0000, -15.0000, 0.0000, 1.0000, 0.0000, 0.3160, 0.0000, 0.0000, 1.0000, 75.0000, 1.0000, 0.0000, 0.0000, -7.5000, 0.0000, 1.0000, 0.0000, 0.4880, 0.0000, 0.0000, 1.0000, 75.0000, 1.0000, 0.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.8190, 0.0000, 0.0000, 1.0000, 75.0000, 1.0000, 0.0000, 0.0000, 7.5000, 0.0000, 1.0000, 0.0000, 0.5930, 0.0000, 0.0000, 1.0000, 75.0000, 1.0000, 0.0000, 0.0000, 15.0000, 0.0000, 1.0000, 0.0000, 0.4220, 0.0000, 0.0000, 1.0000, 75.0000, 1.0000, 0.0000, 0.0000, 22.5000, 0.0000, 1.0000, 0.0000, 0.7920, 0.0000, 0.0000, 1.0000, 75.0000, 1.0000, 0.0000, 0.0000, 30.0000, 0.0000, 1.0000, 0.0000, 0.7590, 0.0000, 0.0000, 1.0000, 75.0000, 1.0000, 0.0000, 0.0000, 37.5000, 0.0000, 1.0000, 0.0000, 0.9450, 0.0000, 0.0000, 1.0000, 75.0000, 1.0000, 0.0000, 0.0000, 45.0000, 0.0000, 1.0000, 0.0000, 1.2310, 0.0000, 0.0000, 1.0000, 75.0000, 1.0000, 0.0000, 0.0000, -45.0000, 0.0000, 1.0000, 0.0000, 1.6430, 0.0000, 0.0000, 1.0000, -20.0000, 1.0000, 0.0000, 0.0000, -45.0000, 0.0000, 1.0000, 0.0000, 1.9130, 0.0000, 0.0000, 1.0000, -12.0833, 1.0000, 0.0000, 0.0000, -45.0000, 0.0000, 1.0000, 0.0000, 2.0040, 0.0000, 0.0000, 1.0000, -4.1667, 1.0000, 0.0000, 0.0000, -45.0000, 0.0000, 1.0000, 0.0000, 1.4260, 0.0000, 0.0000, 1.0000, 3.7500, 1.0000, 0.0000, 0.0000, -45.0000, 0.0000, 1.0000, 0.0000, 1.3400, 0.0000, 0.0000, 1.0000, 11.6667, 1.0000, 0.0000, 0.0000, -45.0000, 0.0000, 1.0000, 0.0000, 0.3010, 0.0000, 0.0000, 1.0000, 19.5833, 1.0000, 0.0000, 0.0000, -45.0000, 0.0000, 1.0000, 0.0000, 0.4220, 0.0000, 0.0000, 1.0000, 27.5000, 1.0000, 0.0000, 0.0000, -45.0000, 0.0000, 1.0000, 0.0000, 0.8060, 0.0000, 0.0000, 1.0000, 35.4167, 1.0000, 0.0000, 0.0000, -45.0000, 0.0000, 1.0000, 0.0000, 0.4950, 0.0000, 0.0000, 1.0000, 43.3333, 1.0000, 0.0000, 0.0000, -45.0000, 0.0000, 1.0000, 0.0000, 0.1050, 0.0000, 0.0000, 1.0000, 51.2500, 1.0000, 0.0000, 0.0000, -45.0000, 0.0000, 1.0000, 0.0000, -0.1500, 0.0000, 0.0000, 1.0000, 59.1667, 1.0000, 0.0000, 0.0000, -45.0000, 0.0000, 1.0000, 0.0000, -0.6440, 0.0000, 0.0000, 1.0000, 67.0833, 1.0000, 0.0000, 0.0000, -37.5000, 0.0000, 1.0000, 0.0000, 1.4630, 0.0000, 0.0000, 1.0000, -20.0000, 1.0000, 0.0000, 0.0000, -30.0000, 0.0000, 1.0000, 0.0000, 1.3520, 0.0000, 0.0000, 1.0000, -20.0000, 1.0000, 0.0000, 0.0000, -22.5000, 0.0000, 1.0000, 0.0000, 1.4680, 0.0000, 0.0000, 1.0000, -20.0000, 1.0000, 0.0000, 0.0000, -15.0000, 0.0000, 1.0000, 0.0000, 0.9150, 0.0000, 0.0000, 1.0000, -20.0000, 1.0000, 0.0000, 0.0000, -7.5000, 0.0000, 1.0000, 0.0000, 0.8850, 0.0000, 0.0000, 1.0000, -20.0000, 1.0000, 0.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.8300, 0.0000, 0.0000, 1.0000, -20.0000, 1.0000, 0.0000, 0.0000, 7.5000, 0.0000, 1.0000, 0.0000, 0.8060, 0.0000, 0.0000, 1.0000, -20.0000, 1.0000, 0.0000, 0.0000, 15.0000, 0.0000, 1.0000, 0.0000, 0.8880, 0.0000, 0.0000, 1.0000, -20.0000, 1.0000, 0.0000, 0.0000, 22.5000, 0.0000, 1.0000, 0.0000, 1.4830, 0.0000, 0.0000, 1.0000, -20.0000, 1.0000, 0.0000, 0.0000, 30.0000, 0.0000, 1.0000, 0.0000, 1.2480, 0.0000, 0.0000, 1.0000, -20.0000, 1.0000, 0.0000, 0.0000, 37.5000, 0.0000, 1.0000, 0.0000, 1.2870, 0.0000, 0.0000, 1.0000, -20.0000, 1.0000, 0.0000, 0.0000, 45.0000, 0.0000, 1.0000, 0.0000, 0.8990, 0.0000, 0.0000, 1.0000, -20.0000, 1.0000, 0.0000, 0.0000, 45.0000, 0.0000, 1.0000, 0.0000, 0.9250, 0.0000, 0.0000, 1.0000, -12.2000, 1.0000, 0.0000, 0.0000, 45.0000, 0.0000, 1.0000, 0.0000, 0.7190, 0.0000, 0.0000, 1.0000, -4.4000, 1.0000, 0.0000, 0.0000, 45.0000, 0.0000, 1.0000, 0.0000, 0.7180, 0.0000, 0.0000, 1.0000, 4.4000, 1.0000, 0.0000, 0.0000, 45.0000, 0.0000, 1.0000, 0.0000, 0.8940, 0.0000, 0.0000, 1.0000, 12.2444, 1.0000, 0.0000, 0.0000, 45.0000, 0.0000, 1.0000, 0.0000, 1.6130, 0.0000, 0.0000, 1.0000, 20.0889, 1.0000, 0.0000, 0.0000, 45.0000, 0.0000, 1.0000, 0.0000, 1.4080, 0.0000, 0.0000, 1.0000, 27.9333, 1.0000, 0.0000, 0.0000, 45.0000, 0.0000, 1.0000, 0.0000, 1.2570, 0.0000, 0.0000, 1.0000, 35.7778, 1.0000, 0.0000, 0.0000, 45.0000, 0.0000, 1.0000, 0.0000, 1.7460, 0.0000, 0.0000, 1.0000, 43.6222, 1.0000, 0.0000, 0.0000, 45.0000, 0.0000, 1.0000, 0.0000, 1.6640, 0.0000, 0.0000, 1.0000, 51.4667, 1.0000, 0.0000, 0.0000, 45.0000, 0.0000, 1.0000, 0.0000, 1.4760, 0.0000, 0.0000, 1.0000, 59.3111, 1.0000, 0.0000, 0.0000, 45.0000, 0.0000, 1.0000, 0.0000, 1.6350, 0.0000, 0.0000, 1.0000, 67.1556)
+
+[sub_resource type="MultiMesh" id="flags_mm"]
+transform_format = 1
+instance_count = 48
+mesh = SubResource("flag_mesh")
+buffer = PackedFloat32Array(0.9598, 0.0000, -0.2807, -45.0000, 0.0000, 1.0000, 0.0000, 1.0440, 0.2807, 0.0000, 0.9598, 75.0000, 0.9598, 0.0000, -0.2807, -37.5000, 0.0000, 1.0000, 0.0000, 0.7060, 0.2807, 0.0000, 0.9598, 75.0000, 0.9598, 0.0000, -0.2807, -30.0000, 0.0000, 1.0000, 0.0000, 0.0270, 0.2807, 0.0000, 0.9598, 75.0000, 0.9598, 0.0000, -0.2807, -22.5000, 0.0000, 1.0000, 0.0000, 0.5550, 0.2807, 0.0000, 0.9598, 75.0000, 0.9598, 0.0000, -0.2807, -15.0000, 0.0000, 1.0000, 0.0000, 1.2860, 0.2807, 0.0000, 0.9598, 75.0000, 0.9598, 0.0000, -0.2807, -7.5000, 0.0000, 1.0000, 0.0000, 1.4580, 0.2807, 0.0000, 0.9598, 75.0000, 0.9598, 0.0000, -0.2807, 0.0000, 0.0000, 1.0000, 0.0000, 1.7890, 0.2807, 0.0000, 0.9598, 75.0000, 0.9598, 0.0000, -0.2807, 7.5000, 0.0000, 1.0000, 0.0000, 1.5630, 0.2807, 0.0000, 0.9598, 75.0000, 0.9598, 0.0000, -0.2807, 15.0000, 0.0000, 1.0000, 0.0000, 1.3920, 0.2807, 0.0000, 0.9598, 75.0000, 0.9598, 0.0000, -0.2807, 22.5000, 0.0000, 1.0000, 0.0000, 1.7620, 0.2807, 0.0000, 0.9598, 75.0000, 0.9598, 0.0000, -0.2807, 30.0000, 0.0000, 1.0000, 0.0000, 1.7290, 0.2807, 0.0000, 0.9598, 75.0000, 0.9598, 0.0000, -0.2807, 37.5000, 0.0000, 1.0000, 0.0000, 1.9150, 0.2807, 0.0000, 0.9598, 75.0000, 0.9598, 0.0000, -0.2807, 45.0000, 0.0000, 1.0000, 0.0000, 2.2010, 0.2807, 0.0000, 0.9598, 75.0000, 0.9598, 0.0000, -0.2807, -45.0000, 0.0000, 1.0000, 0.0000, 2.6130, 0.2807, 0.0000, 0.9598, -20.0000, 0.9598, 0.0000, -0.2807, -45.0000, 0.0000, 1.0000, 0.0000, 2.8830, 0.2807, 0.0000, 0.9598, -12.0833, 0.9598, 0.0000, -0.2807, -45.0000, 0.0000, 1.0000, 0.0000, 2.9740, 0.2807, 0.0000, 0.9598, -4.1667, 0.9598, 0.0000, -0.2807, -45.0000, 0.0000, 1.0000, 0.0000, 2.3960, 0.2807, 0.0000, 0.9598, 3.7500, 0.9598, 0.0000, -0.2807, -45.0000, 0.0000, 1.0000, 0.0000, 2.3100, 0.2807, 0.0000, 0.9598, 11.6667, 0.9598, 0.0000, -0.2807, -45.0000, 0.0000, 1.0000, 0.0000, 1.2710, 0.2807, 0.0000, 0.9598, 19.5833, 0.9598, 0.0000, -0.2807, -45.0000, 0.0000, 1.0000, 0.0000, 1.3920, 0.2807, 0.0000, 0.9598, 27.5000, 0.9598, 0.0000, -0.2807, -45.0000, 0.0000, 1.0000, 0.0000, 1.7760, 0.2807, 0.0000, 0.9598, 35.4167, 0.9598, 0.0000, -0.2807, -45.0000, 0.0000, 1.0000, 0.0000, 1.4650, 0.2807, 0.0000, 0.9598, 43.3333, 0.9598, 0.0000, -0.2807, -45.0000, 0.0000, 1.0000, 0.0000, 1.0750, 0.2807, 0.0000, 0.9598, 51.2500, 0.9598, 0.0000, -0.2807, -45.0000, 0.0000, 1.0000, 0.0000, 0.8200, 0.2807, 0.0000, 0.9598, 59.1667, 0.9598, 0.0000, -0.2807, -45.0000, 0.0000, 1.0000, 0.0000, 0.3260, 0.2807, 0.0000, 0.9598, 67.0833, 0.9598, 0.0000, -0.2807, -37.5000, 0.0000, 1.0000, 0.0000, 2.4330, 0.2807, 0.0000, 0.9598, -20.0000, 0.9598, 0.0000, -0.2807, -30.0000, 0.0000, 1.0000, 0.0000, 2.3220, 0.2807, 0.0000, 0.9598, -20.0000, 0.9598, 0.0000, -0.2807, -22.5000, 0.0000, 1.0000, 0.0000, 2.4380, 0.2807, 0.0000, 0.9598, -20.0000, 0.9598, 0.0000, -0.2807, -15.0000, 0.0000, 1.0000, 0.0000, 1.8850, 0.2807, 0.0000, 0.9598, -20.0000, 0.9598, 0.0000, -0.2807, -7.5000, 0.0000, 1.0000, 0.0000, 1.8550, 0.2807, 0.0000, 0.9598, -20.0000, 0.9598, 0.0000, -0.2807, 0.0000, 0.0000, 1.0000, 0.0000, 1.8000, 0.2807, 0.0000, 0.9598, -20.0000, 0.9598, 0.0000, -0.2807, 7.5000, 0.0000, 1.0000, 0.0000, 1.7760, 0.2807, 0.0000, 0.9598, -20.0000, 0.9598, 0.0000, -0.2807, 15.0000, 0.0000, 1.0000, 0.0000, 1.8580, 0.2807, 0.0000, 0.9598, -20.0000, 0.9598, 0.0000, -0.2807, 22.5000, 0.0000, 1.0000, 0.0000, 2.4530, 0.2807, 0.0000, 0.9598, -20.0000, 0.9598, 0.0000, -0.2807, 30.0000, 0.0000, 1.0000, 0.0000, 2.2180, 0.2807, 0.0000, 0.9598, -20.0000, 0.9598, 0.0000, -0.2807, 37.5000, 0.0000, 1.0000, 0.0000, 2.2570, 0.2807, 0.0000, 0.9598, -20.0000, 0.9598, 0.0000, -0.2807, 45.0000, 0.0000, 1.0000, 0.0000, 1.8690, 0.2807, 0.0000, 0.9598, -20.0000, 0.9598, 0.0000, -0.2807, 45.0000, 0.0000, 1.0000, 0.0000, 1.8950, 0.2807, 0.0000, 0.9598, -12.2000, 0.9598, 0.0000, -0.2807, 45.0000, 0.0000, 1.0000, 0.0000, 1.6890, 0.2807, 0.0000, 0.9598, -4.4000, 0.9598, 0.0000, -0.2807, 45.0000, 0.0000, 1.0000, 0.0000, 1.6880, 0.2807, 0.0000, 0.9598, 4.4000, 0.9598, 0.0000, -0.2807, 45.0000, 0.0000, 1.0000, 0.0000, 1.8640, 0.2807, 0.0000, 0.9598, 12.2444, 0.9598, 0.0000, -0.2807, 45.0000, 0.0000, 1.0000, 0.0000, 2.5830, 0.2807, 0.0000, 0.9598, 20.0889, 0.9598, 0.0000, -0.2807, 45.0000, 0.0000, 1.0000, 0.0000, 2.3780, 0.2807, 0.0000, 0.9598, 27.9333, 0.9598, 0.0000, -0.2807, 45.0000, 0.0000, 1.0000, 0.0000, 2.2270, 0.2807, 0.0000, 0.9598, 35.7778, 0.9598, 0.0000, -0.2807, 45.0000, 0.0000, 1.0000, 0.0000, 2.7160, 0.2807, 0.0000, 0.9598, 43.6222, 0.9598, 0.0000, -0.2807, 45.0000, 0.0000, 1.0000, 0.0000, 2.6340, 0.2807, 0.0000, 0.9598, 51.4667, 0.9598, 0.0000, -0.2807, 45.0000, 0.0000, 1.0000, 0.0000, 2.4460, 0.2807, 0.0000, 0.9598, 59.3111, 0.9598, 0.0000, -0.2807, 45.0000, 0.0000, 1.0000, 0.0000, 2.6050, 0.2807, 0.0000, 0.9598, 67.1556)
+
+[sub_resource type="BoxShape3D" id="bound0"]
+size = Vector3(90.4, 10, 0.2)
+
+[sub_resource type="BoxShape3D" id="bound1"]
+size = Vector3(0.2, 10, 95.4)
+
+[sub_resource type="BoxShape3D" id="bound2"]
+size = Vector3(90.4, 10, 0.2)
+
+[sub_resource type="BoxShape3D" id="bound3"]
+size = Vector3(0.2, 10, 16.0)
+
+[sub_resource type="BoxShape3D" id="bound4"]
+size = Vector3(0.2, 10, 71.0)
+
+[sub_resource type="BoxShape3D" id="wind0"]
+size = Vector3(90.10, 14, 28.40)
+
+[sub_resource type="BoxShape3D" id="wind1"]
+size = Vector3(13.40, 14, 3.50)
+
+[sub_resource type="BoxShape3D" id="wind2"]
+size = Vector3(73.40, 14, 3.50)
+
+[sub_resource type="BoxShape3D" id="wind3"]
+size = Vector3(90.10, 14, 33.80)
+
+[sub_resource type="BoxShape3D" id="wind4"]
+size = Vector3(46.30, 14, 4.40)
+
+[sub_resource type="BoxShape3D" id="wind5"]
+size = Vector3(39.30, 14, 4.40)
+
+[sub_resource type="BoxShape3D" id="wind6"]
+size = Vector3(37.80, 14, 0.60)
+
+[sub_resource type="BoxShape3D" id="wind7"]
+size = Vector3(37.80, 14, 1.20)
+
+[sub_resource type="BoxShape3D" id="wind8"]
+size = Vector3(33.50, 14, 24.90)
+
+[sub_resource type="BoxShape3D" id="wind9"]
+size = Vector3(4.40, 14, 20.30)
+
+[sub_resource type="BoxShape3D" id="wind10"]
+size = Vector3(11.50, 14, 14.80)
+
+[sub_resource type="BoxShape3D" id="wind11"]
+size = Vector3(3.30, 14, 7.10)
+
+[sub_resource type="BoxShape3D" id="wind12"]
+size = Vector3(37.80, 14, 15.90)
+
+[node name="Arrival" type="Node3D"]
+
+[node name="BootRoom" type="Node3D" parent="."]
+script = ExtResource("room")
+position = Vector3(3.5, 0, 7.3)
+size = Vector3(4, 2.7, 4)
+thickness = 0.3
+skip_walls = "n"
+openings = [{"wall": "s", "at": -0.9, "w": 1.0, "h": 2.1}, {"wall": "s", "at": 1.1, "w": 1.2, "h": 1.0, "sill": 0.9}]
+floor_material = ExtResource("rubber")
+wall_material = ExtResource("wall")
+ceiling_material = ExtResource("wall")
+trim_material = ExtResource("galv")
+footstep = "linoleum"
+
+[node name="BootIndoors" type="Node3D" parent="."]
+script = ExtResource("indoors")
+position = Vector3(3.5, 0, 7.25)
+size = Vector3(4.6, 3, 4.5)
+daylight = 0.3
+exposure = 1.35
+base_ambient = Color(0.62, 0.58, 0.52, 1)
+
+[node name="ExteriorClad" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="BootS" type="CSGBox3D" parent="ExteriorClad"]
+position = Vector3(3.5, 1.525, 9.63)
+size = Vector3(4.72, 3.05, 0.06)
+material = ExtResource("cmclad")
+
+[node name="BootE" type="CSGBox3D" parent="ExteriorClad"]
+position = Vector3(5.83, 1.525, 7.48)
+size = Vector3(0.06, 3.05, 4.36)
+material = ExtResource("cmclad")
+
+[node name="BootW" type="CSGBox3D" parent="ExteriorClad"]
+position = Vector3(1.17, 1.525, 7.48)
+size = Vector3(0.06, 3.05, 4.36)
+material = ExtResource("cmclad")
+
+[node name="FlashBootS" type="CSGBox3D" parent="ExteriorClad"]
+position = Vector3(3.5, 3.02, 9.645)
+size = Vector3(4.8, 0.16, 0.09)
+material = ExtResource("galv")
+
+[node name="FlashBootE" type="CSGBox3D" parent="ExteriorClad"]
+position = Vector3(5.845, 3.02, 7.495)
+size = Vector3(0.09, 0.16, 4.39)
+material = ExtResource("galv")
+
+[node name="FlashBootW" type="CSGBox3D" parent="ExteriorClad"]
+position = Vector3(1.155, 3.02, 7.495)
+size = Vector3(0.09, 0.16, 4.39)
+material = ExtResource("galv")
+
+[node name="Corner0" type="CSGBox3D" parent="ExteriorClad"]
+position = Vector3(1.14, 1.525, 9.66)
+size = Vector3(0.09, 3.05, 0.09)
+material = ExtResource("cmclad")
+
+[node name="Corner1" type="CSGBox3D" parent="ExteriorClad"]
+position = Vector3(5.86, 1.525, 9.66)
+size = Vector3(0.09, 3.05, 0.09)
+material = ExtResource("cmclad")
+
+[node name="DoorFrameL" type="CSGBox3D" parent="ExteriorClad"]
+position = Vector3(2.065, 1.085, 9.66)
+size = Vector3(0.07, 2.17, 0.1)
+material = ExtResource("galv")
+
+[node name="DoorFrameR" type="CSGBox3D" parent="ExteriorClad"]
+position = Vector3(3.135, 1.085, 9.66)
+size = Vector3(0.07, 2.17, 0.1)
+material = ExtResource("galv")
+
+[node name="DoorFrameH" type="CSGBox3D" parent="ExteriorClad"]
+position = Vector3(2.6, 2.135, 9.66)
+size = Vector3(1.14, 0.07, 0.1)
+material = ExtResource("galv")
+
+[node name="BootWinFrameL" type="CSGBox3D" parent="ExteriorClad"]
+position = Vector3(3.965, 1.4, 9.66)
+size = Vector3(0.07, 1.14, 0.1)
+material = ExtResource("galv")
+
+[node name="BootWinFrameR" type="CSGBox3D" parent="ExteriorClad"]
+position = Vector3(5.235, 1.4, 9.66)
+size = Vector3(0.07, 1.14, 0.1)
+material = ExtResource("galv")
+
+[node name="BootWinFrameH" type="CSGBox3D" parent="ExteriorClad"]
+position = Vector3(4.6, 1.935, 9.66)
+size = Vector3(1.34, 0.07, 0.1)
+material = ExtResource("galv")
+
+[node name="BootWinFrameB" type="CSGBox3D" parent="ExteriorClad"]
+position = Vector3(4.6, 0.865, 9.685)
+size = Vector3(1.4, 0.07, 0.15)
+material = ExtResource("galv")
+
+[node name="CutDoor" type="CSGBox3D" parent="ExteriorClad"]
+position = Vector3(2.6, 1, 9.6)
+size = Vector3(1, 2.2, 0.4)
+operation = 2
+
+[node name="CutBootWin" type="CSGBox3D" parent="ExteriorClad"]
+position = Vector3(4.6, 1.4, 9.6)
+size = Vector3(1.2, 1, 0.4)
+operation = 2
+
+[node name="Threshold" type="CSGBox3D" parent="."]
+position = Vector3(2.6, 0.012, 9.5)
+size = Vector3(1, 0.024, 0.44)
+material = ExtResource("galv")
+use_collision = true
+
+[node name="BootDoor" type="Node3D" parent="."]
+script = ExtResource("door")
+position = Vector3(2.12, 0, 9.4)
+prompt = "Open"
+open_angle = 92.0
+duration = 1.1
+auto_close = 2.0
+draught = NodePath("../DoorDraught")
+draught_db = -3.0
+open_sound = ExtResource("latch")
+close_sound = ExtResource("latch")
+doorway_offset = Vector3(0.48, 1, 0.05)
+
+[node name="Body" type="AnimatableBody3D" parent="BootDoor"]
+sync_to_physics = false
+
+[node name="Shape" type="CollisionShape3D" parent="BootDoor/Body"]
+position = Vector3(0.5, 1.04, 0.06)
+shape = SubResource("leaf_shape")
+
+[node name="Leaf" type="MeshInstance3D" parent="BootDoor/Body"]
+position = Vector3(0.5, 1.04, 0.06)
+mesh = SubResource("leaf_mesh")
+surface_material_override/0 = ExtResource("leaf")
+
+[node name="Hardware" type="CSGCombiner3D" parent="BootDoor/Body"]
+
+[node name="Strap0" type="CSGBox3D" parent="BootDoor/Body/Hardware"]
+position = Vector3(0.2, 0.32, 0.11)
+size = Vector3(0.36, 0.07, 0.012)
+material = ExtResource("galv")
+
+[node name="Knuckle0" type="CSGCylinder3D" parent="BootDoor/Body/Hardware"]
+position = Vector3(0, 0.32, 0.1)
+radius = 0.018
+height = 0.12
+material = ExtResource("galv")
+
+[node name="Strap1" type="CSGBox3D" parent="BootDoor/Body/Hardware"]
+position = Vector3(0.2, 1.72, 0.11)
+size = Vector3(0.36, 0.07, 0.012)
+material = ExtResource("galv")
+
+[node name="Knuckle1" type="CSGCylinder3D" parent="BootDoor/Body/Hardware"]
+position = Vector3(0, 1.72, 0.1)
+radius = 0.018
+height = 0.12
+material = ExtResource("galv")
+
+[node name="LatchPlate" type="CSGBox3D" parent="BootDoor/Body/Hardware"]
+position = Vector3(0.84, 1.05, 0.105)
+size = Vector3(0.1, 0.42, 0.012)
+material = ExtResource("galv")
+
+[node name="LatchBar" type="CSGBox3D" parent="BootDoor/Body/Hardware"]
+position = Vector3(0.84, 1.08, 0.135)
+size = Vector3(0.035, 0.3, 0.035)
+material = ExtResource("galv")
+
+[node name="LatchStemT" type="CSGBox3D" parent="BootDoor/Body/Hardware"]
+position = Vector3(0.84, 1.2, 0.118)
+size = Vector3(0.03, 0.03, 0.03)
+material = ExtResource("galv")
+
+[node name="LatchStemB" type="CSGBox3D" parent="BootDoor/Body/Hardware"]
+position = Vector3(0.84, 0.96, 0.118)
+size = Vector3(0.03, 0.03, 0.03)
+material = ExtResource("galv")
+
+[node name="Kick" type="CSGBox3D" parent="BootDoor/Body/Hardware"]
+position = Vector3(0.5, 0.13, 0.104)
+size = Vector3(0.9, 0.24, 0.008)
+material = ExtResource("galv")
+
+[node name="InnerLever" type="CSGBox3D" parent="BootDoor/Body/Hardware"]
+position = Vector3(0.79, 1, -0.005)
+size = Vector3(0.14, 0.025, 0.03)
+material = ExtResource("black")
+
+[node name="Gasket" type="CSGBox3D" parent="BootDoor/Body/Hardware"]
+position = Vector3(0.5, 2.065, 0.06)
+size = Vector3(0.96, 0.012, 0.085)
+material = ExtResource("black")
+
+[node name="DoorDraught" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(2.6, 1.3, 10)
+stream = ExtResource("field")
+volume_db = -60.0
+unit_size = 3.0
+max_db = 3.0
+
+[node name="PaneFrost" type="MeshInstance3D" parent="."]
+position = Vector3(4.6, 1.145, 9.476)
+mesh = SubResource("frost_quad")
+surface_material_override/0 = ExtResource("frost")
+cast_shadow = 0
+
+[node name="PaneFrostIn" type="MeshInstance3D" parent="."]
+position = Vector3(4.6, 1.145, 9.464)
+rotation_degrees = Vector3(0, 180, 0)
+mesh = SubResource("frost_quad")
+surface_material_override/0 = ExtResource("frostin")
+cast_shadow = 0
+
+[node name="PaneClear" type="MeshInstance3D" parent="."]
+position = Vector3(4.6, 1.655, 9.47)
+mesh = SubResource("pane_mesh")
+surface_material_override/0 = ExtResource("glasslit")
+cast_shadow = 0
+
+[node name="WinBits" type="CSGCombiner3D" parent="."]
+
+[node name="Transom" type="CSGBox3D" parent="WinBits"]
+position = Vector3(4.6, 1.4, 9.47)
+size = Vector3(1.2, 0.05, 0.06)
+material = ExtResource("steel")
+
+[node name="Sill" type="CSGBox3D" parent="WinBits"]
+position = Vector3(4.6, 0.895, 9.15)
+size = Vector3(1.34, 0.03, 0.34)
+material = ExtResource("birch")
+
+[node name="LampBase" type="CSGCylinder3D" parent="WinBits"]
+position = Vector3(4.38, 0.925, 9.14)
+radius = 0.065
+height = 0.03
+material = ExtResource("black")
+
+[node name="LampStem" type="CSGCylinder3D" parent="WinBits"]
+position = Vector3(4.38, 1.03, 9.14)
+radius = 0.009
+height = 0.2
+material = ExtResource("galv")
+
+[node name="WindowLamp" type="Node3D" parent="."]
+script = ExtResource("fixture")
+position = Vector3(4.38, 1.19, 9.14)
+kind = "lamp"
+color = Color(1, 0.78, 0.52, 1)
+energy = 1.0
+light_range = 2.6
+shadows = false
+power_children = true
+clickable = true
+
+[node name="Spill" type="SpotLight3D" parent="WindowLamp"]
+position = Vector3(0.22, 0.25, 0.66)
+rotation_degrees = Vector3(-28, 180, 0)
+light_color = Color(1, 0.8, 0.56, 1)
+light_energy = 1.2
+light_volumetric_fog_energy = 2.0
+spot_range = 7.0
+spot_angle = 38.0
+spot_angle_attenuation = 0.7
+
+[node name="DoorLamp" type="Node3D" parent="."]
+script = ExtResource("fixture")
+position = Vector3(2.6, 2.42, 9.78)
+rotation_degrees = Vector3(0, 180, 180)
+kind = "sconce"
+color = Color(1, 0.76, 0.5, 1)
+energy = 3.0
+light_range = 13.0
+source_glow = 3.0
+
+[node name="DoorLampHood" type="CSGCombiner3D" parent="."]
+
+[node name="Hood" type="CSGCylinder3D" parent="DoorLampHood"]
+position = Vector3(2.6, 2.53, 9.8)
+radius = 0.2
+height = 0.05
+cone = false
+material = ExtResource("galv")
+
+[node name="DoorCone" type="SpotLight3D" parent="."]
+position = Vector3(2.6, 2.36, 9.86)
+rotation_degrees = Vector3(-115, 0, 0)
+light_color = Color(1, 0.74, 0.46, 1)
+light_energy = 2.5
+light_volumetric_fog_energy = 4.0
+spot_range = 5.5
+spot_angle = 36.0
+spot_angle_attenuation = 0.8
+
+[node name="DoorHalo" type="MeshInstance3D" parent="."]
+position = Vector3(2.6, 2.42, 9.95)
+mesh = SubResource("DoorHalo_mesh")
+cast_shadow = 0
+extra_cull_margin = 2.2
+
+[node name="WindowHalo" type="MeshInstance3D" parent="."]
+position = Vector3(4.6, 1.35, 10)
+mesh = SubResource("WindowHalo_mesh")
+cast_shadow = 0
+extra_cull_margin = 2.6
+
+[node name="LampLens" type="MeshInstance3D" parent="."]
+position = Vector3(2.6, 2.44, 9.8)
+mesh = SubResource("lens_mesh")
+surface_material_override/0 = SubResource("lens_mat")
+cast_shadow = 0
+
+[node name="HoodTop" type="CSGCylinder3D" parent="DoorLampHood"]
+position = Vector3(2.6, 2.58, 9.8)
+radius = 0.08
+height = 0.06
+material = ExtResource("galv")
+
+[node name="HoodArm" type="CSGBox3D" parent="DoorLampHood"]
+position = Vector3(2.6, 2.6, 9.72)
+size = Vector3(0.04, 0.04, 0.18)
+material = ExtResource("galv")
+
+[node name="Cage0" type="CSGBox3D" parent="DoorLampHood"]
+position = Vector3(2.53, 2.42, 9.8)
+size = Vector3(0.012, 0.16, 0.012)
+material = ExtResource("black")
+
+[node name="Cage1" type="CSGBox3D" parent="DoorLampHood"]
+position = Vector3(2.67, 2.42, 9.8)
+size = Vector3(0.012, 0.16, 0.012)
+material = ExtResource("black")
+
+[node name="BootDome" type="Node3D" parent="."]
+script = ExtResource("fixture")
+position = Vector3(3.5, 2.7, 7.4)
+kind = "dome"
+color = Color(1, 0.9, 0.78, 1)
+energy = 2.0
+light_range = 5.0
+dome_diameter = 0.34
+
+[node name="BootSwitch" parent="." instance=ExtResource("switch")]
+position = Vector3(1.51, 1.2, 9.02)
+rotation_degrees = Vector3(0, 90, 0)
+fixtures = Array[NodePath]([NodePath("../BootDome")])
+
+[node name="Lining" type="CSGCombiner3D" parent="."]
+
+[node name="Ply0" type="CSGBox3D" parent="Lining"]
+position = Vector3(1.527, 0.45, 7.3)
+size = Vector3(0.015, 0.9, 4)
+material = ExtResource("birch")
+
+[node name="Cap0" type="CSGBox3D" parent="Lining"]
+position = Vector3(1.527, 0.9125, 7.3)
+size = Vector3(0.039, 0.025, 4)
+material = ExtResource("galv")
+
+[node name="Ply1" type="CSGBox3D" parent="Lining"]
+position = Vector3(5.473, 0.45, 7.3)
+size = Vector3(0.015, 0.9, 4)
+material = ExtResource("birch")
+
+[node name="Cap1" type="CSGBox3D" parent="Lining"]
+position = Vector3(5.473, 0.9125, 7.3)
+size = Vector3(0.039, 0.025, 4)
+material = ExtResource("galv")
+
+[node name="Ply2" type="CSGBox3D" parent="Lining"]
+position = Vector3(1.78, 0.45, 9.273)
+size = Vector3(0.56, 0.9, 0.015)
+material = ExtResource("birch")
+
+[node name="Cap2" type="CSGBox3D" parent="Lining"]
+position = Vector3(1.78, 0.9125, 9.273)
+size = Vector3(0.56, 0.025, 0.039)
+material = ExtResource("galv")
+
+[node name="Ply3" type="CSGBox3D" parent="Lining"]
+position = Vector3(4.32, 0.45, 9.273)
+size = Vector3(2.36, 0.9, 0.015)
+material = ExtResource("birch")
+
+[node name="Cap3" type="CSGBox3D" parent="Lining"]
+position = Vector3(4.32, 0.9125, 9.273)
+size = Vector3(2.36, 0.025, 0.039)
+material = ExtResource("galv")
+
+[node name="Ply4" type="CSGBox3D" parent="Lining"]
+position = Vector3(2.25, 0.45, 5.327)
+size = Vector3(1.5, 0.9, 0.015)
+material = ExtResource("birch")
+
+[node name="Cap4" type="CSGBox3D" parent="Lining"]
+position = Vector3(2.25, 0.9125, 5.327)
+size = Vector3(1.5, 0.025, 0.039)
+material = ExtResource("galv")
+
+[node name="Ply5" type="CSGBox3D" parent="Lining"]
+position = Vector3(4.75, 0.45, 5.327)
+size = Vector3(1.5, 0.9, 0.015)
+material = ExtResource("birch")
+
+[node name="Cap5" type="CSGBox3D" parent="Lining"]
+position = Vector3(4.75, 0.9125, 5.327)
+size = Vector3(1.5, 0.025, 0.039)
+material = ExtResource("galv")
+
+[node name="Fit" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="BenchSeat" type="CSGBox3D" parent="Fit"]
+position = Vector3(5.26, 0.4375, 7.05)
+size = Vector3(0.44, 0.045, 2.26)
+material = ExtResource("birch")
+
+[node name="BenchShelf" type="CSGBox3D" parent="Fit"]
+position = Vector3(5.28, 0.095, 7.05)
+size = Vector3(0.4, 0.03, 2.18)
+material = ExtResource("birch")
+
+[node name="BenchEnd0" type="CSGBox3D" parent="Fit"]
+position = Vector3(5.28, 0.2075, 5.96)
+size = Vector3(0.4, 0.415, 0.044)
+material = ExtResource("birch")
+
+[node name="BenchEnd1" type="CSGBox3D" parent="Fit"]
+position = Vector3(5.28, 0.2075, 7.05)
+size = Vector3(0.4, 0.415, 0.044)
+material = ExtResource("birch")
+
+[node name="BenchEnd2" type="CSGBox3D" parent="Fit"]
+position = Vector3(5.28, 0.2075, 8.14)
+size = Vector3(0.4, 0.415, 0.044)
+material = ExtResource("birch")
+
+[node name="BenchKick" type="CSGBox3D" parent="Fit"]
+position = Vector3(5.115, 0.04, 7.05)
+size = Vector3(0.03, 0.08, 2.18)
+material = ExtResource("black")
+
+[node name="HookRail" type="CSGBox3D" parent="Fit"]
+position = Vector3(1.545, 1.66, 6.8)
+size = Vector3(0.02, 0.12, 2.1)
+material = ExtResource("birch")
+
+[node name="HatShelf" type="CSGBox3D" parent="Fit"]
+position = Vector3(1.677, 1.953, 6.8)
+size = Vector3(0.285, 0.025, 2.1)
+material = ExtResource("birch")
+
+[node name="Hook0" type="CSGBox3D" parent="Fit"]
+position = Vector3(1.592, 1.663, 5.95)
+size = Vector3(0.075, 0.015, 0.014)
+material = ExtResource("galv")
+
+[node name="HookTip0" type="CSGBox3D" parent="Fit"]
+position = Vector3(1.623, 1.683, 5.95)
+size = Vector3(0.015, 0.055, 0.014)
+material = ExtResource("galv")
+
+[node name="Hook1" type="CSGBox3D" parent="Fit"]
+position = Vector3(1.592, 1.663, 6.25)
+size = Vector3(0.075, 0.015, 0.014)
+material = ExtResource("galv")
+
+[node name="HookTip1" type="CSGBox3D" parent="Fit"]
+position = Vector3(1.623, 1.683, 6.25)
+size = Vector3(0.015, 0.055, 0.014)
+material = ExtResource("galv")
+
+[node name="Hook2" type="CSGBox3D" parent="Fit"]
+position = Vector3(1.592, 1.663, 6.55)
+size = Vector3(0.075, 0.015, 0.014)
+material = ExtResource("galv")
+
+[node name="HookTip2" type="CSGBox3D" parent="Fit"]
+position = Vector3(1.623, 1.683, 6.55)
+size = Vector3(0.015, 0.055, 0.014)
+material = ExtResource("galv")
+
+[node name="Hook3" type="CSGBox3D" parent="Fit"]
+position = Vector3(1.592, 1.663, 6.85)
+size = Vector3(0.075, 0.015, 0.014)
+material = ExtResource("galv")
+
+[node name="HookTip3" type="CSGBox3D" parent="Fit"]
+position = Vector3(1.623, 1.683, 6.85)
+size = Vector3(0.015, 0.055, 0.014)
+material = ExtResource("galv")
+
+[node name="Hook4" type="CSGBox3D" parent="Fit"]
+position = Vector3(1.592, 1.663, 7.15)
+size = Vector3(0.075, 0.015, 0.014)
+material = ExtResource("galv")
+
+[node name="HookTip4" type="CSGBox3D" parent="Fit"]
+position = Vector3(1.623, 1.683, 7.15)
+size = Vector3(0.015, 0.055, 0.014)
+material = ExtResource("galv")
+
+[node name="Hook5" type="CSGBox3D" parent="Fit"]
+position = Vector3(1.592, 1.663, 7.45)
+size = Vector3(0.075, 0.015, 0.014)
+material = ExtResource("galv")
+
+[node name="HookTip5" type="CSGBox3D" parent="Fit"]
+position = Vector3(1.623, 1.683, 7.45)
+size = Vector3(0.015, 0.055, 0.014)
+material = ExtResource("galv")
+
+[node name="Hook6" type="CSGBox3D" parent="Fit"]
+position = Vector3(1.592, 1.663, 7.75)
+size = Vector3(0.075, 0.015, 0.014)
+material = ExtResource("galv")
+
+[node name="HookTip6" type="CSGBox3D" parent="Fit"]
+position = Vector3(1.623, 1.683, 7.75)
+size = Vector3(0.015, 0.055, 0.014)
+material = ExtResource("galv")
+
+[node name="Folded0" type="CSGBox3D" parent="Fit"]
+position = Vector3(1.67, 2, 5.85)
+size = Vector3(0.22, 0.07, 0.22)
+material = ExtResource("fleece")
+
+[node name="Folded1" type="CSGBox3D" parent="Fit"]
+position = Vector3(1.67, 2, 6.15)
+size = Vector3(0.22, 0.07, 0.18)
+material = ExtResource("fleece")
+
+[node name="BootTray" type="CSGBox3D" parent="Fit"]
+position = Vector3(1.77, 0.015, 6.85)
+size = Vector3(0.42, 0.03, 1.7)
+material = ExtResource("galv")
+
+[node name="Radiator" type="CSGBox3D" parent="Fit"]
+position = Vector3(4.6, 0.415, 9.22)
+size = Vector3(1, 0.53, 0.08)
+material = ExtResource("steel")
+
+[node name="RadFin0" type="CSGBox3D" parent="Fit"]
+position = Vector3(4.16, 0.415, 9.168)
+size = Vector3(0.02, 0.49, 0.025)
+material = ExtResource("steel")
+
+[node name="RadFin1" type="CSGBox3D" parent="Fit"]
+position = Vector3(4.272, 0.415, 9.168)
+size = Vector3(0.02, 0.49, 0.025)
+material = ExtResource("steel")
+
+[node name="RadFin2" type="CSGBox3D" parent="Fit"]
+position = Vector3(4.384, 0.415, 9.168)
+size = Vector3(0.02, 0.49, 0.025)
+material = ExtResource("steel")
+
+[node name="RadFin3" type="CSGBox3D" parent="Fit"]
+position = Vector3(4.496, 0.415, 9.168)
+size = Vector3(0.02, 0.49, 0.025)
+material = ExtResource("steel")
+
+[node name="RadFin4" type="CSGBox3D" parent="Fit"]
+position = Vector3(4.608, 0.415, 9.168)
+size = Vector3(0.02, 0.49, 0.025)
+material = ExtResource("steel")
+
+[node name="RadFin5" type="CSGBox3D" parent="Fit"]
+position = Vector3(4.72, 0.415, 9.168)
+size = Vector3(0.02, 0.49, 0.025)
+material = ExtResource("steel")
+
+[node name="RadFin6" type="CSGBox3D" parent="Fit"]
+position = Vector3(4.832, 0.415, 9.168)
+size = Vector3(0.02, 0.49, 0.025)
+material = ExtResource("steel")
+
+[node name="RadFin7" type="CSGBox3D" parent="Fit"]
+position = Vector3(4.944, 0.415, 9.168)
+size = Vector3(0.02, 0.49, 0.025)
+material = ExtResource("steel")
+
+[node name="RadFin8" type="CSGBox3D" parent="Fit"]
+position = Vector3(5.056, 0.415, 9.168)
+size = Vector3(0.02, 0.49, 0.025)
+material = ExtResource("steel")
+
+[node name="RadValve" type="CSGBox3D" parent="Fit"]
+position = Vector3(4.05, 0.16, 9.2)
+size = Vector3(0.06, 0.08, 0.06)
+material = ExtResource("galv")
+
+[node name="ReelBracket" type="CSGBox3D" parent="Fit"]
+position = Vector3(1.545, 1.1, 8.45)
+size = Vector3(0.03, 0.4, 0.2)
+material = ExtResource("galv")
+
+[node name="ReelAxle" type="CSGBox3D" parent="Fit"]
+position = Vector3(1.655, 1.1, 8.45)
+size = Vector3(0.25, 0.03, 0.03)
+material = ExtResource("galv")
+
+[node name="ReelFlange0" type="CSGCylinder3D" parent="Fit"]
+position = Vector3(1.58, 1.1, 8.45)
+rotation_degrees = Vector3(0, 0, 90)
+radius = 0.2
+height = 0.015
+sides = 16
+material = ExtResource("black")
+
+[node name="ReelFlange1" type="CSGCylinder3D" parent="Fit"]
+position = Vector3(1.76, 1.1, 8.45)
+rotation_degrees = Vector3(0, 0, 90)
+radius = 0.2
+height = 0.015
+sides = 16
+material = ExtResource("black")
+
+[node name="ReelRope" type="CSGCylinder3D" parent="Fit"]
+position = Vector3(1.67, 1.1, 8.45)
+rotation_degrees = Vector3(0, 0, 90)
+radius = 0.15
+height = 0.165
+sides = 16
+material = ExtResource("rope")
+
+[node name="Thermo" type="CSGCylinder3D" parent="Fit"]
+position = Vector3(3.56, 1.55, 9.27)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.075
+height = 0.025
+sides = 16
+material = ExtResource("black")
+
+[node name="ThermoFace" type="CSGCylinder3D" parent="Fit"]
+position = Vector3(3.56, 1.55, 9.255)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.063
+height = 0.006
+sides = 16
+material = ExtResource("plastic")
+
+[node name="ThermoNeedle" type="CSGBox3D" parent="Fit"]
+position = Vector3(3.56, 1.575, 9.25)
+size = Vector3(0.01, 0.05, 0.002)
+material = ExtResource("flag")
+
+[node name="Mat" type="CSGBox3D" parent="."]
+position = Vector3(2.62, 0.006, 8.8)
+size = Vector3(1, 0.012, 0.7)
+material = ExtResource("wetmat")
+
+[node name="Slush0" type="CSGSphere3D" parent="Mat"]
+position = Vector3(-0.2006, 0.008, -0.1953)
+scale = Vector3(1, 0.3, 1.3)
+radius = 0.039
+radial_segments = 8
+rings = 4
+material = ExtResource("slush")
+
+[node name="Slush1" type="CSGSphere3D" parent="Mat"]
+position = Vector3(-0.2622, 0.008, -0.2147)
+scale = Vector3(1, 0.3, 1.3)
+radius = 0.039
+radial_segments = 8
+rings = 4
+material = ExtResource("slush")
+
+[node name="Slush2" type="CSGSphere3D" parent="Mat"]
+position = Vector3(0.3176, 0.008, 0.1742)
+scale = Vector3(1, 0.3, 1.3)
+radius = 0.052
+radial_segments = 8
+rings = 4
+material = ExtResource("slush")
+
+[node name="Slush3" type="CSGSphere3D" parent="Mat"]
+position = Vector3(-0.2113, 0.008, 0.03444)
+scale = Vector3(1, 0.3, 1.3)
+radius = 0.035
+radial_segments = 8
+rings = 4
+material = ExtResource("slush")
+
+[node name="Slush4" type="CSGSphere3D" parent="Mat"]
+position = Vector3(-0.2488, 0.008, -0.1937)
+scale = Vector3(1, 0.3, 1.3)
+radius = 0.033
+radial_segments = 8
+rings = 4
+material = ExtResource("slush")
+
+[node name="Slush5" type="CSGSphere3D" parent="Mat"]
+position = Vector3(0.3249, 0.008, 0.1893)
+scale = Vector3(1, 0.3, 1.3)
+radius = 0.053
+radial_segments = 8
+rings = 4
+material = ExtResource("slush")
+
+[node name="Slush6" type="CSGSphere3D" parent="Mat"]
+position = Vector3(0.2283, 0.008, -0.1475)
+scale = Vector3(1, 0.3, 1.3)
+radius = 0.036
+radial_segments = 8
+rings = 4
+material = ExtResource("slush")
+
+[node name="Mitt0" type="CSGSphere3D" parent="Fit"]
+position = Vector3(4.3, 0.7, 9.21)
+rotation_degrees = Vector3(0, 0, 8)
+scale = Vector3(0.55, 1, 0.32)
+radius = 0.11
+radial_segments = 10
+rings = 6
+material = ExtResource("wool")
+
+[node name="Thumb0" type="CSGSphere3D" parent="Fit"]
+position = Vector3(4.255, 0.67, 9.21)
+rotation_degrees = Vector3(0, 0, -35)
+scale = Vector3(0.35, 0.8, 0.3)
+radius = 0.06
+radial_segments = 8
+rings = 4
+material = ExtResource("wool")
+
+[node name="Mitt1" type="CSGSphere3D" parent="Fit"]
+position = Vector3(4.45, 0.7, 9.21)
+rotation_degrees = Vector3(0, 0, -6)
+scale = Vector3(0.55, 1, 0.32)
+radius = 0.11
+radial_segments = 10
+rings = 6
+material = ExtResource("wool")
+
+[node name="Thumb1" type="CSGSphere3D" parent="Fit"]
+position = Vector3(4.495, 0.67, 9.21)
+rotation_degrees = Vector3(0, 0, 35)
+scale = Vector3(0.35, 0.8, 0.3)
+radius = 0.06
+radial_segments = 8
+rings = 4
+material = ExtResource("wool")
+
+[node name="Mitt2" type="CSGSphere3D" parent="Fit"]
+position = Vector3(4.75, 0.7, 9.21)
+rotation_degrees = Vector3(0, 0, 4)
+scale = Vector3(0.55, 1, 0.32)
+radius = 0.11
+radial_segments = 10
+rings = 6
+material = ExtResource("shell")
+
+[node name="Thumb2" type="CSGSphere3D" parent="Fit"]
+position = Vector3(4.705, 0.67, 9.21)
+rotation_degrees = Vector3(0, 0, -35)
+scale = Vector3(0.35, 0.8, 0.3)
+radius = 0.06
+radial_segments = 8
+rings = 4
+material = ExtResource("shell")
+
+[node name="Mitt3" type="CSGSphere3D" parent="Fit"]
+position = Vector3(4.88, 0.7, 9.21)
+rotation_degrees = Vector3(0, 0, -10)
+scale = Vector3(0.55, 1, 0.32)
+radius = 0.11
+radial_segments = 10
+rings = 6
+material = ExtResource("shell")
+
+[node name="Thumb3" type="CSGSphere3D" parent="Fit"]
+position = Vector3(4.925, 0.67, 9.21)
+rotation_degrees = Vector3(0, 0, 35)
+scale = Vector3(0.35, 0.8, 0.3)
+radius = 0.06
+radial_segments = 8
+rings = 4
+material = ExtResource("shell")
+
+[node name="Coat0" type="CSGCylinder3D" parent="Fit"]
+position = Vector3(1.68, 1.14, 6.25)
+scale = Vector3(0.5, 1, 1)
+radius = 0.21
+height = 0.82
+sides = 12
+material = ExtResource("fleece")
+
+[node name="Shoulder0" type="CSGSphere3D" parent="Fit"]
+position = Vector3(1.68, 1.55, 6.25)
+scale = Vector3(0.5, 0.42, 1)
+radius = 0.21
+radial_segments = 12
+rings = 6
+material = ExtResource("fleece")
+
+[node name="Hood0" type="CSGSphere3D" parent="Fit"]
+position = Vector3(1.62, 1.62, 6.25)
+scale = Vector3(0.6, 0.8, 0.9)
+radius = 0.12
+radial_segments = 10
+rings = 5
+material = ExtResource("fleece")
+
+[node name="Sleeve00" type="CSGCylinder3D" parent="Fit"]
+position = Vector3(1.7, 1.2, 6.05)
+rotation_degrees = Vector3(-4, 0, 0)
+radius = 0.06
+height = 0.62
+sides = 8
+material = ExtResource("fleece")
+
+[node name="Sleeve01" type="CSGCylinder3D" parent="Fit"]
+position = Vector3(1.7, 1.2, 6.45)
+rotation_degrees = Vector3(4, 0, 0)
+radius = 0.06
+height = 0.62
+sides = 8
+material = ExtResource("fleece")
+
+[node name="Coat1" type="CSGCylinder3D" parent="Fit"]
+position = Vector3(1.68, 1.09, 6.85)
+scale = Vector3(0.5, 1, 1)
+radius = 0.21
+height = 0.92
+sides = 12
+material = ExtResource("shell")
+
+[node name="Shoulder1" type="CSGSphere3D" parent="Fit"]
+position = Vector3(1.68, 1.55, 6.85)
+scale = Vector3(0.5, 0.42, 1)
+radius = 0.21
+radial_segments = 12
+rings = 6
+material = ExtResource("shell")
+
+[node name="Hood1" type="CSGSphere3D" parent="Fit"]
+position = Vector3(1.62, 1.62, 6.85)
+scale = Vector3(0.6, 0.8, 0.9)
+radius = 0.12
+radial_segments = 10
+rings = 5
+material = ExtResource("shell")
+
+[node name="Sleeve10" type="CSGCylinder3D" parent="Fit"]
+position = Vector3(1.7, 1.2, 6.65)
+rotation_degrees = Vector3(-4, 0, 0)
+radius = 0.06
+height = 0.62
+sides = 8
+material = ExtResource("shell")
+
+[node name="Sleeve11" type="CSGCylinder3D" parent="Fit"]
+position = Vector3(1.7, 1.2, 7.05)
+rotation_degrees = Vector3(4, 0, 0)
+radius = 0.06
+height = 0.62
+sides = 8
+material = ExtResource("shell")
+
+[node name="ShovelHandle" type="CSGCylinder3D" parent="Fit"]
+position = Vector3(3.32, 0.62, 9.12)
+rotation_degrees = Vector3(-12, 0, 0)
+radius = 0.016
+height = 1.15
+material = ExtResource("birch")
+
+[node name="ShovelBlade" type="CSGBox3D" parent="Fit"]
+position = Vector3(3.32, 0.17, 9)
+size = Vector3(0.4, 0.34, 0.02)
+material = ExtResource("black")
+
+[node name="Wellies" parent="." instance=ExtResource("wellies")]
+position = Vector3(1.78, 0.03, 6.85)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Extinguisher" type="Node3D" parent="."]
+position = Vector3(5.3, 0, 5.52)
+rotation_degrees = Vector3(0, -135, 0)
+
+[node name="Model" parent="Extinguisher" instance=ExtResource("extinguisher")]
+
+[node name="BoardBack" type="CSGBox3D" parent="Fit"]
+position = Vector3(4.68, 1.55, 5.315)
+size = Vector3(0.9, 0.6, 0.03)
+material = ExtResource("black")
+
+[node name="NoticeBoard" type="MeshInstance3D" parent="."]
+position = Vector3(4.68, 1.55, 5.332)
+mesh = SubResource("board_mesh")
+surface_material_override/0 = SubResource("board_mat")
+
+[node name="BootTone" type="Area3D" parent="."]
+script = ExtResource("tone")
+position = Vector3(3.5, 1.35, 7.3)
+stream = ExtResource("hvac")
+volume_db = -23.0
+fade_time = 1.0
+
+[node name="Shape" type="CollisionShape3D" parent="BootTone"]
+shape = SubResource("boot_box")
+
+[node name="BootWind" type="Area3D" parent="."]
+script = ExtResource("wind")
+position = Vector3(3.5, 1.35, 7.3)
+streams = {"default": ExtResource("muffled")}
+gust_db = Vector2(-3, 2)
+volumes = {"blizzard": 0.0, "overcast_hail": -3.0, "clear": -9.0, "night": -9.0}
+volume_db = -17.0
+fade_time = 1.0
+
+[node name="Shape" type="CollisionShape3D" parent="BootWind"]
+shape = SubResource("boot_box")
+
+[node name="RadiatorTick" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(4.6, 0.4, 9.15)
+stream = ExtResource("tick")
+volume_db = -20.0
+unit_size = 1.5
+autoplay = true
+max_distance = 8.0
+
+[node name="Hut" type="Node3D" parent="."]
+script = ExtResource("room")
+position = Vector3(-30, 0, 45)
+size = Vector3(3, 2.4, 3)
+thickness = 0.2
+openings = [{"wall": "n", "at": 0.0, "w": 0.9, "h": 2.0}, {"wall": "e", "at": -0.6, "w": 0.6, "h": 0.5, "sill": 1.2}]
+floor_material = ExtResource("birch")
+wall_material = ExtResource("birch")
+ceiling_material = ExtResource("birch")
+trim_material = ExtResource("galv")
+footstep = "wood"
+
+[node name="HutIndoors" type="Node3D" parent="."]
+script = ExtResource("indoors")
+position = Vector3(-30, 0, 45)
+size = Vector3(3.18, 2.6, 3.4)
+daylight = 0.3
+exposure = 1.3
+base_ambient = Color(0.6, 0.57, 0.52, 1)
+
+[node name="HutClad" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="N" type="CSGBox3D" parent="HutClad"]
+position = Vector3(-30, 1.325, 43.27)
+size = Vector3(3.5, 2.65, 0.05)
+material = ExtResource("hutclad")
+
+[node name="S" type="CSGBox3D" parent="HutClad"]
+position = Vector3(-30, 1.325, 46.73)
+size = Vector3(3.5, 2.65, 0.05)
+material = ExtResource("hutclad")
+
+[node name="E" type="CSGBox3D" parent="HutClad"]
+position = Vector3(-28.27, 1.325, 45)
+size = Vector3(0.05, 2.65, 3.4)
+material = ExtResource("hutclad")
+
+[node name="W" type="CSGBox3D" parent="HutClad"]
+position = Vector3(-31.73, 1.325, 45)
+size = Vector3(0.05, 2.65, 3.4)
+material = ExtResource("hutclad")
+
+[node name="FlashN" type="CSGBox3D" parent="HutClad"]
+position = Vector3(-30, 2.625, 43.26)
+size = Vector3(3.6, 0.15, 0.08)
+material = ExtResource("galv")
+
+[node name="FlashS" type="CSGBox3D" parent="HutClad"]
+position = Vector3(-30, 2.625, 46.74)
+size = Vector3(3.6, 0.15, 0.08)
+material = ExtResource("galv")
+
+[node name="FlashE" type="CSGBox3D" parent="HutClad"]
+position = Vector3(-28.26, 2.625, 45)
+size = Vector3(0.08, 0.15, 3.56)
+material = ExtResource("galv")
+
+[node name="FlashW" type="CSGBox3D" parent="HutClad"]
+position = Vector3(-31.74, 2.625, 45)
+size = Vector3(0.08, 0.15, 3.56)
+material = ExtResource("galv")
+
+[node name="DoorFrameL" type="CSGBox3D" parent="HutClad"]
+position = Vector3(-30.48, 1.035, 43.25)
+size = Vector3(0.07, 2.07, 0.1)
+material = ExtResource("galv")
+
+[node name="DoorFrameR" type="CSGBox3D" parent="HutClad"]
+position = Vector3(-29.52, 1.035, 43.25)
+size = Vector3(0.07, 2.07, 0.1)
+material = ExtResource("galv")
+
+[node name="DoorFrameH" type="CSGBox3D" parent="HutClad"]
+position = Vector3(-30, 2.035, 43.25)
+size = Vector3(1.04, 0.07, 0.1)
+material = ExtResource("galv")
+
+[node name="WinFrameL" type="CSGBox3D" parent="HutClad"]
+position = Vector3(-28.25, 1.45, 44.06)
+size = Vector3(0.1, 0.64, 0.07)
+material = ExtResource("galv")
+
+[node name="WinFrameR" type="CSGBox3D" parent="HutClad"]
+position = Vector3(-28.25, 1.45, 44.73)
+size = Vector3(0.1, 0.64, 0.07)
+material = ExtResource("galv")
+
+[node name="WinFrameH" type="CSGBox3D" parent="HutClad"]
+position = Vector3(-28.25, 1.735, 44.4)
+size = Vector3(0.1, 0.07, 0.74)
+material = ExtResource("galv")
+
+[node name="WinFrameB" type="CSGBox3D" parent="HutClad"]
+position = Vector3(-28.27, 1.165, 44.4)
+size = Vector3(0.15, 0.07, 0.8)
+material = ExtResource("galv")
+
+[node name="CutDoor" type="CSGBox3D" parent="HutClad"]
+position = Vector3(-30, 0.95, 43.25)
+size = Vector3(0.9, 2.1, 0.3)
+operation = 2
+
+[node name="CutWin" type="CSGBox3D" parent="HutClad"]
+position = Vector3(-28.25, 1.45, 44.4)
+size = Vector3(0.3, 0.5, 0.6)
+operation = 2
+
+[node name="HutPane" type="MeshInstance3D" parent="."]
+position = Vector3(-28.4, 1.45, 44.4)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("hutpane_mesh")
+surface_material_override/0 = ExtResource("glasslit")
+cast_shadow = 0
+
+[node name="HutThreshold" type="CSGBox3D" parent="."]
+position = Vector3(-30, 0.012, 43.38)
+size = Vector3(0.9, 0.024, 0.34)
+material = ExtResource("galv")
+use_collision = true
+
+[node name="HutStep" type="StaticBody3D" parent="."]
+position = Vector3(-30, -0.097, 42.87)
+rotation_degrees = Vector3(-11.5, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="HutStep"]
+shape = SubResource("hutstep_shape")
+
+[node name="HutDoor" type="Node3D" parent="."]
+script = ExtResource("door")
+position = Vector3(-30.52, 0, 43.5)
+prompt = "Open"
+open_angle = -92.0
+duration = 1.0
+auto_close = 2.5
+draught = NodePath("../HutDraught")
+draught_db = -5.0
+open_sound = ExtResource("latch")
+close_sound = ExtResource("latch")
+doorway_offset = Vector3(0.52, 1, -0.005)
+
+[node name="Body" type="AnimatableBody3D" parent="HutDoor"]
+sync_to_physics = false
+
+[node name="Shape" type="CollisionShape3D" parent="HutDoor/Body"]
+position = Vector3(0.52, 0.995, -0.15)
+shape = SubResource("hutleaf_shape")
+
+[node name="Leaf" type="MeshInstance3D" parent="HutDoor/Body"]
+position = Vector3(0.52, 0.995, -0.15)
+mesh = SubResource("hutleaf_mesh")
+surface_material_override/0 = ExtResource("leaf")
+
+[node name="Hardware" type="CSGCombiner3D" parent="HutDoor/Body"]
+
+[node name="Latch" type="CSGBox3D" parent="HutDoor/Body/Hardware"]
+position = Vector3(0.8, 1, -0.2)
+size = Vector3(0.035, 0.26, 0.035)
+material = ExtResource("galv")
+
+[node name="Plate" type="CSGBox3D" parent="HutDoor/Body/Hardware"]
+position = Vector3(0.8, 1, -0.188)
+size = Vector3(0.09, 0.36, 0.01)
+material = ExtResource("galv")
+
+[node name="InnerLever" type="CSGBox3D" parent="HutDoor/Body/Hardware"]
+position = Vector3(0.78, 1, -0.095)
+size = Vector3(0.12, 0.025, 0.03)
+material = ExtResource("black")
+
+[node name="HutDraught" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(-30, 1.2, 43)
+stream = ExtResource("field")
+volume_db = -60.0
+unit_size = 2.5
+
+[node name="HutDome" type="Node3D" parent="."]
+script = ExtResource("fixture")
+position = Vector3(-30, 2.4, 45.3)
+kind = "dome"
+color = Color(0.98, 0.96, 0.92, 1)
+energy = 1.6
+light_range = 4.0
+dome_diameter = 0.28
+
+[node name="HutSwitch" parent="." instance=ExtResource("switch")]
+position = Vector3(-29.4, 1.2, 43.51)
+fixtures = Array[NodePath]([NodePath("../HutDome")])
+
+[node name="HutDoorLamp" type="Node3D" parent="."]
+script = ExtResource("fixture")
+position = Vector3(-30, 2.22, 43.18)
+rotation_degrees = Vector3(0, 0, 180)
+kind = "sconce"
+color = Color(1, 0.76, 0.5, 1)
+energy = 2.2
+light_range = 10.0
+source_glow = 2.5
+
+[node name="HutLampHood" type="CSGCombiner3D" parent="."]
+
+[node name="Hood" type="CSGCylinder3D" parent="HutLampHood"]
+position = Vector3(-30, 2.33, 43.14)
+radius = 0.17
+height = 0.04
+material = ExtResource("galv")
+
+[node name="Arm" type="CSGBox3D" parent="HutLampHood"]
+position = Vector3(-30, 2.38, 43.2)
+size = Vector3(0.04, 0.04, 0.14)
+material = ExtResource("galv")
+
+[node name="HutFit" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="RackPost0" type="CSGBox3D" parent="HutFit"]
+position = Vector3(-31.1, 0.675, 46.02)
+size = Vector3(0.03, 1.35, 0.03)
+material = ExtResource("galv")
+
+[node name="RackPost1" type="CSGBox3D" parent="HutFit"]
+position = Vector3(-30.5, 0.675, 46.02)
+size = Vector3(0.03, 1.35, 0.03)
+material = ExtResource("galv")
+
+[node name="RackPost2" type="CSGBox3D" parent="HutFit"]
+position = Vector3(-31.1, 0.675, 46.46)
+size = Vector3(0.03, 1.35, 0.03)
+material = ExtResource("galv")
+
+[node name="RackPost3" type="CSGBox3D" parent="HutFit"]
+position = Vector3(-30.5, 0.675, 46.46)
+size = Vector3(0.03, 1.35, 0.03)
+material = ExtResource("galv")
+
+[node name="RackShelf0" type="CSGBox3D" parent="HutFit"]
+position = Vector3(-30.8, 0.16, 46.24)
+size = Vector3(0.6, 0.02, 0.44)
+material = ExtResource("galv")
+
+[node name="RackShelf1" type="CSGBox3D" parent="HutFit"]
+position = Vector3(-30.8, 0.61, 46.24)
+size = Vector3(0.6, 0.02, 0.44)
+material = ExtResource("galv")
+
+[node name="RackShelf2" type="CSGBox3D" parent="HutFit"]
+position = Vector3(-30.8, 1.06, 46.24)
+size = Vector3(0.6, 0.02, 0.44)
+material = ExtResource("galv")
+
+[node name="Battery" type="CSGBox3D" parent="HutFit"]
+position = Vector3(-30.81, 0.31, 46.24)
+size = Vector3(0.38, 0.28, 0.32)
+material = ExtResource("flag")
+
+[node name="Logger" type="CSGBox3D" parent="HutFit"]
+position = Vector3(-30.81, 0.74, 46.27)
+size = Vector3(0.42, 0.24, 0.3)
+material = ExtResource("plastic")
+
+[node name="Modem" type="CSGBox3D" parent="HutFit"]
+position = Vector3(-30.8, 1.12, 46.27)
+size = Vector3(0.29, 0.1, 0.25)
+material = ExtResource("black")
+
+[node name="Desk" type="CSGBox3D" parent="HutFit"]
+position = Vector3(-28.78, 0.75, 44.8)
+size = Vector3(0.56, 0.04, 1.6)
+material = ExtResource("birch")
+
+[node name="DeskSide0" type="CSGBox3D" parent="HutFit"]
+position = Vector3(-28.78, 0.365, 44.04)
+size = Vector3(0.52, 0.73, 0.04)
+material = ExtResource("birch")
+
+[node name="DeskSide1" type="CSGBox3D" parent="HutFit"]
+position = Vector3(-28.78, 0.365, 45.56)
+size = Vector3(0.52, 0.73, 0.04)
+material = ExtResource("birch")
+
+[node name="DeskModesty" type="CSGBox3D" parent="HutFit"]
+position = Vector3(-28.54, 0.49, 44.8)
+size = Vector3(0.04, 0.48, 1.48)
+material = ExtResource("birch")
+
+[node name="Clipboard" type="CSGBox3D" parent="HutFit"]
+position = Vector3(-28.84, 0.773, 44.86)
+size = Vector3(0.22, 0.006, 0.32)
+material = ExtResource("birch")
+
+[node name="ClipPaper" type="CSGBox3D" parent="HutFit"]
+position = Vector3(-28.84, 0.777, 44.86)
+size = Vector3(0.2, 0.002, 0.27)
+material = ExtResource("plastic")
+
+[node name="Clip" type="CSGBox3D" parent="HutFit"]
+position = Vector3(-28.84, 0.783, 44.71)
+size = Vector3(0.08, 0.014, 0.04)
+material = ExtResource("galv")
+
+[node name="StoolSeat" type="CSGBox3D" parent="HutFit"]
+position = Vector3(-29.35, 0.6075, 45.3)
+size = Vector3(0.38, 0.045, 0.38)
+material = ExtResource("birch")
+
+[node name="StoolLeg0" type="CSGBox3D" parent="HutFit"]
+position = Vector3(-29.5, 0.2925, 45.15)
+size = Vector3(0.04, 0.585, 0.04)
+material = ExtResource("birch")
+
+[node name="StoolLeg1" type="CSGBox3D" parent="HutFit"]
+position = Vector3(-29.2, 0.2925, 45.15)
+size = Vector3(0.04, 0.585, 0.04)
+material = ExtResource("birch")
+
+[node name="StoolLeg2" type="CSGBox3D" parent="HutFit"]
+position = Vector3(-29.5, 0.2925, 45.45)
+size = Vector3(0.04, 0.585, 0.04)
+material = ExtResource("birch")
+
+[node name="StoolLeg3" type="CSGBox3D" parent="HutFit"]
+position = Vector3(-29.2, 0.2925, 45.45)
+size = Vector3(0.04, 0.585, 0.04)
+material = ExtResource("birch")
+
+[node name="StoolRailX" type="CSGBox3D" parent="HutFit"]
+position = Vector3(-29.35, 0.195, 45.15)
+size = Vector3(0.3, 0.03, 0.03)
+material = ExtResource("birch")
+
+[node name="StoolRailX2" type="CSGBox3D" parent="HutFit"]
+position = Vector3(-29.35, 0.195, 45.45)
+size = Vector3(0.3, 0.03, 0.03)
+material = ExtResource("birch")
+
+[node name="StoolRailZ" type="CSGBox3D" parent="HutFit"]
+position = Vector3(-29.5, 0.275, 45.3)
+size = Vector3(0.03, 0.03, 0.3)
+material = ExtResource("birch")
+
+[node name="StoolRailZ2" type="CSGBox3D" parent="HutFit"]
+position = Vector3(-29.2, 0.275, 45.3)
+size = Vector3(0.03, 0.03, 0.3)
+material = ExtResource("birch")
+
+[node name="ShieldBracket" type="CSGBox3D" parent="HutFit"]
+position = Vector3(-31.35, 1.415, 45.5)
+size = Vector3(0.3, 0.03, 0.06)
+material = ExtResource("galv")
+
+[node name="Shield0" type="CSGCylinder3D" parent="HutFit"]
+position = Vector3(-31.2, 1.25, 45.5)
+radius = 0.1
+height = 0.012
+sides = 12
+material = ExtResource("plastic")
+
+[node name="Shield1" type="CSGCylinder3D" parent="HutFit"]
+position = Vector3(-31.2, 1.285, 45.5)
+radius = 0.1
+height = 0.012
+sides = 12
+material = ExtResource("plastic")
+
+[node name="Shield2" type="CSGCylinder3D" parent="HutFit"]
+position = Vector3(-31.2, 1.32, 45.5)
+radius = 0.1
+height = 0.012
+sides = 12
+material = ExtResource("plastic")
+
+[node name="Shield3" type="CSGCylinder3D" parent="HutFit"]
+position = Vector3(-31.2, 1.355, 45.5)
+radius = 0.1
+height = 0.012
+sides = 12
+material = ExtResource("plastic")
+
+[node name="Shield4" type="CSGCylinder3D" parent="HutFit"]
+position = Vector3(-31.2, 1.39, 45.5)
+radius = 0.1
+height = 0.012
+sides = 12
+material = ExtResource("plastic")
+
+[node name="Shield5" type="CSGCylinder3D" parent="HutFit"]
+position = Vector3(-31.2, 1.425, 45.5)
+radius = 0.1
+height = 0.012
+sides = 12
+material = ExtResource("plastic")
+
+[node name="LoggerHum" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(-30.8, 0.8, 46.2)
+stream = ExtResource("fan")
+volume_db = -26.0
+unit_size = 1.0
+autoplay = true
+max_distance = 6.0
+
+[node name="LoggerLED" type="MeshInstance3D" parent="."]
+position = Vector3(-30.81, 0.8, 46.12)
+mesh = SubResource("led_mesh")
+surface_material_override/0 = SubResource("led_mat")
+
+[node name="HutWind" type="Area3D" parent="."]
+script = ExtResource("wind")
+position = Vector3(-30, 1.2, 45)
+streams = {"default": ExtResource("muffled")}
+gust_db = Vector2(-3, 2)
+volumes = {"blizzard": 0.0, "overcast_hail": -3.0, "clear": -8.0, "night": -8.0}
+volume_db = -15.0
+fade_time = 1.0
+
+[node name="Shape" type="CollisionShape3D" parent="HutWind"]
+shape = SubResource("hut_box")
+
+[node name="HutScreen" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(-31.85, 1.4, 45)
+stream = ExtResource("rattle")
+volume_db = -18.0
+unit_size = 2.0
+max_distance = 18.0
+autoplay = true
+
+[node name="Masts" type="CSGCombiner3D" parent="."]
+
+[node name="HutPipe" type="CSGCylinder3D" parent="Masts"]
+position = Vector3(-28.65, 4.3, 43.65)
+radius = 0.03
+height = 3.4
+sides = 8
+material = ExtResource("galv")
+
+[node name="HutArm" type="CSGBox3D" parent="Masts"]
+position = Vector3(-28.65, 5.915, 43.65)
+size = Vector3(0.9, 0.03, 0.03)
+material = ExtResource("galv")
+
+[node name="HutHub" type="CSGCylinder3D" parent="Masts"]
+position = Vector3(-29.1, 6.02, 43.65)
+radius = 0.025
+height = 0.18
+material = ExtResource("black")
+
+[node name="HutSpoke0" type="CSGBox3D" parent="Masts"]
+position = Vector3(-29.04, 6.105, 43.67)
+size = Vector3(0.1376, 0.01, 0.04565)
+material = ExtResource("black")
+
+[node name="HutCup0" type="CSGSphere3D" parent="Masts"]
+position = Vector3(-28.97, 6.105, 43.68)
+radius = 0.035
+radial_segments = 8
+rings = 4
+material = ExtResource("black")
+
+[node name="HutSpoke1" type="CSGBox3D" parent="Masts"]
+position = Vector3(-29.15, 6.105, 43.7)
+size = Vector3(0.1039, 0.01, 0.1039)
+material = ExtResource("black")
+
+[node name="HutCup1" type="CSGSphere3D" parent="Masts"]
+position = Vector3(-29.19, 6.105, 43.74)
+radius = 0.035
+radial_segments = 8
+rings = 4
+material = ExtResource("black")
+
+[node name="HutSpoke2" type="CSGBox3D" parent="Masts"]
+position = Vector3(-29.12, 6.105, 43.59)
+size = Vector3(0.04565, 0.01, 0.1376)
+material = ExtResource("black")
+
+[node name="HutCup2" type="CSGSphere3D" parent="Masts"]
+position = Vector3(-29.13, 6.105, 43.52)
+radius = 0.035
+radial_segments = 8
+rings = 4
+material = ExtResource("black")
+
+[node name="HutVanePost" type="CSGCylinder3D" parent="Masts"]
+position = Vector3(-28.2, 6.05, 43.65)
+radius = 0.012
+height = 0.2
+material = ExtResource("galv")
+
+[node name="HutVaneBar" type="CSGBox3D" parent="Masts"]
+position = Vector3(-28.15, 6.147, 43.65)
+size = Vector3(0.5, 0.015, 0.012)
+material = ExtResource("galv")
+
+[node name="HutVaneFin" type="CSGBox3D" parent="Masts"]
+position = Vector3(-27.96, 6.16, 43.65)
+size = Vector3(0.18, 0.12, 0.006)
+material = ExtResource("plastic")
+
+[node name="HutShArm" type="CSGBox3D" parent="Masts"]
+position = Vector3(-28.52, 4.485, 43.65)
+size = Vector3(0.25, 0.03, 0.024)
+material = ExtResource("galv")
+
+[node name="HutSh0" type="CSGCylinder3D" parent="Masts"]
+position = Vector3(-28.37, 4.27, 43.65)
+radius = 0.1
+height = 0.012
+sides = 12
+material = ExtResource("plastic")
+
+[node name="HutSh1" type="CSGCylinder3D" parent="Masts"]
+position = Vector3(-28.37, 4.305, 43.65)
+radius = 0.1
+height = 0.012
+sides = 12
+material = ExtResource("plastic")
+
+[node name="HutSh2" type="CSGCylinder3D" parent="Masts"]
+position = Vector3(-28.37, 4.34, 43.65)
+radius = 0.1
+height = 0.012
+sides = 12
+material = ExtResource("plastic")
+
+[node name="HutSh3" type="CSGCylinder3D" parent="Masts"]
+position = Vector3(-28.37, 4.375, 43.65)
+radius = 0.1
+height = 0.012
+sides = 12
+material = ExtResource("plastic")
+
+[node name="HutSh4" type="CSGCylinder3D" parent="Masts"]
+position = Vector3(-28.37, 4.41, 43.65)
+radius = 0.1
+height = 0.012
+sides = 12
+material = ExtResource("plastic")
+
+[node name="HutSh5" type="CSGCylinder3D" parent="Masts"]
+position = Vector3(-28.37, 4.445, 43.65)
+radius = 0.1
+height = 0.012
+sides = 12
+material = ExtResource("plastic")
+
+[node name="HutBeaconPost" type="CSGCylinder3D" parent="Masts"]
+position = Vector3(-28.65, 6.2, 43.65)
+radius = 0.015
+height = 0.4
+material = ExtResource("galv")
+
+[node name="HutBeacon" parent="." instance=ExtResource("beacon")]
+position = Vector3(-28.65, 6.46, 43.65)
+
+[node name="DriftBootW" type="Node3D" parent="."]
+script = ExtResource("drift")
+position = Vector3(1.14, 0, 7.5)
+rotation_degrees = Vector3(0, -90, 0)
+length = 4.2
+reach = 5.0
+height = 2.4
+taper = 1.8
+seed = 11
+
+[node name="DriftBootE" type="Node3D" parent="."]
+script = ExtResource("drift")
+position = Vector3(5.86, 0, 7.5)
+rotation_degrees = Vector3(0, 90, 0)
+length = 4.2
+reach = 5.5
+height = 2.6
+taper = 1.8
+seed = 12
+
+[node name="DriftBootS" type="Node3D" parent="."]
+script = ExtResource("drift")
+position = Vector3(4.75, 0, 9.66)
+length = 2.0
+reach = 3.2
+height = 0.95
+taper = 0.9
+seed = 13
+
+[node name="DriftDoorW" type="Node3D" parent="."]
+script = ExtResource("drift")
+position = Vector3(0, 0, 11)
+kind = "mound"
+length = 3.0
+reach = 2.6
+height = 1.1
+seed = 27
+
+[node name="DriftComSE" type="Node3D" parent="."]
+script = ExtResource("drift")
+position = Vector3(6.6, 0, 5.36)
+length = 1.4
+reach = 5.0
+height = 2.2
+taper = 0.8
+seed = 28
+
+[node name="Cornice" type="CSGCylinder3D" parent="."]
+position = Vector3(3.5, 3.07, 9.66)
+rotation_degrees = Vector3(0, 0, 90)
+radius = 0.16
+height = 4.95
+sides = 10
+material = ExtResource("snowlit")
+
+[node name="CorniceE" type="CSGCylinder3D" parent="."]
+position = Vector3(5.88, 3.07, 7.48)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.13
+height = 4.3
+sides = 10
+material = ExtResource("snowlit")
+
+[node name="CorniceW" type="CSGCylinder3D" parent="."]
+position = Vector3(1.12, 3.07, 7.48)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.13
+height = 4.3
+sides = 10
+material = ExtResource("snowlit")
+
+[node name="RoofBoot" type="Node3D" parent="."]
+script = ExtResource("drift")
+position = Vector3(3.5, 3, 7.45)
+kind = "mound"
+length = 4.5
+reach = 2.1
+height = 0.3
+sink = 0.0
+roughness = 0.04
+follow_ground = false
+collision = false
+seed = 32
+
+[node name="RoofHut" type="Node3D" parent="."]
+script = ExtResource("drift")
+position = Vector3(-30, 2.6, 45)
+kind = "mound"
+length = 3.4
+reach = 1.7
+height = 0.25
+sink = 0.0
+roughness = 0.04
+follow_ground = false
+collision = false
+seed = 34
+
+[node name="DriftHutW" type="Node3D" parent="."]
+script = ExtResource("drift")
+position = Vector3(-31.75, 0, 45)
+rotation_degrees = Vector3(0, -90, 0)
+length = 3.3
+reach = 3.5
+height = 1.2
+taper = 1.2
+seed = 35
+
+[node name="DriftHutE" type="Node3D" parent="."]
+script = ExtResource("drift")
+position = Vector3(-28.25, 0, 45.4)
+rotation_degrees = Vector3(0, 90, 0)
+length = 2.5
+reach = 4.0
+height = 0.9
+taper = 1.0
+seed = 36
+
+[node name="DriftHutS" type="Node3D" parent="."]
+script = ExtResource("drift")
+position = Vector3(-30, 0, 46.75)
+length = 3.3
+reach = 4.0
+height = 1.4
+taper = 1.2
+seed = 37
+
+[node name="DriftHutNW" type="Node3D" parent="."]
+script = ExtResource("drift")
+position = Vector3(-31.15, 0, 43.25)
+rotation_degrees = Vector3(0, 180, 0)
+length = 1.1
+reach = 2.5
+height = 0.9
+taper = 0.5
+seed = 38
+
+[node name="Dune1" type="Node3D" parent="."]
+script = ExtResource("drift")
+position = Vector3(-8, 0, 30)
+rotation_degrees = Vector3(0, 90, 0)
+kind = "dune"
+length = 16.0
+reach = 6.0
+height = 1.4
+taper = 5.0
+seed = 21
+
+[node name="Dune2" type="Node3D" parent="."]
+script = ExtResource("drift")
+position = Vector3(22, 0, 25)
+rotation_degrees = Vector3(0, 90, 0)
+kind = "dune"
+length = 14.0
+reach = 5.0
+height = 1.1
+taper = 5.0
+seed = 22
+
+[node name="Dune3" type="Node3D" parent="."]
+script = ExtResource("drift")
+position = Vector3(-3, 0, 52)
+rotation_degrees = Vector3(0, 75, 0)
+kind = "dune"
+length = 18.0
+reach = 7.0
+height = 1.0
+taper = 5.0
+seed = 23
+
+[node name="Dune4" type="Node3D" parent="."]
+script = ExtResource("drift")
+position = Vector3(27, 0, 48)
+rotation_degrees = Vector3(0, 100, 0)
+kind = "dune"
+length = 12.0
+reach = 5.0
+height = 0.9
+taper = 4.0
+seed = 24
+
+[node name="Dune5" type="Node3D" parent="."]
+script = ExtResource("drift")
+position = Vector3(-14, 0, 47)
+rotation_degrees = Vector3(0, 90, 0)
+kind = "dune"
+length = 12.0
+reach = 5.0
+height = 1.2
+taper = 4.0
+seed = 26
+
+[node name="Mound1" type="Node3D" parent="."]
+script = ExtResource("drift")
+position = Vector3(15, 0, 15)
+kind = "mound"
+length = 8.0
+reach = 3.0
+height = 0.7
+seed = 25
+
+[node name="GuideRope" type="Node3D" parent="."]
+
+[node name="Post0" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(1.6, 0.305, 10.6)
+mesh = SubResource("post_mesh")
+surface_material_override/0 = ExtResource("galv")
+
+[node name="Eye0" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(1.6, 0.955, 10.6)
+mesh = SubResource("eye_mesh")
+surface_material_override/0 = ExtResource("black")
+
+[node name="Tape0" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(1.6, 1.025, 10.6)
+mesh = SubResource("tape_mesh")
+surface_material_override/0 = ExtResource("reflect")
+cast_shadow = 0
+
+[node name="Post1" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-1.182, 0.323, 13.49)
+mesh = SubResource("post_mesh")
+surface_material_override/0 = ExtResource("galv")
+
+[node name="Eye1" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-1.182, 0.973, 13.49)
+mesh = SubResource("eye_mesh")
+surface_material_override/0 = ExtResource("black")
+
+[node name="Tape1" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-1.182, 1.043, 13.49)
+mesh = SubResource("tape_mesh")
+surface_material_override/0 = ExtResource("reflect")
+cast_shadow = 0
+
+[node name="Post2" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-3.964, 0.542, 16.38)
+mesh = SubResource("post_mesh")
+surface_material_override/0 = ExtResource("galv")
+
+[node name="Eye2" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-3.964, 1.192, 16.38)
+mesh = SubResource("eye_mesh")
+surface_material_override/0 = ExtResource("black")
+
+[node name="Tape2" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-3.964, 1.262, 16.38)
+mesh = SubResource("tape_mesh")
+surface_material_override/0 = ExtResource("reflect")
+cast_shadow = 0
+
+[node name="Post3" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-6.745, 0.734, 19.27)
+mesh = SubResource("post_mesh")
+surface_material_override/0 = ExtResource("galv")
+
+[node name="Eye3" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-6.745, 1.384, 19.27)
+mesh = SubResource("eye_mesh")
+surface_material_override/0 = ExtResource("black")
+
+[node name="Tape3" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-6.745, 1.454, 19.27)
+mesh = SubResource("tape_mesh")
+surface_material_override/0 = ExtResource("reflect")
+cast_shadow = 0
+
+[node name="Post4" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-9.527, 1.297, 22.16)
+mesh = SubResource("post_mesh")
+surface_material_override/0 = ExtResource("galv")
+
+[node name="Eye4" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-9.527, 1.947, 22.16)
+mesh = SubResource("eye_mesh")
+surface_material_override/0 = ExtResource("black")
+
+[node name="Tape4" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-9.527, 2.017, 22.16)
+mesh = SubResource("tape_mesh")
+surface_material_override/0 = ExtResource("reflect")
+cast_shadow = 0
+
+[node name="Post5" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-12.31, 1.477, 25.05)
+mesh = SubResource("post_mesh")
+surface_material_override/0 = ExtResource("galv")
+
+[node name="Eye5" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-12.31, 2.127, 25.05)
+mesh = SubResource("eye_mesh")
+surface_material_override/0 = ExtResource("black")
+
+[node name="Tape5" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-12.31, 2.197, 25.05)
+mesh = SubResource("tape_mesh")
+surface_material_override/0 = ExtResource("reflect")
+cast_shadow = 0
+
+[node name="Post6" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-15.09, 0.961, 27.95)
+mesh = SubResource("post_mesh")
+surface_material_override/0 = ExtResource("galv")
+
+[node name="Eye6" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-15.09, 1.611, 27.95)
+mesh = SubResource("eye_mesh")
+surface_material_override/0 = ExtResource("black")
+
+[node name="Tape6" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-15.09, 1.681, 27.95)
+mesh = SubResource("tape_mesh")
+surface_material_override/0 = ExtResource("reflect")
+cast_shadow = 0
+
+[node name="Post7" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-17.87, 0.619, 30.84)
+mesh = SubResource("post_mesh")
+surface_material_override/0 = ExtResource("galv")
+
+[node name="Eye7" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-17.87, 1.269, 30.84)
+mesh = SubResource("eye_mesh")
+surface_material_override/0 = ExtResource("black")
+
+[node name="Tape7" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-17.87, 1.339, 30.84)
+mesh = SubResource("tape_mesh")
+surface_material_override/0 = ExtResource("reflect")
+cast_shadow = 0
+
+[node name="Post8" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-20.65, 0.488, 33.73)
+mesh = SubResource("post_mesh")
+surface_material_override/0 = ExtResource("galv")
+
+[node name="Eye8" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-20.65, 1.138, 33.73)
+mesh = SubResource("eye_mesh")
+surface_material_override/0 = ExtResource("black")
+
+[node name="Tape8" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-20.65, 1.208, 33.73)
+mesh = SubResource("tape_mesh")
+surface_material_override/0 = ExtResource("reflect")
+cast_shadow = 0
+
+[node name="Post9" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-23.44, 0.364, 36.62)
+mesh = SubResource("post_mesh")
+surface_material_override/0 = ExtResource("galv")
+
+[node name="Eye9" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-23.44, 1.014, 36.62)
+mesh = SubResource("eye_mesh")
+surface_material_override/0 = ExtResource("black")
+
+[node name="Tape9" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-23.44, 1.084, 36.62)
+mesh = SubResource("tape_mesh")
+surface_material_override/0 = ExtResource("reflect")
+cast_shadow = 0
+
+[node name="Post10" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-26.22, 0.281, 39.51)
+mesh = SubResource("post_mesh")
+surface_material_override/0 = ExtResource("galv")
+
+[node name="Eye10" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-26.22, 0.931, 39.51)
+mesh = SubResource("eye_mesh")
+surface_material_override/0 = ExtResource("black")
+
+[node name="Tape10" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-26.22, 1.001, 39.51)
+mesh = SubResource("tape_mesh")
+surface_material_override/0 = ExtResource("reflect")
+cast_shadow = 0
+
+[node name="Post11" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-29, 0.277, 42.4)
+mesh = SubResource("post_mesh")
+surface_material_override/0 = ExtResource("galv")
+
+[node name="Eye11" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-29, 0.927, 42.4)
+mesh = SubResource("eye_mesh")
+surface_material_override/0 = ExtResource("black")
+
+[node name="Tape11" type="MeshInstance3D" parent="GuideRope"]
+position = Vector3(-29, 0.997, 42.4)
+mesh = SubResource("tape_mesh")
+surface_material_override/0 = ExtResource("reflect")
+cast_shadow = 0
+
+[node name="GuideRopeLinePath" type="Path3D" parent="GuideRope"]
+curve = SubResource("curve_GuideRopeLine")
+
+[node name="GuideRopeLine" type="CSGPolygon3D" parent="GuideRope"]
+polygon = PackedVector2Array(0.0110, 0.0000, 0.0055, 0.0095, -0.0055, 0.0095, -0.0110, 0.0000, -0.0055, -0.0095, 0.0055, -0.0095)
+mode = 2
+path_node = NodePath("../GuideRopeLinePath")
+path_interval_type = 0
+path_interval = 0.35
+path_rotation = 2
+path_local = false
+smooth_faces = true
+material = ExtResource("rope")
+
+[node name="Bounds" type="Node3D" parent="."]
+
+[node name="BoundRope0Path" type="Path3D" parent="Bounds"]
+curve = SubResource("curve_BoundRope0")
+
+[node name="BoundRope0" type="CSGPolygon3D" parent="Bounds"]
+polygon = PackedVector2Array(0.0080, 0.0000, 0.0040, 0.0069, -0.0040, 0.0069, -0.0080, 0.0000, -0.0040, -0.0069, 0.0040, -0.0069)
+mode = 2
+path_node = NodePath("../BoundRope0Path")
+path_interval_type = 0
+path_interval = 0.35
+path_rotation = 2
+path_local = false
+smooth_faces = true
+material = ExtResource("rope")
+
+[node name="BoundRope1Path" type="Path3D" parent="Bounds"]
+curve = SubResource("curve_BoundRope1")
+
+[node name="BoundRope1" type="CSGPolygon3D" parent="Bounds"]
+polygon = PackedVector2Array(0.0080, 0.0000, 0.0040, 0.0069, -0.0040, 0.0069, -0.0080, 0.0000, -0.0040, -0.0069, 0.0040, -0.0069)
+mode = 2
+path_node = NodePath("../BoundRope1Path")
+path_interval_type = 0
+path_interval = 0.35
+path_rotation = 2
+path_local = false
+smooth_faces = true
+material = ExtResource("rope")
+
+[node name="BoundRope2Path" type="Path3D" parent="Bounds"]
+curve = SubResource("curve_BoundRope2")
+
+[node name="BoundRope2" type="CSGPolygon3D" parent="Bounds"]
+polygon = PackedVector2Array(0.0080, 0.0000, 0.0040, 0.0069, -0.0040, 0.0069, -0.0080, 0.0000, -0.0040, -0.0069, 0.0040, -0.0069)
+mode = 2
+path_node = NodePath("../BoundRope2Path")
+path_interval_type = 0
+path_interval = 0.35
+path_rotation = 2
+path_local = false
+smooth_faces = true
+material = ExtResource("rope")
+
+[node name="BoundRope3Path" type="Path3D" parent="Bounds"]
+curve = SubResource("curve_BoundRope3")
+
+[node name="BoundRope3" type="CSGPolygon3D" parent="Bounds"]
+polygon = PackedVector2Array(0.0080, 0.0000, 0.0040, 0.0069, -0.0040, 0.0069, -0.0080, 0.0000, -0.0040, -0.0069, 0.0040, -0.0069)
+mode = 2
+path_node = NodePath("../BoundRope3Path")
+path_interval_type = 0
+path_interval = 0.35
+path_rotation = 2
+path_local = false
+smooth_faces = true
+material = ExtResource("rope")
+
+[node name="BoundRope4Path" type="Path3D" parent="Bounds"]
+curve = SubResource("curve_BoundRope4")
+
+[node name="BoundRope4" type="CSGPolygon3D" parent="Bounds"]
+polygon = PackedVector2Array(0.0080, 0.0000, 0.0040, 0.0069, -0.0040, 0.0069, -0.0080, 0.0000, -0.0040, -0.0069, 0.0040, -0.0069)
+mode = 2
+path_node = NodePath("../BoundRope4Path")
+path_interval_type = 0
+path_interval = 0.35
+path_rotation = 2
+path_local = false
+smooth_faces = true
+material = ExtResource("rope")
+
+[node name="Poles" type="MultiMeshInstance3D" parent="Bounds"]
+multimesh = SubResource("poles_mm")
+material_override = ExtResource("bamboo")
+
+[node name="Flags" type="MultiMeshInstance3D" parent="Bounds"]
+multimesh = SubResource("flags_mm")
+material_override = ExtResource("flag")
+cast_shadow = 0
+
+[node name="Wall" type="StaticBody3D" parent="Bounds"]
+
+[node name="S0" type="CollisionShape3D" parent="Bounds/Wall"]
+position = Vector3(0, 3, 75)
+shape = SubResource("bound0")
+
+[node name="S1" type="CollisionShape3D" parent="Bounds/Wall"]
+position = Vector3(-45, 3, 27.5)
+shape = SubResource("bound1")
+
+[node name="S2" type="CollisionShape3D" parent="Bounds/Wall"]
+position = Vector3(0, 3, -20)
+shape = SubResource("bound2")
+
+[node name="S3" type="CollisionShape3D" parent="Bounds/Wall"]
+position = Vector3(45, 3, -12)
+shape = SubResource("bound3")
+
+[node name="S4" type="CollisionShape3D" parent="Bounds/Wall"]
+position = Vector3(45, 3, 39.5)
+shape = SubResource("bound4")
+
+[node name="Track" type="Node3D" parent="."]
+
+[node name="Prints0" type="Decal" parent="Track"]
+position = Vector3(13.21, -0.775, 56.95)
+rotation_degrees = Vector3(0, 8.684, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints1" type="Decal" parent="Track"]
+position = Vector3(13.01, -0.882, 55.47)
+rotation_degrees = Vector3(0, 11.14, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints2" type="Decal" parent="Track"]
+position = Vector3(12.76, -0.925, 54)
+rotation_degrees = Vector3(0, 13.81, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints3" type="Decal" parent="Track"]
+position = Vector3(12.48, -0.925, 52.53)
+rotation_degrees = Vector3(0, 15.51, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints4" type="Decal" parent="Track"]
+position = Vector3(12.16, -0.856, 51.08)
+rotation_degrees = Vector3(0, 10.25, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints5" type="Decal" parent="Track"]
+position = Vector3(11.81, -0.685, 49.63)
+rotation_degrees = Vector3(0, 14.96, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints6" type="Decal" parent="Track"]
+position = Vector3(11.45, -0.414, 48.18)
+rotation_degrees = Vector3(0, 15.47, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints7" type="Decal" parent="Track"]
+position = Vector3(11.08, -0.198, 46.73)
+rotation_degrees = Vector3(0, 13.61, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints8" type="Decal" parent="Track"]
+position = Vector3(10.73, -0.07, 45.29)
+rotation_degrees = Vector3(0, 10.1, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints9" type="Decal" parent="Track"]
+position = Vector3(10.41, 0.023, 43.83)
+rotation_degrees = Vector3(0, 11.44, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints10" type="Decal" parent="Track"]
+position = Vector3(10.1, 0.043, 42.37)
+rotation_degrees = Vector3(0, 7.429, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints11" type="Decal" parent="Track"]
+position = Vector3(9.827, 0.021, 40.9)
+rotation_degrees = Vector3(0, 13.58, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints12" type="Decal" parent="Track"]
+position = Vector3(9.565, -0.023, 39.43)
+rotation_degrees = Vector3(0, 12.91, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints13" type="Decal" parent="Track"]
+position = Vector3(9.307, -0.049, 37.97)
+rotation_degrees = Vector3(0, 10.84, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints14" type="Decal" parent="Track"]
+position = Vector3(9.036, -0.049, 36.5)
+rotation_degrees = Vector3(0, 9.894, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints15" type="Decal" parent="Track"]
+position = Vector3(8.739, -0.049, 35.04)
+rotation_degrees = Vector3(0, 16.26, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints16" type="Decal" parent="Track"]
+position = Vector3(8.404, -0.048, 33.58)
+rotation_degrees = Vector3(0, 15.33, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints17" type="Decal" parent="Track"]
+position = Vector3(8.024, -0.048, 32.14)
+rotation_degrees = Vector3(0, 19.59, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints18" type="Decal" parent="Track"]
+position = Vector3(7.598, -0.048, 30.71)
+rotation_degrees = Vector3(0, 20.85, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints19" type="Decal" parent="Track"]
+position = Vector3(7.133, -0.047, 29.28)
+rotation_degrees = Vector3(0, 19.2, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints20" type="Decal" parent="Track"]
+position = Vector3(6.641, -0.047, 27.86)
+rotation_degrees = Vector3(0, 18.88, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints21" type="Decal" parent="Track"]
+position = Vector3(6.138, -0.01, 26.45)
+rotation_degrees = Vector3(0, 20.08, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints22" type="Decal" parent="Track"]
+position = Vector3(5.642, 0.085, 25.03)
+rotation_degrees = Vector3(0, 17.79, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints23" type="Decal" parent="Track"]
+position = Vector3(5.17, 0.229, 23.61)
+rotation_degrees = Vector3(0, 14.14, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints24" type="Decal" parent="Track"]
+position = Vector3(4.736, 0.415, 22.18)
+rotation_degrees = Vector3(0, 13.44, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints25" type="Decal" parent="Track"]
+position = Vector3(4.35, 0.604, 20.73)
+rotation_degrees = Vector3(0, 15.56, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints26" type="Decal" parent="Track"]
+position = Vector3(4.013, 0.557, 19.28)
+rotation_degrees = Vector3(0, 7.633, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints27" type="Decal" parent="Track"]
+position = Vector3(3.721, 0.391, 17.82)
+rotation_degrees = Vector3(0, 6.288, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints28" type="Decal" parent="Track"]
+position = Vector3(3.464, 0.22, 16.35)
+rotation_degrees = Vector3(0, 10.11, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints29" type="Decal" parent="Track"]
+position = Vector3(3.228, 0.068, 14.87)
+rotation_degrees = Vector3(0, 7.147, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints30" type="Decal" parent="Track"]
+position = Vector3(2.997, -0.03, 13.4)
+rotation_degrees = Vector3(0, 9.555, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints31" type="Decal" parent="Track"]
+position = Vector3(2.756, -0.045, 11.93)
+rotation_degrees = Vector3(0, 9.863, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Prints32" type="Decal" parent="Track"]
+position = Vector3(2.495, -0.045, 10.46)
+rotation_degrees = Vector3(0, 8.836, 0)
+size = Vector3(0.5, 1.4, 1.5)
+texture_albedo = ExtResource("prints_a")
+texture_normal = ExtResource("prints_n")
+upper_fade = 0.4
+lower_fade = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="OutdoorWind" type="Area3D" parent="."]
+script = ExtResource("wind")
+streams = {"default": ExtResource("field")}
+volumes = {}
+volume_db = -10.0
+fade_time = 1.0
+
+[node name="Z0" type="CollisionShape3D" parent="OutdoorWind"]
+position = Vector3(0, 5, 60.85)
+shape = SubResource("wind0")
+
+[node name="Z1" type="CollisionShape3D" parent="OutdoorWind"]
+position = Vector3(-38.35, 5, 45)
+shape = SubResource("wind1")
+
+[node name="Z2" type="CollisionShape3D" parent="OutdoorWind"]
+position = Vector3(8.35, 5, 45)
+shape = SubResource("wind2")
+
+[node name="Z3" type="CollisionShape3D" parent="OutdoorWind"]
+position = Vector3(0, 5, 26.45)
+shape = SubResource("wind3")
+
+[node name="Z4" type="CollisionShape3D" parent="OutdoorWind"]
+position = Vector3(-21.9, 5, 7.45)
+shape = SubResource("wind4")
+
+[node name="Z5" type="CollisionShape3D" parent="OutdoorWind"]
+position = Vector3(25.4, 5, 7.45)
+shape = SubResource("wind5")
+
+[node name="Z6" type="CollisionShape3D" parent="OutdoorWind"]
+position = Vector3(-26.15, 5, 5.05)
+shape = SubResource("wind6")
+
+[node name="Z7" type="CollisionShape3D" parent="OutdoorWind"]
+position = Vector3(26.15, 5, 4.75)
+shape = SubResource("wind7")
+
+[node name="Z8" type="CollisionShape3D" parent="OutdoorWind"]
+position = Vector3(-28.3, 5, -7.6)
+shape = SubResource("wind8")
+
+[node name="Z9" type="CollisionShape3D" parent="OutdoorWind"]
+position = Vector3(-9.45, 5, -9.9)
+shape = SubResource("wind9")
+
+[node name="Z10" type="CollisionShape3D" parent="OutdoorWind"]
+position = Vector3(-1.6, 5, -12.65)
+shape = SubResource("wind10")
+
+[node name="Z11" type="CollisionShape3D" parent="OutdoorWind"]
+position = Vector3(5.7, 5, -16.5)
+shape = SubResource("wind11")
+
+[node name="Z12" type="CollisionShape3D" parent="OutdoorWind"]
+position = Vector3(26.15, 5, -12.1)
+shape = SubResource("wind12")
+
+[node name="NightFill" type="OmniLight3D" parent="."]
+position = Vector3(-6, 22, 32)
+light_color = Color(0.62, 0.72, 1, 1)
+light_energy = 0.022
+light_specular = 0.6
+light_volumetric_fog_energy = 0.0
+omni_range = 52.0
+omni_attenuation = 0.0
+
+[node name="ArrShotSpawn" type="Marker3D" parent="."]
+script = ExtResource("marker")
+position = Vector3(14, 1.038, 62)
+aim = true
+aim_at = Vector3(2.6, 2.3, 9.7)
+note = "spawn view, 54 m out in the storm: the door lamp first"
+
+[node name="ArrShotApproach" type="Marker3D" parent="."]
+script = ExtResource("marker")
+position = Vector3(8.6, 2.52, 38)
+aim = true
+aim_at = Vector3(3.4, 1.7, 9.4)
+note = "30 m out: lamp, lit window, facade, library glowing to the right (concept r2-arrival-1)"
+
+[node name="ArrShotNear" type="Marker3D" parent="."]
+script = ExtResource("marker")
+position = Vector3(5.6, 1.87, 22)
+aim = true
+aim_at = Vector3(3, 1.5, 9.5)
+note = "12 m out: the door in its hollow between drifts, the window lamp"
+
+[node name="ArrShotDoor" type="Marker3D" parent="."]
+script = ExtResource("marker")
+position = Vector3(3.3, 1.62, 12.6)
+aim = true
+aim_at = Vector3(2.6, 1.2, 9.5)
+note = "at the door: lamp, latch, frosted window, rope post"
+
+[node name="ArrShotEnter" type="Marker3D" parent="."]
+script = ExtResource("marker")
+position = Vector3(2.75, 1.62, 8.9)
+aim = true
+aim_at = Vector3(4, 1.1, 5.3)
+note = "the boot room on entering: warm, small, bench, inner door"
+
+[node name="ArrShotBootBack" type="Marker3D" parent="."]
+script = ExtResource("marker")
+position = Vector3(3.6, 1.62, 5.75)
+aim = true
+aim_at = Vector3(3, 1.1, 9.3)
+note = "from the commons doorway back to the door, window and lamp"
+
+[node name="ArrShotHooks" type="Marker3D" parent="."]
+script = ExtResource("marker")
+position = Vector3(4.6, 1.5, 8.6)
+aim = true
+aim_at = Vector3(1.5, 1.2, 6.6)
+note = "hooks, coats, boots, reel"
+
+[node name="ArrShotTrack" type="Marker3D" parent="."]
+script = ExtResource("marker")
+position = Vector3(4.4, 1.62, 16)
+aim = true
+aim_at = Vector3(3, 0, 11.5)
+note = "the old, half-filled track to the door"
+
+[node name="ArrShotRope" type="Marker3D" parent="."]
+script = ExtResource("marker")
+position = Vector3(2.4, 1.62, 11.9)
+aim = true
+aim_at = Vector3(-29, 1, 42.4)
+note = "out along the guide rope into the storm"
+
+[node name="ArrShotHutApproach" type="Marker3D" parent="."]
+script = ExtResource("marker")
+position = Vector3(-21.5, 1.9, 35.5)
+aim = true
+aim_at = Vector3(-30, 1.4, 43.4)
+note = "the hut's lamp at the end of the rope"
+
+[node name="ArrShotHutIn" type="Marker3D" parent="."]
+script = ExtResource("marker")
+position = Vector3(-29.25, 1.55, 43.85)
+aim = true
+aim_at = Vector3(-30.6, 0.8, 46.4)
+note = "inside the hut: logger rack, desk, clipboard"
+
+[node name="ArrShotLookBack" type="Marker3D" parent="."]
+script = ExtResource("marker")
+position = Vector3(-29.4, 1.62, 41.6)
+aim = true
+aim_at = Vector3(3, 2, 7)
+note = "from the hut back toward the base"
+
+[node name="ArrWpApproach" type="Marker3D" parent="."]
+script = ExtResource("marker")
+position = Vector3(8, -0.049, 35)
+kind = "waypoint"
+order = 101
+
+[node name="ArrWpBoot" type="Marker3D" parent="."]
+script = ExtResource("marker")
+position = Vector3(3.6, 0, 7.4)
+kind = "waypoint"
+order = 102
+
+[node name="ArrWpDoorOut" type="Marker3D" parent="."]
+script = ExtResource("marker")
+position = Vector3(3.4, 0, 11.6)
+kind = "waypoint"
+order = 103
+
+[node name="ArrWpRope" type="Marker3D" parent="."]
+script = ExtResource("marker")
+position = Vector3(-14.6, 0.672, 27.7)
+kind = "waypoint"
+order = 104
+
+[node name="ArrWpHut" type="Marker3D" parent="."]
+script = ExtResource("marker")
+position = Vector3(-29.95, 0, 44.6)
+kind = "waypoint"
+order = 105
+
+[node name="ArrWpBack" type="Marker3D" parent="."]
+script = ExtResource("marker")
+position = Vector3(3.4, 0, 11.8)
+kind = "waypoint"
+order = 106
+
+[node name="ArrWpCommonsDoor" type="Marker3D" parent="."]
+script = ExtResource("marker")
+position = Vector3(3.5, 0, 6)
+kind = "waypoint"
+order = 107

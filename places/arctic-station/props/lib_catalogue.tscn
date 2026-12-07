@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+; Library card catalogue: 32 drawers (art/lib_catalogue_front.jpg, a drawn texture) in a dark oak
+; cabinet on a stand, 1.0 x 1.45 x 0.5 m. Origin = floor under the centre; drawers face +Z.
+
+[ext_resource type="Material" path="res://places/arctic-station/materials/lib_oak_dark.tres" id="oak"]
+[ext_resource type="Texture2D" path="res://places/arctic-station/art/lib_catalogue_front.jpg" id="front"]
+
+[sub_resource type="BoxMesh" id="body"]
+size = Vector3(0.98, 1.0, 0.45)
+
+[sub_resource type="BoxMesh" id="top"]
+size = Vector3(1.04, 0.03, 0.5)
+
+[sub_resource type="BoxMesh" id="leg"]
+size = Vector3(0.05, 0.4, 0.05)
+
+[sub_resource type="BoxMesh" id="rail"]
+size = Vector3(0.9, 0.06, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="front_mat"]
+albedo_texture = ExtResource("front")
+roughness = 0.55
+texture_filter = 5
+
+[sub_resource type="QuadMesh" id="front_mesh"]
+material = SubResource("front_mat")
+size = Vector2(0.94, 0.96)
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(1.04, 1.45, 0.5)
+
+[node name="LibCatalogue" type="StaticBody3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.92, 0)
+mesh = SubResource("body")
+surface_material_override/0 = ExtResource("oak")
+
+[node name="Front" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.92, 0.2265)
+mesh = SubResource("front_mesh")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.435, 0)
+mesh = SubResource("top")
+surface_material_override/0 = ExtResource("oak")
+
+[node name="Leg1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.44, 0.2, -0.17)
+mesh = SubResource("leg")
+surface_material_override/0 = ExtResource("oak")
+
+[node name="Leg2" type="MeshInstance3D" parent="."]
+position = Vector3(0.44, 0.2, -0.17)
+mesh = SubResource("leg")
+surface_material_override/0 = ExtResource("oak")
+
+[node name="Leg3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.44, 0.2, 0.17)
+mesh = SubResource("leg")
+surface_material_override/0 = ExtResource("oak")
+
+[node name="Leg4" type="MeshInstance3D" parent="."]
+position = Vector3(0.44, 0.2, 0.17)
+mesh = SubResource("leg")
+surface_material_override/0 = ExtResource("oak")
+
+[node name="RailF" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.36, 0.17)
+mesh = SubResource("rail")
+surface_material_override/0 = ExtResource("oak")
+
+[node name="RailB" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.36, -0.17)
+mesh = SubResource("rail")
+surface_material_override/0 = ExtResource("oak")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.725, 0)
+shape = SubResource("shape")

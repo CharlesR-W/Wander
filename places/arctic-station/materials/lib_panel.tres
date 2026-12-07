@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+
+; Library walnut raised-and-fielded panel (lib_panel_diff.jpg drawn on the lib_fascia walnut), UV-mapped:
+; one panel per QuadMesh (about 1.4 x 0.96 m; stretch a little either way). Used for the dado in the
+; glazed gaps and the frieze between the lower shelves and the gallery.
+[ext_resource type="Texture2D" path="res://places/arctic-station/materials/lib_panel_diff.jpg" id="albedo"]
+
+[resource]
+texture_filter = 5
+albedo_texture = ExtResource("albedo")
+roughness = 0.5

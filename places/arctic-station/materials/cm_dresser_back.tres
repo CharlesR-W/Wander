@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Commons: painted boards at the back of the dresser rack, dark so the white plates stand off them.
+[resource]
+albedo_color = Color(0.17, 0.24, 0.21, 1)
+roughness = 0.75

@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" load_steps=4 format=3]
+
+; Commons: painted plaster walls, a muted grey-green (Poly Haven plastered_wall, tinted). World triplanar.
+[ext_resource type="Texture2D" path="res://assets/library/textures/plastered_wall/plastered_wall_diff_2k.jpg" id="albedo"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/plastered_wall/plastered_wall_nor_gl_2k.jpg" id="normal"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/plastered_wall/plastered_wall_rough_2k.jpg" id="rough"]
+
+[resource]
+texture_filter = 5
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_triplanar_sharpness = 4.0
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+albedo_color = Color(0.76, 0.86, 0.8, 1)
+albedo_texture = ExtResource("albedo")
+roughness = 1.0
+roughness_texture = ExtResource("rough")
+roughness_texture_channel = 0
+normal_enabled = true
+normal_scale = 0.4
+normal_texture = ExtResource("normal")

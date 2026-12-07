@@ -1,0 +1,168 @@
+[gd_resource type="ShaderMaterial" load_steps=9 format=3]
+
+; Tower copy of lib_snow.tres (same snow as the library). Library copy of snow_drift.tres (re-copied 2026-12-06 after the snow update): greyer and heavier
+; (user: snow pressed grey against the glass); sun_dir matches polar_clear (-7, 205).
+[sub_resource type="Shader" id="tw_snow_shader"]
+code = "// Snow seen from inside through glass (SnowBank / GlassVault snow): compacted, grey and heavy low
+// down, pressed flat on the panes, like the cut side of a snowbank; thinning near its top edge,
+// where cold blue daylight comes through it, and a sunlit, uneven crest above.
+// Vertex colour R = thinness (1 at the top edge, fading with depth below it), G = pocket (snow
+// not touching the glass), B = free surface (0 pressed on the glass, 1 crest and top),
+// A = shallowness over metres (1 at the top edge, ~0.3 two or three metres down).
+// What makes it read as snow rather than concrete: fine granular grain (two octaves, a few mm),
+// horizontal compaction strata with thin icy crust lines that waver along the bank, air voids
+// and melt gaps where it meets the pane (darker blue blots with a frosty rim), blue translucency
+// near the top and NO mid-scale mottling (that is what reads as concrete).
+// UNSHADED for cost (saves ~1.4 ms on the UHD 630 at the library's long view): the snow is
+// outside, lit by daylight, not by interior lamps. Night or storm: copy it, lower `daylight`.
+shader_type spatial;
+render_mode cull_disabled, unshaded;
+
+uniform vec3 snow_color : source_color = vec3(0.80, 0.82, 0.85);
+uniform vec3 deep_color : source_color = vec3(0.44, 0.47, 0.52);
+// light coming through thin snow near the top edge
+uniform vec3 glow_color : source_color = vec3(0.52, 0.72, 1.0);
+uniform float glow_energy = 0.4;
+// how far below the top edge the translucency reaches (in thinness units, 0..1)
+uniform float glow_falloff : hint_range(0.5, 4.0) = 1.3;
+// sunlit crest and top surface
+uniform vec3 sun_color : source_color = vec3(1.0, 0.985, 0.95);
+uniform float sun_energy = 0.1;
+// world direction TOWARD the sun (only the crest and top surfaces use it; set it to match the
+// place's DirectionalLight3D: its basis z)
+uniform vec3 sun_dir = vec3(-0.42, 0.12, -0.9);
+// Overall brightness: 1 = clear or overcast day. Night/storm copies: 0.1-0.3.
+uniform float daylight = 0.42;
+uniform float ambient = 0.78;
+uniform float pocket_dark : hint_range(0.0, 1.0) = 0.45;
+// compaction layers: denser greyer layers and lighter ones, 5-40 cm thick, plus thin icy crusts
+uniform float strata : hint_range(0.0, 1.0) = 0.5;
+uniform float crusts : hint_range(0.0, 1.0) = 0.6;
+uniform float strata_scale = 1.0;
+// air voids and melt gaps where the snow does not quite touch the glass
+uniform float voids : hint_range(0.0, 1.0) = 0.6;
+uniform float grain_strength : hint_range(0.0, 0.6) = 0.3;
+// fake skylight from above on the free (crest/top) surfaces
+uniform float sky_shade : hint_range(0.0, 1.0) = 0.5;
+// (kept for older local copies that set it; unused)
+uniform sampler2D detail_normal : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform sampler2D grain : filter_linear_mipmap, repeat_enable;
+uniform sampler2D cells : filter_linear_mipmap, repeat_enable;
+uniform float detail_scale = 0.7;
+
+varying vec3 wpos;
+varying vec4 slow;   // per-vertex slow noise: x = strata warp, y = large-scale density, z = crust mask, w = melt-gap mask
+
+void vertex() {
+	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	// slow-varying terms are sampled per vertex (vertices every ~12 cm) to keep the pixel cost down
+	float warp = (textureLod(grain, vec2(UV.x * 0.03, 0.37), 5.0).r - 0.5) * 0.9
+		+ (textureLod(grain, vec2(UV.x * 0.12, 0.61), 4.0).r - 0.5) * 0.12;
+	float lo = textureLod(grain, UV * 0.11 + vec2(0.2, 0.7), 2.0).r;
+	float yw = (wpos.y + warp) * strata_scale;
+	slow = vec4(warp, lo, smoothstep(0.35, 0.6, textureLod(grain, vec2(UV.x * 0.07, yw * 0.15 + 0.5), 3.0).r),
+		smoothstep(0.5, 0.66, textureLod(grain, vec2(UV.x * 0.7, UV.y * 1.5), 1.0).r));
+}
+
+void fragment() {
+	float thin = COLOR.r;
+	float pocket = COLOR.g;
+	float free_s = COLOR.b;
+	float shallow = COLOR.a;
+	vec2 uv = UV;
+	// --- fine grain: packed granules a few mm across (cellular), a little Perlin under it
+	float cg = texture(cells, uv * 9.0).r;
+	float g1 = texture(grain, uv * 5.0).r;
+	float gr = (0.45 - cg) * 1.3 + (g1 - 0.5) * 0.5;
+	float speck = smoothstep(0.12, 0.04, cg) * smoothstep(0.5, 0.62, g1);
+	float lo = slow.y;   // gentle large-scale density
+	// --- strata: height warped by slow waves along the bank (layers dip and rise over metres)
+	float yw = (wpos.y + slow.x) * strata_scale;
+	float band = textureLod(grain, vec2(yw * 0.3, 0.83), 1.5).r;
+	float dense = smoothstep(0.4, 0.6, band);                 // 0 light layer .. 1 dense grey layer
+	// thin icy lenses where the layer value crosses a few levels: irregular spacing and thickness
+	float cl = abs(fract(band * 5.0 + 0.25) - 0.5);
+	float crust = (1.0 - smoothstep(0.01, 0.05, cl)) * slow.z;
+	float seam = 1.0 - smoothstep(0.0, 0.025, abs(band - 0.5)); // soft boundary between layers
+	float lay = strata * (1.0 - free_s) * (1.0 - thin * 0.4);
+	// --- base colour: grey and heavy low down, paler and bluer toward the thin top edge
+	vec3 base = mix(deep_color, snow_color, clamp(pow(thin, 0.8) * 0.75 + smoothstep(0.1, 1.0, shallow) * 0.35, 0.0, 1.0));
+	base *= 1.0 - lay * (dense * 0.14 + seam * 0.06);
+	base *= mix(0.96, 1.03, lo);
+	// --- voids and melt gaps on the pressed face: few, soft-edged, clustered, elongated along layers
+	vec2 vd = vec2(g1 - 0.5, 0.45 - cg) * 0.05;
+	float cv = texture(cells, vec2(uv.x * 0.16, yw * 0.4) + vd).r + (g1 - 0.5) * 0.05;
+	float thr = 0.16 * voids * smoothstep(0.5, 0.72, lo + crust * 0.12 + thin * 0.25) * (1.0 - free_s);
+	float hole = (1.0 - smoothstep(thr * 0.4, thr, cv)) * smoothstep(0.0, 0.02, thr);
+	float rim = (1.0 - smoothstep(thr, thr + 0.025, cv)) * smoothstep(0.0, 0.02, thr) - hole;
+	// melt gap just under the top edge, where the snow sags off the glass
+	float gapline = smoothstep(0.15, 0.45, free_s) * (1.0 - smoothstep(0.5, 0.9, free_s))
+		* slow.w * voids * 0.7;
+	hole = max(hole, gapline);
+	// --- light through the snow: blue translucency near the top, dimmed by dense layers
+	float tr = pow(thin, glow_falloff);
+	vec3 em = glow_color * glow_energy * tr * mix(1.15, 0.75, dense * lay / max(strata, 0.001))
+		* (1.0 - pocket * 0.6);
+	em += glow_color * glow_energy * 0.35 * crust * lay * (0.15 + tr);  // crusts glow (ice lenses)
+	em += glow_color * glow_energy * 0.18 * smoothstep(0.15, 1.0, shallow) * (1.0 - free_s);
+	// --- surface orientation (geometry normal; the grain carries the small-scale relief)
+	vec3 nw = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz;
+	float up = nw.y;
+	float shade = mix(1.0, mix(1.0 - sky_shade, 1.0, smoothstep(-0.4, 0.6, up)), max(free_s, pocket));
+	// --- assemble
+	base = mix(base, base * vec3(0.66, 0.74, 0.88), pocket * pocket_dark);
+	base *= 1.0 + gr * grain_strength * mix(1.0, 0.6, free_s) + speck * 0.1;
+	vec3 col = ambient * base * shade + em * shade;
+	col = mix(col, col * vec3(0.72, 0.79, 0.9), hole * 0.8);
+	col += rim * 0.06 * vec3(0.9, 0.95, 1.0);
+	// sunlit crest and top: warm white on upward faces, blue in their own shade
+	float sunlit = free_s * smoothstep(0.1, 0.8, dot(nw, normalize(sun_dir)));
+	col = mix(col, col * vec3(0.86, 0.9, 1.0), free_s * (1.0 - smoothstep(-0.2, 0.3, up)) * 0.5);
+	col += sun_color * sun_energy * sunlit * mix(0.85, 1.1, g1);
+	ALBEDO = daylight * col;
+}
+"
+
+[sub_resource type="FastNoiseLite" id="snow_noise"]
+noise_type = 1
+frequency = 0.02
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="snow_normal"]
+width = 512
+height = 512
+seamless = true
+as_normal_map = true
+bump_strength = 6.0
+noise = SubResource("snow_noise")
+
+[sub_resource type="FastNoiseLite" id="grain_noise"]
+seed = 5
+frequency = 0.03
+fractal_octaves = 5
+
+[sub_resource type="NoiseTexture2D" id="grain_tex"]
+width = 512
+height = 512
+seamless = true
+noise = SubResource("grain_noise")
+
+[sub_resource type="FastNoiseLite" id="cell_noise"]
+noise_type = 2
+seed = 11
+frequency = 0.035
+fractal_type = 0
+cellular_return_type = 1
+
+[sub_resource type="NoiseTexture2D" id="cell_tex"]
+width = 512
+height = 512
+seamless = true
+noise = SubResource("cell_noise")
+
+[resource]
+render_priority = 0
+shader = SubResource("tw_snow_shader")
+shader_parameter/detail_normal = SubResource("snow_normal")
+shader_parameter/grain = SubResource("grain_tex")
+shader_parameter/cells = SubResource("cell_tex")

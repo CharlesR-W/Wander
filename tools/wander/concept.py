@@ -5,10 +5,12 @@ notes, labels, sky backdrops) goes to places/<slug>/art/ with --art.
 """
 from __future__ import annotations
 
-import shutil
+import fcntl
 import subprocess
+import tempfile
 import time
 from pathlib import Path
+from uuid import uuid4
 
 from .paths import place_dir
 
@@ -25,7 +27,9 @@ def cmd_concept(args):
     use_style = not args.no_style and (not args.art or args.style)
     style = (d / "style.md").read_text().strip() if (d / "style.md").exists() and use_style else ""
     stamp = time.strftime("%Y%m%d-%H%M%S")
-    name = args.name or stamp
+    name = args.name or f"{stamp}-{uuid4().hex[:12]}"
+    if args.n < 1 or Path(name).name != name:
+        raise SystemExit("concept requires a positive image count and a filename stem")
     files = [out / (f"{name}.png" if args.n == 1 else f"{name}-{i + 1}.png") for i in range(args.n)]
     brief = [
         f"Use your image generation tool to create {args.n} image(s).",
@@ -41,28 +45,31 @@ def cmd_concept(args):
         brief.append("Attached reference image(s): match their palette, materials and mood (not necessarily the composition).")
     if args.n > 1:
         brief.append("Make the images genuinely different interpretations (composition, time of day, framing), not near-duplicates.")
-    brief.append("Save the PNGs exactly to these paths, in order:\n" + "\n".join(str(f) for f in files))
-    brief.append("Do not do anything else. Reply with the saved paths and the final prompt(s) you used.")
-    cmd = ["codex", "exec", "--skip-git-repo-check", "-s", "workspace-write", "-C", str(out)]
-    for r in args.ref or []:
-        cmd += ["-i", str(Path(r).resolve())]
-    cmd.append("\n\n".join(brief))
-    print(f"generating {args.n} image(s) with codex (takes ~1-2 min each)...", flush=True)
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=300 + 180 * args.n)
-    made = [f for f in files if f.exists()]
-    if not made:
-        # fall back: newest images in codex's default output dir
-        gen = sorted(Path.home().glob(".codex/generated_images/*/*.png"), key=lambda p: p.stat().st_mtime)
-        fresh = [g for g in gen if g.stat().st_mtime > time.time() - 300 - 180 * args.n][-args.n:]
-        for src, dst in zip(fresh, files):
-            shutil.copy(src, dst)
-        made = [f for f in files if f.exists()]
-    with open(out / "prompts.md", "a") as f:
-        f.write(f"\n## {name}\n{args.prompt}\n" + (f"refs: {args.ref}\n" if args.ref else "") + "".join(f"- {m.name}\n" for m in made))
-    if not made:
-        print("FAILED: no image produced. codex output tail:\n" + (r.stdout + r.stderr)[-1500:])
-        return 1
-    for m in made:
+    # A private, initially empty directory ties every result to this invocation,
+    # even if another generation uses the same output names or shared image cache.
+    with tempfile.TemporaryDirectory(prefix=".concept-", dir=out) as tmp:
+        work = Path(tmp)
+        staged = [work / f.name for f in files]
+        brief.append("Save the PNGs exactly to these paths, in order:\n" + "\n".join(str(f) for f in staged))
+        brief.append("Do not do anything else. Reply with the saved paths and the final prompt(s) you used.")
+        cmd = ["codex", "exec", "--skip-git-repo-check", "-s", "workspace-write", "-C", str(work)]
+        for r in args.ref or []:
+            cmd += ["-i", str(Path(r).resolve())]
+        # -i is variadic in codex exec: without "--" it swallows the prompt as another image path
+        cmd += ["--", "\n\n".join(brief)]
+        print(f"generating {args.n} image(s) with codex (takes ~1-2 min each)...", flush=True)
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=300 + 180 * args.n)
+        missing = [f.name for f in staged if f.is_symlink() or not f.is_file() or not f.stat().st_size]
+        if r.returncode or missing:
+            print(f"FAILED: codex exited {r.returncode}; missing outputs: {', '.join(missing) or 'none'}.")
+            print((r.stdout + r.stderr)[-1500:])
+            return 1
+        with open(out / "prompts.md", "a") as f:
+            fcntl.flock(f, fcntl.LOCK_EX)
+            for src, dst in zip(staged, files):
+                src.replace(dst)
+            f.write(f"\n## {name}\n{args.prompt}\n" + (f"refs: {args.ref}\n" if args.ref else "") + "".join(f"- {m.name}\n" for m in files))
+    for m in files:
         print(m)
     return 0
 

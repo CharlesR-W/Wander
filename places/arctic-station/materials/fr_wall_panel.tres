@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" load_steps=4 format=3]
+
+; Far room v3: neutral white painted wall panels, 1.2 m wide with a fine shadow-gap joint, no horizontal
+; joints. Room-local triplanar: joints at room x = 0, ±1.2, ±2.4 and z = ±0.6, ±1.8.
+
+[ext_resource type="Texture2D" path="res://places/arctic-station/materials/fr_panel_albedo.png" id="a"]
+[ext_resource type="Texture2D" path="res://places/arctic-station/materials/fr_panel_normal.png" id="n"]
+[ext_resource type="Texture2D" path="res://places/arctic-station/materials/fr_panel_rough.png" id="r"]
+
+[resource]
+albedo_texture = ExtResource("a")
+roughness_texture = ExtResource("r")
+roughness_texture_channel = 0
+normal_enabled = true
+normal_scale = 0.5
+normal_texture = ExtResource("n")
+uv1_triplanar = true
+uv1_world_triplanar = false
+uv1_triplanar_sharpness = 8.0
+uv1_scale = Vector3(0.83333, 0.83333, 0.83333)
+uv1_offset = Vector3(0, 0, 0.5)
+texture_filter = 5

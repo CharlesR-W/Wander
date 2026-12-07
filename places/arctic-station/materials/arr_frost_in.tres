@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+; Arrival: the inside face of the boot-room window's frosted lower pane. Translucent frost, lit only by the
+; room (the sill lamp), with no emission, so from inside it reads as frosted glass, not a glowing panel.
+[resource]
+transparency = 1
+albedo_color = Color(0.72, 0.74, 0.76, 0.55)
+roughness = 0.85
+backlight_enabled = true
+backlight = Color(0.5, 0.55, 0.62, 1)

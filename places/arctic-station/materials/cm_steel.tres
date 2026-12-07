@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+
+; Commons: brushed stainless (sink, handles, rails). Constant roughness: the Metal011 roughness map
+; made the sink and dish rack glitter under the worktop lights.
+[ext_resource type="Texture2D" path="res://assets/library/textures/Metal011/Metal011_1K-JPG_Color.jpg" id="albedo"]
+
+[resource]
+texture_filter = 5
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(3, 3, 3)
+albedo_color = Color(0.8, 0.81, 0.82, 1)
+albedo_texture = ExtResource("albedo")
+metallic = 0.35
+roughness = 0.55

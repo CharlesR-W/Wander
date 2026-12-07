@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" load_steps=4 format=3]
+
+; Far room: the same quiet terrazzo, a few shades darker (skirting, sills, floor border, pilaster bases). No joints.
+[ext_resource type="Shader" path="res://places/arctic-station/materials/fr_floor.gdshader" id="s"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Terrazzo012/Terrazzo012_2K-JPG_Color.jpg" id="a"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Terrazzo012/Terrazzo012_2K-JPG_Roughness.jpg" id="r"]
+
+[resource]
+shader = ExtResource("s")
+shader_parameter/albedo_tex = ExtResource("a")
+shader_parameter/rough_tex = ExtResource("r")
+shader_parameter/tile = 0.7
+shader_parameter/base = Color(0.5, 0.495, 0.475, 1)
+shader_parameter/contrast = 0.28
+shader_parameter/saturation = 0.1
+shader_parameter/joint_spacing = 0.0

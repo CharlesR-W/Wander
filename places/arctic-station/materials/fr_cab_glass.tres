@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Far room v4: cupboard door glass (lit, transparent; cheap).
+[resource]
+transparency = 1
+albedo_color = Color(0.8, 0.86, 0.86, 0.12)
+roughness = 0.05
+metallic_specular = 0.8
+cull_mode = 2

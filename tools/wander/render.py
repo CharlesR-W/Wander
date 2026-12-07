@@ -3,8 +3,10 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import shutil
 import time
+import tempfile
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -28,22 +30,28 @@ def _run_dir(slug: str, label: str) -> Path:
     stamp = time.strftime('%Y%m%d-%H%M%S')
     d = base / f"{stamp}-{label}"
     n = 2
-    while d.exists():
-        d = base / f"{stamp}-{label}-{n}"; n += 1
-    d.mkdir()
-    return d
+    while True:
+        try:
+            d.mkdir()
+            return d
+        except FileExistsError:
+            d = base / f"{stamp}-{label}-{n}"
+            n += 1
 
 
-def _link(slug: str, label: str, d: Path) -> None:
-    """Keep `<label>` -> newest run and `<label>-prev` -> the one before, for A/B."""
+def _link(slug: str, label: str, d: Path) -> Path | None:
+    """Publish a completed run and retain the previous completed run for A/B."""
     base = place_dir(slug) / "_shots"
     cur, prev = base / label, base / f"{label}-prev"
-    if cur.is_symlink():
-        if prev.is_symlink() or prev.exists():
-            prev.unlink()
-        prev.symlink_to(cur.readlink())
-        cur.unlink()
-    cur.symlink_to(d.name)
+    with godot._flock(base / f".{label}.lock"), tempfile.TemporaryDirectory(dir=base) as tmp:
+        link = Path(tmp) / "link"
+        previous = cur.readlink() if cur.is_symlink() else None
+        if previous:
+            link.symlink_to(previous)
+            os.replace(link, prev)
+        link.symlink_to(d.name)
+        os.replace(link, cur)
+        return base / previous if previous else None
 
 
 def _job(args, slug: str, tasks: list[str], out: Path, **extra) -> dict:
@@ -90,7 +98,7 @@ def contact_sheet(paths: list[tuple[str, Path]], out: Path, cols: int = 2, tile_
         x, y = (i % cols) * tile_w, (i // cols) * (th + 28)
         sheet.paste(im.convert("RGB").resize((tile_w, th), Image.LANCZOS), (x, y + 28))
         dr.text((x + 8, y + 4), n, fill=(230, 230, 220), font=f)
-    sheet.save(out)
+    sheet.save(out, compress_level=1)  # the default level took over a second per sheet
     return out
 
 
@@ -103,21 +111,31 @@ def cmd_shots(args):
         views.append({"name": name, "pos": [float(x) for x in pos.split(",")], "look": [float(x) for x in look.split(",")]})
     tasks = ["shots"] + (["plan"] if not args.no_plan else [])
     partial = bool(only or views)
-    d, report, probs = _execute(args, args.slug, tasks, "shots", link=not partial, only=only, views=views)
+    # A draft is for iteration: a quarter of the pixels and a third of the settle frames. Drafts
+    # have their own label and links, so A/B never sets a draft beside a full render.
+    label = "shots-draft" if args.draft else "shots"
+    if args.draft:
+        w, h = (int(x) for x in args.res.split("x"))
+        args.res, args.settle = f"{w // 2}x{h // 2}", min(args.settle, 20)
+    d, report, probs = _execute(args, args.slug, tasks, label, link=False, only=only, views=views)
     shots = report.get("shots", [])
+    if args.draft:
+        print(f"DRAFT at {args.res}, {args.settle} settle frames: for layout and rough light only. "
+              "Judge the picture on a run without --draft.")
     print(f"GPU: {report.get('gpu')}  run: {d}")
     for s in shots:
         print(f"  {s['name']:<22} {s['path']}   pos={s['pos']} yaw={s['yaw_deg']:.0f}  {s.get('note') or ''}")
     if shots:
-        print("contact sheet:", contact_sheet([(s["name"], Path(s["path"])) for s in shots], d / "sheet.png"))
+        tag = "DRAFT " if args.draft else ""
+        print("contact sheet:", contact_sheet([(tag + s["name"], Path(s["path"])) for s in shots], d / "sheet.png"))
     if "plan" in report:
         print("plan:", draw_plan(report["plan"], d / "plan_annotated.png"))
     # full runs compare with the previous full run; partial runs with the latest full run
-    prev = place_dir(args.slug) / "_shots" / ("shots" if partial else "shots-prev")
-    if prev.exists() and shots:
-        ab = ab_sheet(prev.resolve(), d)
+    prev = (d.parent / label).resolve() if partial else _link(args.slug, label, d)
+    if prev and prev.is_dir() and shots:
+        ab = ab_sheet(prev, d)
         if ab:
-            print("A/B vs previous run (left = previous, right = now):", ab)
+            print(f"A/B vs previous {'draft' if args.draft else 'run'} (left = previous, right = now):", ab)
     _print_problems(report, probs)
 
 
@@ -210,18 +228,61 @@ def cmd_walk(args):
 
 
 # ------------------------------------------------------------------ perf / bake / check
+def _parse_views(args):
+    views = []
+    for v in getattr(args, "view", None) or []:
+        name, pos, look = v.split(":")
+        views.append({"name": name, "pos": [float(x) for x in pos.split(",")], "look": [float(x) for x in look.split(",")]})
+    return views
+
+
 def cmd_perf(args):
-    d, report, probs = _execute(args, args.slug, ["sweep" if args.sweep else "perf"], "perf")
+    only = args.only.split(",") if args.only else []
+    extra = {"only": only, "views": _parse_views(args)}
+    task = "sweep" if args.sweep else "perf"
+    if args.profile:
+        extra["profile"] = True
+    if args.present:
+        extra["present"] = True
+    if args.draws:
+        task = "draws"
+        extra["draw_groups"] = args.draws.split(",")
+    if args.floor or args.floor_steps:
+        task = "floor"
+        extra.update(floor_groups=args.floor.split(",") if args.floor else [], floor_mode=args.floor_mode,
+                     perf_settle=20, perf_frames=60)
+        if args.floor_steps:
+            extra["floor_steps"] = args.floor_steps.split(",")
+    d, report, probs = _execute(args, args.slug, [task], "perf", **extra)
+    for dv in report.get("draws", []):
+        print(f"[{dv['view']}] draws {dv['draws']} prims {dv['prims'] / 1000:.0f}k")
+        for g, (dd, dp) in sorted(dv["groups"].items(), key=lambda kv: -kv[1][0])[:args.draws_top]:
+            print(f"  {g:<48} draws {dd:5d}  prims {dp / 1000:6.0f}k")
+    if args.draws:
+        _print_problems(report, probs)
+        return
+    for st in report.get("floor", []):
+        print(f"[{st['step']}]")
+        for v in st["views"]:
+            print(f"  {v['name']:<22} wall {v['gpu_ms_median']:5.1f}  proc {v['process_ms']:5.1f}  rcpu {v['render_cpu_ms']:5.1f}  rgpu {v['render_gpu_ms']:5.1f}  draws {v['draw_calls']:5d} prims {v['primitives'] / 1000:6.0f}k")
     if args.sweep and "sweep" in report:
         sw = report["sweep"]
         print(f"cost of each effect at view {sw['view']} (baseline {sw['baseline_ms']:.1f} ms):")
         for k, v in sorted(sw["without"].items(), key=lambda kv: kv[1]):
             print(f"  without {k:<15} {v:5.1f} ms   (saves {sw['baseline_ms'] - v:+.1f} ms)")
     p = report.get("perf", {})
+    for v in p.get("views", []) if args.profile else []:
+        pr = v.get("profile", {})
+        print(f"[{v['name']}] wall {v['gpu_ms_median']:.1f}  process {v.get('process_only_ms', 0):.1f}  physics {v.get('physics_ms', 0):.1f}  objects {v.get('objects', 0):.0f}")
+        top = sorted(pr.items(), key=lambda kv: -max(kv[1]))[:args.profile_top]
+        for nm, (c, g) in top:
+            print(f"  {nm[:60]:<60} cpu {c:6.2f}  gpu {g:6.2f}")
     print(f"GPU: {report.get('gpu')}  resolution {p.get('resolution')}")
     for v in p.get("views", []):
         flag = "  <-- over 16.7 ms (60 fps)" if v["gpu_ms_p95"] > 16.7 else ""
-        print(f"  {v['name']:<22} frame median {v['gpu_ms_median']:.1f} ms  p95 {v['gpu_ms_p95']:.1f} ms{flag}")
+        dc = f"  draws {v['draw_calls']} prims {v['primitives'] / 1000:.0f}k  shadow draws {v['shadow_draw_calls']} prims {v['shadow_primitives'] / 1000:.0f}k" if "draw_calls" in v else ""
+        cg = f"  proc {v['process_ms']:.1f} rcpu {v['render_cpu_ms']:.1f} rgpu {v['render_gpu_ms']:.1f}" if "process_ms" in v else ""
+        print(f"  {v['name']:<22} frame median {v['gpu_ms_median']:.1f} ms  p95 {v['gpu_ms_p95']:.1f} ms{cg}{dc}{flag}")
     _print_problems(report, probs)
 
 
@@ -275,6 +336,8 @@ def register(sub):
     p.add_argument("--only", help="comma-separated shot names")
     p.add_argument("--view", action="append", help="ad-hoc view NAME:x,y,z:lookx,looky,lookz (repeatable)")
     p.add_argument("--no-plan", action="store_true")
+    p.add_argument("--draft", action="store_true",
+                   help="quick look: half resolution, 20 settle frames; kept and A/B-compared apart from full runs")
     p.set_defaults(func=cmd_shots)
 
     p = sub.add_parser("plan", help="top-down height-coded plan with markers")
@@ -286,9 +349,19 @@ def register(sub):
     p.add_argument("--every", type=float, default=2.0, help="metres between walkthrough frames")
     p.set_defaults(func=cmd_walk)
 
-    p = sub.add_parser("perf", help="GPU frame time at each shot view")
+    p = sub.add_parser("perf", help="frame time on the Intel GPU at each shot view (off-screen; takes every lane)")
     common(p, "1600x900")
     p.add_argument("--sweep", action="store_true", help="measure the cost of each post/lighting effect")
+    p.add_argument("--only", help="comma-separated shot names (sweep: the first view only)")
+    p.add_argument("--floor", help="comma-separated node paths: measure the place with these hidden/freed (see harness _task_floor)")
+    p.add_argument("--floor-mode", default="cumulative", choices=["cumulative", "each"])
+    p.add_argument("--floor-steps", help="comma-separated cumulative steps verb:path[:Class] (hide, free, off, stop, mute)")
+    p.add_argument("--view", action="append", help="ad-hoc view NAME:x,y,z:lookx,looky,lookz (repeatable)")
+    p.add_argument("--draws", help="comma-separated node paths ('Path/*' = its children): draw calls and primitives each group adds per view (untimed, any lane)")
+    p.add_argument("--profile", action="store_true", help="per-pass CPU/GPU ms from Godot's frame profiler, plus process/physics ms")
+    p.add_argument("--present", action="store_true", help="measure with the presenting loop instead of off-screen. On the Intel lane under cage presenting fails every frame and reads 10-22 ms slow; off-screen (the default) is the figure to budget against")
+    p.add_argument("--profile-top", type=int, default=25, help="passes listed per view with --profile")
+    p.add_argument("--draws-top", type=int, default=12, help="groups listed per view with --draws")
     p.set_defaults(func=cmd_perf)
 
     p = sub.add_parser("bake", help="bake VoxelGI nodes")

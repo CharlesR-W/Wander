@@ -8,3 +8,5 @@ __pycache__/
 assets/library/_cache/
 .env.local
 .env.local.tmp
+.godot-run.lock
+.godot-*.lock

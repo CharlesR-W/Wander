@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/snow_bank.gd" id="bank"]
+[ext_resource type="Material" path="res://assets/shared/materials/snow_drift.tres" id="snow"]
+
+[node name="SnowBank" type="Node3D"]
+script = ExtResource("bank")
+length = 6.0
+height = 2.6
+material = ExtResource("snow")

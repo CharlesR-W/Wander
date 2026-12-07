@@ -1,0 +1,5 @@
+
+## 20261206-081104
+The shared room of the station, seen from its south doorway: a long low room 14 m by 10 m with a 3.2 m ceiling. Walls of painted plaster in a pale muted grey-green, a white painted ceiling crossed by three exposed white steel beams, an oiled oak plank floor. Along the far (north) wall an ordinary domestic kitchen run: off-white painted cupboard doors, a birch worktop, white tile splashback, a white electric cooker, a stainless sink, a tall fridge at the left end, wall cupboards above; no window on that wall. A plain birch dining table in the middle with four plain wooden chairs, one place set. On the right (east) wall a wide open doorway into a bright glass-vaulted library with wooden shelves, its cold daylight spilling in; beside it a small coffee counter with a moka pot, kettle and two mugs on an open shelf. Two windows on the left of the south wall with linen curtains, blizzard outside, snow drifted to the sill. Ordinary domestic ceiling lights, one pendant lamp over the table. Tidy, used, lived in by one person for a long time; not styled, not cosy-catalogue.
+- 20261206-081104-1.png
+- 20261206-081104-2.png

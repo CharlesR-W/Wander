@@ -1,0 +1,53 @@
+[gd_resource type="ShaderMaterial" load_steps=9 format=3]
+
+[ext_resource type="Shader" path="res://core/look/snowfield.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Snow008A/Snow008A_2K-JPG_Color.jpg" id="albedo"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Snow008A/Snow008A_2K-JPG_NormalGL.jpg" id="normal"]
+
+[sub_resource type="FastNoiseLite" id="macro_n"]
+noise_type = 1
+frequency = 0.012
+fractal_octaves = 4
+fractal_lacunarity = 2.3
+
+[sub_resource type="NoiseTexture2D" id="macro_tex"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("macro_n")
+
+[sub_resource type="FastNoiseLite" id="streak_n"]
+noise_type = 1
+seed = 23
+frequency = 0.04
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="streak_tex"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("streak_n")
+
+[resource]
+resource_name = "snowfield"
+metadata/doc = "Ground of Snowfield (core/look/snowfield.gdshader): Snow008A ripples, wind streaks and lee/windward tone laid along `wind` (keep it the storm's precip_wind x,z; Snowfield sets it from its own `wind`), plus the per-vertex hollow/crest tone Snowfield bakes. Flat XZ projection: only for near-level ground."
+render_priority = 0
+shader = ExtResource("shader")
+shader_parameter/albedo_tint = Color(1, 0.975, 0.94, 1)
+shader_parameter/ripple_albedo = ExtResource("albedo")
+shader_parameter/ripple_normal = ExtResource("normal")
+shader_parameter/ripple_size = 7.0
+shader_parameter/ripple_normal_scale = 0.25
+shader_parameter/macro_noise = SubResource("macro_tex")
+shader_parameter/macro_size = 200.0
+shader_parameter/macro_strength = 0.12
+shader_parameter/streak_noise = SubResource("streak_tex")
+shader_parameter/streak_size = Vector2(300, 24)
+shader_parameter/streak_strength = 0.06
+shader_parameter/streak_bump = 0.12
+shader_parameter/streak_color = Color(0.86, 0.9, 0.97, 1)
+shader_parameter/wind = Vector2(12, 3.5)
+shader_parameter/lee_strength = 0.12
+shader_parameter/relief_shade = 2.4
+shader_parameter/roughness_value = 0.88
+shader_parameter/specular_value = 0.2

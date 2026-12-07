@@ -1,0 +1,67 @@
+; Dev place for the tower wing (places/arctic-station/wings/tower.tscn), in the wing's frame
+; (master x - 154.6). Second pass: the REAL library and library_centre wings (read-only instances at
+; master x 79.5 = wing -75.1), the master Snowfield (origin master (60, 0, -10), copied from as-library),
+; and dev-only stand-in beacons where the observatory and crossing wings put theirs (master positions
+; copied from those wings), so the view from the tower room is judged against the real station.
+; Weather: WANDER_WEATHER=storm|night_storm ./wander shots as-tower
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/weather.gd" id="weather"]
+[ext_resource type="Script" path="res://core/kit/snowfield.gd" id="snowfield"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/tower.tscn" id="wing"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/library.tscn" id="library"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/library_centre.tscn" id="centre"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/props/fr_beacon.tscn" id="beacon"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_wind_light.ogg" id="wind_light"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_hail_on_glass.ogg" id="hail"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_blizzard_howl.ogg" id="howl"]
+
+[node name="AsTower" type="Node3D"]
+script = ExtResource("place")
+title = "Arctic Station: Tower"
+
+[node name="Weather" type="Node3D" parent="."]
+script = ExtResource("weather")
+state = "blizzard"
+sound_clear = ExtResource("wind_light")
+sound_overcast_hail = ExtResource("hail")
+sound_blizzard = ExtResource("howl")
+sound_night = ExtResource("wind_light")
+
+[node name="Snowfield" type="Node3D" parent="."]
+position = Vector3(-94.6, 0, -10)
+script = ExtResource("snowfield")
+size = 220.0
+cell = 2.0
+flat_areas = Array[Rect2]([Rect2(-55.5, 3, 150, 14), Rect2(9.5, -18, 20, 24), Rect2(-70, 2, 20, 16), Rect2(89, 4, 12.5, 12)])
+holes = Array[Rect2]([Rect2(13.3, -5.2, 12.4, 27.4), Rect2(-52.5, 6.5, 144, 1.0), Rect2(-52.5, 12.5, 144, 1.0)])
+
+[node name="Tower" parent="." instance=ExtResource("wing")]
+
+[node name="Library" parent="." instance=ExtResource("library")]
+position = Vector3(-75.1, 0, 0)
+
+[node name="StandInBeacons" type="Node3D" parent="."]
+
+[node name="ObsCrown" parent="StandInBeacons" instance=ExtResource("beacon")]
+position = Vector3(-146.0, 12.02, -77.8)
+
+[node name="ObsWest" parent="StandInBeacons" instance=ExtResource("beacon")]
+position = Vector3(-159.323, 2.5, -77.8)
+
+[node name="ObsEast" parent="StandInBeacons" instance=ExtResource("beacon")]
+position = Vector3(-132.68, 2.5, -77.8)
+
+[node name="CrossingNear" parent="StandInBeacons" instance=ExtResource("beacon")]
+position = Vector3(-155.9, 0.4424, -90.7)
+
+[node name="CrossingFar" parent="StandInBeacons" instance=ExtResource("beacon")]
+position = Vector3(-159.45, 5.8624, -140.7)
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(-12, 0, 0)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("marker")
+kind = "spawn"

@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3]
+; Arrival: orange polypropylene guide rope and pole flags' cord.
+[resource]
+albedo_color = Color(0.86, 0.36, 0.08, 1)
+roughness = 0.85

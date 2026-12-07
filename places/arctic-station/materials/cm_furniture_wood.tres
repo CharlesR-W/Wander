@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3]
+
+; Commons furniture timber (table, chairs, armchair): plain oiled birch, the same wood as the worktops,
+; warm but paler and plainer than the library's honeyed oak. UV-MAPPED for the shared furniture meshes
+; (gen_furniture.py writes UVs in metres, u along each part's grain; Wood090B's grain runs along U).
+[ext_resource type="Texture2D" path="res://assets/library/textures/Wood090B/Wood090B_2K-JPG_Color.jpg" id="albedo"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Wood090B/Wood090B_2K-JPG_Roughness.jpg" id="rough"]
+
+[resource]
+texture_filter = 5
+uv1_scale = Vector3(0.8, 0.8, 1)
+albedo_color = Color(0.94, 0.89, 0.82, 1)
+albedo_texture = ExtResource("albedo")
+roughness = 0.75
+roughness_texture = ExtResource("rough")
+roughness_texture_channel = 0

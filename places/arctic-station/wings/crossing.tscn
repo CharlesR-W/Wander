@@ -1,0 +1,1803 @@
+; Crossing wing (2026-12-06): crevasse with its north ice cliff, the guideway (twin box girders over
+; an underslung fish-belly truss, slot between the girders open), near abutment, far headwall and steel
+; portal round the far room's face, the rail car and its ride sound, call boxes, waypoints and shots.
+; Frame: master - (0, 0, -116), translation only. Written by places/as-crossing/author_crossing.py.
+; Car: origin dock A z 24.089 (master -91.91), dock B z -23.12 (master -139.12),
+; travel -47.21 m in 130 s. Rail head y 0.48235294117647054, girders |x| 0.68..1.08, y -0.8776470588235294..0.3223529411764705.
+; landing_a points at ../../Observatory/ObsLandingA (the observatory wing instanced as "Observatory").
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Script" path="res://core/kit/ice_crevasse.gd" id="crevasse"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://core/kit/indoors.gd" id="indoors"]
+[ext_resource type="Script" path="res://places/arctic-station/wings/crossing_ride.gd" id="ride"]
+[ext_resource type="Material" path="res://assets/shared/materials/ice_crevasse.tres" id="icecrev"]
+[ext_resource type="Material" path="res://assets/shared/materials/snow.tres" id="snow"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/cr_concrete.tres" id="concrete"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/cr_girder.tres" id="girder"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/cr_rail.tres" id="rail"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/cr_galv.tres" id="galv"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/cr_marker_lamp.tres" id="lamp"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/cr_frost.tres" id="frost"]
+[ext_resource type="Texture2D" path="res://places/arctic-station/materials/cr_grime.png" id="grime"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/rail_car.tscn" id="car"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/rail_call_box.tscn" id="callbox"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/props/fr_beacon.tscn" id="beacon"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_blizzard_field.ogg" id="wind"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_hail_on_glass.ogg" id="hail"]
+
+[sub_resource type="QuadMesh" id="frost_quad"]
+size = Vector2(2.71, 1.49)
+
+[sub_resource type="StandardMaterial3D" id="lens"]
+albedo_color = Color(0.85, 0.9, 1, 1)
+emission_enabled = true
+emission = Color(0.85, 0.92, 1, 1)
+emission_energy_multiplier = 6.0
+
+[sub_resource type="CylinderMesh" id="lens_mesh"]
+top_radius = 0.135
+bottom_radius = 0.135
+height = 0.01
+radial_segments = 16
+
+[node name="Crossing" type="Node3D"]
+
+[node name="Crevasse" type="Node3D" parent="."]
+script = ExtResource("crevasse")
+length = 260.0
+width = 50.0
+width_variation = 2.0
+depth = 45.0
+zigzag = 0.0
+rim_width = 3.0
+ridge_height = 9.5
+ridge_plateau = 14.0
+ridge_back = 25.0
+portals = [{"x0": -4.9, "x1": 4.9, "y0": -3.6176, "y1": 5.4824, "z": -25}]
+wall_material = ExtResource("icecrev")
+rim_material = ExtResource("snow")
+
+[node name="RimApron" type="CSGCombiner3D" parent="."]
+
+[node name="S" type="CSGBox3D" parent="RimApron"]
+position = Vector3(0, -0.285, 30.7)
+size = Vector3(313.2, 0.05, 1.6)
+material = ExtResource("snow")
+rotation_degrees = Vector3(18.9704, 0, 0)
+
+[node name="N" type="CSGBox3D" parent="RimApron"]
+position = Vector3(0, -0.285, -66.7)
+size = Vector3(313.2, 0.05, 1.6)
+material = ExtResource("snow")
+rotation_degrees = Vector3(-18.9704, 0, 0)
+
+[node name="E" type="CSGBox3D" parent="RimApron"]
+position = Vector3(155.7, -0.285, -18)
+size = Vector3(1.6, 0.05, 96)
+material = ExtResource("snow")
+rotation_degrees = Vector3(0, 0, -18.9704)
+
+[node name="W" type="CSGBox3D" parent="RimApron"]
+position = Vector3(-155.7, -0.285, -18)
+size = Vector3(1.6, 0.05, 96)
+material = ExtResource("snow")
+rotation_degrees = Vector3(0, 0, 18.9704)
+
+[node name="EndPlugs" type="CSGCombiner3D" parent="."]
+
+[node name="UpperW" type="CSGBox3D" parent="EndPlugs"]
+position = Vector3(-130.6, 0.5, 0)
+size = Vector3(1.4, 17, 3)
+material = ExtResource("icecrev")
+
+[node name="LowerW" type="CSGBox3D" parent="EndPlugs"]
+position = Vector3(-130.6, -27, 0)
+size = Vector3(1.4, 38, 3)
+material = ExtResource("icecrev")
+
+[node name="UpperE" type="CSGBox3D" parent="EndPlugs"]
+position = Vector3(130.6, 0.5, 0)
+size = Vector3(1.4, 17, 3)
+material = ExtResource("icecrev")
+
+[node name="LowerE" type="CSGBox3D" parent="EndPlugs"]
+position = Vector3(130.6, -27, 0)
+size = Vector3(1.4, 38, 3)
+material = ExtResource("icecrev")
+
+[node name="Ledges" type="CSGCombiner3D" parent="."]
+
+[node name="Ledge0" type="CSGBox3D" parent="Ledges"]
+position = Vector3(-9.5, -8.85, 24.85)
+size = Vector3(13, 0.7, 4.3)
+material = ExtResource("icecrev")
+
+[node name="Lip0" type="CSGBox3D" parent="Ledges"]
+position = Vector3(-9.5, -9.25, 25.15)
+size = Vector3(12, 0.5, 3.7)
+material = ExtResource("icecrev")
+rotation_degrees = Vector3(12, 0, 0)
+
+[node name="Ledge1" type="CSGBox3D" parent="Ledges"]
+position = Vector3(13, -16.35, 25)
+size = Vector3(16, 0.7, 4)
+material = ExtResource("icecrev")
+
+[node name="Lip1" type="CSGBox3D" parent="Ledges"]
+position = Vector3(13, -16.75, 25.3)
+size = Vector3(15, 0.5, 3.4)
+material = ExtResource("icecrev")
+rotation_degrees = Vector3(12, 0, 0)
+
+[node name="Ledge2" type="CSGBox3D" parent="Ledges"]
+position = Vector3(-3.5, -27.35, 24.7)
+size = Vector3(11, 0.7, 4.6)
+material = ExtResource("icecrev")
+
+[node name="Lip2" type="CSGBox3D" parent="Ledges"]
+position = Vector3(-3.5, -27.75, 25)
+size = Vector3(10, 0.5, 4)
+material = ExtResource("icecrev")
+rotation_degrees = Vector3(12, 0, 0)
+
+[node name="Ledge3" type="CSGBox3D" parent="Ledges"]
+position = Vector3(-14.5, -11.85, -24.9)
+size = Vector3(15, 0.7, 4.2)
+material = ExtResource("icecrev")
+
+[node name="Lip3" type="CSGBox3D" parent="Ledges"]
+position = Vector3(-14.5, -12.25, -25.2)
+size = Vector3(14, 0.5, 3.6)
+material = ExtResource("icecrev")
+rotation_degrees = Vector3(-12, 0, 0)
+
+[node name="Ledge4" type="CSGBox3D" parent="Ledges"]
+position = Vector3(12.5, -6.85, -25.05)
+size = Vector3(9, 0.7, 3.9)
+material = ExtResource("icecrev")
+
+[node name="Lip4" type="CSGBox3D" parent="Ledges"]
+position = Vector3(12.5, -7.25, -25.35)
+size = Vector3(8, 0.5, 3.3)
+material = ExtResource("icecrev")
+rotation_degrees = Vector3(-12, 0, 0)
+
+[node name="Ledge5" type="CSGBox3D" parent="Ledges"]
+position = Vector3(7.5, -21.35, -24.8)
+size = Vector3(11, 0.7, 4.4)
+material = ExtResource("icecrev")
+
+[node name="Lip5" type="CSGBox3D" parent="Ledges"]
+position = Vector3(7.5, -21.75, -25.1)
+size = Vector3(10, 0.5, 3.8)
+material = ExtResource("icecrev")
+rotation_degrees = Vector3(-12, 0, 0)
+
+[node name="Ledge6" type="CSGBox3D" parent="Ledges"]
+position = Vector3(-24, -32.35, -24.75)
+size = Vector3(12, 0.7, 4.5)
+material = ExtResource("icecrev")
+
+[node name="Lip6" type="CSGBox3D" parent="Ledges"]
+position = Vector3(-24, -32.75, -25.05)
+size = Vector3(11, 0.5, 3.9)
+material = ExtResource("icecrev")
+rotation_degrees = Vector3(-12, 0, 0)
+
+[node name="Guideway" type="CSGCombiner3D" parent="."]
+
+[node name="WebW" type="CSGBox3D" parent="Guideway"]
+position = Vector3(-0.88, -0.2776, 0.4765)
+size = Vector3(0.4, 1.14, 50.947)
+material = ExtResource("girder")
+
+[node name="TopFlW" type="CSGBox3D" parent="Guideway"]
+position = Vector3(-0.88, 0.3074, 0.4765)
+size = Vector3(0.52, 0.03, 50.947)
+material = ExtResource("girder")
+
+[node name="BotFlW" type="CSGBox3D" parent="Guideway"]
+position = Vector3(-0.88, -0.8626, 0.4765)
+size = Vector3(0.52, 0.03, 50.947)
+material = ExtResource("girder")
+
+[node name="StiffW0" type="CSGBox3D" parent="Guideway"]
+position = Vector3(-1.115, -0.2776, -24.697)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffW1" type="CSGBox3D" parent="Guideway"]
+position = Vector3(-1.115, -0.2776, -21.5503)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffW2" type="CSGBox3D" parent="Guideway"]
+position = Vector3(-1.115, -0.2776, -18.4036)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffW3" type="CSGBox3D" parent="Guideway"]
+position = Vector3(-1.115, -0.2776, -15.2569)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffW4" type="CSGBox3D" parent="Guideway"]
+position = Vector3(-1.115, -0.2776, -12.1102)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffW5" type="CSGBox3D" parent="Guideway"]
+position = Vector3(-1.115, -0.2776, -8.9636)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffW6" type="CSGBox3D" parent="Guideway"]
+position = Vector3(-1.115, -0.2776, -5.8169)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffW7" type="CSGBox3D" parent="Guideway"]
+position = Vector3(-1.115, -0.2776, -2.6702)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffW8" type="CSGBox3D" parent="Guideway"]
+position = Vector3(-1.115, -0.2776, 0.4765)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffW9" type="CSGBox3D" parent="Guideway"]
+position = Vector3(-1.115, -0.2776, 3.6232)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffW10" type="CSGBox3D" parent="Guideway"]
+position = Vector3(-1.115, -0.2776, 6.7699)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffW11" type="CSGBox3D" parent="Guideway"]
+position = Vector3(-1.115, -0.2776, 9.9166)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffW12" type="CSGBox3D" parent="Guideway"]
+position = Vector3(-1.115, -0.2776, 13.0633)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffW13" type="CSGBox3D" parent="Guideway"]
+position = Vector3(-1.115, -0.2776, 16.2099)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffW14" type="CSGBox3D" parent="Guideway"]
+position = Vector3(-1.115, -0.2776, 19.3566)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffW15" type="CSGBox3D" parent="Guideway"]
+position = Vector3(-1.115, -0.2776, 22.5033)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffW16" type="CSGBox3D" parent="Guideway"]
+position = Vector3(-1.115, -0.2776, 25.65)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="WebE" type="CSGBox3D" parent="Guideway"]
+position = Vector3(0.88, -0.2776, 0.4765)
+size = Vector3(0.4, 1.14, 50.947)
+material = ExtResource("girder")
+
+[node name="TopFlE" type="CSGBox3D" parent="Guideway"]
+position = Vector3(0.88, 0.3074, 0.4765)
+size = Vector3(0.52, 0.03, 50.947)
+material = ExtResource("girder")
+
+[node name="BotFlE" type="CSGBox3D" parent="Guideway"]
+position = Vector3(0.88, -0.8626, 0.4765)
+size = Vector3(0.52, 0.03, 50.947)
+material = ExtResource("girder")
+
+[node name="StiffE0" type="CSGBox3D" parent="Guideway"]
+position = Vector3(1.115, -0.2776, -24.697)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffE1" type="CSGBox3D" parent="Guideway"]
+position = Vector3(1.115, -0.2776, -21.5503)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffE2" type="CSGBox3D" parent="Guideway"]
+position = Vector3(1.115, -0.2776, -18.4036)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffE3" type="CSGBox3D" parent="Guideway"]
+position = Vector3(1.115, -0.2776, -15.2569)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffE4" type="CSGBox3D" parent="Guideway"]
+position = Vector3(1.115, -0.2776, -12.1102)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffE5" type="CSGBox3D" parent="Guideway"]
+position = Vector3(1.115, -0.2776, -8.9636)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffE6" type="CSGBox3D" parent="Guideway"]
+position = Vector3(1.115, -0.2776, -5.8169)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffE7" type="CSGBox3D" parent="Guideway"]
+position = Vector3(1.115, -0.2776, -2.6702)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffE8" type="CSGBox3D" parent="Guideway"]
+position = Vector3(1.115, -0.2776, 0.4765)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffE9" type="CSGBox3D" parent="Guideway"]
+position = Vector3(1.115, -0.2776, 3.6232)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffE10" type="CSGBox3D" parent="Guideway"]
+position = Vector3(1.115, -0.2776, 6.7699)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffE11" type="CSGBox3D" parent="Guideway"]
+position = Vector3(1.115, -0.2776, 9.9166)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffE12" type="CSGBox3D" parent="Guideway"]
+position = Vector3(1.115, -0.2776, 13.0633)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffE13" type="CSGBox3D" parent="Guideway"]
+position = Vector3(1.115, -0.2776, 16.2099)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffE14" type="CSGBox3D" parent="Guideway"]
+position = Vector3(1.115, -0.2776, 19.3566)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffE15" type="CSGBox3D" parent="Guideway"]
+position = Vector3(1.115, -0.2776, 22.5033)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="StiffE16" type="CSGBox3D" parent="Guideway"]
+position = Vector3(1.115, -0.2776, 25.65)
+size = Vector3(0.07, 1.14, 0.025)
+material = ExtResource("girder")
+
+[node name="Rails" type="CSGCombiner3D" parent="."]
+
+[node name="RailW" type="CSGBox3D" parent="Rails"]
+position = Vector3(-0.88, 0.4124, 0.4765)
+size = Vector3(0.07, 0.14, 50.947)
+material = ExtResource("rail")
+
+[node name="SoleW" type="CSGBox3D" parent="Rails"]
+position = Vector3(-0.88, 0.3324, 0.4765)
+size = Vector3(0.3, 0.02, 50.947)
+material = ExtResource("rail")
+
+[node name="RailE" type="CSGBox3D" parent="Rails"]
+position = Vector3(0.88, 0.4124, 0.4765)
+size = Vector3(0.07, 0.14, 50.947)
+material = ExtResource("rail")
+
+[node name="SoleE" type="CSGBox3D" parent="Rails"]
+position = Vector3(0.88, 0.3324, 0.4765)
+size = Vector3(0.3, 0.02, 50.947)
+material = ExtResource("rail")
+
+[node name="Truss" type="CSGCombiner3D" parent="."]
+
+[node name="Rods" type="CSGCombiner3D" parent="."]
+
+[node name="ChordW0" type="CSGCylinder3D" parent="Truss"]
+position = Vector3(-0.88, -3.6426, 22.0627)
+rotation_degrees = Vector3(-99.4999, 0, 0)
+radius = 0.11
+height = 6.3619
+sides = 10
+material = ExtResource("girder")
+
+[node name="ChordW1" type="CSGCylinder3D" parent="Truss"]
+position = Vector3(-0.88, -4.5426, 15.7881)
+rotation_degrees = Vector3(-96.8162, 0, 0)
+radius = 0.11
+height = 6.3193
+sides = 10
+material = ExtResource("girder")
+
+[node name="ChordW2" type="CSGCylinder3D" parent="Truss"]
+position = Vector3(-0.88, -5.1426, 9.5134)
+rotation_degrees = Vector3(-94.1021, 0, 0)
+radius = 0.11
+height = 6.2907
+sides = 10
+material = ExtResource("girder")
+
+[node name="ChordW3" type="CSGCylinder3D" parent="Truss"]
+position = Vector3(-0.88, -5.4426, 3.2388)
+rotation_degrees = Vector3(-91.3694, 0, 0)
+radius = 0.11
+height = 6.2764
+sides = 10
+material = ExtResource("girder")
+
+[node name="ChordW4" type="CSGCylinder3D" parent="Truss"]
+position = Vector3(-0.88, -5.4426, -3.0358)
+rotation_degrees = Vector3(-88.6306, 0, 0)
+radius = 0.11
+height = 6.2764
+sides = 10
+material = ExtResource("girder")
+
+[node name="ChordW5" type="CSGCylinder3D" parent="Truss"]
+position = Vector3(-0.88, -5.1426, -9.3104)
+rotation_degrees = Vector3(-85.8979, 0, 0)
+radius = 0.11
+height = 6.2907
+sides = 10
+material = ExtResource("girder")
+
+[node name="ChordW6" type="CSGCylinder3D" parent="Truss"]
+position = Vector3(-0.88, -4.5426, -15.5851)
+rotation_degrees = Vector3(-83.1838, 0, 0)
+radius = 0.11
+height = 6.3193
+sides = 10
+material = ExtResource("girder")
+
+[node name="ChordW7" type="CSGCylinder3D" parent="Truss"]
+position = Vector3(-0.88, -3.6426, -21.8597)
+rotation_degrees = Vector3(-80.5001, 0, 0)
+radius = 0.11
+height = 6.3619
+sides = 10
+material = ExtResource("girder")
+
+[node name="PostW0" type="CSGBox3D" parent="Truss"]
+position = Vector3(-0.88, -1.9976, 25.2)
+rotation_degrees = Vector3(0, 0, 0)
+size = Vector3(0.16, 2.24, 0.16)
+material = ExtResource("girder")
+
+[node name="GussetW0" type="CSGBox3D" parent="Truss"]
+position = Vector3(-0.88, -3.1176, 25.2)
+size = Vector3(0.04, 0.42, 0.42)
+material = ExtResource("girder")
+
+[node name="PostW1" type="CSGBox3D" parent="Truss"]
+position = Vector3(-0.88, -2.5226, 18.9254)
+rotation_degrees = Vector3(0, 0, 0)
+size = Vector3(0.16, 3.29, 0.16)
+material = ExtResource("girder")
+
+[node name="GussetW1" type="CSGBox3D" parent="Truss"]
+position = Vector3(-0.88, -4.1676, 18.9254)
+size = Vector3(0.04, 0.42, 0.42)
+material = ExtResource("girder")
+
+[node name="PostW2" type="CSGBox3D" parent="Truss"]
+position = Vector3(-0.88, -2.8976, 12.6507)
+rotation_degrees = Vector3(0, 0, 0)
+size = Vector3(0.16, 4.04, 0.16)
+material = ExtResource("girder")
+
+[node name="GussetW2" type="CSGBox3D" parent="Truss"]
+position = Vector3(-0.88, -4.9176, 12.6507)
+size = Vector3(0.04, 0.42, 0.42)
+material = ExtResource("girder")
+
+[node name="PostW3" type="CSGBox3D" parent="Truss"]
+position = Vector3(-0.88, -3.1226, 6.3761)
+rotation_degrees = Vector3(0, 0, 0)
+size = Vector3(0.16, 4.49, 0.16)
+material = ExtResource("girder")
+
+[node name="GussetW3" type="CSGBox3D" parent="Truss"]
+position = Vector3(-0.88, -5.3676, 6.3761)
+size = Vector3(0.04, 0.42, 0.42)
+material = ExtResource("girder")
+
+[node name="PostW4" type="CSGBox3D" parent="Truss"]
+position = Vector3(-0.88, -3.1976, 0.1015)
+rotation_degrees = Vector3(0, 0, 0)
+size = Vector3(0.16, 4.64, 0.16)
+material = ExtResource("girder")
+
+[node name="GussetW4" type="CSGBox3D" parent="Truss"]
+position = Vector3(-0.88, -5.5176, 0.1015)
+size = Vector3(0.04, 0.42, 0.42)
+material = ExtResource("girder")
+
+[node name="PostW5" type="CSGBox3D" parent="Truss"]
+position = Vector3(-0.88, -3.1226, -6.1731)
+rotation_degrees = Vector3(0, 0, 0)
+size = Vector3(0.16, 4.49, 0.16)
+material = ExtResource("girder")
+
+[node name="GussetW5" type="CSGBox3D" parent="Truss"]
+position = Vector3(-0.88, -5.3676, -6.1731)
+size = Vector3(0.04, 0.42, 0.42)
+material = ExtResource("girder")
+
+[node name="PostW6" type="CSGBox3D" parent="Truss"]
+position = Vector3(-0.88, -2.8976, -12.4478)
+rotation_degrees = Vector3(0, 0, 0)
+size = Vector3(0.16, 4.04, 0.16)
+material = ExtResource("girder")
+
+[node name="GussetW6" type="CSGBox3D" parent="Truss"]
+position = Vector3(-0.88, -4.9176, -12.4478)
+size = Vector3(0.04, 0.42, 0.42)
+material = ExtResource("girder")
+
+[node name="PostW7" type="CSGBox3D" parent="Truss"]
+position = Vector3(-0.88, -2.5226, -18.7224)
+rotation_degrees = Vector3(0, 0, 0)
+size = Vector3(0.16, 3.29, 0.16)
+material = ExtResource("girder")
+
+[node name="GussetW7" type="CSGBox3D" parent="Truss"]
+position = Vector3(-0.88, -4.1676, -18.7224)
+size = Vector3(0.04, 0.42, 0.42)
+material = ExtResource("girder")
+
+[node name="PostW8" type="CSGBox3D" parent="Truss"]
+position = Vector3(-0.88, -1.9976, -24.997)
+rotation_degrees = Vector3(0, 0, 0)
+size = Vector3(0.16, 2.24, 0.16)
+material = ExtResource("girder")
+
+[node name="GussetW8" type="CSGBox3D" parent="Truss"]
+position = Vector3(-0.88, -3.1176, -24.997)
+size = Vector3(0.04, 0.42, 0.42)
+material = ExtResource("girder")
+
+[node name="DiagW0" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(-0.88, -2.5226, 22.0627)
+rotation_degrees = Vector3(-117.6696, 0, 0)
+radius = 0.035
+height = 7.0848
+sides = 6
+material = ExtResource("galv")
+
+[node name="DiagW1" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(-0.88, -2.8976, 15.7881)
+rotation_degrees = Vector3(-122.776, 0, 0)
+radius = 0.035
+height = 7.4627
+sides = 6
+material = ExtResource("galv")
+
+[node name="DiagW2" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(-0.88, -3.1226, 9.5134)
+rotation_degrees = Vector3(-125.5868, 0, 0)
+radius = 0.035
+height = 7.7156
+sides = 6
+material = ExtResource("galv")
+
+[node name="DiagW3" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(-0.88, -3.1976, 3.2388)
+rotation_degrees = Vector3(-126.4824, 0, 0)
+radius = 0.035
+height = 7.8039
+sides = 6
+material = ExtResource("galv")
+
+[node name="DiagW4" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(-0.88, -3.1976, -3.0358)
+rotation_degrees = Vector3(126.4824, 0, 0)
+radius = 0.035
+height = 7.8039
+sides = 6
+material = ExtResource("galv")
+
+[node name="DiagW5" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(-0.88, -3.1226, -9.3104)
+rotation_degrees = Vector3(125.5868, 0, 0)
+radius = 0.035
+height = 7.7156
+sides = 6
+material = ExtResource("galv")
+
+[node name="DiagW6" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(-0.88, -2.8976, -15.5851)
+rotation_degrees = Vector3(122.776, 0, 0)
+radius = 0.035
+height = 7.4627
+sides = 6
+material = ExtResource("galv")
+
+[node name="DiagW7" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(-0.88, -2.5226, -21.8597)
+rotation_degrees = Vector3(117.6696, 0, 0)
+radius = 0.035
+height = 7.0848
+sides = 6
+material = ExtResource("galv")
+
+[node name="ChordE0" type="CSGCylinder3D" parent="Truss"]
+position = Vector3(0.88, -3.6426, 22.0627)
+rotation_degrees = Vector3(-99.4999, 0, 0)
+radius = 0.11
+height = 6.3619
+sides = 10
+material = ExtResource("girder")
+
+[node name="ChordE1" type="CSGCylinder3D" parent="Truss"]
+position = Vector3(0.88, -4.5426, 15.7881)
+rotation_degrees = Vector3(-96.8162, 0, 0)
+radius = 0.11
+height = 6.3193
+sides = 10
+material = ExtResource("girder")
+
+[node name="ChordE2" type="CSGCylinder3D" parent="Truss"]
+position = Vector3(0.88, -5.1426, 9.5134)
+rotation_degrees = Vector3(-94.1021, 0, 0)
+radius = 0.11
+height = 6.2907
+sides = 10
+material = ExtResource("girder")
+
+[node name="ChordE3" type="CSGCylinder3D" parent="Truss"]
+position = Vector3(0.88, -5.4426, 3.2388)
+rotation_degrees = Vector3(-91.3694, 0, 0)
+radius = 0.11
+height = 6.2764
+sides = 10
+material = ExtResource("girder")
+
+[node name="ChordE4" type="CSGCylinder3D" parent="Truss"]
+position = Vector3(0.88, -5.4426, -3.0358)
+rotation_degrees = Vector3(-88.6306, 0, 0)
+radius = 0.11
+height = 6.2764
+sides = 10
+material = ExtResource("girder")
+
+[node name="ChordE5" type="CSGCylinder3D" parent="Truss"]
+position = Vector3(0.88, -5.1426, -9.3104)
+rotation_degrees = Vector3(-85.8979, 0, 0)
+radius = 0.11
+height = 6.2907
+sides = 10
+material = ExtResource("girder")
+
+[node name="ChordE6" type="CSGCylinder3D" parent="Truss"]
+position = Vector3(0.88, -4.5426, -15.5851)
+rotation_degrees = Vector3(-83.1838, 0, 0)
+radius = 0.11
+height = 6.3193
+sides = 10
+material = ExtResource("girder")
+
+[node name="ChordE7" type="CSGCylinder3D" parent="Truss"]
+position = Vector3(0.88, -3.6426, -21.8597)
+rotation_degrees = Vector3(-80.5001, 0, 0)
+radius = 0.11
+height = 6.3619
+sides = 10
+material = ExtResource("girder")
+
+[node name="PostE0" type="CSGBox3D" parent="Truss"]
+position = Vector3(0.88, -1.9976, 25.2)
+rotation_degrees = Vector3(0, 0, 0)
+size = Vector3(0.16, 2.24, 0.16)
+material = ExtResource("girder")
+
+[node name="GussetE0" type="CSGBox3D" parent="Truss"]
+position = Vector3(0.88, -3.1176, 25.2)
+size = Vector3(0.04, 0.42, 0.42)
+material = ExtResource("girder")
+
+[node name="PostE1" type="CSGBox3D" parent="Truss"]
+position = Vector3(0.88, -2.5226, 18.9254)
+rotation_degrees = Vector3(0, 0, 0)
+size = Vector3(0.16, 3.29, 0.16)
+material = ExtResource("girder")
+
+[node name="GussetE1" type="CSGBox3D" parent="Truss"]
+position = Vector3(0.88, -4.1676, 18.9254)
+size = Vector3(0.04, 0.42, 0.42)
+material = ExtResource("girder")
+
+[node name="PostE2" type="CSGBox3D" parent="Truss"]
+position = Vector3(0.88, -2.8976, 12.6507)
+rotation_degrees = Vector3(0, 0, 0)
+size = Vector3(0.16, 4.04, 0.16)
+material = ExtResource("girder")
+
+[node name="GussetE2" type="CSGBox3D" parent="Truss"]
+position = Vector3(0.88, -4.9176, 12.6507)
+size = Vector3(0.04, 0.42, 0.42)
+material = ExtResource("girder")
+
+[node name="PostE3" type="CSGBox3D" parent="Truss"]
+position = Vector3(0.88, -3.1226, 6.3761)
+rotation_degrees = Vector3(0, 0, 0)
+size = Vector3(0.16, 4.49, 0.16)
+material = ExtResource("girder")
+
+[node name="GussetE3" type="CSGBox3D" parent="Truss"]
+position = Vector3(0.88, -5.3676, 6.3761)
+size = Vector3(0.04, 0.42, 0.42)
+material = ExtResource("girder")
+
+[node name="PostE4" type="CSGBox3D" parent="Truss"]
+position = Vector3(0.88, -3.1976, 0.1015)
+rotation_degrees = Vector3(0, 0, 0)
+size = Vector3(0.16, 4.64, 0.16)
+material = ExtResource("girder")
+
+[node name="GussetE4" type="CSGBox3D" parent="Truss"]
+position = Vector3(0.88, -5.5176, 0.1015)
+size = Vector3(0.04, 0.42, 0.42)
+material = ExtResource("girder")
+
+[node name="PostE5" type="CSGBox3D" parent="Truss"]
+position = Vector3(0.88, -3.1226, -6.1731)
+rotation_degrees = Vector3(0, 0, 0)
+size = Vector3(0.16, 4.49, 0.16)
+material = ExtResource("girder")
+
+[node name="GussetE5" type="CSGBox3D" parent="Truss"]
+position = Vector3(0.88, -5.3676, -6.1731)
+size = Vector3(0.04, 0.42, 0.42)
+material = ExtResource("girder")
+
+[node name="PostE6" type="CSGBox3D" parent="Truss"]
+position = Vector3(0.88, -2.8976, -12.4478)
+rotation_degrees = Vector3(0, 0, 0)
+size = Vector3(0.16, 4.04, 0.16)
+material = ExtResource("girder")
+
+[node name="GussetE6" type="CSGBox3D" parent="Truss"]
+position = Vector3(0.88, -4.9176, -12.4478)
+size = Vector3(0.04, 0.42, 0.42)
+material = ExtResource("girder")
+
+[node name="PostE7" type="CSGBox3D" parent="Truss"]
+position = Vector3(0.88, -2.5226, -18.7224)
+rotation_degrees = Vector3(0, 0, 0)
+size = Vector3(0.16, 3.29, 0.16)
+material = ExtResource("girder")
+
+[node name="GussetE7" type="CSGBox3D" parent="Truss"]
+position = Vector3(0.88, -4.1676, -18.7224)
+size = Vector3(0.04, 0.42, 0.42)
+material = ExtResource("girder")
+
+[node name="PostE8" type="CSGBox3D" parent="Truss"]
+position = Vector3(0.88, -1.9976, -24.997)
+rotation_degrees = Vector3(0, 0, 0)
+size = Vector3(0.16, 2.24, 0.16)
+material = ExtResource("girder")
+
+[node name="GussetE8" type="CSGBox3D" parent="Truss"]
+position = Vector3(0.88, -3.1176, -24.997)
+size = Vector3(0.04, 0.42, 0.42)
+material = ExtResource("girder")
+
+[node name="DiagE0" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0.88, -2.5226, 22.0627)
+rotation_degrees = Vector3(-117.6696, 0, 0)
+radius = 0.035
+height = 7.0848
+sides = 6
+material = ExtResource("galv")
+
+[node name="DiagE1" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0.88, -2.8976, 15.7881)
+rotation_degrees = Vector3(-122.776, 0, 0)
+radius = 0.035
+height = 7.4627
+sides = 6
+material = ExtResource("galv")
+
+[node name="DiagE2" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0.88, -3.1226, 9.5134)
+rotation_degrees = Vector3(-125.5868, 0, 0)
+radius = 0.035
+height = 7.7156
+sides = 6
+material = ExtResource("galv")
+
+[node name="DiagE3" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0.88, -3.1976, 3.2388)
+rotation_degrees = Vector3(-126.4824, 0, 0)
+radius = 0.035
+height = 7.8039
+sides = 6
+material = ExtResource("galv")
+
+[node name="DiagE4" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0.88, -3.1976, -3.0358)
+rotation_degrees = Vector3(126.4824, 0, 0)
+radius = 0.035
+height = 7.8039
+sides = 6
+material = ExtResource("galv")
+
+[node name="DiagE5" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0.88, -3.1226, -9.3104)
+rotation_degrees = Vector3(125.5868, 0, 0)
+radius = 0.035
+height = 7.7156
+sides = 6
+material = ExtResource("galv")
+
+[node name="DiagE6" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0.88, -2.8976, -15.5851)
+rotation_degrees = Vector3(122.776, 0, 0)
+radius = 0.035
+height = 7.4627
+sides = 6
+material = ExtResource("galv")
+
+[node name="DiagE7" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0.88, -2.5226, -21.8597)
+rotation_degrees = Vector3(117.6696, 0, 0)
+radius = 0.035
+height = 7.0848
+sides = 6
+material = ExtResource("galv")
+
+[node name="ChordTie1" type="CSGCylinder3D" parent="Truss"]
+position = Vector3(0, -4.1676, 18.9254)
+rotation_degrees = Vector3(0, 0, -90)
+radius = 0.06
+height = 1.76
+sides = 8
+material = ExtResource("girder")
+
+[node name="XTop1" type="CSGBox3D" parent="Guideway"]
+position = Vector3(0, 0.1824, 18.9254)
+size = Vector3(1.36, 0.12, 0.12)
+material = ExtResource("girder")
+
+[node name="XBot1" type="CSGBox3D" parent="Guideway"]
+position = Vector3(0, -0.7776, 18.9254)
+size = Vector3(1.36, 0.14, 0.14)
+material = ExtResource("girder")
+
+[node name="XDiagA1" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0, -0.2926, 18.9254)
+rotation_degrees = Vector3(0, 0, -58.6045)
+radius = 0.025
+height = 1.5933
+sides = 6
+material = ExtResource("galv")
+
+[node name="XDiagB1" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0, -0.2926, 18.9254)
+rotation_degrees = Vector3(0, 0, 58.6045)
+radius = 0.025
+height = 1.5933
+sides = 6
+material = ExtResource("galv")
+
+[node name="LatA1" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0, -4.5426, 15.7881)
+rotation_degrees = Vector3(-96.8162, 0, -15.5632)
+radius = 0.02
+height = 6.5598
+sides = 6
+material = ExtResource("galv")
+
+[node name="LatB1" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0, -4.5426, 15.7881)
+rotation_degrees = Vector3(-96.8162, 0, 15.5632)
+radius = 0.02
+height = 6.5598
+sides = 6
+material = ExtResource("galv")
+
+[node name="ChordTie2" type="CSGCylinder3D" parent="Truss"]
+position = Vector3(0, -4.9176, 12.6507)
+rotation_degrees = Vector3(0, 0, -90)
+radius = 0.06
+height = 1.76
+sides = 8
+material = ExtResource("girder")
+
+[node name="XTop2" type="CSGBox3D" parent="Guideway"]
+position = Vector3(0, 0.1824, 12.6507)
+size = Vector3(1.36, 0.12, 0.12)
+material = ExtResource("girder")
+
+[node name="XBot2" type="CSGBox3D" parent="Guideway"]
+position = Vector3(0, -0.7776, 12.6507)
+size = Vector3(1.36, 0.14, 0.14)
+material = ExtResource("girder")
+
+[node name="XDiagA2" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0, -0.2926, 12.6507)
+rotation_degrees = Vector3(0, 0, -58.6045)
+radius = 0.025
+height = 1.5933
+sides = 6
+material = ExtResource("galv")
+
+[node name="XDiagB2" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0, -0.2926, 12.6507)
+rotation_degrees = Vector3(0, 0, 58.6045)
+radius = 0.025
+height = 1.5933
+sides = 6
+material = ExtResource("galv")
+
+[node name="LatA2" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0, -5.1426, 9.5134)
+rotation_degrees = Vector3(-94.1021, 0, -15.6304)
+radius = 0.02
+height = 6.5323
+sides = 6
+material = ExtResource("galv")
+
+[node name="LatB2" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0, -5.1426, 9.5134)
+rotation_degrees = Vector3(-94.1021, 0, 15.6304)
+radius = 0.02
+height = 6.5323
+sides = 6
+material = ExtResource("galv")
+
+[node name="ChordTie3" type="CSGCylinder3D" parent="Truss"]
+position = Vector3(0, -5.3676, 6.3761)
+rotation_degrees = Vector3(0, 0, -90)
+radius = 0.06
+height = 1.76
+sides = 8
+material = ExtResource("girder")
+
+[node name="XTop3" type="CSGBox3D" parent="Guideway"]
+position = Vector3(0, 0.1824, 6.3761)
+size = Vector3(1.36, 0.12, 0.12)
+material = ExtResource("girder")
+
+[node name="XBot3" type="CSGBox3D" parent="Guideway"]
+position = Vector3(0, -0.7776, 6.3761)
+size = Vector3(1.36, 0.14, 0.14)
+material = ExtResource("girder")
+
+[node name="XDiagA3" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0, -0.2926, 6.3761)
+rotation_degrees = Vector3(0, 0, -58.6045)
+radius = 0.025
+height = 1.5933
+sides = 6
+material = ExtResource("galv")
+
+[node name="XDiagB3" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0, -0.2926, 6.3761)
+rotation_degrees = Vector3(0, 0, 58.6045)
+radius = 0.025
+height = 1.5933
+sides = 6
+material = ExtResource("galv")
+
+[node name="LatA3" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0, -5.4426, 3.2388)
+rotation_degrees = Vector3(-91.3694, 0, -15.6643)
+radius = 0.02
+height = 6.5185
+sides = 6
+material = ExtResource("galv")
+
+[node name="LatB3" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0, -5.4426, 3.2388)
+rotation_degrees = Vector3(-91.3694, 0, 15.6643)
+radius = 0.02
+height = 6.5185
+sides = 6
+material = ExtResource("galv")
+
+[node name="ChordTie4" type="CSGCylinder3D" parent="Truss"]
+position = Vector3(0, -5.5176, 0.1015)
+rotation_degrees = Vector3(0, 0, -90)
+radius = 0.06
+height = 1.76
+sides = 8
+material = ExtResource("girder")
+
+[node name="XTop4" type="CSGBox3D" parent="Guideway"]
+position = Vector3(0, 0.1824, 0.1015)
+size = Vector3(1.36, 0.12, 0.12)
+material = ExtResource("girder")
+
+[node name="XBot4" type="CSGBox3D" parent="Guideway"]
+position = Vector3(0, -0.7776, 0.1015)
+size = Vector3(1.36, 0.14, 0.14)
+material = ExtResource("girder")
+
+[node name="XDiagA4" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0, -0.2926, 0.1015)
+rotation_degrees = Vector3(0, 0, -58.6045)
+radius = 0.025
+height = 1.5933
+sides = 6
+material = ExtResource("galv")
+
+[node name="XDiagB4" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0, -0.2926, 0.1015)
+rotation_degrees = Vector3(0, 0, 58.6045)
+radius = 0.025
+height = 1.5933
+sides = 6
+material = ExtResource("galv")
+
+[node name="LatA4" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0, -5.4426, -3.0358)
+rotation_degrees = Vector3(-88.6306, 0, -15.6643)
+radius = 0.02
+height = 6.5185
+sides = 6
+material = ExtResource("galv")
+
+[node name="LatB4" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0, -5.4426, -3.0358)
+rotation_degrees = Vector3(-88.6306, 0, 15.6643)
+radius = 0.02
+height = 6.5185
+sides = 6
+material = ExtResource("galv")
+
+[node name="ChordTie5" type="CSGCylinder3D" parent="Truss"]
+position = Vector3(0, -5.3676, -6.1731)
+rotation_degrees = Vector3(0, 0, -90)
+radius = 0.06
+height = 1.76
+sides = 8
+material = ExtResource("girder")
+
+[node name="XTop5" type="CSGBox3D" parent="Guideway"]
+position = Vector3(0, 0.1824, -6.1731)
+size = Vector3(1.36, 0.12, 0.12)
+material = ExtResource("girder")
+
+[node name="XBot5" type="CSGBox3D" parent="Guideway"]
+position = Vector3(0, -0.7776, -6.1731)
+size = Vector3(1.36, 0.14, 0.14)
+material = ExtResource("girder")
+
+[node name="XDiagA5" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0, -0.2926, -6.1731)
+rotation_degrees = Vector3(0, 0, -58.6045)
+radius = 0.025
+height = 1.5933
+sides = 6
+material = ExtResource("galv")
+
+[node name="XDiagB5" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0, -0.2926, -6.1731)
+rotation_degrees = Vector3(0, 0, 58.6045)
+radius = 0.025
+height = 1.5933
+sides = 6
+material = ExtResource("galv")
+
+[node name="LatA5" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0, -5.1426, -9.3104)
+rotation_degrees = Vector3(-85.8979, 0, -15.6304)
+radius = 0.02
+height = 6.5323
+sides = 6
+material = ExtResource("galv")
+
+[node name="LatB5" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0, -5.1426, -9.3104)
+rotation_degrees = Vector3(-85.8979, 0, 15.6304)
+radius = 0.02
+height = 6.5323
+sides = 6
+material = ExtResource("galv")
+
+[node name="ChordTie6" type="CSGCylinder3D" parent="Truss"]
+position = Vector3(0, -4.9176, -12.4478)
+rotation_degrees = Vector3(0, 0, -90)
+radius = 0.06
+height = 1.76
+sides = 8
+material = ExtResource("girder")
+
+[node name="XTop6" type="CSGBox3D" parent="Guideway"]
+position = Vector3(0, 0.1824, -12.4478)
+size = Vector3(1.36, 0.12, 0.12)
+material = ExtResource("girder")
+
+[node name="XBot6" type="CSGBox3D" parent="Guideway"]
+position = Vector3(0, -0.7776, -12.4478)
+size = Vector3(1.36, 0.14, 0.14)
+material = ExtResource("girder")
+
+[node name="XDiagA6" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0, -0.2926, -12.4478)
+rotation_degrees = Vector3(0, 0, -58.6045)
+radius = 0.025
+height = 1.5933
+sides = 6
+material = ExtResource("galv")
+
+[node name="XDiagB6" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0, -0.2926, -12.4478)
+rotation_degrees = Vector3(0, 0, 58.6045)
+radius = 0.025
+height = 1.5933
+sides = 6
+material = ExtResource("galv")
+
+[node name="LatA6" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0, -4.5426, -15.5851)
+rotation_degrees = Vector3(-83.1838, 0, -15.5632)
+radius = 0.02
+height = 6.5598
+sides = 6
+material = ExtResource("galv")
+
+[node name="LatB6" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0, -4.5426, -15.5851)
+rotation_degrees = Vector3(-83.1838, 0, 15.5632)
+radius = 0.02
+height = 6.5598
+sides = 6
+material = ExtResource("galv")
+
+[node name="ChordTie7" type="CSGCylinder3D" parent="Truss"]
+position = Vector3(0, -4.1676, -18.7224)
+rotation_degrees = Vector3(0, 0, -90)
+radius = 0.06
+height = 1.76
+sides = 8
+material = ExtResource("girder")
+
+[node name="XTop7" type="CSGBox3D" parent="Guideway"]
+position = Vector3(0, 0.1824, -18.7224)
+size = Vector3(1.36, 0.12, 0.12)
+material = ExtResource("girder")
+
+[node name="XBot7" type="CSGBox3D" parent="Guideway"]
+position = Vector3(0, -0.7776, -18.7224)
+size = Vector3(1.36, 0.14, 0.14)
+material = ExtResource("girder")
+
+[node name="XDiagA7" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0, -0.2926, -18.7224)
+rotation_degrees = Vector3(0, 0, -58.6045)
+radius = 0.025
+height = 1.5933
+sides = 6
+material = ExtResource("galv")
+
+[node name="XDiagB7" type="CSGCylinder3D" parent="Rods"]
+position = Vector3(0, -0.2926, -18.7224)
+rotation_degrees = Vector3(0, 0, 58.6045)
+radius = 0.025
+height = 1.5933
+sides = 6
+material = ExtResource("galv")
+
+[node name="DiaphN" type="CSGBox3D" parent="Guideway"]
+position = Vector3(0, -0.2776, -24.847)
+size = Vector3(1.36, 1.1, 0.03)
+material = ExtResource("girder")
+
+[node name="DiaphS" type="CSGBox3D" parent="Guideway"]
+position = Vector3(0, -0.2776, 25.8)
+size = Vector3(1.36, 1.1, 0.03)
+material = ExtResource("girder")
+
+[node name="MarkerLamps" type="CSGCombiner3D" parent="."]
+
+[node name="OutW1" type="CSGBox3D" parent="MarkerLamps"]
+position = Vector3(-1.16, -0.1276, 18.9254)
+size = Vector3(0.05, 0.09, 0.09)
+material = ExtResource("lamp")
+
+[node name="InW1" type="CSGBox3D" parent="MarkerLamps"]
+position = Vector3(-0.65, -0.1276, 18.9254)
+size = Vector3(0.05, 0.07, 0.07)
+material = ExtResource("lamp")
+
+[node name="OutE1" type="CSGBox3D" parent="MarkerLamps"]
+position = Vector3(1.16, -0.1276, 18.9254)
+size = Vector3(0.05, 0.09, 0.09)
+material = ExtResource("lamp")
+
+[node name="InE1" type="CSGBox3D" parent="MarkerLamps"]
+position = Vector3(0.65, -0.1276, 18.9254)
+size = Vector3(0.05, 0.07, 0.07)
+material = ExtResource("lamp")
+
+[node name="OutW2" type="CSGBox3D" parent="MarkerLamps"]
+position = Vector3(-1.16, -0.1276, 12.6507)
+size = Vector3(0.05, 0.09, 0.09)
+material = ExtResource("lamp")
+
+[node name="InW2" type="CSGBox3D" parent="MarkerLamps"]
+position = Vector3(-0.65, -0.1276, 12.6507)
+size = Vector3(0.05, 0.07, 0.07)
+material = ExtResource("lamp")
+
+[node name="OutE2" type="CSGBox3D" parent="MarkerLamps"]
+position = Vector3(1.16, -0.1276, 12.6507)
+size = Vector3(0.05, 0.09, 0.09)
+material = ExtResource("lamp")
+
+[node name="InE2" type="CSGBox3D" parent="MarkerLamps"]
+position = Vector3(0.65, -0.1276, 12.6507)
+size = Vector3(0.05, 0.07, 0.07)
+material = ExtResource("lamp")
+
+[node name="OutW3" type="CSGBox3D" parent="MarkerLamps"]
+position = Vector3(-1.16, -0.1276, 6.3761)
+size = Vector3(0.05, 0.09, 0.09)
+material = ExtResource("lamp")
+
+[node name="InW3" type="CSGBox3D" parent="MarkerLamps"]
+position = Vector3(-0.65, -0.1276, 6.3761)
+size = Vector3(0.05, 0.07, 0.07)
+material = ExtResource("lamp")
+
+[node name="OutE3" type="CSGBox3D" parent="MarkerLamps"]
+position = Vector3(1.16, -0.1276, 6.3761)
+size = Vector3(0.05, 0.09, 0.09)
+material = ExtResource("lamp")
+
+[node name="InE3" type="CSGBox3D" parent="MarkerLamps"]
+position = Vector3(0.65, -0.1276, 6.3761)
+size = Vector3(0.05, 0.07, 0.07)
+material = ExtResource("lamp")
+
+[node name="OutW4" type="CSGBox3D" parent="MarkerLamps"]
+position = Vector3(-1.16, -0.1276, 0.1015)
+size = Vector3(0.05, 0.09, 0.09)
+material = ExtResource("lamp")
+
+[node name="InW4" type="CSGBox3D" parent="MarkerLamps"]
+position = Vector3(-0.65, -0.1276, 0.1015)
+size = Vector3(0.05, 0.07, 0.07)
+material = ExtResource("lamp")
+
+[node name="OutE4" type="CSGBox3D" parent="MarkerLamps"]
+position = Vector3(1.16, -0.1276, 0.1015)
+size = Vector3(0.05, 0.09, 0.09)
+material = ExtResource("lamp")
+
+[node name="InE4" type="CSGBox3D" parent="MarkerLamps"]
+position = Vector3(0.65, -0.1276, 0.1015)
+size = Vector3(0.05, 0.07, 0.07)
+material = ExtResource("lamp")
+
+[node name="OutW5" type="CSGBox3D" parent="MarkerLamps"]
+position = Vector3(-1.16, -0.1276, -6.1731)
+size = Vector3(0.05, 0.09, 0.09)
+material = ExtResource("lamp")
+
+[node name="InW5" type="CSGBox3D" parent="MarkerLamps"]
+position = Vector3(-0.65, -0.1276, -6.1731)
+size = Vector3(0.05, 0.07, 0.07)
+material = ExtResource("lamp")
+
+[node name="OutE5" type="CSGBox3D" parent="MarkerLamps"]
+position = Vector3(1.16, -0.1276, -6.1731)
+size = Vector3(0.05, 0.09, 0.09)
+material = ExtResource("lamp")
+
+[node name="InE5" type="CSGBox3D" parent="MarkerLamps"]
+position = Vector3(0.65, -0.1276, -6.1731)
+size = Vector3(0.05, 0.07, 0.07)
+material = ExtResource("lamp")
+
+[node name="OutW6" type="CSGBox3D" parent="MarkerLamps"]
+position = Vector3(-1.16, -0.1276, -12.4478)
+size = Vector3(0.05, 0.09, 0.09)
+material = ExtResource("lamp")
+
+[node name="InW6" type="CSGBox3D" parent="MarkerLamps"]
+position = Vector3(-0.65, -0.1276, -12.4478)
+size = Vector3(0.05, 0.07, 0.07)
+material = ExtResource("lamp")
+
+[node name="OutE6" type="CSGBox3D" parent="MarkerLamps"]
+position = Vector3(1.16, -0.1276, -12.4478)
+size = Vector3(0.05, 0.09, 0.09)
+material = ExtResource("lamp")
+
+[node name="InE6" type="CSGBox3D" parent="MarkerLamps"]
+position = Vector3(0.65, -0.1276, -12.4478)
+size = Vector3(0.05, 0.07, 0.07)
+material = ExtResource("lamp")
+
+[node name="OutW7" type="CSGBox3D" parent="MarkerLamps"]
+position = Vector3(-1.16, -0.1276, -18.7224)
+size = Vector3(0.05, 0.09, 0.09)
+material = ExtResource("lamp")
+
+[node name="InW7" type="CSGBox3D" parent="MarkerLamps"]
+position = Vector3(-0.65, -0.1276, -18.7224)
+size = Vector3(0.05, 0.07, 0.07)
+material = ExtResource("lamp")
+
+[node name="OutE7" type="CSGBox3D" parent="MarkerLamps"]
+position = Vector3(1.16, -0.1276, -18.7224)
+size = Vector3(0.05, 0.09, 0.09)
+material = ExtResource("lamp")
+
+[node name="InE7" type="CSGBox3D" parent="MarkerLamps"]
+position = Vector3(0.65, -0.1276, -18.7224)
+size = Vector3(0.05, 0.07, 0.07)
+material = ExtResource("lamp")
+
+[node name="Abutment" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Block" type="CSGBox3D" parent="Abutment"]
+position = Vector3(0, -2.8476, 25.575)
+size = Vector3(2.9, 3.74, 0.75)
+material = ExtResource("concrete")
+
+[node name="Chamfer" type="CSGBox3D" parent="Abutment"]
+position = Vector3(0, -0.9976, 25.25)
+size = Vector3(3, 0.2, 0.2)
+material = ExtResource("concrete")
+rotation_degrees = Vector3(45, 0, 0)
+
+[node name="BearingW" type="CSGBox3D" parent="Abutment"]
+position = Vector3(-0.88, -0.9276, 25.675)
+size = Vector3(0.6, 0.1, 0.5)
+material = ExtResource("rail")
+
+[node name="PlinthW" type="CSGBox3D" parent="Abutment"]
+position = Vector3(-0.88, -0.9576, 25.675)
+size = Vector3(0.8, 0.06, 0.6)
+material = ExtResource("concrete")
+
+[node name="BearingE" type="CSGBox3D" parent="Abutment"]
+position = Vector3(0.88, -0.9276, 25.675)
+size = Vector3(0.6, 0.1, 0.5)
+material = ExtResource("rail")
+
+[node name="PlinthE" type="CSGBox3D" parent="Abutment"]
+position = Vector3(0.88, -0.9576, 25.675)
+size = Vector3(0.8, 0.06, 0.6)
+material = ExtResource("concrete")
+
+[node name="AbutmentSteel" type="CSGCombiner3D" parent="."]
+
+[node name="FacePlateW" type="CSGBox3D" parent="AbutmentSteel"]
+position = Vector3(-0.88, -1.9976, 25.22)
+size = Vector3(0.5, 2.54, 0.04)
+material = ExtResource("rail")
+
+[node name="FacePlateE" type="CSGBox3D" parent="AbutmentSteel"]
+position = Vector3(0.88, -1.9976, 25.22)
+size = Vector3(0.5, 2.54, 0.04)
+material = ExtResource("rail")
+
+[node name="Headwall" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Slab" type="CSGBox3D" parent="Headwall"]
+position = Vector3(0, 0.9324, -25.397)
+size = Vector3(10, 9.3, 0.8)
+material = ExtResource("concrete")
+
+[node name="FarRoomFace" type="CSGBox3D" parent="Headwall"]
+operation = 2
+position = Vector3(0, 2.7824, -25.397)
+size = Vector3(8.78, 4.38, 1)
+material = ExtResource("concrete")
+
+[node name="Corbel" type="CSGBox3D" parent="Headwall"]
+position = Vector3(0, -1.2976, -24.647)
+size = Vector3(3.4, 0.64, 0.7)
+material = ExtResource("concrete")
+
+[node name="CorbelChamfer" type="CSGBox3D" parent="Headwall"]
+position = Vector3(0, -1.6176, -24.977)
+size = Vector3(3.4, 0.98, 0.98)
+material = ExtResource("concrete")
+rotation_degrees = Vector3(45, 0, 0)
+
+[node name="HeadwallSteel" type="CSGCombiner3D" parent="."]
+
+[node name="BearingW" type="CSGBox3D" parent="HeadwallSteel"]
+position = Vector3(-0.88, -0.9276, -24.647)
+size = Vector3(0.6, 0.1, 0.6)
+material = ExtResource("rail")
+
+[node name="FacePlateW" type="CSGBox3D" parent="HeadwallSteel"]
+position = Vector3(-0.88, -1.9976, -24.977)
+size = Vector3(0.5, 2.54, 0.04)
+material = ExtResource("rail")
+
+[node name="BearingE" type="CSGBox3D" parent="HeadwallSteel"]
+position = Vector3(0.88, -0.9276, -24.647)
+size = Vector3(0.6, 0.1, 0.6)
+material = ExtResource("rail")
+
+[node name="FacePlateE" type="CSGBox3D" parent="HeadwallSteel"]
+position = Vector3(0.88, -1.9976, -24.977)
+size = Vector3(0.5, 2.54, 0.04)
+material = ExtResource("rail")
+
+[node name="PortalFrame" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="ColW" type="CSGBox3D" parent="PortalFrame"]
+position = Vector3(-4.9, 0.9324, -24.8)
+size = Vector3(0.36, 10.1, 0.4)
+material = ExtResource("girder")
+
+[node name="FlangeW" type="CSGBox3D" parent="PortalFrame"]
+position = Vector3(-4.9, 0.9324, -24.59)
+size = Vector3(0.56, 10.1, 0.03)
+material = ExtResource("girder")
+
+[node name="FlangeBW" type="CSGBox3D" parent="PortalFrame"]
+position = Vector3(-4.9, 0.9324, -24.99)
+size = Vector3(0.56, 10.1, 0.03)
+material = ExtResource("girder")
+
+[node name="ColE" type="CSGBox3D" parent="PortalFrame"]
+position = Vector3(4.9, 0.9324, -24.8)
+size = Vector3(0.36, 10.1, 0.4)
+material = ExtResource("girder")
+
+[node name="FlangeE" type="CSGBox3D" parent="PortalFrame"]
+position = Vector3(4.9, 0.9324, -24.59)
+size = Vector3(0.56, 10.1, 0.03)
+material = ExtResource("girder")
+
+[node name="FlangeBE" type="CSGBox3D" parent="PortalFrame"]
+position = Vector3(4.9, 0.9324, -24.99)
+size = Vector3(0.56, 10.1, 0.03)
+material = ExtResource("girder")
+
+[node name="BeamHead" type="CSGBox3D" parent="PortalFrame"]
+position = Vector3(0, 5.4824, -24.8)
+size = Vector3(10.36, 0.44, 0.4)
+material = ExtResource("girder")
+
+[node name="BeamFlHead" type="CSGBox3D" parent="PortalFrame"]
+position = Vector3(0, 5.4824, -24.59)
+size = Vector3(10.36, 0.58, 0.03)
+material = ExtResource("girder")
+
+[node name="BeamSill" type="CSGBox3D" parent="PortalFrame"]
+position = Vector3(0, -3.6176, -24.8)
+size = Vector3(10.36, 0.44, 0.4)
+material = ExtResource("girder")
+
+[node name="BeamFlSill" type="CSGBox3D" parent="PortalFrame"]
+position = Vector3(0, -3.6176, -24.59)
+size = Vector3(10.36, 0.58, 0.03)
+material = ExtResource("girder")
+
+[node name="KneeW" type="CSGBox3D" parent="PortalFrame"]
+position = Vector3(-4.16, 4.7224, -24.8)
+rotation_degrees = Vector3(0, 0, -46.0416)
+size = Vector3(0.22, 1.5559, 0.22)
+material = ExtResource("girder")
+
+[node name="KneeE" type="CSGBox3D" parent="PortalFrame"]
+position = Vector3(4.16, 4.7224, -24.8)
+rotation_degrees = Vector3(0, 0, 46.0416)
+size = Vector3(0.22, 1.5559, 0.22)
+material = ExtResource("girder")
+
+[node name="PortalLampW" type="Node3D" parent="."]
+position = Vector3(-2.6, 7.2, -24.997)
+rotation_degrees = Vector3(0, 180, 180)
+script = ExtResource("fixture")
+kind = "sconce"
+color = Color(0.84, 0.91, 1, 1)
+energy = 2.2
+light_range = 13.0
+shadows = false
+source_glow = 1.2
+
+[node name="PortalLampHoodW" type="CSGCombiner3D" parent="."]
+
+[node name="Plate" type="CSGBox3D" parent="PortalLampHoodW"]
+position = Vector3(-2.6, 7.22, -24.987)
+size = Vector3(0.34, 0.3, 0.02)
+material = ExtResource("girder")
+
+[node name="Hood" type="CSGBox3D" parent="PortalLampHoodW"]
+position = Vector3(-2.6, 7.31, -24.917)
+size = Vector3(0.3, 0.03, 0.16)
+material = ExtResource("girder")
+
+[node name="Bar0" type="CSGBox3D" parent="PortalLampHoodW"]
+position = Vector3(-2.67, 7.2, -24.867)
+size = Vector3(0.012, 0.2, 0.012)
+material = ExtResource("rail")
+
+[node name="Bar1" type="CSGBox3D" parent="PortalLampHoodW"]
+position = Vector3(-2.53, 7.2, -24.867)
+size = Vector3(0.012, 0.2, 0.012)
+material = ExtResource("rail")
+
+[node name="PortalLampE" type="Node3D" parent="."]
+position = Vector3(2.6, 7.2, -24.997)
+rotation_degrees = Vector3(0, 180, 180)
+script = ExtResource("fixture")
+kind = "sconce"
+color = Color(0.84, 0.91, 1, 1)
+energy = 2.2
+light_range = 13.0
+shadows = false
+source_glow = 1.2
+
+[node name="PortalLampHoodE" type="CSGCombiner3D" parent="."]
+
+[node name="Plate" type="CSGBox3D" parent="PortalLampHoodE"]
+position = Vector3(2.6, 7.22, -24.987)
+size = Vector3(0.34, 0.3, 0.02)
+material = ExtResource("girder")
+
+[node name="Hood" type="CSGBox3D" parent="PortalLampHoodE"]
+position = Vector3(2.6, 7.31, -24.917)
+size = Vector3(0.3, 0.03, 0.16)
+material = ExtResource("girder")
+
+[node name="Bar0" type="CSGBox3D" parent="PortalLampHoodE"]
+position = Vector3(2.53, 7.2, -24.867)
+size = Vector3(0.012, 0.2, 0.012)
+material = ExtResource("rail")
+
+[node name="Bar1" type="CSGBox3D" parent="PortalLampHoodE"]
+position = Vector3(2.67, 7.2, -24.867)
+size = Vector3(0.012, 0.2, 0.012)
+material = ExtResource("rail")
+
+[node name="FloodHead" type="CSGCombiner3D" parent="."]
+
+[node name="Bracket" type="CSGBox3D" parent="FloodHead"]
+position = Vector3(1.55, -0.2276, 25.55)
+size = Vector3(0.12, 1.5, 0.12)
+material = ExtResource("rail")
+
+[node name="Body" type="CSGCylinder3D" parent="FloodHead"]
+position = Vector3(1.55, 0.6224, 25.55)
+rotation_degrees = Vector3(-80, 0, 0)
+radius = 0.16
+height = 0.28
+sides = 14
+material = ExtResource("girder")
+
+[node name="FloodLens" type="MeshInstance3D" parent="."]
+position = Vector3(1.55, 0.6464, 25.408)
+rotation_degrees = Vector3(-80, 0, 0)
+mesh = SubResource("lens_mesh")
+material_override = SubResource("lens")
+cast_shadow = 0
+
+[node name="Flood" type="SpotLight3D" parent="."]
+position = Vector3(1.55, 0.6524, 25.37)
+rotation_degrees = Vector3(-6, 4, 0)
+light_color = Color(0.85, 0.91, 1, 1)
+light_energy = 5.0
+light_volumetric_fog_energy = 1.6
+spot_range = 38.0
+spot_angle = 16.0
+spot_angle_attenuation = 0.7
+shadow_enabled = false
+
+[node name="BeaconNear" parent="." instance=ExtResource("beacon")]
+position = Vector3(-1.3, 0.4424, 25.3)
+
+[node name="BeaconFar" parent="." instance=ExtResource("beacon")]
+position = Vector3(-4.85, 5.8624, -24.7)
+
+[node name="RailCar" parent="." instance=ExtResource("car")]
+position = Vector3(0, 0.8824, 24.089)
+travel = Vector3(0, 0, -47.209)
+duration = 130
+landing_a = NodePath("../../Observatory/ObsLandingA")
+
+[node name="CabinLight" parent="RailCar"]
+color = Color(0.82, 0.9, 1, 1)
+energy = 0.5
+source_glow = 0.35
+
+[node name="CarIndoors" type="Node3D" parent="RailCar"]
+script = ExtResource("indoors")
+size = Vector3(2.3, 2.45, 3.5)
+daylight = 0.3
+
+[node name="CabinAmbient" type="ReflectionProbe" parent="RailCar"]
+position = Vector3(0, 1.21, 0)
+size = Vector3(2.3, 2.5, 3.56)
+origin_offset = Vector3(0, 0.4, 0)
+box_projection = true
+interior = true
+blend_distance = 0.0
+update_mode = 0
+ambient_mode = 2
+ambient_color = Color(0.62, 0.7, 0.8, 1)
+ambient_color_energy = 0.22
+intensity = 0.5
+
+[node name="RideSound" type="Node3D" parent="RailCar"]
+script = ExtResource("ride")
+light = NodePath("../CabinLight")
+
+[node name="Wind" type="AudioStreamPlayer3D" parent="RailCar/RideSound"]
+position = Vector3(0, 1.4, 0)
+stream = ExtResource("wind")
+volume_db = -60.0
+unit_size = 4.0
+max_distance = 40.0
+
+[node name="Hail" type="AudioStreamPlayer3D" parent="RailCar/RideSound"]
+position = Vector3(0, 2.2, 0)
+stream = ExtResource("hail")
+volume_db = -60.0
+unit_size = 3.0
+max_distance = 30.0
+
+[node name="FrostW" type="MeshInstance3D" parent="RailCar"]
+position = Vector3(-1.125, 1.355, 0)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("frost_quad")
+material_override = ExtResource("frost")
+cast_shadow = 0
+
+[node name="FrostE" type="MeshInstance3D" parent="RailCar"]
+position = Vector3(1.125, 1.355, 0)
+rotation_degrees = Vector3(0, -90, 0)
+mesh = SubResource("frost_quad")
+material_override = ExtResource("frost")
+cast_shadow = 0
+
+[node name="GrimeA" type="Decal" parent="RailCar"]
+position = Vector3(0, 0.05, 1.25)
+rotation_degrees = Vector3(0, 180, 0)
+size = Vector3(2.25, 0.3, 1.1)
+texture_albedo = ExtResource("grime")
+albedo_mix = 0.85
+upper_fade = 0.3
+lower_fade = 0.3
+cull_mask = 1
+
+[node name="GrimeB" type="Decal" parent="RailCar"]
+position = Vector3(0, 0.05, -1.25)
+rotation_degrees = Vector3(0, 0, 0)
+size = Vector3(2.25, 0.3, 1.1)
+texture_albedo = ExtResource("grime")
+albedo_mix = 0.85
+upper_fade = 0.3
+lower_fade = 0.3
+cull_mask = 1
+
+[node name="CrossShotCarWest" type="Marker3D" parent="RailCar"]
+position = Vector3(0.55, 1.62, 0.25)
+rotation_degrees = Vector3(-8, 90, 0)
+script = ExtResource("marker")
+note = "west through the side glass: the crevasse wall running away"
+
+[node name="CrossShotCarEast" type="Marker3D" parent="RailCar"]
+position = Vector3(-0.55, 1.62, -0.25)
+rotation_degrees = Vector3(-8, -90, 0)
+script = ExtResource("marker")
+note = "east through the side glass"
+
+[node name="CrossShotCarFloor" type="Marker3D" parent="RailCar"]
+position = Vector3(0, 1.62, 0.7)
+rotation_degrees = Vector3(-68, 0, 0)
+script = ExtResource("marker")
+note = "down through the floor glass into the slot between the girders"
+
+[node name="CrossShotCarFwd" type="Marker3D" parent="RailCar"]
+position = Vector3(-0.8, 1.62, 1.25)
+rotation_degrees = Vector3(-4, -38, 0)
+script = ExtResource("marker")
+note = "forward-right: the B bulkhead and the forward edge of the east glass"
+
+[node name="CrossShotCarBack" type="Marker3D" parent="RailCar"]
+position = Vector3(0.8, 1.62, -1.25)
+rotation_degrees = Vector3(-4, 142, 0)
+script = ExtResource("marker")
+note = "back-left: the A bulkhead and the rear edge of the west glass"
+
+[node name="CallB" parent="." instance=ExtResource("callbox")]
+position = Vector3(-1.25, 2.0324, -25.3)
+rotation_degrees = Vector3(0, 180, 0)
+car = NodePath("../RailCar")
+dock = "B"
+
+[node name="CrossWp1000Board" type="Marker3D" parent="."]
+position = Vector3(0, 0.8824, 24.239)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 1000
+metadata/ride_car = NodePath("../RailCar")
+
+[node name="CrossWp1001Arrive" type="Marker3D" parent="."]
+position = Vector3(0.3, 0.8824, -25.7)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 1001
+
+[node name="CrossWp1200Board" type="Marker3D" parent="."]
+position = Vector3(0, 0.8824, -23.27)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 1200
+metadata/ride_car = NodePath("../RailCar")
+
+[node name="CrossWp1201Arrive" type="Marker3D" parent="."]
+position = Vector3(0.6, 0.8824, 27.3)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 1201
+
+[node name="CrossShotFromSphere" type="Marker3D" parent="."]
+position = Vector3(4.2, 2.5024, 29.6)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-0.6, 1.0824, 12)
+note = "from the dome floor: the car at its dock, the guideway going out into the storm"
+
+[node name="CrossShotSpan" type="Marker3D" parent="."]
+position = Vector3(24, 1.4, 29)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, -2, 2)
+note = "from the south rim: the span, slender over the gap"
+
+[node name="CrossShotAbutment" type="Marker3D" parent="."]
+position = Vector3(3.6, 1, 24)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, -1.6, 18)
+note = "the near abutment, girders and the first truss panel"
+
+[node name="CrossShotPortal" type="Marker3D" parent="."]
+position = Vector3(6.5, 2.6824, -11)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(1, 1.3824, -25)
+note = "the far portal from mid-span: headwall, frame, the far room's face"
+
+[node name="CrossShotDown" type="Marker3D" parent="."]
+position = Vector3(2.6, 2.0824, 2)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0.4, -24, -3)
+note = "down past the truss into the crevasse"
+
+[node name="CrossShotCliffEast" type="Marker3D" parent="."]
+position = Vector3(1.4, 2.5024, 0)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(60, 1, -20)
+note = "along the crevasse east from mid-span (R16: cliff wraps the end)"

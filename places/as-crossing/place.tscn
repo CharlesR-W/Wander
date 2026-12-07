@@ -1,0 +1,119 @@
+; Dev place for the crossing wing (places/arctic-station/wings/crossing.tscn). Holds what the assembled
+; place provides globally (Weather, Snowfield with the crevasse hole, Spawn) and the two neighbours
+; instanced as they will be in place.tscn: the observatory (near dock) and the far room (far dock,
+; its DockStub moved out of the car's way, its waypoints renumbered 1101..1105 as MASTER_PLAN §8 asks).
+; Spawn is in a stub of the L-1 spine at the tunnel mouth, like as-observatory, so `walk` runs the
+; real route: tunnel, helix, collar, ride out, far room, ride back.
+; CROSS_P=0..1 parks the car mid-span for shots (car_pose.gd).
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://core/kit/weather.gd" id="weather"]
+[ext_resource type="Script" path="res://core/kit/indoors.gd" id="indoors"]
+[ext_resource type="Script" path="res://core/kit/snowfield.gd" id="snowfield"]
+[ext_resource type="Script" path="res://places/as-crossing/car_pose.gd" id="pose"]
+[ext_resource type="Material" path="res://assets/shared/materials/snow.tres" id="snow"]
+[ext_resource type="Material" path="res://assets/shared/materials/white_steel.tres" id="steel"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/obs_rubber.tres" id="rubber"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_wind_light.ogg" id="wind_light"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_hail_on_glass.ogg" id="hail"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_blizzard_howl.ogg" id="howl"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/observatory.tscn" id="obs"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/crossing.tscn" id="crossing"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/far_room.tscn" id="farroom"]
+[ext_resource type="Script" path="res://places/as-crossing/nav_sync.gd" id="navsync"]
+
+[node name="AsCrossing" type="Node3D"]
+script = ExtResource("place")
+title = "Arctic Station: Crossing (dev)"
+metadata/nav_partition = 2
+
+[node name="Weather" type="Node3D" parent="."]
+script = ExtResource("weather")
+state = "blizzard"
+sound_clear = ExtResource("wind_light")
+sound_overcast_hail = ExtResource("hail")
+sound_blizzard = ExtResource("howl")
+sound_night = ExtResource("wind_light")
+
+[node name="Snowfield" type="Node3D" parent="."]
+position = Vector3(60, 0, -10)
+script = ExtResource("snowfield")
+size = 220.0
+cell = 2.0
+flat_areas = Array[Rect2]([Rect2(-69, -76, 18, 13), Rect2(-70, -8, 20, 16), Rect2(-218, -175, 316, 102)])
+holes = Array[Rect2]([Rect2(-215, -172, 310, 96), Rect2(-61.9, -73.9, 3.8, 3.8)])
+material = ExtResource("snow")
+
+[node name="Observatory" parent="." instance=ExtResource("obs")]
+position = Vector3(0, 0, -84)
+
+[node name="Crossing" parent="." instance=ExtResource("crossing")]
+position = Vector3(0, 0, -116)
+
+[node name="CallBoxA" parent="Observatory"]
+car = NodePath("../../Crossing/RailCar")
+
+[node name="FarRoom" parent="." instance=ExtResource("farroom")]
+position = Vector3(0, 0.882353, -141)
+
+[node name="DockStub" parent="FarRoom"]
+position = Vector3(0, -200, 0)
+visible = false
+
+[node name="FarWpDock" parent="FarRoom"]
+order = 1101
+
+[node name="FarWpBench" parent="FarRoom"]
+order = 1102
+
+[node name="FarWpNW" parent="FarRoom"]
+order = 1103
+
+[node name="FarWpKitchen" parent="FarRoom"]
+order = 1104
+
+[node name="FarWpReturn" parent="FarRoom"]
+order = 1105
+
+[node name="NavSync" type="Node" parent="."]
+script = ExtResource("navsync")
+
+[node name="CarPose" type="Node" parent="."]
+script = ExtResource("pose")
+car = NodePath("../Crossing/RailCar")
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(0, -6, -6.0)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(0, -6, -30)
+
+[node name="SpineStub" type="Node3D" parent="."]
+position = Vector3(0, -6, -6.2)
+script = ExtResource("room")
+size = Vector3(6, 3, 2.4)
+thickness = 0.3
+openings = [{"wall": "n", "at": 0.0, "w": 2.0, "h": 2.4, "frame": false}]
+floor_material = ExtResource("rubber")
+wall_material = ExtResource("steel")
+ceiling_material = ExtResource("steel")
+
+[node name="SpineStubLight" type="Node3D" parent="."]
+position = Vector3(1.5, -3.0, -6.2)
+script = ExtResource("fixture")
+color = Color(0.95, 0.97, 1, 1)
+energy = 0.8
+shadows = false
+panel_size = Vector2(0.6, 0.6)
+
+[node name="SpineStubIndoors" type="Node3D" parent="."]
+position = Vector3(0, -6, -6.2)
+script = ExtResource("indoors")
+size = Vector3(6, 3, 2.4)
+sky_visible = false
+daylight = 0.0

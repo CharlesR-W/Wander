@@ -7,6 +7,7 @@ extends Area3D
 
 var _player: AudioStreamPlayer
 var _inside := false
+var _fade: Tween
 
 func _ready() -> void:
 	_player = AudioStreamPlayer.new()
@@ -20,6 +21,9 @@ func _set_inside(v: bool) -> void:
 	_inside = v
 	if not stream: return
 	if v and not _player.playing: _player.play()
+	# Kill the running fade first: a fade-out still in flight would stop the loop after re-entry.
+	if _fade and _fade.is_valid(): _fade.kill()
 	var t := create_tween()
+	_fade = t
 	t.tween_property(_player, "volume_db", volume_db if v else -60.0, fade_time)
 	if not v: t.tween_callback(_player.stop)

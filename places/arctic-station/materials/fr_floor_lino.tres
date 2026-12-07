@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" load_steps=4 format=3]
+
+; Far room v3: grey flecked safety vinyl with dust at the walls, castor tracks and heel marks painted in. Generated
+; 2048² = 8 m tile, room-local triplanar, Room origin = image centre (see fr_textures.py).
+
+[ext_resource type="Texture2D" path="res://places/arctic-station/materials/fr_lino_albedo.png" id="a"]
+[ext_resource type="Texture2D" path="res://places/arctic-station/materials/fr_lino_normal.png" id="n"]
+[ext_resource type="Texture2D" path="res://places/arctic-station/materials/fr_lino_rough.png" id="r"]
+
+[resource]
+albedo_texture = ExtResource("a")
+roughness_texture = ExtResource("r")
+roughness_texture_channel = 0
+normal_enabled = true
+normal_scale = 0.4
+normal_texture = ExtResource("n")
+uv1_triplanar = true
+uv1_world_triplanar = false
+uv1_triplanar_sharpness = 8.0
+uv1_scale = Vector3(0.125, 0.125, 0.125)
+uv1_offset = Vector3(0.5, 0, 0.5)
+texture_filter = 5

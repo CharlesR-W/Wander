@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+; Far room v4: storm glass (see fr_glass.gdshader). Set `pane_size` per pane as an instance parameter.
+[ext_resource type="Shader" path="res://places/arctic-station/materials/fr_glass.gdshader" id="s"]
+
+[resource]
+shader = ExtResource("s")

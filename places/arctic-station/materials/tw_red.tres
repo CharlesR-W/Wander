@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3]
+; Tower: aviation obstruction lamp lens on the mast (unshaded red glow).
+[resource]
+shading_mode = 0
+albedo_color = Color(1.0, 0.12, 0.08, 1)
