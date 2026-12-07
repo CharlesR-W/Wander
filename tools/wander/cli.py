@@ -7,7 +7,7 @@ from __future__ import annotations
 import argparse
 import importlib
 
-MODULES = ["places", "render", "assets", "props", "concept", "voice", "scaffold", "kitwrap", "release", "modlint"]
+MODULES = ["places", "render", "assets", "props", "concept", "voice", "release"]
 
 
 def main() -> None:
