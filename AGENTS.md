@@ -57,6 +57,7 @@ Everything below is meant to keep you looking at the picture.
 | `voice <slug> <id> "<text>" [--voice bm_george]` | Kokoro TTS line → `audio/voice/<id>.ogg` |
 | `check [slug]` | import + load; script/scene errors. Run after every hand edit of a `.tscn` or `.gd` |
 | `play [slug]` | opens the game on the user's desktop. **Only when the user asks**, since it takes focus |
+| `release <slug> [--version V] [--push] [--github]` | standalone Linux build of one place (about 1 min): export, smoke test, zip in `build/<slug>/dist/`; `--push` uploads to itch.io, `--github` attaches the zip to a GitHub release (both publish: only when the user asks). See `docs/RELEASING.md` |
 
 Renders happen off-screen in a headless compositor (`cage`), so they never touch the user's desktop.
 Each run is saved under `places/<slug>/_shots/<timestamp>-<task>/`, with symlinks `shots` and

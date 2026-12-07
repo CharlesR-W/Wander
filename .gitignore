@@ -10,3 +10,5 @@ assets/library/_cache/
 .env.local.tmp
 .godot-run.lock
 .godot-*.lock
+# written by `wander release` (per-place presets with long file lists)
+/export_presets.cfg

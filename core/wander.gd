@@ -183,9 +183,16 @@ func _user_screenshot() -> void:
 	await RenderingServer.frame_post_draw
 	var scene := get_tree().current_scene
 	var dir := "res://places/_screenshots"
-	if scene and scene.scene_file_path.begins_with("res://places/"):
+	if OS.has_feature("template"):
+		dir = "user://screenshots"  # exported build: res:// is read-only, user:// is the game's own folder
+	elif scene and scene.scene_file_path.begins_with("res://places/"):
 		dir = scene.scene_file_path.get_base_dir() + "/_shots/user"
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
 	var path := "%s/%s.png" % [dir, Time.get_datetime_string_from_system().replace(":", "-")]
-	get_viewport().get_texture().get_image().save_png(ProjectSettings.globalize_path(path))
-	show_subtitle("screenshot saved", 1.5)
+	var err := get_viewport().get_texture().get_image().save_png(ProjectSettings.globalize_path(path))
+	if err != OK:
+		show_subtitle("screenshot failed: %s" % error_string(err), 3.0)
+	elif OS.has_feature("template"):
+		show_subtitle("screenshot saved to " + ProjectSettings.globalize_path(dir), 3.0)
+	else:
+		show_subtitle("screenshot saved", 1.5)
