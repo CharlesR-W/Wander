@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/shared/prefabs/outdoor/materials/car_contact_shadow.png" id="tex"]
+
+[resource]
+blend_mode = 3
+shading_mode = 0
+albedo_texture = ExtResource("tex")
+disable_receive_shadows = true

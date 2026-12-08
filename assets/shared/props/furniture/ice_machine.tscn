@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_ice_machine.tres" id="icemat"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_chrome.tres" id="chrome"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_black.tres" id="black"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_steel_white.tres" id="white"]
+
+[sub_resource type="StandardMaterial3D" id="iceglow"]
+albedo_color = Color(0.4, 0.62, 0.75, 1)
+emission_enabled = true
+emission = Color(0.5, 0.78, 0.95, 1)
+emission_energy_multiplier = 0.4
+
+[node name="IceMachine" type="Node3D"]
+metadata/summary = "Motel ice machine, steel cabinet with lit ICE panel, scoop door, coin slot, 0.94x0.64x1.8 m, from road_walkway IceMachine, collider: CSG"
+
+[node name="Pivot" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="IceMachine" type="Node3D" parent="Pivot"]
+position = Vector3(0, 0, 0)
+
+[node name="Body" type="CSGBox3D" parent="Pivot/IceMachine"]
+position = Vector3(0, 0.9, 0)
+use_collision = true
+size = Vector3(0.9, 1.8, 0.64)
+material = ExtResource("icemat")
+
+[node name="Plinth" type="CSGBox3D" parent="Pivot/IceMachine"]
+position = Vector3(0, 0.04, 0.02)
+size = Vector3(0.94, 0.08, 0.64)
+material = ExtResource("black")
+
+[node name="Panel" type="CSGBox3D" parent="Pivot/IceMachine"]
+size = Vector3(0.68, 0.28, 0.012)
+position = Vector3(0, 1.5, 0.327)
+material = SubResource("iceglow")
+
+[node name="PanelFrame" type="CSGBox3D" parent="Pivot/IceMachine"]
+position = Vector3(0, 1.5, 0.322)
+size = Vector3(0.76, 0.36, 0.012)
+material = ExtResource("black")
+
+[node name="PanelLabel" type="Label3D" parent="Pivot/IceMachine"]
+position = Vector3(0, 1.5, 0.335)
+text = "ICE"
+pixel_size = 0.0035
+font_size = 100
+outline_size = 0
+modulate = Color(0.08, 0.2, 0.35, 1)
+
+[node name="Slot" type="CSGBox3D" parent="Pivot/IceMachine"]
+position = Vector3(0, 1.05, 0.325)
+size = Vector3(0.5, 0.4, 0.014)
+material = ExtResource("black")
+
+[node name="ScoopDoor" type="CSGBox3D" parent="Pivot/IceMachine"]
+position = Vector3(0, 0.62, 0.33)
+size = Vector3(0.6, 0.44, 0.02)
+material = ExtResource("white")
+
+[node name="Handle" type="CSGBox3D" parent="Pivot/IceMachine"]
+position = Vector3(0, 0.85, 0.35)
+size = Vector3(0.3, 0.025, 0.03)
+material = ExtResource("chrome")
+
+[node name="Coin" type="CSGBox3D" parent="Pivot/IceMachine"]
+position = Vector3(0.3, 1.2, 0.325)
+size = Vector3(0.08, 0.14, 0.012)
+material = ExtResource("black")

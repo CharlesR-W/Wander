@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/forest/hanging_lantern.gd" id="lantern"]
+
+[node name="HangingLantern" type="Node3D"]
+script = ExtResource("lantern")
+cord_length = 1.5
+metadata/summary = "One round glass lantern (brass cap, 0.30 m globe) on a cord from the origin (the hang point). Emissive only; tween `lit` 0..1 from a Sequence. docs/recipes/forest-dwelling.md"

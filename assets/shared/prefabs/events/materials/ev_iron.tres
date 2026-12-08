@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "events: dark wrought iron, flat colour"
+albedo_color = Color(0.13, 0.11, 0.1, 1)
+metallic = 0.6
+roughness = 0.6

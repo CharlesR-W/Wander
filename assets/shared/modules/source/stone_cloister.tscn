@@ -1,0 +1,498 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_wall.tres" id="wall"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_flag.tres" id="floor"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_oak.tres" id="oak"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_ashlar.tres" id="ash"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_ashlar_dark.tres" id="ashd"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_iron.tres" id="iron"]
+[ext_resource type="Material" path="res://assets/library/textures/RoofingTiles013B/RoofingTiles013B.tres" id="tiles"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_moss.tres" id="moss"]
+[ext_resource type="PackedScene" path="res://assets/library/models/shrub_02/shrub_02.gltf" id="shrub"]
+[ext_resource type="PackedScene" path="res://assets/library/models/fern_02/fern_02.gltf" id="fern"]
+[ext_resource type="PackedScene" path="res://assets/library/models/rock_moss_set_02/rock_moss_set_02.gltf" id="rocks"]
+[ext_resource type="Script" path="res://core/kit/ambient_zone.gd" id="zone"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/env_birds_wind.ogg" id="birds"]
+
+[sub_resource type="BoxShape3D" id="zoneShape"]
+size = Vector3(5.9, 3.8, 6)
+
+[sub_resource type="BoxShape3D" id="colShrub"]
+size = Vector3(1.9, 1.6, 1.4)
+
+[sub_resource type="BoxShape3D" id="colRocks"]
+size = Vector3(1.1, 0.7, 0.9)
+
+[node name="StoneCloister" type="Node3D"]
+metadata/module_kind = "corridor"
+metadata/style = "source"
+metadata/indoor = false
+metadata/bounds_min = Vector3(-1.35, -0.6, -3.0)
+metadata/bounds_max = Vector3(4.6, 3.9, 3.0)
+metadata/lights = 2
+metadata/frame_ms = 30.5
+metadata/casing_material = "res://assets/shared/modules/source/materials/stone_ashlar_dark.tres"
+metadata/leaf_material = "res://assets/shared/modules/source/materials/stone_door_planks.tres"
+metadata/knob_material = "res://assets/shared/modules/source/materials/stone_iron.tres"
+metadata/plug_material = "res://assets/shared/modules/source/materials/stone_wall.tres"
+metadata/summary = "6 m cloister walk segment, 2.4 m clear under a 3.2 m ceiling: stone wall on the W with doors at z -2.2 and z +2.2, three round arches on piers open E onto a lawn garth with yew and mossy rocks; hanging lantern mid-walk and a door lantern; open sockets N and S (2 m, y 0) so segments chain; outdoors, no window lights"
+
+[node name="SocketN" type="Marker3D" parent="."]
+position = Vector3(0, 0, -3.0)
+rotation_degrees = Vector3(0, 0, 0)
+metadata/socket_kind = "open"
+metadata/socket_width = 2.0
+metadata/socket_height = 0.0
+metadata/wall_depth = 0.0
+
+[node name="SocketS" type="Marker3D" parent="."]
+position = Vector3(0, 0, 3.0)
+rotation_degrees = Vector3(0, 180, 0)
+metadata/socket_kind = "open"
+metadata/socket_width = 2.0
+metadata/socket_height = 0.0
+metadata/wall_depth = 0.0
+
+[node name="SocketW1" type="Marker3D" parent="."]
+position = Vector3(-1.35, 0, -2.2)
+rotation_degrees = Vector3(0, 90, 0)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.15
+
+[node name="SocketW2" type="Marker3D" parent="."]
+position = Vector3(-1.35, 0, 2.2)
+rotation_degrees = Vector3(0, 90, 0)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.15
+
+[node name="GroundWalk" type="Marker3D" parent="."]
+position = Vector3(0.125, 0, 0)
+metadata/ground_size = Vector3(2.95, 0, 6.0)
+
+[node name="GroundGarth" type="Marker3D" parent="."]
+position = Vector3(3.1, 0, 0)
+metadata/ground_size = Vector3(3.0, 0, 6.0)
+
+[node name="AnchorWaypoint" type="Marker3D" parent="."]
+position = Vector3(0, 0, 0)
+
+[node name="AnchorViewWalk" type="Marker3D" parent="."]
+position = Vector3(0, 1.62, -2.6)
+metadata/aim_at = Vector3(0, 1.5, 2.8)
+
+[node name="AnchorViewGarth" type="Marker3D" parent="."]
+position = Vector3(-0.9, 1.62, -0.6)
+metadata/aim_at = Vector3(3.4, 1.0, 0.8)
+
+[node name="Floor" type="CSGBox3D" parent="."]
+position = Vector3(0.125, -0.3, 0)
+use_collision = true
+size = Vector3(2.95, 0.6, 6.0)
+material = ExtResource("floor")
+metadata/footstep = "stone"
+
+[node name="WallW" type="CSGCombiner3D" parent="."]
+use_collision = true
+material_override = ExtResource("wall")
+
+[node name="Slab" type="CSGBox3D" parent="WallW"]
+position = Vector3(-1.275, 1.85, 0)
+size = Vector3(0.15, 3.7, 6.0)
+
+[node name="Door1" type="CSGBox3D" parent="WallW"]
+position = Vector3(-1.275, 1.05, -2.2)
+operation = 2
+size = Vector3(0.4, 2.1, 1.0)
+
+[node name="Door2" type="CSGBox3D" parent="WallW"]
+position = Vector3(-1.275, 1.05, 2.2)
+operation = 2
+size = Vector3(0.4, 2.1, 1.0)
+
+[node name="PilasterN" type="CSGBox3D" parent="."]
+position = Vector3(-1.14, 1.6, -1.0)
+use_collision = true
+size = Vector3(0.12, 3.2, 0.3)
+material = ExtResource("ash")
+
+[node name="PilasterS" type="CSGBox3D" parent="."]
+position = Vector3(-1.14, 1.6, 1.0)
+use_collision = true
+size = Vector3(0.12, 3.2, 0.3)
+material = ExtResource("ash")
+
+[node name="PilasterNBase" type="CSGBox3D" parent="."]
+position = Vector3(-1.12, 0.12, -1.0)
+size = Vector3(0.16, 0.24, 0.38)
+material = ExtResource("ashd")
+
+[node name="PilasterSBase" type="CSGBox3D" parent="."]
+position = Vector3(-1.12, 0.12, 1.0)
+size = Vector3(0.16, 0.24, 0.38)
+material = ExtResource("ashd")
+
+[node name="Ceiling" type="CSGBox3D" parent="."]
+position = Vector3(0.2, 3.26, 0)
+size = Vector3(2.8, 0.12, 6.0)
+material = ExtResource("oak")
+
+[node name="Roof" type="CSGBox3D" parent="."]
+position = Vector3(0.43, 3.55, 0)
+rotation_degrees = Vector3(0, 0, -6.4)
+size = Vector3(3.6, 0.1, 6.0)
+material = ExtResource("tiles")
+
+[node name="Fascia" type="CSGBox3D" parent="."]
+position = Vector3(2.16, 3.28, 0)
+size = Vector3(0.06, 0.22, 6.0)
+material = ExtResource("oak")
+
+[node name="Cornice" type="CSGBox3D" parent="."]
+position = Vector3(1.4, 3.22, 0)
+size = Vector3(0.52, 0.12, 6.0)
+material = ExtResource("ashd")
+
+[node name="Beam1" type="CSGBox3D" parent="."]
+position = Vector3(0.1, 3.08, -1.0)
+size = Vector3(2.6, 0.24, 0.2)
+material = ExtResource("oak")
+
+[node name="Beam2" type="CSGBox3D" parent="."]
+position = Vector3(0.1, 3.08, 0)
+size = Vector3(2.6, 0.24, 0.2)
+material = ExtResource("oak")
+
+[node name="Beam3" type="CSGBox3D" parent="."]
+position = Vector3(0.1, 3.08, 1.0)
+size = Vector3(2.6, 0.24, 0.2)
+material = ExtResource("oak")
+
+[node name="Beam0" type="CSGBox3D" parent="."]
+position = Vector3(0.1, 3.08, -2.95)
+size = Vector3(2.6, 0.24, 0.1)
+material = ExtResource("oak")
+
+[node name="Beam4" type="CSGBox3D" parent="."]
+position = Vector3(0.1, 3.08, 2.95)
+size = Vector3(2.6, 0.24, 0.1)
+material = ExtResource("oak")
+
+; ---------- arcade: piers, capitals, round arches ----------
+
+[node name="PierA" type="CSGBox3D" parent="."]
+position = Vector3(1.4, 1.0, -1.0)
+use_collision = true
+size = Vector3(0.4, 2.0, 0.4)
+material = ExtResource("ash")
+
+[node name="PierB" type="CSGBox3D" parent="."]
+position = Vector3(1.4, 1.0, 1.0)
+use_collision = true
+size = Vector3(0.4, 2.0, 0.4)
+material = ExtResource("ash")
+
+[node name="PierEndN" type="CSGBox3D" parent="."]
+position = Vector3(1.4, 1.0, -2.9)
+use_collision = true
+size = Vector3(0.4, 2.0, 0.2)
+material = ExtResource("ash")
+
+[node name="PierEndS" type="CSGBox3D" parent="."]
+position = Vector3(1.4, 1.0, 2.9)
+use_collision = true
+size = Vector3(0.4, 2.0, 0.2)
+material = ExtResource("ash")
+
+[node name="BaseA" type="CSGBox3D" parent="."]
+position = Vector3(1.4, 0.12, -1.0)
+use_collision = true
+size = Vector3(0.5, 0.24, 0.5)
+material = ExtResource("ashd")
+
+[node name="BaseB" type="CSGBox3D" parent="."]
+position = Vector3(1.4, 0.12, 1.0)
+use_collision = true
+size = Vector3(0.5, 0.24, 0.5)
+material = ExtResource("ashd")
+
+[node name="BaseEndN" type="CSGBox3D" parent="."]
+position = Vector3(1.4, 0.12, -2.9)
+use_collision = true
+size = Vector3(0.5, 0.24, 0.2)
+material = ExtResource("ashd")
+
+[node name="BaseEndS" type="CSGBox3D" parent="."]
+position = Vector3(1.4, 0.12, 2.9)
+use_collision = true
+size = Vector3(0.5, 0.24, 0.2)
+material = ExtResource("ashd")
+
+[node name="CapA" type="CSGBox3D" parent="."]
+position = Vector3(1.4, 1.95, -1.0)
+size = Vector3(0.5, 0.14, 0.5)
+material = ExtResource("ashd")
+
+[node name="CapB" type="CSGBox3D" parent="."]
+position = Vector3(1.4, 1.95, 1.0)
+size = Vector3(0.5, 0.14, 0.5)
+material = ExtResource("ashd")
+
+[node name="CapEndN" type="CSGBox3D" parent="."]
+position = Vector3(1.4, 1.95, -2.9)
+size = Vector3(0.5, 0.14, 0.2)
+material = ExtResource("ashd")
+
+[node name="CapEndS" type="CSGBox3D" parent="."]
+position = Vector3(1.4, 1.95, 2.9)
+size = Vector3(0.5, 0.14, 0.2)
+material = ExtResource("ashd")
+
+[node name="ArchN" type="CSGCombiner3D" parent="."]
+material_override = ExtResource("ash")
+
+[node name="Block" type="CSGBox3D" parent="ArchN"]
+position = Vector3(1.4, 2.6, -2.0)
+size = Vector3(0.4, 1.2, 1.64)
+
+[node name="Hole" type="CSGCylinder3D" parent="ArchN"]
+position = Vector3(1.4, 2.0, -2.0)
+rotation_degrees = Vector3(0, 0, 90)
+operation = 2
+radius = 0.8
+height = 0.7
+sides = 24
+
+[node name="ArchM" type="CSGCombiner3D" parent="."]
+material_override = ExtResource("ash")
+
+[node name="Block" type="CSGBox3D" parent="ArchM"]
+position = Vector3(1.4, 2.6, 0)
+size = Vector3(0.4, 1.2, 1.64)
+
+[node name="Hole" type="CSGCylinder3D" parent="ArchM"]
+position = Vector3(1.4, 2.0, 0)
+rotation_degrees = Vector3(0, 0, 90)
+operation = 2
+radius = 0.8
+height = 0.7
+sides = 24
+
+[node name="ArchS" type="CSGCombiner3D" parent="."]
+material_override = ExtResource("ash")
+
+[node name="Block" type="CSGBox3D" parent="ArchS"]
+position = Vector3(1.4, 2.6, 2.0)
+size = Vector3(0.4, 1.2, 1.64)
+
+[node name="Hole" type="CSGCylinder3D" parent="ArchS"]
+position = Vector3(1.4, 2.0, 2.0)
+rotation_degrees = Vector3(0, 0, 90)
+operation = 2
+radius = 0.8
+height = 0.7
+sides = 24
+
+[node name="KeyN" type="CSGBox3D" parent="."]
+position = Vector3(1.4, 2.82, -2.0)
+size = Vector3(0.46, 0.2, 0.22)
+material = ExtResource("ashd")
+
+[node name="KeyM" type="CSGBox3D" parent="."]
+position = Vector3(1.4, 2.82, 0)
+size = Vector3(0.46, 0.2, 0.22)
+material = ExtResource("ashd")
+
+[node name="KeyS" type="CSGBox3D" parent="."]
+position = Vector3(1.4, 2.82, 2.0)
+size = Vector3(0.46, 0.2, 0.22)
+material = ExtResource("ashd")
+
+; ---------- wall side: bench, grave slabs, lanterns ----------
+
+[node name="BenchSeat" type="CSGBox3D" parent="."]
+position = Vector3(-0.95, 0.44, 0)
+use_collision = true
+size = Vector3(0.4, 0.08, 1.5)
+material = ExtResource("ash")
+
+[node name="BenchLegA" type="CSGBox3D" parent="."]
+position = Vector3(-0.95, 0.2, -0.6)
+use_collision = true
+size = Vector3(0.32, 0.4, 0.2)
+material = ExtResource("ashd")
+
+[node name="BenchLegB" type="CSGBox3D" parent="."]
+position = Vector3(-0.95, 0.2, 0.6)
+use_collision = true
+size = Vector3(0.32, 0.4, 0.2)
+material = ExtResource("ashd")
+
+[node name="Slab1" type="CSGBox3D" parent="."]
+position = Vector3(0.2, 0.004, -2.0)
+size = Vector3(0.7, 0.008, 1.5)
+material = ExtResource("ashd")
+
+[node name="Slab2" type="CSGBox3D" parent="."]
+position = Vector3(0.2, 0.004, 2.0)
+size = Vector3(0.7, 0.008, 1.5)
+material = ExtResource("ashd")
+
+[node name="LanternMid" type="Node3D" parent="."]
+position = Vector3(0.1, 2.35, 0)
+script = ExtResource("fixture")
+kind = "bulb"
+cord = 0.55
+color = Color(1, 0.74, 0.42, 1)
+energy = 1.0
+light_range = 6.0
+source_glow = 0.5
+shadows = false
+
+[node name="LanternMidCap" type="CSGCylinder3D" parent="."]
+position = Vector3(0.1, 2.48, 0)
+radius = 0.13
+height = 0.05
+sides = 10
+cone = true
+material = ExtResource("iron")
+
+[node name="LanternMidBase" type="CSGCylinder3D" parent="."]
+position = Vector3(0.1, 2.28, 0)
+radius = 0.09
+height = 0.025
+sides = 10
+material = ExtResource("iron")
+
+[node name="LmPost1" type="CSGBox3D" parent="."]
+position = Vector3(0.17, 2.38, 0.0)
+size = Vector3(0.012, 0.2, 0.012)
+material = ExtResource("iron")
+
+[node name="LmPost2" type="CSGBox3D" parent="."]
+position = Vector3(0.03, 2.38, 0.0)
+size = Vector3(0.012, 0.2, 0.012)
+material = ExtResource("iron")
+
+[node name="LmPost3" type="CSGBox3D" parent="."]
+position = Vector3(0.1, 2.38, 0.07)
+size = Vector3(0.012, 0.2, 0.012)
+material = ExtResource("iron")
+
+[node name="LmPost4" type="CSGBox3D" parent="."]
+position = Vector3(0.1, 2.38, -0.07)
+size = Vector3(0.012, 0.2, 0.012)
+material = ExtResource("iron")
+
+[node name="DoorLantern" type="Node3D" parent="."]
+position = Vector3(-1.02, 2.4, 2.2)
+script = ExtResource("fixture")
+kind = "bulb"
+cord = 0.01
+color = Color(1, 0.7, 0.4, 1)
+energy = 0.8
+light_range = 5.0
+source_glow = 0.6
+shadows = false
+
+[node name="DoorBracket" type="CSGBox3D" parent="."]
+position = Vector3(-1.12, 2.5, 2.2)
+size = Vector3(0.18, 0.03, 0.03)
+material = ExtResource("iron")
+
+[node name="DoorBracketCap" type="CSGCylinder3D" parent="."]
+position = Vector3(-1.02, 2.48, 2.2)
+radius = 0.09
+height = 0.04
+sides = 10
+cone = true
+material = ExtResource("iron")
+
+[node name="DoorBracketBase" type="CSGCylinder3D" parent="."]
+position = Vector3(-1.02, 2.31, 2.2)
+radius = 0.07
+height = 0.025
+sides = 10
+material = ExtResource("iron")
+
+; ---------- the garth ----------
+
+[node name="Yew" type="Node3D" parent="."]
+position = Vector3(3.3, 0.29, -1.0)
+rotation_degrees = Vector3(0, 30, 0)
+
+[node name="Model" parent="Yew" instance=ExtResource("shrub")]
+
+[node name="shrub_02_a" parent="Yew/Model"]
+visible = false
+
+[node name="shrub_02_c" parent="Yew/Model"]
+visible = false
+
+[node name="shrub_02_d" parent="Yew/Model"]
+visible = false
+
+[node name="Body" type="StaticBody3D" parent="Yew"]
+
+[node name="Shape" type="CollisionShape3D" parent="Yew/Body"]
+position = Vector3(0.1, 0.4, -0.2)
+shape = SubResource("colShrub")
+
+[node name="Rocks" type="Node3D" parent="."]
+position = Vector3(3.7, 0.33, 1.8)
+rotation_degrees = Vector3(0, 40, 0)
+scale = Vector3(0.5, 0.5, 0.5)
+
+[node name="Model" parent="Rocks" instance=ExtResource("rocks")]
+
+[node name="rock_moss_set_02_rock07" parent="Rocks/Model"]
+visible = false
+
+[node name="rock_moss_set_02_rock09" parent="Rocks/Model"]
+visible = false
+
+[node name="rock_moss_set_02_rock10" parent="Rocks/Model"]
+visible = false
+
+[node name="rock_moss_set_02_rock13" parent="Rocks/Model"]
+visible = false
+
+[node name="Body" type="StaticBody3D" parent="Rocks"]
+
+[node name="Shape" type="CollisionShape3D" parent="Rocks/Body"]
+position = Vector3(0, 0.35, 0)
+shape = SubResource("colRocks")
+
+[node name="FernA" parent="." instance=ExtResource("fern")]
+position = Vector3(1.9, 0.03, -1.0)
+rotation_degrees = Vector3(0, 20, 0)
+
+[node name="FernB" parent="." instance=ExtResource("fern")]
+position = Vector3(1.9, 0.03, 1.1)
+rotation_degrees = Vector3(0, 160, 0)
+
+[node name="FernC" parent="." instance=ExtResource("fern")]
+position = Vector3(1.85, 0.03, 2.3)
+rotation_degrees = Vector3(0, 70, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="FernD" parent="." instance=ExtResource("fern")]
+position = Vector3(2.4, 0.03, 0.4)
+rotation_degrees = Vector3(0, 250, 0)
+scale = Vector3(0.7, 0.7, 0.7)
+
+[node name="Air" type="Area3D" parent="."]
+position = Vector3(1.6, 1.9, 0)
+script = ExtResource("zone")
+stream = ExtResource("birds")
+volume_db = -18.0
+
+[node name="Shape" type="CollisionShape3D" parent="Air"]
+shape = SubResource("zoneShape")
+
+[editable path="Yew/Model"]
+[editable path="Rocks/Model"]

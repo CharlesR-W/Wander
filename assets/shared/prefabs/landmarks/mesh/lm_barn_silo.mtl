@@ -1,0 +1,42 @@
+newmtl board
+Kd 0.8 0.8 0.8
+
+newmtl batten
+Kd 0.8 0.8 0.8
+
+newmtl door
+Kd 0.8 0.8 0.8
+
+newmtl trim
+Kd 0.8 0.8 0.8
+
+newmtl roof
+Kd 0.8 0.8 0.8
+
+newmtl roofunder
+Kd 0.8 0.8 0.8
+
+newmtl stone
+Kd 0.8 0.8 0.8
+
+newmtl apron
+Kd 0.8 0.8 0.8
+
+newmtl silo
+Kd 0.8 0.8 0.8
+
+newmtl hoop
+Kd 0.8 0.8 0.8
+
+newmtl galv
+Kd 0.8 0.8 0.8
+
+newmtl dark
+Kd 0.8 0.8 0.8
+
+newmtl timber
+Kd 0.8 0.8 0.8
+
+newmtl hay
+Kd 0.8 0.8 0.8
+

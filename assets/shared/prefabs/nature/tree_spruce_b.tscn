@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/nature/mesh/tree_spruce_b.obj" id="mesh"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/nature/mesh/tree_spruce_b_far.obj" id="far"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/nature/mesh/tree_spruce_b_shadow.obj" id="shadow"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/nature/materials/tree_spruce_b_bark.tres" id="bark"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/nature/materials/tree_spruce_b_leaf.tres" id="leaf"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/nature/materials/tree_spruce_b_far.tres" id="farmat"]
+
+[sub_resource type="CylinderShape3D" id="trunk"]
+radius = 0.230
+height = 3.0
+
+[node name="tree_spruce_b" type="Node3D"]
+metadata/summary = "Norway spruce / fir, younger: dark cone of branch whorls to the ground. 4.4 x 4.3 m, 11 m tall (generated, gen_trees.py; bark pine_bark_diff, foliage spruce_sprays). Near 606 tris to 32 m (dithered per-tree crossfade +-4 m), then a 80-tri trimmed crossed impostor; shadows from an opaque 510-tri proxy (bark + crown blobs, shadows-only); trunk collider"
+metadata/radius = 1.53
+metadata/scatter = true
+metadata/tris = 606
+metadata/tris_far = 80
+metadata/height = 11.0
+
+[node name="Near" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("bark")
+surface_material_override/1 = ExtResource("leaf")
+visibility_range_end = 40.0
+
+[node name="Far" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("far")
+surface_material_override/0 = ExtResource("farmat")
+visibility_range_begin = 24.0
+
+[node name="Shadow" type="MeshInstance3D" parent="."]
+cast_shadow = 3
+mesh = ExtResource("shadow")
+visibility_range_end = 40.0
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("trunk")

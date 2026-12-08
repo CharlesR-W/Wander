@@ -1,0 +1,27 @@
+# Showroom for the institutional modules: `wander scaffold mod-inst` wrote place.tscn from this once.
+title = "Modules: Institutional"
+look = "interior_night"
+
+[[module]]
+id = "office"
+scene = "source/inst_office_small"
+
+[[module]]
+id = "hall"
+scene = "source/inst_corridor_t"
+join = "E office.S"
+
+[[module]]
+id = "corner"
+scene = "source/inst_corridor_corner"
+join = "E hall.W"
+
+[[module]]
+id = "stair"
+scene = "source/inst_stair_full"
+join = "S corner.S"
+
+[[module]]
+id = "plant"
+scene = "source/inst_plant_room"
+join = "W stair.E"

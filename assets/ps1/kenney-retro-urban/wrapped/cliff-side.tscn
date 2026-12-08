@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-urban/models/cliff-side.glb" id="1_lmcvu"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_6cgea"]
+data = PackedVector3Array(0.875, 3.5, -1.3125, 1.75, 3.5, -1.75, 1.75, 3.5, 1.75, 1.75, 3.5, 1.75, -1.75, 3.5, 1.75, 0.875, 3.5, -1.3125, -1.75, 3.5, 1.75, 0, 3.5, -1.75, 0.875, 3.5, -1.3125, -1.75, 3.5, 1.75, -0.875, 3.5, -1.3125, 0, 3.5, -1.75, -1.75, 3.5, 1.75, -1.75, 3.5, -1.75, -0.875, 3.5, -1.3125, 1.75, 3.5, 1.75, 1.75, 3.5, -1.75, 1.75, 0, -1.75, 1.75, 0, -1.75, 1.75, 0, 1.75, 1.75, 3.5, 1.75, 1.75, 3.5, 1.75, 1.75, 0, 1.75, -1.75, 0, 1.75, -1.75, 0, 1.75, -1.75, 3.5, 1.75, 1.75, 3.5, 1.75, -1.75, 0, 1.75, -1.75, 0, -1.75, -1.75, 3.5, -1.75, -1.75, 3.5, -1.75, -1.75, 3.5, 1.75, -1.75, 0, 1.75, -1.75, 3.5, -1.75, -1.75, 0, -1.75, -0.875, 0, -1.3125, -0.875, 0, -1.3125, -0.875, 3.5, -1.3125, -1.75, 3.5, -1.75, -0.875, 3.5, -1.3125, -0.875, 0, -1.3125, 0, 0, -1.75, 0, 0, -1.75, 0, 3.5, -1.75, -0.875, 3.5, -1.3125, 0, 3.5, -1.75, 0, 0, -1.75, 0.875, 0, -1.3125, 0.875, 0, -1.3125, 0.875, 3.5, -1.3125, 0, 3.5, -1.75, 0.875, 3.5, -1.3125, 0.875, 0, -1.3125, 1.75, 0, -1.75, 1.75, 0, -1.75, 1.75, 3.5, -1.75, 0.875, 3.5, -1.3125, -1.75, 0, 1.75, 1.75, 0, 1.75, 1.75, 0, -1.75, 1.75, 0, -1.75, 0.875, 0, -1.3125, -1.75, 0, 1.75, 0.875, 0, -1.3125, 0, 0, -1.75, -1.75, 0, 1.75, 0, 0, -1.75, -0.875, 0, -1.3125, -1.75, 0, 1.75, -0.875, 0, -1.3125, -1.75, 0, -1.75, -1.75, 0, 1.75)
+backface_collision = true
+
+[node name="cliff_side" type="Node3D" unique_id=388617266]
+metadata/kind = "wall"
+metadata/size_m = Vector3(3.5, 3.500035, 3.5)
+metadata/min_m = Vector3(-1.75, 0, -1.75)
+metadata/source = "res://assets/ps1/kenney-retro-urban/models/cliff-side.glb"
+metadata/scale = 3.5
+metadata/collision = "trimesh"
+
+[node name="Model" type="Node3D" parent="." unique_id=1877124681 instance=ExtResource("1_lmcvu")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=172143288]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1090918404]
+shape = SubResource("ConcavePolygonShape3D_6cgea")

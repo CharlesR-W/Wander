@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bm5bot7qado3i"
+path="res://.godot/imported/tree_spruce_a_far.obj-085b7d2775ca984d72fce7b947e1ade4.mesh"
+
+[deps]
+
+files=["res://.godot/imported/tree_spruce_a_far.obj-085b7d2775ca984d72fce7b947e1ade4.mesh"]
+
+source_file="res://assets/shared/prefabs/nature/mesh/tree_spruce_a_far.obj"
+dest_files=["res://.godot/imported/tree_spruce_a_far.obj-085b7d2775ca984d72fce7b947e1ade4.mesh", "res://.godot/imported/tree_spruce_a_far.obj-085b7d2775ca984d72fce7b947e1ade4.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=false
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,200 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/shared/prefabs/landmarks/landmark.gd" id="lm"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/landmarks/mesh/lm_barn_silo.obj" id="near"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/landmarks/mesh/lm_barn_silo_far.obj" id="far"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/landmarks/materials/lm_barn_silo_far.tres" id="farmat"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/landmarks/materials/lm_barn_wall.tres" id="m_board"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/landmarks/materials/lm_barn_roof.tres" id="m_roof"]
+[ext_resource type="Material" path="res://assets/library/textures/old_stone_wall/old_stone_wall.tres" id="m_stone"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/landmarks/materials/lm_mast_concrete.tres" id="m_apron"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/landmarks/materials/lm_barn_silo.tres" id="m_silo"]
+
+[sub_resource type="StandardMaterial3D" id="c_batten"]
+albedo_color = Color(0.3, 0.12, 0.09, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="c_door"]
+albedo_color = Color(0.34, 0.15, 0.11, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="c_trim"]
+albedo_color = Color(0.5, 0.48, 0.43, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="c_roofunder"]
+albedo_color = Color(0.3, 0.17, 0.13, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="c_hoop"]
+albedo_color = Color(0.2, 0.2, 0.21, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="c_galv"]
+albedo_color = Color(0.5, 0.52, 0.52, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="c_dark"]
+albedo_color = Color(0.04, 0.045, 0.05, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="c_timber"]
+albedo_color = Color(0.28, 0.2, 0.14, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="c_hay"]
+albedo_color = Color(0.62, 0.5, 0.22, 1)
+roughness = 0.8
+
+[sub_resource type="BoxShape3D" id="shape0"]
+size = Vector3(22.3, 10.2, 11.3)
+
+[sub_resource type="BoxShape3D" id="shape1"]
+size = Vector3(32.2, 0.62, 7.4)
+
+[sub_resource type="BoxShape3D" id="shape2"]
+size = Vector3(10.4, 0.62, 10.3)
+
+[sub_resource type="CylinderShape3D" id="shape3"]
+radius = 2.8
+height = 18.5
+
+[sub_resource type="BoxShape3D" id="shape4"]
+size = Vector3(0.6, 18, 0.95)
+
+[sub_resource type="BoxShape3D" id="shape5"]
+size = Vector3(1.3, 0.9, 1.1)
+
+[sub_resource type="BoxShape3D" id="shape6"]
+size = Vector3(0.2, 3.8, 3.8)
+
+[sub_resource type="BoxShape3D" id="shape7"]
+size = Vector3(15.4, 0.62, 3.8)
+
+[sub_resource type="BoxShape3D" id="shape8"]
+size = Vector3(0.2, 2.6, 0.2)
+
+[sub_resource type="BoxShape3D" id="shape9"]
+size = Vector3(0.2, 2.6, 0.2)
+
+[sub_resource type="BoxShape3D" id="shape10"]
+size = Vector3(0.2, 2.6, 0.2)
+
+[sub_resource type="BoxShape3D" id="shape11"]
+size = Vector3(0.2, 2.6, 0.2)
+
+[sub_resource type="BoxShape3D" id="shape12"]
+size = Vector3(0.2, 2.6, 0.2)
+
+[sub_resource type="BoxShape3D" id="shape13"]
+size = Vector3(3.6, 1, 1.7)
+
+[sub_resource type="StandardMaterial3D" id="lit_mat"]
+albedo_color = Color(0.2, 0.12, 0.05, 1)
+emission_enabled = true
+emission = Color(1.0, 0.68, 0.3, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="BoxMesh" id="lit_mesh"]
+size = Vector3(1.0, 1.0, 0.03)
+
+[node name="lm_barn_silo" type="Node3D"]
+script = ExtResource("lm")
+near_end = 150
+metadata/summary = "Farmstead landmark: timber barn 22 x 11 m (eaves 5 m, ridge 9.5 m, oxblood board-and-batten, rusty corrugated steel roof, sliding doors on the -Z long side) with an open lean-to on +Z, and a 5.5 m x 17 m concrete-stave silo with dome, caged ladder and chute 8.5 m east of the barn; concrete apron; one warm lit window (emissive only); generated; colliders on barn, lean-to, silo, apron"
+metadata/landmark = true
+metadata/size = Vector3(34.75, 20.25, 22.7185)
+metadata/pad = Vector2(38, 26)
+metadata/tris = 8144
+metadata/tris_far = 678
+metadata/draws = "near 14 surfaces (+ shadow pass), far 1"
+metadata/radius = 24
+metadata/doors = "-Z"
+
+[node name="Near" type="Node3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="Near"]
+mesh = ExtResource("near")
+surface_material_override/0 = ExtResource("m_board")
+surface_material_override/1 = SubResource("c_batten")
+surface_material_override/2 = SubResource("c_door")
+surface_material_override/3 = SubResource("c_trim")
+surface_material_override/4 = ExtResource("m_roof")
+surface_material_override/5 = SubResource("c_roofunder")
+surface_material_override/6 = ExtResource("m_stone")
+surface_material_override/7 = ExtResource("m_apron")
+surface_material_override/8 = ExtResource("m_silo")
+surface_material_override/9 = SubResource("c_hoop")
+surface_material_override/10 = SubResource("c_galv")
+surface_material_override/11 = SubResource("c_dark")
+surface_material_override/12 = SubResource("c_timber")
+surface_material_override/13 = SubResource("c_hay")
+
+[node name="Far" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("far")
+surface_material_override/0 = ExtResource("farmat")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Barn" type="CollisionShape3D" parent="Body"]
+position = Vector3(-4, 4.6, 0)
+shape = SubResource("shape0")
+
+[node name="ApronFront" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, -0.19, -9.3)
+shape = SubResource("shape1")
+
+[node name="ApronSilo" type="CollisionShape3D" parent="Body"]
+position = Vector3(12.4, -0.19, -0.5)
+shape = SubResource("shape2")
+
+[node name="Silo" type="CollisionShape3D" parent="Body"]
+position = Vector3(12.5, 9, 0)
+shape = SubResource("shape3")
+
+[node name="Chute" type="CollisionShape3D" parent="Body"]
+position = Vector3(9.45, 9, 0)
+shape = SubResource("shape4")
+
+[node name="Hopper" type="CollisionShape3D" parent="Body"]
+position = Vector3(8.2, 0.45, 0)
+shape = SubResource("shape5")
+
+[node name="LeanEnd" type="CollisionShape3D" parent="Body"]
+position = Vector3(-13.45, 1.9, 7.4)
+shape = SubResource("shape6")
+
+[node name="LeanFloor" type="CollisionShape3D" parent="Body"]
+position = Vector3(-5.7, -0.19, 7.4)
+shape = SubResource("shape7")
+
+[node name="Post0" type="CollisionShape3D" parent="Body"]
+position = Vector3(-13.2, 1.3, 9.15)
+shape = SubResource("shape8")
+
+[node name="Post1" type="CollisionShape3D" parent="Body"]
+position = Vector3(-9.5, 1.3, 9.15)
+shape = SubResource("shape9")
+
+[node name="Post2" type="CollisionShape3D" parent="Body"]
+position = Vector3(-5.8, 1.3, 9.15)
+shape = SubResource("shape10")
+
+[node name="Post3" type="CollisionShape3D" parent="Body"]
+position = Vector3(-2.1, 1.3, 9.15)
+shape = SubResource("shape11")
+
+[node name="Post4" type="CollisionShape3D" parent="Body"]
+position = Vector3(1.6, 1.3, 9.15)
+shape = SubResource("shape12")
+
+[node name="Hay" type="CollisionShape3D" parent="Body"]
+position = Vector3(-11.5, 0.6, 6.8)
+shape = SubResource("shape13")
+
+[node name="LitWindow" type="MeshInstance3D" parent="."]
+position = Vector3(0.40000000000000036, 2.4, -5.52)
+mesh = SubResource("lit_mesh")
+material_override = SubResource("lit_mat")
+cast_shadow = 0

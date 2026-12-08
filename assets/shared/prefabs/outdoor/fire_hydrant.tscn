@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/fire_hydrant/fire_hydrant.gltf" id="model"]
+
+[sub_resource type="CylinderShape3D" id="h"]
+radius = 0.16
+height = 0.8
+
+[node name="FireHydrant" type="Node3D"]
+metadata/summary = "Red street fire hydrant, 0.25 x 0.28 x 0.8 m, weathered (Poly Haven fire_hydrant, aged variant); cylinder collider"
+
+[node name="Model" parent="." instance=ExtResource("model")]
+position = Vector3(-0.3, 0, -0.02)
+
+[node name="fire_hydrant" parent="Model"]
+visible = false
+
+[node name="fire_hydrant_cap_01" parent="Model"]
+visible = false
+
+[node name="fire_hydrant_cap_02" parent="Model"]
+visible = false
+
+[node name="fire_hydrant_cap_03" parent="Model"]
+visible = false
+
+[node name="fire_hydrant_chain" parent="Model"]
+visible = false
+
+[node name="fire_hydrant_chain_aged" parent="Model"]
+visible = false
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.4, 0)
+shape = SubResource("h")
+
+[editable path="Model"]

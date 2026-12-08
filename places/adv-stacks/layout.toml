@@ -1,0 +1,140 @@
+# adv-stacks: the Tide Orrery (brief.md). The land is terrain/landform.py (`wander landform adv-stacks`).
+# Route: the headland, the ledge stair down the cliff face, the cove, the keepers' cave through the spur,
+# the strand, the causeway, up the stack's west face, into the Orrery: drum, roof, hub (lever), gallery,
+# garden, spur, the aligned outer ring, the moon room.
+# shore.tscn: the shore pieces (steps, cave, strand, causeway); events.tscn: the tide and lanterns
+# (+ before/after views; ShotHeadland and ShotCaveOut live there, with their tide states); machine.tscn: what is added on and around the machine.
+title = "The Tide Orrery"
+environment = "res://places/adv-stacks/environment.tscn"
+
+spawn = { at = [-128, -232], look = [0, 32, 0] }
+
+waypoint = [
+  { at = [-121, -205] }, { at = [-117, -197], name = "WpLedgeTop" },
+  { at = [-79, -195.4], name = "WpLedgeMid" },
+  { at = [-41, -189], name = "WpLedgeFoot" }, { at = [-36, -178] },
+  { at = [-30.4, 2.45, -167.5], name = "WpCaveN" },
+  { at = [-28.9, 2.38, -158.5], name = "WpCave" },
+  { at = [-27.2, 1.97, -151.5], name = "WpCaveS" }, { at = [-25.6, -143] },
+  { at = [-21, -122], name = "WpCauseway" },
+  { at = [-5, -78], name = "WpCausewayEnd" },
+  { at = [-29, -29] }, { at = [-38, -3] }, { at = [-27, 16], name = "WpStackTop" },
+  { at = [-4, -20], name = "WpDoor" },
+  { at = [0, 20.1, -4.6], name = "WpDrumIn" },
+  { at = [-4.6, 28, -2], name = "WpRoof" },
+  { at = [4.6, 38, -3.0], name = "WpHub" },
+  { at = [-4.6, 28, -2], name = "WpRoofBack" },
+  { at = [12.26, 28, 10.28], name = "WpSpoke" },
+  { at = [13.0, 28, 22.5], name = "WpGallery" },
+  { at = [-8.89, 28, 24.43] },
+  { at = [-24.43, 28, 8.89], name = "WpGarden" },
+  { at = [-8.89, 28, 24.43], name = "WpGalleryBack" },
+  { at = [8.89, 28, 24.43] },
+  { at = [30.31, 28, 17.5], name = "WpSpur" },
+  { at = [44.0, 28, 0.0], name = "WpRing" },
+  { at = [45.8, 28, -16.7], name = "WpMoonIn" },
+]
+
+shot = [
+  { name = "ShotLedge", at = [-79, -195], look = [0, 26, 0], note = "on the ledge stair, the machine to the right" },
+  { name = "ShotLedgeStair", at = [-56, -192.3], look = [-100, 21, -197], note = "looking back up the ledge stair: steps cut in the cliff, the chain rail on the sea side" },
+  { name = "ShotCove", at = [-40, -177], look = [-30, 4, -168], note = "the cove: the cave mouth in the spur" },
+  { name = "ShotStrand", at = [-62, -120], look = [-40, 1.5, -103], note = "the strand: the stranded skiff, the half-sunk brass planet, the causeway and the machine beyond" },
+  { name = "ShotCauseway", at = [-20, -120], look = [0, 24, 0], note = "on the causeway (dream-1)" },
+  { name = "ShotStackFoot", at = [-6, -66], look = [0, 9, -40], note = "the causeway's end: the lantern grotto in the buttress, the stair up the ramp" },
+  { name = "ShotRampBack", at = [-38, -3], look = [-22, 1, -125], note = "look-back from the stack stair: the causeway, the strand, the spur and its cave, the headland" },
+  { name = "ShotUnder", at = [-28, 21.7, -22], look = [10, 40, 20], note = "under the rings from the stack top" },
+  { name = "ShotDoor", at = [0, 21.7, -16], look = [0, 24, 0], note = "the drum door" },
+  { name = "ShotDrum", at = [3.0, 21.7, -4.8], look = [-2, 22.5, 4], note = "inside the drum: drive and stair" },
+  { name = "ShotGallery", at = [12.0, 29.7, 23.0], look = [-24, 30, 9], note = "along the gallery to the garden" },
+  { name = "ShotGarden", at = [-22.6, 29.7, 4.4], look = [-26, 29, 12], note = "inside the garden sphere" },
+  { name = "ShotHub", at = [3.2, 39.7, 2.4], look = [30, 33.5, -12], note = "hub deck: lever, the raised ring and the moon" },
+  { name = "ShotHubBack", at = [-3.0, 39.7, -4.0], look = [-60, 14, -160], note = "look-back from the hub: the causeway and the headland" },
+  { name = "ShotSpur", at = [27.5, 29.7, 15.8], look = [44, 30, -8], note = "the spur's end and the outer ring" },
+  { name = "ShotMoon", at = [46.6, 29.7, -16.0], look = [60, 29, -21], note = "the moon room's window" },
+  { name = "ShotFar", at = [90, -150], look = [0, 30, 0], note = "the machine from the east end of the strand, 175 m" },
+]
+
+[terrain]
+shape = "map"
+material = "res://places/adv-stacks/materials/ground_coast.tres"
+height_map = "res://places/adv-stacks/terrain/height.r16"
+size = 600
+cell = 2.0
+chunk = 64
+horizon = 3000
+relief = 0.1
+swell = 0.0
+far_relief = 0.0
+water = true
+water_level = 0.0
+rocks = 0
+skirt_fine_cell = 6.0
+grass = 120000
+grass_textures = ["moor_tufts_grass", "moor_tufts_grass", "moor_tufts_heath"]
+grass_height = [0.15, 0.34]
+grass_width = 1.2
+grass_tint = [0.56, 0.62, 0.52, 1.0]
+grass_fade = [18.0, 30.0]
+grass_thin = 0.6
+grass_margin = 0.6
+grass_far = 0.9
+
+[[farland]]
+name = "Inland"
+radius = 1000
+far_radius = 3000
+layers = 3
+height = [90, 320]
+arc = 170
+arc_center = 0
+coverage = [0.7, 1]
+ridged = 0.5
+cliff = 0.7
+
+[[farland]]
+name = "WestHeads"
+radius = 900
+far_radius = 2600
+layers = 2
+height = [35, 130]
+arc = 70
+arc_center = 245
+coverage = [0.55, 0.85]
+ridged = 0.3
+cliff = 0.9
+
+[[farland]]
+name = "EastHeads"
+radius = 1100
+far_radius = 2600
+layers = 2
+height = [25, 90]
+arc = 55
+arc_center = 118
+coverage = [0.5, 0.8]
+ridged = 0.3
+cliff = 0.9
+
+[[prop]]
+name = "Orrery"
+scene = "res://assets/shared/prefabs/orrery/orrery.tscn"
+at = [0, 0]
+level = 20.0
+yaw = 0
+set = { lever_target = "NodePath(\"../Machine/Align\")", weathering = 0.78, broken_ring = 0, broken_arc = [200, 226] }
+
+[[prop]]
+name = "Shore"
+scene = "./shore.tscn"
+pos = [0, 0, 0]
+
+[[prop]]
+name = "Events"
+scene = "./events.tscn"
+pos = [0, 0, 0]
+
+[[prop]]
+name = "Machine"
+scene = "./machine.tscn"
+pos = [0, 0, 0]

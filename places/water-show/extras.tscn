@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/soundscape.gd" id="soundscape"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/wind.tscn" id="a_wind"]
+
+; Hand-made parts of water-show, instanced by layout.toml [[prop]] "extras" so `scaffold --force` keeps them.
+[node name="Extras" type="Node3D"]
+
+[node name="Soundscape" type="Node3D" parent="."]
+script = ExtResource("soundscape")
+
+[node name="Wind" parent="." instance=ExtResource("a_wind")]
+toward_deg = 160.0
+speed = 5.0

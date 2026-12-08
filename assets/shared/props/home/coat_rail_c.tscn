@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/home/mesh/coat_rail_c.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/materials/furniture_oak.tres" id="oak"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/brass_hook.tres" id="brass"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/coat_jacket_navy.tres" id="jacket"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/cardigan_knit.tres" id="cardigan"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/hat_felt.tres" id="felt"]
+
+[sub_resource type="BoxShape3D" id="shape_1p356_0p838_0p231"]
+size = Vector3(1.356, 0.838, 0.231)
+
+[node name="CoatRailC" type="StaticBody3D"]
+metadata/summary = "Oak rail, 5 brass hooks, a navy jacket, an oatmeal cardigan and a felt hat; wall-hung. 1.36x0.23x0.84 m, gen_cloth.py, box collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("oak")
+surface_material_override/1 = ExtResource("brass")
+surface_material_override/2 = ExtResource("jacket")
+surface_material_override/3 = ExtResource("cardigan")
+surface_material_override/4 = ExtResource("felt")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(-0.0231, 1.3484, -0.0771)
+shape = SubResource("shape_1p356_0p838_0p231")

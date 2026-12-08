@@ -1,0 +1,88 @@
+[gd_resource type="Environment" format=3]
+
+[ext_resource type="Shader" path="res://core/look/vista_sky.gdshader" id="sky_shader"]
+[ext_resource type="Texture2D" path="res://assets/library/hdris/overcast_soil_puresky.hdr" id="pano"]
+
+[sub_resource type="ShaderMaterial" id="sky_mat"]
+shader = ExtResource("sky_shader")
+shader_parameter/panorama = ExtResource("pano")
+shader_parameter/pano_mix = 1.0
+shader_parameter/pano_energy = 0.42
+shader_parameter/pano_sun_u = 0.4673
+shader_parameter/pano_follow_sun = false
+shader_parameter/pano_rotation = 0.0
+shader_parameter/pano_clamp = 12.0
+shader_parameter/pano_saturation = 0.6
+shader_parameter/pano_tint = Color(0.86, 0.89, 0.96, 1)
+shader_parameter/pano_horizon_deg = 1.0
+shader_parameter/top_color = Color(0.22, 0.4, 0.72, 1)
+shader_parameter/horizon_color = Color(0.72, 0.8, 0.88, 1)
+shader_parameter/ground_color = Color(0.3, 0.3, 0.28, 1)
+shader_parameter/horizon_sharpness = 2.5
+shader_parameter/energy = 1.0
+shader_parameter/sun_disc = 0.0
+shader_parameter/sun_halo = 0.0
+shader_parameter/sun_halo_power = 200.0
+shader_parameter/sun_glow = 0.0
+shader_parameter/sun_glow_power = 6.0
+shader_parameter/sun_horizon_tint = Color(1, 0.8, 0.6, 1)
+shader_parameter/sun_horizon_glow = 0.45
+shader_parameter/clouds = 0.0
+shader_parameter/cloud_lit = Color(1, 0.98, 0.95, 1)
+shader_parameter/cloud_shade = Color(0.55, 0.6, 0.7, 1)
+shader_parameter/cloud_scale = 1.0
+shader_parameter/cloud_softness = 0.2
+shader_parameter/stars = 0.0
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[resource]
+resource_name = "adv-stacks tide day"
+sky = SubResource("sky")
+background_mode = 2
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 4
+ssao_enabled = true
+ssao_radius = 1.2
+ssao_intensity = 1.2
+glow_enabled = true
+fog_enabled = true
+fog_mode = 0
+fog_light_color = Color(0.5, 0.53, 0.58, 1)
+fog_light_energy = 1.0
+fog_density = 0.0006
+fog_aerial_perspective = 0.8
+fog_sky_affect = 0.0
+fog_sun_scatter = 0.0
+volumetric_fog_enabled = false
+volumetric_fog_length = 48.0
+volumetric_fog_density = 0.0
+volumetric_fog_albedo = Color(0.9, 0.9, 0.9, 1)
+volumetric_fog_emission = Color(0, 0, 0, 1)
+volumetric_fog_emission_energy = 1.0
+volumetric_fog_ambient_inject = 0.5
+volumetric_fog_anisotropy = 0.5
+volumetric_fog_sky_affect = 0.3
+adjustment_enabled = true
+ambient_light_energy = 0.85
+tonemap_exposure = 1.0
+glow_intensity = 0.5
+glow_bloom = 0.02
+glow_hdr_threshold = 1.2
+adjustment_contrast = 1.12
+adjustment_saturation = 1.1
+metadata/doc = "adv-stacks: storm light lifted to silver (the photographed deck brighter and paler), a low pale-gold sun in the south-south-west behind the stack, silver haze."
+metadata/sun_rotation = Vector3(-11, -15, 0)
+metadata/sun_color = Color(1, 0.88, 0.7, 1)
+metadata/sun_energy = 2.3
+metadata/sun_shadow_opacity = 0.9
+metadata/sun_angular = 0.6
+metadata/sun_fog_energy = 0.0
+metadata/precip_amount = 0.0
+metadata/precip_wind = Vector3(7, 0, 3)
+metadata/storm = 0.4
+metadata/indoor_light = Color(0.7, 0.68, 0.66, 1)
+metadata/indoor_light_energy = 0.35
+metadata/drift = {"opacity": 0.4, "coverage": 0.5, "lit_color": Color(0.5, 0.52, 0.56, 1), "shade_color": Color(0.18, 0.2, 0.24, 1), "energy": 1.0, "scale": 0.7, "stretch": 1.6, "wind_deg": 113.0, "speed": 0.5}

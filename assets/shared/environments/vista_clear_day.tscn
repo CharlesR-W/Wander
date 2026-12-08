@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/weather.gd" id="weather"]
+[ext_resource type="Environment" path="res://assets/shared/environments/looks/vista_clear_day.tres" id="look"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/env_birds_wind.ogg" id="bed"]
+
+[ext_resource type="PackedScene" path="res://assets/shared/environments/vista_drift.tscn" id="drift"]
+
+[node name="Environment" type="Node3D"]
+script = ExtResource("weather")
+state = "vista_clear_day"
+looks = {"vista_clear_day": ExtResource("look")}
+precipitation = false
+indoor_fog = 1.0
+sounds = {"vista_clear_day": ExtResource("bed")}
+volume_db = -6.0
+sun_shadow_distance = 40.0
+metadata/summary = "Vista, clear day: high sun with shadows, cumulus sky, far ranges blue and pale with distance (fog to ~3 km)."
+metadata/shadow_policy = "Sun shadows to 40 m (2 splits). No volumetric fog: exponential fog with aerial perspective does the distance."
+metadata/ground_material = "res://assets/shared/environments/ground/grass_shore.tres"
+metadata/ground_footstep = "grass"
+metadata/ground_shape = "island"
+metadata/frame_ms = "21.0 / 19.2 ms median (N / S views of places/vista-sky with FarLand and the drift layer; overcast_day there 16.8 / 15.4) on Intel UHD 630, 1600x900, medium, off-screen, one perf run stepping the states (2026-12-07)"
+
+[node name="Drift" parent="." instance=ExtResource("drift")]

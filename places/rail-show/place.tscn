@@ -1,0 +1,185 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/doorway.gd" id="doorway"]
+[ext_resource type="PackedScene" path="res://assets/shared/environments/vista_blue_hour.tscn" id="environment"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/trim_paint.tres" id="trim"]
+[ext_resource type="Material" path="res://assets/shared/materials/door_wood.tres" id="leafmat"]
+[ext_resource type="Material" path="res://assets/shared/materials/knob.tres" id="knob"]
+[ext_resource type="Script" path="res://core/kit/terrain.gd" id="terrain"]
+[ext_resource type="Material" path="res://places/rail-show/materials/ground_rail.tres" id="t_material"]
+[ext_resource type="Script" path="res://core/kit/module_lights.gd" id="module_lights"]
+[ext_resource type="Texture2D" path="res://assets/shared/prefabs/nature/textures/moor_tufts_grass.png" id="gt_moor_tufts_grass"]
+[ext_resource type="Script" path="res://core/kit/farland.gd" id="farland"]
+[ext_resource type="Script" path="res://assets/shared/prefabs/nature/nature_scatter.gd" id="nature_scatter"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/tree_spruce_a.tscn" id="sc_tree_spruce_a"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/tree_spruce_b.tscn" id="sc_tree_spruce_b"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_boulder_small.tscn" id="sc_rock_boulder_small"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_boulder_medium.tscn" id="sc_rock_boulder_medium"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_outcrop.tscn" id="sc_rock_outcrop"]
+[ext_resource type="PackedScene" path="res://places/rail-show/extras.tscn" id="pf_extras"]
+
+[node name="RailShow" type="Node3D"]
+script = ExtResource("place")
+title = "Rail Show"
+vfog_grid = Vector2i(64, 64)
+shadow_filter = 1
+metadata/nav_cell = 0.25
+metadata/nav_parse = 1
+metadata/scaffold_hash = "fb6962272d50cef8"
+
+[node name="ModuleLights" type="Node" parent="."]
+script = ExtResource("module_lights")
+
+[node name="Environment" parent="." instance=ExtResource("environment")]
+
+[node name="Ground" type="Node3D" parent="."]
+script = ExtResource("terrain")
+shape = "map"
+material = ExtResource("t_material")
+height_map = "res://places/rail-show/terrain/height.r16"
+size = 480
+cell = 2
+chunk = 64
+horizon = 3000
+relief = 0.1
+swell = 0
+far_relief = 0
+water = true
+water_level = 40
+rocks = 0
+skirt_fine_cell = 6
+grass = 200000
+grass_textures = Array[Texture2D]([ExtResource("gt_moor_tufts_grass")])
+grass_height = Vector2(0.1, 0.24)
+grass_width = 1.1
+grass_tint = Color(0.6, 0.9, 0.5, 1)
+grass_fade = Vector2(18, 32)
+grass_thin = 0.6
+grass_margin = 0.6
+footstep = "grass"
+clear = Array[AABB]([AABB(-1.2, 0, -1.2, 2.4, 0, 2.4)])
+
+[node name="Peaks" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+script = ExtResource("farland")
+radius = 1300
+far_radius = 3300
+layers = 3
+height = Vector2(500, 1100)
+coverage = Vector2(0.85, 1)
+ridged = 0.45
+snow_line = 650
+color = Vector3(0.32, 0.34, 0.3)
+far_color = Vector3(0.42, 0.45, 0.5)
+rock_color = Vector3(0.4, 0.38, 0.36)
+
+[node name="Spruce" type="Node3D" parent="."]
+position = Vector3(-140, 0, 0)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("sc_tree_spruce_a"), ExtResource("sc_tree_spruce_b")])
+weights = PackedFloat32Array(1, 1.3)
+count = 520
+extent = Vector2(240, 480)
+height_band = Vector2(56, 200)
+height_fade = 40
+clumping = 0.5
+clump_scale = 40
+max_slope = 0.8
+colliders = false
+seed = 12
+
+[node name="Boulders" type="Node3D" parent="."]
+position = Vector3(-60, 0, 0)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("sc_rock_boulder_small"), ExtResource("sc_rock_boulder_medium"), ExtResource("sc_rock_outcrop")])
+count = 60
+extent = Vector2(100, 480)
+min_slope = 0.3
+max_slope = 1
+clumping = 0.7
+colliders = false
+seed = 31
+
+[node name="Joins" type="Node3D" parent="."]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Extras" parent="Props" instance=ExtResource("pf_extras")]
+position = Vector3(0, 0, 0)
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="Spawn" type="Marker3D" parent="Markers"]
+position = Vector3(16, 50.95, -223.5)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(8, 52, -185)
+
+[node name="ShotLedge" type="Marker3D" parent="Markers"]
+position = Vector3(16.4, 52.4, -201.9)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(14, 51.4, -219)
+note = "Ledge Halt from across the track, the car waiting"
+
+[node name="ShotPortal" type="Marker3D" parent="Markers"]
+position = Vector3(7.6, 51.6, -182)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(5, 52, -171)
+note = "the cutting and the north portal"
+
+[node name="ShotInTunnel" type="Marker3D" parent="Markers"]
+position = Vector3(-3.1, 51.2, -124.5)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-2.6, 51, -94.6)
+note = "inside the lined tunnel, toward the south portal"
+
+[node name="ShotInlet" type="Marker3D" parent="Markers"]
+position = Vector3(42, 43, -22)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(4, 46, -38)
+note = "the tall viaduct over the flooded inlet, from the water"
+
+[node name="ShotLakeLine" type="Marker3D" parent="Markers"]
+position = Vector3(17.6, 47.8, 63)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(70, 43, 155)
+note = "from the line by Inlet Halt: the low viaduct out across the lake"
+
+[node name="ShotRide" type="Marker3D" parent="Markers"]
+position = Vector3(85.6, 44.8, 173)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(118, 43.6, 212)
+note = "riding out along the lake viaduct toward Lake Halt"
+
+[node name="ShotLakeHalt" type="Marker3D" parent="Markers"]
+position = Vector3(128, 44.5, 186)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(108, 43.5, 201)
+note = "Lake Halt on its piers, from the water"
+
+[node name="ShotAfar" type="Marker3D" parent="Markers"]
+position = Vector3(190, 70, 60)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(30, 48, 20)
+note = "from out over the lake: the shore line, both viaducts and the spur"

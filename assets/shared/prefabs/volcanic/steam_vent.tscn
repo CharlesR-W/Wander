@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/volcanic/geo_steam.gd" id="s"]
+
+[node name="SteamVent" type="Node3D"]
+script = ExtResource("s")
+metadata/summary = "Steam vent: a white column ~9 m (height) rising, spreading and bending downwind (AmbientWind), 28 soft lit puffs, no lights; sulphur crust decal 7 m (stain, stain_size) and a hiss to ~30 m. Snaps to the Terrain at load, so pos y can be 0. Works as a [[prop]]. docs/recipes/volcanic.md"

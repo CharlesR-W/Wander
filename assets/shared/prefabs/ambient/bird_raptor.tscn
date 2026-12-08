@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/ambient/birds.gd" id="s"]
+
+[node name="bird_raptor" type="Node3D"]
+script = ExtResource("s")
+kind = "raptor"
+metadata/summary = "One buzzard soaring in slow wide circles (45 m), wings in a shallow V, rare flaps; place 60-120 m up. One draw."

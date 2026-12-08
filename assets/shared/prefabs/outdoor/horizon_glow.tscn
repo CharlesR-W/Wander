@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/sky_glow.tres" id="glow"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/outdoor/mesh/sky_glow.obj" id="mesh"]
+
+
+[node name="HorizonGlow" type="Node3D"]
+metadata/summary = "Night horizon glow: 210 m curved unfogged card, warm light-pollution gradient 0-22 m high, 70 m from origin toward -Z; stand it behind tree lines so they read as silhouettes. No collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("glow")
+cast_shadow = 0
+position = Vector3(0, 0, -70)

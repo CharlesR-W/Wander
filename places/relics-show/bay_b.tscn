@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/relics/relic_bell.gd" id="bell"]
+[ext_resource type="Script" path="res://core/kit/relics/relic_bell_span.gd" id="span"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/relics/rl_colossal_head.tscn" id="head"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/relics/rl_toppled_statue.tscn" id="statue"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/relics/rl_camp.tscn" id="camp"]
+
+[node name="BayB" type="Node3D"]
+
+[node name="BellFrame" type="Node3D" parent="."]
+position = Vector3(85, 16.7, 70)
+rotation_degrees = Vector3(0, 25, 0)
+script = ExtResource("bell")
+height = 3.0
+age = 2
+
+[node name="BellFallen" type="Node3D" parent="."]
+position = Vector3(75.2, 11.85, 22.7)
+rotation_degrees = Vector3(0, 60, 0)
+script = ExtResource("bell")
+height = 2.2
+mount = 2
+age = 2
+cover = 1
+cover_amount = 0.4
+seed = 3
+
+[node name="BellSpan" type="Node3D" parent="."]
+position = Vector3(46, 12.2, 41)
+script = ExtResource("span")
+a = Vector3(-5.1, 9.5, 7.4)
+b = Vector3(5.1, 9.5, -7.4)
+posts = true
+age = 2
+
+[node name="Head" parent="." instance=ExtResource("head")]
+position = Vector3(-42, 13.38, 100)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Statue" parent="." instance=ExtResource("statue")]
+position = Vector3(-50, 13.25, 59)
+rotation_degrees = Vector3(0, -116, 0)
+
+[node name="Camp" parent="." instance=ExtResource("camp")]
+position = Vector3(22, 11.94, -6)
+rotation_degrees = Vector3(0, 14, 0)

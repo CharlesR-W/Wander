@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/furniture/mesh/wardrobe_motel.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_wood_dark.tres" id="wooddark"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_wood_panel.tres" id="wood"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_brass.tres" id="brass"]
+
+[sub_resource type="BoxShape3D" id="shape_1p05_1p9_0p59"]
+size = Vector3(1.05, 1.9, 0.59)
+
+[node name="WardrobeMotel" type="StaticBody3D"]
+metadata/summary = "Motel wardrobe: two frame-and-panel doors with fielded panels, vertical brass pulls, stepped cornice, recessed plinth; front -Z, 1.05x0.59x1.90 m, gen_room_furniture.py, box collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("wooddark")
+surface_material_override/1 = ExtResource("wood")
+surface_material_override/2 = ExtResource("brass")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.95, -0.01)
+shape = SubResource("shape_1p05_1p9_0p59")

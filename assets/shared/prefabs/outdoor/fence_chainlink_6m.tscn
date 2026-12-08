@@ -1,0 +1,449 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/modular_chainlink_fence/modular_chainlink_fence.gltf" id="model"]
+
+[sub_resource type="BoxShape3D" id="fence"]
+size = Vector3(6, 2.4, 0.12)
+
+[node name="FenceChainlink6m" type="Node3D"]
+metadata/summary = "Chain-link fence run 6 m along X, 2.4 m tall, galvanised posts every 2 m (Poly Haven modular_chainlink_fence); abut runs end to end. Thin box collider"
+
+[node name="Panel0" parent="." instance=ExtResource("model")]
+position = Vector3(-2, 0, 0)
+
+[node name="modular_chainlink_fence_door_latch" parent="Panel0"]
+visible = false
+
+[node name="modular_chainlink_fence_door_gate" parent="Panel0"]
+visible = false
+
+[node name="modular_chainlink_fence_corner_outer" parent="Panel0"]
+visible = false
+
+[node name="modular_chainlink_fence_start_01_corner_01" parent="Panel0"]
+visible = false
+
+[node name="modular_chainlink_post_middle" parent="Panel0"]
+visible = false
+
+[node name="modular_chainlink_fence_end_01" parent="Panel0"]
+visible = false
+
+[node name="modular_chainlink_fence_end_02" parent="Panel0"]
+visible = false
+
+[node name="modular_chainlink_fence_door_frame" parent="Panel0"]
+visible = false
+
+[node name="modular_chainlink_fence_bar_bracket_01" parent="Panel0"]
+visible = false
+
+[node name="modular_chainlink_fence_post_bracket_02" parent="Panel0"]
+visible = false
+
+[node name="modular_chainlink_fence_bar_bracket_02" parent="Panel0"]
+visible = false
+
+[node name="modular_chainlink_fence_post_bracket_01" parent="Panel0"]
+visible = false
+
+[node name="modular_chainlink_fence" parent="Panel0"]
+visible = false
+
+[node name="modular_chainlink_fence_post_bracket_03" parent="Panel0"]
+visible = false
+
+[node name="modular_chainlink_fence_bar_bracket_03" parent="Panel0"]
+visible = false
+
+[node name="modular_chainlink_fence_post" parent="Panel0"]
+visible = false
+
+[node name="modular_chainlink_fence_corner_support" parent="Panel0"]
+visible = false
+
+[node name="modular_chainlink_fence_corner_inner" parent="Panel0"]
+visible = false
+
+[node name="modular_chainlink_fence_start_01_corner_02" parent="Panel0"]
+visible = false
+
+[node name="Panel1" parent="." instance=ExtResource("model")]
+position = Vector3(0, 0, 0)
+
+[node name="modular_chainlink_fence_door_latch" parent="Panel1"]
+visible = false
+
+[node name="modular_chainlink_fence_door_gate" parent="Panel1"]
+visible = false
+
+[node name="modular_chainlink_fence_corner_outer" parent="Panel1"]
+visible = false
+
+[node name="modular_chainlink_fence_start_01_corner_01" parent="Panel1"]
+visible = false
+
+[node name="modular_chainlink_post_middle" parent="Panel1"]
+visible = false
+
+[node name="modular_chainlink_fence_end_01" parent="Panel1"]
+visible = false
+
+[node name="modular_chainlink_fence_end_02" parent="Panel1"]
+visible = false
+
+[node name="modular_chainlink_fence_door_frame" parent="Panel1"]
+visible = false
+
+[node name="modular_chainlink_fence_bar_bracket_01" parent="Panel1"]
+visible = false
+
+[node name="modular_chainlink_fence_post_bracket_02" parent="Panel1"]
+visible = false
+
+[node name="modular_chainlink_fence_bar_bracket_02" parent="Panel1"]
+visible = false
+
+[node name="modular_chainlink_fence_post_bracket_01" parent="Panel1"]
+visible = false
+
+[node name="modular_chainlink_fence" parent="Panel1"]
+visible = false
+
+[node name="modular_chainlink_fence_post_bracket_03" parent="Panel1"]
+visible = false
+
+[node name="modular_chainlink_fence_bar_bracket_03" parent="Panel1"]
+visible = false
+
+[node name="modular_chainlink_fence_post" parent="Panel1"]
+visible = false
+
+[node name="modular_chainlink_fence_corner_support" parent="Panel1"]
+visible = false
+
+[node name="modular_chainlink_fence_corner_inner" parent="Panel1"]
+visible = false
+
+[node name="modular_chainlink_fence_start_01_corner_02" parent="Panel1"]
+visible = false
+
+[node name="Panel2" parent="." instance=ExtResource("model")]
+position = Vector3(2, 0, 0)
+
+[node name="modular_chainlink_fence_door_latch" parent="Panel2"]
+visible = false
+
+[node name="modular_chainlink_fence_door_gate" parent="Panel2"]
+visible = false
+
+[node name="modular_chainlink_fence_corner_outer" parent="Panel2"]
+visible = false
+
+[node name="modular_chainlink_fence_start_01_corner_01" parent="Panel2"]
+visible = false
+
+[node name="modular_chainlink_post_middle" parent="Panel2"]
+visible = false
+
+[node name="modular_chainlink_fence_end_01" parent="Panel2"]
+visible = false
+
+[node name="modular_chainlink_fence_end_02" parent="Panel2"]
+visible = false
+
+[node name="modular_chainlink_fence_door_frame" parent="Panel2"]
+visible = false
+
+[node name="modular_chainlink_fence_bar_bracket_01" parent="Panel2"]
+visible = false
+
+[node name="modular_chainlink_fence_post_bracket_02" parent="Panel2"]
+visible = false
+
+[node name="modular_chainlink_fence_bar_bracket_02" parent="Panel2"]
+visible = false
+
+[node name="modular_chainlink_fence_post_bracket_01" parent="Panel2"]
+visible = false
+
+[node name="modular_chainlink_fence" parent="Panel2"]
+visible = false
+
+[node name="modular_chainlink_fence_post_bracket_03" parent="Panel2"]
+visible = false
+
+[node name="modular_chainlink_fence_bar_bracket_03" parent="Panel2"]
+visible = false
+
+[node name="modular_chainlink_fence_post" parent="Panel2"]
+visible = false
+
+[node name="modular_chainlink_fence_corner_support" parent="Panel2"]
+visible = false
+
+[node name="modular_chainlink_fence_corner_inner" parent="Panel2"]
+visible = false
+
+[node name="modular_chainlink_fence_start_01_corner_02" parent="Panel2"]
+visible = false
+
+[node name="Post0" parent="." instance=ExtResource("model")]
+position = Vector3(-4, 0, 1)
+
+[node name="modular_chainlink_fence_door_latch" parent="Post0"]
+visible = false
+
+[node name="modular_chainlink_fence_door_gate" parent="Post0"]
+visible = false
+
+[node name="modular_chainlink_fence_corner_outer" parent="Post0"]
+visible = false
+
+[node name="modular_chainlink_fence_start_01_corner_01" parent="Post0"]
+visible = false
+
+[node name="modular_chainlink_fence_end_01" parent="Post0"]
+visible = false
+
+[node name="modular_chainlink_fence_end_02" parent="Post0"]
+visible = false
+
+[node name="modular_chainlink_fence_door_frame" parent="Post0"]
+visible = false
+
+[node name="modular_chainlink_fence_bar_bracket_01" parent="Post0"]
+visible = false
+
+[node name="modular_chainlink_fence_post_bracket_02" parent="Post0"]
+visible = false
+
+[node name="modular_chainlink_fence_bar_bracket_02" parent="Post0"]
+visible = false
+
+[node name="modular_chainlink_fence_post_bracket_01" parent="Post0"]
+visible = false
+
+[node name="modular_chainlink_fence_double" parent="Post0"]
+visible = false
+
+[node name="modular_chainlink_fence" parent="Post0"]
+visible = false
+
+[node name="modular_chainlink_fence_post_bracket_03" parent="Post0"]
+visible = false
+
+[node name="modular_chainlink_fence_bar_bracket_03" parent="Post0"]
+visible = false
+
+[node name="modular_chainlink_fence_post" parent="Post0"]
+visible = false
+
+[node name="modular_chainlink_fence_corner_support" parent="Post0"]
+visible = false
+
+[node name="modular_chainlink_fence_corner_inner" parent="Post0"]
+visible = false
+
+[node name="modular_chainlink_fence_start_01_corner_02" parent="Post0"]
+visible = false
+
+[node name="Post1" parent="." instance=ExtResource("model")]
+position = Vector3(-2, 0, 1)
+
+[node name="modular_chainlink_fence_door_latch" parent="Post1"]
+visible = false
+
+[node name="modular_chainlink_fence_door_gate" parent="Post1"]
+visible = false
+
+[node name="modular_chainlink_fence_corner_outer" parent="Post1"]
+visible = false
+
+[node name="modular_chainlink_fence_start_01_corner_01" parent="Post1"]
+visible = false
+
+[node name="modular_chainlink_fence_end_01" parent="Post1"]
+visible = false
+
+[node name="modular_chainlink_fence_end_02" parent="Post1"]
+visible = false
+
+[node name="modular_chainlink_fence_door_frame" parent="Post1"]
+visible = false
+
+[node name="modular_chainlink_fence_bar_bracket_01" parent="Post1"]
+visible = false
+
+[node name="modular_chainlink_fence_post_bracket_02" parent="Post1"]
+visible = false
+
+[node name="modular_chainlink_fence_bar_bracket_02" parent="Post1"]
+visible = false
+
+[node name="modular_chainlink_fence_post_bracket_01" parent="Post1"]
+visible = false
+
+[node name="modular_chainlink_fence_double" parent="Post1"]
+visible = false
+
+[node name="modular_chainlink_fence" parent="Post1"]
+visible = false
+
+[node name="modular_chainlink_fence_post_bracket_03" parent="Post1"]
+visible = false
+
+[node name="modular_chainlink_fence_bar_bracket_03" parent="Post1"]
+visible = false
+
+[node name="modular_chainlink_fence_post" parent="Post1"]
+visible = false
+
+[node name="modular_chainlink_fence_corner_support" parent="Post1"]
+visible = false
+
+[node name="modular_chainlink_fence_corner_inner" parent="Post1"]
+visible = false
+
+[node name="modular_chainlink_fence_start_01_corner_02" parent="Post1"]
+visible = false
+
+[node name="Post2" parent="." instance=ExtResource("model")]
+position = Vector3(0, 0, 1)
+
+[node name="modular_chainlink_fence_door_latch" parent="Post2"]
+visible = false
+
+[node name="modular_chainlink_fence_door_gate" parent="Post2"]
+visible = false
+
+[node name="modular_chainlink_fence_corner_outer" parent="Post2"]
+visible = false
+
+[node name="modular_chainlink_fence_start_01_corner_01" parent="Post2"]
+visible = false
+
+[node name="modular_chainlink_fence_end_01" parent="Post2"]
+visible = false
+
+[node name="modular_chainlink_fence_end_02" parent="Post2"]
+visible = false
+
+[node name="modular_chainlink_fence_door_frame" parent="Post2"]
+visible = false
+
+[node name="modular_chainlink_fence_bar_bracket_01" parent="Post2"]
+visible = false
+
+[node name="modular_chainlink_fence_post_bracket_02" parent="Post2"]
+visible = false
+
+[node name="modular_chainlink_fence_bar_bracket_02" parent="Post2"]
+visible = false
+
+[node name="modular_chainlink_fence_post_bracket_01" parent="Post2"]
+visible = false
+
+[node name="modular_chainlink_fence_double" parent="Post2"]
+visible = false
+
+[node name="modular_chainlink_fence" parent="Post2"]
+visible = false
+
+[node name="modular_chainlink_fence_post_bracket_03" parent="Post2"]
+visible = false
+
+[node name="modular_chainlink_fence_bar_bracket_03" parent="Post2"]
+visible = false
+
+[node name="modular_chainlink_fence_post" parent="Post2"]
+visible = false
+
+[node name="modular_chainlink_fence_corner_support" parent="Post2"]
+visible = false
+
+[node name="modular_chainlink_fence_corner_inner" parent="Post2"]
+visible = false
+
+[node name="modular_chainlink_fence_start_01_corner_02" parent="Post2"]
+visible = false
+
+[node name="Post3" parent="." instance=ExtResource("model")]
+position = Vector3(2, 0, 1)
+
+[node name="modular_chainlink_fence_door_latch" parent="Post3"]
+visible = false
+
+[node name="modular_chainlink_fence_door_gate" parent="Post3"]
+visible = false
+
+[node name="modular_chainlink_fence_corner_outer" parent="Post3"]
+visible = false
+
+[node name="modular_chainlink_fence_start_01_corner_01" parent="Post3"]
+visible = false
+
+[node name="modular_chainlink_fence_end_01" parent="Post3"]
+visible = false
+
+[node name="modular_chainlink_fence_end_02" parent="Post3"]
+visible = false
+
+[node name="modular_chainlink_fence_door_frame" parent="Post3"]
+visible = false
+
+[node name="modular_chainlink_fence_bar_bracket_01" parent="Post3"]
+visible = false
+
+[node name="modular_chainlink_fence_post_bracket_02" parent="Post3"]
+visible = false
+
+[node name="modular_chainlink_fence_bar_bracket_02" parent="Post3"]
+visible = false
+
+[node name="modular_chainlink_fence_post_bracket_01" parent="Post3"]
+visible = false
+
+[node name="modular_chainlink_fence_double" parent="Post3"]
+visible = false
+
+[node name="modular_chainlink_fence" parent="Post3"]
+visible = false
+
+[node name="modular_chainlink_fence_post_bracket_03" parent="Post3"]
+visible = false
+
+[node name="modular_chainlink_fence_bar_bracket_03" parent="Post3"]
+visible = false
+
+[node name="modular_chainlink_fence_post" parent="Post3"]
+visible = false
+
+[node name="modular_chainlink_fence_corner_support" parent="Post3"]
+visible = false
+
+[node name="modular_chainlink_fence_corner_inner" parent="Post3"]
+visible = false
+
+[node name="modular_chainlink_fence_start_01_corner_02" parent="Post3"]
+visible = false
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape_fence" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("fence")
+
+[editable path="Panel0"]
+
+[editable path="Panel1"]
+
+[editable path="Panel2"]
+
+[editable path="Post0"]
+
+[editable path="Post1"]
+
+[editable path="Post2"]
+
+[editable path="Post3"]

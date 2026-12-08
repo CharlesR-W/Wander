@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/home/mesh/dust_sheet_chest.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/dust_sheet.tres" id="sheet"]
+[ext_resource type="Material" path="res://assets/shared/materials/furniture_walnut.tres" id="walnut"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/brass_hook.tres" id="brass"]
+
+[sub_resource type="BoxShape3D" id="shape_0p94_1p16_0p54"]
+size = Vector3(0.94, 1.16, 0.54)
+
+[node name="DustSheetChest" type="StaticBody3D"]
+metadata/summary = "Tall chest of drawers under an off-white dust sheet (sim cloth); walnut bottom drawer and bun feet show; front -Z. 1.35x1.08x1.11 m, gen_cloth.py, box collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("sheet")
+surface_material_override/1 = ExtResource("walnut")
+surface_material_override/2 = ExtResource("brass")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.58, 0)
+shape = SubResource("shape_0p94_1p16_0p54")

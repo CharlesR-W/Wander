@@ -1,0 +1,12 @@
+newmtl paint
+Kd 0.6 0.45 0.3
+
+newmtl dark
+Kd 0.6 0.45 0.3
+
+newmtl knob
+Kd 0.6 0.45 0.3
+
+newmtl top
+Kd 0.6 0.45 0.3
+

@@ -1,0 +1,18 @@
+newmtl black
+Kd 0.7 0.7 0.7
+
+newmtl juke_red
+Kd 0.7 0.7 0.7
+
+newmtl chrome
+Kd 0.7 0.7 0.7
+
+newmtl juke_card
+Kd 0.7 0.7 0.7
+
+newmtl glass_dark
+Kd 0.7 0.7 0.7
+
+newmtl juke_tube
+Kd 0.7 0.7 0.7
+

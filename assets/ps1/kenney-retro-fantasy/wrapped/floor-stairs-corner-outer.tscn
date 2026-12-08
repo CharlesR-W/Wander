@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-fantasy/models/floor-stairs-corner-outer.glb" id="1_y0pq7"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_8ylu2"]
+points = PackedVector3Array(0, 0.525, 1.75, 0, 0.525, 0, 0, 0.875, 0, 0, 0.875, 1.75, 1.75, 0.525, 0, 1.75, 0.875, 0, -0.875, 0.17499998, 1.75, -0.875, 0.17499998, -0.875, -0.875, 0.525, -0.875, -0.875, 0.525, 1.75, 0.875, 0.875, 1.75, 0.875, 0.875, 0.875, 0.875, 1.225, 0.875, 0.875, 1.225, 1.75, 1.75, 0.17499998, -0.875, 1.75, 0.525, -0.875, 1.75, 0.875, 0.875, 1.75, 1.225, 0.875, 1.75, 1.225, 1.75, 1.75, 0, 1.75, -1.75, 0, 1.75, -1.75, 0.17499998, 1.75, -1.75, 0, -1.75, -1.75, 0.17499998, -1.75, 1.75, 0, -1.75, 1.75, 0.17499998, -1.75)
+
+[node name="floor_stairs_corner_outer" type="Node3D" unique_id=281464410]
+metadata/kind = "stairs"
+metadata/size_m = Vector3(3.5, 1.225, 3.5)
+metadata/min_m = Vector3(-1.75, 0, -1.75)
+metadata/source = "res://assets/ps1/kenney-retro-fantasy/models/floor-stairs-corner-outer.glb"
+metadata/scale = 3.5
+metadata/collision = "convex"
+
+[node name="Model" type="Node3D" parent="." unique_id=1187687939 instance=ExtResource("1_y0pq7")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=247698737]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1480360468]
+shape = SubResource("ConvexPolygonShape3D_8ylu2")

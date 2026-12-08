@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/isles/floating_island.gd" id="s"]
+
+[node name="isle_spire" type="Node3D"]
+script = ExtResource("s")
+shape = "spire"
+radius = 6.0
+aspect = 1.2
+lobes = 0.15
+crumble = 0.5
+cliff = 42.0
+depth = 54.0
+flare = 0.4
+strata = 0.4
+joints = 0.8
+relief = 0.2
+grass = 1.2
+cell = 0.9
+seed = 13
+metadata/summary = "Rock spire ~13 x 11 m across, sheer jointed walls 42 m tall (origin = top, lip level), flared foot, underside to 54 m: wind a stair round it with wall_at(y, angle)"

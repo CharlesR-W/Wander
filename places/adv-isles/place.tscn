@@ -1,0 +1,826 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/isles/isle_set.gd" id="isle_set"]
+[ext_resource type="Script" path="res://core/kit/isles/floating_island.gd" id="isle"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/isles/cloud_sea.tscn" id="cloud_sea"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/isles/void_return.tscn" id="void_return"]
+[ext_resource type="Script" path="res://places/adv-isles/props/relic_rotunda.gd" id="rotunda"]
+[ext_resource type="PackedScene" path="res://places/adv-isles/props/skyboat/skyboat.tscn" id="skyboat"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/landmarks/lm_windmill.tscn" id="windmill"]
+[ext_resource type="Script" path="res://places/adv-isles/props/spiral_stair.gd" id="stair"]
+[ext_resource type="Script" path="res://core/kit/traversal/trail_bridge.gd" id="bridge"]
+[ext_resource type="Script" path="res://core/kit/traversal/boardwalk.gd" id="boardwalk"]
+[ext_resource type="Script" path="res://core/kit/relics/relic_doorway.gd" id="doorway"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_timber.tres" id="timber"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_timber_dark.tres" id="timber_dark"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_timber_new.tres" id="timber_new"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_rope.tres" id="rope"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/tree_oak_wind.tscn" id="oak"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/tree_oak_wind_b.tscn" id="oak_b"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_boulder_medium.tscn" id="boulder_m"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/prop_crate_wood.tscn" id="crate"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/prop_rope_coil.tscn" id="rope_coil"]
+[ext_resource type="PackedScene" path="res://assets/library/models/Lantern_01/Lantern_01.gltf" id="lantern"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/wind.tscn" id="wind"]
+[ext_resource type="PackedScene" path="res://assets/shared/environments/vista_golden_hour.tscn" id="env_day"]
+[ext_resource type="Environment" path="res://places/adv-isles/materials/look_morning.tres" id="look_morning"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/env_birds_wind.ogg" id="bed"]
+[ext_resource type="Material" path="res://places/adv-isles/materials/mill_stone.tres" id="mill_stone"]
+[ext_resource type="Material" path="res://places/adv-isles/materials/sail_canvas.tres" id="canvas"]
+[ext_resource type="Script" path="res://places/adv-isles/props/fall_ground.gd" id="fall_ground"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/water/water_fall.tscn" id="fall"]
+
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/prop_crate_stack.tscn" id="crate_stack"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/relics/rl_winch_abandoned.tscn" id="winch"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/traversal/crank_post.tscn" id="crank"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/traversal/lever_post.tscn" id="lever"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/events/ev_rising_stones.tscn" id="stones"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/events/ev_bell.tscn" id="bell"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/events/ev_lantern_line.tscn" id="lanterns"]
+[ext_resource type="Script" path="res://core/kit/events/sequence.gd" id="seq"]
+[ext_resource type="Script" path="res://core/kit/events/seq_step.gd" id="step"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/sound_mast_creak.tscn" id="creak"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/rock/materials/rock_grey.tres" id="stone_rock"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/isles/isle_far.tscn" id="isle_far"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/bird_raptor.tscn" id="raptor"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/birds_gulls.tscn" id="gulls"]
+
+[sub_resource type="PlaneMesh" id="sail_cloth"]
+size = Vector2(7.4, 2.4)
+
+[sub_resource type="Resource" id="sails_near"]
+script = ExtResource("step")
+target = NodePath("../../Mill/Near/Hub/Spin")
+property = "degrees_per_second"
+from = 0.0
+to = 14.0
+duration = 14.0
+trans = 4
+easing = 1
+
+[sub_resource type="Resource" id="sails_far"]
+script = ExtResource("step")
+target = NodePath("../../Mill/FarExtraSails/Spin")
+property = "degrees_per_second"
+from = 0.0
+to = 14.0
+duration = 14.0
+trans = 4
+easing = 1
+
+[sub_resource type="Resource" id="sails_creak"]
+script = ExtResource("step")
+target = NodePath("../MillCreak")
+property = "volume_db"
+from = -60.0
+to = -4.0
+duration = 6.0
+
+[node name="AdvIsles" type="Node3D"]
+script = ExtResource("place")
+title = "The Mill in the Air"
+metadata/nav_cell = 0.2
+metadata/nav_parse = 1
+metadata/nav_partition = 2
+
+[node name="Isles" type="Node3D" parent="."]
+script = ExtResource("isle_set")
+
+[node name="Landing" type="Node3D" parent="Isles"]
+position = Vector3(0, 48, 0)
+script = ExtResource("isle")
+paths = Array[PackedVector2Array]([PackedVector2Array(-3, -2, -4.6, -6.5, -6.5, -10.5, -8.45, -14.94)])
+pads = PackedVector3Array(-8.45, -14.94, 3)
+radius = 17.0
+aspect = 1.15
+seed = 21
+
+[node name="Rotunda" type="Node3D" parent="Isles"]
+position = Vector3(-26, 50, -46)
+script = ExtResource("isle")
+paths = Array[PackedVector2Array]([PackedVector2Array(5.45, 9.64, 6.5, 3, 7, -4, 7.77, -10.2)])
+pads = PackedVector3Array(5.45, 9.64, 3, 7.77, -10.2, 3, -2.5, -1.5, 7.5)
+radius = 13.0
+aspect = 1.1
+seed = 7
+
+[node name="Spire" type="Node3D" parent="Isles"]
+position = Vector3(6, 80, -88)
+script = ExtResource("isle")
+pads = PackedVector3Array(6.2, 0, 3, -4.6, -1.3, 1.8)
+shape = "spire"
+radius = 6.0
+aspect = 1.2
+lobes = 0.15
+crumble = 0.5
+cliff = 44.0
+depth = 56.0
+flare = 0.4
+strata = 0.4
+joints = 0.8
+relief = 0.2
+grass = 1.2
+cell = 0.9
+seed = 13
+
+[node name="Orchard" type="Node3D" parent="Isles"]
+position = Vector3(62, 76, -88)
+script = ExtResource("isle")
+paths = Array[PackedVector2Array]([PackedVector2Array(-22.9, 0, -12, -3, -2, -8, 5.94, -16.33)])
+pads = PackedVector3Array(-22.88, 0, 3, 5.94, -16.33, 3)
+radius = 20.0
+aspect = 1.3
+seed = 9
+
+[node name="Bell" type="Node3D" parent="Isles"]
+position = Vector3(78, 76, -132)
+script = ExtResource("isle")
+paths = Array[PackedVector2Array]([PackedVector2Array(-2.4, 6.6, -1.2, 0, -1.45, -8.2)])
+pads = PackedVector3Array(-2.4, 6.59, 3, -1.45, -8.2, 3, 1.8, -0.4, 1.8)
+radius = 8.0
+aspect = 1.2
+seed = 17
+
+[node name="Mill" type="Node3D" parent="Isles"]
+position = Vector3(66, 82, -200)
+script = ExtResource("isle")
+paths = Array[PackedVector2Array]([PackedVector2Array(4.94, 27.99, 3, 16, 1, 6), PackedVector2Array(5, -2, 16, -1, 28, 0, 33, 0)])
+pads = PackedVector3Array(4.94, 27.99, 3, -2, -4, 9)
+radius = 30.0
+aspect = 1.15
+rise = 2.5
+rise_at = Vector2(-2, -4)
+rise_radius = 16.0
+cell = 1.4
+seed = 31
+
+[node name="SpireStair" type="Node3D" parent="."]
+position = Vector3(6, 80, -88)
+script = ExtResource("stair")
+isle = NodePath("../Isles/Spire")
+y0 = -30.0
+y1 = 0.05
+clearance = 0.9
+age = 1
+cover = 1
+cover_amount = 0.35
+
+[node name="SpireArch" type="Node3D" parent="."]
+position = Vector3(0.91, 80.0, -90.29)
+rotation_degrees = Vector3(0, -103, 0)
+script = ExtResource("doorway")
+opening = Vector2(2.4, 4.2)
+post = 0.9
+depth = 1.0
+steps = 0
+sink = 1.0
+leaves = 0
+age = 2
+cover = 1
+cover_amount = 0.5
+
+[node name="Crossings" type="Node3D" parent="."]
+
+[node name="BridgeLanding" type="Node3D" parent="Crossings"]
+script = ExtResource("bridge")
+from = Vector3(-8.45, 47.83, -14.94)
+to = Vector3(-20.55, 49.99, -36.36)
+width = 1.5
+missing = 0.05
+repairs = 0.1
+plank_material = ExtResource("timber")
+post_material = ExtResource("timber_dark")
+rope_material = ExtResource("rope")
+new_plank_material = ExtResource("timber_new")
+seed = 2
+
+[node name="BridgeSpire" type="Node3D" parent="Crossings"]
+script = ExtResource("bridge")
+from = Vector3(-18.23, 49.79, -56.2)
+to = Vector3(-1.63, 50.15, -77.88)
+snap_ends = false
+width = 1.5
+missing = 0.05
+repairs = 0.1
+plank_material = ExtResource("timber")
+post_material = ExtResource("timber_dark")
+rope_material = ExtResource("rope")
+new_plank_material = ExtResource("timber_new")
+seed = 3
+
+[node name="BridgeOrchard" type="Node3D" parent="Crossings"]
+script = ExtResource("bridge")
+from = Vector3(12.21, 79.65, -88.0)
+to = Vector3(39.12, 75.57, -88.0)
+width = 1.5
+missing = 0.05
+repairs = 0.1
+plank_material = ExtResource("timber")
+post_material = ExtResource("timber_dark")
+rope_material = ExtResource("rope")
+new_plank_material = ExtResource("timber_new")
+seed = 4
+
+[node name="BridgeMill" type="Node3D" parent="Crossings"]
+script = ExtResource("bridge")
+from = Vector3(76.55, 75.69, -140.2)
+to = Vector3(70.94, 81.9, -172.01)
+width = 1.5
+missing = 0.05
+repairs = 0.1
+plank_material = ExtResource("timber")
+post_material = ExtResource("timber_dark")
+rope_material = ExtResource("rope")
+new_plank_material = ExtResource("timber_new")
+seed = 5
+
+[node name="Rotunda" type="Node3D" parent="."]
+position = Vector3(-28.5, 50.3, -47.5)
+script = ExtResource("rotunda")
+age = 2
+cover = 1
+cover_amount = 0.5
+
+[node name="Mill" parent="." instance=ExtResource("windmill")]
+position = Vector3(64, 85.7, -204)
+rotation_degrees = Vector3(0, 175, 0)
+scale = Vector3(1.6, 1.6, 1.6)
+near_end = 320.0
+
+[node name="Mesh" parent="Mill/Near"]
+surface_material_override/0 = ExtResource("mill_stone")
+
+[node name="Spin" parent="Mill/Near/Hub"]
+degrees_per_second = 0.0
+
+[node name="Spin" parent="Mill/FarExtraSails"]
+degrees_per_second = 0.0
+
+[node name="Cloth0" type="MeshInstance3D" parent="Mill/Near/Hub/Spin"]
+position = Vector3(6.85, -0.42, -0.95)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("sail_cloth")
+surface_material_override/0 = ExtResource("canvas")
+
+[node name="Cloth1" type="MeshInstance3D" parent="Mill/Near/Hub/Spin"]
+position = Vector3(-0.95, -0.42, -6.85)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("sail_cloth")
+surface_material_override/0 = ExtResource("canvas")
+
+[node name="Cloth2" type="MeshInstance3D" parent="Mill/Near/Hub/Spin"]
+position = Vector3(-6.85, -0.42, 0.95)
+rotation_degrees = Vector3(0, 180, 0)
+mesh = SubResource("sail_cloth")
+surface_material_override/0 = ExtResource("canvas")
+
+[node name="Cloth3" type="MeshInstance3D" parent="Mill/Near/Hub/Spin"]
+position = Vector3(0.95, -0.42, 6.85)
+rotation_degrees = Vector3(0, 270, 0)
+mesh = SubResource("sail_cloth")
+surface_material_override/0 = ExtResource("canvas")
+
+[node name="Cloth0" type="MeshInstance3D" parent="Mill/FarExtraSails/Spin"]
+position = Vector3(6.85, -0.42, -0.95)
+rotation_degrees = Vector3(0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("sail_cloth")
+surface_material_override/0 = ExtResource("canvas")
+
+[node name="Cloth1" type="MeshInstance3D" parent="Mill/FarExtraSails/Spin"]
+position = Vector3(-0.95, -0.42, -6.85)
+rotation_degrees = Vector3(0, 90, 0)
+cast_shadow = 0
+mesh = SubResource("sail_cloth")
+surface_material_override/0 = ExtResource("canvas")
+
+[node name="Cloth2" type="MeshInstance3D" parent="Mill/FarExtraSails/Spin"]
+position = Vector3(-6.85, -0.42, 0.95)
+rotation_degrees = Vector3(0, 180, 0)
+cast_shadow = 0
+mesh = SubResource("sail_cloth")
+surface_material_override/0 = ExtResource("canvas")
+
+[node name="Cloth3" type="MeshInstance3D" parent="Mill/FarExtraSails/Spin"]
+position = Vector3(0.95, -0.42, 6.85)
+rotation_degrees = Vector3(0, 270, 0)
+cast_shadow = 0
+mesh = SubResource("sail_cloth")
+surface_material_override/0 = ExtResource("canvas")
+
+[node name="SkyBoat" parent="." instance=ExtResource("skyboat")]
+position = Vector3(111, 82.3, -200)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Oak" parent="Props" instance=ExtResource("oak")]
+position = Vector3(-11.5, 48.34, -8)
+rotation_degrees = Vector3(0, 200, 0)
+metadata/snap = -0.1
+
+[node name="Crate" parent="Props" instance=ExtResource("crate")]
+position = Vector3(-11, 47.60, -13)
+rotation_degrees = Vector3(0, 20, 0)
+metadata/snap = 0.0
+
+[node name="Lantern" parent="Props/Crate" instance=ExtResource("lantern")]
+position = Vector3(0.1, 0.6, 0.05)
+
+[node name="RopeCoil" parent="Props" instance=ExtResource("rope_coil")]
+position = Vector3(-5.8, 47.62, -12.6)
+metadata/snap = 0.0
+
+[node name="Boulder1" parent="Props" instance=ExtResource("boulder_m")]
+position = Vector3(3, 47.94, -10)
+rotation_degrees = Vector3(0, 40, 0)
+metadata/snap = -0.2
+
+[node name="OrchardOak1" parent="Props" instance=ExtResource("oak")]
+position = Vector3(52, 76.05, -78)
+rotation_degrees = Vector3(0, 60, 0)
+metadata/snap = -0.1
+
+[node name="OrchardOak2" parent="Props" instance=ExtResource("oak_b")]
+position = Vector3(68, 76.23, -78)
+rotation_degrees = Vector3(0, 130, 0)
+metadata/snap = -0.1
+
+[node name="OrchardOak3" parent="Props" instance=ExtResource("oak_b")]
+position = Vector3(78, 76.25, -90)
+rotation_degrees = Vector3(0, 250, 0)
+metadata/snap = -0.1
+
+[node name="Winch" parent="Props" instance=ExtResource("winch")]
+position = Vector3(76, 76.10, -94)
+rotation_degrees = Vector3(0, -75, 0)
+metadata/snap = 0.0
+
+[node name="CrateStack" parent="Props" instance=ExtResource("crate_stack")]
+position = Vector3(72, 76.22, -98)
+rotation_degrees = Vector3(0, 15, 0)
+metadata/snap = 0.0
+
+[node name="Jetty" type="Node3D" parent="Props"]
+script = ExtResource("boardwalk")
+points = PackedVector3Array(95, 82.35, -200, 106.6, 82.35, -200)
+snap = false
+width = 2.0
+rails = "both"
+rail_kind = "rope"
+plank_material = ExtResource("timber")
+post_material = ExtResource("timber_dark")
+rope_material = ExtResource("rope")
+new_plank_material = ExtResource("timber_new")
+repairs = 0.1
+
+[node name="Gangplank" type="Node3D" parent="Props"]
+script = ExtResource("bridge")
+style = "plank"
+from = Vector3(106.3, 82.4, -200)
+to = Vector3(109.8, 82.22, -200)
+snap_ends = false
+width = 1.3
+rails = "none"
+plank_material = ExtResource("timber")
+post_material = ExtResource("timber_dark")
+rope_material = ExtResource("rope")
+
+[node name="Events" type="Node3D" parent="."]
+
+[node name="Stones" parent="Events" instance=ExtResource("stones")]
+position = Vector3(67.94, 75.72, -104.33)
+rotation_degrees = Vector3(0, -20, 0)
+count = 15
+spacing = 1.45
+start = 0.9
+top = 0.0
+sunk = 24.0
+depth = 1.8
+jitter = 0.15
+stagger = 0.7
+rise_time = 5.0
+material = ExtResource("stone_rock")
+
+[node name="StonesCrank" parent="Events" instance=ExtResource("crank")]
+position = Vector3(65.6, 75.64, -102.6)
+rotation_degrees = Vector3(0, -20, 0)
+target = NodePath("../Stones")
+method = &"trigger"
+prompt = "Wind the crank"
+one_shot = true
+metadata/snap = 0.0
+
+[node name="Bell" parent="Events" instance=ExtResource("bell")]
+position = Vector3(80.6, 76.33, -132.6)
+rotation_degrees = Vector3(0, 15, 0)
+answers = PackedVector3Array(-16.6, 24, -71.4, -300, 20, -520)
+then = [NodePath("../Lanterns")]
+metadata/snap = 0.0
+
+[node name="Lanterns" parent="Events" instance=ExtResource("lanterns")]
+points = PackedVector3Array(77.6, 75.62, -137.5, 77.4, 75.7, -139.9, 71.4, 81.9, -175.6, 70.0, 82.5, -182, 68.3, 82.93, -188.5, 66.9, 84.88, -194.2)
+spacing = 0.0
+snap = false
+side = 1.2
+interval = 1.1
+
+[node name="SailLever" parent="Events" instance=ExtResource("lever")]
+position = Vector3(66.2, 83.83, -192.6)
+rotation_degrees = Vector3(0, 20, 0)
+target = NodePath("../StartSails")
+method = &"trigger"
+prompt = "Release the brake"
+one_shot = true
+metadata/snap = 0.0
+
+[node name="StartSails" type="Node3D" parent="Events"]
+script = ExtResource("seq")
+steps = Array[ExtResource("step")]([SubResource("sails_near"), SubResource("sails_far"), SubResource("sails_creak")])
+
+[node name="MillCreak" parent="Events" instance=ExtResource("creak")]
+position = Vector3(58.2, 111.9, -199.2)
+volume_db = -60.0
+
+[node name="Falls" type="Node3D" parent="."]
+
+[node name="FallGround" type="Node3D" parent="Falls"]
+script = ExtResource("fall_ground")
+
+[node name="RotundaFall" parent="Falls" instance=ExtResource("fall")]
+position = Vector3(-30.44, 49.45, -35.25)
+rotation_degrees = Vector3(0, 157.6, 0)
+width = 2.4
+drop = 48.0
+lip_speed = 2.2
+terrain = NodePath("../FallGround")
+
+[node name="MillFallA" parent="Falls" instance=ExtResource("fall")]
+position = Vector3(46.2, 81.9, -178.48)
+rotation_degrees = Vector3(0, 137.4, 0)
+width = 3.2
+drop = 80.0
+lip_speed = 2.2
+terrain = NodePath("../FallGround")
+
+[node name="MillFallB" parent="Falls" instance=ExtResource("fall")]
+position = Vector3(52.75, 81.6, -178.62)
+rotation_degrees = Vector3(0, 148.2, 0)
+width = 1.8
+drop = 80.0
+lip_speed = 2.0
+terrain = NodePath("../FallGround")
+
+[node name="OrchardFall" parent="Falls" instance=ExtResource("fall")]
+position = Vector3(76.5, 75.75, -73.5)
+rotation_degrees = Vector3(0, -135, 0)
+width = 1.8
+drop = 74.0
+lip_speed = 2.0
+terrain = NodePath("../FallGround")
+
+[node name="Wind" parent="." instance=ExtResource("wind")]
+
+[node name="Environment" parent="." instance=ExtResource("env_day")]
+sounds = {"vista_golden_hour": ExtResource("bed")}
+
+[node name="FarIsles" type="Node3D" parent="."]
+
+[node name="FarWest" parent="FarIsles" instance=ExtResource("isle_far")]
+position = Vector3(-250, 95, -260)
+rotation_degrees = Vector3(0, 77, 0)
+radius = 22.0
+aspect = 1.3
+seed = 41
+
+[node name="FarNorthWest" parent="FarIsles" instance=ExtResource("isle_far")]
+position = Vector3(-180, 62, -480)
+rotation_degrees = Vector3(0, 114, 0)
+radius = 30.0
+aspect = 1.2
+seed = 42
+
+[node name="FarBeyondMill" parent="FarIsles" instance=ExtResource("isle_far")]
+position = Vector3(130, 128, -520)
+rotation_degrees = Vector3(0, 151, 0)
+radius = 26.0
+aspect = 1.4
+seed = 43
+
+[node name="FarEast" parent="FarIsles" instance=ExtResource("isle_far")]
+position = Vector3(330, 84, -330)
+rotation_degrees = Vector3(0, 188, 0)
+radius = 22.0
+aspect = 1.1
+seed = 44
+
+[node name="FarSouthEast" parent="FarIsles" instance=ExtResource("isle_far")]
+position = Vector3(300, 56, -40)
+rotation_degrees = Vector3(0, 225, 0)
+radius = 28.0
+aspect = 1.3
+seed = 45
+
+[node name="FarBehind" parent="FarIsles" instance=ExtResource("isle_far")]
+position = Vector3(-250, 72, 120)
+rotation_degrees = Vector3(0, 262, 0)
+radius = 20.0
+aspect = 1.2
+seed = 46
+
+[node name="FarSouth" parent="FarIsles" instance=ExtResource("isle_far")]
+position = Vector3(70, 42, 270)
+rotation_degrees = Vector3(0, 299, 0)
+radius = 24.0
+aspect = 1.25
+seed = 47
+
+[node name="FarHigh" parent="FarIsles" instance=ExtResource("isle_far")]
+position = Vector3(-60, 150, -720)
+rotation_degrees = Vector3(0, 336, 0)
+radius = 35.0
+aspect = 1.3
+seed = 48
+
+[node name="FarBellAnswer" parent="FarIsles" instance=ExtResource("isle_far")]
+position = Vector3(-220, 90, -652)
+rotation_degrees = Vector3(0, 13, 0)
+radius = 24.0
+aspect = 1.2
+seed = 49
+
+[node name="Raptor" parent="." instance=ExtResource("raptor")]
+position = Vector3(30, 150, -150)
+
+[node name="Gulls" parent="." instance=ExtResource("gulls")]
+position = Vector3(40, 104, -130)
+
+[node name="CloudSea" parent="." instance=ExtResource("cloud_sea")]
+position = Vector3(0, 16, 0)
+lit_color = Color(1, 0.86, 0.68, 1)
+shadow_color = Color(0.42, 0.36, 0.5, 1)
+hollow_color = Color(0.34, 0.28, 0.4, 1)
+sun_tint = 0.8
+
+[node name="VoidReturn" parent="." instance=ExtResource("void_return")]
+fall_y = 22.0
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(-4.6, 48.5, -6.5)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(-6.6, 56, -106.5)
+
+[node name="Views" type="Node3D" parent="."]
+
+[node name="ShotRotunda" type="Marker3D" parent="Views"]
+position = Vector3(-20.5, 51.36, -38)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-28.5, 53.5, -47.5)
+note = "the spring-house rotunda from its bridge head"
+metadata/snap = 1.62
+
+[node name="ShotStair" type="Marker3D" parent="Views"]
+position = Vector3(-6, 51.62, -72)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(4, 62, -86)
+note = "from the bridge: the stair winding up the spire"
+
+[node name="ShotStairHigh" type="Marker3D" parent="Views"]
+position = Vector3(12.57, 66.7, -92.27)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(80, 84, -170)
+note = "on the stair: the orchard, bell isle and mill ahead (dream-isles-2)"
+
+[node name="ShotSpireTop" type="Marker3D" parent="Views"]
+position = Vector3(8.5, 81.41, -89)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(64, 90, -200)
+note = "spire top by the arch: bridge to the orchard, the mill beyond"
+metadata/snap = 1.62
+
+[node name="ShotArch" type="Marker3D" parent="Views"]
+position = Vector3(10, 81.24, -86.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0.91, 81.6, -90.29)
+note = "spire top looking back through the stair-head arch toward the rotunda and landing"
+metadata/snap = 1.62
+
+[node name="ShotOrchard" type="Marker3D" parent="Views"]
+position = Vector3(47, 78.19, -86)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(80, 80, -132)
+note = "orchard isle: trees, winch, the gap to the bell isle"
+metadata/snap = 1.62
+
+[node name="EvStonesBefore" type="Marker3D" parent="Views"]
+position = Vector3(64.5, 77.73, -100.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(76, 75, -126)
+note = "before the crank: an empty gap"
+metadata/events = {"Stones": "start", "*": "start"}
+metadata/snap = 1.62
+
+[node name="EvStonesAfter" type="Marker3D" parent="Views"]
+position = Vector3(64.51, 77.73, -100.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(76, 75, -126)
+note = "after the crank: stepping stones risen"
+metadata/events = {"Stones": "done", "*": "start"}
+metadata/snap = 1.62
+
+[node name="ShotBell" type="Marker3D" parent="Views"]
+position = Vector3(77.2, 77.38, -127.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(62, 100, -204)
+note = "bell isle: the bell and the mill across the last bridge"
+metadata/events = {"*": "start"}
+metadata/snap = 1.62
+
+[node name="EvLanternsAfter" type="Marker3D" parent="Views"]
+position = Vector3(77.21, 77.38, -127.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(62, 100, -204)
+note = "after the bell: lanterns lit down the last bridge"
+metadata/events = {"Bell": "done", "Lanterns": "done", "*": "start"}
+metadata/snap = 1.62
+
+[node name="ShotBridgeMill" type="Marker3D" parent="Views"]
+position = Vector3(73.75, 79.1, -156.1)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(60, 100, -204)
+note = "on the last bridge, the mill above"
+
+[node name="EvSailsBefore" type="Marker3D" parent="Views"]
+position = Vector3(70.5, 84.16, -184)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(58, 104, -199)
+note = "the mill, sails braked"
+metadata/events = {"*": "start"}
+metadata/snap = 1.62
+
+[node name="EvSailsAfter" type="Marker3D" parent="Views"]
+position = Vector3(70.51, 84.16, -184)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(58, 104, -199)
+note = "sails turning"
+metadata/events = {"StartSails": "done", "*": "start"}
+metadata/snap = 1.62
+
+[node name="ShotBoat" type="Marker3D" parent="Views"]
+position = Vector3(94, 83.47, -194)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(111, 88, -200)
+note = "the moored sky-boat at the jetty"
+metadata/snap = 1.62
+
+[node name="ShotLookBack" type="Marker3D" parent="Views"]
+position = Vector3(60, 83.56, -176.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(10, 62, -60)
+note = "look-back from the mill over the whole chain"
+metadata/snap = 1.62
+
+[node name="ShotWide" type="Marker3D" parent="Views"]
+position = Vector3(56, 77.79, -80)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(40, 80, -210)
+note = "widest: the chain of isles to the mill (perf view)"
+metadata/snap = 1.62
+
+[node name="Wp01" type="Marker3D" parent="Views"]
+position = Vector3(-6.5, 48.32, -10.5)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 1
+metadata/snap = 0.1
+
+[node name="Wp02" type="Marker3D" parent="Views"]
+position = Vector3(-14.5, 47.8, -25.6)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 2
+
+[node name="Wp03" type="Marker3D" parent="Views"]
+position = Vector3(-19.5, 50.42, -43)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 3
+metadata/snap = 0.1
+
+[node name="Wp04" type="Marker3D" parent="Views"]
+position = Vector3(-19, 50.46, -50)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 4
+metadata/snap = 0.1
+
+[node name="Wp05" type="Marker3D" parent="Views"]
+position = Vector3(0.06, 50.1, -80.1)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 5
+
+[node name="Wp06" type="Marker3D" parent="Views"]
+position = Vector3(1.9, 59.6, -97.65)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 6
+
+[node name="Wp07" type="Marker3D" parent="Views"]
+position = Vector3(11.96, 70.7, -81.6)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 7
+
+[node name="Wp08" type="Marker3D" parent="Views"]
+position = Vector3(-2.27, 78.3, -86.1)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 8
+
+[node name="Wp09" type="Marker3D" parent="Views"]
+position = Vector3(6, 80.48, -88)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 9
+metadata/snap = 0.1
+
+[node name="Wp10" type="Marker3D" parent="Views"]
+position = Vector3(25.7, 76.4, -88)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 10
+
+[node name="Wp11" type="Marker3D" parent="Views"]
+position = Vector3(50, 76.41, -91)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 11
+metadata/snap = 0.1
+
+[node name="Wp12" type="Marker3D" parent="Views"]
+position = Vector3(71.8, 75.8, -114.9)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 12
+
+[node name="Wp13" type="Marker3D" parent="Views"]
+position = Vector3(77, 76.35, -132.5)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 13
+metadata/snap = 0.1
+
+[node name="Wp14" type="Marker3D" parent="Views"]
+position = Vector3(73.75, 77.6, -156.1)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 14
+
+[node name="Wp15" type="Marker3D" parent="Views"]
+position = Vector3(68.5, 82.88, -186)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 15
+metadata/snap = 0.1
+
+[node name="Wp16" type="Marker3D" parent="Views"]
+position = Vector3(90, 82.65, -200)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 16
+metadata/snap = 0.1
+
+[node name="Wp17" type="Marker3D" parent="Views"]
+position = Vector3(103, 82.4, -200)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 17
+
+[node name="Wp18" type="Marker3D" parent="Views"]
+position = Vector3(111, 82.3, -199)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 18
+
+[editable path="Mill"]

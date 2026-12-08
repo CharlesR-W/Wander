@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-urban/models/detail-dumpster-closed.glb" id="1_vj7j0"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ddayg"]
+points = PackedVector3Array(1.05, 1.75, 0.6999999, 1.05, 1.05, -0.6999999, 1.05, 0, -0.6999999, 1.05, 0, 0.6999999, -1.05, 0, 0.6999999, -1.05, 1.75, 0.6999999, -1.05, 0, -0.6999999, -1.05, 1.05, -0.6999999, 1.05, 1.15185, -0.88794994, 1.05, 1.9064499, 0.6216, -1.05, 1.9064499, 0.6216, -1.05, 1.15185, -0.88794994, 1.05, 0.99505, -0.80955, -1.05, 0.99505, -0.80955)
+
+[node name="detail_dumpster_closed" type="Node3D" unique_id=33653158]
+metadata/kind = "prop"
+metadata/size_m = Vector3(2.1000001, 1.9065248, 1.5878296)
+metadata/min_m = Vector3(-1.0500001, 0, -0.88782966)
+metadata/source = "res://assets/ps1/kenney-retro-urban/models/detail-dumpster-closed.glb"
+metadata/scale = 3.5
+metadata/collision = "convex"
+
+[node name="Model" type="Node3D" parent="." unique_id=861430504 instance=ExtResource("1_vj7j0")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1773758121]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=138639088]
+shape = SubResource("ConvexPolygonShape3D_ddayg")

@@ -1,0 +1,143 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="PackedScene" path="res://assets/shared/environments/vista_clear_day.tscn" id="environment"]
+[ext_resource type="Environment" path="res://assets/shared/environments/looks/vista_clear_day.tres" id="lk_vista_clear_day"]
+[ext_resource type="Environment" path="res://assets/shared/environments/looks/overcast_day.tres" id="lk_overcast_day"]
+[ext_resource type="Environment" path="res://assets/shared/environments/looks/vista_golden_hour.tres" id="lk_vista_golden_hour"]
+[ext_resource type="Environment" path="res://assets/shared/environments/looks/vista_overcast_far.tres" id="lk_vista_overcast_far"]
+[ext_resource type="Environment" path="res://assets/shared/environments/looks/vista_moonlit.tres" id="lk_vista_moonlit"]
+[ext_resource type="Environment" path="res://assets/shared/environments/looks/vista_blue_hour.tres" id="lk_vista_blue_hour"]
+[ext_resource type="Environment" path="res://assets/shared/environments/looks/vista_storm_light.tres" id="lk_vista_storm_light"]
+[ext_resource type="Environment" path="res://assets/shared/environments/looks/vista_haze_noon.tres" id="lk_vista_haze_noon"]
+[ext_resource type="Script" path="res://core/kit/terrain.gd" id="terrain"]
+[ext_resource type="Material" path="res://assets/shared/environments/ground/grass_shore.tres" id="t_material"]
+[ext_resource type="Script" path="res://core/kit/farland.gd" id="farland"]
+[ext_resource type="Script" path="res://core/kit/treeline.gd" id="treeline"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/out_tower.tscn" id="m_out_tower"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/out_lookout.tscn" id="m_out_lookout"]
+
+[node name="VistaSky" type="Node3D"]
+script = ExtResource("place")
+title = "Vista: sky and far land"
+blurb = "Showroom for the vista_* environment presets and FarLand (docs/fast-levels/OUTDOORS.md, Vistas)."
+
+[node name="Environment" parent="." instance=ExtResource("environment")]
+looks = {"vista_clear_day": ExtResource("lk_vista_clear_day"), "vista_golden_hour": ExtResource("lk_vista_golden_hour"), "vista_overcast_far": ExtResource("lk_vista_overcast_far"), "vista_moonlit": ExtResource("lk_vista_moonlit"), "overcast_day": ExtResource("lk_overcast_day"), "vista_blue_hour": ExtResource("lk_vista_blue_hour"), "vista_storm_light": ExtResource("lk_vista_storm_light"), "vista_haze_noon": ExtResource("lk_vista_haze_noon")}
+
+[node name="Ground" type="Node3D" parent="."]
+script = ExtResource("terrain")
+size = 240
+cell = 2.0
+shape = "island"
+island_radius = 95
+shore = 25
+coast_noise = 12
+sea_depth = 6
+water = true
+water_level = -0.8
+relief = 0.4
+swell = 2.5
+material = ExtResource("t_material")
+footstep = "grass"
+pads = Array[AABB]([AABB(-12, 0, -12, 24, 0, 24), AABB(40, 0, -66, 14, 0, 14), AABB(-58, 0, 30, 10, 0, 10)])
+
+[node name="Ranges" type="Node3D" parent="."]
+script = ExtResource("farland")
+radius = 900.0
+far_radius = 3200.0
+layers = 3
+height = Vector2(90, 560)
+arc = 210.0
+arc_center = 0.0
+coverage = Vector2(0.6, 1)
+ridged = 0.7
+snow_line = 240.0
+
+[node name="Isles" type="Node3D" parent="."]
+script = ExtResource("farland")
+radius = 650.0
+far_radius = 1500.0
+layers = 2
+height = Vector2(40, 80)
+arc = 150.0
+arc_center = 180.0
+coverage = Vector2(0.35, 0.45)
+ridged = 0.3
+cliff = 0.7
+seed = 9
+
+[node name="Islet" type="Node3D" parent="."]
+script = ExtResource("treeline")
+radius = 170
+depth = 14
+arc = 12
+arc_center = 140
+taper_m = 9.0
+bank = true
+bank_height = 2.5
+bank_relief = 1.0
+bands = 1
+band_height = 10.0
+scrub_height = 1.5
+count = 14
+height = Vector2(10, 14)
+seed = 11
+
+[node name="Tower" parent="." instance=ExtResource("m_out_tower")]
+position = Vector3(47, 0, -59)
+rotation_degrees = Vector3(0, 200, 0)
+
+[node name="Lookout" parent="." instance=ExtResource("m_out_lookout")]
+position = Vector3(-53, 0, 35)
+rotation_degrees = Vector3(0, 40, 0)
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="Spawn" type="Marker3D" parent="Markers"]
+position = Vector3(0, 0, 6)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(0, 0, -10)
+
+[node name="N" type="Marker3D" parent="Markers"]
+position = Vector3(0, 1.62, 4)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 6, -200)
+note = "North: the main range (3 layers, 0.9-3.2 km) behind the tower"
+
+[node name="E" type="Marker3D" parent="Markers"]
+position = Vector3(-4, 1.62, 0)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(200, 6, 0)
+note = "East: the range's eastern end sinking into the sea"
+
+[node name="S" type="Marker3D" parent="Markers"]
+position = Vector3(0, 1.62, -4)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 6, 200)
+note = "South: open sea, headlands and islands at 0.65-1.5 km"
+
+[node name="W" type="Marker3D" parent="Markers"]
+position = Vector3(4, 1.62, 0)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-200, 6, 0)
+note = "West: lookout terrace, range's western end, sea"
+
+[node name="Shore" type="Marker3D" parent="Markers"]
+position = Vector3(-30, 1.62, 82)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(40, -2, -200)
+note = "From the south shore back across the island: near terrain, tower, ranges beyond"

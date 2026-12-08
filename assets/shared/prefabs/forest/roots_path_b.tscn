@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/understory/mesh/pine_roots_lo.gltf" id="m"]
+
+[node name="roots_path_b" type="Node3D"]
+metadata/radius = 0.9
+metadata/summary = "Two thin root runs over needle litter, 1.7 x 1.9 m, 0.14 m high (Poly Haven pine_roots a+b, decimated): across a path, walk over it; no collider, no shadow"
+metadata/scatter = true
+metadata/tris = 9760
+
+[node name="Model" parent="." instance=ExtResource("m")]
+position = Vector3(-0.06, -0.02, 0.39)
+
+[node name="pine_roots_a" parent="Model"]
+cast_shadow = 0
+
+[node name="pine_roots_b" parent="Model"]
+cast_shadow = 0
+
+[editable path="Model"]

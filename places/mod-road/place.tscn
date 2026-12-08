@@ -1,0 +1,334 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/module_lights.gd" id="module_lights"]
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/doorway.gd" id="doorway"]
+[ext_resource type="PackedScene" path="res://assets/shared/environments/night_rain.tscn" id="environment"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/trim_paint.tres" id="trim"]
+[ext_resource type="Material" path="res://assets/shared/materials/door_wood.tres" id="leafmat"]
+[ext_resource type="Material" path="res://assets/shared/materials/knob.tres" id="knob"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/road_walkway.tscn" id="m_road_walkway"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/road_office.tscn" id="m_road_office"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/road_diner.tscn" id="m_road_diner"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/road_room.tscn" id="m_road_room"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/road_laundromat.tscn" id="m_road_laundromat"]
+[ext_resource type="Material" path="res://assets/library/textures/Asphalt025C/Asphalt025C.tres" id="ground"]
+
+[node name="ModRoadside" type="Node3D"]
+script = ExtResource("place")
+title = "Mod: Roadside"
+vfog_grid = Vector2i(64, 64)
+shadow_filter = 1
+
+
+[node name="ModuleLights" type="Node" parent="."]
+script = ExtResource("module_lights")
+
+[node name="Environment" parent="." instance=ExtResource("environment")]
+
+[node name="Ground" type="CSGBox3D" parent="."]
+position = Vector3(0, -0.2, 0)
+use_collision = true
+size = Vector3(60, 0.2, 60)
+material = ExtResource("ground")
+metadata/footstep = "concrete"
+
+[node name="walk" parent="." instance=ExtResource("m_road_walkway")]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="office" parent="." instance=ExtResource("m_road_office")]
+position = Vector3(-4.4, 0, -3)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="diner" parent="." instance=ExtResource("m_road_diner")]
+position = Vector3(-9.4, 0, -3.4)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="CapS" type="Node3D" parent="diner"]
+position = Vector3(1.4, 0, 2.25)
+rotation_degrees = Vector3(0, -180, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="room" parent="." instance=ExtResource("m_road_room")]
+position = Vector3(0, 0, -3.5)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="CapN" type="Node3D" parent="room"]
+position = Vector3(1.2, 0, -2.35)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="laundry" parent="." instance=ExtResource("m_road_laundromat")]
+position = Vector3(4.4, 0, -3.6)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="CapN" type="Node3D" parent="laundry"]
+position = Vector3(1.2, 0, -2.45)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="Joins" type="Node3D" parent="."]
+
+[node name="Join_walk-Door1_office-S" type="Node3D" parent="Joins"]
+position = Vector3(-4.4, 0, -1.15)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0.15
+leaf = "none"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="SkyPortal" type="VisibleOnScreenNotifier3D" parent="Joins/Join_walk-Door1_office-S" groups=["sky_portals"]]
+aabb = AABB(-0.5, 0, -0.6, 1, 2.1, 1.2)
+
+[node name="Join_office-W_diner-E" type="Node3D" parent="Joins"]
+position = Vector3(-6.75, 0, -2.7)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0.15
+leaf = "none"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="Join_walk-Door2_room-S" type="Node3D" parent="Joins"]
+position = Vector3(0, 0, -1.15)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0.15
+leaf = "none"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="SkyPortal" type="VisibleOnScreenNotifier3D" parent="Joins/Join_walk-Door2_room-S" groups=["sky_portals"]]
+aabb = AABB(-0.5, 0, -0.6, 1, 2.1, 1.2)
+
+[node name="Join_walk-Door3_laundry-S" type="Node3D" parent="Joins"]
+position = Vector3(4.4, 0, -1.15)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0.15
+leaf = "none"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="SkyPortal" type="VisibleOnScreenNotifier3D" parent="Joins/Join_walk-Door3_laundry-S" groups=["sky_portals"]]
+aabb = AABB(-0.5, 0, -0.6, 1, 2.1, 1.2)
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="Spawn" type="Marker3D" parent="Markers"]
+position = Vector3(0, 0, 0.3)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(4.4, 0, -1.15)
+
+[node name="Waypoint_laundry" type="Marker3D" parent="Markers"]
+position = Vector3(4.9, 0, -2.6)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 1
+
+[node name="Waypoint_room" type="Marker3D" parent="Markers"]
+position = Vector3(0.2, 0, -2.7)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 2
+
+[node name="Waypoint_office" type="Marker3D" parent="Markers"]
+position = Vector3(-4, 0, -2.5)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 3
+
+[node name="Waypoint_diner" type="Marker3D" parent="Markers"]
+position = Vector3(-8.5, 0, -2.5)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 4
+
+[node name="Shot_walk_Length" type="Marker3D" parent="Markers"]
+position = Vector3(-5.4, 1.62, 0.5)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(3, 1.3, -0.8)
+note = "walk: module view ViewLength"
+
+[node name="Shot_walk_Ice" type="Marker3D" parent="Markers"]
+position = Vector3(0.2, 1.62, 0.6)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(2.4, 1.1, -0.9)
+note = "walk: module view ViewIce"
+
+[node name="Shot_office_Counter" type="Marker3D" parent="Markers"]
+position = Vector3(-3.4, 1.62, -1.6)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-5.7, 1.1, -4.5)
+note = "office: module view ViewCounter"
+
+[node name="Shot_office_Window" type="Marker3D" parent="Markers"]
+position = Vector3(-5.8, 1.62, -2.1)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-2.9, 1.4, -4.7)
+note = "office: module view ViewWindow"
+
+[node name="Shot_diner_Counter" type="Marker3D" parent="Markers"]
+position = Vector3(-7.6, 1.62, -1.8)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-9.4, 1, -4.6)
+note = "diner: module view ViewCounter"
+
+[node name="Shot_diner_Booths" type="Marker3D" parent="Markers"]
+position = Vector3(-8.8, 1.62, -1.8)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-11.4, 0.9, -3.8)
+note = "diner: module view ViewBooths"
+
+[node name="Shot_room_Bed" type="Marker3D" parent="Markers"]
+position = Vector3(0.7, 1.62, -1.7)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-1.4, 0.7, -4.9)
+note = "room: module view ViewBed"
+
+[node name="Shot_room_TV" type="Marker3D" parent="Markers"]
+position = Vector3(-1.2, 1.62, -2)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(1.6, 0.95, -4.4)
+note = "room: module view ViewTV"
+
+[node name="Shot_laundry_Washers" type="Marker3D" parent="Markers"]
+position = Vector3(5.9, 1.62, -1.9)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(2.8, 0.9, -4.4)
+note = "laundry: module view ViewWashers"
+
+[node name="Shot_laundry_Dryers" type="Marker3D" parent="Markers"]
+position = Vector3(4.7, 1.62, -2.1)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(4.1, 1, -5.8)
+note = "laundry: module view ViewDryers"
+
+[node name="ShotJoin_walk-Door1_office" type="Marker3D" parent="Markers"]
+position = Vector3(-4.05, 1.62, 0.8375)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-4.4, 1.1, -1.75)
+note = "join walk.Door1 - office.S, seen from walk"
+
+[node name="ShotJoin_office-S_walk" type="Marker3D" parent="Markers"]
+position = Vector3(-4.75, 1.62, -3.75)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-4.4, 1.1, -0.55)
+note = "join walk.Door1 - office.S, seen from office"
+
+[node name="ShotJoin_office-W_diner" type="Marker3D" parent="Markers"]
+position = Vector3(-4.15, 1.62, -3.05)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-7.35, 1.1, -2.7)
+note = "join office.W - diner.E, seen from office"
+
+[node name="ShotJoin_diner-E_office" type="Marker3D" parent="Markers"]
+position = Vector3(-9.35, 1.62, -2.35)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-6.15, 1.1, -2.7)
+note = "join office.W - diner.E, seen from diner"
+
+[node name="ShotJoin_walk-Door2_room" type="Marker3D" parent="Markers"]
+position = Vector3(0.35, 1.62, 0.8375)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 1.1, -1.75)
+note = "join walk.Door2 - room.S, seen from walk"
+
+[node name="ShotJoin_room-S_walk" type="Marker3D" parent="Markers"]
+position = Vector3(-0.35, 1.62, -3.75)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 1.1, -0.55)
+note = "join walk.Door2 - room.S, seen from room"
+
+[node name="ShotJoin_walk-Door3_laundry" type="Marker3D" parent="Markers"]
+position = Vector3(4.75, 1.62, 0.8375)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(4.4, 1.1, -1.75)
+note = "join walk.Door3 - laundry.S, seen from walk"
+
+[node name="ShotJoin_laundry-S_walk" type="Marker3D" parent="Markers"]
+position = Vector3(4.05, 1.62, -3.75)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(4.4, 1.1, -0.55)
+note = "join walk.Door3 - laundry.S, seen from laundry"

@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/standing_picture_frame_02/standing_picture_frame_02.gltf" id="standing_picture_frame_02"]
+
+
+[node name="PhotoStanding" type="Node3D"]
+metadata/summary = "Standing white-wood photo frame (coast photograph) for a shelf or dresser, 0.22 x 0.1 x 0.27 m (Poly Haven standing_picture_frame_02). No collider"
+
+[node name="Model" parent="." instance=ExtResource("standing_picture_frame_02")]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 90, 0)

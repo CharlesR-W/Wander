@@ -1,0 +1,99 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/shared/prefabs/rail/materials/timber.tres" id="r0"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/rail/materials/black_iron.tres" id="r1"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/rail/materials/white_paint.tres" id="r2"]
+
+[sub_resource type="CylinderMesh" id="s0"]
+top_radius = 0.09
+bottom_radius = 0.12
+height = 6.7
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="s1"]
+size = Vector3(1.4, 0.09, 0.1)
+
+[sub_resource type="BoxMesh" id="s2"]
+size = Vector3(0.05, 0.6, 0.04)
+
+[sub_resource type="CylinderMesh" id="s3"]
+top_radius = 0.035
+bottom_radius = 0.045
+height = 0.12
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s4"]
+top_radius = 0.035
+bottom_radius = 0.045
+height = 0.12
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s5"]
+top_radius = 0.035
+bottom_radius = 0.045
+height = 0.12
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s6"]
+top_radius = 0.035
+bottom_radius = 0.045
+height = 0.12
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxShape3D" id="s7"]
+size = Vector3(0.24, 6.6, 0.24)
+
+[node name="TelegraphPole" type="Node3D"]
+metadata/summary = "Timber telegraph pole 6.6 m, crossarm across X at 6.25 m, four insulators at x +-0.25/+-0.55, y 6.36 (wires from RailLine). Origin at the foot."
+metadata/scatter = false
+
+[node name="Pole" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.3, 0)
+mesh = SubResource("s0")
+material_override = ExtResource("r0")
+
+[node name="Arm" type="MeshInstance3D" parent="."]
+position = Vector3(0, 6.25, 0)
+mesh = SubResource("s1")
+material_override = ExtResource("r0")
+
+[node name="Brace" type="MeshInstance3D" parent="."]
+position = Vector3(0.2, 6, 0.06)
+mesh = SubResource("s2")
+material_override = ExtResource("r1")
+rotation_degrees = Vector3(0, 0, 35)
+
+[node name="Ins-0.55" type="MeshInstance3D" parent="."]
+position = Vector3(-0.55, 6.36, 0)
+mesh = SubResource("s3")
+material_override = ExtResource("r2")
+cast_shadow = 0
+
+[node name="Ins-0.25" type="MeshInstance3D" parent="."]
+position = Vector3(-0.25, 6.36, 0)
+mesh = SubResource("s4")
+material_override = ExtResource("r2")
+cast_shadow = 0
+
+[node name="Ins+0.25" type="MeshInstance3D" parent="."]
+position = Vector3(0.25, 6.36, 0)
+mesh = SubResource("s5")
+material_override = ExtResource("r2")
+cast_shadow = 0
+
+[node name="Ins+0.55" type="MeshInstance3D" parent="."]
+position = Vector3(0.55, 6.36, 0)
+mesh = SubResource("s6")
+material_override = ExtResource("r2")
+cast_shadow = 0
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 3.3, 0)
+shape = SubResource("s7")

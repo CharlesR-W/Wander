@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/covered_car/covered_car.gltf" id="model"]
+
+[sub_resource type="BoxShape3D" id="car"]
+size = Vector3(1.75, 1.35, 4.35)
+
+[node name="CarCovered" type="Node3D"]
+metadata/summary = "Car under a fitted grey dust cover, wheels showing, 4.4 x 1.8 x 1.4 m (Poly Haven covered_car); box collider"
+
+[node name="Model" parent="." instance=ExtResource("model")]
+position = Vector3(-0.05, 0, -0.02)
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape_car" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.68, 0)
+shape = SubResource("car")

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/shared/materials/volcanic/geo_crust_sinter.png" id="a"]
+[ext_resource type="Texture2D" path="res://assets/shared/materials/volcanic/geo_crust_normal.png" id="n"]
+
+[node name="GeoCrust_sinter" type="Decal"]
+size = Vector3(8, 6, 8)
+texture_albedo = ExtResource("a")
+texture_normal = ExtResource("n")
+upper_fade = 0.15
+lower_fade = 0.3
+normal_fade = 0.2
+cull_mask = 524287
+metadata/summary = "Ground decal: white-grey sinter with faint terrace lines and ochre flecks, 8 m (scale or size to taste; yaw it for variety). Projects down onto the Terrain within +-3 m of its y, so pos y = the ground (or [[prop]] at = [x, z]). Scatter several, overlapping. docs/recipes/volcanic.md"

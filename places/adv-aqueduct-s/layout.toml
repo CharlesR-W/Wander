@@ -1,0 +1,117 @@
+title = "The Dry Aqueduct"
+environment = "vista_golden_hour"
+look = "./materials/look_aq.tres"
+
+spawn = { at = [-40, 180], look = [30, 27, 104] }
+
+waypoint = [
+  { at = [-22, 168], name = "WpPool" }, { at = [-8, 125] }, { at = [14, 80] }, { at = [40, 28], name = "WpFallen" },
+  { at = [66, -22] }, { at = [80, -70], name = "WpSluice" }, { at = [84, -105] }, { at = [88, -150], name = "WpNotch" },
+  { at = [96, -195] }, { at = [110, -225], name = "WpTop" }, { at = [122, -228], name = "WpTower" },
+]
+
+shot = [
+  { name = "ShotStart", at = [-40, 180], look = [30, 27, 104], note = "first view: pool, fall, the aqueduct running to the mesa" },
+  { name = "ShotPool", at = [-22, 168], look = [1.5, 26, 157], note = "the pool, ring and the broken end" },
+  { name = "ShotBell", at = [-26, 188], look = [-14, 24, 168], note = "the bell on its frame" },
+  { name = "ShotFallen", at = [58, -2], look = [88, 30, -31], note = "the fallen reach" },
+  { name = "ShotSluice", at = [87.5, -95.5], look = [94.6, 19.2, -99.4], note = "the sluice crank" },
+  { name = "ShotNotch", at = [84, -110], look = [100, 42, -220], note = "lantern climb up the notch" },
+  { name = "ShotTower", at = [108, -226], look = [134, 60, -214], note = "the tower" },
+  { name = "ShotBack", at = [110, -226], look = [-20, 22, 150], note = "look-back from the mesa down the whole line" },
+  { name = "ShotFar", at = [-120, 100], look = [130, 50, -210], note = "from afar: the tower on its mesa" },
+]
+
+[terrain]
+shape = "map"
+material = "res://places/adv-aqueduct-s/materials/ground_steppe.tres"
+height_map = "res://places/adv-aqueduct-s/terrain/height.r16"
+size = 480
+cell = 2.0
+chunk = 64
+horizon = 3000
+relief = 0.1
+swell = 0.0
+far_relief = 0.0
+water = false
+rocks = 0
+skirt_fine_cell = 6.0
+grass = 210000
+grass_textures = ["moor_tufts_grass", "moor_tufts_grass", "moor_tufts_heath"]
+grass_height = [0.3, 0.6]
+grass_width = 1.2
+grass_tint = [1.0, 1.0, 0.85, 1.0]
+grass_fade = [16.0, 30.0]
+grass_thin = 0.6
+grass_margin = 0.6
+
+[[lake]]
+name = "pool"
+clarity = 1.0
+
+[[farland]]
+name = "Ranges"
+radius = 1300
+far_radius = 3300
+layers = 3
+height = [40, 190]
+arc = 360
+arc_center = 0
+coverage = [0.4, 0.7]
+ridged = 0.35
+
+[[prop]]
+name = "Extras"
+scene = "./extras.tscn"
+pos = [0, 0, 0]
+
+[[scatter]]
+name = "Rocks"
+items = ["rock_boulder_small", "rock_boulder_medium", "rock_outcrop"]
+weights = [3, 2, 0.5]
+count = 90
+extent = [480, 480]
+clumping = 0.6
+avoid = [[1.5, 157, 70, 70], [87, -30, 40, 80]]
+seed = 6
+
+[[scatter]]
+name = "Gorse"
+items = ["shrub_gorse", "tree_dead"]
+weights = [6, 1]
+count = 60
+extent = [480, 480]
+clumping = 0.7
+avoid = [[1.5, 157, 70, 70]]
+seed = 8
+
+[[scatter]]
+name = "FarRocks"
+items = ["rock_boulder_medium", "rock_outcrop", "shrub_gorse"]
+count = 600
+extent = [1100, 1100]
+clumping = 0.7
+clump_scale = 60
+spacing = 3
+seed = 12
+avoid = [[110, -260, 340, 200]]
+
+[[scatter]]
+name = "FaceRocks"
+items = ["rock_boulder_large", "rock_outcrop", "rock_boulder_medium"]
+count = 50
+extent = [300, 40]
+center = [130, -140]
+clumping = 0.5
+seed = 3
+
+[[scatter]]
+name = "PoolRocks"
+center = [-18, 165]
+items = ["rock_boulder_small", "rock_boulder_medium", "rock_outcrop_b"]
+weights = [4, 2, 0.4]
+count = 16
+extent = [90, 70]
+clumping = 0.5
+avoid = [[1.5, 157.5, 40, 40], [-18, 172, 8, 8]]
+seed = 21

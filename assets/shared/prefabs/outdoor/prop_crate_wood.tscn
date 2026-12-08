@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/wooden_crate_02/wooden_crate_02.gltf" id="m"]
+
+[sub_resource type="BoxShape3D" id="col"]
+size = Vector3(0.53, 0.47, 1.17)
+
+[node name="prop_crate_wood" type="Node3D"]
+metadata/radius = 0.7
+metadata/scatter = false
+metadata/summary = "Long wooden crate with lid on, 0.53 x 1.17 m, 0.47 m tall (Poly Haven wooden_crate_02); box collider"
+metadata/tris = 5176
+
+[node name="Model" parent="." instance=ExtResource("m")]
+position = Vector3(0.000, -0.010, 0.000)
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.23, 0)
+shape = SubResource("col")
+
+[editable path="Model"]

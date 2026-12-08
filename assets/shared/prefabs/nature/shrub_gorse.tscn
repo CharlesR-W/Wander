@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/nature/mesh/shrub_gorse.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/nature/materials/shrub_gorse.tres" id="mat"]
+
+[node name="shrub_gorse" type="Node3D"]
+metadata/summary = "Gorse bush in flower: dense spiny dark green dome with yellow blossom. 1.7 m across, 1.6 m tall: 3 crossed alpha cards (GPT-image art, key_art.py), 6 tris, fades out by 138 m; no collider, no shadow"
+metadata/radius = 0.77
+metadata/scatter = true
+metadata/tris = 6
+
+[node name="Near" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("mat")
+visibility_range_end = 130.0
+visibility_range_end_margin = 8.0
+visibility_range_fade_mode = 1

@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/nature/mesh/tree_dead.obj" id="mesh"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/nature/mesh/tree_dead_far.obj" id="far"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/nature/mesh/tree_dead_shadow.obj" id="shadow"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/nature/materials/tree_dead_bark.tres" id="bark"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/nature/materials/tree_dead_far.tres" id="farmat"]
+
+[sub_resource type="CylinderShape3D" id="trunk"]
+radius = 0.378
+height = 3.0
+
+[node name="tree_dead" type="Node3D"]
+metadata/summary = "Dead snag: bleached silver-grey trunk and bare branches. 4.6 x 5.0 m, 9 m tall (generated, gen_trees.py; bark Bark001_1K-JPG_Color, foliage none). Near 1514 tris to 32 m (dithered per-tree crossfade +-4 m), then a 96-tri trimmed crossed impostor; shadows from an opaque 1514-tri proxy (bark + crown blobs, shadows-only); trunk collider"
+metadata/radius = 1.74
+metadata/scatter = true
+metadata/tris = 1514
+metadata/tris_far = 96
+metadata/height = 9.0
+
+[node name="Near" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("bark")
+visibility_range_end = 40.0
+
+[node name="Far" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("far")
+surface_material_override/0 = ExtResource("farmat")
+visibility_range_begin = 24.0
+
+[node name="Shadow" type="MeshInstance3D" parent="."]
+cast_shadow = 3
+mesh = ExtResource("shadow")
+visibility_range_end = 40.0
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("trunk")

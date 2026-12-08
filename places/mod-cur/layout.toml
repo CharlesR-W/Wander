@@ -1,0 +1,28 @@
+title = "Modules: Curious"
+look = "interior_night"
+route = ["study", "workshop", "tower", "attic", "cellar"]
+
+[[module]]
+id = "workshop"
+scene = "source/cur_workshop"
+
+[[module]]
+id = "study"
+scene = "source/cur_study"
+join = "E workshop.W"
+
+[[module]]
+id = "tower"
+scene = "source/cur_tower"
+join = "S workshop.N"
+
+[[module]]
+id = "attic"
+scene = "source/cur_attic"
+join = "S tower.N"
+
+[[module]]
+id = "cellar"
+scene = "source/cur_cellar"
+join = "N attic.N"
+

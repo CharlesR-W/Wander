@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/volcanic/geo_steam.gd" id="s"]
+
+[node name="Fumarole" type="Node3D"]
+script = ExtResource("s")
+kind = "fumarole"
+metadata/summary = "Big fumarole: a ~22 m steam plume readable from 200 m, 40 puffs, no lights; 14 m sulphur crust decal and a roar to ~60 m. Snaps to the Terrain. Works as a [[prop]]. docs/recipes/volcanic.md"

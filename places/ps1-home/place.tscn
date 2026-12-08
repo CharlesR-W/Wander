@@ -1,0 +1,355 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/style/ps1/ps1_style.gd" id="ps1style"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/doorway.gd" id="doorway"]
+[ext_resource type="Environment" path="res://places/mod-home/look.tres" id="look"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/trim_paint.tres" id="trim"]
+[ext_resource type="Material" path="res://assets/shared/materials/door_wood.tres" id="leafmat"]
+[ext_resource type="Material" path="res://assets/shared/materials/knob.tres" id="knob"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/home_hall.tscn" id="m_home_hall"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/home_living.tscn" id="m_home_living"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/home_kitchen.tscn" id="m_home_kitchen"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/home_bedroom.tscn" id="m_home_bedroom"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/home_bathroom.tscn" id="m_home_bathroom"]
+
+[node name="ModHome" type="Node3D"]
+script = ExtResource("place")
+title = "Mod Home"
+
+[node name="PS1Style" type="Node" parent="."]
+script = ExtResource("ps1style")
+light_shadows = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("look")
+
+[node name="hall" parent="." instance=ExtResource("m_home_hall")]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="CapS" type="Node3D" parent="hall"]
+position = Vector3(0, 0, 3.25)
+rotation_degrees = Vector3(0, -180, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="living" parent="." instance=ExtResource("m_home_living")]
+position = Vector3(-1.4, 0, -5.9)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="CapW" type="Node3D" parent="living"]
+position = Vector3(-2.45, 0, 1.8)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="kitchen" parent="." instance=ExtResource("m_home_kitchen")]
+position = Vector3(3, 0, -5.6)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="CapS" type="Node3D" parent="kitchen"]
+position = Vector3(0.9, 0, 2.25)
+rotation_degrees = Vector3(0, -180, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="CapE" type="Node3D" parent="kitchen"]
+position = Vector3(1.95, 0, -0.4)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="bedroom" parent="." instance=ExtResource("m_home_bedroom")]
+position = Vector3(-2.8, 0, 0.5)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CapE" type="Node3D" parent="bedroom"]
+position = Vector3(1.95, 0, 1.1)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="bath" parent="." instance=ExtResource("m_home_bathroom")]
+position = Vector3(2.25, 0, -1.1)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CapW" type="Node3D" parent="bath"]
+position = Vector3(-1.25, 0, 0.2)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="Joins" type="Node3D" parent="."]
+
+[node name="Join_hall-N_living-S" type="Node3D" parent="Joins"]
+position = Vector3(0, 0, -3.25)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0.15
+leaf = "none"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="Join_living-E_kitchen-W" type="Node3D" parent="Joins"]
+position = Vector3(1.05, 0, -4.7)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0.15
+leaf = "none"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="Join_hall-W_bedroom-S" type="Node3D" parent="Joins"]
+position = Vector3(-0.75, 0, 1)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0.15
+leaf = "none"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="Join_hall-E_bath-S" type="Node3D" parent="Joins"]
+position = Vector3(0.75, 0, -1.5)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0.15
+leaf = "none"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="Spawn" type="Marker3D" parent="Markers"]
+position = Vector3(0, 0, 0.3)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(0, 0, -3.25)
+
+[node name="Waypoint_living" type="Marker3D" parent="Markers"]
+position = Vector3(-1, 0, -4.9)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 1
+
+[node name="Waypoint_kitchen" type="Marker3D" parent="Markers"]
+position = Vector3(4.2, 0, -4)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 2
+
+[node name="Waypoint_bedroom" type="Marker3D" parent="Markers"]
+position = Vector3(-2.2, 0, 0)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 3
+
+[node name="Waypoint_bath" type="Marker3D" parent="Markers"]
+position = Vector3(1.95, 0, -1.4)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 4
+
+[node name="Shot_hall_Length" type="Marker3D" parent="Markers"]
+position = Vector3(0.2, 1.62, 2.9)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.2, 1.1, -3)
+note = "hall: module view ViewLength"
+
+[node name="Shot_hall_Console" type="Marker3D" parent="Markers"]
+position = Vector3(0.3, 1.62, 0.6)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.55, 1, -1.7)
+note = "hall: module view ViewConsole"
+
+[node name="Shot_living_Sofa" type="Marker3D" parent="Markers"]
+position = Vector3(0.5, 1.62, -4)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-2.9, 1, -7.1)
+note = "living: module view ViewSofa"
+
+[node name="Shot_living_Window" type="Marker3D" parent="Markers"]
+position = Vector3(-2.6, 1.62, -4)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.6, 1.3, -8.3)
+note = "living: module view ViewWindow"
+
+[node name="Shot_kitchen_Table" type="Marker3D" parent="Markers"]
+position = Vector3(4.45, 1.62, -3.8)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(2, 0.9, -7)
+note = "kitchen: module view ViewTable"
+
+[node name="Shot_kitchen_Sink" type="Marker3D" parent="Markers"]
+position = Vector3(2.8, 1.62, -3.7)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(1.8, 1.1, -7.7)
+note = "kitchen: module view ViewSink"
+
+[node name="Shot_bedroom_Bed" type="Marker3D" parent="Markers"]
+position = Vector3(-1.3, 1.62, -0.9)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-3.8, 0.7, 1.7)
+note = "bedroom: module view ViewBed"
+
+[node name="Shot_bedroom_Window" type="Marker3D" parent="Markers"]
+position = Vector3(-1.3, 1.62, 1.8)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-4.7, 1.2, -0.4)
+note = "bedroom: module view ViewWindow"
+
+[node name="Shot_bath_Tub" type="Marker3D" parent="Markers"]
+position = Vector3(1.15, 1.62, -0.6)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(3.45, 0.8, -1.6)
+note = "bath: module view ViewTub"
+
+[node name="Shot_bath_Mirror" type="Marker3D" parent="Markers"]
+position = Vector3(2.45, 1.62, -1.9)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(1.35, 1.3, -0.1)
+note = "bath: module view ViewMirror"
+
+[node name="ShotJoin_hall-N_living" type="Marker3D" parent="Markers"]
+position = Vector3(0.35, 1.62, -0.65)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 1.1, -3.85)
+note = "join hall.N - living.S, seen from hall"
+
+[node name="ShotJoin_living-S_hall" type="Marker3D" parent="Markers"]
+position = Vector3(-0.35, 1.62, -5.85)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 1.1, -2.65)
+note = "join hall.N - living.S, seen from living"
+
+[node name="ShotJoin_living-E_kitchen" type="Marker3D" parent="Markers"]
+position = Vector3(-1.55, 1.62, -4.35)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(1.65, 1.1, -4.7)
+note = "join living.E - kitchen.W, seen from living"
+
+[node name="ShotJoin_kitchen-W_living" type="Marker3D" parent="Markers"]
+position = Vector3(3.65, 1.62, -5.05)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0.45, 1.1, -4.7)
+note = "join living.E - kitchen.W, seen from kitchen"
+
+[node name="ShotJoin_hall-W_bedroom" type="Marker3D" parent="Markers"]
+position = Vector3(0.45, 1.62, 0.65)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-1.35, 1.1, 1)
+note = "join hall.W - bedroom.S, seen from hall"
+
+[node name="ShotJoin_bedroom-S_hall" type="Marker3D" parent="Markers"]
+position = Vector3(-3.35, 1.62, 1.35)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.15, 1.1, 1)
+note = "join hall.W - bedroom.S, seen from bedroom"
+
+[node name="ShotJoin_hall-E_bath" type="Marker3D" parent="Markers"]
+position = Vector3(-0.45, 1.62, -1.15)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(1.35, 1.1, -1.5)
+note = "join hall.E - bath.S, seen from hall"
+
+[node name="ShotJoin_bath-S_hall" type="Marker3D" parent="Markers"]
+position = Vector3(3, 1.62, -1.85)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0.15, 1.1, -1.5)
+note = "join hall.E - bath.S, seen from bath"

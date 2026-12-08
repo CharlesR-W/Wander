@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/traversal/cairn.gd" id="script"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_stone.tres" id="stone"]
+
+[node name="cairn_tall" type="Node3D"]
+script = ExtResource("script")
+height = 1.5
+radius = 0.7
+material = ExtResource("stone")
+seed = 7
+metadata/summary = "Tall waymark cairn (Cairn): rough stones stacked to 1.5 m on a 1.4 m base, capstone; cylinder collider. Change `seed` for another pile"
+metadata/radius = 0.75
+metadata/scatter = true

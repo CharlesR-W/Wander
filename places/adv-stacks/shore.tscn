@@ -1,0 +1,846 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/traversal/cliff_steps.gd" id="steps"]
+[ext_resource type="Script" path="res://core/kit/traversal/rope_rail.gd" id="rail"]
+[ext_resource type="Script" path="res://core/kit/rock/rock_tunnel.gd" id="tunnel"]
+[ext_resource type="Script" path="res://places/adv-stacks/props/causeway.gd" id="causeway"]
+[ext_resource type="Script" path="res://places/adv-stacks/props/wrack.gd" id="wrack"]
+[ext_resource type="Script" path="res://places/adv-stacks/props/relic_skin.gd" id="skin"]
+[ext_resource type="Script" path="res://core/kit/relics/relic_line.gd" id="rline"]
+[ext_resource type="Script" path="res://core/kit/relics/relic_ring.gd" id="ring"]
+[ext_resource type="Script" path="res://core/kit/soundscape.gd" id="soundscape"]
+[ext_resource type="Script" path="res://core/kit/ambient_zone.gd" id="azone"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_stone.tres" id="stone"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_timber_dark.tres" id="dark"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_timber_tri.tres" id="timber"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_rope.tres" id="rope"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_iron.tres" id="iron"]
+[ext_resource type="Material" path="res://assets/library/textures/rock_path/rock_path.tres" id="fill"]
+[ext_resource type="Material" path="res://places/adv-stacks/materials/causeway_slab.tres" id="slab"]
+[ext_resource type="Material" path="res://places/adv-stacks/materials/causeway_kerb.tres" id="kerb"]
+[ext_resource type="Material" path="res://places/adv-stacks/materials/cave_rock.tres" id="caverock"]
+[ext_resource type="Material" path="res://places/adv-stacks/materials/wrack.tres" id="wrackm"]
+[ext_resource type="Texture2D" path="res://places/adv-stacks/art/tide_board.png" id="board"]
+[ext_resource type="AudioStream" path="res://places/adv-stacks/audio/cave_drip_sea.ogg" id="cavesnd"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/out_gulls_far.ogg" id="gullsnd"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/prop_bench.tscn" id="bench"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/prop_rowing_boat.tscn" id="boat"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/prop_rope_coil.tscn" id="coil"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/prop_barrel_wood.tscn" id="barrel"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/prop_crate_wood.tscn" id="crate"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/prop_bollard.tscn" id="bollard"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/prop_driftwood_pile.tscn" id="drift"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/prop_driftwood.tscn" id="driftone"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/traversal/cairn_tall.tscn" id="cairn"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/traversal/cairn_small.tscn" id="cairn_s"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/traversal/waymark_post.tscn" id="waymark"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_boulder_large.tscn" id="rockL"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_boulder_medium.tscn" id="rockM"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_boulder_small.tscn" id="rockS"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_outcrop.tscn" id="outcrop"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_outcrop_b.tscn" id="outcropb"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/relics/rl_winch_abandoned.tscn" id="winch"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/birds_gulls.tscn" id="gulls"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/curio/lantern_lit.tscn" id="lantern"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/curio/lantern_unlit.tscn" id="lantern_off"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/cliff_face_a.tscn" id="cliffa"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/cliff_face_b.tscn" id="cliffb"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/orrery/orrery_segment.tscn" id="segment"]
+
+[sub_resource type="BoxShape3D" id="cavebox"]
+size = Vector3(9, 5, 17)
+
+; The approach half of adv-stacks (the Tide Orrery): the headland, the ledge stair, the cove and the keepers'
+; cave, the strand, the causeway and the stack foot. Instanced by layout.toml at the origin (positions are
+; world). Generated once by the approach builder, then hand-tuned; heights are from terrain/height.r16.
+[node name="Shore" type="Node3D"]
+
+; ---- 1. the headland: a bench facing the bay, a cairn, the waymark at the stair head, an iron chain rail on the edge
+
+[node name="Headland" type="Node3D" parent="."]
+
+[node name="Bench" parent="Headland" instance=ExtResource("bench")]
+position = Vector3(-123.80, 26.78, -203.60)
+rotation_degrees = Vector3(0.00, 31.30, 0.00)
+
+[node name="Cairn" parent="Headland" instance=ExtResource("cairn")]
+position = Vector3(-121.00, 27.57, -220.50)
+seed = 7
+
+[node name="CairnSmall" parent="Headland" instance=ExtResource("cairn_s")]
+position = Vector3(-113.00, 27.18, -202.60)
+seed = 9
+
+[node name="Waymark" parent="Headland" instance=ExtResource("waymark")]
+position = Vector3(-119.40, 26.80, -199.90)
+rotation_degrees = Vector3(0.00, 80.00, 0.00)
+
+; ---- 2. the ledge stair: stone steps cut along the cliff face, a chain on iron stanchions on the sea side
+
+[node name="HeadAndLedgeRail" type="Node3D" parent="."]
+script = ExtResource("rail")
+points = PackedVector3Array(-131.00, 0.00, -197.60, -125.50, 0.00, -197.70, -121.00, 0.00, -197.80, -118.60, 0.00, -196.40, -110.70, 0.00, -196.00, -104.30, 0.00, -195.60, -98.00, 0.00, -195.30, -91.70, 0.00, -194.80, -85.30, 0.00, -194.30, -79.00, 0.00, -193.70, -72.70, 0.00, -193.10, -66.30, 0.00, -192.30, -60.00, 0.00, -191.60, -53.70, 0.00, -190.70, -47.30, 0.00, -189.80)
+kind = "chain"
+posts = "iron"
+droop = 0.1
+post_spacing = 2.6
+timber_material = ExtResource("dark")
+rope_material = ExtResource("rope")
+iron_material = ExtResource("iron")
+seed = 3
+
+[node name="LedgeSteps" type="Node3D" parent="."]
+script = ExtResource("steps")
+points = PackedVector3Array(-119.00, 0.00, -198.20, -117.00, 0.00, -197.95, -110.70, 0.00, -197.75, -104.30, 0.00, -197.35, -98.00, 0.00, -197.05, -91.70, 0.00, -196.55, -85.30, 0.00, -196.05, -79.00, 0.00, -195.45, -72.70, 0.00, -194.85, -66.30, 0.00, -194.05, -60.00, 0.00, -193.35, -53.70, 0.00, -192.45, -47.30, 0.00, -191.55, -41.00, 0.00, -190.55, -37.50, 0.00, -185.50)
+width = 1.5
+riser = 0.17
+stone_material = ExtResource("stone")
+timber_material = ExtResource("dark")
+fill_material = ExtResource("fill")
+seed = 4
+
+;      crags on the inner wall above the ledge (Poly Haven rock_face_02), so the face you walk beside is rock, not smear
+
+[node name="Crag0" parent="Headland" instance=ExtResource("cliffa")]
+position = Vector3(-104.84, 22.21, -198.23)
+rotation_degrees = Vector3(-36.00, 176.42, 0.00)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="Crag1" parent="Headland" instance=ExtResource("cliffb")]
+position = Vector3(-93.44, 18.57, -197.54)
+rotation_degrees = Vector3(-36.00, 175.46, 0.00)
+scale = Vector3(0.95, 0.95, 0.95)
+
+[node name="Crag2" parent="Headland" instance=ExtResource("cliffa")]
+position = Vector3(-82.04, 14.92, -196.59)
+rotation_degrees = Vector3(-36.00, 174.56, 0.00)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="Crag3" parent="Headland" instance=ExtResource("cliffb")]
+position = Vector3(-70.64, 11.28, -195.44)
+rotation_degrees = Vector3(-36.00, 172.87, 0.00)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="Crag4" parent="Headland" instance=ExtResource("cliffa")]
+position = Vector3(-58.48, 7.39, -193.98)
+rotation_degrees = Vector3(-36.00, 171.87, 0.00)
+scale = Vector3(1.0, 1.0, 1.0)
+
+; ---- 3. the cove under the cliff: driftwood and wrack on the tide line, an old mooring bollard
+
+[node name="Cove" type="Node3D" parent="."]
+
+[node name="Bollard" parent="Cove" instance=ExtResource("bollard")]
+position = Vector3(-38.50, 2.28, -186.50)
+
+[node name="CoilCove" parent="Cove" instance=ExtResource("coil")]
+position = Vector3(-37.60, 2.33, -186.00)
+rotation_degrees = Vector3(0.00, 40.00, 0.00)
+
+[node name="DriftCove" parent="Cove" instance=ExtResource("drift")]
+position = Vector3(-46.00, 2.00, -180.00)
+rotation_degrees = Vector3(0.00, 70.00, 0.00)
+
+[node name="DriftCove2" parent="Cove" instance=ExtResource("driftone")]
+position = Vector3(-43.50, 2.27, -173.50)
+rotation_degrees = Vector3(0.00, -20.00, 0.00)
+
+[node name="RockCove" parent="Cove" instance=ExtResource("rockL")]
+position = Vector3(-44.50, 1.79, -171.50)
+rotation_degrees = Vector3(0.00, 30.00, 0.00)
+
+[node name="RockCove2" parent="Cove" instance=ExtResource("rockM")]
+position = Vector3(-25.50, 2.03, -173.00)
+rotation_degrees = Vector3(0.00, -60.00, 0.00)
+
+; ---- 3b. the keepers' cave through the spur (trench TUN in landform.py): a narrow passage from the cove,
+
+;      the boat store just inside the wide south mouth. Lit by lanterns: 1 shadowed + 1 plain OmniLight
+
+[node name="KeepersCave" type="Node3D" parent="."]
+script = ExtResource("tunnel")
+points = PackedVector3Array(-30.50, 2.40, -168.50, -29.80, 2.40, -164.00, -29.00, 2.35, -159.50, -28.20, 2.25, -155.50, -27.40, 2.00, -152.50)
+sizes = PackedVector2Array(1, 1, 1.15, 1.1, 1.9, 1.55, 2.5, 1.85, 2.4, 1.9)
+lid_width = 15.0
+seed = 12
+mouth_flare = 0.25
+mouth_fade = 4.5
+material = ExtResource("caverock")
+
+[node name="BoatStore" type="Node3D" parent="."]
+
+[node name="Runner0" type="CSGBox3D" parent="BoatStore"]
+position = Vector3(-27.35, 1.88, -153.72)
+rotation_degrees = Vector3(-0.91, 10.76, 0.00)
+size = Vector3(0.22, 0.14, 13.0)
+material = ExtResource("timber")
+use_collision = false
+
+[node name="Runner1" type="CSGBox3D" parent="BoatStore"]
+position = Vector3(-28.43, 1.88, -153.51)
+rotation_degrees = Vector3(-0.90, 10.76, 0.00)
+size = Vector3(0.22, 0.14, 13.0)
+material = ExtResource("timber")
+use_collision = false
+
+[node name="Chock0" type="CSGBox3D" parent="BoatStore"]
+position = Vector3(-28.69, 2.51, -157.84)
+rotation_degrees = Vector3(0.00, 10.76, 0.00)
+size = Vector3(1.6, 0.26, 0.24)
+material = ExtResource("timber")
+
+[node name="ChockV0" type="CSGBox3D" parent="BoatStore/Chock0"]
+operation = 2
+position = Vector3(0, 0.16, 0)
+rotation_degrees = Vector3(0, 0, 45)
+size = Vector3(0.6, 0.6, 0.4)
+
+[node name="Chock1" type="CSGBox3D" parent="BoatStore"]
+position = Vector3(-28.05, 2.37, -154.50)
+rotation_degrees = Vector3(0.00, 10.76, 0.00)
+size = Vector3(1.6, 0.26, 0.24)
+material = ExtResource("timber")
+
+[node name="ChockV1" type="CSGBox3D" parent="BoatStore/Chock1"]
+operation = 2
+position = Vector3(0, 0.16, 0)
+rotation_degrees = Vector3(0, 0, 45)
+size = Vector3(0.6, 0.6, 0.4)
+
+[node name="Oar0" type="CSGCylinder3D" parent="BoatStore"]
+position = Vector3(-25.26, 3.63, -157.73)
+rotation_degrees = Vector3(0.00, 10.76, -14.00)
+radius = 0.028
+height = 2.8
+sides = 6
+material = ExtResource("dark")
+
+[node name="Blade0" type="CSGBox3D" parent="BoatStore/Oar0"]
+position = Vector3(0, -1.15, 0)
+size = Vector3(0.15, 0.6, 0.02)
+material = ExtResource("dark")
+
+[node name="Oar1" type="CSGCylinder3D" parent="BoatStore"]
+position = Vector3(-25.18, 3.61, -157.29)
+rotation_degrees = Vector3(0.00, 10.76, -11.50)
+radius = 0.028
+height = 2.8
+sides = 6
+material = ExtResource("dark")
+
+[node name="Blade1" type="CSGBox3D" parent="BoatStore/Oar1"]
+position = Vector3(0, -1.15, 0)
+size = Vector3(0.15, 0.6, 0.02)
+material = ExtResource("dark")
+
+[node name="Oar2" type="CSGCylinder3D" parent="BoatStore"]
+position = Vector3(-25.10, 3.60, -156.85)
+rotation_degrees = Vector3(0.00, 10.76, -9.00)
+radius = 0.028
+height = 2.8
+sides = 6
+material = ExtResource("dark")
+
+[node name="Blade2" type="CSGBox3D" parent="BoatStore/Oar2"]
+position = Vector3(0, -1.15, 0)
+size = Vector3(0.15, 0.6, 0.02)
+material = ExtResource("dark")
+
+[node name="Oar3" type="CSGCylinder3D" parent="BoatStore"]
+position = Vector3(-25.01, 3.59, -156.40)
+rotation_degrees = Vector3(0.00, 10.76, -6.50)
+radius = 0.028
+height = 2.8
+sides = 6
+material = ExtResource("dark")
+
+[node name="Blade3" type="CSGBox3D" parent="BoatStore/Oar3"]
+position = Vector3(0, -1.15, 0)
+size = Vector3(0.15, 0.6, 0.02)
+material = ExtResource("dark")
+
+[node name="Bench" type="CSGBox3D" parent="BoatStore"]
+position = Vector3(-25.00, 2.61, -154.47)
+rotation_degrees = Vector3(0.00, 10.76, 0.00)
+size = Vector3(0.38, 0.07, 1.9)
+material = ExtResource("timber")
+use_collision = true
+
+[node name="BenchLeg0" type="CSGBox3D" parent="BoatStore/Bench"]
+position = Vector3(0, -0.24, -0.75)
+size = Vector3(0.32, 0.42, 0.08)
+material = ExtResource("timber")
+
+[node name="BenchLeg1" type="CSGBox3D" parent="BoatStore/Bench"]
+position = Vector3(0, -0.24, 0.75)
+size = Vector3(0.32, 0.42, 0.08)
+material = ExtResource("timber")
+
+[node name="Barrel" parent="BoatStore" instance=ExtResource("barrel")]
+position = Vector3(-26.36, 2.35, -159.50)
+rotation_degrees = Vector3(0.00, 20.00, 0.00)
+
+[node name="Crate" parent="BoatStore" instance=ExtResource("crate")]
+position = Vector3(-31.45, 2.31, -157.92)
+rotation_degrees = Vector3(0.00, 90.76, 0.00)
+
+[node name="Coil" parent="BoatStore" instance=ExtResource("coil")]
+position = Vector3(-31.11, 2.29, -156.67)
+
+[node name="Coil2" parent="BoatStore" instance=ExtResource("coil")]
+position = Vector3(-25.02, 2.10, -153.55)
+rotation_degrees = Vector3(0.00, 120.00, 0.00)
+
+[node name="ShelfRock" parent="BoatStore" instance=ExtResource("rockM")]
+position = Vector3(-31.06, 1.93, -152.91)
+rotation_degrees = Vector3(0.00, 15.00, 0.00)
+scale = Vector3(1.2, 1.1, 1.2)
+
+[node name="MouthLantern" parent="BoatStore" instance=ExtResource("lantern")]
+position = Vector3(-31.06, 3.23, -152.91)
+scale = Vector3(1.9, 1.9, 1.9)
+
+[node name="MouthLight" type="OmniLight3D" parent="BoatStore"]
+position = Vector3(-30.67, 3.78, -152.98)
+light_color = Color(1, 0.66, 0.34, 1)
+light_energy = 1.0
+omni_range = 7.5
+omni_attenuation = 1.4
+shadow_enabled = false
+
+[node name="HungLantern" parent="BoatStore" instance=ExtResource("lantern")]
+position = Vector3(-28.39, 4.62, -156.27)
+scale = Vector3(1.9, 1.9, 1.9)
+
+[node name="HangRope" type="CSGCylinder3D" parent="BoatStore"]
+position = Vector3(-28.39, 5.87, -156.27)
+radius = 0.015
+height = 2.2
+sides = 5
+material = ExtResource("rope")
+
+[node name="StoreLight" type="OmniLight3D" parent="BoatStore"]
+position = Vector3(-28.39, 4.47, -156.27)
+light_color = Color(1, 0.64, 0.32, 1)
+light_energy = 0.9
+omni_range = 8.0
+omni_attenuation = 1.2
+shadow_enabled = true
+
+[node name="PassageLantern" parent="BoatStore" instance=ExtResource("lantern")]
+position = Vector3(-31.30, 2.40, -165.50)
+scale = Vector3(1.6, 1.6, 1.6)
+
+[node name="TideBoard" type="Node3D" parent="."]
+position = Vector3(-23.40, 1.53, -144.60)
+rotation_degrees = Vector3(0.00, -150.00, 0.00)
+
+[node name="Post" type="CSGBox3D" parent="TideBoard"]
+position = Vector3(0, 1.3, -0.09)
+size = Vector3(0.18, 3.4, 0.14)
+material = ExtResource("dark")
+use_collision = true
+
+[node name="Board" type="Sprite3D" parent="TideBoard"]
+position = Vector3(0, 1.35, 0)
+pixel_size = 0.00083
+texture = ExtResource("board")
+shaded = true
+double_sided = false
+alpha_cut = 1
+
+; ---- 4. the strand: the last keeper's skiff stranded on the flats, a brass planet half sunk, the replacement
+
+;      ring segment that slipped off the barge lying by a slack winch, boulders, driftwood, wrack
+
+[node name="Strand" type="Node3D" parent="."]
+
+[node name="Skiff" parent="Strand" instance=ExtResource("boat")]
+position = Vector3(-44.00, 0.51, -116.00)
+rotation_degrees = Vector3(3.00, 128.00, 17.00)
+
+[node name="SkiffOarLost" type="CSGCylinder3D" parent="Strand"]
+position = Vector3(-40.80, 0.08, -113.50)
+rotation_degrees = Vector3(0.00, 30.00, 88.00)
+radius = 0.028
+height = 2.8
+sides = 6
+material = ExtResource("dark")
+
+[node name="SkiffRope" parent="Strand" instance=ExtResource("coil")]
+position = Vector3(-45.60, 0.68, -117.40)
+
+[node name="Planet" type="CSGSphere3D" parent="Strand"]
+position = Vector3(-44.00, -0.17, -100.00)
+radius = 3.0
+radial_segments = 32
+rings = 16
+use_collision = true
+script = ExtResource("skin")
+stuff = "brass"
+age = 2
+
+[node name="PlanetBand" type="CSGTorus3D" parent="Strand/Planet"]
+rotation_degrees = Vector3(72, 0, 18)
+inner_radius = 2.95
+outer_radius = 3.25
+ring_sides = 8
+sides = 40
+script = ExtResource("skin")
+stuff = "bronze"
+age = 2
+
+[node name="RingSegment" parent="Strand" instance=ExtResource("segment")]
+position = Vector3(6.00, 1.42, -82.00)
+rotation_degrees = Vector3(-80.00, 58.00, 12.00)
+
+[node name="Winch" parent="Strand" instance=ExtResource("winch")]
+position = Vector3(11.00, 0.31, -87.50)
+rotation_degrees = Vector3(0.00, 118.00, 0.00)
+
+[node name="Rock0" parent="Strand" instance=ExtResource("rockL")]
+position = Vector3(-36.00, -0.29, -132.00)
+rotation_degrees = Vector3(0.00, 20.00, 0.00)
+
+[node name="Rock1" parent="Strand" instance=ExtResource("outcrop")]
+position = Vector3(-48.00, 0.56, -136.00)
+rotation_degrees = Vector3(0.00, 70.00, 0.00)
+
+[node name="Rock2" parent="Strand" instance=ExtResource("rockM")]
+position = Vector3(-14.00, -0.30, -128.00)
+rotation_degrees = Vector3(0.00, -30.00, 0.00)
+
+[node name="Rock3" parent="Strand" instance=ExtResource("rockL")]
+position = Vector3(-2.00, -0.28, -110.00)
+rotation_degrees = Vector3(0.00, 110.00, 0.00)
+
+[node name="Rock4" parent="Strand" instance=ExtResource("rockM")]
+position = Vector3(-30.00, 0.24, -104.00)
+rotation_degrees = Vector3(0.00, 45.00, 0.00)
+
+[node name="Rock5" parent="Strand" instance=ExtResource("outcropb")]
+position = Vector3(16.00, -0.02, -118.00)
+rotation_degrees = Vector3(0.00, 10.00, 0.00)
+
+[node name="Rock6" parent="Strand" instance=ExtResource("rockL")]
+position = Vector3(-40.00, -0.21, -86.00)
+rotation_degrees = Vector3(0.00, -60.00, 0.00)
+
+[node name="Rock7" parent="Strand" instance=ExtResource("rockM")]
+position = Vector3(10.00, -0.30, -70.00)
+rotation_degrees = Vector3(0.00, 30.00, 0.00)
+
+[node name="Rock8" parent="Strand" instance=ExtResource("rockS")]
+position = Vector3(-17.00, 0.35, -95.00)
+rotation_degrees = Vector3(0.00, 0.00, 0.00)
+
+[node name="Rock9" parent="Strand" instance=ExtResource("rockM")]
+position = Vector3(-66.00, -0.30, -125.00)
+rotation_degrees = Vector3(0.00, 80.00, 0.00)
+
+[node name="Rock10" parent="Strand" instance=ExtResource("outcrop")]
+position = Vector3(24.00, 0.21, -96.00)
+rotation_degrees = Vector3(0.00, 140.00, 0.00)
+
+[node name="Rock11" parent="Strand" instance=ExtResource("rockS")]
+position = Vector3(-11.00, 0.34, -72.00)
+rotation_degrees = Vector3(0.00, 50.00, 0.00)
+
+[node name="Rock12" parent="Strand" instance=ExtResource("rockL")]
+position = Vector3(-20.00, 0.53, -66.00)
+rotation_degrees = Vector3(0.00, 15.00, 0.00)
+
+[node name="Rock13" parent="Strand" instance=ExtResource("rockM")]
+position = Vector3(3.00, 0.21, -132.00)
+rotation_degrees = Vector3(0.00, -40.00, 0.00)
+
+[node name="KelpRock0" parent="Strand" instance=ExtResource("rockS")]
+position = Vector3(-31.60, 0.48, -123.74)
+rotation_degrees = Vector3(-4.44, 25.35, 5.38)
+
+[node name="KelpRock1" parent="Strand" instance=ExtResource("rockS")]
+position = Vector3(-13.73, 0.48, -82.79)
+rotation_degrees = Vector3(2.04, 283.69, 0.15)
+
+[node name="KelpRock2" parent="Strand" instance=ExtResource("rockS")]
+position = Vector3(-18.50, 0.63, -71.57)
+rotation_degrees = Vector3(1.10, 127.18, -3.18)
+
+[node name="KelpRock3" parent="Strand" instance=ExtResource("rockS")]
+position = Vector3(-8.60, 1.16, -69.89)
+rotation_degrees = Vector3(-0.84, 322.54, -4.23)
+
+[node name="KelpRock4" parent="Strand" instance=ExtResource("rockL")]
+position = Vector3(-14.26, 0.34, -122.21)
+rotation_degrees = Vector3(-4.08, 6.08, 5.96)
+
+[node name="KelpRock5" parent="Strand" instance=ExtResource("rockM")]
+position = Vector3(-19.65, 0.40, -92.31)
+rotation_degrees = Vector3(-2.19, 111.14, -4.93)
+
+[node name="KelpRock6" parent="Strand" instance=ExtResource("rockM")]
+position = Vector3(-28.69, 0.45, -123.32)
+rotation_degrees = Vector3(3.66, 9.70, -3.72)
+
+[node name="KelpRock7" parent="Strand" instance=ExtResource("rockS")]
+position = Vector3(2.43, 0.15, -66.69)
+rotation_degrees = Vector3(-0.77, 122.65, -2.23)
+
+[node name="KelpRock8" parent="Strand" instance=ExtResource("rockS")]
+position = Vector3(-11.03, 0.27, -73.55)
+rotation_degrees = Vector3(0.55, 267.05, 1.94)
+
+[node name="KelpRock9" parent="Strand" instance=ExtResource("rockM")]
+position = Vector3(2.34, 0.56, -59.11)
+rotation_degrees = Vector3(-4.08, 229.09, -0.02)
+
+[node name="KelpRock10" parent="Strand" instance=ExtResource("rockL")]
+position = Vector3(-16.46, -0.00, -129.61)
+rotation_degrees = Vector3(-2.10, 229.31, 1.72)
+
+[node name="KelpRock11" parent="Strand" instance=ExtResource("rockM")]
+position = Vector3(-8.54, 0.17, -108.27)
+rotation_degrees = Vector3(0.74, 31.02, 5.56)
+
+[node name="KelpRock12" parent="Strand" instance=ExtResource("rockL")]
+position = Vector3(1.10, 0.84, -63.08)
+rotation_degrees = Vector3(-5.41, 167.38, 3.62)
+
+[node name="KelpRock13" parent="Strand" instance=ExtResource("rockM")]
+position = Vector3(-15.42, 0.47, -75.58)
+rotation_degrees = Vector3(-1.32, 49.64, -0.03)
+
+[node name="KelpRock14" parent="Strand" instance=ExtResource("rockL")]
+position = Vector3(-23.54, 0.30, -107.17)
+rotation_degrees = Vector3(-2.51, 264.49, 3.59)
+
+[node name="KelpRock15" parent="Strand" instance=ExtResource("rockS")]
+position = Vector3(-21.69, 0.31, -96.38)
+rotation_degrees = Vector3(-2.10, 34.58, 0.59)
+
+[node name="KelpRock16" parent="Strand" instance=ExtResource("rockM")]
+position = Vector3(-10.69, -0.38, -135.11)
+rotation_degrees = Vector3(-2.41, 271.99, 1.74)
+
+[node name="KelpRock17" parent="Strand" instance=ExtResource("rockM")]
+position = Vector3(-14.79, 0.48, -78.20)
+rotation_degrees = Vector3(0.66, 22.52, 3.78)
+
+[node name="KelpRock18" parent="Strand" instance=ExtResource("rockS")]
+position = Vector3(-27.22, 0.80, -127.31)
+rotation_degrees = Vector3(4.22, 154.21, -4.35)
+
+[node name="KelpRock19" parent="Strand" instance=ExtResource("rockM")]
+position = Vector3(-6.23, -0.02, -104.06)
+rotation_degrees = Vector3(0.09, 130.44, -5.14)
+
+[node name="KelpRock20" parent="Strand" instance=ExtResource("rockL")]
+position = Vector3(-15.96, -0.12, -131.99)
+rotation_degrees = Vector3(-0.58, 16.20, 4.50)
+
+[node name="KelpRock21" parent="Strand" instance=ExtResource("rockS")]
+position = Vector3(-12.79, -0.33, -66.71)
+rotation_degrees = Vector3(-4.16, 131.52, 0.90)
+
+[node name="KelpRock22" parent="Strand" instance=ExtResource("rockS")]
+position = Vector3(-10.74, -0.15, -130.67)
+rotation_degrees = Vector3(4.44, 324.90, 5.61)
+
+[node name="KelpRock23" parent="Strand" instance=ExtResource("rockM")]
+position = Vector3(-9.32, -0.09, -113.76)
+rotation_degrees = Vector3(-4.01, 348.35, -0.15)
+
+[node name="KelpRock24" parent="Strand" instance=ExtResource("rockL")]
+position = Vector3(-19.78, 0.61, -104.23)
+rotation_degrees = Vector3(-1.01, 311.70, 3.43)
+
+[node name="KelpRock25" parent="Strand" instance=ExtResource("rockM")]
+position = Vector3(-33.89, 0.59, -132.61)
+rotation_degrees = Vector3(-1.95, 134.91, 0.77)
+
+[node name="KelpRock26" parent="Strand" instance=ExtResource("rockL")]
+position = Vector3(4.10, 0.02, -96.88)
+rotation_degrees = Vector3(-3.42, 159.14, 4.67)
+
+[node name="KelpRock27" parent="Strand" instance=ExtResource("rockM")]
+position = Vector3(-28.58, 0.90, -134.31)
+rotation_degrees = Vector3(-5.15, 273.96, 2.14)
+
+[node name="KelpRock28" parent="Strand" instance=ExtResource("rockL")]
+position = Vector3(-13.50, -0.20, -131.77)
+rotation_degrees = Vector3(-2.70, 298.12, -5.63)
+
+[node name="KelpRock29" parent="Strand" instance=ExtResource("rockS")]
+position = Vector3(-13.11, 0.71, -114.60)
+rotation_degrees = Vector3(1.02, 110.19, -2.30)
+
+[node name="KelpRock30" parent="Strand" instance=ExtResource("rockM")]
+position = Vector3(-19.04, 0.36, -101.27)
+rotation_degrees = Vector3(-2.75, 101.08, 2.15)
+
+[node name="KelpRock31" parent="Strand" instance=ExtResource("rockS")]
+position = Vector3(-17.64, 0.47, -76.81)
+rotation_degrees = Vector3(0.92, 250.40, 2.18)
+
+[node name="KelpRock32" parent="Strand" instance=ExtResource("rockL")]
+position = Vector3(-9.67, 0.52, -105.78)
+rotation_degrees = Vector3(-1.35, 305.03, -1.53)
+
+[node name="KelpRock33" parent="Strand" instance=ExtResource("rockS")]
+position = Vector3(-0.85, -0.28, -102.64)
+rotation_degrees = Vector3(-4.18, 226.49, 4.00)
+
+[node name="FootRock0" parent="Strand" instance=ExtResource("rockS")]
+position = Vector3(34.39, 0.14, -22.87)
+rotation_degrees = Vector3(0.15, 218.91, -2.10)
+scale = Vector3(1.3, 1.2, 1.3)
+
+[node name="FootRock1" parent="Strand" instance=ExtResource("rockS")]
+position = Vector3(-9.86, 1.65, -39.32)
+rotation_degrees = Vector3(-2.95, 93.08, 5.45)
+scale = Vector3(1.3, 1.2, 1.3)
+
+[node name="FootRock2" parent="Strand" instance=ExtResource("rockM")]
+position = Vector3(31.32, 0.47, -32.89)
+rotation_degrees = Vector3(5.30, 59.07, 3.27)
+scale = Vector3(1.3, 1.2, 1.3)
+
+[node name="FootRock3" parent="Strand" instance=ExtResource("rockL")]
+position = Vector3(13.59, 1.27, -41.33)
+rotation_degrees = Vector3(1.61, 161.42, -3.26)
+scale = Vector3(1.3, 1.2, 1.3)
+
+[node name="FootRock4" parent="Strand" instance=ExtResource("rockM")]
+position = Vector3(41.20, 0.24, -12.70)
+rotation_degrees = Vector3(3.82, 95.05, 5.84)
+scale = Vector3(1.3, 1.2, 1.3)
+
+[node name="FootRock5" parent="Strand" instance=ExtResource("rockS")]
+position = Vector3(-11.90, 0.94, -45.03)
+rotation_degrees = Vector3(-3.26, 59.43, -1.66)
+scale = Vector3(1.3, 1.2, 1.3)
+
+[node name="FootRock6" parent="Strand" instance=ExtResource("rockM")]
+position = Vector3(32.93, 0.30, -16.45)
+rotation_degrees = Vector3(1.51, 129.99, -0.55)
+scale = Vector3(1.3, 1.2, 1.3)
+
+[node name="FootRock7" parent="Strand" instance=ExtResource("rockM")]
+position = Vector3(0.54, 0.85, -44.67)
+rotation_degrees = Vector3(-4.83, 192.72, -2.57)
+scale = Vector3(1.3, 1.2, 1.3)
+
+[node name="FootRock8" parent="Strand" instance=ExtResource("rockS")]
+position = Vector3(30.80, 0.25, -23.44)
+rotation_degrees = Vector3(-2.08, 119.80, 3.98)
+scale = Vector3(1.3, 1.2, 1.3)
+
+[node name="FootRock9" parent="Strand" instance=ExtResource("rockS")]
+position = Vector3(33.67, 0.56, -9.79)
+rotation_degrees = Vector3(1.60, 311.60, 2.74)
+scale = Vector3(1.3, 1.2, 1.3)
+
+[node name="FootRock10" parent="Strand" instance=ExtResource("rockS")]
+position = Vector3(-11.08, 1.54, -36.25)
+rotation_degrees = Vector3(-3.02, 287.01, -0.28)
+scale = Vector3(1.3, 1.2, 1.3)
+
+[node name="FootRock11" parent="Strand" instance=ExtResource("rockS")]
+position = Vector3(36.24, 0.29, -12.87)
+rotation_degrees = Vector3(0.99, 325.84, 3.44)
+scale = Vector3(1.3, 1.2, 1.3)
+
+[node name="FootRock12" parent="Strand" instance=ExtResource("rockS")]
+position = Vector3(40.00, 0.29, -22.20)
+rotation_degrees = Vector3(1.49, 115.50, 4.16)
+scale = Vector3(1.3, 1.2, 1.3)
+
+[node name="FootRock13" parent="Strand" instance=ExtResource("rockS")]
+position = Vector3(2.86, 0.86, -42.34)
+rotation_degrees = Vector3(-4.78, 31.68, 0.62)
+scale = Vector3(1.3, 1.2, 1.3)
+
+[node name="FootRock14" parent="Strand" instance=ExtResource("rockS")]
+position = Vector3(25.23, -0.23, -26.09)
+rotation_degrees = Vector3(1.43, 168.58, -2.73)
+scale = Vector3(1.3, 1.2, 1.3)
+
+[node name="FootRock15" parent="Strand" instance=ExtResource("rockS")]
+position = Vector3(35.31, 0.25, -17.00)
+rotation_degrees = Vector3(-2.67, 57.39, 5.12)
+scale = Vector3(1.3, 1.2, 1.3)
+
+[node name="Drift0" parent="Strand" instance=ExtResource("drift")]
+position = Vector3(-31.00, 0.15, -118.00)
+rotation_degrees = Vector3(0.00, 30.00, 0.00)
+
+[node name="Drift1" parent="Strand" instance=ExtResource("drift")]
+position = Vector3(-8.00, 1.29, -100.00)
+rotation_degrees = Vector3(0.00, 160.00, 0.00)
+
+[node name="Drift2" parent="Strand" instance=ExtResource("drift")]
+position = Vector3(-52.00, 0.64, -128.00)
+rotation_degrees = Vector3(0.00, 90.00, 0.00)
+
+[node name="Drift3" parent="Strand" instance=ExtResource("drift")]
+position = Vector3(18.00, 0.91, -76.00)
+rotation_degrees = Vector3(0.00, 60.00, 0.00)
+
+[node name="Wrack" type="MultiMeshInstance3D" parent="."]
+script = ExtResource("wrack")
+spots = PackedVector3Array(-36.00, -132.00, 3.20, -48.00, -136.00, 3.20, -14.00, -128.00, 3.20, -2.00, -110.00, 3.20, -30.00, -104.00, 3.20, 16.00, -118.00, 3.20, -40.00, -86.00, 3.20, 10.00, -70.00, 3.20, -17.00, -95.00, 3.20, -66.00, -125.00, 3.20, 24.00, -96.00, 3.20, -11.00, -72.00, 3.20, -20.00, -66.00, 3.20, 3.00, -132.00, 3.20, -31.60, -123.74, 2.40, -13.73, -82.79, 2.40, -18.50, -71.57, 2.40, -8.60, -69.89, 2.40, -14.26, -122.21, 3.40, -19.65, -92.31, 2.40, -28.69, -123.32, 2.40, 2.43, -66.69, 2.40, -11.03, -73.55, 2.40, 2.34, -59.11, 2.40, -16.46, -129.61, 3.40, -8.54, -108.27, 2.40, 1.10, -63.08, 3.40, -15.42, -75.58, 2.40, -23.54, -107.17, 3.40, -21.69, -96.38, 2.40, -10.69, -135.11, 2.40, -14.79, -78.20, 2.40, -27.22, -127.31, 2.40, -6.23, -104.06, 2.40, -15.96, -131.99, 3.40, -12.79, -66.71, 2.40, -10.74, -130.67, 2.40, -9.32, -113.76, 2.40, -19.78, -104.23, 3.40, -33.89, -132.61, 2.40, 4.10, -96.88, 3.40, -28.58, -134.31, 2.40, -13.50, -131.77, 3.40, -13.11, -114.60, 2.40, -19.04, -101.27, 2.40, -17.64, -76.81, 2.40, -9.67, -105.78, 3.40, -0.85, -102.64, 2.40, 34.39, -22.87, 3.00, -9.86, -39.32, 3.00, 31.32, -32.89, 3.00, 13.59, -41.33, 3.00, 41.20, -12.70, 3.00, -11.90, -45.03, 3.00, 32.93, -16.45, 3.00, 0.54, -44.67, 3.00, 30.80, -23.44, 3.00, 33.67, -9.79, 3.00, -11.08, -36.25, 3.00, 36.24, -12.87, 3.00, 40.00, -22.20, 3.00, 2.86, -42.34, 3.00, 25.23, -26.09, 3.00, 35.31, -17.00, 3.00, -27.00, -147.50, 3.00, -40.00, -178.00, 4.00, -45.00, -186.00, 4.00, -44.00, -116.00, 3.50, -44.00, -100.00, 4.00, 6.00, -82.00, 5.00, -3.00, -52.00, 4.00, -35.00, -110.00, 2.50, -10.00, -120.00, 2.50, -24.00, -92.00, 2.50, 6.00, -100.00, 2.50, -46.00, -96.00, 2.50, -60.00, -112.00, 2.50, 12.00, -60.00, 2.50, -30.00, -80.00, 2.50)
+per_spot = 12
+lines = PackedVector3Array(-24.00, 0.00, -141.00, -21.00, 0.00, -122.00, -14.00, 0.00, -104.00, -6.00, 0.00, -86.00, -4.00, 0.00, -70.00, -6.00, 0.00, -60.00)
+band = Vector2(2.5, 5.0)
+line_step = 1.1
+size = Vector2(0.6, 2.2)
+material = ExtResource("wrackm")
+seed = 5
+
+; ---- 5. the causeway: flagstones, kerbs and posts on the landform's bank (props/causeway.gd), brass instruments on
+
+;      the sea side (RelicLine style instrument); the lanterns on the other side are events.tscn's LanternLine
+
+[node name="Causeway" type="Node3D" parent="."]
+script = ExtResource("causeway")
+points = PackedVector3Array(-24.60, 0.00, -144.00, -21.00, 0.00, -122.00, -14.00, 0.00, -104.00, -6.00, 0.00, -86.00, -4.00, 0.00, -70.00, -6.00, 0.00, -60.00, -4.60, 0.00, -55.50)
+slab_material = ExtResource("slab")
+kerb_material = ExtResource("kerb")
+seed = 2
+
+[node name="Instruments" type="Node3D" parent="."]
+script = ExtResource("rline")
+points = PackedVector3Array(-23.60, 0.00, -139.00, -21.00, 0.00, -122.00, -14.00, 0.00, -104.00, -6.00, 0.00, -86.00, -4.00, 0.00, -70.00, -6.00, 0.00, -60.00)
+style = 1
+spacing = 10.5
+offset = -3.05
+age = 2
+lean_jitter = 2.5
+leaning = PackedInt32Array(5)
+spin_dps = 3.0
+seed = 4
+
+; ---- 6. the stack: stone steps up the ramp bench round the west face, a chain rail on its outer edge;
+
+;      the lantern grotto in the buttress east of the ramp's start (trench GROT in landform.py)
+
+[node name="RampSteps" type="Node3D" parent="."]
+script = ExtResource("steps")
+points = PackedVector3Array(-3.00, 0.00, -50.00, -0.00, 0.00, -43.00, -7.33, 0.00, -41.56, -14.16, 0.00, -38.90, -20.30, 0.00, -35.16, -25.58, 0.00, -30.49, -29.88, 0.00, -25.07, -33.08, 0.00, -19.10, -35.14, 0.00, -12.79, -36.04, 0.00, -6.36, -35.80, 0.00, -0.00, -34.47, 0.00, 6.08, -32.14, 0.00, 11.70, -28.93, 0.00, 16.70, -24.97, 0.00, 20.95, -20.44, 0.00, 24.36, -15.50, 0.00, 26.85)
+width = 2.2
+riser = 0.17
+max_tread = 1.6
+stone_material = ExtResource("stone")
+timber_material = ExtResource("dark")
+fill_material = ExtResource("fill")
+seed = 8
+
+[node name="RampRail" type="Node3D" parent="."]
+script = ExtResource("rail")
+points = PackedVector3Array(-9.26, 0.00, -43.57, -13.62, 0.00, -41.90, -17.73, 0.00, -39.81, -21.55, 0.00, -37.33, -25.05, 0.00, -34.48, -28.20, 0.00, -31.32, -30.96, 0.00, -27.88, -33.32, 0.00, -24.20, -35.25, 0.00, -20.35, -36.74, 0.00, -16.36, -37.79, 0.00, -12.28, -38.40, 0.00, -8.16, -38.57, 0.00, -4.05, -38.30, 0.00, -0.00, -37.61, 0.00, 3.95, -36.52, 0.00, 7.76, -35.06, 0.00, 11.39, -33.23, 0.00, 14.80, -31.09, 0.00, 17.95, -28.66, 0.00, 20.82, -25.97, 0.00, 23.38, -23.06, 0.00, 25.61, -19.97, 0.00, 27.49, -16.75, 0.00, 29.01)
+kind = "chain"
+posts = "iron"
+droop = 0.12
+post_spacing = 2.8
+timber_material = ExtResource("dark")
+rope_material = ExtResource("rope")
+iron_material = ExtResource("iron")
+seed = 9
+
+[node name="Grotto" type="Node3D" parent="."]
+script = ExtResource("tunnel")
+points = PackedVector3Array(9.30, 1.90, -46.30, 11.60, 1.90, -43.70, 14.40, 1.90, -40.60)
+sizes = PackedVector2Array(1.45, 1.5, 1.2, 1.2, 0.9, 0.9)
+mouth_end = false
+cap_end = true
+lid_width = 11.0
+seed = 21
+material = ExtResource("caverock")
+
+[node name="GrottoRock" type="Node3D" parent="." instance=ExtResource("rockS")]
+position = Vector3(12.20, 1.75, -42.90)
+rotation_degrees = Vector3(0.00, 40.00, 0.00)
+
+[node name="GrottoLantern" parent="." instance=ExtResource("lantern")]
+position = Vector3(12.20, 2.27, -42.90)
+scale = Vector3(2.0, 2.0, 2.0)
+
+[node name="GrottoLight" type="OmniLight3D" parent="."]
+position = Vector3(11.40, 3.00, -43.80)
+light_color = Color(1, 0.64, 0.32, 1)
+light_energy = 1.6
+omni_range = 6.5
+omni_attenuation = 1.3
+shadow_enabled = false
+
+[node name="GrottoStep0" type="CSGBox3D" parent="."]
+position = Vector3(7.60, 1.20, -48.60)
+rotation_degrees = Vector3(0.00, -41.00, 0.00)
+size = Vector3(1.6, 0.5, 0.7)
+material = ExtResource("stone")
+use_collision = true
+
+[node name="GrottoStep1" type="CSGBox3D" parent="."]
+position = Vector3(8.40, 1.44, -47.60)
+rotation_degrees = Vector3(0.00, -41.00, 0.00)
+size = Vector3(1.6, 0.5, 0.7)
+material = ExtResource("stone")
+use_collision = true
+
+; ---- 8. sound and life: the outdoor soundscape (sea, gulls, wind by place), the cave's own drip and muffled sea
+
+; ---- the stack's faces (asked for by the machine builder): crags stood at the foot of the walls seen from the causeway and the strand
+
+[node name="StackFaces" type="Node3D" parent="."]
+
+[node name="StackCrag0" parent="StackFaces" instance=ExtResource("cliffb")]
+position = Vector3(-19.91, 3.65, -22.11)
+rotation_degrees = Vector3(-32.00, -318.00, 0.00)
+scale = Vector3(1.25, 1.25, 1.25)
+
+[node name="StackCrag1" parent="StackFaces" instance=ExtResource("cliffa")]
+position = Vector3(-11.43, 1.30, -28.28)
+rotation_degrees = Vector3(-32.00, -338.00, 0.00)
+scale = Vector3(1.6, 1.6, 1.6)
+
+[node name="StackCrag2" parent="StackFaces" instance=ExtResource("cliffb")]
+position = Vector3(-2.85, 0.74, -32.63)
+rotation_degrees = Vector3(-32.00, -355.00, 0.00)
+scale = Vector3(1.6, 1.6, 1.6)
+
+[node name="StackCrag3" parent="StackFaces" instance=ExtResource("cliffa")]
+position = Vector3(23.05, -0.26, -18.01)
+rotation_degrees = Vector3(-32.00, -52.00, 0.00)
+scale = Vector3(1.7, 1.7, 1.7)
+
+[node name="StackCrag4" parent="StackFaces" instance=ExtResource("cliffb")]
+position = Vector3(-41.84, 0.27, -3.66)
+rotation_degrees = Vector3(-32.00, -275.00, 0.00)
+scale = Vector3(1.0, 1.0, 1.0)
+
+[node name="StackCrag5" parent="StackFaces" instance=ExtResource("cliffa")]
+position = Vector3(-38.87, 0.33, -18.96)
+rotation_degrees = Vector3(-32.00, -296.00, 0.00)
+scale = Vector3(0.73, 0.73, 0.73)
+
+[node name="Soundscape" type="Node3D" parent="."]
+script = ExtResource("soundscape")
+layer_db = {"gulls": -3.0}
+
+[node name="CaveTone" type="Area3D" parent="."]
+script = ExtResource("azone")
+position = Vector3(-28.90, 2.40, -160.50)
+stream = ExtResource("cavesnd")
+volume_db = -4.0
+fade_time = 2.5
+
+[node name="Shape" type="CollisionShape3D" parent="CaveTone"]
+position = Vector3(0, 2.5, 0)
+rotation_degrees = Vector3(0.00, 10.76, 0.00)
+shape = SubResource("cavebox")
+
+[node name="Gulls" parent="." instance=ExtResource("gulls")]
+position = Vector3(-30.00, 24.00, -110.00)
+
+[node name="GullsStack" parent="." instance=ExtResource("gulls")]
+position = Vector3(25.00, 34.00, -30.00)

@@ -1,0 +1,7 @@
+Build a quick Wander level. Slug: {SLUG}.
+Idea: {IDEA}
+Vision level: {VISION}. {VISION_NOTE}
+Look: {LOOK} (see the guide's "Settings").
+Read docs/fast-levels/QUICK.md first and follow it; together with `./wander catalog` output it is
+the whole guide. When finished, reply with: what you built in three sentences, render runs used,
+the quality-bar result (pass/fail per item), and the contents of places/{SLUG}/GAPS.md.

@@ -11,13 +11,19 @@ but 2,200 lines of procedural GDScript produced untextured grey boxes in near-bl
 effort went into save systems, packaging and validation gates. **The picture is the product.**
 Everything below is meant to keep you looking at the picture.
 
+## Quick levels (an exception to the workflow below)
+
+When the task says **quick level**, `docs/fast-levels/QUICK.md` is the whole guide and replaces the
+workflow, review protocol and recipe reading in this file: one builder, existing parts, a fixed
+render budget, batched looking. Everything else here applies to full builds.
+
 ## Before you start
 
 - Read `docs/RECIPES.md` and look in `assets/shared/` and `wander asset list`. Don't rebuild a
   prop, fetch a texture or synthesize a loop that already exists.
 - `places/night-office/` is a finished worked example. Skim its `place.tscn` to see the kit in use.
 - When you make something reusable (a prop, a material, an ambience loop, a fixture trick), put it
-  in `assets/shared/` and add a line to `docs/RECIPES.md`. The next agent starts where you stopped.
+  in `assets/shared/` and add a line to the matching topic file linked from `docs/RECIPES.md`. The next agent starts where you stopped.
 
 ## Golden rules
 
@@ -50,6 +56,7 @@ Everything below is meant to keep you looking at the picture.
 | `asset get <id>` / `asset list` | download; textures become world-triplanar `.tres` materials |
 | `info <model.gltf>` | a model's size, base offset and parts (models are often *sets* of variants), plus a collision box to use |
 | `shots <slug> [--only A,B] [--view name:x,y,z:lx,ly,lz] [--quality high] [--draft]` | off-screen renders of every shot marker + spawn view, contact sheet, annotated plan, **A/B vs previous run**. `--draft` is a quick look for iteration: half resolution, 20 settle frames, kept and compared apart from full runs |
+| `landform <slug>` | runs `places/<slug>/terrain/landform.py`: height + paint map for a Terrain `shape = "map"` landscape, and a preview (docs/fast-levels/LANDSCAPES.md) |
 | `plan <slug>` | top-down height-coded plan: walls light, floors dark, 1 m grid, markers |
 | `walk <slug>` | drives the real player controller from Spawn to each waypoint in order; reports stuck/fell/no-path; walkthrough frames + route on the plan |
 | `perf <slug> [--only A,B] [--view …] [--sweep] [--profile] [--draws groups] [--present]` | Intel frame time per view, measured off-screen. `--sweep` costs each effect; `--profile` gives per-pass GPU ms; `--draws Path,Path/*` counts the draws each node group adds (untimed); `--present` uses the presenting loop instead. `--view` adds to the markers: without `--only` every marker is timed too (arctic-station: 10+ min) |
@@ -182,7 +189,7 @@ volumetric fog, no SSIL. The player also sees the place at medium, so `shots` ma
 - The frame is GPU-bound, and per-pixel lighting is the biggest cost: every light whose range
   covers a pixel is evaluated there, shadowed or not. Measured in arctic-station: the library's
   own lights cost 11.5 ms of a 45 ms view; shadows, probes, decals and snow particles cost 0–2.5 ms
-  each. Fewer lights with longer ranges beat many small ones (docs/RECIPES.md "Frame time").
+  each. Fewer lights with longer ranges beat many small ones (docs/recipes/lighting-and-frame-time.md "Frame time").
 - Fake bounce light with a few dim unshadowed `OmniLight3D`s of the surface's colour rather than
   relying on SSIL.
 - `VoxelGI` + `wander bake` gives real bounce for a small interior. Test the cost with `perf`.

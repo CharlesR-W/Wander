@@ -1,0 +1,126 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="PackedScene" path="res://assets/shared/environments/vista_golden_hour.tscn" id="environment"]
+[ext_resource type="Environment" path="res://assets/shared/environments/looks/vista_golden_hour.tres" id="lk_gold"]
+[ext_resource type="Environment" path="res://assets/shared/environments/looks/vista_clear_day.tres" id="lk_clear"]
+[ext_resource type="Environment" path="res://places/isles-clouds/look_golden_mist.tres" id="lk_mist"]
+[ext_resource type="Script" path="res://core/kit/rock/rock_stack.gd" id="stack"]
+[ext_resource type="Material" path="res://assets/shared/environments/ground/grass_dry.tres" id="grass"]
+[ext_resource type="Script" path="res://core/kit/isles/cloud_sea.gd" id="cloud_sea"]
+
+[node name="IslesClouds" type="Node3D"]
+script = ExtResource("place")
+title = "Isles: cloud sea"
+blurb = "Test bed for CloudSea (core/kit/isles/cloud_sea.gd): stand-in rock stacks rising out of a cumulus deck at y 0."
+
+[node name="Environment" parent="." instance=ExtResource("environment")]
+looks = {"vista_golden_hour": ExtResource("lk_gold"), "vista_clear_day": ExtResource("lk_clear"), "isles_golden_mist": ExtResource("lk_mist")}
+
+[node name="CloudSea" type="Node3D" parent="."]
+script = ExtResource("cloud_sea")
+
+[node name="Rocks" type="Node3D" parent="."]
+
+[node name="Perch" type="Node3D" parent="Rocks"]
+position = Vector3(0, -50, 0)
+script = ExtResource("stack")
+height = 110.0
+radius = 14.0
+top_radius = 0.8
+flat_top = true
+cell = 0.9
+seed = 3
+cap_material = ExtResource("grass")
+
+[node name="StackA" type="Node3D" parent="Rocks"]
+position = Vector3(-170, -60, -110)
+script = ExtResource("stack")
+height = 115.0
+radius = 18.0
+top_radius = 0.7
+flat_top = true
+cell = 1.4
+seed = 11
+cap_material = ExtResource("grass")
+
+[node name="StackB" type="Node3D" parent="Rocks"]
+position = Vector3(230, -60, -280)
+script = ExtResource("stack")
+height = 95.0
+radius = 22.0
+top_radius = 0.75
+flat_top = true
+cell = 1.6
+seed = 21
+cap_material = ExtResource("grass")
+
+[node name="StackC" type="Node3D" parent="Rocks"]
+position = Vector3(-120, -60, 320)
+script = ExtResource("stack")
+height = 140.0
+radius = 20.0
+top_radius = 0.6
+flat_top = false
+cell = 1.6
+seed = 31
+
+[node name="StackD" type="Node3D" parent="Rocks"]
+position = Vector3(-520, -60, 160)
+script = ExtResource("stack")
+height = 120.0
+radius = 30.0
+top_radius = 0.8
+flat_top = true
+cell = 2.4
+seed = 41
+cap_material = ExtResource("grass")
+
+[node name="StackE" type="Node3D" parent="Rocks"]
+position = Vector3(480, -60, 220)
+script = ExtResource("stack")
+height = 105.0
+radius = 26.0
+top_radius = 0.7
+flat_top = true
+cell = 2.2
+seed = 51
+cap_material = ExtResource("grass")
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="Spawn" type="Marker3D" parent="Markers"]
+position = Vector3(0, 60, 0)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(-940, 60, 340)
+
+[node name="Sun" type="Marker3D" parent="Markers"]
+position = Vector3(2, 61.62, 0)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-940, -25, 340)
+note = "toward the golden-hour sun (west), horizon in the upper third"
+
+[node name="Away" type="Marker3D" parent="Markers"]
+position = Vector3(-2, 61.62, 0)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(940, -40, -340)
+note = "away from the golden-hour sun"
+
+[node name="Across" type="Marker3D" parent="Markers"]
+position = Vector3(0, 61.62, -3)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(120, -60, -1000)
+note = "across to stacks A and B, side-lit"
+
+[node name="Down" type="Marker3D" parent="Markers"]
+position = Vector3(9, 61.62, 2)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(45, 0, 20)
+note = "steeply down over the edge onto the deck"

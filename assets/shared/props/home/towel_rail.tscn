@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/home/mesh/towel_rail.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_chrome.tres" id="chrome"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/towel_terry.tres" id="towel"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/towel_band.tres" id="towel_band"]
+
+[sub_resource type="BoxShape3D" id="shape_0p56_0p6_0p12"]
+size = Vector3(0.56, 0.6, 0.12)
+
+[node name="TowelRail" type="StaticBody3D"]
+metadata/summary = "Chrome towel rail with a terry towel folded over it (front -Z; origin at the rail centre, wall at z +0.062). 0.58x0.10x0.53 m (w x d x h), gen_homefit.py, box collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("chrome")
+surface_material_override/1 = ExtResource("towel")
+surface_material_override/2 = ExtResource("towel_band")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, -0.25, 0)
+shape = SubResource("shape_0p56_0p6_0p12")

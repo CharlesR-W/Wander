@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/forest/understory/mesh/fern_small.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/forest/understory/materials/fern_frond.tres" id="mat"]
+
+[node name="fern_small" type="Node3D"]
+metadata/radius = 0.5
+metadata/scatter = true
+metadata/summary = "Young sword fern, one rosette about 1.0 m across and 0.45 m tall (procedural): scatter filler under trees and along logs; alpha cards, no collider, no shadow, gone by 35 m"
+metadata/tris = 576
+
+[node name="Near" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("mat")
+visibility_range_end = 30.0
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1

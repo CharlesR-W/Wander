@@ -1,0 +1,128 @@
+# adv-caldera: a black ash plain, rings sinking into it, a saddle in a caldera rim (the Ring Gate), a turquoise
+# crater lake with a basalt beacon tower on an island, and a black stair that walks down into the water and up
+# onto the island. The land is terrain/landform.py (from tools/wander/landforms/caldera.py); relics, columns,
+# vents and sound are in extras.tscn; the events and their views in events.tscn.
+title = "The Caldera"
+environment = "vista_storm_light"
+look = "./materials/look_day.tres"   # storm light with the low sun moved NNW behind the tower (concept 1 backlight)
+
+spawn = { at = [0, 225], look = [0, 48, -134] }
+
+# route: the plain through the rings -> a side trip to the hot spring in the lava -> back -> the Ring Gate on
+# the rim -> down the inner wall -> the stair head (crank) -> down the stair -> the drowned causeway (exists
+# once the lake drains: walk runs with events done) -> up the island stair -> the tower plaza
+waypoint = [
+  { at = [-4, 190] }, { at = [-4, 175], name = "WpFork" }, { at = [-60, 165] }, { at = [-112, 150], name = "WpSpring" },
+  { at = [-45, 168] }, { at = [-4, 172] }, { at = [3, 128] }, { at = [-14, 100] }, { at = [9, 74] }, { at = [0, 50], name = "WpGate" },
+  { at = [2, 20] }, { at = [-3, -12] }, { at = [0, -38] }, { at = [0, -49], name = "WpHead" },
+  { at = [0, 22.5, -61], name = "WpShoreStair" }, { at = [0, 19.95, -72] }, { at = [0, 19.95, -79], name = "WpCauseway" },
+  { at = [0, 19.95, -87] }, { at = [0, 24.9, -104], name = "WpIsleStair" }, { at = [0, -121] }, { at = [0, -127], name = "WpPlaza" },
+]
+
+shot = [
+  { name = "ShotStart", at = [0, 225], look = [0, 48, -134], note = "the ash plain: rings, the notch in the rim, the beacon's crown and smoke over it" },
+  { name = "ShotRings", at = [8, 168], look = [-4, 30, 120], note = "among the sinking rings on the plain" },
+  { name = "ShotGateApproach", at = [8, 80], look = [0, 44, 46], note = "climbing to the Ring Gate on the saddle" },
+  { name = "ShotGate", at = [0, 47], look = [0, 29, -136], note = "the reveal through the ring: lake, island, tower (concept 2 framing)" },
+  { name = "ShotInner", at = [-3, -12], look = [0, 32, -134], note = "on the caldera floor, the stair head ahead" },
+  { name = "ShotSpring", at = [-104, 156], look = [-122, 22, 148], note = "the hot spring in a fold of the lava" },
+  { name = "ShotLookBack", at = [0, 33.0, -128], look = [0, 30, 50], note = "from the tower plaza back along the stair to the Ring Gate" },
+  { name = "ShotFar", at = [-95, -20], look = [0, 40, -134], note = "the island and tower from the west shore" },
+]
+
+[terrain]
+shape = "map"
+material = "res://places/adv-caldera/materials/ground.tres"
+height_map = "res://places/adv-caldera/terrain/height.r16"
+size = 480
+cell = 2.0
+chunk = 64
+horizon = 3000
+relief = 0.1
+swell = 0.0
+far_relief = 0.0
+water = false
+rocks = 0
+skirt_fine_cell = 6.0
+grass = 160000
+grass_textures = ["res://assets/shared/prefabs/volcanic/textures/moss_cushion.png", "res://assets/shared/prefabs/volcanic/textures/moss_cushion.png", "res://assets/shared/prefabs/volcanic/textures/moss_cushion_grey.png"]
+grass_height = [0.1, 0.22]
+grass_width = 2.4
+grass_tint = [0.9, 0.9, 0.85, 1.0]
+grass_fade = [18.0, 32.0]
+grass_thin = 0.6
+grass_margin = 0.6
+grass_far = 0.85
+
+[[farland]]
+name = "Ranges"
+radius = 900
+far_radius = 3000
+layers = 3
+height = [120, 420]
+arc = 360
+arc_center = 0
+coverage = [0.6, 0.9]
+ridged = 0.6
+
+[[lake]]
+name = "crater"
+deep_color = [0.04, 0.42, 0.46, 1.0]     # turquoise crater lake, paler over the shallows (concept 1)
+shallow_color = [0.30, 0.72, 0.66, 1.0]
+clarity = 9.0
+
+[[prop]]
+name = "extras"   # relics (rings, stairs, tower), basalt columns, geothermal, sound
+scene = "./extras.tscn"
+pos = [0, 0, 0]
+
+[[prop]]
+name = "events"   # the crank and the drain, the answering vents, the beacon flaring, the evening; their views
+scene = "./events.tscn"
+pos = [0, 0, 0]
+
+# lava boulders on the plain and the floor, thick on the lava field
+[[scatter]]
+name = "Boulders"
+items = ["res://assets/shared/prefabs/volcanic/lava_boulder_small.tscn", "res://assets/shared/prefabs/volcanic/lava_boulder_medium.tscn", "res://assets/shared/prefabs/volcanic/lava_boulder_large.tscn"]
+weights = [4, 2, 0.4]
+count = 420
+extent = [480, 480]
+clumping = 0.7
+max_slope = 0.8
+avoid = [[-26, -160, 52, 110]]   # the crossing and the island (Rect2 x, z, w, d)
+seed = 21
+
+[[scatter]]
+name = "LavaRocks"
+center = [-160, 140]
+items = ["res://assets/shared/prefabs/volcanic/lava_boulder_small.tscn", "res://assets/shared/prefabs/volcanic/lava_boulder_medium.tscn", "res://assets/shared/prefabs/volcanic/lava_outcrop.tscn"]
+weights = [3, 2, 0.6]
+count = 130
+extent = [160, 170]
+clumping = 0.4
+avoid = [[28, -2, 22, 20]]   # the spring (relative to center)
+seed = 22
+
+[[scatter]]
+name = "ShoreStones"   # wet black stones along the shore by the stair head (concept 1)
+center = [0, -52]
+items = ["res://assets/shared/prefabs/volcanic/lava_boulder_small.tscn", "res://assets/shared/prefabs/volcanic/lava_boulder_medium.tscn"]
+weights = [3, 1]
+count = 150
+extent = [130, 22]
+clumping = 0.3
+avoid = [[-7, -10, 14, 22]]   # the stair (relative to center)
+seed = 23
+
+[[scatter]]
+name = "FloorOutcrops"   # broken lava outcrops and big boulders on the caldera floor round the lake
+center = [0, -80]
+items = ["res://assets/shared/prefabs/volcanic/lava_outcrop.tscn", "res://assets/shared/prefabs/volcanic/lava_boulder_large.tscn", "res://assets/shared/prefabs/volcanic/lava_boulder_medium.tscn"]
+weights = [1, 1, 2]
+count = 70
+extent = [320, 220]
+clumping = 0.6
+max_slope = 0.7
+avoid = [[-26, -80, 52, 110]]   # the crossing and the island (relative to center)
+seed = 24

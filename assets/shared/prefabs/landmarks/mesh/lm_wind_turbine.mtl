@@ -1,0 +1,36 @@
+newmtl tower
+Kd 0.8 0.8 0.8
+
+newmtl dirt1
+Kd 0.8 0.8 0.8
+
+newmtl dirt2
+Kd 0.8 0.8 0.8
+
+newmtl dirt3
+Kd 0.8 0.8 0.8
+
+newmtl blade
+Kd 0.8 0.8 0.8
+
+newmtl nacelle
+Kd 0.8 0.8 0.8
+
+newmtl dark
+Kd 0.8 0.8 0.8
+
+newmtl concrete
+Kd 0.8 0.8 0.8
+
+newmtl door
+Kd 0.8 0.8 0.8
+
+newmtl steel
+Kd 0.8 0.8 0.8
+
+newmtl cabinet
+Kd 0.8 0.8 0.8
+
+newmtl warn
+Kd 0.8 0.8 0.8
+

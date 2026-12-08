@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/rock_moss_set_02/rock_moss_set_02.gltf" id="m"]
+
+[sub_resource type="BoxShape3D" id="col"]
+size = Vector3(1.5, 1.0, 1.2)
+
+[node name="prop_rock_moss_c" type="Node3D"]
+metadata/radius = 1.2
+metadata/scatter = true
+metadata/summary = "Tall grey boulder, about 1.95 x 1.5 m, 1.05 m high (Poly Haven rock_moss_set_02 rock11); box collider"
+metadata/tris = 8000
+
+[node name="Model" parent="." instance=ExtResource("m")]
+position = Vector3(1.770, 0.000, 1.420)
+
+[node name="rock_moss_set_02_rock08" parent="Model"]
+visible = false
+
+[node name="rock_moss_set_02_rock09" parent="Model"]
+visible = false
+
+[node name="rock_moss_set_02_rock12" parent="Model"]
+visible = false
+
+[node name="rock_moss_set_02_rock13" parent="Model"]
+visible = false
+
+[node name="rock_moss_set_02_rock10" parent="Model"]
+visible = false
+
+[node name="rock_moss_set_02_rock07" parent="Model"]
+visible = false
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("col")
+
+[editable path="Model"]

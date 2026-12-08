@@ -1,0 +1,298 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="PackedScene" path="res://assets/ps1/environments/ps1_interior_night.tscn" id="look"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_wall_sage.tres" id="wall"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_floor_oak.tres" id="floor"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_ceiling.tres" id="ceiling"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_frame_dark.tres" id="trim"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/reading_table.tscn" id="table"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/photo_oval_wall.tscn" id="photo_oval"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/painting_landscape.tscn" id="painting"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/photo_standing.tscn" id="photo_standing"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/wall_clock.tscn" id="wall_clock"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/mantel_clock.tscn" id="mantel_clock"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/tv_old_on_table.tscn" id="tv"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/boots_pair.tscn" id="boots"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/boots_pair_muddy.tscn" id="boots_muddy"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/moving_boxes_stack.tscn" id="boxes"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/moving_box.tscn" id="box"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/moving_box_open.tscn" id="box_open"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/table_setting_one.tscn" id="setting"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/tea_set.tscn" id="tea"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/books_and_mug.tscn" id="books_mug"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/letter_stack.tscn" id="letters"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/letters_loose.tscn" id="letters_loose"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/furniture/dresser_home.tscn" id="dresser"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/dust_sheet_armchair.tscn" id="dust_sheet_armchair"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/dust_sheet_sofa.tscn" id="dust_sheet_sofa"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/dust_sheet_table.tscn" id="dust_sheet_table"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/dust_sheet_chest.tscn" id="dust_sheet_chest"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/blanket_on_chair.tscn" id="blanket_on_chair"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/coat_rail_a.tscn" id="coat_rail_a"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/coat_rail_b.tscn" id="coat_rail_b"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/coat_rail_c.tscn" id="coat_rail_c"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/curio/orrery.tscn" id="orrery"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/curio/armillary_sphere.tscn" id="armillary_sphere"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/curio/sextant.tscn" id="sextant"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/curio/dial_box.tscn" id="dial_box"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/curio/rotary_phone.tscn" id="rotary_phone"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/curio/lantern_lit.tscn" id="lantern_lit"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/reading_table_walnut.tscn" id="table2"]
+
+[node name="ShowroomHome" type="Node3D"]
+script = ExtResource("place")
+title = "Showroom: home props under the PS1 look"
+
+[node name="Environment" parent="." instance=ExtResource("look")]
+
+[node name="Room" type="Node3D" parent="."]
+script = ExtResource("room")
+size = Vector3(9, 2.7, 7)
+floor_material = ExtResource("floor")
+wall_material = ExtResource("wall")
+ceiling_material = ExtResource("ceiling")
+trim_material = ExtResource("trim")
+footstep = "wood"
+
+[node name="LightTable" type="Node3D" parent="."]
+position = Vector3(0, 2.15, 0)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(1, 0.82, 0.6, 1)
+energy = 1.6
+light_range = 7.0
+cord = 0.55
+
+[node name="LightNorth" type="Node3D" parent="."]
+position = Vector3(0.5, 2.7, -2.2)
+script = ExtResource("fixture")
+kind = "dome"
+color = Color(1, 0.86, 0.68, 1)
+energy = 0.9
+light_range = 6.0
+shadows = false
+ceiling_fill = false
+
+[node name="LightWest" type="Node3D" parent="."]
+position = Vector3(-3, 2.7, 1.5)
+script = ExtResource("fixture")
+kind = "dome"
+color = Color(1, 0.86, 0.68, 1)
+energy = 0.9
+light_range = 6.0
+ceiling_fill = false
+
+[node name="Table" parent="." instance=ExtResource("table")]
+position = Vector3(0, 0, 0.3)
+
+[node name="Setting" parent="." instance=ExtResource("setting")]
+position = Vector3(-0.45, 0.75, 0.45)
+
+[node name="BooksMug" parent="." instance=ExtResource("books_mug")]
+position = Vector3(0.4, 0.75, 0.25)
+
+[node name="Letters" parent="." instance=ExtResource("letters")]
+position = Vector3(0.75, 0.75, 0.55)
+rotation_degrees = Vector3(0, -20, 0)
+
+[node name="LettersLoose" parent="." instance=ExtResource("letters_loose")]
+position = Vector3(-0.1, 0.75, 0.05)
+
+[node name="Dresser" parent="." instance=ExtResource("dresser")]
+position = Vector3(-1.3, 0, -3.18)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="MantelClock" parent="." instance=ExtResource("mantel_clock")]
+position = Vector3(-1.5, 0.83, -3.25)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="PhotoStanding" parent="." instance=ExtResource("photo_standing")]
+position = Vector3(-1.0, 0.83, -3.25)
+rotation_degrees = Vector3(0, -15, 0)
+
+[node name="Tea" parent="." instance=ExtResource("tea")]
+position = Vector3(-1.85, 0.83, -3.2)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(0.6, 0.6, 0.6)
+
+[node name="PhotoOval" parent="." instance=ExtResource("photo_oval")]
+position = Vector3(-1.3, 1.55, -3.5)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Painting" parent="." instance=ExtResource("painting")]
+position = Vector3(0.6, 1.6, -3.5)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="WallClock" parent="." instance=ExtResource("wall_clock")]
+position = Vector3(2.3, 2.0, -3.5)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Tv" parent="." instance=ExtResource("tv")]
+position = Vector3(2.6, 0, -3.15)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Boots" parent="." instance=ExtResource("boots")]
+position = Vector3(4.15, 0, 1.4)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="BootsMuddy" parent="." instance=ExtResource("boots_muddy")]
+position = Vector3(4.15, 0, 2.2)
+rotation_degrees = Vector3(0, -80, 0)
+
+[node name="Boxes" parent="." instance=ExtResource("boxes")]
+position = Vector3(-3.7, 0, 2.7)
+rotation_degrees = Vector3(0, 10, 0)
+
+[node name="BoxOpen" parent="." instance=ExtResource("box_open")]
+position = Vector3(-2.4, 0, 2.7)
+rotation_degrees = Vector3(0, -8, 0)
+
+[node name="Box" parent="." instance=ExtResource("box")]
+position = Vector3(-3.9, 0, 1.5)
+rotation_degrees = Vector3(0, 70, 0)
+
+[node name="SheetArmchair" parent="." instance=ExtResource("dust_sheet_armchair")]
+position = Vector3(-3.4, 0, -2.4)
+rotation_degrees = Vector3(0, 150, 0)
+
+[node name="SheetSofa" parent="." instance=ExtResource("dust_sheet_sofa")]
+position = Vector3(-3.5, 0, 0.0)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="SheetTable" parent="." instance=ExtResource("dust_sheet_table")]
+position = Vector3(-1.6, 0, -0.9)
+rotation_degrees = Vector3(0, 10, 0)
+
+[node name="SheetChest" parent="." instance=ExtResource("dust_sheet_chest")]
+position = Vector3(-4.0, 0, -3.15)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="BlanketChair" parent="." instance=ExtResource("blanket_on_chair")]
+position = Vector3(-0.3, 0, 1.25)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="CoatsA" parent="." instance=ExtResource("coat_rail_a")]
+position = Vector3(4.5, 0, -0.6)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CoatsB" parent="." instance=ExtResource("coat_rail_b")]
+position = Vector3(4.5, 0, 0.7)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CoatsC" parent="." instance=ExtResource("coat_rail_c")]
+position = Vector3(4.5, 0, -2.2)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CurioTable" parent="." instance=ExtResource("table2")]
+position = Vector3(2.4, 0, 2.6)
+
+[node name="Orrery" parent="." instance=ExtResource("orrery")]
+position = Vector3(1.85, 0.75, 2.6)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Armillary" parent="." instance=ExtResource("armillary_sphere")]
+position = Vector3(2.45, 0.75, 2.65)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="DialBox" parent="." instance=ExtResource("dial_box")]
+position = Vector3(3.05, 0.75, 2.75)
+rotation_degrees = Vector3(0, -15, 0)
+
+[node name="Sextant" parent="." instance=ExtResource("sextant")]
+position = Vector3(2.3, 0.75, 2.25)
+rotation_degrees = Vector3(0, 20, 0)
+
+[node name="Phone" parent="." instance=ExtResource("rotary_phone")]
+position = Vector3(1.55, 0.75, 2.3)
+rotation_degrees = Vector3(0, -10, 0)
+
+[node name="Lantern" parent="." instance=ExtResource("lantern_lit")]
+position = Vector3(3.25, 0.75, 2.3)
+
+[node name="ShotSheets" type="Marker3D" parent="."]
+position = Vector3(-0.6, 1.62, 1.0)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-3.2, 0.6, -1.4)
+note = "dust-sheeted armchair, sofa, table, chest"
+
+[node name="ShotCoats" type="Marker3D" parent="."]
+position = Vector3(2.2, 1.62, -0.6)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(4.5, 1.3, -0.7)
+note = "coats on hook rails"
+
+[node name="ShotCurios" type="Marker3D" parent="."]
+position = Vector3(2.4, 1.5, 1.0)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(2.4, 0.85, 2.6)
+note = "orrery, armillary, sextant, dial box, phone, lantern"
+
+[node name="ShotBlanket" type="Marker3D" parent="."]
+position = Vector3(0.2, 1.5, -0.3)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.3, 0.7, 1.3)
+note = "blanket over a chair at the table"
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(0, 0, 3)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(0, 1.0, -3)
+
+[node name="ShotTable" type="Marker3D" parent="."]
+position = Vector3(0.3, 1.62, 1.75)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0.1, 0.75, 0.3)
+note = "table: setting for one, books and mug, letters"
+
+[node name="ShotTableClose" type="Marker3D" parent="."]
+position = Vector3(-0.2, 1.3, 1.2)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0.2, 0.75, 0.35)
+note = "table close"
+
+[node name="ShotNorthWall" type="Marker3D" parent="."]
+position = Vector3(0.3, 1.62, -0.6)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0.3, 1.2, -3.5)
+note = "dresser with clock and photo, wall photos, painting, wall clock, tv"
+
+[node name="ShotBoxes" type="Marker3D" parent="."]
+position = Vector3(-1.2, 1.62, 0.6)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-3.2, 0.3, 2.6)
+note = "moving boxes"
+
+[node name="ShotBoots" type="Marker3D" parent="."]
+position = Vector3(2.6, 1.62, 0.8)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(4.2, 0.2, 1.8)
+note = "boots by the door"
+
+[node name="WpCentre" type="Marker3D" parent="."]
+position = Vector3(0, 0, 2.2)
+script = ExtResource("marker")
+kind = "waypoint"

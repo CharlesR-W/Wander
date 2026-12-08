@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/shared/prefabs/landmarks/landmark.gd" id="lm"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/landmarks/mesh/lm_stone_bridge.obj" id="near"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/landmarks/mesh/lm_stone_bridge_far.obj" id="far"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/landmarks/materials/lm_stone_bridge_far.tres" id="farmat"]
+[ext_resource type="Material" path="res://assets/library/textures/old_stone_wall/old_stone_wall.tres" id="m_rubble"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_ashlar_dark.tres" id="m_dressed"]
+[ext_resource type="Material" path="res://assets/library/textures/gravel_ground_01/gravel_ground_01.tres" id="m_deck"]
+
+[sub_resource type="BoxShape3D" id="shape0"]
+size = Vector3(54, 0.6, 5.2)
+
+[sub_resource type="BoxShape3D" id="shape1"]
+size = Vector3(54, 1.1, 0.5)
+
+[sub_resource type="BoxShape3D" id="shape2"]
+size = Vector3(54, 1.1, 0.5)
+
+[sub_resource type="BoxShape3D" id="shape3"]
+size = Vector3(6.1, 15.4, 5.2)
+
+[sub_resource type="BoxShape3D" id="shape4"]
+size = Vector3(3.8, 10.3, 8.4)
+
+[sub_resource type="BoxShape3D" id="shape5"]
+size = Vector3(3.8, 10.3, 8.4)
+
+[sub_resource type="BoxShape3D" id="shape6"]
+size = Vector3(6.1, 15.4, 5.2)
+
+[node name="lm_stone_bridge" type="Node3D"]
+script = ExtResource("lm")
+near_end = 150
+metadata/summary = "Three-arch rubble-stone road bridge, 54 x 5.2 m, deck 4.2 m between coped parapets, arches 13 m and 2 x 10.6 m clear, piers with cutwaters to 16 m below the deck; origin = deck surface at the abutments (banks at y 0 for x = +-21..27, glen floor 6-14 m down); walkable gravel deck; generated (old_stone_wall, stone_ashlar_dark, gravel_ground_01); no light"
+metadata/landmark = true
+metadata/size = Vector3(54, 1.2, 9)
+metadata/pad = Vector2(54, 8)
+metadata/tris = 1030
+metadata/tris_far = 262
+metadata/draws = "near 3 surfaces (+ shadow pass), far 1"
+metadata/radius = 27
+metadata/span_axis = "X"
+metadata/deck_y = 0
+metadata/abutments_x = 21
+metadata/depth = 16
+metadata/pads = "two 8 x 8 m pads at y 0, centred at x = +-25 (the abutments), and the glen between"
+
+[node name="Near" type="Node3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="Near"]
+mesh = ExtResource("near")
+surface_material_override/0 = ExtResource("m_rubble")
+surface_material_override/1 = ExtResource("m_dressed")
+surface_material_override/2 = ExtResource("m_deck")
+
+[node name="Far" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("far")
+surface_material_override/0 = ExtResource("farmat")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Deck" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, -0.3, 0)
+shape = SubResource("shape0")
+
+[node name="ParapetS" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.55, 2.35)
+shape = SubResource("shape1")
+
+[node name="ParapetN" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.55, -2.35)
+shape = SubResource("shape2")
+
+[node name="Pier0" type="CollisionShape3D" parent="Body"]
+position = Vector3(-23.95, -8.3, 0)
+shape = SubResource("shape3")
+
+[node name="Pier1" type="CollisionShape3D" parent="Body"]
+position = Vector3(-8.4, -10.85, 0)
+shape = SubResource("shape4")
+
+[node name="Pier2" type="CollisionShape3D" parent="Body"]
+position = Vector3(8.4, -10.85, 0)
+shape = SubResource("shape5")
+
+[node name="Pier3" type="CollisionShape3D" parent="Body"]
+position = Vector3(23.95, -8.3, 0)
+shape = SubResource("shape6")

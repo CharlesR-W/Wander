@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/rock/rock_arch.gd" id="s"]
+
+[node name="rock_arch_walk" type="Node3D"]
+script = ExtResource("s")
+metadata/summary = "Natural arch to walk under: 8 m opening, 7 m clearance, ~16 x 5 x 11 m overall (RockArch; X span, walk along Z; material re-skins)"

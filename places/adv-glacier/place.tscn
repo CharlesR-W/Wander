@@ -1,0 +1,418 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/doorway.gd" id="doorway"]
+[ext_resource type="PackedScene" path="res://assets/shared/environments/vista_blue_hour.tscn" id="environment"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/trim_paint.tres" id="trim"]
+[ext_resource type="Material" path="res://assets/shared/materials/door_wood.tres" id="leafmat"]
+[ext_resource type="Material" path="res://assets/shared/materials/knob.tres" id="knob"]
+[ext_resource type="Script" path="res://core/kit/terrain.gd" id="terrain"]
+[ext_resource type="Material" path="res://places/adv-glacier/materials/ground_glacier.tres" id="t_material"]
+[ext_resource type="Script" path="res://core/kit/module_lights.gd" id="module_lights"]
+[ext_resource type="Texture2D" path="res://assets/shared/prefabs/nature/textures/moor_tufts_grass.png" id="gt_moor_tufts_grass"]
+[ext_resource type="Script" path="res://core/kit/farland.gd" id="farland"]
+[ext_resource type="Script" path="res://assets/shared/prefabs/nature/nature_scatter.gd" id="nature_scatter"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_boulder_medium.tscn" id="sc_rock_boulder_medium"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_boulder_large.tscn" id="sc_rock_boulder_large"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_outcrop.tscn" id="sc_rock_outcrop"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_outcrop_b.tscn" id="sc_rock_outcrop_b"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_boulder_small.tscn" id="sc_rock_boulder_small"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/cliff_face_a.tscn" id="sc_cliff_face_a"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/cliff_face_b.tscn" id="sc_cliff_face_b"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/glacier/glacier_surface.tscn" id="pf_glacier_surface"]
+[ext_resource type="PackedScene" path="res://places/adv-glacier/props/glacier_cave.tscn" id="pf_glacier_cave"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/glacier/lm_refuge_hut.tscn" id="pf_lm_refuge_hut"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/relics/rl_camp.tscn" id="pf_rl_camp"]
+[ext_resource type="PackedScene" path="res://places/adv-glacier/extras.tscn" id="pf_extras"]
+[ext_resource type="PackedScene" path="res://places/adv-glacier/events.tscn" id="pf_events"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/water/water_river.tscn" id="water_river"]
+
+[node name="TheShipInTheIce" type="Node3D"]
+script = ExtResource("place")
+title = "The Ship in the Ice"
+vfog_grid = Vector2i(64, 64)
+shadow_filter = 1
+metadata/nav_cell = 0.25
+metadata/nav_parse = 1
+metadata/scaffold_hash = "20d7376ea6415db2"
+
+[node name="ModuleLights" type="Node" parent="."]
+script = ExtResource("module_lights")
+
+[node name="Environment" parent="." instance=ExtResource("environment")]
+
+[node name="Ground" type="Node3D" parent="."]
+script = ExtResource("terrain")
+shape = "map"
+material = ExtResource("t_material")
+height_map = "res://places/adv-glacier/terrain/height.r16"
+size = 600
+cell = 2
+chunk = 64
+horizon = 3000
+relief = 0.1
+swell = 0
+far_relief = 0
+water = false
+rocks = 0
+skirt_fine_cell = 6
+footstep = "gravel"
+grass = 150000
+grass_textures = Array[Texture2D]([ExtResource("gt_moor_tufts_grass")])
+grass_height = Vector2(0.08, 0.2)
+grass_width = 1.1
+grass_tint = Color(0.62, 0.66, 0.42, 1)
+grass_fade = Vector2(16, 28)
+grass_thin = 0.6
+grass_margin = 0.6
+pads = Array[AABB]([AABB(-58.5, 37.2635, 27, 13, 0, 14), AABB(-31.9023, 35.6338, 3.1347, 7.8045, 0, 7.7305)])
+clear = Array[AABB]([AABB(-1.2, 0, -1.2, 2.4, 0, 2.4), AABB(32.8, 41.71, -63.2, 2.4, 0, 2.4), AABB(-59.5, 37.2635, 26, 15, 0, 16), AABB(-32.9023, 35.6338, 2.1347, 9.8045, 0, 9.7305)])
+
+[node name="Peaks" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+script = ExtResource("farland")
+radius = 1300
+far_radius = 3300
+layers = 3
+height = Vector2(900, 1700)
+coverage = Vector2(0.85, 1)
+ridged = 0.5
+snow_line = 450
+color = Vector3(0.34, 0.35, 0.36)
+far_color = Vector3(0.5, 0.55, 0.62)
+rock_color = Vector3(0.4, 0.39, 0.38)
+
+[node name="Erratics" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("sc_rock_boulder_medium"), ExtResource("sc_rock_boulder_large"), ExtResource("sc_rock_outcrop"), ExtResource("sc_rock_outcrop_b")])
+count = 90
+extent = Vector2(400, 600)
+clumping = 0.5
+max_slope = 0.7
+seed = 6
+
+[node name="Scree" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("sc_rock_boulder_small"), ExtResource("sc_rock_boulder_small"), ExtResource("sc_rock_boulder_medium")])
+count = 200
+extent = Vector2(500, 600)
+min_slope = 0.3
+max_slope = 1
+clumping = 0.8
+colliders = false
+seed = 31
+
+[node name="PathBoulders" type="Node3D" parent="."]
+position = Vector3(-30, 0, 170)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("sc_rock_boulder_medium"), ExtResource("sc_rock_boulder_large"), ExtResource("sc_rock_boulder_small"), ExtResource("sc_rock_boulder_small")])
+count = 70
+extent = Vector2(60, 240)
+clumping = 0.45
+max_slope = 0.6
+seed = 17
+
+[node name="GateCliffsW" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("sc_cliff_face_a"), ExtResource("sc_cliff_face_b")])
+line = PackedVector2Array(-1.2, -60, -1.4, -50, -1.8, -40, -2.3, -30, -3, -20)
+count = 12
+line_jitter = 0.4
+line_step = 6.5
+line_offset = 0.8
+lean = 8
+yaw_jitter = 10
+scale_range = Vector2(1.3, 1.6)
+seed = 41
+
+[node name="GateCliffsE" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("sc_cliff_face_a"), ExtResource("sc_cliff_face_b")])
+line = PackedVector2Array(69.2, -60, 68.9, -50, 68.2, -40, 67.6, -30, 67, -20)
+count = 12
+line_jitter = 0.4
+line_step = 6.5
+line_offset = 0.8
+lean = 8
+yaw_jitter = 10
+scale_range = Vector2(1.3, 1.6)
+seed = 42
+
+[node name="Joins" type="Node3D" parent="."]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Glacier" parent="Props" instance=ExtResource("pf_glacier_surface")]
+position = Vector3(0, 0, 0)
+walk_half = 300.0
+
+[node name="Cave" parent="Props" instance=ExtResource("pf_glacier_cave")]
+position = Vector3(34, 41.71, -62)
+
+[node name="Hut" parent="Props" instance=ExtResource("pf_lm_refuge_hut")]
+position = Vector3(-52, 37.2635, 34)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Camp" parent="Props" instance=ExtResource("pf_rl_camp")]
+position = Vector3(-28, 35.6338, 7)
+rotation_degrees = Vector3(0, -42, 0)
+
+[node name="Extras" parent="Props" instance=ExtResource("pf_extras")]
+
+[node name="Events" parent="Props" instance=ExtResource("pf_events")]
+
+[node name="Water" type="Node3D" parent="."]
+
+[node name="meltwater" parent="Water" instance=ExtResource("water_river")]
+points = PackedVector3Array(27, 0, 178, 24, 0, 205, 14, 0, 245, 2, 0, 290, -6, 0, 330, -30, 0, 420)
+width = 4
+depth = 0.35
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="Spawn" type="Marker3D" parent="Markers"]
+position = Vector3(-20, -1.1086, 285)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(34, 58, -66)
+
+[node name="Wp01" type="Marker3D" parent="Markers"]
+position = Vector3(-26, -0.3003, 250)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 1
+
+[node name="Wp02" type="Marker3D" parent="Markers"]
+position = Vector3(-38, 1.0171, 205)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 2
+
+[node name="WpMoraineFoot" type="Marker3D" parent="Markers"]
+position = Vector3(-44, 14.7023, 160)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 3
+
+[node name="Wp04" type="Marker3D" parent="Markers"]
+position = Vector3(-35, 27.4905, 110)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 4
+
+[node name="WpMoraine" type="Marker3D" parent="Markers"]
+position = Vector3(-35, 33.8599, 70)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 5
+
+[node name="WpHutPath" type="Marker3D" parent="Markers"]
+position = Vector3(-38, 36.7673, 36)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 6
+
+[node name="WpHut" type="Marker3D" parent="Markers"]
+position = Vector3(-45, 37.2594, 33)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 7
+
+[node name="Wp08" type="Marker3D" parent="Markers"]
+position = Vector3(-36, 36.8295, 22)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 8
+
+[node name="WpCamp" type="Marker3D" parent="Markers"]
+position = Vector3(-23, 35.542, 5)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 9
+
+[node name="WpIceIn" type="Marker3D" parent="Markers"]
+position = Vector3(-9, 32.2, -2)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 10
+
+[node name="Wp11" type="Marker3D" parent="Markers"]
+position = Vector3(4, 36, -14)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 11
+
+[node name="Wp12" type="Marker3D" parent="Markers"]
+position = Vector3(16, 39.2, -26)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 12
+
+[node name="Wp13" type="Marker3D" parent="Markers"]
+position = Vector3(26, 40.5, -36)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 13
+
+[node name="WpBridgeNear" type="Marker3D" parent="Markers"]
+position = Vector3(34, 41, -39.5)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 14
+
+[node name="WpBridgeFar" type="Marker3D" parent="Markers"]
+position = Vector3(34, 41.7, -48)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 15
+
+[node name="WpForecourt" type="Marker3D" parent="Markers"]
+position = Vector3(34, 41.9, -55)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 16
+
+[node name="WpPassage" type="Marker3D" parent="Markers"]
+position = Vector3(34, 41.9, -66)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 17
+
+[node name="WpHall" type="Marker3D" parent="Markers"]
+position = Vector3(34.1, 42.4, -74.2)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 18
+
+[node name="WpGangwayFoot" type="Marker3D" parent="Markers"]
+position = Vector3(50.3, 42.5, -78.4)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 19
+
+[node name="Wp20" type="Marker3D" parent="Markers"]
+position = Vector3(37.2, 46.3, -82.7)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 20
+
+[node name="WpLanding" type="Marker3D" parent="Markers"]
+position = Vector3(22.3, 49.9, -85.3)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 21
+
+[node name="Wp22" type="Marker3D" parent="Markers"]
+position = Vector3(30.4, 54.4, -80.2)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 22
+
+[node name="WpEntryPort" type="Marker3D" parent="Markers"]
+position = Vector3(37.3, 58.9, -72.6)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 23
+
+[node name="WpDeck" type="Marker3D" parent="Markers"]
+position = Vector3(34.8, 58.9, -69.7)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 24
+
+[node name="WpBow" type="Marker3D" parent="Markers"]
+position = Vector3(47.3, 61.4, -64.7)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 25
+
+[node name="ShotStart" type="Marker3D" parent="Markers"]
+position = Vector3(-20, 0.5114, 285)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(34, 58, -66)
+note = "the first view: the valley, the tongue, the ice step far above with the ship's lights"
+
+[node name="ShotMoraine" type="Marker3D" parent="Markers"]
+position = Vector3(-37.5, 29.09, 110)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(34, 62, -66)
+note = "on the moraine crest, the lantern poles climbing ahead"
+
+[node name="ShotHut" type="Marker3D" parent="Markers"]
+position = Vector3(-36, 37.2142, 50)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-52, 42, 30)
+note = "the refuge hut on its shoulder"
+
+[node name="ShotCamp" type="Marker3D" parent="Markers"]
+position = Vector3(-30, 37.8367, 16)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(30, 60, -64)
+note = "the diggers' camp: the ice step and the ship close"
+
+[node name="ShotIce" type="Marker3D" parent="Markers"]
+position = Vector3(4, 36, -14)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(34, 60, -64)
+note = "on the marked line: the ship over the cave mouth"
+
+[node name="ShotBridge" type="Marker3D" parent="Markers"]
+position = Vector3(34, 42.6, -34)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(34, 50, -64)
+note = "the bridge over the crevasse, the mouth beyond"
+
+[node name="ShotFace" type="Marker3D" parent="Markers"]
+position = Vector3(30, 43.6, -26)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(34, 64, -66)
+note = "the ice cliff, the ship in it, the mouth"
+
+[node name="ShotMouth" type="Marker3D" parent="Markers"]
+position = Vector3(34, 43.4, -52)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(34, 47, -70)
+note = "at the mouth"
+
+[node name="ShotPassage" type="Marker3D" parent="Markers"]
+position = Vector3(34, 43.4, -63)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(34, 50, -72)
+note = "in the passage under the hull"
+
+[node name="ShotBack" type="Marker3D" parent="Markers"]
+position = Vector3(-30, 37.8367, 16)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-10, 10, 250)
+note = "look back down the valley from the camp"

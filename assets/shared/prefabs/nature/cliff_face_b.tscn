@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/rock_face_02/rock_face_02.gltf" id="m0"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/nature/materials/rock_cliff.tres" id="cliffmat"]
+
+[sub_resource type="ConvexPolygonShape3D" id="c0"]
+
+points = PackedVector3Array(-6.13535, 7.18508, 7.19614, -6.12527, 6.97923, 7.38921, -6.11249, 7.04575, 7.40140, -6.05585, 7.81358, 7.19634, -6.00745, 2.85745, 5.40518, -5.97357, 7.88556, 7.14631, -5.47610, 2.31450, 5.00173, -5.14012, 8.14483, 7.17477, -3.59511, -0.35058, 0.19424, -0.67287, 8.29071, 5.70178, -0.51296, 8.30086, 5.73321, 1.17257, -0.67642, -0.36105, 1.87318, -0.72181, -0.21669, 2.35951, 8.27671, 6.11051, 2.42452, 8.22987, 6.05741, 3.34184, 1.86678, 3.76098, 3.37345, 5.54500, 3.98661, 3.52014, 6.01177, 5.08272, 3.69603, -0.30368, -0.12946, 3.73116, -0.24571, -0.10920, 3.76052, 0.07105, 0.06909)
+
+[node name="cliff_face_b" type="Node3D"]
+
+metadata/summary = "Grey moss cliff, front -Z, 9.90 x 7.76 x 9.02 m W x D x H (Poly Haven rock_face_02, CC0; toned to the moss boulders by materials/rock_cliff.tres); 1 convex collider(s); 29566 tris"
+
+metadata/radius = 9.599
+
+metadata/tris = 29566
+
+[node name="Model0" parent="." instance=ExtResource("m0")]
+
+position = Vector3(2.11768, -0.21220, 3.06453)
+
+rotation_degrees = Vector3(0.00000, 180.00000, 0.00000)
+
+scale = Vector3(-3.65000, 3.65000, 3.65000)
+
+[node name="rock_face_02" parent="Model0"]
+
+surface_material_override/0 = ExtResource("cliffmat")
+
+visibility_range_end = 0.0
+
+visibility_range_end_margin = 0.0
+
+visibility_range_fade_mode = 1
+
+[node name="Body0" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body0"]
+
+shape = SubResource("c0")
+
+[editable path="Model0"]

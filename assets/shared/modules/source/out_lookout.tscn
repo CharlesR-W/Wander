@@ -1,0 +1,420 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://core/kit/stairs.gd" id="stairs"]
+[ext_resource type="Script" path="res://core/kit/railing.gd" id="railing"]
+[ext_resource type="Material" path="res://assets/library/textures/Concrete048/Concrete048.tres" id="flag"]
+[ext_resource type="Material" path="res://assets/library/textures/Concrete049/Concrete049.tres" id="paving"]
+[ext_resource type="Material" path="res://assets/library/textures/old_stone_wall/old_stone_wall.tres" id="stone"]
+[ext_resource type="Material" path="res://assets/library/textures/oak_wood_planks/oak_wood_planks.tres" id="slat"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/metal_dark.tres" id="metal"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/veg_fern_clump.tscn" id="plant"]
+
+[sub_resource type="StandardMaterial3D" id="lanternGlass"]
+albedo_color = Color(1, 0.9, 0.75, 1)
+emission_enabled = true
+emission = Color(1, 0.72, 0.4, 1)
+emission_energy_multiplier = 2.5
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="scopePaint"]
+albedo_color = Color(0.13, 0.33, 0.3, 1)
+metallic = 0.5
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="boardPaint"]
+albedo_color = Color(0.08, 0.17, 0.14, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="soil"]
+albedo_color = Color(0.2, 0.14, 0.09, 1)
+roughness = 1.0
+
+[sub_resource type="BoxShape3D" id="colBench"]
+size = Vector3(1.5, 0.85, 0.55)
+
+[sub_resource type="BoxShape3D" id="colPost"]
+size = Vector3(0.26, 3.4, 0.26)
+
+[sub_resource type="BoxShape3D" id="colScope"]
+size = Vector3(0.45, 1.45, 0.5)
+
+[sub_resource type="BoxShape3D" id="colBoard"]
+size = Vector3(0.9, 1.1, 0.4)
+
+[node name="OutLookout" type="Node3D"]
+metadata/module_kind = "outdoor"
+metadata/style = "source"
+metadata/indoor = false
+metadata/bounds_min = Vector3(-3.05, -0.5, -5.05)
+metadata/bounds_max = Vector3(3.05, 4.75, 3.0)
+metadata/lights = 1
+metadata/summary = "Headland lookout: 6 x 5 m rubble-stone terrace raised 1.2 m, eight steps up between sloped cheek walls, iron railing round the edge, bench facing the view, coin-operated telescope, interpretation board, planter, one lantern post; open socket S at the foot of the steps (2 m, y 0)"
+
+[node name="FootPad" type="CSGBox3D" parent="."]
+position = Vector3(0, -0.2, 2.7)
+use_collision = true
+size = Vector3(2.2, 0.4, 0.6)
+material = ExtResource("flag")
+metadata/footstep = "concrete"
+
+[node name="Steps" type="Node3D" parent="."]
+position = Vector3(0, 0, 2.4)
+script = ExtResource("stairs")
+rise = 1.2
+run = 2.4
+width = 1.6
+step_height = 0.15
+material = ExtResource("flag")
+
+[node name="CheekE" type="CSGPolygon3D" parent="."]
+position = Vector3(1.1, 0, 2.4)
+rotation_degrees = Vector3(0, 90, 0)
+use_collision = true
+polygon = PackedVector2Array(0, -0.5, 2.4, -0.5, 2.4, 1.32, 0, 0.42)
+depth = 0.3
+material = ExtResource("stone")
+
+[node name="CheekW" type="CSGPolygon3D" parent="."]
+position = Vector3(-0.8, 0, 2.4)
+rotation_degrees = Vector3(0, 90, 0)
+use_collision = true
+polygon = PackedVector2Array(0, -0.5, 2.4, -0.5, 2.4, 1.32, 0, 0.42)
+depth = 0.3
+material = ExtResource("stone")
+
+[node name="Terrace" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.35, -2.5)
+use_collision = true
+size = Vector3(6, 1.7, 5)
+material = ExtResource("stone")
+metadata/footstep = "stone"
+
+[node name="Paving" type="CSGBox3D" parent="."]
+position = Vector3(0, 1.16, -2.525)
+use_collision = true
+size = Vector3(6.1, 0.08, 5.05)
+material = ExtResource("paving")
+metadata/footstep = "concrete"
+
+[node name="Railing" type="Node3D" parent="."]
+script = ExtResource("railing")
+points = PackedVector3Array(0.85, 1.2, -0.08, 2.92, 1.2, -0.08, 2.92, 1.2, -4.92, -2.92, 1.2, -4.92, -2.92, 1.2, -0.08, -0.85, 1.2, -0.08)
+height = 1.05
+mid_rails = 2
+post_spacing = 1.4
+toe_board = true
+material = ExtResource("metal")
+
+[node name="Bench" type="Node3D" parent="."]
+position = Vector3(-1.4, 1.2, -3.75)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Slats" type="CSGCombiner3D" parent="Bench"]
+material_override = ExtResource("slat")
+
+[node name="Seat1" type="CSGBox3D" parent="Bench/Slats"]
+position = Vector3(0, 0.4325, 0.13)
+size = Vector3(1.5, 0.035, 0.11)
+
+[node name="Seat2" type="CSGBox3D" parent="Bench/Slats"]
+position = Vector3(0, 0.4325, 0)
+size = Vector3(1.5, 0.035, 0.11)
+
+[node name="Seat3" type="CSGBox3D" parent="Bench/Slats"]
+position = Vector3(0, 0.4325, -0.13)
+size = Vector3(1.5, 0.035, 0.11)
+
+[node name="Back1" type="CSGBox3D" parent="Bench/Slats"]
+position = Vector3(0, 0.6, -0.245)
+rotation_degrees = Vector3(-10, 0, 0)
+size = Vector3(1.5, 0.1, 0.03)
+
+[node name="Back2" type="CSGBox3D" parent="Bench/Slats"]
+position = Vector3(0, 0.76, -0.272)
+rotation_degrees = Vector3(-10, 0, 0)
+size = Vector3(1.5, 0.1, 0.03)
+
+[node name="Frame" type="CSGCombiner3D" parent="Bench"]
+material_override = ExtResource("metal")
+
+[node name="LegFL" type="CSGBox3D" parent="Bench/Frame"]
+position = Vector3(-0.64, 0.2075, 0.16)
+size = Vector3(0.05, 0.415, 0.05)
+
+[node name="LegFR" type="CSGBox3D" parent="Bench/Frame"]
+position = Vector3(0.64, 0.2075, 0.16)
+size = Vector3(0.05, 0.415, 0.05)
+
+[node name="LegBL" type="CSGBox3D" parent="Bench/Frame"]
+position = Vector3(-0.64, 0.42, -0.225)
+rotation_degrees = Vector3(-8, 0, 0)
+size = Vector3(0.05, 0.84, 0.05)
+
+[node name="LegBR" type="CSGBox3D" parent="Bench/Frame"]
+position = Vector3(0.64, 0.42, -0.225)
+rotation_degrees = Vector3(-8, 0, 0)
+size = Vector3(0.05, 0.84, 0.05)
+
+[node name="BearerL" type="CSGBox3D" parent="Bench/Frame"]
+position = Vector3(-0.64, 0.395, -0.03)
+size = Vector3(0.05, 0.04, 0.44)
+
+[node name="BearerR" type="CSGBox3D" parent="Bench/Frame"]
+position = Vector3(0.64, 0.395, -0.03)
+size = Vector3(0.05, 0.04, 0.44)
+
+[node name="ArmL" type="CSGBox3D" parent="Bench/Frame"]
+position = Vector3(-0.7, 0.64, -0.02)
+size = Vector3(0.06, 0.035, 0.46)
+
+[node name="ArmR" type="CSGBox3D" parent="Bench/Frame"]
+position = Vector3(0.7, 0.64, -0.02)
+size = Vector3(0.06, 0.035, 0.46)
+
+[node name="ArmPostL" type="CSGBox3D" parent="Bench/Frame"]
+position = Vector3(-0.7, 0.54, 0.16)
+size = Vector3(0.04, 0.2, 0.04)
+
+[node name="ArmPostR" type="CSGBox3D" parent="Bench/Frame"]
+position = Vector3(0.7, 0.54, 0.16)
+size = Vector3(0.04, 0.2, 0.04)
+
+[node name="Col" type="StaticBody3D" parent="Bench"]
+position = Vector3(0, 0.425, -0.03)
+
+[node name="Shape" type="CollisionShape3D" parent="Bench/Col"]
+shape = SubResource("colBench")
+
+
+[node name="Telescope" type="Node3D" parent="."]
+position = Vector3(1.5, 1.2, -4.25)
+
+[node name="Body" type="CSGCombiner3D" parent="Telescope"]
+material_override = SubResource("scopePaint")
+
+[node name="Foot" type="CSGCylinder3D" parent="Telescope/Body"]
+position = Vector3(0, 0.03, 0)
+radius = 0.2
+height = 0.06
+sides = 12
+
+[node name="Column" type="CSGCylinder3D" parent="Telescope/Body"]
+position = Vector3(0, 0.56, 0)
+radius = 0.055
+height = 1.02
+sides = 10
+
+[node name="CoinBox" type="CSGBox3D" parent="Telescope/Body"]
+position = Vector3(0, 0.98, 0.07)
+size = Vector3(0.14, 0.2, 0.1)
+
+[node name="Yoke" type="CSGBox3D" parent="Telescope/Body"]
+position = Vector3(0, 1.12, 0)
+size = Vector3(0.3, 0.06, 0.1)
+
+[node name="Head" type="CSGBox3D" parent="Telescope/Body"]
+position = Vector3(0, 1.27, 0)
+rotation_degrees = Vector3(-6, 0, 0)
+size = Vector3(0.36, 0.22, 0.32)
+
+[node name="LensL" type="CSGCylinder3D" parent="Telescope/Body"]
+position = Vector3(-0.09, 1.25, -0.22)
+rotation_degrees = Vector3(84, 0, 0)
+radius = 0.065
+height = 0.16
+sides = 12
+
+[node name="LensR" type="CSGCylinder3D" parent="Telescope/Body"]
+position = Vector3(0.09, 1.25, -0.22)
+rotation_degrees = Vector3(84, 0, 0)
+radius = 0.065
+height = 0.16
+sides = 12
+
+[node name="Hood" type="CSGBox3D" parent="Telescope/Body"]
+position = Vector3(0, 1.3, 0.19)
+rotation_degrees = Vector3(-6, 0, 0)
+size = Vector3(0.28, 0.08, 0.08)
+
+[node name="Eyepieces" type="CSGBox3D" parent="Telescope"]
+position = Vector3(0, 1.3, 0.235)
+size = Vector3(0.22, 0.05, 0.015)
+material = ExtResource("metal")
+
+[node name="Col" type="StaticBody3D" parent="Telescope"]
+position = Vector3(0, 0.72, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Telescope/Col"]
+shape = SubResource("colScope")
+
+[node name="Plaque" type="Node3D" parent="."]
+position = Vector3(0.05, 1.2, -4.5)
+
+[node name="Legs" type="CSGCombiner3D" parent="Plaque"]
+material_override = ExtResource("metal")
+
+[node name="LegL" type="CSGBox3D" parent="Plaque/Legs"]
+position = Vector3(-0.32, 0.42, 0)
+size = Vector3(0.05, 0.84, 0.05)
+
+[node name="LegR" type="CSGBox3D" parent="Plaque/Legs"]
+position = Vector3(0.32, 0.42, 0)
+size = Vector3(0.05, 0.84, 0.05)
+
+[node name="Board" type="CSGBox3D" parent="Plaque"]
+position = Vector3(0, 0.9, 0)
+rotation_degrees = Vector3(-35, 0, 0)
+size = Vector3(0.86, 0.52, 0.04)
+material = SubResource("boardPaint")
+
+[node name="Title" type="Label3D" parent="Plaque/Board"]
+position = Vector3(0, 0.15, 0.021)
+pixel_size = 0.0014
+modulate = Color(0.92, 0.88, 0.74, 1)
+outline_size = 0
+text = "NORTH POINT"
+font_size = 72
+
+[node name="Body" type="Label3D" parent="Plaque/Board"]
+position = Vector3(0, -0.07, 0.021)
+pixel_size = 0.0011
+modulate = Color(0.85, 0.82, 0.7, 1)
+outline_size = 0
+text = "Height above the sea: 41 m
+On a clear day you can see the Stack,
+the Gannet Rocks and the far light."
+font_size = 40
+
+[node name="Col" type="StaticBody3D" parent="Plaque"]
+position = Vector3(0, 0.55, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Plaque/Col"]
+shape = SubResource("colBoard")
+
+[node name="LampPost" type="Node3D" parent="."]
+position = Vector3(-2.55, 1.2, -0.45)
+
+[node name="Iron" type="CSGCombiner3D" parent="LampPost"]
+material_override = ExtResource("metal")
+
+[node name="Base" type="CSGCylinder3D" parent="LampPost/Iron"]
+position = Vector3(0, 0.2, 0)
+radius = 0.12
+height = 0.5
+sides = 12
+
+[node name="Collar" type="CSGCylinder3D" parent="LampPost/Iron"]
+position = Vector3(0, 0.5, 0)
+radius = 0.075
+height = 0.12
+sides = 12
+
+[node name="Pole" type="CSGCylinder3D" parent="LampPost/Iron"]
+position = Vector3(0, 1.72, 0)
+radius = 0.045
+height = 2.4
+sides = 10
+
+[node name="Cup" type="CSGCylinder3D" parent="LampPost/Iron"]
+position = Vector3(0, 2.96, 0)
+radius = 0.07
+height = 0.08
+sides = 10
+
+[node name="Floor" type="CSGBox3D" parent="LampPost/Iron"]
+position = Vector3(0, 3.01, 0)
+size = Vector3(0.24, 0.03, 0.24)
+
+[node name="Bar1" type="CSGBox3D" parent="LampPost/Iron"]
+position = Vector3(0.105, 3.17, 0.105)
+size = Vector3(0.02, 0.3, 0.02)
+
+[node name="Bar2" type="CSGBox3D" parent="LampPost/Iron"]
+position = Vector3(-0.105, 3.17, 0.105)
+size = Vector3(0.02, 0.3, 0.02)
+
+[node name="Bar3" type="CSGBox3D" parent="LampPost/Iron"]
+position = Vector3(0.105, 3.17, -0.105)
+size = Vector3(0.02, 0.3, 0.02)
+
+[node name="Bar4" type="CSGBox3D" parent="LampPost/Iron"]
+position = Vector3(-0.105, 3.17, -0.105)
+size = Vector3(0.02, 0.3, 0.02)
+
+[node name="Roof" type="CSGCylinder3D" parent="LampPost/Iron"]
+position = Vector3(0, 3.4, 0)
+rotation_degrees = Vector3(0, 45, 0)
+radius = 0.22
+height = 0.16
+sides = 4
+cone = true
+
+[node name="Finial" type="CSGSphere3D" parent="LampPost/Iron"]
+position = Vector3(0, 3.5, 0)
+radius = 0.03
+radial_segments = 8
+rings = 4
+
+[node name="Glass" type="CSGBox3D" parent="LampPost"]
+position = Vector3(0, 3.17, 0)
+size = Vector3(0.19, 0.29, 0.19)
+material = SubResource("lanternGlass")
+
+[node name="Light" type="Node3D" parent="LampPost"]
+position = Vector3(0, 3.15, 0)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(1, 0.74, 0.45, 1)
+energy = 2.2
+light_range = 10.0
+shadows = false
+cord = 0.02
+
+[node name="Col" type="StaticBody3D" parent="LampPost"]
+position = Vector3(0, 1.7, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LampPost/Col"]
+shape = SubResource("colPost")
+
+
+[node name="Planter" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Box" type="CSGBox3D" parent="Planter"]
+position = Vector3(2.45, 1.42, -0.55)
+size = Vector3(0.7, 0.44, 0.7)
+material = ExtResource("flag")
+
+[node name="Soil" type="CSGBox3D" parent="Planter"]
+position = Vector3(2.45, 1.6, -0.55)
+size = Vector3(0.6, 0.1, 0.6)
+material = SubResource("soil")
+
+[node name="PlanterPlant" parent="." instance=ExtResource("plant")]
+position = Vector3(2.45, 1.64, -0.55)
+rotation_degrees = Vector3(0, 25, 0)
+scale = Vector3(0.38, 0.9, 0.38)
+
+[node name="SocketS" type="Marker3D" parent="."]
+position = Vector3(0, 0, 3)
+rotation_degrees = Vector3(0, 180, 0)
+metadata/socket_kind = "open"
+metadata/socket_width = 2.0
+metadata/socket_height = 0.0
+metadata/wall_depth = 0.0
+
+[node name="GroundLookout" type="Marker3D" parent="."]
+position = Vector3(0, -0.04, -1.0)
+metadata/ground_size = Vector3(6.4, 0, 8.2)
+
+[node name="AnchorWaypoint" type="Marker3D" parent="."]
+position = Vector3(0.6, 1.2, -2.6)
+
+[node name="AnchorViewApproach" type="Marker3D" parent="."]
+position = Vector3(1.5, 1.62, 2.9)
+metadata/aim_at = Vector3(-0.6, 1.8, -3.0)
+
+[node name="AnchorViewOut" type="Marker3D" parent="."]
+position = Vector3(-0.3, 2.82, -2.6)
+metadata/aim_at = Vector3(0.8, 2.0, -12.0)

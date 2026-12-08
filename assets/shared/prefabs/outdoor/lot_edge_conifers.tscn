@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/tree_conifer_a.tscn" id="ta"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/tree_conifer_b.tscn" id="tb"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/tree_conifer_c.tscn" id="tc"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/veg_shrub_wide.tscn" id="shrub"]
+
+
+[node name="LotEdgeConifers" type="Node3D"]
+metadata/summary = "Dark lot/road edge: 9 generated conifers 8-14 m tall in a ragged 28 m row along X (depth 6 m toward -Z) with shrubs; trunk colliders. Put 15-30 m from the player"
+
+[node name="Tree0" parent="." instance=ExtResource("ta")]
+position = Vector3(-14, 0, -3.11)
+rotation_degrees = Vector3(0, 353, 0)
+scale = Vector3(1.0725, 1.0725, 1.0725)
+
+[node name="Tree1" parent="." instance=ExtResource("tb")]
+position = Vector3(-10.08, 0, -3.7)
+rotation_degrees = Vector3(0, 14, 0)
+scale = Vector3(1.1267, 1.1267, 1.1267)
+
+[node name="Tree2" parent="." instance=ExtResource("tc")]
+position = Vector3(-6.3, 0, -3.88)
+rotation_degrees = Vector3(0, 26, 0)
+scale = Vector3(0.9247, 0.9247, 0.9247)
+
+[node name="Tree3" parent="." instance=ExtResource("ta")]
+position = Vector3(-2.44, 0, -0.57)
+rotation_degrees = Vector3(0, 126, 0)
+scale = Vector3(0.9907, 0.9907, 0.9907)
+
+[node name="Tree4" parent="." instance=ExtResource("tb")]
+position = Vector3(0.69, 0, -0.51)
+rotation_degrees = Vector3(0, 110, 0)
+scale = Vector3(0.9248, 0.9248, 0.9248)
+
+[node name="Tree5" parent="." instance=ExtResource("ta")]
+position = Vector3(3.86, 0, -0.91)
+rotation_degrees = Vector3(0, 199, 0)
+scale = Vector3(1.1102, 1.1102, 1.1102)
+
+[node name="Tree6" parent="." instance=ExtResource("tb")]
+position = Vector3(6.69, 0, -3.99)
+rotation_degrees = Vector3(0, 316, 0)
+scale = Vector3(0.8916, 0.8916, 0.8916)
+
+[node name="Tree7" parent="." instance=ExtResource("tc")]
+position = Vector3(9.91, 0, -0.66)
+rotation_degrees = Vector3(0, 2, 0)
+scale = Vector3(1.1417, 1.1417, 1.1417)
+
+[node name="Tree8" parent="." instance=ExtResource("ta")]
+position = Vector3(12.8, 0, -1.08)
+rotation_degrees = Vector3(0, 85, 0)
+scale = Vector3(1.1447, 1.1447, 1.1447)
+
+[node name="Shrub0" parent="." instance=ExtResource("shrub")]
+position = Vector3(-11.08, 0, 1.81)
+rotation_degrees = Vector3(0, 347, 0)
+
+[node name="Shrub1" parent="." instance=ExtResource("shrub")]
+position = Vector3(-5.75, 0, 1.27)
+rotation_degrees = Vector3(0, 353, 0)
+
+[node name="Shrub2" parent="." instance=ExtResource("shrub")]
+position = Vector3(-0.61, 0, 2.45)
+rotation_degrees = Vector3(0, 196, 0)
+
+[node name="Shrub3" parent="." instance=ExtResource("shrub")]
+position = Vector3(5.6, 0, 1.54)
+rotation_degrees = Vector3(0, 84, 0)
+
+[node name="Shrub4" parent="." instance=ExtResource("shrub")]
+position = Vector3(12.87, 0, 1.4)
+rotation_degrees = Vector3(0, 169, 0)

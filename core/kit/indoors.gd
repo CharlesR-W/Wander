@@ -114,10 +114,15 @@ func storm_cast_amount() -> float:
 
 
 ## True when the sky can't be seen from in here: sky_visible = false and no portal on screen.
+## Also not concealed while any node of the global group "sky_portals" (VisibleOnScreenNotifier3D,
+## e.g. the scaffold's SkyPortal on every indoor/outdoor join) is on screen: from a room you can see
+## out of, the outdoors stays drawn. Places without such nodes behave as before.
 func concealed() -> bool:
 	if sky_visible: return false
 	for n in _notifiers:
 		if is_instance_valid(n) and n.is_on_screen(): return false
+	for n in get_tree().get_nodes_in_group("sky_portals"):
+		if n is VisibleOnScreenNotifier3D and n.is_on_screen(): return false
 	return true
 
 

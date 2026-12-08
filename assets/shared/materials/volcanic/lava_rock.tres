@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/Rock012/Rock012_2K-JPG_Color.jpg" id="albedo"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Rock012/Rock012_2K-JPG_NormalGL.jpg" id="normal"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Rock012/Rock012_2K-JPG_Roughness.jpg" id="roughness"]
+
+[resource]
+resource_name = "lava rock (volcanic kit): Rock012 world-triplanar, darkened to fresh basalt; the volcanic boulders' skin"
+texture_filter = 5
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_triplanar_sharpness = 4.0
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+albedo_color = Color(0.5, 0.48, 0.47, 1)
+albedo_texture = ExtResource("albedo")
+normal_enabled = true
+normal_scale = 1.3
+normal_texture = ExtResource("normal")
+roughness_texture = ExtResource("roughness")
+roughness_texture_channel = 0

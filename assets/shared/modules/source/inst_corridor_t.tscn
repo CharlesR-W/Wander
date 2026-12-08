@@ -1,0 +1,436 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://core/kit/indoors.gd" id="indoors"]
+[ext_resource type="Script" path="res://core/kit/ambient_zone.gd" id="zone"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/inst_wall_cream.tres" id="wall"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/inst_terrazzo.tres" id="floor"]
+[ext_resource type="Material" path="res://assets/library/textures/OfficeCeiling001/OfficeCeiling001.tres" id="ceil"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/trim_dark.tres" id="trim"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/inst_dado_green.tres" id="dado"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/trim_paint.tres" id="rail"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/metal_dark.tres" id="metal"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/inst_vent.tres" id="vent"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/inst_notice.tres" id="notice"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/inst_sign_red.tres" id="signred"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/inst_sign_white.tres" id="signwhite"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/inst_black.tres" id="black"]
+[ext_resource type="Material" path="res://assets/shared/materials/cabinet.tres" id="cabinet"]
+[ext_resource type="Material" path="res://assets/shared/materials/crt.tres" id="plate"]
+[ext_resource type="Texture2D" path="res://assets/shared/modules/source/materials/inst_troffer.png" id="troffer"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/fluoro_hum.ogg" id="hum"]
+[ext_resource type="PackedScene" path="res://assets/library/models/korean_fire_extinguisher_01/korean_fire_extinguisher_01.gltf" id="exting"]
+[ext_resource type="PackedScene" path="res://assets/library/models/cardboard_box_01/cardboard_box_01.gltf" id="box"]
+
+[sub_resource type="BoxShape3D" id="zoneCell"]
+size = Vector3(1.9, 2.7, 1.9)
+
+[sub_resource type="BoxShape3D" id="zoneArmS"]
+size = Vector3(1.9, 2.7, 2.4)
+
+[sub_resource type="BoxShape3D" id="zoneArmEW"]
+size = Vector3(2.4, 2.7, 1.9)
+
+[sub_resource type="BoxShape3D" id="colBox"]
+size = Vector3(0.55, 0.7, 0.6)
+
+[sub_resource type="QuadMesh" id="noticeQuad"]
+size = Vector2(1.0, 0.667)
+
+[node name="InstCorridorT" type="Node3D"]
+metadata/module_kind = "corridor"
+metadata/style = "institutional"
+metadata/indoor = true
+metadata/bounds_min = Vector3(-3.65, -0.15, -1.1)
+metadata/bounds_max = Vector3(3.65, 2.85, 3.65)
+metadata/lights = 2
+metadata/frame_ms = 28.0
+metadata/summary = "1.9 m wide T junction, 2.7 m ceiling: a through corridor W-E (door sockets W and E) with a side arm S (socket S); terrazzo, green dado, direction sign, hose reel, two panels (junction, flickering S arm), the W and E arm ends left dark"
+
+[node name="Cell" type="Node3D" parent="."]
+script = ExtResource("room")
+size = Vector3(1.9, 2.7, 1.9)
+thickness = 0.15
+openings = [{"wall": "s", "at": 0.0, "w": 1.9, "h": 2.7, "frame": false}, {"wall": "e", "at": 0.0, "w": 1.9, "h": 2.7, "frame": false}, {"wall": "w", "at": 0.0, "w": 1.9, "h": 2.7, "frame": false}]
+floor_material = ExtResource("floor")
+wall_material = ExtResource("wall")
+ceiling_material = ExtResource("ceil")
+trim_material = ExtResource("trim")
+footstep = "tile"
+
+[node name="ArmS" type="Node3D" parent="."]
+position = Vector3(0, 0, 2.3)
+script = ExtResource("room")
+size = Vector3(1.9, 2.7, 2.4)
+thickness = 0.15
+skip_walls = "n"
+openings = [{"wall": "s", "at": 0.0, "w": 1.0, "h": 2.1, "frame": false}]
+floor_material = ExtResource("floor")
+wall_material = ExtResource("wall")
+ceiling_material = ExtResource("ceil")
+trim_material = ExtResource("trim")
+footstep = "tile"
+
+[node name="ArmE" type="Node3D" parent="."]
+position = Vector3(2.3, 0, 0)
+script = ExtResource("room")
+size = Vector3(2.4, 2.7, 1.9)
+thickness = 0.15
+skip_walls = "w"
+openings = [{"wall": "e", "at": 0.0, "w": 1.0, "h": 2.1, "frame": false}]
+floor_material = ExtResource("floor")
+wall_material = ExtResource("wall")
+ceiling_material = ExtResource("ceil")
+trim_material = ExtResource("trim")
+footstep = "tile"
+
+[node name="ArmW" type="Node3D" parent="."]
+position = Vector3(-2.3, 0, 0)
+script = ExtResource("room")
+size = Vector3(2.4, 2.7, 1.9)
+thickness = 0.15
+skip_walls = "e"
+openings = [{"wall": "w", "at": 0.0, "w": 1.0, "h": 2.1, "frame": false}]
+floor_material = ExtResource("floor")
+wall_material = ExtResource("wall")
+ceiling_material = ExtResource("ceil")
+trim_material = ExtResource("trim")
+footstep = "tile"
+
+[node name="SocketS" type="Marker3D" parent="."]
+position = Vector3(0, 0, 3.65)
+rotation_degrees = Vector3(0, 180, 0)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.15
+
+[node name="SocketE" type="Marker3D" parent="."]
+position = Vector3(3.65, 0, 0)
+rotation_degrees = Vector3(0, -90, 0)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.15
+
+[node name="SocketW" type="Marker3D" parent="."]
+position = Vector3(-3.65, 0, 0)
+rotation_degrees = Vector3(0, 90, 0)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.15
+
+[node name="AnchorWaypoint" type="Marker3D" parent="."]
+position = Vector3(0, 0, 0.2)
+
+[node name="AnchorViewJunction" type="Marker3D" parent="."]
+position = Vector3(0.0, 1.62, 3.2)
+metadata/aim_at = Vector3(0.4, 1.4, -0.9)
+
+[node name="AnchorViewWest" type="Marker3D" parent="."]
+position = Vector3(3.0, 1.62, 0.3)
+metadata/aim_at = Vector3(-3.5, 1.3, -0.2)
+
+[node name="IndoorsCell" type="Node3D" parent="."]
+script = ExtResource("indoors")
+size = Vector3(1.9, 2.7, 1.9)
+sky_visible = false
+daylight = 0.0
+
+[node name="IndoorsS" type="Node3D" parent="."]
+position = Vector3(0, 0, 2.3)
+script = ExtResource("indoors")
+size = Vector3(1.9, 2.7, 2.4)
+sky_visible = false
+daylight = 0.0
+
+[node name="IndoorsE" type="Node3D" parent="."]
+position = Vector3(2.3, 0, 0)
+script = ExtResource("indoors")
+size = Vector3(2.4, 2.7, 1.9)
+sky_visible = false
+daylight = 0.0
+
+[node name="IndoorsW" type="Node3D" parent="."]
+position = Vector3(-2.3, 0, 0)
+script = ExtResource("indoors")
+size = Vector3(2.4, 2.7, 1.9)
+sky_visible = false
+daylight = 0.0
+
+[node name="Hum" type="Area3D" parent="."]
+position = Vector3(0, 1.35, 0)
+script = ExtResource("zone")
+stream = ExtResource("hum")
+volume_db = -22.0
+
+[node name="ShapeCell" type="CollisionShape3D" parent="Hum"]
+shape = SubResource("zoneCell")
+
+[node name="ShapeS" type="CollisionShape3D" parent="Hum"]
+position = Vector3(0, 0, 2.3)
+shape = SubResource("zoneArmS")
+
+[node name="ShapeE" type="CollisionShape3D" parent="Hum"]
+position = Vector3(2.3, 0, 0)
+shape = SubResource("zoneArmEW")
+
+[node name="ShapeW" type="CollisionShape3D" parent="Hum"]
+position = Vector3(-2.3, 0, 0)
+shape = SubResource("zoneArmEW")
+
+[node name="PanelCell" type="Node3D" parent="."]
+position = Vector3(0, 2.7, 0)
+script = ExtResource("fixture")
+color = Color(0.96, 1, 0.97, 1)
+energy = 1.05
+light_range = 6.0
+source_glow = 0.9
+source_texture = ExtResource("troffer")
+ceiling_fill = false
+
+[node name="PanelS" type="Node3D" parent="."]
+position = Vector3(0, 2.7, 2.4)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("fixture")
+color = Color(0.96, 1, 0.97, 1)
+energy = 0.8
+light_range = 5.0
+source_glow = 0.9
+source_texture = ExtResource("troffer")
+shadows = false
+flicker = 0.35
+ceiling_fill = false
+
+[node name="DadoN" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.55, -0.945)
+size = Vector3(7.0, 0.9, 0.01)
+material = ExtResource("dado")
+
+[node name="RailN" type="CSGBox3D" parent="."]
+position = Vector3(0, 1.0225, -0.935)
+size = Vector3(7.0, 0.045, 0.03)
+material = ExtResource("rail")
+
+[node name="DadoEs" type="CSGBox3D" parent="."]
+position = Vector3(2.225, 0.55, 0.945)
+size = Vector3(2.55, 0.9, 0.01)
+material = ExtResource("dado")
+
+[node name="RailEs" type="CSGBox3D" parent="."]
+position = Vector3(2.225, 1.0225, 0.935)
+size = Vector3(2.55, 0.045, 0.03)
+material = ExtResource("rail")
+
+[node name="DadoWs" type="CSGBox3D" parent="."]
+position = Vector3(-2.225, 0.55, 0.945)
+size = Vector3(2.55, 0.9, 0.01)
+material = ExtResource("dado")
+
+[node name="RailWs" type="CSGBox3D" parent="."]
+position = Vector3(-2.225, 1.0225, 0.935)
+size = Vector3(2.55, 0.045, 0.03)
+material = ExtResource("rail")
+
+[node name="DadoSe" type="CSGBox3D" parent="."]
+position = Vector3(0.945, 0.55, 2.225)
+size = Vector3(0.01, 0.9, 2.55)
+material = ExtResource("dado")
+
+[node name="RailSe" type="CSGBox3D" parent="."]
+position = Vector3(0.935, 1.0225, 2.225)
+size = Vector3(0.03, 0.045, 2.55)
+material = ExtResource("rail")
+
+[node name="DadoSw" type="CSGBox3D" parent="."]
+position = Vector3(-0.945, 0.55, 2.225)
+size = Vector3(0.01, 0.9, 2.55)
+material = ExtResource("dado")
+
+[node name="RailSw" type="CSGBox3D" parent="."]
+position = Vector3(-0.935, 1.0225, 2.225)
+size = Vector3(0.03, 0.045, 2.55)
+material = ExtResource("rail")
+
+[node name="DadoEndS1" type="CSGBox3D" parent="."]
+position = Vector3(-0.76, 0.55, 3.495)
+size = Vector3(0.38, 0.9, 0.01)
+material = ExtResource("dado")
+
+[node name="DadoEndS2" type="CSGBox3D" parent="."]
+position = Vector3(0.76, 0.55, 3.495)
+size = Vector3(0.38, 0.9, 0.01)
+material = ExtResource("dado")
+
+[node name="RailEndS1" type="CSGBox3D" parent="."]
+position = Vector3(-0.76, 1.0225, 3.485)
+size = Vector3(0.38, 0.045, 0.03)
+material = ExtResource("rail")
+
+[node name="RailEndS2" type="CSGBox3D" parent="."]
+position = Vector3(0.76, 1.0225, 3.485)
+size = Vector3(0.38, 0.045, 0.03)
+material = ExtResource("rail")
+
+[node name="DadoEndE1" type="CSGBox3D" parent="."]
+position = Vector3(3.495, 0.55, -0.76)
+size = Vector3(0.01, 0.9, 0.38)
+material = ExtResource("dado")
+
+[node name="DadoEndE2" type="CSGBox3D" parent="."]
+position = Vector3(3.495, 0.55, 0.76)
+size = Vector3(0.01, 0.9, 0.38)
+material = ExtResource("dado")
+
+[node name="RailEndE1" type="CSGBox3D" parent="."]
+position = Vector3(3.485, 1.0225, -0.76)
+size = Vector3(0.03, 0.045, 0.38)
+material = ExtResource("rail")
+
+[node name="RailEndE2" type="CSGBox3D" parent="."]
+position = Vector3(3.485, 1.0225, 0.76)
+size = Vector3(0.03, 0.045, 0.38)
+material = ExtResource("rail")
+
+[node name="DadoEndW1" type="CSGBox3D" parent="."]
+position = Vector3(-3.495, 0.55, -0.76)
+size = Vector3(0.01, 0.9, 0.38)
+material = ExtResource("dado")
+
+[node name="DadoEndW2" type="CSGBox3D" parent="."]
+position = Vector3(-3.495, 0.55, 0.76)
+size = Vector3(0.01, 0.9, 0.38)
+material = ExtResource("dado")
+
+[node name="RailEndW1" type="CSGBox3D" parent="."]
+position = Vector3(-3.485, 1.0225, -0.76)
+size = Vector3(0.03, 0.045, 0.38)
+material = ExtResource("rail")
+
+[node name="RailEndW2" type="CSGBox3D" parent="."]
+position = Vector3(-3.485, 1.0225, 0.76)
+size = Vector3(0.03, 0.045, 0.38)
+material = ExtResource("rail")
+
+[node name="CableTray" type="CSGBox3D" parent="."]
+position = Vector3(0, 2.52, -0.84)
+size = Vector3(6.9, 0.04, 0.2)
+material = ExtResource("metal")
+
+[node name="Conduit" type="CSGCylinder3D" parent="."]
+position = Vector3(0, 2.58, -0.9)
+rotation_degrees = Vector3(0, 0, 90)
+radius = 0.016
+height = 6.9
+material = ExtResource("metal")
+
+[node name="VentE" type="CSGBox3D" parent="."]
+position = Vector3(2.9, 2.694, 0.1)
+size = Vector3(0.58, 0.012, 0.58)
+material = ExtResource("vent")
+
+[node name="VentS" type="CSGBox3D" parent="."]
+position = Vector3(0.1, 2.694, 3.0)
+size = Vector3(0.58, 0.012, 0.58)
+material = ExtResource("vent")
+
+[node name="DirPlate" type="CSGBox3D" parent="."]
+position = Vector3(0, 2.0, -0.938)
+size = Vector3(1.5, 0.24, 0.012)
+material = ExtResource("signwhite")
+
+[node name="DirText" type="Label3D" parent="DirPlate"]
+position = Vector3(0, 0, 0.0075)
+pixel_size = 0.0021
+modulate = Color(0.05, 0.12, 0.1, 1)
+outline_size = 0
+text = "< ROOMS 1-6        STAIRS >"
+font_size = 54
+
+[node name="NoticeBack" type="CSGBox3D" parent="."]
+position = Vector3(-2.3, 1.55, -0.94)
+size = Vector3(1.08, 0.75, 0.014)
+material = ExtResource("cabinet")
+
+[node name="NoticeBoard" type="MeshInstance3D" parent="."]
+position = Vector3(-2.3, 1.55, -0.931)
+mesh = SubResource("noticeQuad")
+surface_material_override/0 = ExtResource("notice")
+
+[node name="HoseReel" type="CSGCylinder3D" parent="."]
+position = Vector3(2.55, 1.3, -0.86)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.23
+height = 0.13
+sides = 24
+material = ExtResource("signred")
+
+[node name="HoseHub" type="CSGCylinder3D" parent="HoseReel"]
+radius = 0.07
+height = 0.17
+material = ExtResource("black")
+
+[node name="HoseSign" type="CSGBox3D" parent="."]
+position = Vector3(2.55, 1.85, -0.94)
+size = Vector3(0.3, 0.3, 0.012)
+material = ExtResource("signred")
+
+[node name="HoseText" type="Label3D" parent="HoseSign"]
+position = Vector3(0, 0, 0.0075)
+pixel_size = 0.0022
+modulate = Color(1, 0.96, 0.9, 1)
+outline_size = 0
+text = "HOSE
+REEL"
+font_size = 52
+
+[node name="FireSign" type="CSGBox3D" parent="."]
+position = Vector3(0.943, 1.5, 2.1)
+size = Vector3(0.012, 0.3, 0.3)
+material = ExtResource("signred")
+
+[node name="FireText" type="Label3D" parent="."]
+position = Vector3(0.935, 1.5, 2.1)
+rotation_degrees = Vector3(0, -90, 0)
+pixel_size = 0.0022
+modulate = Color(1, 0.96, 0.9, 1)
+outline_size = 0
+text = "FIRE
+EXT."
+font_size = 56
+
+[node name="Extinguisher" parent="." instance=ExtResource("exting")]
+position = Vector3(0.81, 0, 2.1)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="ExitSign" type="CSGBox3D" parent="."]
+position = Vector3(-3.47, 2.36, 0)
+size = Vector3(0.06, 0.17, 0.36)
+material = ExtResource("black")
+
+[node name="ExitText" type="Label3D" parent="ExitSign"]
+position = Vector3(0.032, 0, 0)
+rotation_degrees = Vector3(0, 90, 0)
+pixel_size = 0.0022
+modulate = Color(0.3, 1, 0.5, 1)
+outline_modulate = Color(0, 0.2, 0.05, 1)
+text = "EXIT"
+font_size = 56
+outline_size = 4
+
+[node name="SwitchS" type="CSGBox3D" parent="."]
+position = Vector3(0.78, 1.2, 3.494)
+size = Vector3(0.075, 0.115, 0.012)
+material = ExtResource("plate")
+
+[node name="BoxA" parent="." instance=ExtResource("box")]
+position = Vector3(-0.62, 0, 2.95)
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="BoxBody" type="StaticBody3D" parent="BoxA"]
+
+[node name="Shape" type="CollisionShape3D" parent="BoxA/BoxBody"]
+position = Vector3(0, 0.35, 0)
+shape = SubResource("colBox")

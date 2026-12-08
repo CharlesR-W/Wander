@@ -1,0 +1,947 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
+[ext_resource type="Script" path="res://core/kit/stairs.gd" id="stairs"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://core/kit/indoors.gd" id="indoors"]
+[ext_resource type="Script" path="res://core/kit/ambient_zone.gd" id="zone"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_wall.tres" id="wall"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_flag.tres" id="floor"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_oak.tres" id="oak"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_wall_dark.tres" id="trim"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_ashlar.tres" id="ash"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_ashlar_dark.tres" id="ashd"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_iron.tres" id="iron"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_brass.tres" id="brass"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_wax.tres" id="wax"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_flame.tres" id="flame"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_cloth_red.tres" id="red"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_cloth_linen.tres" id="linen"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_lead.tres" id="lead"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_glass_blue.tres" id="gblue"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_glass_red.tres" id="gred"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_glass_amber.tres" id="gamber"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_glass_green.tres" id="ggreen"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_glass_dim.tres" id="gdim"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_wind_muffled.ogg" id="tone"]
+[ext_resource type="Script" path="res://core/kit/daylight_window.gd" id="daylight"]
+
+[sub_resource type="BoxShape3D" id="zoneShape"]
+size = Vector3(5.2, 5.4, 9.0)
+
+[sub_resource type="CylinderMesh" id="candle"]
+top_radius = 0.016
+bottom_radius = 0.018
+height = 0.2
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="candleBig"]
+top_radius = 0.026
+bottom_radius = 0.03
+height = 0.38
+radial_segments = 8
+rings = 1
+
+[sub_resource type="SphereMesh" id="flameMesh"]
+radius = 0.011
+height = 0.05
+radial_segments = 6
+rings = 3
+
+[sub_resource type="SphereMesh" id="lampGlass"]
+radius = 0.09
+height = 0.18
+radial_segments = 12
+rings = 6
+
+[node name="StoneChapel" type="Node3D"]
+metadata/module_kind = "room"
+metadata/style = "source"
+metadata/indoor = true
+metadata/bounds_min = Vector3(-2.75, -0.15, -4.65)
+metadata/bounds_max = Vector3(2.75, 5.55, 4.65)
+metadata/lights = 3
+metadata/frame_ms = 30.9
+metadata/casing_material = "res://assets/shared/modules/source/materials/stone_ashlar_dark.tres"
+metadata/leaf_material = "res://assets/shared/modules/source/materials/stone_door_planks.tres"
+metadata/knob_material = "res://assets/shared/modules/source/materials/stone_iron.tres"
+metadata/plug_material = "res://assets/shared/modules/source/materials/stone_wall.tres"
+metadata/summary = "5.2 x 9 m chapel nave, 5.4 m to the tie-beam ceiling: 8 oak pews in two banks, raised chancel with altar, dossal and candle stands; one tall lancet in the E wall throws a violet-blue pool across the pews (window light is outside the E wall, no sockets there); sockets S (main door, centred) and W (side door at z +3.4, near the entrance end)"
+
+[node name="DaylightW" type="Node3D" parent="."]
+position = Vector3(-2.7, 2.65, -1.3)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("daylight")
+size = Vector2(0.9, 3.7)
+panes = Array[NodePath]([NodePath("LancetGlassW")])
+day_pane = null
+sun_tint = Color(0.8, 0.75, 1, 1)
+
+[node name="DaylightE" type="Node3D" parent="."]
+position = Vector3(2.7, 2.65, -1.3)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("daylight")
+size = Vector2(0.9, 3.7)
+night_only = Array[NodePath]([NodePath("WindowLight")])
+panes = Array[NodePath]([NodePath("LancetGlassE")])
+day_pane = null
+sun_tint = Color(0.8, 0.75, 1, 1)
+
+[node name="Room" type="Node3D" parent="."]
+script = ExtResource("room")
+size = Vector3(5.2, 5.4, 9)
+thickness = 0.15
+openings = [{"wall": "s", "at": 0.0, "w": 1.0, "h": 2.1, "frame": false}, {"wall": "w", "at": 3.4, "w": 1.0, "h": 2.1, "frame": false}, {"wall": "e", "at": -1.3, "w": 0.9, "h": 3.7, "sill": 0.8, "frame": false}, {"wall": "w", "at": -1.3, "w": 0.9, "h": 3.7, "sill": 0.8, "frame": false}]
+floor_material = ExtResource("floor")
+wall_material = ExtResource("wall")
+ceiling_material = ExtResource("oak")
+trim_material = ExtResource("trim")
+baseboard_height = 0.16
+footstep = "stone"
+
+[node name="SocketS" type="Marker3D" parent="."]
+position = Vector3(0, 0, 4.65)
+rotation_degrees = Vector3(0, 180, 0)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.15
+
+[node name="SocketW" type="Marker3D" parent="."]
+position = Vector3(-2.75, 0, 3.4)
+rotation_degrees = Vector3(0, 90, 0)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.15
+
+[node name="AnchorWaypoint" type="Marker3D" parent="."]
+position = Vector3(0, 0, 1.0)
+
+[node name="AnchorWaypoint2" type="Marker3D" parent="."]
+position = Vector3(0, 0.2, -2.9)
+
+[node name="AnchorViewNave" type="Marker3D" parent="."]
+position = Vector3(0, 1.62, 4.1)
+metadata/aim_at = Vector3(0, 1.6, -4.4)
+
+[node name="AnchorViewWindow" type="Marker3D" parent="."]
+position = Vector3(-1.9, 1.62, 3.0)
+metadata/aim_at = Vector3(2.6, 3.0, -1.3)
+
+[node name="Indoors" type="Node3D" parent="."]
+script = ExtResource("indoors")
+size = Vector3(5.2, 5.4, 9)
+sky_visible = false
+daylight = 0.0
+
+[node name="RoomTone" type="Area3D" parent="."]
+position = Vector3(0, 2.7, 0)
+script = ExtResource("zone")
+stream = ExtResource("tone")
+volume_db = -20.0
+
+[node name="Shape" type="CollisionShape3D" parent="RoomTone"]
+shape = SubResource("zoneShape")
+
+[node name="WindowLight" type="Node3D" parent="."]
+position = Vector3(4.0, 3.2, -1.3)
+rotation_degrees = Vector3(-24, 90, 0)
+script = ExtResource("fixture")
+kind = "window"
+color = Color(0.58, 0.52, 1, 1)
+energy = 2.4
+light_range = 11.0
+
+[node name="AltarLight" type="Node3D" parent="."]
+position = Vector3(0, 1.75, -3.55)
+script = ExtResource("fixture")
+kind = "bulb"
+cord = 0.01
+color = Color(1, 0.68, 0.38, 1)
+energy = 1.3
+light_range = 7.0
+source_glow = 0.15
+flicker = 0.12
+shadows = false
+
+[node name="PorchLantern" type="Node3D" parent="."]
+position = Vector3(-1.2, 2.3, 4.0)
+script = ExtResource("fixture")
+kind = "bulb"
+cord = 0.5
+color = Color(1, 0.74, 0.45, 1)
+energy = 0.7
+light_range = 5.0
+source_glow = 0.5
+shadows = false
+
+[node name="PorchLanternHook" type="CSGBox3D" parent="."]
+position = Vector3(-1.2, 2.88, 4.0)
+size = Vector3(0.05, 0.04, 0.05)
+material = ExtResource("iron")
+
+; ---------- lancet window, E wall (lit) and W wall (dim) ----------
+
+[node name="LancetGlassE" type="CSGPolygon3D" parent="."]
+position = Vector3(2.7, 0, -1.3)
+rotation_degrees = Vector3(0, 90, 0)
+cast_shadow = 0
+polygon = PackedVector2Array(-0.45, 0.8, 0.45, 0.8, 0.45, 3.5, 0.4193, 3.7329, 0.3294, 3.95, 0.1864, 4.1364, 0, 4.2794, -0.1864, 4.1364, -0.3294, 3.95, -0.4193, 3.7329, -0.45, 3.5)
+depth = 0.03
+material = ExtResource("gblue")
+
+[node name="SpandrelER" type="CSGPolygon3D" parent="."]
+position = Vector3(2.76, 0, -1.3)
+rotation_degrees = Vector3(0, 90, 0)
+polygon = PackedVector2Array(0.45, 3.5, 0.45, 4.5, 0, 4.5, 0, 4.2794, 0.1864, 4.1364, 0.3294, 3.95, 0.4193, 3.7329)
+depth = 0.17
+material = ExtResource("ash")
+
+[node name="SpandrelEL" type="CSGPolygon3D" parent="."]
+position = Vector3(2.76, 0, -1.3)
+rotation_degrees = Vector3(0, 90, 0)
+polygon = PackedVector2Array(-0.45, 3.5, -0.4193, 3.7329, -0.3294, 3.95, -0.1864, 4.1364, 0, 4.2794, 0, 4.5, -0.45, 4.5)
+depth = 0.17
+material = ExtResource("ash")
+
+[node name="SurroundER" type="CSGPolygon3D" parent="."]
+position = Vector3(2.6, 0, -1.3)
+rotation_degrees = Vector3(0, 90, 0)
+polygon = PackedVector2Array(0.45, 0.8, 0.6, 0.8, 0.6, 3.5, 0.559, 3.8106, 0.4392, 4.1, 0.2485, 4.3485, 0, 4.5392, 0, 4.2794, 0.1864, 4.1364, 0.3294, 3.95, 0.4193, 3.7329, 0.45, 3.5)
+depth = 0.06
+material = ExtResource("ash")
+
+[node name="SurroundEL" type="CSGPolygon3D" parent="."]
+position = Vector3(2.6, 0, -1.3)
+rotation_degrees = Vector3(0, 90, 0)
+polygon = PackedVector2Array(-0.45, 0.8, -0.45, 3.5, -0.4193, 3.7329, -0.3294, 3.95, -0.1864, 4.1364, 0, 4.2794, 0, 4.5392, -0.2485, 4.3485, -0.4392, 4.1, -0.559, 3.8106, -0.6, 3.5, -0.6, 0.8)
+depth = 0.06
+material = ExtResource("ash")
+
+[node name="SillE" type="CSGBox3D" parent="."]
+position = Vector3(2.5, 0.78, -1.3)
+size = Vector3(0.24, 0.07, 1.4)
+material = ExtResource("ash")
+
+[node name="LeadVertE" type="CSGBox3D" parent="."]
+position = Vector3(2.68, 2.5, -1.3)
+size = Vector3(0.035, 3.4, 0.03)
+cast_shadow = 0
+material = ExtResource("lead")
+
+[node name="LeadH1E" type="CSGBox3D" parent="."]
+position = Vector3(2.68, 1.4, -1.3)
+size = Vector3(0.035, 0.03, 0.9)
+cast_shadow = 0
+material = ExtResource("lead")
+
+[node name="LeadH2E" type="CSGBox3D" parent="."]
+position = Vector3(2.68, 2.3, -1.3)
+size = Vector3(0.035, 0.03, 0.9)
+cast_shadow = 0
+material = ExtResource("lead")
+
+[node name="LeadH3E" type="CSGBox3D" parent="."]
+position = Vector3(2.68, 3.2, -1.3)
+size = Vector3(0.035, 0.03, 0.9)
+cast_shadow = 0
+material = ExtResource("lead")
+
+[node name="LozengeE1" type="CSGBox3D" parent="."]
+position = Vector3(2.685, 1.85, -1.3)
+rotation_degrees = Vector3(45, 0, 0)
+size = Vector3(0.02, 0.4, 0.4)
+cast_shadow = 0
+material = ExtResource("gred")
+
+[node name="LozengeE2" type="CSGBox3D" parent="."]
+position = Vector3(2.685, 2.75, -1.3)
+rotation_degrees = Vector3(45, 0, 0)
+size = Vector3(0.02, 0.4, 0.4)
+cast_shadow = 0
+material = ExtResource("gamber")
+
+[node name="LozengeE3" type="CSGBox3D" parent="."]
+position = Vector3(2.685, 3.65, -1.3)
+rotation_degrees = Vector3(45, 0, 0)
+size = Vector3(0.02, 0.36, 0.36)
+cast_shadow = 0
+material = ExtResource("gred")
+
+[node name="LozengeE4" type="CSGBox3D" parent="."]
+position = Vector3(2.685, 1.05, -1.3)
+size = Vector3(0.02, 0.3, 0.7)
+cast_shadow = 0
+material = ExtResource("ggreen")
+
+[node name="LancetGlassW" type="CSGPolygon3D" parent="."]
+position = Vector3(-2.7, 0, -1.3)
+rotation_degrees = Vector3(0, -90, 0)
+cast_shadow = 0
+polygon = PackedVector2Array(-0.45, 0.8, 0.45, 0.8, 0.45, 3.5, 0.4193, 3.7329, 0.3294, 3.95, 0.1864, 4.1364, 0, 4.2794, -0.1864, 4.1364, -0.3294, 3.95, -0.4193, 3.7329, -0.45, 3.5)
+depth = 0.03
+material = ExtResource("gdim")
+
+[node name="SpandrelWR" type="CSGPolygon3D" parent="."]
+position = Vector3(-2.76, 0, -1.3)
+rotation_degrees = Vector3(0, -90, 0)
+polygon = PackedVector2Array(0.45, 3.5, 0.45, 4.5, 0, 4.5, 0, 4.2794, 0.1864, 4.1364, 0.3294, 3.95, 0.4193, 3.7329)
+depth = 0.17
+material = ExtResource("ash")
+
+[node name="SpandrelWL" type="CSGPolygon3D" parent="."]
+position = Vector3(-2.76, 0, -1.3)
+rotation_degrees = Vector3(0, -90, 0)
+polygon = PackedVector2Array(-0.45, 3.5, -0.4193, 3.7329, -0.3294, 3.95, -0.1864, 4.1364, 0, 4.2794, 0, 4.5, -0.45, 4.5)
+depth = 0.17
+material = ExtResource("ash")
+
+[node name="SurroundWR" type="CSGPolygon3D" parent="."]
+position = Vector3(-2.6, 0, -1.3)
+rotation_degrees = Vector3(0, -90, 0)
+polygon = PackedVector2Array(0.45, 0.8, 0.6, 0.8, 0.6, 3.5, 0.559, 3.8106, 0.4392, 4.1, 0.2485, 4.3485, 0, 4.5392, 0, 4.2794, 0.1864, 4.1364, 0.3294, 3.95, 0.4193, 3.7329, 0.45, 3.5)
+depth = 0.06
+material = ExtResource("ash")
+
+[node name="SurroundWL" type="CSGPolygon3D" parent="."]
+position = Vector3(-2.6, 0, -1.3)
+rotation_degrees = Vector3(0, -90, 0)
+polygon = PackedVector2Array(-0.45, 0.8, -0.45, 3.5, -0.4193, 3.7329, -0.3294, 3.95, -0.1864, 4.1364, 0, 4.2794, 0, 4.5392, -0.2485, 4.3485, -0.4392, 4.1, -0.559, 3.8106, -0.6, 3.5, -0.6, 0.8)
+depth = 0.06
+material = ExtResource("ash")
+
+[node name="SillW" type="CSGBox3D" parent="."]
+position = Vector3(-2.5, 0.78, -1.3)
+size = Vector3(0.24, 0.07, 1.4)
+material = ExtResource("ash")
+
+[node name="LeadVertW" type="CSGBox3D" parent="."]
+position = Vector3(-2.68, 2.5, -1.3)
+size = Vector3(0.035, 3.4, 0.03)
+cast_shadow = 0
+material = ExtResource("lead")
+
+[node name="LeadH1W" type="CSGBox3D" parent="."]
+position = Vector3(-2.68, 2.3, -1.3)
+size = Vector3(0.035, 0.03, 0.9)
+cast_shadow = 0
+material = ExtResource("lead")
+
+; ---------- pilasters, corbels and tie-beams ----------
+
+[node name="PilE1" type="CSGBox3D" parent="."]
+position = Vector3(2.5, 2.25, -2.9)
+use_collision = true
+size = Vector3(0.2, 4.5, 0.34)
+material = ExtResource("ash")
+
+[node name="PilE2" type="CSGBox3D" parent="."]
+position = Vector3(2.5, 2.25, -0.1)
+use_collision = true
+size = Vector3(0.2, 4.5, 0.34)
+material = ExtResource("ash")
+
+[node name="PilE3" type="CSGBox3D" parent="."]
+position = Vector3(2.5, 2.25, 2.7)
+use_collision = true
+size = Vector3(0.2, 4.5, 0.34)
+material = ExtResource("ash")
+
+[node name="PilW1" type="CSGBox3D" parent="."]
+position = Vector3(-2.5, 2.25, -2.9)
+use_collision = true
+size = Vector3(0.2, 4.5, 0.34)
+material = ExtResource("ash")
+
+[node name="PilW2" type="CSGBox3D" parent="."]
+position = Vector3(-2.5, 2.25, -0.1)
+use_collision = true
+size = Vector3(0.2, 4.5, 0.34)
+material = ExtResource("ash")
+
+[node name="PilW3" type="CSGBox3D" parent="."]
+position = Vector3(-2.5, 2.25, 2.7)
+use_collision = true
+size = Vector3(0.2, 4.5, 0.34)
+material = ExtResource("ash")
+
+[node name="CapE1" type="CSGBox3D" parent="."]
+position = Vector3(2.45, 4.55, -2.9)
+size = Vector3(0.3, 0.14, 0.44)
+material = ExtResource("ashd")
+
+[node name="CapE2" type="CSGBox3D" parent="."]
+position = Vector3(2.45, 4.55, -0.1)
+size = Vector3(0.3, 0.14, 0.44)
+material = ExtResource("ashd")
+
+[node name="CapE3" type="CSGBox3D" parent="."]
+position = Vector3(2.45, 4.55, 2.7)
+size = Vector3(0.3, 0.14, 0.44)
+material = ExtResource("ashd")
+
+[node name="CapW1" type="CSGBox3D" parent="."]
+position = Vector3(-2.45, 4.55, -2.9)
+size = Vector3(0.3, 0.14, 0.44)
+material = ExtResource("ashd")
+
+[node name="CapW2" type="CSGBox3D" parent="."]
+position = Vector3(-2.45, 4.55, -0.1)
+size = Vector3(0.3, 0.14, 0.44)
+material = ExtResource("ashd")
+
+[node name="CapW3" type="CSGBox3D" parent="."]
+position = Vector3(-2.45, 4.55, 2.7)
+size = Vector3(0.3, 0.14, 0.44)
+material = ExtResource("ashd")
+
+[node name="Beam1" type="CSGBox3D" parent="."]
+position = Vector3(0, 5.23, -2.9)
+size = Vector3(5.2, 0.34, 0.26)
+material = ExtResource("oak")
+
+[node name="Beam2" type="CSGBox3D" parent="."]
+position = Vector3(0, 5.23, -0.1)
+size = Vector3(5.2, 0.34, 0.26)
+material = ExtResource("oak")
+
+[node name="Beam3" type="CSGBox3D" parent="."]
+position = Vector3(0, 5.23, 2.7)
+size = Vector3(5.2, 0.34, 0.26)
+material = ExtResource("oak")
+
+[node name="BraceL1" type="CSGBox3D" parent="."]
+position = Vector3(-1.95, 4.78, -2.9)
+rotation_degrees = Vector3(0, 0, 30)
+size = Vector3(1.6, 0.16, 0.18)
+material = ExtResource("oak")
+
+[node name="BraceR1" type="CSGBox3D" parent="."]
+position = Vector3(1.95, 4.78, -2.9)
+rotation_degrees = Vector3(0, 0, -30)
+size = Vector3(1.6, 0.16, 0.18)
+material = ExtResource("oak")
+
+[node name="BraceL2" type="CSGBox3D" parent="."]
+position = Vector3(-1.95, 4.78, -0.1)
+rotation_degrees = Vector3(0, 0, 30)
+size = Vector3(1.6, 0.16, 0.18)
+material = ExtResource("oak")
+
+[node name="BraceR2" type="CSGBox3D" parent="."]
+position = Vector3(1.95, 4.78, -0.1)
+rotation_degrees = Vector3(0, 0, -30)
+size = Vector3(1.6, 0.16, 0.18)
+material = ExtResource("oak")
+
+[node name="BraceL3" type="CSGBox3D" parent="."]
+position = Vector3(-1.95, 4.78, 2.7)
+rotation_degrees = Vector3(0, 0, 30)
+size = Vector3(1.6, 0.16, 0.18)
+material = ExtResource("oak")
+
+[node name="BraceR3" type="CSGBox3D" parent="."]
+position = Vector3(1.95, 4.78, 2.7)
+rotation_degrees = Vector3(0, 0, -30)
+size = Vector3(1.6, 0.16, 0.18)
+material = ExtResource("oak")
+
+[node name="Purlin" type="CSGBox3D" parent="."]
+position = Vector3(0, 5.28, 0)
+size = Vector3(0.2, 0.22, 8.6)
+material = ExtResource("oak")
+
+; ---------- chancel: steps, rail, altar, dossal ----------
+
+[node name="Step1L" type="CSGBox3D" parent="."]
+position = Vector3(-1.55, 0.05, -2.25)
+use_collision = true
+size = Vector3(2.1, 0.1, 0.5)
+material = ExtResource("ash")
+metadata/footstep = "stone"
+
+[node name="Step1R" type="CSGBox3D" parent="."]
+position = Vector3(1.55, 0.05, -2.25)
+use_collision = true
+size = Vector3(2.1, 0.1, 0.5)
+material = ExtResource("ash")
+metadata/footstep = "stone"
+
+[node name="ChancelStairs" type="Node3D" parent="."]
+position = Vector3(0, 0, -2.0)
+script = ExtResource("stairs")
+rise = 0.2
+run = 0.5
+width = 1.0
+step_height = 0.1
+material = ExtResource("ash")
+footstep = "stone"
+
+[node name="Chancel" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.1, -3.5)
+use_collision = true
+size = Vector3(5.2, 0.2, 2.0)
+material = ExtResource("ash")
+metadata/footstep = "stone"
+
+[node name="RailTopL" type="CSGBox3D" parent="."]
+position = Vector3(-1.55, 0.96, -2.35)
+use_collision = true
+size = Vector3(2.1, 0.06, 0.12)
+material = ExtResource("oak")
+
+[node name="RailPanelL" type="CSGBox3D" parent="."]
+position = Vector3(-1.55, 0.58, -2.35)
+use_collision = true
+size = Vector3(2.1, 0.76, 0.05)
+material = ExtResource("oak")
+
+[node name="RailTopR" type="CSGBox3D" parent="."]
+position = Vector3(1.55, 0.96, -2.35)
+use_collision = true
+size = Vector3(2.1, 0.06, 0.12)
+material = ExtResource("oak")
+
+[node name="RailPanelR" type="CSGBox3D" parent="."]
+position = Vector3(1.55, 0.58, -2.35)
+use_collision = true
+size = Vector3(2.1, 0.76, 0.05)
+material = ExtResource("oak")
+
+[node name="AltarBase" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.61, -3.8)
+use_collision = true
+size = Vector3(1.6, 0.82, 0.6)
+material = ExtResource("ash")
+
+[node name="AltarTop" type="CSGBox3D" parent="."]
+position = Vector3(0, 1.07, -3.8)
+use_collision = true
+size = Vector3(2.0, 0.1, 0.8)
+material = ExtResource("ashd")
+
+[node name="AltarCloth" type="CSGBox3D" parent="."]
+position = Vector3(0, 1.127, -3.8)
+size = Vector3(1.0, 0.014, 0.82)
+material = ExtResource("linen")
+
+[node name="AltarFrontal" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.66, -3.49)
+size = Vector3(1.5, 0.7, 0.012)
+material = ExtResource("red")
+
+[node name="Dossal" type="CSGBox3D" parent="."]
+position = Vector3(0, 1.75, -4.46)
+size = Vector3(2.7, 3.1, 0.04)
+material = ExtResource("red")
+
+[node name="CrossV" type="CSGBox3D" parent="."]
+position = Vector3(0, 2.3, -4.43)
+size = Vector3(0.1, 1.1, 0.03)
+material = ExtResource("brass")
+
+[node name="CrossH" type="CSGBox3D" parent="."]
+position = Vector3(0, 2.55, -4.43)
+size = Vector3(0.6, 0.1, 0.03)
+material = ExtResource("brass")
+
+[node name="StickL" type="CSGCylinder3D" parent="."]
+position = Vector3(-0.75, 1.3, -3.8)
+radius = 0.035
+height = 0.3
+sides = 8
+material = ExtResource("brass")
+
+[node name="StickR" type="CSGCylinder3D" parent="."]
+position = Vector3(0.75, 1.3, -3.8)
+radius = 0.035
+height = 0.3
+sides = 8
+material = ExtResource("brass")
+
+[node name="CandleL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.75, 1.64, -3.8)
+mesh = SubResource("candleBig")
+surface_material_override/0 = ExtResource("wax")
+
+[node name="FlameL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.75, 1.855, -3.8)
+mesh = SubResource("flameMesh")
+surface_material_override/0 = ExtResource("flame")
+
+[node name="CandleR" type="MeshInstance3D" parent="."]
+position = Vector3(0.75, 1.64, -3.8)
+mesh = SubResource("candleBig")
+surface_material_override/0 = ExtResource("wax")
+
+[node name="FlameR" type="MeshInstance3D" parent="."]
+position = Vector3(0.75, 1.855, -3.8)
+mesh = SubResource("flameMesh")
+surface_material_override/0 = ExtResource("flame")
+
+; candle stands either side of the chancel
+
+[node name="StandL" type="Node3D" parent="."]
+position = Vector3(-1.9, 0.2, -3.7)
+
+[node name="Pole" type="CSGCylinder3D" parent="StandL"]
+position = Vector3(0, 0.5, 0)
+use_collision = true
+radius = 0.025
+height = 1.0
+sides = 8
+material = ExtResource("iron")
+
+[node name="Foot" type="CSGCylinder3D" parent="StandL"]
+position = Vector3(0, 0.02, 0)
+radius = 0.14
+height = 0.04
+sides = 10
+material = ExtResource("iron")
+
+[node name="Tray" type="CSGCylinder3D" parent="StandL"]
+position = Vector3(0, 1.0, 0)
+radius = 0.2
+height = 0.025
+sides = 10
+material = ExtResource("iron")
+
+[node name="C1" type="MeshInstance3D" parent="StandL"]
+position = Vector3(0.1, 1.11, 0)
+mesh = SubResource("candle")
+surface_material_override/0 = ExtResource("wax")
+
+[node name="F1" type="MeshInstance3D" parent="StandL"]
+position = Vector3(0.1, 1.235, 0)
+mesh = SubResource("flameMesh")
+surface_material_override/0 = ExtResource("flame")
+
+[node name="C2" type="MeshInstance3D" parent="StandL"]
+position = Vector3(-0.1, 1.09, 0.02)
+mesh = SubResource("candle")
+surface_material_override/0 = ExtResource("wax")
+
+[node name="F2" type="MeshInstance3D" parent="StandL"]
+position = Vector3(-0.1, 1.215, 0.02)
+mesh = SubResource("flameMesh")
+surface_material_override/0 = ExtResource("flame")
+
+[node name="C3" type="MeshInstance3D" parent="StandL"]
+position = Vector3(0.0, 1.07, -0.1)
+mesh = SubResource("candle")
+surface_material_override/0 = ExtResource("wax")
+
+[node name="F3" type="MeshInstance3D" parent="StandL"]
+position = Vector3(0.0, 1.195, -0.1)
+mesh = SubResource("flameMesh")
+surface_material_override/0 = ExtResource("flame")
+
+[node name="StandR" type="Node3D" parent="."]
+position = Vector3(1.9, 0.2, -3.7)
+
+[node name="Pole" type="CSGCylinder3D" parent="StandR"]
+position = Vector3(0, 0.5, 0)
+use_collision = true
+radius = 0.025
+height = 1.0
+sides = 8
+material = ExtResource("iron")
+
+[node name="Foot" type="CSGCylinder3D" parent="StandR"]
+position = Vector3(0, 0.02, 0)
+radius = 0.14
+height = 0.04
+sides = 10
+material = ExtResource("iron")
+
+[node name="Tray" type="CSGCylinder3D" parent="StandR"]
+position = Vector3(0, 1.0, 0)
+radius = 0.2
+height = 0.025
+sides = 10
+material = ExtResource("iron")
+
+[node name="C1" type="MeshInstance3D" parent="StandR"]
+position = Vector3(-0.1, 1.11, 0)
+mesh = SubResource("candle")
+surface_material_override/0 = ExtResource("wax")
+
+[node name="F1" type="MeshInstance3D" parent="StandR"]
+position = Vector3(-0.1, 1.235, 0)
+mesh = SubResource("flameMesh")
+surface_material_override/0 = ExtResource("flame")
+
+[node name="C2" type="MeshInstance3D" parent="StandR"]
+position = Vector3(0.1, 1.09, 0.02)
+mesh = SubResource("candle")
+surface_material_override/0 = ExtResource("wax")
+
+[node name="C3" type="MeshInstance3D" parent="StandR"]
+position = Vector3(0.0, 1.07, -0.1)
+mesh = SubResource("candle")
+surface_material_override/0 = ExtResource("wax")
+
+[node name="F3" type="MeshInstance3D" parent="StandR"]
+position = Vector3(0.0, 1.195, -0.1)
+mesh = SubResource("flameMesh")
+surface_material_override/0 = ExtResource("flame")
+
+; sanctuary lamp hung from the middle tie-beam
+
+[node name="LampChain" type="CSGCylinder3D" parent="."]
+position = Vector3(0, 4.0, -2.9)
+radius = 0.008
+height = 1.1
+sides = 4
+material = ExtResource("iron")
+
+[node name="LampGlass" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.38, -2.9)
+mesh = SubResource("lampGlass")
+surface_material_override/0 = ExtResource("gred")
+
+; ---------- pews: 4 rows each side of a 1 m aisle, facing the altar (-Z) ----------
+
+[node name="PewE1" type="CSGCombiner3D" parent="."]
+position = Vector3(1.57, 0, 2.2)
+use_collision = true
+material_override = ExtResource("oak")
+
+[node name="Seat" type="CSGBox3D" parent="PewE1"]
+position = Vector3(0, 0.425, 0)
+size = Vector3(1.94, 0.05, 0.42)
+
+[node name="Back" type="CSGBox3D" parent="PewE1"]
+position = Vector3(0, 0.72, 0.23)
+size = Vector3(1.94, 0.56, 0.05)
+
+[node name="Front" type="CSGBox3D" parent="PewE1"]
+position = Vector3(0, 0.2, -0.19)
+size = Vector3(1.94, 0.4, 0.03)
+
+[node name="EndA" type="CSGBox3D" parent="PewE1"]
+position = Vector3(-0.99, 0.5, 0.03)
+size = Vector3(0.06, 1.0, 0.6)
+
+[node name="EndB" type="CSGBox3D" parent="PewE1"]
+position = Vector3(0.99, 0.5, 0.03)
+size = Vector3(0.06, 1.0, 0.6)
+
+[node name="PewE2" type="CSGCombiner3D" parent="."]
+position = Vector3(1.57, 0, 1.2)
+use_collision = true
+material_override = ExtResource("oak")
+
+[node name="Seat" type="CSGBox3D" parent="PewE2"]
+position = Vector3(0, 0.425, 0)
+size = Vector3(1.94, 0.05, 0.42)
+
+[node name="Back" type="CSGBox3D" parent="PewE2"]
+position = Vector3(0, 0.72, 0.23)
+size = Vector3(1.94, 0.56, 0.05)
+
+[node name="Front" type="CSGBox3D" parent="PewE2"]
+position = Vector3(0, 0.2, -0.19)
+size = Vector3(1.94, 0.4, 0.03)
+
+[node name="EndA" type="CSGBox3D" parent="PewE2"]
+position = Vector3(-0.99, 0.5, 0.03)
+size = Vector3(0.06, 1.0, 0.6)
+
+[node name="EndB" type="CSGBox3D" parent="PewE2"]
+position = Vector3(0.99, 0.5, 0.03)
+size = Vector3(0.06, 1.0, 0.6)
+
+[node name="PewE3" type="CSGCombiner3D" parent="."]
+position = Vector3(1.57, 0, 0.2)
+use_collision = true
+material_override = ExtResource("oak")
+
+[node name="Seat" type="CSGBox3D" parent="PewE3"]
+position = Vector3(0, 0.425, 0)
+size = Vector3(1.94, 0.05, 0.42)
+
+[node name="Back" type="CSGBox3D" parent="PewE3"]
+position = Vector3(0, 0.72, 0.23)
+size = Vector3(1.94, 0.56, 0.05)
+
+[node name="Front" type="CSGBox3D" parent="PewE3"]
+position = Vector3(0, 0.2, -0.19)
+size = Vector3(1.94, 0.4, 0.03)
+
+[node name="EndA" type="CSGBox3D" parent="PewE3"]
+position = Vector3(-0.99, 0.5, 0.03)
+size = Vector3(0.06, 1.0, 0.6)
+
+[node name="EndB" type="CSGBox3D" parent="PewE3"]
+position = Vector3(0.99, 0.5, 0.03)
+size = Vector3(0.06, 1.0, 0.6)
+
+[node name="PewE4" type="CSGCombiner3D" parent="."]
+position = Vector3(1.57, 0, -0.8)
+use_collision = true
+material_override = ExtResource("oak")
+
+[node name="Seat" type="CSGBox3D" parent="PewE4"]
+position = Vector3(0, 0.425, 0)
+size = Vector3(1.94, 0.05, 0.42)
+
+[node name="Back" type="CSGBox3D" parent="PewE4"]
+position = Vector3(0, 0.72, 0.23)
+size = Vector3(1.94, 0.56, 0.05)
+
+[node name="Front" type="CSGBox3D" parent="PewE4"]
+position = Vector3(0, 0.2, -0.19)
+size = Vector3(1.94, 0.4, 0.03)
+
+[node name="EndA" type="CSGBox3D" parent="PewE4"]
+position = Vector3(-0.99, 0.5, 0.03)
+size = Vector3(0.06, 1.0, 0.6)
+
+[node name="EndB" type="CSGBox3D" parent="PewE4"]
+position = Vector3(0.99, 0.5, 0.03)
+size = Vector3(0.06, 1.0, 0.6)
+
+[node name="PewW1" type="CSGCombiner3D" parent="."]
+position = Vector3(-1.57, 0, 2.2)
+use_collision = true
+material_override = ExtResource("oak")
+
+[node name="Seat" type="CSGBox3D" parent="PewW1"]
+position = Vector3(0, 0.425, 0)
+size = Vector3(1.94, 0.05, 0.42)
+
+[node name="Back" type="CSGBox3D" parent="PewW1"]
+position = Vector3(0, 0.72, 0.23)
+size = Vector3(1.94, 0.56, 0.05)
+
+[node name="Front" type="CSGBox3D" parent="PewW1"]
+position = Vector3(0, 0.2, -0.19)
+size = Vector3(1.94, 0.4, 0.03)
+
+[node name="EndA" type="CSGBox3D" parent="PewW1"]
+position = Vector3(-0.99, 0.5, 0.03)
+size = Vector3(0.06, 1.0, 0.6)
+
+[node name="EndB" type="CSGBox3D" parent="PewW1"]
+position = Vector3(0.99, 0.5, 0.03)
+size = Vector3(0.06, 1.0, 0.6)
+
+[node name="PewW2" type="CSGCombiner3D" parent="."]
+position = Vector3(-1.57, 0, 1.2)
+use_collision = true
+material_override = ExtResource("oak")
+
+[node name="Seat" type="CSGBox3D" parent="PewW2"]
+position = Vector3(0, 0.425, 0)
+size = Vector3(1.94, 0.05, 0.42)
+
+[node name="Back" type="CSGBox3D" parent="PewW2"]
+position = Vector3(0, 0.72, 0.23)
+size = Vector3(1.94, 0.56, 0.05)
+
+[node name="Front" type="CSGBox3D" parent="PewW2"]
+position = Vector3(0, 0.2, -0.19)
+size = Vector3(1.94, 0.4, 0.03)
+
+[node name="EndA" type="CSGBox3D" parent="PewW2"]
+position = Vector3(-0.99, 0.5, 0.03)
+size = Vector3(0.06, 1.0, 0.6)
+
+[node name="EndB" type="CSGBox3D" parent="PewW2"]
+position = Vector3(0.99, 0.5, 0.03)
+size = Vector3(0.06, 1.0, 0.6)
+
+[node name="PewW3" type="CSGCombiner3D" parent="."]
+position = Vector3(-1.57, 0, 0.2)
+use_collision = true
+material_override = ExtResource("oak")
+
+[node name="Seat" type="CSGBox3D" parent="PewW3"]
+position = Vector3(0, 0.425, 0)
+size = Vector3(1.94, 0.05, 0.42)
+
+[node name="Back" type="CSGBox3D" parent="PewW3"]
+position = Vector3(0, 0.72, 0.23)
+size = Vector3(1.94, 0.56, 0.05)
+
+[node name="Front" type="CSGBox3D" parent="PewW3"]
+position = Vector3(0, 0.2, -0.19)
+size = Vector3(1.94, 0.4, 0.03)
+
+[node name="EndA" type="CSGBox3D" parent="PewW3"]
+position = Vector3(-0.99, 0.5, 0.03)
+size = Vector3(0.06, 1.0, 0.6)
+
+[node name="EndB" type="CSGBox3D" parent="PewW3"]
+position = Vector3(0.99, 0.5, 0.03)
+size = Vector3(0.06, 1.0, 0.6)
+
+[node name="PewW4" type="CSGCombiner3D" parent="."]
+position = Vector3(-1.57, 0, -0.8)
+use_collision = true
+material_override = ExtResource("oak")
+
+[node name="Seat" type="CSGBox3D" parent="PewW4"]
+position = Vector3(0, 0.425, 0)
+size = Vector3(1.94, 0.05, 0.42)
+
+[node name="Back" type="CSGBox3D" parent="PewW4"]
+position = Vector3(0, 0.72, 0.23)
+size = Vector3(1.94, 0.56, 0.05)
+
+[node name="Front" type="CSGBox3D" parent="PewW4"]
+position = Vector3(0, 0.2, -0.19)
+size = Vector3(1.94, 0.4, 0.03)
+
+[node name="EndA" type="CSGBox3D" parent="PewW4"]
+position = Vector3(-0.99, 0.5, 0.03)
+size = Vector3(0.06, 1.0, 0.6)
+
+[node name="EndB" type="CSGBox3D" parent="PewW4"]
+position = Vector3(0.99, 0.5, 0.03)
+size = Vector3(0.06, 1.0, 0.6)
+
+; ---------- the aisle, the porch end ----------
+
+[node name="LedgerStone1" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.006, 0.9)
+size = Vector3(0.6, 0.012, 1.7)
+material = ExtResource("ashd")
+
+[node name="LedgerStone2" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.006, -1.1)
+size = Vector3(0.6, 0.012, 1.7)
+material = ExtResource("ashd")
+
+[node name="StoupPost" type="CSGCylinder3D" parent="."]
+position = Vector3(-1.3, 0.45, 4.35)
+use_collision = true
+radius = 0.1
+height = 0.9
+sides = 10
+material = ExtResource("ash")
+
+[node name="StoupBowl" type="CSGCylinder3D" parent="."]
+position = Vector3(-1.3, 0.94, 4.35)
+radius = 0.2
+height = 0.1
+sides = 12
+material = ExtResource("ashd")
+
+[node name="Plaque1" type="CSGBox3D" parent="."]
+position = Vector3(1.7, 1.7, 4.47)
+size = Vector3(0.5, 0.7, 0.03)
+material = ExtResource("ashd")
+
+[node name="Plaque2" type="CSGBox3D" parent="."]
+position = Vector3(2.3, 1.5, 4.47)
+size = Vector3(0.35, 0.5, 0.03)
+material = ExtResource("ash")
+
+[node name="PlaqueW" type="CSGBox3D" parent="."]
+position = Vector3(-2.47, 1.6, 0.9)
+size = Vector3(0.03, 0.5, 0.7)
+material = ExtResource("ashd")

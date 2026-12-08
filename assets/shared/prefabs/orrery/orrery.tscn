@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/kit/orrery/orrery.gd" id="orrery"]
+
+[node name="Orrery" type="Node3D"]
+script = ExtResource("orrery")
+metadata/summary = "enormous walkable brass orrery, ~100 m across, 44 m to the finial: stone drum with stair, gallery ring with a glass garden sphere, hub deck with a lever that lowers the outer ring into a bridge to the moon room and lights the sun; rings and planets turn"
+metadata/pad = [36, 36]
+metadata/radius = 50.0
+metadata/landmark = true
+metadata/nav_partition = 2

@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/weather.gd" id="weather"]
+[ext_resource type="Environment" path="res://assets/shared/environments/looks/foggy_island.tres" id="look"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/env_sea.ogg" id="bed"]
+
+[node name="Environment" type="Node3D"]
+script = ExtResource("weather")
+state = "foggy_island"
+looks = {"foggy_island": ExtResource("look")}
+precipitation = false
+indoor_fog = 1.0
+sounds = {"foggy_island": ExtResource("bed")}
+volume_db = -6.0
+sun_shadow_distance = 90.0
+metadata/summary = "Myst-like foggy overcast island: grey-green sky, fog swallows the sea at ~120 m, waves on the shore."
+metadata/shadow_policy = "No directional light at all (overcast); depth fog only, no volumetric fog."
+metadata/ground_material = "res://assets/shared/environments/ground/grass_shore.tres"
+metadata/ground_footstep = "grass"
+metadata/ground_shape = "island"
+metadata/frame_ms = "19-31 (showroom, 5 views) on Intel UHD 630, 1600x900, medium, places/mod-out (2026-12-07)"

@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://assets/shared/prefabs/nature/shaders/nature_bark.gdshader" id="sh"]
+[ext_resource type="Texture2D" path="res://assets/shared/prefabs/nature/textures/pine_bark_diff.jpg" id="a"]
+[ext_resource type="Texture2D" path="res://assets/shared/prefabs/nature/textures/pine_bark_nor_gl.jpg" id="n"]
+[ext_resource type="Texture2D" path="res://assets/shared/prefabs/nature/textures/pine_bark_rough.jpg" id="r"]
+
+[resource]
+shader = ExtResource("sh")
+shader_parameter/albedo_tex = ExtResource("a")
+shader_parameter/normal_tex = ExtResource("n")
+shader_parameter/rough_tex = ExtResource("r")
+shader_parameter/uv_scale = Vector2(1.0, 0.5)
+shader_parameter/tint_low = Vector3(1.0, 0.94, 0.88)
+shader_parameter/tint_high = Vector3(1.5, 1.0, 0.75)
+shader_parameter/tint_from = 5.17
+shader_parameter/tint_to = 8.05
+shader_parameter/sway = 0.06
+shader_parameter/sway_height = 11.5
+shader_parameter/lod_role = 1
+shader_parameter/lod_fade_begin = 28.0
+shader_parameter/lod_fade_end = 36.0

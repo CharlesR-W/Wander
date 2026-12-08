@@ -1,0 +1,631 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/relics/relic_aqueduct.gd" id="aq"]
+[ext_resource type="Script" path="res://core/kit/relics/relic_beacon.gd" id="bc"]
+[ext_resource type="Script" path="res://core/kit/relics/relic_obelisk.gd" id="obl"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/events/ev_bell.tscn" id="bell"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/events/ev_lantern_line.tscn" id="lant"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/traversal/crank_post.tscn" id="crank"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/traversal/lever_post.tscn" id="lever"]
+[ext_resource type="Script" path="res://core/kit/events/sequence.gd" id="seq"]
+[ext_resource type="Script" path="res://core/kit/events/seq_step.gd" id="step"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/relics/rl_camp.tscn" id="camp"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/relics/rl_winch_abandoned.tscn" id="winch"]
+[ext_resource type="Script" path="res://core/kit/relics/relic_line.gd" id="rline"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/traversal/cairn_small.tscn" id="cairn"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/traversal/cairn_tall.tscn" id="cairnt"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/traversal/waymark_post.tscn" id="waymark"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/events/ev_trigger_zone.tscn" id="zone"]
+[ext_resource type="Script" path="res://core/kit/soundscape.gd" id="soundscape"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/wind.tscn" id="wind"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/water/water_fall.tscn" id="fall"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Environment" path="res://assets/shared/environments/looks/vista_blue_hour.tres" id="blue"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/sfx/ev_chime.ogg" id="chime"]
+[ext_resource type="Script" path="res://core/kit/relics/relic_ring.gd" id="ring"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/cloud_shadows.tscn" id="clouds"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/birds_flock.tscn" id="birds"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/air_motes.tscn" id="air"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_boulder_medium.tscn" id="rock_m"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_boulder_small.tscn" id="rock_s"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_boulder_large.tscn" id="rock_l"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_outcrop.tscn" id="outc"]
+
+[sub_resource type="Resource" id="sl_water"]
+script = ExtResource("step")
+kind = "set"
+at = 0.5
+target = NodePath("../AqD")
+property = "water"
+to = true
+
+[sub_resource type="Resource" id="sl_fall"]
+script = ExtResource("step")
+kind = "set"
+at = 1.0
+target = NodePath("../BreakFall")
+property = "visible"
+to = true
+
+[sub_resource type="Resource" id="lt_lit"]
+script = ExtResource("step")
+kind = "tween"
+at = 0.0
+target = NodePath("../Tower")
+property = "lit"
+to = 1.0
+duration = 9.0
+
+[sub_resource type="Resource" id="lt_ch"]
+script = ExtResource("step")
+kind = "sound"
+at = 3.0
+stream = ExtResource("chime")
+volume_db = -2.0
+unit_size = 40.0
+
+[sub_resource type="Resource" id="lt_sky"]
+script = ExtResource("step")
+kind = "weather"
+at = 4.0
+duration = 25.0
+state = "vista_blue_hour"
+look = ExtResource("blue")
+
+[node name="Extras" type="Node3D"]
+
+[node name="AqD" parent="." type="Node3D"]
+script = ExtResource("aq")
+points = PackedVector3Array(124, 47, -200, 112, 45.6, -140, 96, 42.2, -60, 72, 39.6, 20, 42, 37.5, 86)
+span = 12.0
+fallen_spans = PackedInt32Array(14, 15, 22)
+water = false
+falls = false
+spout = false
+age = 2
+seed = 3
+width = 4.0
+cover = 1
+cover_amount = 0.3
+
+[node name="AqW" parent="." type="Node3D"]
+script = ExtResource("aq")
+points = PackedVector3Array(31, 36.7, 102, 18, 35.6, 122, 4, 34.6, 152)
+span = 11.0
+water = true
+falls = false
+spout = true
+age = 2
+seed = 5
+width = 4.0
+cover = 1
+cover_amount = 0.3
+
+[node name="PoolFall" parent="." instance=ExtResource("fall")]
+position = Vector3(2.9005, 34.4500, 154.3561)
+rotation_degrees = Vector3(0.0000, 154.9831, 0.0000)
+width = 5.0
+
+[node name="BreakFall" parent="." instance=ExtResource("fall")]
+position = Vector3(88.6578, 40.7378, -35.5259)
+rotation_degrees = Vector3(0.0000, 163.3008, 0.0000)
+width = 5.0
+visible = false
+
+[node name="Tower" parent="." type="Node3D"]
+script = ExtResource("bc")
+position = Vector3(136.0000, 44.1865, -214.0000)
+height = 34.0
+girth = 7.0
+age = 2
+seed = 2
+lit = 0.0
+state = 0
+
+[node name="Stone0" parent="." type="Node3D"]
+script = ExtResource("obl")
+position = Vector3(22.0615, 20.6971, 160.8707)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+kind = 1
+height = 2.4
+state = 0
+lean = 7.0
+age = 2
+seed = 1
+cover = 1
+cover_amount = 0.5
+collide = true
+
+[node name="Stone1" parent="." type="Node3D"]
+script = ExtResource("obl")
+position = Vector3(20.2663, 20.7768, 169.4816)
+rotation_degrees = Vector3(0.0000, 47.0000, 0.0000)
+kind = 1
+height = 3.1
+state = 0
+lean = 7.0
+age = 2
+seed = 2
+cover = 1
+cover_amount = 0.5
+collide = true
+
+[node name="Stone2" parent="." type="Node3D"]
+script = ExtResource("obl")
+position = Vector3(16.2076, 20.8159, 174.2076)
+rotation_degrees = Vector3(0.0000, 94.0000, 0.0000)
+kind = 1
+height = 2.0
+state = 0
+lean = 7.0
+age = 2
+seed = 3
+cover = 1
+cover_amount = 0.5
+collide = true
+
+[node name="Stone3" parent="." type="Node3D"]
+script = ExtResource("obl")
+position = Vector3(7.9956, 20.8187, 179.3581)
+rotation_degrees = Vector3(0.0000, 141.0000, 0.0000)
+kind = 1
+height = 3.6
+state = 1
+lean = 7.0
+age = 2
+seed = 4
+cover = 1
+cover_amount = 0.5
+collide = true
+
+[node name="Stone6" parent="." type="Node3D"]
+script = ExtResource("obl")
+position = Vector3(-13.0659, 20.7212, 174.4874)
+rotation_degrees = Vector3(0.0000, 102.0000, 0.0000)
+kind = 1
+height = 2.4
+state = 0
+lean = 7.0
+age = 2
+seed = 7
+cover = 1
+cover_amount = 0.5
+collide = true
+
+[node name="Stone7" parent="." type="Node3D"]
+script = ExtResource("obl")
+position = Vector3(-16.8265, 20.6607, 167.5113)
+rotation_degrees = Vector3(0.0000, 149.0000, 0.0000)
+kind = 1
+height = 3.1
+state = 0
+lean = 7.0
+age = 2
+seed = 8
+cover = 1
+cover_amount = 0.5
+collide = true
+
+[node name="Stone8" parent="." type="Node3D"]
+script = ExtResource("obl")
+position = Vector3(-20.7560, 20.6663, 161.7673)
+rotation_degrees = Vector3(0.0000, 16.0000, 0.0000)
+kind = 1
+height = 2.0
+state = 0
+lean = 7.0
+age = 2
+seed = 9
+cover = 1
+cover_amount = 0.5
+collide = true
+
+[node name="Stone9" parent="." type="Node3D"]
+script = ExtResource("obl")
+position = Vector3(-19.5615, 20.7146, 153.1293)
+rotation_degrees = Vector3(0.0000, 63.0000, 0.0000)
+kind = 1
+height = 3.6
+state = 0
+lean = 7.0
+age = 2
+seed = 10
+cover = 1
+cover_amount = 0.5
+collide = true
+
+[node name="Stone10" parent="." type="Node3D"]
+script = ExtResource("obl")
+position = Vector3(-18.2663, 20.7136, 145.0184)
+rotation_degrees = Vector3(0.0000, 110.0000, 0.0000)
+kind = 1
+height = 2.7
+state = 0
+lean = 7.0
+age = 2
+seed = 11
+cover = 1
+cover_amount = 0.5
+collide = true
+
+[node name="Stone11" parent="." type="Node3D"]
+script = ExtResource("obl")
+position = Vector3(-12.2076, 20.6727, 140.7924)
+rotation_degrees = Vector3(0.0000, 157.0000, 0.0000)
+kind = 1
+height = 3.3
+state = 1
+lean = 7.0
+age = 2
+seed = 12
+cover = 1
+cover_amount = 0.5
+collide = true
+
+[node name="Stone12" parent="." type="Node3D"]
+script = ExtResource("obl")
+position = Vector3(-4.4956, 20.6408, 136.1419)
+rotation_degrees = Vector3(0.0000, 24.0000, 0.0000)
+kind = 1
+height = 2.4
+state = 0
+lean = 7.0
+age = 2
+seed = 13
+cover = 1
+cover_amount = 0.5
+collide = true
+
+[node name="Stone13" parent="." type="Node3D"]
+script = ExtResource("obl")
+position = Vector3(1.5602, 20.6926, 136.5071)
+rotation_degrees = Vector3(0.0000, 71.0000, 0.0000)
+kind = 1
+height = 3.1
+state = 0
+lean = 7.0
+age = 2
+seed = 14
+cover = 1
+cover_amount = 0.5
+collide = true
+
+[node name="Stone14" parent="." type="Node3D"]
+script = ExtResource("obl")
+position = Vector3(10.0484, 20.7001, 137.0251)
+rotation_degrees = Vector3(0.0000, 118.0000, 0.0000)
+kind = 1
+height = 2.0
+state = 0
+lean = 7.0
+age = 2
+seed = 15
+cover = 1
+cover_amount = 0.5
+collide = true
+
+[node name="Stone15" parent="." type="Node3D"]
+script = ExtResource("obl")
+position = Vector3(15.0659, 20.6676, 140.0126)
+rotation_degrees = Vector3(0.0000, 165.0000, 0.0000)
+kind = 1
+height = 3.6
+state = 1
+lean = 7.0
+age = 2
+seed = 16
+cover = 1
+cover_amount = 0.5
+collide = true
+
+[node name="Stone16" parent="." type="Node3D"]
+script = ExtResource("obl")
+position = Vector3(20.8265, 20.6994, 147.4887)
+rotation_degrees = Vector3(0.0000, 32.0000, 0.0000)
+kind = 1
+height = 2.7
+state = 0
+lean = 7.0
+age = 2
+seed = 17
+cover = 1
+cover_amount = 0.5
+collide = true
+
+[node name="Stone17" parent="." type="Node3D"]
+script = ExtResource("obl")
+position = Vector3(24.2560, 20.7785, 153.7327)
+rotation_degrees = Vector3(0.0000, 79.0000, 0.0000)
+kind = 1
+height = 3.3
+state = 0
+lean = 7.0
+age = 2
+seed = 18
+cover = 1
+cover_amount = 0.5
+collide = true
+
+[node name="Bell" parent="." instance=ExtResource("bell")]
+position = Vector3(-19.0000, 20.8123, 172.0000)
+rotation_degrees = Vector3(0.0000, 95.0000, 0.0000)
+answers = PackedVector3Array(155, 40, -386, -260, 30, -330, 420, 50, -240)
+then = [NodePath("../Lanterns")]
+answer_delay = 4.0
+prompt = "Ring the bell"
+
+[node name="Lanterns" parent="." instance=ExtResource("lant")]
+points = PackedVector3Array(84, 0, -108, 88, 0, -150, 96, 0, -195, 110, 0, -225, 124, 0, -230)
+spacing = 9.0
+side = 2.0
+interval = 0.5
+
+[node name="Sluice" parent="." type="Node3D"]
+script = ExtResource("seq")
+steps = Array[ExtResource("step")]([SubResource("sl_water"), SubResource("sl_fall")])
+
+[node name="SluiceCrank" parent="." instance=ExtResource("crank")]
+position = Vector3(94.5766, 17.5734, -99.3831)
+rotation_degrees = Vector3(0.0000, -90.0000, 0.0000)
+target = NodePath("../Sluice")
+method = &"trigger"
+one_shot = true
+prompt = "Turn the crank"
+
+[node name="SluiceMark" parent="." instance=ExtResource("cairnt")]
+position = Vector3(93.0766, 17.6774, -96.8831)
+
+[node name="LightTower" parent="." type="Node3D"]
+script = ExtResource("seq")
+steps = Array[ExtResource("step")]([SubResource("lt_lit"), SubResource("lt_sky"), SubResource("lt_ch")])
+
+[node name="TowerLever" parent="." instance=ExtResource("lever")]
+position = Vector3(122.0000, 43.5438, -231.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+target = NodePath("../LightTower")
+method = &"trigger"
+one_shot = true
+prompt = "Light the beacon"
+
+[node name="Camp" parent="." instance=ExtResource("camp")]
+position = Vector3(73.2280, 18.1715, -24.7599)
+rotation_degrees = Vector3(0.0000, 40.0000, 0.0000)
+
+[node name="Winch" parent="." instance=ExtResource("winch")]
+position = Vector3(41.3642, 17.9008, 60.7989)
+rotation_degrees = Vector3(0.0000, -60.0000, 0.0000)
+
+[node name="Cairn0" parent="." instance=ExtResource("cairnt")]
+position = Vector3(-26.5000, 19.9632, 190.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+
+[node name="Cairn1" parent="." instance=ExtResource("cairn")]
+position = Vector3(-6.5000, 20.8236, 140.0000)
+rotation_degrees = Vector3(0.0000, 61.0000, 0.0000)
+
+[node name="Cairn2" parent="." instance=ExtResource("cairnt")]
+position = Vector3(13.5000, 19.1367, 95.0000)
+rotation_degrees = Vector3(0.0000, 122.0000, 0.0000)
+
+[node name="Cairn3" parent="." instance=ExtResource("cairn")]
+position = Vector3(33.5000, 18.4651, 48.0000)
+rotation_degrees = Vector3(0.0000, 183.0000, 0.0000)
+
+[node name="Cairn4" parent="." instance=ExtResource("cairnt")]
+position = Vector3(58.5000, 18.8707, 5.0000)
+rotation_degrees = Vector3(0.0000, 244.0000, 0.0000)
+
+[node name="Cairn5" parent="." instance=ExtResource("cairn")]
+position = Vector3(78.5000, 17.9000, -40.0000)
+rotation_degrees = Vector3(0.0000, 305.0000, 0.0000)
+
+[node name="Cairn6" parent="." instance=ExtResource("cairnt")]
+position = Vector3(85.5000, 17.9433, -85.0000)
+rotation_degrees = Vector3(0.0000, 366.0000, 0.0000)
+
+[node name="Rubble0" parent="." instance=ExtResource("outc")]
+position = Vector3(82.4768, 17.6806, -37.9029)
+rotation_degrees = Vector3(0.0000, 172.3962, 0.0000)
+
+[node name="Rubble1" parent="." instance=ExtResource("rock_l")]
+position = Vector3(79.8498, 17.7578, -39.4032)
+rotation_degrees = Vector3(0.0000, 288.1628, 0.0000)
+
+[node name="Rubble2" parent="." instance=ExtResource("rock_l")]
+position = Vector3(92.0009, 17.6840, -35.7652)
+rotation_degrees = Vector3(0.0000, 99.6058, 0.0000)
+
+[node name="Rubble3" parent="." instance=ExtResource("rock_s")]
+position = Vector3(81.3359, 17.7184, -37.8486)
+rotation_degrees = Vector3(0.0000, 339.4654, 0.0000)
+
+[node name="Rubble4" parent="." instance=ExtResource("rock_l")]
+position = Vector3(78.6895, 17.9932, -28.2275)
+rotation_degrees = Vector3(0.0000, 288.1612, 0.0000)
+
+[node name="Rubble5" parent="." instance=ExtResource("rock_l")]
+position = Vector3(81.7098, 17.7339, -34.1826)
+rotation_degrees = Vector3(0.0000, 31.2186, 0.0000)
+
+[node name="Rubble6" parent="." instance=ExtResource("rock_s")]
+position = Vector3(89.1333, 17.7894, -27.6693)
+rotation_degrees = Vector3(0.0000, 64.0045, 0.0000)
+
+[node name="Rubble7" parent="." instance=ExtResource("rock_l")]
+position = Vector3(86.7526, 17.6009, -38.1517)
+rotation_degrees = Vector3(0.0000, 2.5961, 0.0000)
+
+[node name="Rubble8" parent="." instance=ExtResource("rock_l")]
+position = Vector3(83.4829, 17.9011, -27.0716)
+rotation_degrees = Vector3(0.0000, 305.2959, 0.0000)
+
+[node name="Rubble9" parent="." instance=ExtResource("rock_l")]
+position = Vector3(87.3787, 17.6618, -32.3089)
+rotation_degrees = Vector3(0.0000, 155.1755, 0.0000)
+
+[node name="Rubble10" parent="." instance=ExtResource("rock_m")]
+position = Vector3(81.1317, 17.7535, -34.2679)
+rotation_degrees = Vector3(0.0000, 29.1872, 0.0000)
+
+[node name="Rubble11" parent="." instance=ExtResource("outc")]
+position = Vector3(86.5560, 18.0477, -21.8054)
+rotation_degrees = Vector3(0.0000, 252.3163, 0.0000)
+
+[node name="Rubble12" parent="." instance=ExtResource("rock_m")]
+position = Vector3(47.9753, 17.5860, 61.9269)
+rotation_degrees = Vector3(0.0000, 148.6061, 0.0000)
+
+[node name="Rubble13" parent="." instance=ExtResource("rock_l")]
+position = Vector3(49.0122, 17.5700, 61.1868)
+rotation_degrees = Vector3(0.0000, 66.1333, 0.0000)
+
+[node name="Rubble14" parent="." instance=ExtResource("rock_s")]
+position = Vector3(53.2108, 17.5415, 60.3967)
+rotation_degrees = Vector3(0.0000, 325.5534, 0.0000)
+
+[node name="Rubble15" parent="." instance=ExtResource("rock_s")]
+position = Vector3(47.1818, 17.8314, 50.9078)
+rotation_degrees = Vector3(0.0000, 99.8924, 0.0000)
+
+[node name="Rubble16" parent="." instance=ExtResource("rock_m")]
+position = Vector3(55.8438, 17.5696, 65.3166)
+rotation_degrees = Vector3(0.0000, 119.1841, 0.0000)
+
+[node name="Rubble17" parent="." instance=ExtResource("rock_m")]
+position = Vector3(48.5599, 17.5744, 58.0612)
+rotation_degrees = Vector3(0.0000, 128.5503, 0.0000)
+
+[node name="Rubble18" parent="." instance=ExtResource("rock_l")]
+position = Vector3(46.8511, 17.6363, 67.1594)
+rotation_degrees = Vector3(0.0000, 264.5561, 0.0000)
+
+[node name="Rubble19" parent="." instance=ExtResource("rock_l")]
+position = Vector3(62.6418, 17.5123, 50.1262)
+rotation_degrees = Vector3(0.0000, 115.8034, 0.0000)
+
+[node name="Rubble20" parent="." instance=ExtResource("rock_m")]
+position = Vector3(48.1165, 17.5823, 61.5335)
+rotation_degrees = Vector3(0.0000, 105.6277, 0.0000)
+
+[node name="Rubble21" parent="." instance=ExtResource("rock_s")]
+position = Vector3(48.8096, 17.5729, 57.7934)
+rotation_degrees = Vector3(0.0000, 90.0171, 0.0000)
+
+[node name="GapRubble0" parent="." instance=ExtResource("rock_l")]
+position = Vector3(38.1857, 18.4178, 87.9069)
+rotation_degrees = Vector3(0.0000, 3.3827, 0.0000)
+
+[node name="GapRubble1" parent="." instance=ExtResource("rock_s")]
+position = Vector3(31.5376, 18.6089, 88.0348)
+rotation_degrees = Vector3(0.0000, 358.9867, 0.0000)
+
+[node name="GapRubble2" parent="." instance=ExtResource("rock_m")]
+position = Vector3(37.8575, 18.4903, 91.2719)
+rotation_degrees = Vector3(0.0000, 152.6229, 0.0000)
+
+[node name="GapRubble3" parent="." instance=ExtResource("rock_m")]
+position = Vector3(33.4950, 18.4976, 86.7121)
+rotation_degrees = Vector3(0.0000, 265.3637, 0.0000)
+
+[node name="GapRubble4" parent="." instance=ExtResource("rock_l")]
+position = Vector3(38.1464, 18.6546, 97.6474)
+rotation_degrees = Vector3(0.0000, 14.7213, 0.0000)
+
+[node name="GapRubble5" parent="." instance=ExtResource("rock_m")]
+position = Vector3(36.8880, 18.4711, 88.9887)
+rotation_degrees = Vector3(0.0000, 44.0184, 0.0000)
+
+[node name="GapRubble6" parent="." instance=ExtResource("rock_s")]
+position = Vector3(37.3509, 18.6306, 95.2855)
+rotation_degrees = Vector3(0.0000, 234.5804, 0.0000)
+
+[node name="GapRubble7" parent="." instance=ExtResource("rock_s")]
+position = Vector3(33.4031, 18.5562, 88.4213)
+rotation_degrees = Vector3(0.0000, 147.8241, 0.0000)
+
+[node name="OldLine" parent="." type="Node3D"]
+script = ExtResource("rline")
+points = PackedVector3Array(-26, 0, 184, -14, 0, 150, -2, 0, 120, 14, 0, 84, 32, 0, 44)
+spacing = 14.0
+offset = 3.0
+wire = true
+sag = 0.5
+lit_count = 0
+leaning = PackedInt32Array(2)
+fallen = PackedInt32Array(4)
+age = 2
+
+[node name="Soundscape" parent="." type="Node3D"]
+script = ExtResource("soundscape")
+
+[node name="Wind" parent="." instance=ExtResource("wind")]
+toward_deg = 200.0
+speed = 3.5
+
+[node name="Views" parent="." type="Node3D"]
+
+[node name="EvBellBefore" parent="Views" type="Marker3D"]
+script = ExtResource("marker")
+position = Vector3(-27.0000, 21.7672, 181.0000)
+aim = true
+aim_at = Vector3(-19.0000, 23.0123, 172.0000)
+note = "the bell at the pool, unrung"
+metadata/events = {"*": "start"}
+
+[node name="EvBellAfter" parent="Views" type="Marker3D"]
+script = ExtResource("marker")
+position = Vector3(-27.0000, 21.7670, 181.0100)
+aim = true
+aim_at = Vector3(-19.0000, 23.0123, 172.0000)
+note = "the bell swinging"
+metadata/events = {"Bell": 4.0, "*": "start"}
+
+[node name="EvSluiceBefore" parent="Views" type="Marker3D"]
+script = ExtResource("marker")
+position = Vector3(62.0000, 19.3992, -42.0000)
+aim = true
+aim_at = Vector3(90.0000, 34.0000, -38.0000)
+note = "the fallen reach, dry channel"
+metadata/events = {"*": "start"}
+
+[node name="EvSluiceAfter" parent="Views" type="Marker3D"]
+script = ExtResource("marker")
+position = Vector3(62.0000, 19.3991, -42.0100)
+aim = true
+aim_at = Vector3(90.0000, 34.0000, -38.0000)
+note = "water down the channel, pouring at the break"
+metadata/events = {"Sluice": "done", "*": "start"}
+
+[node name="EvLanternsBefore" parent="Views" type="Marker3D"]
+script = ExtResource("marker")
+position = Vector3(84.0000, 20.0183, -112.0000)
+aim = true
+aim_at = Vector3(104.0000, 36.0000, -215.0000)
+note = "the climb, lanterns dark"
+metadata/events = {"*": "start"}
+
+[node name="EvLanternsAfter" parent="Views" type="Marker3D"]
+script = ExtResource("marker")
+position = Vector3(84.0000, 20.0191, -112.0100)
+aim = true
+aim_at = Vector3(104.0000, 36.0000, -215.0000)
+note = "the lantern line lit up the notch"
+metadata/events = "done"
+
+[node name="EvTowerBefore" parent="Views" type="Marker3D"]
+script = ExtResource("marker")
+position = Vector3(112.0000, 44.9263, -223.0000)
+aim = true
+aim_at = Vector3(136.0000, 74.1865, -214.0000)
+note = "the tower, dark, evening not yet"
+metadata/events = {"*": "start"}
+
+[node name="EvTowerAfter" parent="Views" type="Marker3D"]
+script = ExtResource("marker")
+position = Vector3(112.0000, 44.9267, -223.0100)
+aim = true
+aim_at = Vector3(136.0000, 74.1865, -214.0000)
+note = "the tower lit, light turned to evening"
+metadata/events = "done"
+
+[node name="Clouds" parent="." instance=ExtResource("clouds")]

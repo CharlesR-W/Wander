@@ -80,7 +80,7 @@ TOO_BROAD = {"", "places", "assets", "core", "assets/library", "assets/shared"}
 TOOLING = (".md", ".html", ".py", ".sh", ".import", ".uid")
 # Files the game reads with FileAccess (not resources): Godot's "resources" export filter drops
 # them, so they go in the preset's include_filter, and the pack check below asserts they shipped.
-DATA = (".json", ".txt", ".csv", ".cfg", ".ini", ".dat", ".yaml", ".xml")
+DATA = (".json", ".txt", ".csv", ".cfg", ".ini", ".dat", ".yaml", ".xml", ".r16", ".rg8", ".rgba8")   # .r16/.rg8: Terrain height and paint maps
 
 
 def closure(roots: list[str]) -> tuple[list[str], list[str], list[str]]:

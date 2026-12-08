@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-urban/models/detail-awning-small.glb" id="1_0emcc"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_21bn8"]
+points = PackedVector3Array(1.04615, 0, -0.2625, 1.04615, 0, -0.525, 1.04615, 0.98279995, 0.525, 1.04615, 0.17289999, -0.0721, 1.04615, 0.7147, 0.525, -1.04615, 0, -0.2625, -1.04615, 0, -0.525, -1.04615, 0.98279995, 0.525, -1.04615, 0.17289999, -0.0721, -1.04615, 0.7147, 0.525, 1.04615, 0, 0.525, 1.04615, 0.17289999, 0.525, -1.04615, 0, 0.525, -1.04615, 0.17289999, 0.525)
+
+[node name="detail_awning_small" type="Node3D" unique_id=438646266]
+metadata/kind = "prop"
+metadata/size_m = Vector3(2.0922785, 0.9827677, 1.0500001)
+metadata/min_m = Vector3(-1.0461392, 0, -0.52500004)
+metadata/source = "res://assets/ps1/kenney-retro-urban/models/detail-awning-small.glb"
+metadata/scale = 3.5
+metadata/collision = "convex"
+
+[node name="Model" type="Node3D" parent="." unique_id=148405462 instance=ExtResource("1_0emcc")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1822601032]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=776492949]
+shape = SubResource("ConvexPolygonShape3D_21bn8")

@@ -1,0 +1,150 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/events/sequence.gd" id="seq"]
+[ext_resource type="Script" path="res://core/kit/events/seq_step.gd" id="step"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/events/ev_trigger_zone.tscn" id="zone"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/events/ev_lantern_line.tscn" id="lanterns"]
+[ext_resource type="Material" path="res://core/look/water.tres" id="water"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/sfx/ev_water_drain.ogg" id="drain"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/sfx/ev_rumble.ogg" id="rumble"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+
+[sub_resource type="PlaneMesh" id="sea"]
+size = Vector2(6000, 6000)
+
+[sub_resource type="BoxShape3D" id="guard"]
+size = Vector3(0.6, 3.2, 22.5)
+
+[sub_resource type="Resource" id="s_rumble"]
+script = ExtResource("step")
+kind = "sound"
+target = NodePath("../TideVoice")
+stream = ExtResource("rumble")
+volume_db = -4.0
+pitch = 0.7
+unit_size = 40.0
+
+[sub_resource type="Resource" id="s_drain"]
+script = ExtResource("step")
+kind = "sound"
+at = 1.5
+target = NodePath("../TideVoice")
+stream = ExtResource("drain")
+volume_db = -2.0
+pitch = 0.6
+unit_size = 40.0
+
+[sub_resource type="Resource" id="s_guard"]
+script = ExtResource("step")
+kind = "set"
+at = 0.5
+target = NodePath("../CoveGuard")
+property = "process_mode"
+to = 4
+
+[sub_resource type="Resource" id="s_ebb"]
+script = ExtResource("step")
+kind = "tween"
+target = NodePath("../HighTide")
+property = "position:y"
+from = 1.8
+to = -0.4
+duration = 26.0
+trans = 1
+easing = 2
+
+[sub_resource type="Resource" id="s_hide"]
+script = ExtResource("step")
+kind = "set"
+at = 26.2
+target = NodePath("../HighTide")
+property = "visible"
+to = false
+
+; The events of the approach (adv-stacks): instanced by layout.toml at the origin, so positions are world.
+; 1. The sea draws back. At the start the tide is in: a second sea plane (HighTide) at 1.8 m drowns the strand
+;    and the causeway (crest 1.5), leaving the instrument posts standing out of the water. Entering the keepers'
+;    cave from the cove (TideZone) plays Tide: the plane sinks under the flats over 26 s (watch it from the boat
+;    store through the south mouth), then hides; the terrain's own sea (0 m) is left in the pools.
+;    CoveGuard keeps the player out of the drowned west end of the cove until then.
+; 2. When the water has gone the lanterns light one by one along the causeway (Tide `then`).
+; Harness: Tide has preview_done, so every view shows the tide out unless its marker says otherwise (the views
+; below); `walk` runs with it done.
+[node name="Events" type="Node3D"]
+
+[node name="HighTide" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.8, 0)
+mesh = SubResource("sea")
+material_override = ExtResource("water")
+cast_shadow = 0
+
+[node name="CoveGuard" type="StaticBody3D" parent="."]
+position = Vector3(-48.6, 1.0, -179.6)
+
+[node name="Shape" type="CollisionShape3D" parent="CoveGuard"]
+position = Vector3(0, 1.6, 0)
+shape = SubResource("guard")
+
+[node name="TideVoice" type="Node3D" parent="."]
+position = Vector3(-20, 3, -118)
+
+[node name="Tide" type="Node3D" parent="."]
+script = ExtResource("seq")
+steps = Array[ExtResource("step")]([SubResource("s_rumble"), SubResource("s_drain"), SubResource("s_guard"), SubResource("s_ebb"), SubResource("s_hide")])
+then = [NodePath("../Lanterns")]
+then_delay = 1.5
+preview_done = true
+
+[node name="TideZone" parent="." instance=ExtResource("zone")]
+position = Vector3(-30.1, 2.3, -166.5)
+size = Vector3(6, 4, 4)
+targets = [NodePath("../Tide")]
+
+[node name="Lanterns" parent="." instance=ExtResource("lanterns")]
+points = PackedVector3Array(-23.0, 0, -138.5, -21, 0, -122, -14, 0, -104, -6, 0, -86, -4, 0, -70, -5.2, 0, -60)
+spacing = 10.5
+side = 2.6
+interval = 0.9
+
+; ---- views (before / after pairs 1 cm apart)
+[node name="Views" type="Node3D" parent="."]
+
+[node name="ShotHeadland" type="Marker3D" parent="Views"]
+position = Vector3(-128, 29.95, -232)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 30, 0)
+note = "the first view, the tide in: the bay, the stack and the machine, the instrument posts standing out of the sea"
+metadata/events = "start"
+
+[node name="EvTideIn" type="Marker3D" parent="Views"]
+position = Vector3(-29.3, 4.0, -161.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-10, 16, -40)
+note = "from the boat store out of the south mouth, the tide in"
+metadata/events = "start"
+
+[node name="EvTideMid" type="Marker3D" parent="Views"]
+position = Vector3(-29.3, 4.0, -161.49)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-10, 16, -40)
+note = "the sea drawing back, 13 s in"
+metadata/events = {"Tide": 13.0}
+
+[node name="ShotCaveOut" type="Marker3D" parent="Views"]
+position = Vector3(-29.3, 4.0, -161.48)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-10, 16, -40)
+note = "the tide gone, the causeway and its lanterns uncovered (dream-stacks-2)"
+metadata/events = {"Tide": "done", "*": "start"}
+
+[node name="EvLedgeTideIn" type="Marker3D" parent="Views"]
+position = Vector3(-79, 16.07, -195.4)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 22, 0)
+note = "from the ledge stair, the tide in: the causeway drowned, the posts in the sea"
+metadata/events = "start"

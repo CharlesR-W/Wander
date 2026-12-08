@@ -1,0 +1,33 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://core/kit/forest/forest_bark.gdshader" id="sh"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/bark_willow/bark_willow_diff_2k.jpg" id="ba"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/bark_willow/bark_willow_nor_gl_2k.jpg" id="bn"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/bark_willow/bark_willow_rough_2k.jpg" id="br"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/bark_willow/bark_willow_ao_2k.jpg" id="bo"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Moss002/Moss002_2K-JPG_Color.jpg" id="ma"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Moss002/Moss002_2K-JPG_NormalGL.jpg" id="mn"]
+
+[resource]
+resource_name = "giant_bark: Poly Haven bark_willow (deep furrows) with Moss002 on tops, in furrows and climbing from the ground"
+shader = ExtResource("sh")
+shader_parameter/bark_albedo = ExtResource("ba")
+shader_parameter/bark_normal = ExtResource("bn")
+shader_parameter/bark_rough = ExtResource("br")
+shader_parameter/bark_ao = ExtResource("bo")
+shader_parameter/bark_tint = Color(0.85, 0.78, 0.72, 1)
+shader_parameter/bark_normal_depth = 1.5
+shader_parameter/moss_albedo = ExtResource("ma")
+shader_parameter/moss_normal = ExtResource("mn")
+shader_parameter/moss_tint = Color(0.9, 0.95, 0.75, 1)
+shader_parameter/moss_tile = 0.7
+shader_parameter/moss_cover = 0.3
+shader_parameter/moss_soft = 0.25
+shader_parameter/moss_breakup = 0.6
+shader_parameter/moss_floor = 0.1
+shader_parameter/moss_rough = 0.9
+shader_parameter/moss_base_height = 3.5
+shader_parameter/moss_base_amount = 0.9
+shader_parameter/moss_streaks = 0.45
+shader_parameter/worn_tint = Color(0.7, 0.52, 0.36, 1)
+shader_parameter/moss_wrap = 0.25

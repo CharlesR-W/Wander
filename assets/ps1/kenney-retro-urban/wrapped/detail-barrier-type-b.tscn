@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-urban/models/detail-barrier-type-b.glb" id="1_kkflc"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1qqbm"]
+points = PackedVector3Array(0.75775, 1.05, 0, 0.75775, 0, -0.2345, 0.99224997, 0, -0.2345, 0.99224997, 1.05, 0, 0.99224997, 0, 0.2345, 0.75775, 0, 0.2345, -0.75775, 1.05, 0, -0.75775, 0, 0.2345, -0.99224997, 0, 0.2345, -0.99224997, 1.05, 0, -0.99224997, 0, -0.2345, -0.75775, 0, -0.2345, 0.75775, 1.05, 0.08749999, 0.75775, 1.05, -0.08749999, 0.75775, 0.6999999, -0.08749999, 0.75775, 0.6999999, 0, 0.75775, 0.6999999, 0.08749999, 0.52325, 0.6999999, 0.08749999, -0.75775, 0.6999999, -0.08749999, -0.52325, 0.6999999, 0.08749999, -0.75775, 0.6999999, 0.08749999, -0.75775, 0.6999999, 0, 0.52325, 1.05, -0.08749999, 0.52325, 1.05, 0.08749999, -0.52325, 1.05, -0.08749999, -0.52325, 1.05, 0.08749999, -0.75775, 1.05, -0.08749999, -0.75775, 1.05, 0.08749999)
+
+[node name="detail_barrier_type_b" type="Node3D" unique_id=641403286]
+metadata/kind = "prop"
+metadata/size_m = Vector3(1.9844999, 1.0500001, 0.46899995)
+metadata/min_m = Vector3(-0.99224997, 0, -0.23449998)
+metadata/source = "res://assets/ps1/kenney-retro-urban/models/detail-barrier-type-b.glb"
+metadata/scale = 3.5
+metadata/collision = "convex"
+
+[node name="Model" type="Node3D" parent="." unique_id=228149293 instance=ExtResource("1_kkflc")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=2094660975]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1464454447]
+shape = SubResource("ConvexPolygonShape3D_1qqbm")

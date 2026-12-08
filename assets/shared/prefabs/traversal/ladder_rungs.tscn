@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/traversal/trail_ladder.gd" id="script"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_timber_dark.tres" id="dark"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_iron.tres" id="iron"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_rope.tres" id="rope"]
+
+[node name="ladder_rungs" type="Node3D"]
+script = ExtResource("script")
+height = 5.0
+style = "rungs"
+standoff = 0.3
+timber_material = ExtResource("dark")
+iron_material = ExtResource("iron")
+rope_material = ExtResource("rope")
+metadata/summary = "Iron staples up a rock face (TrailLadder style rungs): 5 m to a landing 0.3 m behind (-Z), hand staples over the lip; climb face +Z; climbable by the player and `wander walk`"
+metadata/radius = 0.5
+metadata/scatter = false

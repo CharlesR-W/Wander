@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ps1/textures/grass.png" id="albedo"]
+
+[resource]
+texture_filter = 0
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.714285714, 0.714285714, 0.714285714)
+albedo_texture = ExtResource("albedo")

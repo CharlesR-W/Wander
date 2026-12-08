@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/rough_wood/rough_wood_diff_2k.jpg" id="albedo"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/rough_wood/rough_wood_nor_gl_2k.jpg" id="normal"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/rough_wood/rough_wood_rough_2k.jpg" id="roughness"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/rough_wood/rough_wood_ao_2k.jpg" id="ao"]
+
+[resource]
+resource_name = "trail timber: weathered grey grain (Poly Haven rough_wood, CC0), UV-mapped: the traversal kit writes UVs in metres with V along each piece, so grain follows planks and posts and moving parts don't swim. Not for CSG (use trail_timber_tri)"
+texture_filter = 5
+uv1_scale = Vector3(2, 2, 1)
+albedo_color = Color(0.9, 0.86, 0.8, 1)
+albedo_texture = ExtResource("albedo")
+normal_enabled = true
+normal_texture = ExtResource("normal")
+roughness_texture = ExtResource("roughness")
+roughness_texture_channel = 0
+ao_enabled = true
+ao_texture = ExtResource("ao")
+ao_texture_channel = 0

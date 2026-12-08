@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/dining_table/dining_table.gltf" id="table"]
+[ext_resource type="PackedScene" path="res://assets/library/models/painted_wooden_chair_01/painted_wooden_chair_01.gltf" id="chair"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/tablecloth_dining.tscn" id="k_cloth"]
+
+[sub_resource type="BoxShape3D" id="colTable"]
+size = Vector3(1.69, 0.83, 1.04)
+
+[sub_resource type="BoxShape3D" id="colChair"]
+size = Vector3(0.43, 0.96, 0.54)
+
+[node name="KitchenTableSet" type="Node3D"]
+metadata/summary = "Dining table with a gingham tablecloth and 3 painted chairs, about 2.4x1.7x0.95 m, from home_kitchen Table set, collider: boxes"
+
+[node name="Pivot" type="Node3D" parent="."]
+
+[node name="Table" type="Node3D" parent="Pivot"]
+position = Vector3(0, 0, 0)
+
+[node name="Model" parent="Pivot/Table" instance=ExtResource("table")]
+scale = Vector3(0.75, 0.95, 0.75)
+
+[node name="Body" type="StaticBody3D" parent="Pivot/Table"]
+
+[node name="Shape" type="CollisionShape3D" parent="Pivot/Table/Body"]
+position = Vector3(0, 0.415, 0)
+shape = SubResource("colTable")
+
+[node name="ChairN1" type="Node3D" parent="Pivot"]
+position = Vector3(-0.4, 0, -0.75)
+
+[node name="Model" parent="Pivot/ChairN1" instance=ExtResource("chair")]
+rotation_degrees = Vector3(0, 8, 0)
+
+[node name="Body" type="StaticBody3D" parent="Pivot/ChairN1"]
+
+[node name="Shape" type="CollisionShape3D" parent="Pivot/ChairN1/Body"]
+position = Vector3(0, 0.48, 0)
+shape = SubResource("colChair")
+
+[node name="ChairN2" type="Node3D" parent="Pivot"]
+position = Vector3(0.4, 0, -0.83)
+
+[node name="Model" parent="Pivot/ChairN2" instance=ExtResource("chair")]
+rotation_degrees = Vector3(0, -12, 0)
+
+[node name="Body" type="StaticBody3D" parent="Pivot/ChairN2"]
+
+[node name="Shape" type="CollisionShape3D" parent="Pivot/ChairN2/Body"]
+position = Vector3(0, 0.48, 0)
+shape = SubResource("colChair")
+
+[node name="ChairS" type="Node3D" parent="Pivot"]
+position = Vector3(1.15, 0, 0)
+
+[node name="Model" parent="Pivot/ChairS" instance=ExtResource("chair")]
+rotation_degrees = Vector3(0, -85, 0)
+
+[node name="Body" type="StaticBody3D" parent="Pivot/ChairS"]
+
+[node name="Shape" type="CollisionShape3D" parent="Pivot/ChairS/Body"]
+position = Vector3(0, 0.48, 0)
+shape = SubResource("colChair")
+
+[node name="Tablecloth" parent="Pivot" instance=ExtResource("k_cloth")]
+position = Vector3(0, 0, 0)
+
+[node name="dining_table_cloth" parent="Pivot/Table/Model" index="1"]
+visible = false
+
+[editable path="Pivot/Table/Model"]

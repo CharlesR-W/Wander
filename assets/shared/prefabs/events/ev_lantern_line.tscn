@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/events/lantern_line.gd" id="s"]
+
+[node name="ev_lantern_line" type="Node3D"]
+script = ExtResource("s")
+metadata/summary = "Lanterns on timber posts along a polyline (points), lighting one after another; emissive glass + halos, only 2 real lights follow the camera"

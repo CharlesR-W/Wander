@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/sound_point.gd" id="sp"]
+
+[node name="SoundMastCreak" type="AudioStreamPlayer3D"]
+script = ExtResource("sp")
+sound_path = "res://assets/shared/audio/ambience/out_creak_mast.ogg"
+volume_db = -6.0
+unit_size = 3.0
+max_distance = 40.0
+pitch_jitter = 0.06
+metadata/summary = "Sparse slow creaks of a windmill, mast or old gate in the wind (out_creak_mast, mono loop). Put it at the hub or the hinge; vary pitch_scale between neighbours."

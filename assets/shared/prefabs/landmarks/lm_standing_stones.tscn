@@ -1,0 +1,153 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/shared/prefabs/landmarks/landmark.gd" id="lm"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/landmarks/mesh/lm_standing_stones.obj" id="near"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/landmarks/mesh/lm_standing_stones_far.obj" id="far"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/landmarks/materials/lm_standing_stones_far.tres" id="farmat"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/landmarks/materials/lm_monolith.tres" id="m_rock"]
+
+[sub_resource type="BoxShape3D" id="shape0"]
+size = Vector3(1.9856, 6.4, 0.7193)
+
+[sub_resource type="BoxShape3D" id="shape1"]
+size = Vector3(1.8031, 5.4053, 0.6415)
+
+[sub_resource type="BoxShape3D" id="shape2"]
+size = Vector3(1.691, 4.5849, 0.5859)
+
+[sub_resource type="BoxShape3D" id="shape3"]
+size = Vector3(1.7628, 4.0487, 0.6046)
+
+[sub_resource type="BoxShape3D" id="shape4"]
+size = Vector3(1.6019, 4.0943, 0.5993)
+
+[sub_resource type="BoxShape3D" id="shape5"]
+size = Vector3(1.5012, 0.7, 3.1265)
+
+[sub_resource type="BoxShape3D" id="shape6"]
+size = Vector3(1.8839, 5.2, 0.6346)
+
+[sub_resource type="BoxShape3D" id="shape7"]
+size = Vector3(1.6018, 3.1488, 0.5068)
+
+[sub_resource type="BoxShape3D" id="shape8"]
+size = Vector3(1.6042, 3.6758, 0.5667)
+
+[sub_resource type="BoxShape3D" id="shape9"]
+size = Vector3(1.7842, 0.7, 4.1902)
+
+[sub_resource type="BoxShape3D" id="shape10"]
+size = Vector3(1.8111, 5.3131, 0.6254)
+
+[sub_resource type="BoxShape3D" id="shape11"]
+size = Vector3(1.8106, 5.504, 0.6673)
+
+[sub_resource type="BoxShape3D" id="shape12"]
+size = Vector3(2.1459, 7, 0.7627)
+
+[sub_resource type="BoxShape3D" id="shape13"]
+size = Vector3(1.71, 5.2, 1.045)
+
+[sub_resource type="BoxShape3D" id="shape14"]
+size = Vector3(1.71, 0.7, 2.21)
+
+[node name="lm_standing_stones" type="Node3D"]
+script = ExtResource("lm")
+near_end = 150
+metadata/summary = "Stone circle, 30 x 37 x 7.2 m (13 grey lichened slabs on a 13 m ring, 3-7 m tall, tallest pair at the entrance on +Z; two fallen, a recumbent slab at the centre, an outlier 22 m out on +Z); generated (rock_face_02, CC0, world triplanar); box colliders; no light"
+metadata/landmark = true
+metadata/size = Vector3(30.8651, 7.4439, 37.5623)
+metadata/pad = Vector2(32, 48)
+metadata/tris = 3990
+metadata/tris_far = 840
+metadata/draws = "near 1 surfaces (+ shadow pass), far 1"
+metadata/radius = 14
+metadata/entrance = "+Z"
+
+[node name="Near" type="Node3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="Near"]
+mesh = ExtResource("near")
+surface_material_override/0 = ExtResource("m_rock")
+
+[node name="Far" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("far")
+surface_material_override/0 = ExtResource("farmat")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="S0" type="CollisionShape3D" parent="Body"]
+position = Vector3(-3.1111, 3.2, 12.6222)
+rotation_degrees = Vector3(0, -20.6872, 0)
+shape = SubResource("shape0")
+
+[node name="S1" type="CollisionShape3D" parent="Body"]
+position = Vector3(-8.6206, 2.7027, 9.7306)
+rotation_degrees = Vector3(0, -48.9385, 0)
+shape = SubResource("shape1")
+
+[node name="S2" type="CollisionShape3D" parent="Body"]
+position = Vector3(-12.1552, 2.2924, 4.6099)
+rotation_degrees = Vector3(0, -64.0011, 0)
+shape = SubResource("shape2")
+
+[node name="S3" type="CollisionShape3D" parent="Body"]
+position = Vector3(-12.9052, 2.0243, -1.567)
+rotation_degrees = Vector3(0, -95.6894, 0)
+shape = SubResource("shape3")
+
+[node name="S4" type="CollisionShape3D" parent="Body"]
+position = Vector3(-10.6988, 2.0471, -7.3848)
+rotation_degrees = Vector3(0, -127.9816, 0)
+shape = SubResource("shape4")
+
+[node name="S5" type="CollisionShape3D" parent="Body"]
+position = Vector3(-6.0414, 0.25, -11.5109)
+rotation_degrees = Vector3(0, -132.4161, 0)
+shape = SubResource("shape5")
+
+[node name="S6" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 2.6, -13)
+rotation_degrees = Vector3(0, -186.9954, 0)
+shape = SubResource("shape6")
+
+[node name="S7" type="CollisionShape3D" parent="Body"]
+position = Vector3(6.0414, 1.5744, -11.5109)
+rotation_degrees = Vector3(0, -210.666, 0)
+shape = SubResource("shape7")
+
+[node name="S8" type="CollisionShape3D" parent="Body"]
+position = Vector3(10.6988, 1.8379, -7.3848)
+rotation_degrees = Vector3(0, -232.2007, 0)
+shape = SubResource("shape8")
+
+[node name="S9" type="CollisionShape3D" parent="Body"]
+position = Vector3(12.9052, 0.25, -1.567)
+rotation_degrees = Vector3(0, -234.4058, 0)
+shape = SubResource("shape9")
+
+[node name="S10" type="CollisionShape3D" parent="Body"]
+position = Vector3(12.1552, 2.6566, 4.6099)
+rotation_degrees = Vector3(0, -286.655, 0)
+shape = SubResource("shape10")
+
+[node name="S11" type="CollisionShape3D" parent="Body"]
+position = Vector3(8.6206, 2.752, 9.7306)
+rotation_degrees = Vector3(0, -314.2284, 0)
+shape = SubResource("shape11")
+
+[node name="S12" type="CollisionShape3D" parent="Body"]
+position = Vector3(3.1111, 3.5, 12.6222)
+rotation_degrees = Vector3(0, -344.6439, 0)
+shape = SubResource("shape12")
+
+[node name="S13" type="CollisionShape3D" parent="Body"]
+position = Vector3(1, 2.6, 22)
+rotation_degrees = Vector3(0, 20, 0)
+shape = SubResource("shape13")
+
+[node name="S14" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.25, -1)
+rotation_degrees = Vector3(0, 75, 0)
+shape = SubResource("shape14")

@@ -1,0 +1,19 @@
+# Review: q2-house-ps1
+
+Verdict: Indoors, the house mostly works: the warm hall runner, the checked tablecloth set for one and the armchair by the window feel lived-in, but the outside of the house is plain flat boxes, and the stair and attic go cold and generic just where the walk should end on its strongest image (the dust-sheeted furniture).
+
+Score: 6/10
+
+## Changes, ranked
+
+1. **Attic (Shot_attic_Roof, walk 15–16): the attic is missing the main thing in the brief.** No dust sheets are visible. The room has a dress form, a leaning mirror, a cardboard box and a few crates spread thinly across a bare floor. Put 5–7 pieces of furniture under pale, slightly translucent sheets (draped boxes or cloth meshes over a chair, a wardrobe, a table and a stacked pair) along the low eaves. Leave one corner of a sheet pulled back to show a chair leg. Add a small gable window with a warm orange shaft of sunlight and some dust motes. The bare bulb at the apex is a flat white dot with no glow: give it a warm emissive and a small omni light, or swap it for a dangling pull-cord bulb.
+
+2. **Stairwell (Shot_stair_Climb, walk 13–15): the materials and lighting are wrong.** The steps use a black-and-white speckled granite texture that looks like an office lobby, the walls are flat cool grey-white, and a flush ceiling disc lights it evenly. It breaks the warm palette everywhere else. Make the treads dark wood or worn carpet with a stair runner. Use the hall's warm plaster or a faded wallpaper on the walls. Replace the ceiling disc with a dim warm sconce partway up, and hang one or two framed photos on the climbing wall. The granite also shows through the attic doorway, so fixing it improves that view as well.
+
+3. **Exterior massing (00_spawn, Shot_yard_Gate, Shot_porch_Approach): the house reads as untextured boxes.** The walls are flat mauve slabs with no roof, no siding and almost no windows on the front. In Shot_porch_Approach the porch entrance is a hollow box sticking out of a blank wall, and the yard side shows a raw rock cliff edge at the left. Add a pitched roof that matches the attic gable, and apply a siding or brick texture with trim. Cut 2–3 front windows lit warm from inside, which also sells "dusk, someone's lights still on". Push the rock edge back or hide it behind a hedge or fence.
+
+4. **Hall coats (Shot_hall_Length, ShotJoin_hall-S_porch, walk 02 and 12): the coats are flat coloured slabs.** The hooks are good, but the "coats" are tall rectangular panels in navy, olive and tan, and a large plain brown box (a dresser or wardrobe?) fills the right of the frame. Replace them with draped coat meshes, or at least tapered shapes with a collar and fabric texture. Hang a hat or scarf on one hook, put a pair of shoes or wellies on the mat below, and give the brown box doors and handles or swap it for a shoe bench.
+
+5. **Sunlight through windows (living, kitchen, attic): the "warm low sun" never comes in.** Interiors are lit evenly by ceiling bulbs and lamps. The living-room window shows a pale flat sky with no light falling into the room. Add one low-angle warm directional light, or spot "sun patch" lights, so that orange rectangles fall across the living-room rug and armchair and the kitchen floor. Dim the ceiling bulbs a little so these patches read. This is the cheapest way to get the brief's mood.
+
+6. **Kitchen and back rooms (walk 06–10): bare walls where the eye lands.** The green kitchen walls between doors are bare apart from a calendar and a clock, and walk 08 is almost entirely empty wall plus a door. Hang a tea-towel rail, a shelf of jars and a framed print. Put a radio or fruit bowl on the counter and a chair pushed back from the table. Also add text to the blank "For Sale" sign at the gate (00_spawn), such as "SOLD" or "UNDER OFFER", since it sets the premise of the whole walk.

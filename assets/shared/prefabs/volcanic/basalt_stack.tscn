@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/volcanic/basalt_columns.gd" id="s"]
+
+[node name="BasaltStack" type="Node3D"]
+script = ExtResource("s")
+metadata/summary = "BasaltColumns stack: a free-standing column cluster, tallest in the middle (a tower, a sea stack, a beacon plinth)"
+mode = "stack"
+extent = Vector2(3.2, 3.2)
+radius = 0.55
+height = Vector2(1.5, 14)
+stack_shape = 1.6
+top_jitter = 1.2
+rubble = 14
+rubble_spread = 3.0

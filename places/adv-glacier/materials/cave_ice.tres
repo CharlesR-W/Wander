@@ -1,0 +1,45 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://places/adv-glacier/materials/cave_ice.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/shared/materials/ice_scallops.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/shared/materials/ice_cracks.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/gravel_ground_01/gravel_ground_01_diff_2k.jpg" id="4"]
+
+[sub_resource type="FastNoiseLite" id="n"]
+noise_type = 1
+frequency = 0.02
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="nt"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("n")
+
+[resource]
+resource_name = "adv-glacier cave ice (copy of glacier_massif.tres on the place's cave_ice shader: deep, banded, dim inside)"
+shader = ExtResource("1")
+shader_parameter/mode = 1
+shader_parameter/scallop_tex = ExtResource("2")
+shader_parameter/crack_tex = ExtResource("3")
+shader_parameter/dirt_tex = ExtResource("4")
+shader_parameter/macro_tex = SubResource("nt")
+shader_parameter/firn_line = 120.0
+shader_parameter/top_normal = 0.5
+shader_parameter/normal_strength = 0.28
+shader_parameter/scallop_scale = 0.045
+shader_parameter/glow_energy = 2.2
+shader_parameter/glow_color = Color(0.12, 0.42, 0.95, 1)
+shader_parameter/body_shallow = Color(0.42, 0.62, 0.78, 1)
+shader_parameter/body_deep = Color(0.02, 0.14, 0.34, 1)
+shader_parameter/cell_glow = 0.12
+shader_parameter/cell_tint = 0.3
+shader_parameter/glow_low = 0.25
+shader_parameter/glow_y0 = 42.0
+shader_parameter/glow_y1 = 72.0
+shader_parameter/glow_patch = 0.7
+shader_parameter/in_strata = 0.85
+shader_parameter/in_strata_spacing = 2.6
+shader_parameter/bubbles = 0.8
+shader_parameter/in_normal = 0.45
+shader_parameter/in_crust = 0.35

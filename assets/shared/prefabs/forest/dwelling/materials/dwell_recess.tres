@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/rough_wood/rough_wood_diff_2k.jpg" id="albedo"]
+
+[resource]
+resource_name = "forest dwelling: the dark reveal and casing round a trunk door (rough_wood, nearly black)"
+texture_filter = 5
+uv1_scale = Vector3(2, 2, 1)
+albedo_color = Color(0.13, 0.1, 0.08, 1)
+albedo_texture = ExtResource("albedo")
+roughness = 0.95

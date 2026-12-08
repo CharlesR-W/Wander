@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/wind.tscn" id="a_wind"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/air_motes.tscn" id="a_motes"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/mist_hollow.tscn" id="a_mist"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/bird_raptor.tscn" id="a_raptor"]
+[ext_resource type="Script" path="res://core/kit/soundscape.gd" id="soundscape"]
+
+[node name="Extras" type="Node3D"]
+
+[node name="Ambient" type="Node3D" parent="."]
+
+[node name="Wind" parent="Ambient" instance=ExtResource("a_wind")]
+toward_deg = 50.0
+strength = 0.8
+
+[node name="Dust" parent="Ambient" instance=ExtResource("a_motes")]
+amount = 60
+color = Color(1, 0.86, 0.68, 0.25)
+
+[node name="HazeSlot" parent="Ambient" instance=ExtResource("a_mist")]
+position = Vector3(0, 2.2, -45)
+extent = Vector3(3.5, 3, 20)
+amount = 8
+color = Color(1, 0.84, 0.66, 0.1)
+
+[node name="HazeBasin" parent="Ambient" instance=ExtResource("a_mist")]
+position = Vector3(6, 2.5, -112)
+extent = Vector3(40, 3, 30)
+amount = 10
+color = Color(1, 0.86, 0.7, 0.07)
+
+[node name="Raptor" parent="Ambient" instance=ExtResource("a_raptor")]
+position = Vector3(10, 75, -105)
+
+[node name="Soundscape" type="Node3D" parent="."]
+script = ExtResource("soundscape")
+wind = 0.45
+layer_db = {"birds_day": -10.0, "gulls": -60.0, "sea_far": -60.0, "sea_shore": -60.0}
+event_weights = {"dog": 0.0, "sheep": 0.0, "bell": 0.0, "rocks": 2.0, "gust": 1.5}

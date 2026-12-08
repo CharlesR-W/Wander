@@ -1,0 +1,381 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/doorway.gd" id="doorway"]
+[ext_resource type="PackedScene" path="res://assets/shared/environments/vista_clear_day.tscn" id="environment"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/trim_paint.tres" id="trim"]
+[ext_resource type="Material" path="res://assets/shared/materials/door_wood.tres" id="leafmat"]
+[ext_resource type="Material" path="res://assets/shared/materials/knob.tres" id="knob"]
+[ext_resource type="Script" path="res://core/kit/terrain.gd" id="terrain"]
+[ext_resource type="Material" path="res://places/adv-railway/materials/ground_rail.tres" id="t_material"]
+[ext_resource type="Script" path="res://core/kit/module_lights.gd" id="module_lights"]
+[ext_resource type="Environment" path="res://places/adv-railway/materials/look_afternoon.tres" id="look_override"]
+[ext_resource type="Texture2D" path="res://assets/shared/prefabs/nature/textures/moor_tufts_grass.png" id="gt_moor_tufts_grass"]
+[ext_resource type="Script" path="res://core/kit/farland.gd" id="farland"]
+[ext_resource type="Script" path="res://assets/shared/prefabs/nature/nature_scatter.gd" id="nature_scatter"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/tree_spruce_a.tscn" id="sc_tree_spruce_a"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/tree_spruce_b.tscn" id="sc_tree_spruce_b"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/tree_dead.tscn" id="sc_tree_dead"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/tree_pine_a.tscn" id="sc_tree_pine_a"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/tree_pine_b.tscn" id="sc_tree_pine_b"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/cover_heather.tscn" id="sc_cover_heather"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/cover_moor_grass.tscn" id="sc_cover_moor_grass"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/shrub_gorse.tscn" id="sc_shrub_gorse"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_boulder_small.tscn" id="sc_rock_boulder_small"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_boulder_medium.tscn" id="sc_rock_boulder_medium"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_boulder_large.tscn" id="sc_rock_boulder_large"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_outcrop.tscn" id="sc_rock_outcrop"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_outcrop_b.tscn" id="sc_rock_outcrop_b"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/cliff_face_a.tscn" id="sc_cliff_face_a"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/cliff_face_b.tscn" id="sc_cliff_face_b"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/reeds_green.tscn" id="sc_reeds_green"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/relics/rl_camp.tscn" id="pf_rl_camp"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/prop_crate_stack.tscn" id="pf_prop_crate_stack"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/prop_barrel_wood.tscn" id="pf_prop_barrel_wood"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/prop_rope_coil.tscn" id="pf_prop_rope_coil"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/curio/lantern_unlit.tscn" id="pf_lantern_unlit"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/prop_bench.tscn" id="pf_prop_bench"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/traversal/cairn_tall.tscn" id="pf_cairn_tall"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/traversal/marker_pole.tscn" id="pf_marker_pole"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/prop_rowing_boat.tscn" id="pf_prop_rowing_boat"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/prop_crate_wood.tscn" id="pf_prop_crate_wood"]
+[ext_resource type="PackedScene" path="res://places/adv-railway/extras.tscn" id="pf_extras"]
+
+[node name="TheLineToTheDoor" type="Node3D"]
+script = ExtResource("place")
+title = "The Line to the Door"
+vfog_grid = Vector2i(64, 64)
+shadow_filter = 1
+metadata/nav_cell = 0.25
+metadata/nav_parse = 1
+metadata/scaffold_hash = "1c0e1606f1a136d5"
+
+[node name="ModuleLights" type="Node" parent="."]
+script = ExtResource("module_lights")
+
+[node name="Environment" parent="." instance=ExtResource("environment")]
+looks = {"vista_clear_day": ExtResource("look_override")}
+
+[node name="Ground" type="Node3D" parent="."]
+script = ExtResource("terrain")
+shape = "map"
+material = ExtResource("t_material")
+height_map = "res://places/adv-railway/terrain/height.r16"
+size = 700
+cell = 2
+chunk = 64
+horizon = 3000
+relief = 0.1
+swell = 0
+far_relief = 0
+water = true
+water_level = 40
+rocks = 0
+skirt_fine_cell = 6
+grass = 160000
+grass_textures = Array[Texture2D]([ExtResource("gt_moor_tufts_grass")])
+grass_height = Vector2(0.1, 0.26)
+grass_width = 1.1
+grass_tint = Color(0.62, 0.86, 0.5, 1)
+grass_fade = Vector2(18, 32)
+grass_thin = 0.6
+grass_margin = 0.6
+footstep = "grass"
+pads = Array[AABB]([AABB(-247.9051, 64.914, -230.8435, 7.8102, 0, 7.6869)])
+clear = Array[AABB]([AABB(-248.9051, 64.914, -231.8435, 9.8102, 0, 9.6869), AABB(-251.7, 65.0235, -230.2, 2.4, 0, 2.4), AABB(-250.2, 64.9292, -227.6, 2.4, 0, 2.4), AABB(-249.4, 64.8831, -228.5, 2.4, 0, 2.4), AABB(-248.8, 65.0546, -232.4, 2.4, 0, 2.4), AABB(-250.5, 65.0607, -231.7, 2.4, 0, 2.4), AABB(-42.7, 58.67, -113.7, 2.4, 0, 2.4), AABB(-47.7, 53.3261, -111.2, 2.4, 0, 2.4), AABB(-227.2, 64.4822, -205.2, 2.4, 0, 2.4), AABB(-201.2, 62.7769, -181.2, 2.4, 0, 2.4), AABB(-175.2, 57.9989, -157.2, 2.4, 0, 2.4), AABB(-149.2, 50.9278, -133.2, 2.4, 0, 2.4), AABB(250.5, 39.84, 171.8, 2.4, 0, 2.4), AABB(242.4, 43.12, 321.4, 2.4, 0, 2.4), AABB(242, 43.12, 319.2, 2.4, 0, 2.4), AABB(242.1, 43.12, 323.1, 2.4, 0, 2.4), AABB(240.3, 39.6108, 336.3, 2.4, 0, 2.4), AABB(-1.2, 0, -1.2, 2.4, 0, 2.4)])
+
+[node name="Peaks" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+script = ExtResource("farland")
+radius = 1300
+far_radius = 3300
+layers = 3
+height = Vector2(500, 1100)
+coverage = Vector2(0.85, 1)
+ridged = 0.45
+snow_line = 650
+color = Vector3(0.32, 0.34, 0.3)
+far_color = Vector3(0.5, 0.55, 0.62)
+rock_color = Vector3(0.42, 0.4, 0.38)
+backlit = 0
+
+[node name="Spruce" type="Node3D" parent="."]
+position = Vector3(-60, 0, -260)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("sc_tree_spruce_a"), ExtResource("sc_tree_spruce_b"), ExtResource("sc_tree_dead")])
+weights = PackedFloat32Array(1, 1.3, 0.04)
+avoid = Array[Rect2]([Rect2(-190, 15, 35, 35), Rect2(-155, 48, 35, 35), Rect2(-120, 82, 35, 35), Rect2(-85, 115, 35, 35)])
+count = 750
+extent = Vector2(620, 300)
+height_band = Vector2(69, 230)
+height_fade = 12
+clumping = 0.55
+clump_scale = 40
+max_slope = 0.8
+colliders = false
+seed = 12
+
+[node name="ShelfWoods" type="Node3D" parent="."]
+position = Vector3(-90, 0, -140)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("sc_tree_spruce_a"), ExtResource("sc_tree_spruce_b"), ExtResource("sc_tree_pine_a"), ExtResource("sc_tree_pine_b")])
+weights = PackedFloat32Array(1, 1.2, 0.6, 0.8)
+avoid = Array[Rect2]([Rect2(32, 2, 34, 32), Rect2(-130, -82, 44, 44), Rect2(-100, -52, 44, 44), Rect2(-70, -24, 44, 44), Rect2(-40, 4, 44, 44)])
+count = 420
+extent = Vector2(320, 110)
+height_band = Vector2(43, 110)
+height_fade = 6
+clumping = 0.45
+clump_scale = 30
+max_slope = 0.95
+colliders = false
+seed = 15
+
+[node name="LookoutCover" type="Node3D" parent="."]
+position = Vector3(-38, 0, -112)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("sc_cover_heather"), ExtResource("sc_cover_moor_grass"), ExtResource("sc_shrub_gorse"), ExtResource("sc_rock_boulder_small")])
+weights = PackedFloat32Array(1, 1.3, 0.5, 0.15)
+avoid = Array[Rect2]([Rect2(-13, -24, 10, 22), Rect2(-6, -3, 6, 6)])
+count = 520
+extent = Vector2(52, 50)
+clumping = 0.3
+clump_scale = 8
+max_slope = 0.9
+respect_ground = false
+colliders = false
+seed = 43
+
+[node name="QuarryWoods" type="Node3D" parent="."]
+position = Vector3(190, 0, -130)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("sc_tree_spruce_a"), ExtResource("sc_tree_spruce_b"), ExtResource("sc_tree_pine_a"), ExtResource("sc_tree_pine_b")])
+weights = PackedFloat32Array(1, 1.2, 0.7, 0.7)
+avoid = Array[Rect2]([Rect2(-42, -64, 86, 78)])
+count = 300
+extent = Vector2(240, 190)
+height_band = Vector2(43, 150)
+height_fade = 6
+clumping = 0.45
+clump_scale = 30
+max_slope = 0.75
+colliders = false
+seed = 16
+
+[node name="ShoreSpruce" type="Node3D" parent="."]
+position = Vector3(330, 0, -50)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("sc_tree_spruce_a"), ExtResource("sc_tree_spruce_b"), ExtResource("sc_tree_pine_b")])
+count = 260
+extent = Vector2(160, 120)
+height_band = Vector2(43, 160)
+height_fade = 8
+clumping = 0.6
+clump_scale = 30
+max_slope = 0.8
+colliders = false
+seed = 14
+
+[node name="FarShoreWoods" type="Node3D" parent="."]
+position = Vector3(230, 0, 300)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("sc_tree_spruce_a"), ExtResource("sc_tree_spruce_b"), ExtResource("sc_tree_pine_a")])
+weights = PackedFloat32Array(1, 1.2, 0.5)
+count = 1800
+extent = Vector2(1000, 860)
+disc = true
+height_band = Vector2(41, 260)
+height_fade = 8
+clumping = 0.5
+clump_scale = 60
+max_slope = 0.8
+cell_size = 64
+colliders = false
+seed = 18
+
+[node name="Boulders" type="Node3D" parent="."]
+position = Vector3(-20, 0, -190)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("sc_rock_boulder_small"), ExtResource("sc_rock_boulder_medium"), ExtResource("sc_rock_boulder_large"), ExtResource("sc_rock_outcrop"), ExtResource("sc_rock_outcrop_b")])
+weights = PackedFloat32Array(1, 1, 0.6, 0.8, 0.6)
+count = 300
+extent = Vector2(560, 220)
+min_slope = 0.3
+max_slope = 1.2
+clumping = 0.6
+colliders = false
+seed = 31
+
+[node name="CutFaces" type="Node3D" parent="."]
+position = Vector3(-40, 0, -170)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("sc_cliff_face_a"), ExtResource("sc_cliff_face_b")])
+count = 70
+extent = Vector2(460, 160)
+min_slope = 0.75
+max_slope = 3
+face_downhill = true
+lean = 4
+scale_range = Vector2(0.85, 1.2)
+colliders = false
+seed = 33
+
+[node name="QuarryCliffs" type="Node3D" parent="."]
+position = Vector3(191, 0, -217)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("sc_cliff_face_a"), ExtResource("sc_cliff_face_b")])
+line = PackedVector2Array(-42, 13, 42, 13)
+line_jitter = 0.6
+scale_range = Vector2(0.95, 1.25)
+respect_ground = false
+colliders = false
+seed = 34
+
+[node name="QuarrySpalls" type="Node3D" parent="."]
+position = Vector3(191, 0, -158)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("sc_rock_boulder_small"), ExtResource("sc_cover_moor_grass"), ExtResource("sc_cover_heather")])
+weights = PackedFloat32Array(0.5, 1, 0.3)
+avoid = Array[Rect2]([Rect2(-8, -14, 30, 14), Rect2(8, 0, 14, 10)])
+count = 320
+extent = Vector2(62, 44)
+clumping = 0.55
+clump_scale = 8
+max_slope = 0.3
+respect_ground = false
+colliders = false
+seed = 45
+
+[node name="Rushes" type="Node3D" parent="."]
+position = Vector3(252, 0, 170)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("sc_reeds_green")])
+count = 450
+extent = Vector2(80, 360)
+height_band = Vector2(39.5, 40.7)
+height_fade = 0.2
+clumping = 0.5
+clump_scale = 10
+max_slope = 0.5
+cell_size = 24
+colliders = false
+seed = 44
+
+[node name="LineCover" type="Node3D" parent="."]
+position = Vector3(-40, 0, -185)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("sc_cover_heather"), ExtResource("sc_cover_moor_grass"), ExtResource("sc_shrub_gorse")])
+weights = PackedFloat32Array(1, 1.4, 0.35)
+count = 4500
+extent = Vector2(500, 170)
+clumping = 0.6
+clump_scale = 14
+max_slope = 0.7
+cell_size = 32
+colliders = false
+seed = 41
+
+[node name="ShoreCover" type="Node3D" parent="."]
+position = Vector3(215, 0, -80)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("sc_cover_heather"), ExtResource("sc_cover_moor_grass"), ExtResource("sc_shrub_gorse")])
+weights = PackedFloat32Array(1, 1.4, 0.4)
+avoid = Array[Rect2]([Rect2(-58, -102, 86, 78)])
+count = 900
+extent = Vector2(170, 150)
+clumping = 0.6
+clump_scale = 14
+max_slope = 0.7
+cell_size = 24
+colliders = false
+seed = 42
+
+[node name="Joins" type="Node3D" parent="."]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Camp" parent="Props" instance=ExtResource("pf_rl_camp")]
+position = Vector3(-244, 64.914, -227)
+rotation_degrees = Vector3(0, -140, 0)
+
+[node name="CampCrates" parent="Props" instance=ExtResource("pf_prop_crate_stack")]
+position = Vector3(-250.5, 65.0235, -229)
+rotation_degrees = Vector3(0, 30, 0)
+
+[node name="CampBarrel" parent="Props" instance=ExtResource("pf_prop_barrel_wood")]
+position = Vector3(-249, 64.9292, -226.4)
+
+[node name="CampBarrel2" parent="Props" instance=ExtResource("pf_prop_barrel_wood")]
+position = Vector3(-248.2, 64.8831, -227.3)
+
+[node name="CampRope" parent="Props" instance=ExtResource("pf_prop_rope_coil")]
+position = Vector3(-247.6, 65.0546, -231.2)
+rotation_degrees = Vector3(0, 40, 0)
+
+[node name="CampLantern" parent="Props" instance=ExtResource("pf_lantern_unlit")]
+position = Vector3(-249.3, 65.0607, -230.5)
+rotation_degrees = Vector3(0, 20, 0)
+
+[node name="LookoutBench" parent="Props" instance=ExtResource("pf_prop_bench")]
+position = Vector3(-41.5, 58.67, -112.5)
+rotation_degrees = Vector3(0, -133, 0)
+
+[node name="LookoutCairn" parent="Props" instance=ExtResource("pf_cairn_tall")]
+position = Vector3(-46.5, 53.3261, -110)
+
+[node name="SurveyPole0" parent="Props" instance=ExtResource("pf_marker_pole")]
+position = Vector3(-226, 64.4822, -204)
+
+[node name="SurveyPole1" parent="Props" instance=ExtResource("pf_marker_pole")]
+position = Vector3(-200, 62.7769, -180)
+
+[node name="SurveyPole2" parent="Props" instance=ExtResource("pf_marker_pole")]
+position = Vector3(-174, 57.9989, -156)
+
+[node name="SurveyPole3" parent="Props" instance=ExtResource("pf_marker_pole")]
+position = Vector3(-148, 50.9278, -132)
+
+[node name="LakeBoat" parent="Props" instance=ExtResource("pf_prop_rowing_boat")]
+position = Vector3(251.7, 39.84, 173)
+rotation_degrees = Vector3(0, 4, 0)
+
+[node name="FarCrates" parent="Props" instance=ExtResource("pf_prop_crate_stack")]
+position = Vector3(243.6, 43.12, 322.6)
+rotation_degrees = Vector3(0, 8, 0)
+
+[node name="FarTrunk" parent="Props" instance=ExtResource("pf_prop_crate_wood")]
+position = Vector3(243.2, 43.12, 320.4)
+rotation_degrees = Vector3(0, 84, 0)
+
+[node name="FarBarrel" parent="Props" instance=ExtResource("pf_prop_barrel_wood")]
+position = Vector3(243.3, 43.12, 324.3)
+
+[node name="FarBench" parent="Props" instance=ExtResource("pf_prop_bench")]
+position = Vector3(241.5, 39.6108, 337.5)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Extras" parent="Props" instance=ExtResource("pf_extras")]
+position = Vector3(0, 0, 0)
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="Spawn" type="Marker3D" parent="Markers"]
+position = Vector3(-256.6, 68.15, -244.3)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(246, 56, 232)

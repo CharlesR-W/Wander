@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/marble_bust_01/marble_bust_01.gltf" id="bust"]
+[ext_resource type="Material" path="res://places/adv-canyon/materials/face_sandstone.tres" id="stone"]
+
+; A colossal carved face for the canyon walls: the Poly Haven marble bust (0.51 m) at 40x, upright,
+; face toward +Z, in red sandstone. Origin at the bust's base; scale the instance (1 = 20 m bust).
+; No collider: set it into a wall or the ground so only the face stands proud.
+[node name="Face" type="Node3D"]
+
+[node name="Bust" parent="." instance=ExtResource("bust")]
+transform = Transform3D(40, 0, 0, 0, 40, 0, 0, 0, 40, 0, 0, 0)
+
+[node name="marble_bust_01" parent="Bust"]
+surface_material_override/0 = ExtResource("stone")
+cast_shadow = 1

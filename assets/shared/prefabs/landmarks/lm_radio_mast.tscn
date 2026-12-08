@@ -1,0 +1,184 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/shared/prefabs/landmarks/landmark.gd" id="lm"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/landmarks/mesh/lm_radio_mast.obj" id="near"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/landmarks/mesh/lm_radio_mast_far.obj" id="far"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/landmarks/materials/lm_radio_mast_far.tres" id="farmat"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/landmarks/materials/lm_mast_concrete.tres" id="m_concrete"]
+[ext_resource type="Material" path="res://assets/library/textures/Concrete048/Concrete048.tres" id="m_hut"]
+[ext_resource type="Script" path="res://assets/shared/prefabs/outdoor/blink.gd" id="blink"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/landmarks/beacon_halo.tscn" id="halo"]
+
+[sub_resource type="StandardMaterial3D" id="c_red"]
+albedo_color = Color(0.6, 0.12, 0.09, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="c_white"]
+albedo_color = Color(0.8, 0.78, 0.73, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="c_steel"]
+albedo_color = Color(0.42, 0.44, 0.45, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="c_dark"]
+albedo_color = Color(0.07, 0.07, 0.075, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="c_wire"]
+albedo_color = Color(0.33, 0.35, 0.36, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="c_door"]
+albedo_color = Color(0.24, 0.31, 0.27, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="c_panel"]
+albedo_color = Color(0.78, 0.78, 0.75, 1)
+roughness = 0.8
+
+[sub_resource type="BoxShape3D" id="shape0"]
+size = Vector3(4, 3.2, 3)
+
+[sub_resource type="BoxShape3D" id="shape1"]
+size = Vector3(13.2, 0.72, 6.6)
+
+[sub_resource type="CylinderShape3D" id="shape2"]
+radius = 0.85
+height = 6
+
+[sub_resource type="BoxShape3D" id="shape3"]
+size = Vector3(1.4, 0.28, 0.8)
+
+[sub_resource type="BoxShape3D" id="shape4"]
+size = Vector3(1.8, 2.8, 1.8)
+
+[sub_resource type="BoxShape3D" id="shape5"]
+size = Vector3(1.8, 2.8, 1.8)
+
+[sub_resource type="BoxShape3D" id="shape6"]
+size = Vector3(1.8, 2.8, 1.8)
+
+[sub_resource type="StandardMaterial3D" id="beacon_mat"]
+albedo_color = Color(0.6, 0.02, 0.02, 1)
+shading_mode = 0
+emission_enabled = true
+emission = Color(1, 0.08, 0.04, 1)
+emission_energy_multiplier = 0.05
+
+[sub_resource type="SphereMesh" id="beacon_mesh"]
+radius = 0.22
+height = 0.44
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="lit_mat"]
+albedo_color = Color(0.2, 0.18, 0.12, 1)
+emission_enabled = true
+emission = Color(1.0, 0.86, 0.6, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="BoxMesh" id="lit_x"]
+size = Vector3(0.03, 0.62, 0.72)
+
+[sub_resource type="BoxMesh" id="lit_z"]
+size = Vector3(0.62, 0.62, 0.03)
+
+[sub_resource type="BoxMesh" id="lit_lamp"]
+size = Vector3(0.2, 0.06, 0.12)
+
+[node name="lm_radio_mast" type="Node3D"]
+script = ExtResource("lm")
+near_end = 150
+metadata/summary = "Guyed lattice radio mast, 55 m to the whip tip (51 m of triangular lattice, 1.2 m face, seven red/white bands), three guy levels to anchor blocks 32 m out at 120 degrees, concrete pad, 4 x 3 x 2.6 m equipment hut with cable tray, climbing ladder, two lit windows; blinking red beacon (blink.gd, emissive only) with a camera-facing halo (beacon_halo.tscn) that reads from 500 m; generated; colliders on mast base, hut, pad and anchors"
+metadata/landmark = true
+metadata/size = Vector3(57.2256, 55.6, 49.8)
+metadata/pad = Vector2(20, 12)
+metadata/tris = 7542
+metadata/tris_far = 368
+metadata/draws = "near 9 surfaces (+ shadow pass), far 1"
+metadata/radius = 34
+metadata/height = 55
+metadata/hut_door = "-Z"
+
+[node name="Near" type="Node3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="Near"]
+mesh = ExtResource("near")
+surface_material_override/0 = SubResource("c_red")
+surface_material_override/1 = SubResource("c_white")
+surface_material_override/2 = SubResource("c_steel")
+surface_material_override/3 = SubResource("c_dark")
+surface_material_override/4 = SubResource("c_wire")
+surface_material_override/5 = ExtResource("m_concrete")
+surface_material_override/6 = ExtResource("m_hut")
+surface_material_override/7 = SubResource("c_door")
+surface_material_override/8 = SubResource("c_panel")
+
+[node name="Far" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("far")
+surface_material_override/0 = ExtResource("farmat")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Hut" type="CollisionShape3D" parent="Body"]
+position = Vector3(6.6, 1.2, -0.5)
+shape = SubResource("shape0")
+
+[node name="Pad" type="CollisionShape3D" parent="Body"]
+position = Vector3(3.6, -0.24, -0.1)
+shape = SubResource("shape1")
+
+[node name="MastBase" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 3, 0)
+shape = SubResource("shape2")
+
+[node name="Step" type="CollisionShape3D" parent="Body"]
+position = Vector3(5.8, 0.14, -2.4)
+shape = SubResource("shape3")
+
+[node name="Anchor0" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, -0.85, 32)
+shape = SubResource("shape4")
+
+[node name="Anchor1" type="CollisionShape3D" parent="Body"]
+position = Vector3(-27.7128, -0.85, -16)
+shape = SubResource("shape5")
+
+[node name="Anchor2" type="CollisionShape3D" parent="Body"]
+position = Vector3(27.7128, -0.85, -16)
+shape = SubResource("shape6")
+
+[node name="Beacon" type="Node3D" parent="." node_paths=PackedStringArray("lamp")]
+position = Vector3(0, 51.97, 0)
+script = ExtResource("blink")
+lamp = NodePath("Lamp")
+period = 3.0
+on_time = 2.4
+lamp_energy = 24.0
+
+[node name="Lamp" type="MeshInstance3D" parent="Beacon"]
+mesh = SubResource("beacon_mesh")
+material_override = SubResource("beacon_mat")
+cast_shadow = 0
+
+[node name="Halo" parent="Beacon" instance=ExtResource("halo")]
+
+[node name="LitWindowW" type="MeshInstance3D" parent="."]
+position = Vector3(4.555, 1.6, -0.4)
+mesh = SubResource("lit_x")
+material_override = SubResource("lit_mat")
+cast_shadow = 0
+
+[node name="LitWindowN" type="MeshInstance3D" parent="."]
+position = Vector3(8.1, 1.6, 1.045)
+mesh = SubResource("lit_z")
+material_override = SubResource("lit_mat")
+cast_shadow = 0
+
+[node name="DoorLamp" type="MeshInstance3D" parent="."]
+position = Vector3(5.8, 2.25, -2.1)
+mesh = SubResource("lit_lamp")
+material_override = SubResource("lit_mat")
+cast_shadow = 0

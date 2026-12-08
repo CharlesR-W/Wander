@@ -1,0 +1,87 @@
+# Water showroom (docs/recipes/water.md): a hill tarn feeding a stream that drops over a fall into a lower
+# loch and runs out to the sea. The land is terrain/landform.py (`wander landform water-show`), which also
+# writes water.tscn (the water nodes on the same courses). Route: beach -> east shore -> up the scarp ->
+# along the stream, ford it -> the tarn -> west bench -> the lip -> down to the loch -> ford the outlet ->
+# beach. Positions [x, z] stand on the map; [x, y, z] are given.
+title = "Water show"
+environment = "vista_overcast_far"
+
+spawn = { at = [55, 112], look = [0, 18, -14] }   # the beach: up the river to the loch and the fall
+
+waypoint = [
+  { at = [48, 95] }, { at = [42, 78] }, { at = [38, 64] }, { at = [46, 46] }, { at = [54, 26] }, { at = [58, 8] },
+  { at = [70, 0] }, { at = [82, -12] }, { at = [70, -20] }, { at = [80, -32] }, { at = [62, -44] },
+  { at = [40, -46] }, { at = [20, -50] }, { at = [10, -60] }, { at = [7, -72], name = "WpFordEast" },
+  { at = [-10, -73.5], name = "WpFordMid" }, { at = [-22, -76], name = "WpFordWest" },
+  { at = [-30, -92] }, { at = [-34, -104], name = "WpTarn" },
+  { at = [-50, -96] }, { at = [-58, -74] }, { at = [-52, -50] }, { at = [-36, -32] }, { at = [-16, -24], name = "WpLip" },
+  { at = [-44, -30] }, { at = [-66, -28] }, { at = [-78, -16] }, { at = [-64, -6] }, { at = [-76, 6] }, { at = [-62, 20] },
+  { at = [-56, 24] }, { at = [-40, 46] }, { at = [-20, 60] }, { at = [0, 64] },
+  { at = [14, 64], name = "WpOutletMid" }, { at = [28, 66] }, { at = [40, 74] },
+  { at = [42, 78] }, { at = [48, 95] }, { at = [55, 112], name = "WpHome" },
+]
+
+shot = [
+  { name = "ShotSpawn", at = [55, 112], look = [0, 18, -14], note = "the beach: up the river to the loch and the fall" },
+  { name = "ShotTarn5", at = [-30, -105], look = [-25, 36, -140], note = "tarn, 5 m: the south shore" },
+  { name = "ShotTarn50", at = [18, 50, -96], look = [-25, 36, -128], note = "tarn, 55 m: from above the outlet (10 m up)" },
+  { name = "ShotTarn300", at = [0, 120, -420], look = [-20, 36, -128], note = "tarn, 300 m: down the valley from the north" },
+  { name = "ShotStream5", at = [-4, -73], look = [-9, 30.8, -88], note = "stream, 5 m: the ford, looking upstream" },
+  { name = "ShotStream50", at = [35, 42, -50], look = [-5, 30, -76], note = "stream, 50 m: from a knoll east of the bench (8 m up)" },
+  { name = "ShotStream300", at = [0, 120, -420], look = [-4, 30, -70], note = "stream, 350 m: from the north" },
+  { name = "ShotFall5", at = [3, 11.5, -8], look = [0, 17, -13.5], note = "fall, 5 m: from the plunge pool" },
+  { name = "ShotFallLip", at = [-5, -20], look = [0, 14, -10], note = "fall, from beside the lip, looking down it" },
+  { name = "ShotFall50", at = [52, 10], look = [0, 16, -14], note = "fall, 55 m: from the east shore of the loch" },
+  { name = "ShotFall300", at = [120, 40, 250], look = [0, 16, -14], note = "fall, 300 m: from out at sea" },
+  { name = "ShotLoch5", at = [-40, 36], look = [0, 16, -14], note = "loch, 5 m: the west shore, across to the fall" },
+  { name = "ShotLoch50", at = [0, 66], look = [0, 16, -14], note = "loch, 50 m: from the outlet, up the loch to the fall" },
+  { name = "ShotLoch300", at = [150, 70, 250], look = [3, 9, 18], note = "loch, 300 m: from out at sea" },
+  { name = "ShotRiver5", at = [22, 70], look = [17, 6, 84], note = "river, 5 m: below the outlet ford, downstream" },
+  { name = "ShotRiver50", at = [62, 24, 66], look = [20, 5, 88], note = "river, 50 m: from the east slope (10 m up)" },
+  { name = "ShotRiver300", at = [-150, 110, 330], look = [20, 6, 80], note = "river, 300 m: from out at sea, the mouth and the river" },
+]
+
+[terrain]
+shape = "map"
+material = "res://places/water-show/materials/ground_moor.tres"
+height_map = "res://places/water-show/terrain/height.r16"
+size = 320
+cell = 2.0
+chunk = 64
+horizon = 3000
+relief = 0.05      # small: the lakes' outlet sills are only 0.2 m under their levels
+swell = 0.0
+far_relief = 0.0
+water = true
+water_level = 0.0
+rocks = 0
+skirt_fine_cell = 6.0
+grass = 70000
+grass_textures = ["moor_tufts_grass"]
+grass_height = [0.15, 0.36]
+grass_width = 1.2
+grass_tint = [0.95, 1.0, 0.86, 1.0]   # overcast (no sun): land-gorge's value
+grass_fade = [18.0, 32.0]
+grass_thin = 0.6
+grass_margin = 0.6
+
+[[farland]]
+name = "Ranges"
+radius = 1000
+far_radius = 3200
+layers = 3
+height = [140, 520]
+arc = 260
+arc_center = 0
+coverage = [0.75, 1]
+ridged = 0.55
+
+[[prop]]
+name = "water"    # WaterLake / WaterRiver / WaterFall nodes, written by terrain/landform.py
+scene = "res://places/water-show/water.tscn"
+pos = [0, 0, 0]
+
+[[prop]]
+name = "extras"   # soundscape and wind (the lakes' gust ripples follow AmbientWind)
+scene = "res://places/water-show/extras.tscn"
+pos = [0, 0, 0]

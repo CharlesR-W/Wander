@@ -1,0 +1,435 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/doorway.gd" id="doorway"]
+[ext_resource type="PackedScene" path="res://places/adv-stacks/environment.tscn" id="environment"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/trim_paint.tres" id="trim"]
+[ext_resource type="Material" path="res://assets/shared/materials/door_wood.tres" id="leafmat"]
+[ext_resource type="Material" path="res://assets/shared/materials/knob.tres" id="knob"]
+[ext_resource type="Script" path="res://core/kit/terrain.gd" id="terrain"]
+[ext_resource type="Material" path="res://places/adv-stacks/materials/ground_coast.tres" id="t_material"]
+[ext_resource type="Script" path="res://core/kit/module_lights.gd" id="module_lights"]
+[ext_resource type="Texture2D" path="res://assets/shared/prefabs/nature/textures/moor_tufts_grass.png" id="gt_moor_tufts_grass"]
+[ext_resource type="Texture2D" path="res://assets/shared/prefabs/nature/textures/moor_tufts_heath.png" id="gt_moor_tufts_heath"]
+[ext_resource type="Script" path="res://core/kit/farland.gd" id="farland"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/orrery/orrery.tscn" id="pf_orrery"]
+[ext_resource type="PackedScene" path="res://places/adv-stacks/shore.tscn" id="pf_shore"]
+[ext_resource type="PackedScene" path="res://places/adv-stacks/events.tscn" id="pf_events"]
+[ext_resource type="PackedScene" path="res://places/adv-stacks/machine.tscn" id="pf_machine"]
+
+[node name="TheTideOrrery" type="Node3D"]
+script = ExtResource("place")
+title = "The Tide Orrery"
+vfog_grid = Vector2i(64, 64)
+shadow_filter = 1
+metadata/nav_partition = 2
+metadata/nav_cell = 0.25
+metadata/nav_parse = 1
+metadata/scaffold_hash = "e88e0dc1b5dca955"
+
+[node name="ModuleLights" type="Node" parent="."]
+script = ExtResource("module_lights")
+
+[node name="Environment" parent="." instance=ExtResource("environment")]
+
+[node name="Ground" type="Node3D" parent="."]
+script = ExtResource("terrain")
+shape = "map"
+material = ExtResource("t_material")
+height_map = "res://places/adv-stacks/terrain/height.r16"
+size = 600
+cell = 2
+chunk = 64
+horizon = 3000
+relief = 0.1
+swell = 0
+far_relief = 0
+water = true
+water_level = 0
+rocks = 0
+skirt_fine_cell = 6
+grass = 120000
+grass_textures = Array[Texture2D]([ExtResource("gt_moor_tufts_grass"), ExtResource("gt_moor_tufts_grass"), ExtResource("gt_moor_tufts_heath")])
+grass_height = Vector2(0.15, 0.34)
+grass_width = 1.2
+grass_tint = Color(0.56, 0.62, 0.52, 1)
+grass_fade = Vector2(18, 30)
+grass_thin = 0.6
+grass_margin = 0.6
+grass_far = 0.9
+footstep = "grass"
+pads = Array[AABB]([AABB(-18, 20, -18, 36, 0, 36)])
+clear = Array[AABB]([AABB(-19, 20, -19, 38, 0, 38), AABB(-1.2, 0, -1.2, 2.4, 0, 2.4), AABB(-1.2, 0, -1.2, 2.4, 0, 2.4), AABB(-1.2, 0, -1.2, 2.4, 0, 2.4)])
+
+[node name="Inland" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+script = ExtResource("farland")
+radius = 1000
+far_radius = 3000
+layers = 3
+height = Vector2(90, 320)
+arc = 170
+arc_center = 0
+coverage = Vector2(0.7, 1)
+ridged = 0.5
+cliff = 0.7
+
+[node name="WestHeads" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+script = ExtResource("farland")
+radius = 900
+far_radius = 2600
+layers = 2
+height = Vector2(35, 130)
+arc = 70
+arc_center = 245
+coverage = Vector2(0.55, 0.85)
+ridged = 0.3
+cliff = 0.9
+
+[node name="EastHeads" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+script = ExtResource("farland")
+radius = 1100
+far_radius = 2600
+layers = 2
+height = Vector2(25, 90)
+arc = 55
+arc_center = 118
+coverage = Vector2(0.5, 0.8)
+ridged = 0.3
+cliff = 0.9
+
+[node name="Joins" type="Node3D" parent="."]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Orrery" parent="Props" instance=ExtResource("pf_orrery")]
+position = Vector3(0, 20, 0)
+lever_target = NodePath("../Machine/Align")
+weathering = 0.78
+broken_ring = 0
+broken_arc = Vector2(200.0, 226.0)
+
+[node name="Shore" parent="Props" instance=ExtResource("pf_shore")]
+position = Vector3(0, 0, 0)
+
+[node name="Events" parent="Props" instance=ExtResource("pf_events")]
+position = Vector3(0, 0, 0)
+
+[node name="Machine" parent="Props" instance=ExtResource("pf_machine")]
+position = Vector3(0, 0, 0)
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="Spawn" type="Marker3D" parent="Markers"]
+position = Vector3(-128, 27.9979, -232)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(0, 32, 0)
+
+[node name="Wp01" type="Marker3D" parent="Markers"]
+position = Vector3(-121, 26.7309, -205)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 1
+
+[node name="WpLedgeTop" type="Marker3D" parent="Markers"]
+position = Vector3(-117, 26.3068, -197)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 2
+
+[node name="WpLedgeMid" type="Marker3D" parent="Markers"]
+position = Vector3(-79, 14.284, -195.4)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 3
+
+[node name="WpLedgeFoot" type="Marker3D" parent="Markers"]
+position = Vector3(-41, 2.2026, -189)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 4
+
+[node name="Wp05" type="Marker3D" parent="Markers"]
+position = Vector3(-36, 2.1538, -178)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 5
+
+[node name="WpCaveN" type="Marker3D" parent="Markers"]
+position = Vector3(-30.4, 2.45, -167.5)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 6
+
+[node name="WpCave" type="Marker3D" parent="Markers"]
+position = Vector3(-28.9, 2.38, -158.5)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 7
+
+[node name="WpCaveS" type="Marker3D" parent="Markers"]
+position = Vector3(-27.2, 1.97, -151.5)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 8
+
+[node name="Wp09" type="Marker3D" parent="Markers"]
+position = Vector3(-25.6, 1.4575, -143)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 9
+
+[node name="WpCauseway" type="Marker3D" parent="Markers"]
+position = Vector3(-21, 1.4424, -122)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 10
+
+[node name="WpCausewayEnd" type="Marker3D" parent="Markers"]
+position = Vector3(-5, 1.4759, -78)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 11
+
+[node name="Wp12" type="Marker3D" parent="Markers"]
+position = Vector3(-29, 5.0884, -29)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 12
+
+[node name="Wp13" type="Marker3D" parent="Markers"]
+position = Vector3(-38, 12.3022, -3)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 13
+
+[node name="WpStackTop" type="Marker3D" parent="Markers"]
+position = Vector3(-27, 17.9977, 16)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 14
+
+[node name="WpDoor" type="Marker3D" parent="Markers"]
+position = Vector3(-4, 20.0714, -20)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 15
+
+[node name="WpDrumIn" type="Marker3D" parent="Markers"]
+position = Vector3(0, 20.1, -4.6)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 16
+
+[node name="WpRoof" type="Marker3D" parent="Markers"]
+position = Vector3(-4.6, 28, -2)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 17
+
+[node name="WpHub" type="Marker3D" parent="Markers"]
+position = Vector3(4.6, 38, -3)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 18
+
+[node name="WpRoofBack" type="Marker3D" parent="Markers"]
+position = Vector3(-4.6, 28, -2)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 19
+
+[node name="WpSpoke" type="Marker3D" parent="Markers"]
+position = Vector3(12.26, 28, 10.28)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 20
+
+[node name="WpGallery" type="Marker3D" parent="Markers"]
+position = Vector3(13, 28, 22.5)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 21
+
+[node name="Wp22" type="Marker3D" parent="Markers"]
+position = Vector3(-8.89, 28, 24.43)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 22
+
+[node name="WpGarden" type="Marker3D" parent="Markers"]
+position = Vector3(-24.43, 28, 8.89)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 23
+
+[node name="WpGalleryBack" type="Marker3D" parent="Markers"]
+position = Vector3(-8.89, 28, 24.43)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 24
+
+[node name="Wp25" type="Marker3D" parent="Markers"]
+position = Vector3(8.89, 28, 24.43)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 25
+
+[node name="WpSpur" type="Marker3D" parent="Markers"]
+position = Vector3(30.31, 28, 17.5)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 26
+
+[node name="WpRing" type="Marker3D" parent="Markers"]
+position = Vector3(44, 28, 0)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 27
+
+[node name="WpMoonIn" type="Marker3D" parent="Markers"]
+position = Vector3(45.8, 28, -16.7)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 28
+
+[node name="ShotLedge" type="Marker3D" parent="Markers"]
+position = Vector3(-79, 15.8922, -195)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 26, 0)
+note = "on the ledge stair, the machine to the right"
+
+[node name="ShotLedgeStair" type="Marker3D" parent="Markers"]
+position = Vector3(-56, 8.5552, -192.3)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-100, 21, -197)
+note = "looking back up the ledge stair: steps cut in the cliff, the chain rail on the sea side"
+
+[node name="ShotCove" type="Marker3D" parent="Markers"]
+position = Vector3(-40, 3.8029, -177)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-30, 4, -168)
+note = "the cove: the cave mouth in the spur"
+
+[node name="ShotStrand" type="Marker3D" parent="Markers"]
+position = Vector3(-62, 1.9766, -120)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-40, 1.5, -103)
+note = "the strand: the stranded skiff, the half-sunk brass planet, the causeway and the machine beyond"
+
+[node name="ShotCauseway" type="Marker3D" parent="Markers"]
+position = Vector3(-20, 3.0615, -120)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 24, 0)
+note = "on the causeway (dream-1)"
+
+[node name="ShotStackFoot" type="Marker3D" parent="Markers"]
+position = Vector3(-6, 3.0844, -66)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 9, -40)
+note = "the causeway's end: the lantern grotto in the buttress, the stair up the ramp"
+
+[node name="ShotRampBack" type="Marker3D" parent="Markers"]
+position = Vector3(-38, 13.9222, -3)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-22, 1, -125)
+note = "look-back from the stack stair: the causeway, the strand, the spur and its cave, the headland"
+
+[node name="ShotUnder" type="Marker3D" parent="Markers"]
+position = Vector3(-28, 21.7, -22)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(10, 40, 20)
+note = "under the rings from the stack top"
+
+[node name="ShotDoor" type="Marker3D" parent="Markers"]
+position = Vector3(0, 21.7, -16)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 24, 0)
+note = "the drum door"
+
+[node name="ShotDrum" type="Marker3D" parent="Markers"]
+position = Vector3(3, 21.7, -4.8)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-2, 22.5, 4)
+note = "inside the drum: drive and stair"
+
+[node name="ShotGallery" type="Marker3D" parent="Markers"]
+position = Vector3(12, 29.7, 23)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-24, 30, 9)
+note = "along the gallery to the garden"
+
+[node name="ShotGarden" type="Marker3D" parent="Markers"]
+position = Vector3(-22.6, 29.7, 4.4)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-26, 29, 12)
+note = "inside the garden sphere"
+
+[node name="ShotHub" type="Marker3D" parent="Markers"]
+position = Vector3(3.2, 39.7, 2.4)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(30, 33.5, -12)
+note = "hub deck: lever, the raised ring and the moon"
+
+[node name="ShotHubBack" type="Marker3D" parent="Markers"]
+position = Vector3(-3, 39.7, -4)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-60, 14, -160)
+note = "look-back from the hub: the causeway and the headland"
+
+[node name="ShotSpur" type="Marker3D" parent="Markers"]
+position = Vector3(27.5, 29.7, 15.8)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(44, 30, -8)
+note = "the spur's end and the outer ring"
+
+[node name="ShotMoon" type="Marker3D" parent="Markers"]
+position = Vector3(46.6, 29.7, -16)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(60, 29, -21)
+note = "the moon room's window"
+
+[node name="ShotFar" type="Marker3D" parent="Markers"]
+position = Vector3(90, 1.5374, -150)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 30, 0)
+note = "the machine from the east end of the strand, 175 m"

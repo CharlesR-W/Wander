@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/ocean_buoy/ocean_buoy.gltf" id="m"]
+[ext_resource type="Script" path="res://assets/shared/prefabs/outdoor/blink.gd" id="blink"]
+
+[sub_resource type="StandardMaterial3D" id="lens"]
+albedo_color = Color(1, 0.35, 0.25, 1)
+emission_enabled = true
+emission = Color(1, 0.18, 0.1, 1)
+emission_energy_multiplier = 6.0
+roughness = 0.3
+
+[sub_resource type="CylinderMesh" id="lensMesh"]
+top_radius = 0.07
+bottom_radius = 0.07
+height = 0.12
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderShape3D" id="col"]
+radius = 0.5
+height = 2.0
+
+[node name="prop_buoy" type="Node3D" node_paths=PackedStringArray("lamp", "light")]
+script = ExtResource("blink")
+lamp = NodePath("Lens")
+light = NodePath("Glow")
+metadata/radius = 1.0
+metadata/scatter = false
+metadata/summary = "Red channel-marker buoy with a lattice tower, 1.07 m wide, 1.85 m above the waterline (Poly Haven ocean_buoy) and a red lamp that flashes once every 4 s (blink.gd; one small unshadowed OmniLight3D). Origin at the waterline: set y = water_level. Cylinder collider"
+metadata/tris = 12300
+
+[node name="Model" parent="." instance=ExtResource("m")]
+
+[node name="Lens" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.75, 0)
+cast_shadow = 0
+mesh = SubResource("lensMesh")
+material_override = SubResource("lens")
+
+[node name="Glow" type="OmniLight3D" parent="."]
+position = Vector3(0, 1.75, 0.25)
+light_color = Color(1, 0.25, 0.15, 1)
+light_energy = 1.2
+omni_range = 5.0
+shadow_enabled = false
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.6, 0)
+shape = SubResource("col")

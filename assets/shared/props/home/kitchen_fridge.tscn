@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/home/mesh/kitchen_fridge.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/seam_dark.tres" id="dark"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/fridge_cream.tres" id="fridge"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_chrome.tres" id="chrome"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/paper_note.tres" id="paper"]
+[ext_resource type="Material" path="res://assets/shared/materials/knob.tres" id="knob"]
+
+[sub_resource type="BoxShape3D" id="shape_0p74_1p68_0p74"]
+size = Vector3(0.74, 1.68, 0.74)
+
+[node name="KitchenFridge" type="StaticBody3D"]
+metadata/summary = "Fridge-freezer with rounded corners, door seam, chrome handles, magnet and note (front +Z). 0.74x0.75x1.67 m (w x d x h), gen_homefit.py, box collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("dark")
+surface_material_override/1 = ExtResource("fridge")
+surface_material_override/2 = ExtResource("chrome")
+surface_material_override/3 = ExtResource("paper")
+surface_material_override/4 = ExtResource("knob")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.84, 0)
+shape = SubResource("shape_0p74_1p68_0p74")

@@ -1,0 +1,12 @@
+newmtl black
+Kd 0.7 0.7 0.7
+
+newmtl enamel
+Kd 0.7 0.7 0.7
+
+newmtl chrome
+Kd 0.7 0.7 0.7
+
+newmtl drum_lit
+Kd 0.7 0.7 0.7
+

@@ -1,0 +1,33 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://core/kit/relics/relic_statue.gdshader" id="sh"]
+[ext_resource type="Texture2D" path="res://assets/library/models/gothic_statue/textures/gothic_statue_diff_1k.jpg" id="ma"]
+[ext_resource type="Texture2D" path="res://assets/library/models/gothic_statue/textures/gothic_statue_nor_gl_1k.jpg" id="mn"]
+[ext_resource type="Texture2D" path="res://assets/library/models/gothic_statue/textures/gothic_statue_arm_1k.jpg" id="ao"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Rock013/Rock013_2K-JPG_Color.jpg" id="da"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Rock013/Rock013_2K-JPG_NormalGL.jpg" id="dn"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Rock013/Rock013_2K-JPG_Roughness.jpg" id="dr"]
+[ext_resource type="Texture2D" path="res://assets/shared/prefabs/relics/textures/relic_noise.png" id="nz"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("sh")
+shader_parameter/model_albedo = ExtResource("ma")
+shader_parameter/model_normal = ExtResource("mn")
+shader_parameter/detail_albedo = ExtResource("da")
+shader_parameter/detail_normal_tex = ExtResource("dn")
+shader_parameter/detail_rough = ExtResource("dr")
+shader_parameter/noise_tex = ExtResource("nz")
+shader_parameter/detail_mean = 0.256
+shader_parameter/model_ao = ExtResource("ao")
+shader_parameter/stone_color = Color(0.6, 0.59, 0.55, 1)
+shader_parameter/own_color = 0.0
+shader_parameter/cavity_mean = 0.29
+shader_parameter/cavity = 0.8
+shader_parameter/detail_size = 2.0
+shader_parameter/detail = 0.55
+shader_parameter/detail_normal = 0.5
+shader_parameter/ground_drop = 2.8
+shader_parameter/streaks = 0.5
+shader_parameter/lichen = 0.15
+shader_parameter/moss = 0.22

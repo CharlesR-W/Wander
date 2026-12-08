@@ -1,0 +1,122 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/rail/rail_line.tscn" id="line"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/rail/inspection_car.tscn" id="car"]
+[ext_resource type="Script" path="res://core/kit/rail/rail_marker.gd" id="rmark"]
+[ext_resource type="Script" path="res://core/kit/soundscape.gd" id="soundscape"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/wind.tscn" id="a_wind"]
+[ext_resource type="Script" path="res://core/kit/rail/rail_trigger.gd" id="rtrig"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/events/ev_lantern_line.tscn" id="lanterns"]
+
+; Hand-made parts of rail-show, instanced by layout.toml [[prop]] "Extras" (kept across re-scaffolds).
+[node name="Extras" type="Node3D"]
+
+[node name="Railway" parent="." instance=ExtResource("line")]
+line_file = "res://places/rail-show/terrain/rail_main.json"
+signals = PackedVector3Array(40, 1, 1, 300, 1, -1)
+
+[node name="Car" parent="." instance=ExtResource("car")]
+line = NodePath("../Railway")
+start_halt = "Ledge Halt"
+
+[node name="Route" type="Node3D" parent="."]
+
+[node name="WpLedge" type="Marker3D" parent="Route"]
+script = ExtResource("rmark")
+kind = "waypoint"
+order = 1
+line = NodePath("../../Railway")
+halt = "Ledge Halt"
+spot = "platform"
+
+[node name="WpBoard1" type="Marker3D" parent="Route"]
+script = ExtResource("rmark")
+kind = "waypoint"
+order = 2
+line = NodePath("../../Railway")
+halt = "Ledge Halt"
+spot = "deck"
+car = NodePath("../../Car")
+
+[node name="WpInlet" type="Marker3D" parent="Route"]
+script = ExtResource("rmark")
+kind = "waypoint"
+order = 3
+line = NodePath("../../Railway")
+halt = "Inlet Halt"
+spot = "platform"
+
+[node name="WpInletFoot" type="Marker3D" parent="Route"]
+script = ExtResource("rmark")
+kind = "waypoint"
+order = 4
+line = NodePath("../../Railway")
+halt = "Inlet Halt"
+spot = "foot"
+
+[node name="WpInletBack" type="Marker3D" parent="Route"]
+script = ExtResource("rmark")
+kind = "waypoint"
+order = 5
+line = NodePath("../../Railway")
+halt = "Inlet Halt"
+spot = "platform"
+
+[node name="WpBoard2" type="Marker3D" parent="Route"]
+script = ExtResource("rmark")
+kind = "waypoint"
+order = 6
+line = NodePath("../../Railway")
+halt = "Inlet Halt"
+spot = "deck"
+car = NodePath("../../Car")
+
+[node name="WpLakeHalt" type="Marker3D" parent="Route"]
+script = ExtResource("rmark")
+kind = "waypoint"
+order = 7
+line = NodePath("../../Railway")
+halt = "Lake Halt"
+spot = "platform_end"
+
+[node name="WpBoard3" type="Marker3D" parent="Route"]
+script = ExtResource("rmark")
+kind = "waypoint"
+order = 8
+line = NodePath("../../Railway")
+halt = "Lake Halt"
+spot = "deck"
+car = NodePath("../../Car")
+
+[node name="WpBackAtInlet" type="Marker3D" parent="Route"]
+script = ExtResource("rmark")
+kind = "waypoint"
+order = 9
+line = NodePath("../../Railway")
+halt = "Inlet Halt"
+spot = "platform"
+
+[node name="Soundscape" type="Node3D" parent="."]
+script = ExtResource("soundscape")
+
+[node name="Wind" parent="." instance=ExtResource("a_wind")]
+toward_deg = 20.0
+speed = 1.5
+strength = 0.15
+
+; Lanterns standing in the lake beside the low viaduct light one after another when the car, with the
+; player aboard, passes the railbed marker "causeway" (events kit LanternLine + rail kit RailTrigger).
+[node name="LakeLanterns" parent="." instance=ExtResource("lanterns")]
+points = PackedVector3Array(26, 40, 105.6, 47.7, 40, 139.2, 73.5, 40, 169.8, 99.5, 40, 200)
+spacing = 11.0
+side = 0.0
+snap = false
+interval = 0.9
+preview_done = true
+
+[node name="LightLanterns" type="Node" parent="."]
+script = ExtResource("rtrig")
+car = NodePath("../Car")
+on = "passed"
+at = "causeway"
+target = NodePath("../LakeLanterns")

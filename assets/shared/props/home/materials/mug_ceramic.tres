@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Glazed white mug (replaces the library mug's emissive white, which blooms in dark rooms).
+[resource]
+albedo_color = Color(0.82, 0.81, 0.77, 1)
+roughness = 0.3

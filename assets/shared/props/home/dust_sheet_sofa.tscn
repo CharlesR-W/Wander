@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/home/mesh/dust_sheet_sofa.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/dust_sheet.tres" id="sheet"]
+[ext_resource type="Material" path="res://assets/shared/materials/furniture_walnut.tres" id="walnut"]
+
+[sub_resource type="BoxShape3D" id="shape_2p04_0p9_0p94"]
+size = Vector3(2.04, 0.9, 0.94)
+
+[node name="DustSheetSofa" type="StaticBody3D"]
+metadata/summary = "Three-seat sofa under an off-white dust sheet (sim cloth), walnut feet; front -Z. 2.73x1.66x0.91 m, gen_cloth.py, box collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("sheet")
+surface_material_override/1 = ExtResource("walnut")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("shape_2p04_0p9_0p94")

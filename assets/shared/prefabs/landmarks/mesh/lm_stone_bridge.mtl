@@ -1,0 +1,9 @@
+newmtl rubble
+Kd 0.8 0.8 0.8
+
+newmtl dressed
+Kd 0.8 0.8 0.8
+
+newmtl deck
+Kd 0.8 0.8 0.8
+

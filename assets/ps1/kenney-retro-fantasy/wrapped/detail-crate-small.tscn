@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-fantasy/models/detail-crate-small.glb" id="1_jc38w"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_57svr"]
+size = Vector3(0.7, 0.7, 0.7)
+
+[node name="detail_crate_small" type="Node3D" unique_id=674407754]
+metadata/kind = "prop"
+metadata/size_m = Vector3(0.7, 0.7, 0.7)
+metadata/min_m = Vector3(-0.35, 0, -0.35)
+metadata/source = "res://assets/ps1/kenney-retro-fantasy/models/detail-crate-small.glb"
+metadata/scale = 3.5
+metadata/collision = "box"
+
+[node name="Model" type="Node3D" parent="." unique_id=1635790361 instance=ExtResource("1_jc38w")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=840382042]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=2011397905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("BoxShape3D_57svr")

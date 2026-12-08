@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/relics/relic_doorway.gd" id="s"]
+
+[node name="rl_doorway_portal" type="Node3D"]
+script = ExtResource("s")
+portal = true
+open_amount = 0.6
+age = 2
+metadata/summary = "colossal doorway whose open leaves show another sky (sunset portal card, fog-free); 6 x 14 m opening, 20 m tall"
+metadata/pad = Vector2(22, 14)

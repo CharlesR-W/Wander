@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/shared/modules/source/materials/inst_safety_poster.png" id="albedo"]
+
+[resource]
+albedo_texture = ExtResource("albedo")
+roughness = 0.8

@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-fantasy/models/ladder.glb" id="1_npi2y"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uynn0"]
+size = Vector3(1.0500001, 3.5, 0.1750002)
+
+[node name="ladder" type="Node3D" unique_id=136176455]
+metadata/kind = "ladder"
+metadata/size_m = Vector3(1.0500001, 3.5, 0.1750002)
+metadata/min_m = Vector3(-0.52500004, 0, -0.0875001)
+metadata/source = "res://assets/ps1/kenney-retro-fantasy/models/ladder.glb"
+metadata/scale = 3.5
+metadata/collision = "box"
+
+[node name="Model" type="Node3D" parent="." unique_id=1893218540 instance=ExtResource("1_npi2y")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1847940646]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=355020847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+shape = SubResource("BoxShape3D_uynn0")

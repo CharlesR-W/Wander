@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/curio/mesh/armillary_sphere.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/materials/furniture_walnut.tres" id="m_wood"]
+[ext_resource type="Material" path="res://assets/shared/props/curio/materials/curio_brass.tres" id="m_brass"]
+[ext_resource type="Material" path="res://assets/shared/props/curio/materials/curio_brass_dull.tres" id="m_brass_dull"]
+[ext_resource type="Material" path="res://assets/shared/props/curio/materials/curio_enamel_ivory.tres" id="m_ivory"]
+[ext_resource type="Material" path="res://assets/shared/props/curio/materials/curio_ink.tres" id="m_ink"]
+
+
+[node name="ArmillarySphere" type="Node3D"]
+metadata/summary = "Tabletop armillary sphere on a turned walnut stand: brass meridian, equator, ecliptic (23 deg), two colures, polar axis, tiny earth. 0.4 x 0.4 x 0.5 m, generated, no collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_wood")
+surface_material_override/1 = ExtResource("m_brass")
+surface_material_override/2 = ExtResource("m_brass_dull")
+surface_material_override/3 = ExtResource("m_ivory")
+surface_material_override/4 = ExtResource("m_ink")

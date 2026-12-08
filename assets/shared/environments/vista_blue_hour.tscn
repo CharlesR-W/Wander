@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/weather.gd" id="weather"]
+[ext_resource type="Environment" path="res://assets/shared/environments/looks/vista_blue_hour.tres" id="look"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/env_crickets.ogg" id="bed"]
+
+[ext_resource type="PackedScene" path="res://assets/shared/environments/vista_drift.tscn" id="drift"]
+
+[node name="Environment" type="Node3D"]
+script = ExtResource("weather")
+state = "vista_blue_hour"
+looks = {"vista_blue_hour": ExtResource("look")}
+precipitation = false
+indoor_fog = 1.0
+sounds = {"vista_blue_hour": ExtResource("bed")}
+volume_db = -6.0
+sun_shadow_distance = 30.0
+metadata/summary = "Vista, blue hour: the sun just set, warm afterglow low in the west under a deep blue dome, first stars; ranges dark against the glow, lamps and lit windows read strongly."
+metadata/shadow_policy = "No shadows (the light is the sky). A faint unshadowed light just above the horizon carries the afterglow. No volumetric fog."
+metadata/ground_material = "res://assets/shared/environments/ground/grass_shore.tres"
+metadata/ground_footstep = "grass"
+metadata/ground_shape = "island"
+metadata/frame_ms = "19.1 / 16.2 ms median (N / S views of places/vista-sky with FarLand and the drift layer; overcast_day there 16.8 / 15.4) on Intel UHD 630, 1600x900, medium, off-screen, one perf run stepping the states (2026-12-07)"
+
+[node name="Drift" parent="." instance=ExtResource("drift")]

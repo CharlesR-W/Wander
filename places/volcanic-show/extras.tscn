@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/soundscape.gd" id="soundscape"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/wind.tscn" id="a_wind"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/bird_raptor.tscn" id="a_raptor"]
+
+; Hand-made parts of volcanic-show that `wander scaffold` can't write (layout.toml [[prop]] "extras").
+[node name="Extras" type="Node3D"]
+
+[node name="Soundscape" type="Node3D" parent="."]
+script = ExtResource("soundscape")
+
+[node name="Wind" parent="." instance=ExtResource("a_wind")]
+toward_deg = 160.0
+speed = 6.0
+strength = 1.2
+
+[node name="Raptor" parent="." instance=ExtResource("a_raptor")]
+position = Vector3(-40, 110, -60)

@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/nature/mesh/tree_pine_b.obj" id="mesh"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/nature/mesh/tree_pine_b_far.obj" id="far"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/nature/mesh/tree_pine_b_shadow.obj" id="shadow"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/nature/materials/tree_pine_b_bark.tres" id="bark"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/nature/materials/tree_pine_b_leaf.tres" id="leaf"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/nature/materials/tree_pine_b_far.tres" id="farmat"]
+
+[sub_resource type="CylinderShape3D" id="trunk"]
+radius = 0.228
+height = 3.0
+
+[node name="tree_pine_b" type="Node3D"]
+metadata/summary = "Scots pine, younger: full crown from a quarter of its height, conical-rounded. 6.7 x 7.3 m, 11.5 m tall (generated, gen_trees.py; bark pine_bark_diff, foliage pine_tufts). Near 2416 tris to 32 m (dithered per-tree crossfade +-4 m), then a 82-tri trimmed crossed impostor; shadows from an opaque 1104-tri proxy (bark + crown blobs, shadows-only); trunk collider"
+metadata/radius = 2.57
+metadata/scatter = true
+metadata/tris = 2416
+metadata/tris_far = 82
+metadata/height = 11.5
+
+[node name="Near" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("bark")
+surface_material_override/1 = ExtResource("leaf")
+visibility_range_end = 40.0
+
+[node name="Far" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("far")
+surface_material_override/0 = ExtResource("farmat")
+visibility_range_begin = 24.0
+
+[node name="Shadow" type="MeshInstance3D" parent="."]
+cast_shadow = 3
+mesh = ExtResource("shadow")
+visibility_range_end = 40.0
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("trunk")

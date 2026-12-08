@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/outdoor/mesh/car_pickup.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/car_paint_harvest.tres" id="paint"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/car_glass.tres" id="glass"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/car_chrome.tres" id="chrome"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/car_rubber.tres" id="rubber"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/car_vinyl_cream.tres" id="white"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/car_lens.tres" id="lens"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/car_taillight.tres" id="red"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/car_plate.tres" id="plate"]
+[ext_resource type="Material" path="res://assets/library/textures/oak_wood_planks/oak_wood_planks.tres" id="bedfloor"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/car_contact_shadow.tres" id="shadow"]
+
+[sub_resource type="QuadMesh" id="quad_2p9_6"]
+size = Vector2(2.9, 6)
+
+[sub_resource type="BoxShape3D" id="shape_2_0p92_5p16"]
+size = Vector3(2, 0.92, 5.16)
+
+[sub_resource type="BoxShape3D" id="shape_1p78_0p68_1p15"]
+size = Vector3(1.78, 0.68, 1.15)
+
+[node name="CarPickup" type="StaticBody3D"]
+metadata/summary = "Parked late-70s US pickup, faded harvest-gold with cream roof, open bed with tailgate; 5.2 x 2.0 x 1.8 m, nose -Z; generated (gen_car.py); 2-box collider"
+metadata/tris = 19778
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("paint")
+surface_material_override/1 = ExtResource("glass")
+surface_material_override/2 = ExtResource("chrome")
+surface_material_override/3 = ExtResource("rubber")
+surface_material_override/4 = ExtResource("white")
+surface_material_override/5 = ExtResource("lens")
+surface_material_override/6 = ExtResource("red")
+surface_material_override/7 = ExtResource("plate")
+surface_material_override/8 = ExtResource("bedfloor")
+
+[node name="ContactShadow" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.02, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+cast_shadow = 0
+mesh = SubResource("quad_2p9_6")
+surface_material_override/0 = ExtResource("shadow")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.66, -0.02)
+shape = SubResource("shape_2_0p92_5p16")
+
+[node name="Collision1" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.46, -0.27)
+shape = SubResource("shape_1p78_0p68_1p15")

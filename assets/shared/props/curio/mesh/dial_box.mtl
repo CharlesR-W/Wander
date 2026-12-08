@@ -1,0 +1,24 @@
+newmtl wood
+Kd 0.8 0.8 0.8
+
+newmtl brass
+Kd 0.8 0.8 0.8
+
+newmtl dial_face
+Kd 0.8 0.8 0.8
+
+newmtl glass
+Kd 0.8 0.8 0.8
+
+newmtl ink
+Kd 0.8 0.8 0.8
+
+newmtl bakelite
+Kd 0.8 0.8 0.8
+
+newmtl lamp
+Kd 0.8 0.8 0.8
+
+newmtl steel
+Kd 0.8 0.8 0.8
+

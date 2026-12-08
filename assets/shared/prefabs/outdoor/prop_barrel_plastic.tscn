@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/Barrel_02/Barrel_02.gltf" id="m"]
+
+[sub_resource type="CylinderShape3D" id="col"]
+radius = 0.24
+height = 0.88
+
+[node name="prop_barrel_plastic" type="Node3D"]
+metadata/radius = 0.35
+metadata/scatter = false
+metadata/summary = "Blue plastic water barrel, 0.48 m wide, 0.88 m tall (Poly Haven Barrel_02); cylinder collider"
+metadata/tris = 2688
+
+[node name="Model" parent="." instance=ExtResource("m")]
+position = Vector3(0.000, -0.010, 0.000)
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.44, 0)
+shape = SubResource("col")
+
+[editable path="Model"]

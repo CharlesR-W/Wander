@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cugsd6j3bbibn"
+path="res://.godot/imported/stone_stag_collide.obj-debd9108f4a7dfaac78d0c472a67d85e.mesh"
+
+[deps]
+
+files=["res://.godot/imported/stone_stag_collide.obj-debd9108f4a7dfaac78d0c472a67d85e.mesh"]
+
+source_file="res://assets/shared/prefabs/forest/stone_stag/stone_stag_collide.obj"
+dest_files=["res://.godot/imported/stone_stag_collide.obj-debd9108f4a7dfaac78d0c472a67d85e.mesh", "res://.godot/imported/stone_stag_collide.obj-debd9108f4a7dfaac78d0c472a67d85e.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

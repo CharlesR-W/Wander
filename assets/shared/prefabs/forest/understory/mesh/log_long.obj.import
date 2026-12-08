@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b8h70x4ns11a8"
+path="res://.godot/imported/log_long.obj-125ab79a13fd0e83f59d40e2a8b93c18.mesh"
+
+[deps]
+
+files=["res://.godot/imported/log_long.obj-125ab79a13fd0e83f59d40e2a8b93c18.mesh"]
+
+source_file="res://assets/shared/prefabs/forest/understory/mesh/log_long.obj"
+dest_files=["res://.godot/imported/log_long.obj-125ab79a13fd0e83f59d40e2a8b93c18.mesh", "res://.godot/imported/log_long.obj-125ab79a13fd0e83f59d40e2a8b93c18.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

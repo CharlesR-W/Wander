@@ -1,0 +1,95 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/weathered_wood.tres" id="wood"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/sign_paint.tres" id="paint"]
+
+[sub_resource type="BoxShape3D" id="col"]
+size = Vector3(0.2, 2.2, 0.2)
+
+[node name="prop_signpost" type="Node3D"]
+metadata/radius = 0.6
+metadata/scatter = false
+metadata/summary = "Wooden fingerpost (CSG): 0.1 m square post 2.2 m tall with a cap, two white painted arrow arms (0.7 m) at 1.95 and 1.72 m lettered JETTY (+X) and LOOKOUT (120 deg round); edit the Label3D text and the Arm pivots' rotation to suit. Box collider on the post"
+metadata/tris = 200
+
+[node name="Post" type="CSGCombiner3D" parent="."]
+material_override = ExtResource("wood")
+
+[node name="Shaft" type="CSGBox3D" parent="Post"]
+position = Vector3(0, 1.04, 0)
+size = Vector3(0.1, 2.24, 0.1)
+
+[node name="Cap" type="CSGBox3D" parent="Post"]
+position = Vector3(0, 2.175, 0)
+size = Vector3(0.13, 0.03, 0.13)
+
+[node name="CapTop" type="CSGCylinder3D" parent="Post"]
+position = Vector3(0, 2.215, 0)
+radius = 0.075
+height = 0.05
+sides = 4
+cone = true
+
+[node name="Arm0" type="Node3D" parent="."]
+position = Vector3(0, 1.95, 0)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Board" type="CSGPolygon3D" parent="Arm0"]
+position = Vector3(0, 0, 0.015)
+polygon = PackedVector2Array(0.05, -0.075, 0.64, -0.075, 0.74, 0, 0.64, 0.075, 0.05, 0.075)
+depth = 0.03
+material = ExtResource("paint")
+
+[node name="Front" type="Label3D" parent="Arm0"]
+position = Vector3(0.38, -0.003, 0.0165)
+pixel_size = 0.0018
+double_sided = false
+modulate = Color(0.1, 0.1, 0.1, 1)
+outline_size = 0
+text = "JETTY"
+font_size = 44
+
+[node name="Back" type="Label3D" parent="Arm0"]
+position = Vector3(0.38, -0.003, -0.0165)
+rotation_degrees = Vector3(0, 180, 0)
+pixel_size = 0.0018
+double_sided = false
+modulate = Color(0.1, 0.1, 0.1, 1)
+outline_size = 0
+text = "JETTY"
+font_size = 44
+
+[node name="Arm1" type="Node3D" parent="."]
+position = Vector3(0, 1.72, 0)
+rotation_degrees = Vector3(0, 120, 0)
+
+[node name="Board" type="CSGPolygon3D" parent="Arm1"]
+position = Vector3(0, 0, 0.015)
+polygon = PackedVector2Array(0.05, -0.075, 0.64, -0.075, 0.74, 0, 0.64, 0.075, 0.05, 0.075)
+depth = 0.03
+material = ExtResource("paint")
+
+[node name="Front" type="Label3D" parent="Arm1"]
+position = Vector3(0.38, -0.003, 0.0165)
+pixel_size = 0.0018
+double_sided = false
+modulate = Color(0.1, 0.1, 0.1, 1)
+outline_size = 0
+text = "LOOKOUT"
+font_size = 44
+
+[node name="Back" type="Label3D" parent="Arm1"]
+position = Vector3(0.38, -0.003, -0.0165)
+rotation_degrees = Vector3(0, 180, 0)
+pixel_size = 0.0018
+double_sided = false
+modulate = Color(0.1, 0.1, 0.1, 1)
+outline_size = 0
+text = "LOOKOUT"
+font_size = 44
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("col")

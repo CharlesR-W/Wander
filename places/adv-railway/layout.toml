@@ -1,0 +1,353 @@
+# adv-railway: a narrow-gauge line from a builders' camp in a high valley down to a still lake, out across
+# the water on a low causeway and through a colossal free-standing doorway. Land and line:
+# terrain/landform.py (railbed.py writes terrain/rail_main.json); the RailLine, the car, the ride waypoints,
+# the relics and the events live in extras.tscn.
+title = "The Line to the Door"
+environment = "vista_clear_day"
+look = "./materials/look_afternoon.tres"
+
+spawn = { at = [-256.6, 68.15, -244.3], look = [246, 56, 232] }
+
+# shot markers live in extras.tscn ("Views"), so plain views render before the event views
+
+[terrain]
+shape = "map"
+material = "res://places/adv-railway/materials/ground_rail.tres"
+height_map = "res://places/adv-railway/terrain/height.r16"
+size = 700
+cell = 2.0
+chunk = 64
+horizon = 3000
+relief = 0.1
+swell = 0.0
+far_relief = 0.0
+water = true
+water_level = 40.0
+rocks = 0
+skirt_fine_cell = 6.0
+grass = 160000
+grass_textures = ["moor_tufts_grass"]
+grass_height = [0.1, 0.26]
+grass_width = 1.1
+grass_tint = [0.62, 0.86, 0.5, 1.0]
+grass_fade = [18.0, 32.0]
+grass_thin = 0.6
+grass_margin = 0.6
+
+[[farland]]
+name = "Peaks"
+radius = 1300
+far_radius = 3300
+layers = 3
+height = [500, 1100]
+coverage = [0.85, 1]
+ridged = 0.45
+snow_line = 650
+color = [0.32, 0.34, 0.3]
+far_color = [0.5, 0.55, 0.62]
+rock_color = [0.42, 0.4, 0.38]
+backlit = 0.0       # the default clears the fog toward a low sun: the ranges then stood dark behind pale, hazed near hills
+
+# ---- woods: the ride runs through them and out onto views. Spruce on the valley walls down to the line,
+# mixed spruce and pine on the shelf and round the quarry, a treeline round the far shores; trees keep
+# off the rail bed and the shore by the ground paint (scatter_ok), off the quarry and lookout by `avoid`
+[[scatter]]
+name = "Spruce"
+center = [-60, -260]
+items = ["tree_spruce_a", "tree_spruce_b", "tree_dead"]
+weights = [1, 1.3, 0.04]
+count = 750
+extent = [620, 300]
+height_band = [69, 230]
+height_fade = 12
+avoid = [[-190, 15, 35, 35], [-155, 48, 35, 35], [-120, 82, 35, 35], [-85, 115, 35, 35]]   # the camp's view of the door
+clumping = 0.55
+clump_scale = 40
+max_slope = 0.8
+colliders = false
+seed = 12
+
+[[scatter]]
+name = "ShelfWoods"
+center = [-90, -140]
+items = ["tree_spruce_a", "tree_spruce_b", "tree_pine_a", "tree_pine_b"]
+weights = [1, 1.2, 0.6, 0.8]
+count = 420
+extent = [320, 110]
+height_band = [43, 110]
+height_fade = 6
+clumping = 0.45
+clump_scale = 30
+max_slope = 0.95
+avoid = [[32, 2, 34, 32], [-130, -82, 44, 44], [-100, -52, 44, 44], [-70, -24, 44, 44], [-40, 4, 44, 44]]
+colliders = false
+seed = 15
+
+# the lookout knob: heather, gorse and a few stones round the path and bench
+[[scatter]]
+name = "LookoutCover"
+items = ["cover_heather", "cover_moor_grass", "shrub_gorse", "rock_boulder_small"]
+weights = [1, 1.3, 0.5, 0.15]
+count = 520
+center = [-38, -112]
+extent = [52, 50]
+clumping = 0.3
+clump_scale = 8
+max_slope = 0.9
+respect_ground = false
+avoid = [[-13, -24, 10, 22], [-6, -3, 6, 6]]
+colliders = false
+seed = 43
+
+[[scatter]]
+name = "QuarryWoods"
+center = [190, -130]
+items = ["tree_spruce_a", "tree_spruce_b", "tree_pine_a", "tree_pine_b"]
+weights = [1, 1.2, 0.7, 0.7]
+count = 300
+extent = [240, 190]
+height_band = [43, 150]
+height_fade = 6
+clumping = 0.45
+clump_scale = 30
+max_slope = 0.75
+avoid = [[-42, -64, 86, 78]]
+colliders = false
+seed = 16
+
+[[scatter]]
+name = "ShoreSpruce"
+center = [330, -50]
+items = ["tree_spruce_a", "tree_spruce_b", "tree_pine_b"]
+count = 260
+extent = [160, 120]
+height_band = [43, 160]
+height_fade = 8
+clumping = 0.6
+clump_scale = 30
+max_slope = 0.8
+colliders = false
+seed = 14
+
+[[scatter]]
+name = "FarShoreWoods"
+center = [230, 300]
+items = ["tree_spruce_a", "tree_spruce_b", "tree_pine_a"]
+weights = [1, 1.2, 0.5]
+count = 1800
+extent = [1000, 860]
+disc = true
+height_band = [41, 260]
+height_fade = 8
+clumping = 0.5
+clump_scale = 60
+max_slope = 0.8
+cell_size = 64.0
+colliders = false
+seed = 18
+
+[[scatter]]
+name = "Boulders"
+items = ["rock_boulder_small", "rock_boulder_medium", "rock_boulder_large", "rock_outcrop", "rock_outcrop_b"]
+weights = [1, 1, 0.6, 0.8, 0.6]
+count = 300
+center = [-20, -190]
+extent = [560, 220]
+min_slope = 0.3
+max_slope = 1.2
+clumping = 0.6
+colliders = false
+seed = 31
+
+# cliff faces on the cut shelf and the valley walls above the line
+[[scatter]]
+name = "CutFaces"
+items = ["cliff_face_a", "cliff_face_b"]
+count = 70
+center = [-40, -170]
+extent = [460, 160]
+min_slope = 0.75
+max_slope = 3.0
+face_downhill = true
+lean = 4
+scale_range = [0.85, 1.2]
+colliders = false
+seed = 33
+
+# natural rock above the quarry's top bench
+[[scatter]]
+name = "QuarryCliffs"
+items = ["cliff_face_a", "cliff_face_b"]
+center = [191, -217]
+line = [[-42, 13], [42, 13]]
+line_jitter = 0.6
+scale_range = [0.95, 1.25]
+respect_ground = false
+colliders = false
+seed = 34
+
+# the quarry floor: spalls and chips left where the blocks were dressed, grass in the cracks
+[[scatter]]
+name = "QuarrySpalls"
+items = ["rock_boulder_small", "cover_moor_grass", "cover_heather"]
+weights = [0.5, 1, 0.3]
+count = 320
+center = [191, -158]
+extent = [62, 44]
+clumping = 0.55
+clump_scale = 8
+max_slope = 0.3
+respect_ground = false
+avoid = [[-8, -14, 30, 14], [8, 0, 14, 10]]
+colliders = false
+seed = 45
+
+# rushes in the shallows: the spit, round Lake Halt's piers and the islet
+[[scatter]]
+name = "Rushes"
+items = ["reeds_green"]
+count = 450
+center = [252, 170]
+extent = [80, 360]
+height_band = [39.5, 40.7]
+height_fade = 0.2
+clumping = 0.5
+clump_scale = 10
+max_slope = 0.5
+cell_size = 24.0
+colliders = false
+seed = 44
+
+# heather, moor grass and gorse along the line and round the halts
+[[scatter]]
+name = "LineCover"
+items = ["cover_heather", "cover_moor_grass", "shrub_gorse"]
+weights = [1, 1.4, 0.35]
+count = 4500
+center = [-40, -185]
+extent = [500, 170]
+clumping = 0.6
+clump_scale = 14
+max_slope = 0.7
+cell_size = 32.0
+colliders = false
+seed = 41
+
+[[scatter]]
+name = "ShoreCover"
+items = ["cover_heather", "cover_moor_grass", "shrub_gorse"]
+weights = [1, 1.4, 0.4]
+count = 900
+center = [215, -80]
+extent = [170, 150]
+clumping = 0.6
+clump_scale = 14
+max_slope = 0.7
+cell_size = 24.0
+avoid = [[-58, -102, 86, 78]]
+colliders = false
+seed = 42
+
+# ---- the builders' camp beside Camp Halt (the valley floor south-west of the platform)
+[[prop]]
+name = "Camp"
+scene = "rl_camp"
+at = [-244, -227]
+yaw = -140
+
+[[prop]]
+name = "CampCrates"
+scene = "prop_crate_stack"
+at = [-250.5, -229.0]
+yaw = 30
+
+[[prop]]
+name = "CampBarrel"
+scene = "prop_barrel_wood"
+at = [-249.0, -226.4]
+
+[[prop]]
+name = "CampBarrel2"
+scene = "prop_barrel_wood"
+at = [-248.2, -227.3]
+
+[[prop]]
+name = "CampRope"
+scene = "prop_rope_coil"
+at = [-247.6, -231.2]
+yaw = 40
+
+[[prop]]
+name = "CampLantern"
+scene = "res://assets/shared/props/curio/lantern_unlit.tscn"
+at = [-249.3, -230.5]
+yaw = 20
+
+# ---- the lookout on the cliff top east of Overlook Halt
+[[prop]]
+name = "LookoutBench"
+scene = "prop_bench"
+at = [-41.5, -112.5]
+yaw = -133
+
+[[prop]]
+name = "LookoutCairn"
+scene = "cairn_tall"
+at = [-46.5, -110.0]
+
+# ---- the builders' sighting line: survey poles down the valley floor, aimed at the doorway
+[[prop]]
+name = "SurveyPole0"
+scene = "marker_pole"
+at = [-226, -204]
+
+[[prop]]
+name = "SurveyPole1"
+scene = "marker_pole"
+at = [-200, -180]
+
+[[prop]]
+name = "SurveyPole2"
+scene = "marker_pole"
+at = [-174, -156]
+
+[[prop]]
+name = "SurveyPole3"
+scene = "marker_pole"
+at = [-148, -132]
+
+# ---- Lake Halt: a rowing boat tied up beside the deck (afloat at water_level - 0.16)
+[[prop]]
+name = "LakeBoat"
+scene = "prop_rowing_boat"
+pos = [251.7, 39.84, 173.0]
+yaw = 4
+
+# ---- Far Halt: the builders' luggage left on the platform, a bench at the islet's tip facing the sun
+[[prop]]
+name = "FarCrates"
+scene = "prop_crate_stack"
+pos = [243.6, 43.12, 322.6]
+yaw = 8
+
+[[prop]]
+name = "FarTrunk"
+scene = "prop_crate_wood"
+pos = [243.2, 43.12, 320.4]
+yaw = 84
+
+[[prop]]
+name = "FarBarrel"
+scene = "prop_barrel_wood"
+pos = [243.3, 43.12, 324.3]
+
+[[prop]]
+name = "FarBench"
+scene = "prop_bench"
+at = [241.5, 337.5]
+yaw = 180
+
+[[prop]]
+name = "Extras"
+scene = "./extras.tscn"
+pos = [0, 0, 0]

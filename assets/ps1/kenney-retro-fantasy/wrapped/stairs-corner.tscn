@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-fantasy/models/stairs-corner.glb" id="1_u775h"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rivui"]
+points = PackedVector3Array(0, 0.4375, -1.3125, 0, 0.4375, -1.75, 0, 0, -1.75, 0, 0, -1.3125, -1.75, 0.4375, -1.75, -1.75, 0, -1.75, -1.75, 0.4375, -1.3125, -1.75, 0, -1.3125, -1.75, 0.4375, -0.875, -1.75, 0.875, -1.3125, -1.75, 0.875, -0.875, 0, 0.875, -1.3125, 0, 0.875, -0.875, 0, 0.4375, -0.875, 0, 1.3125, -0.4375, 0, 1.3125, -0.875, 0, 0.875, -0.4375, -1.75, 1.3125, -0.875, -1.75, 1.3125, -0.4375, -1.75, 0.875, -0.4375, -1.75, 1.3125, 0, -1.75, 1.75, -0.4375, -1.75, 1.75, 0, 0, 1.75, 0, 0, 1.75, -0.4375, 0, 1.3125, 0, 0.4375, 1.75, 1.75, 0, 1.75, 1.75, 0, 2.1875, 1.75, 0.4375, 2.1875, 1.75, 0.4375, 2.1875, 0, 0, 2.1875, 0, 0.4375, 1.75, 0, 0.875, 2.1875, 1.75, 0.4375, 2.625, 1.75, 0.875, 2.625, 1.75, 0.875, 2.625, 0, 0.4375, 2.625, 0, 0.875, 2.1875, 0, 1.3125, 2.625, 1.75, 0.875, 3.0625, 1.75, 1.3125, 3.0625, 1.75, 1.3125, 3.0625, 0, 0.875, 3.0625, 0, 1.3125, 2.625, 0, 1.75, 3.0625, 1.75, 1.3125, 3.5, 1.75, 1.75, 3.5, 1.75, 1.75, 3.5, 0, 1.3125, 3.5, 0, 1.75, 3.0625, 0, -1.75, 1.75, 1.75, 0, 1.53125, 0, 0, 1.53125, 1.75, -1.75, 1.53125, 0, -1.75, 1.53125, 1.75)
+
+[node name="stairs_corner" type="Node3D" unique_id=530506258]
+metadata/kind = "stairs"
+metadata/size_m = Vector3(3.5, 3.5, 3.5)
+metadata/min_m = Vector3(-1.75, 0, -1.75)
+metadata/source = "res://assets/ps1/kenney-retro-fantasy/models/stairs-corner.glb"
+metadata/scale = 3.5
+metadata/collision = "convex"
+
+[node name="Model" type="Node3D" parent="." unique_id=899624001 instance=ExtResource("1_u775h")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1535643760]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=2107727871]
+shape = SubResource("ConvexPolygonShape3D_rivui")

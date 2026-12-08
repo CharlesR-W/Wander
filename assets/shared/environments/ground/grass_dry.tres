@@ -1,0 +1,43 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://core/look/terrain.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Grass001/Grass001_2K-JPG_Color.jpg" id="aa"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Grass001/Grass001_2K-JPG_NormalGL.jpg" id="an"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/coast_sand_04/coast_sand_04_diff_2k.jpg" id="ba"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/coast_sand_04/coast_sand_04_nor_gl_2k.jpg" id="bn"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Rock013/Rock013_2K-JPG_Color.jpg" id="ca"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Rock013/Rock013_2K-JPG_NormalGL.jpg" id="cn"]
+
+[sub_resource type="FastNoiseLite" id="macro_n"]
+noise_type = 1
+frequency = 0.012
+fractal_octaves = 4
+fractal_lacunarity = 2.3
+
+[sub_resource type="NoiseTexture2D" id="macro_tex"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("macro_n")
+
+[resource]
+resource_name = "late-summer grass, sand, rock"
+shader = ExtResource("shader")
+shader_parameter/macro_noise = SubResource("macro_tex")
+shader_parameter/a_albedo = ExtResource("aa")
+shader_parameter/a_normal = ExtResource("an")
+shader_parameter/a_size = 1.4
+shader_parameter/a_rough = 0.95
+shader_parameter/a_tint = Color(1.0, 0.92, 0.75, 1)
+shader_parameter/b_albedo = ExtResource("ba")
+shader_parameter/b_normal = ExtResource("bn")
+shader_parameter/b_size = 3.94
+shader_parameter/b_rough = 0.9
+shader_parameter/b_tint = Color(1, 1, 1, 1)
+shader_parameter/c_albedo = ExtResource("ca")
+shader_parameter/c_normal = ExtResource("cn")
+shader_parameter/c_size = 3.0
+shader_parameter/c_rough = 0.85
+shader_parameter/c_tint = Color(1, 1, 1, 1)
+shader_parameter/wet = 0.0
+shader_parameter/rock_patches = 0.1

@@ -1,0 +1,28 @@
+[gd_resource type="ShaderMaterial" load_steps=8 format=3]
+
+[ext_resource type="Shader" path="res://assets/shared/prefabs/forest/understory/moss_blend.gdshader" id="sh"]
+[ext_resource type="Texture2D" path="res://assets/library/models/rock_moss_set_02/textures/rock_moss_set_02_diff_1k.jpg" id="ba"]
+[ext_resource type="Texture2D" path="res://assets/library/models/rock_moss_set_02/textures/rock_moss_set_02_nor_gl_1k.jpg" id="bn"]
+[ext_resource type="Texture2D" path="res://assets/library/models/rock_moss_set_02/textures/rock_moss_set_02_rough_1k.jpg" id="br"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Moss002/Moss002_2K-JPG_Color.jpg" id="ma"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Moss002/Moss002_2K-JPG_NormalGL.jpg" id="mn"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Moss002/Moss002_2K-JPG_AmbientOcclusion.jpg" id="mo"]
+
+[resource]
+shader = ExtResource("sh")
+shader_parameter/base_albedo = ExtResource("ba")
+shader_parameter/base_normal = ExtResource("bn")
+shader_parameter/base_arm = ExtResource("br")
+shader_parameter/arm_packed = false
+shader_parameter/base_tint = Color(0.8, 0.8, 0.8, 1)
+shader_parameter/base_rough_scale = 1.0
+shader_parameter/moss_albedo = ExtResource("ma")
+shader_parameter/moss_normal = ExtResource("mn")
+shader_parameter/moss_ao = ExtResource("mo")
+shader_parameter/moss_tint = Color(0.85, 0.85, 0.85, 1)
+shader_parameter/moss_tile = 0.6
+shader_parameter/moss_cover = -0.35
+shader_parameter/moss_soft = 0.3
+shader_parameter/moss_breakup = 0.5
+shader_parameter/moss_floor = 0.15
+shader_parameter/moss_rough = 0.85

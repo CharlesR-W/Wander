@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/wardrobe_panelled.tscn" id="wardp"]
+
+[node name="WardrobeHome" type="Node3D"]
+metadata/summary = "Walnut wardrobe, two doors, crown, knobs, 1.14x0.58x2.1 m, from home_bedroom Wardrobe, collider: CSG"
+
+[node name="Pivot" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Wardrobe" parent="Pivot" instance=ExtResource("wardp")]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 90, 0)

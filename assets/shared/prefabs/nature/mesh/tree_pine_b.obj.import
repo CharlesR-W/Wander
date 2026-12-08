@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b5v3yrsxg3i8o"
+path="res://.godot/imported/tree_pine_b.obj-fa93e33830cdf3bb2f5f7ceb73dd94db.mesh"
+
+[deps]
+
+files=["res://.godot/imported/tree_pine_b.obj-fa93e33830cdf3bb2f5f7ceb73dd94db.mesh"]
+
+source_file="res://assets/shared/prefabs/nature/mesh/tree_pine_b.obj"
+dest_files=["res://.godot/imported/tree_pine_b.obj-fa93e33830cdf3bb2f5f7ceb73dd94db.mesh", "res://.godot/imported/tree_pine_b.obj-fa93e33830cdf3bb2f5f7ceb73dd94db.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=false
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

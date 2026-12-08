@@ -1,0 +1,153 @@
+{
+ "duration_api_ms": 152392,
+ "stop_reason": "end_turn",
+ "session_id": "bec3d316-41db-4ad8-9d1e-b170ff18c270",
+ "total_cost_usd": 0.6433377,
+ "usage": {
+  "input_tokens": 72,
+  "cache_creation_input_tokens": 66536,
+  "cache_read_input_tokens": 2030262,
+  "output_tokens": 17387,
+  "output_tokens_details": {
+   "thinking_tokens": 6493
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 66536,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 926,
+    "cache_read_input_tokens": 84210,
+    "cache_creation_input_tokens": 1025,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1025
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1445,
+   "outputTokens": 18,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00015350000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 72,
+   "outputTokens": 17387,
+   "cacheReadInputTokens": 2030262,
+   "cacheCreationInputTokens": 66536,
+   "webSearchRequests": 0,
+   "costUSD": 0.6431842000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 6493,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 66536,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 41,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**What I built:** `q3-house` is a dusk walk through a grandmother's house the week before its sale. You cross a garden with a SOLD sign, step onto the porch and into a hall with coats on the hooks. From there you go through a living room with the TV off and the armchair turned to the window, into a kitchen with the table laid for one, then back to the hall and up a stair to an attic of dust-sheeted furniture. It uses the shared modules `out_yard`, `out_porch`, `home_hall`, `home_living`, `home_kitchen`, `stair_half` and `cur_attic`. I edited copies of the kitchen and living room, and added the sheeted furniture, SOLD sign and letters in `place.tscn`. The kitchen hangs off the living room, so the route passes through it.\n\n**Render runs used:** 8: 3 `walk`, 4 `shots` (1 draft, 3 full) and 1 `perf`. `walk` is all ok on every leg.\n\n**Quality bar:**\n1. Light and darkness: pass.\n2. No grey, stretched or glossy surfaces: pass.\n3. Nothing floating or intersecting: pass, but the CRT's cabinet looks slightly floaty in the living-room view.\n4. No bare wall or floor filling a view: pass.\n5. World edge and windows: pass. Trees and fog close the outdoors, and the windows show sky.\n6. Named elements visible: pass. The letters on the hall floor are barely visible. I did not add a readable note.\n7. `walk` all ok and an inviting spawn view: pass.\n\n**Performance:** failed the 40 ms target. I measured `00_spawn` at 36 ms (inside the target) and `Shot_hall_Length` at 53 ms (over it).\n\n**GAPS.md:**\n```\n# GAPS\n- No hall/room-level \"sun patch through window\" or dusk shaft: window light reads as a soft glow, not low raking sun.\n- `home_hall` coats are chunky coloured slabs close to the camera (the new `coat_rail_*` props would need the hall module copied to replace them; not done).\n- `home_hall` + `home_kitchen` side sockets sit near the N end of the hall, so a hall.N stair overlaps a kitchen on hall.E/W: kitchen had to hang off the living room (living.W), which makes the route pass through living.\n- Kitchen note / readable text for grandmother's hand not added; `table_setting_one` prop not used (the module's own plate/chair kept, second chair and plate removed).\n- Cabinet under the CRT looks slightly floating in the living view (module geometry).\n- Minutes lost: ~5 on layout overlap refusals and a duplicate-route scaffold failure (it writes nothing and prints only warnings). 0 downloads.\n```",
+ "ttft_ms": 1581,
+ "type": "result",
+ "duration_ms": 544463,
+ "uuid": "22bd274e-f601-44f2-b174-ee7c8a74959f",
+ "ttft_stream_ms": 1284,
+ "time_to_request_ms": 232,
+ "first_content_frame_ms": 1284,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1445,
+   "outputTokens": 18,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00015350000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 72,
+   "outputTokens": 17387,
+   "cacheReadInputTokens": 2030262,
+   "cacheCreationInputTokens": 66536,
+   "webSearchRequests": 0,
+   "costUSD": 0.6431842000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 6493,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 66536,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2026-12-22T01:53:32.688Z",
+ "written_at": "2026-12-07T21:39:41.985Z"
+}

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/home/mesh/letter_stack.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/envelopes.tres" id="env"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/envelope_edge.tres" id="edge"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/twine.tres" id="twine"]
+
+
+[node name="LetterStack" type="Node3D"]
+metadata/summary = "Bundle of 8 old envelopes (stamps, handwritten addresses) tied with twine, 0.17 x 0.12 x 0.025 m (generated, art from wander concept --art). Origin on the surface. No collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("env")
+surface_material_override/1 = ExtResource("edge")
+surface_material_override/2 = ExtResource("twine")

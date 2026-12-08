@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/dry_branches_medium_01/dry_branches_medium_01.gltf" id="m"]
+
+[node name="prop_driftwood_pile" type="Node3D"]
+metadata/radius = 0.8
+metadata/scatter = true
+metadata/summary = "Three bleached driftwood branches, about 1.2 x 1.3 m, 0.3 m high (Poly Haven dry_branches_medium_01 a-c); no collider, no shadow"
+metadata/tris = 16803
+
+[node name="Model" parent="." instance=ExtResource("m")]
+position = Vector3(0.000, -0.020, 0.000)
+
+[node name="dry_branches_medium_01_c" parent="Model"]
+position = Vector3(-0.300, 0.000, -0.150)
+rotation_degrees = Vector3(0, -50, 0)
+cast_shadow = 0
+
+[node name="dry_branches_medium_01_b" parent="Model"]
+position = Vector3(0.300, 0.000, 0.100)
+rotation_degrees = Vector3(0, 35, 0)
+cast_shadow = 0
+
+[node name="dry_branches_medium_01_a" parent="Model"]
+position = Vector3(0.000, 0.000, 0.000)
+cast_shadow = 0
+
+[editable path="Model"]

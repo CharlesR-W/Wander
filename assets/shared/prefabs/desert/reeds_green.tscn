@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/desert/mesh/reeds_green.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/desert/materials/reeds_green.tres" id="mat"]
+
+[node name="reeds_green" type="Node3D"]
+metadata/summary = "Rush / young reed clump: upright green blades, no flowers, for the shoreline under the tall reeds. 1.2 m across, 1.25 m tall: 3 crossed alpha cards (GPT-image art, key_desert_art.py), 6 tris, fades out by 63 m; no collider, no shadow"
+metadata/radius = 0.48
+metadata/scatter = true
+metadata/tris = 6
+
+[node name="Near" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("mat")
+visibility_range_end = 55.0
+visibility_range_end_margin = 8.0
+visibility_range_fade_mode = 1

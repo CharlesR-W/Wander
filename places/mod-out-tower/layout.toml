@@ -1,0 +1,49 @@
+# Showroom for out_tower (octagonal stone lighthouse tower). Top-level keys before the first [[module]].
+title = "Mod: Tower"
+environment = "foggy_island"
+route = ["porch", "tower"]
+
+[terrain]
+center = [0, -2]
+size = 110
+shape = "island"
+island_radius = 16
+shore = 7
+coast_noise = 2.5
+water = true
+water_level = -0.8
+relief = 0.3
+swell = 0.5
+grass = 3000
+rocks = 10
+worn = 0.6
+grass_margin = 1.2
+props = ["veg_fern_clump", "veg_fern", "veg_shrub_small", "veg_shrub_tall", "veg_weeds", "prop_rock_moss_a",
+         "prop_rock_moss_b", "prop_driftwood"]
+props_count = 60
+
+[[treeline]]              # a dark hill line across the water (the night edge, docs/fast-levels/OUTDOORS.md)
+radius = 90
+depth = 30
+arc = 200
+arc_center = 0
+bank = true
+bank_height = 11.0
+bank_relief = 5.0
+bands = 0
+count = 0
+bank_color = [0.07, 0.08, 0.07, 1.0]   # [r, g, b, a] = Color
+
+[[module]]
+id = "porch"
+scene = "source/out_porch"
+
+[[module]]
+id = "tower"
+scene = "source/out_tower"
+join = "S porch.N"
+
+[[module]]
+id = "yard"
+scene = "source/out_yard"
+join = "N porch.S"

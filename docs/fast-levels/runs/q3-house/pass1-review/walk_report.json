@@ -1,0 +1,722 @@
+{
+  "errors": [],
+  "gpu": "Quadro P620",
+  "navmesh_bake_area": [
+    [
+      -31.33,
+      -3.97,
+      -40.57
+    ],
+    [
+      25.57,
+      13.83,
+      29.98
+    ]
+  ],
+  "navmesh_polygons": 1620,
+  "navmesh_tiles": 1,
+  "plan": {
+    "bounds": [
+      [
+        -67.33,
+        -3.97,
+        -67.07
+      ],
+      [
+        67.37,
+        13.83,
+        54.13
+      ]
+    ],
+    "center": [
+      0.0182952880859375,
+      -6.46921157836914
+    ],
+    "cut_y": 2.19500000327826,
+    "markers": [
+      {
+        "kind": "spawn",
+        "name": "Spawn",
+        "pos": [
+          0.0,
+          -0.1,
+          5.0
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "fov": 60.0,
+        "kind": "shot",
+        "name": "Shot_porch_Approach",
+        "pos": [
+          1.3,
+          1.5,
+          0.6
+        ],
+        "yaw_deg": 37.6942396706967
+      },
+      {
+        "fov": 60.0,
+        "kind": "shot",
+        "name": "Shot_yard_Gate",
+        "pos": [
+          1.4,
+          1.5,
+          8.0
+        ],
+        "yaw_deg": 28.1785891662169
+      },
+      {
+        "fov": 60.0,
+        "kind": "shot",
+        "name": "Shot_hall_Length",
+        "pos": [
+          0.2,
+          1.62,
+          -1.55
+        ],
+        "yaw_deg": 3.87852548151268
+      },
+      {
+        "fov": 60.0,
+        "kind": "shot",
+        "name": "Shot_living_Window",
+        "pos": [
+          -4.4,
+          1.62,
+          -2.75
+        ],
+        "yaw_deg": -24.9439037828526
+      },
+      {
+        "fov": 60.0,
+        "kind": "shot",
+        "name": "Shot_kitchen_Table",
+        "pos": [
+          -6.15,
+          1.62,
+          -0.65
+        ],
+        "yaw_deg": 37.4385754447794
+      },
+      {
+        "fov": 60.0,
+        "kind": "shot",
+        "name": "Shot_stair_Climb",
+        "pos": [
+          -0.5,
+          1.62,
+          -8.15
+        ],
+        "yaw_deg": -8.13010052756582
+      },
+      {
+        "fov": 60.0,
+        "kind": "shot",
+        "name": "Shot_attic_Shaft",
+        "pos": [
+          1.1,
+          3.02,
+          -13.75
+        ],
+        "yaw_deg": 35.5376859874406
+      },
+      {
+        "fov": 60.0,
+        "kind": "shot",
+        "name": "ShotJoin_hall-S_porch",
+        "pos": [
+          -0.35,
+          1.62,
+          -3.8
+        ],
+        "yaw_deg": -173.758086371778
+      },
+      {
+        "fov": 60.0,
+        "kind": "waypoint",
+        "name": "Waypoint_porch",
+        "pos": [
+          0.0,
+          0.0,
+          -0.4
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "fov": 60.0,
+        "kind": "waypoint",
+        "name": "Waypoint_hall",
+        "pos": [
+          0.0,
+          0.0,
+          -4.15
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "fov": 60.0,
+        "kind": "waypoint",
+        "name": "Waypoint_living",
+        "pos": [
+          -2.8,
+          0.0,
+          -3.65
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "fov": 60.0,
+        "kind": "waypoint",
+        "name": "Waypoint_kitchen",
+        "pos": [
+          -6.3,
+          0.0,
+          -2.85
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "fov": 60.0,
+        "kind": "waypoint",
+        "name": "Waypoint_stair",
+        "pos": [
+          0.0,
+          1.4,
+          -12.35
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "fov": 60.0,
+        "kind": "waypoint",
+        "name": "Waypoint_attic",
+        "pos": [
+          0.6,
+          1.4,
+          -15.55
+        ],
+        "yaw_deg": 0.0
+      }
+    ],
+    "path": "/home/crw/Programming/Wander/places/q3-house/_shots/20261207-133741-walk/plan.png",
+    "px": [
+      960,
+      540
+    ],
+    "size_m": 132.886924743652
+  },
+  "quality": "medium",
+  "renderer": "forward_plus",
+  "title": "The Week Before",
+  "walk": {
+    "frames": [
+      {
+        "leg": "Waypoint_porch",
+        "path": "/home/crw/Programming/Wander/places/q3-house/_shots/20261207-133741-walk/walk_000.png",
+        "pos": [
+          0.0,
+          -0.1,
+          2.83
+        ]
+      },
+      {
+        "leg": "Waypoint_porch",
+        "path": "/home/crw/Programming/Wander/places/q3-house/_shots/20261207-133741-walk/walk_001.png",
+        "pos": [
+          0.0,
+          -0.1,
+          0.91
+        ]
+      },
+      {
+        "leg": "Waypoint_hall",
+        "path": "/home/crw/Programming/Wander/places/q3-house/_shots/20261207-133741-walk/walk_002.png",
+        "pos": [
+          -0.02,
+          0.01,
+          -1.17
+        ]
+      },
+      {
+        "leg": "Waypoint_hall",
+        "path": "/home/crw/Programming/Wander/places/q3-house/_shots/20261207-133741-walk/walk_003.png",
+        "pos": [
+          -0.03,
+          0.0,
+          -3.25
+        ]
+      },
+      {
+        "leg": "Waypoint_living",
+        "path": "/home/crw/Programming/Wander/places/q3-house/_shots/20261207-133741-walk/walk_004.png",
+        "pos": [
+          -1.28,
+          0.0,
+          -3.57
+        ]
+      },
+      {
+        "leg": "Waypoint_kitchen",
+        "path": "/home/crw/Programming/Wander/places/q3-house/_shots/20261207-133741-walk/walk_005.png",
+        "pos": [
+          -3.37,
+          0.0,
+          -3.46
+        ]
+      },
+      {
+        "leg": "Waypoint_kitchen",
+        "path": "/home/crw/Programming/Wander/places/q3-house/_shots/20261207-133741-walk/walk_006.png",
+        "pos": [
+          -5.39,
+          0.0,
+          -2.98
+        ]
+      },
+      {
+        "leg": "Waypoint_stair",
+        "path": "/home/crw/Programming/Wander/places/q3-house/_shots/20261207-133741-walk/walk_007.png",
+        "pos": [
+          -4.61,
+          0.0,
+          -3.06
+        ]
+      },
+      {
+        "leg": "Waypoint_stair",
+        "path": "/home/crw/Programming/Wander/places/q3-house/_shots/20261207-133741-walk/walk_008.png",
+        "pos": [
+          -2.7,
+          0.0,
+          -3.29
+        ]
+      },
+      {
+        "leg": "Waypoint_stair",
+        "path": "/home/crw/Programming/Wander/places/q3-house/_shots/20261207-133741-walk/walk_009.png",
+        "pos": [
+          -0.64,
+          0.01,
+          -3.55
+        ]
+      },
+      {
+        "leg": "Waypoint_stair",
+        "path": "/home/crw/Programming/Wander/places/q3-house/_shots/20261207-133741-walk/walk_010.png",
+        "pos": [
+          0.07,
+          0.0,
+          -5.34
+        ]
+      },
+      {
+        "leg": "Waypoint_stair",
+        "path": "/home/crw/Programming/Wander/places/q3-house/_shots/20261207-133741-walk/walk_011.png",
+        "pos": [
+          0.13,
+          0.0,
+          -7.42
+        ]
+      },
+      {
+        "leg": "Waypoint_stair",
+        "path": "/home/crw/Programming/Wander/places/q3-house/_shots/20261207-133741-walk/walk_012.png",
+        "pos": [
+          0.08,
+          0.21,
+          -9.36
+        ]
+      },
+      {
+        "leg": "Waypoint_stair",
+        "path": "/home/crw/Programming/Wander/places/q3-house/_shots/20261207-133741-walk/walk_013.png",
+        "pos": [
+          0.03,
+          1.29,
+          -11.09
+        ]
+      },
+      {
+        "leg": "Waypoint_attic",
+        "path": "/home/crw/Programming/Wander/places/q3-house/_shots/20261207-133741-walk/walk_014.png",
+        "pos": [
+          0.15,
+          1.41,
+          -13.13
+        ]
+      },
+      {
+        "leg": "Waypoint_attic",
+        "path": "/home/crw/Programming/Wander/places/q3-house/_shots/20261207-133741-walk/walk_015.png",
+        "pos": [
+          0.53,
+          1.4,
+          -15.17
+        ]
+      }
+    ],
+    "legs": [
+      {
+        "events": [],
+        "nav_path_len": 5.40470689535141,
+        "seconds_at_walk_speed": 2.11425070185214,
+        "status": "ok",
+        "to": "Waypoint_porch",
+        "walked_m": 5.07420168444514
+      },
+      {
+        "events": [],
+        "nav_path_len": 4.0064020678401,
+        "seconds_at_walk_speed": 1.52985177546119,
+        "status": "ok",
+        "to": "Waypoint_hall",
+        "walked_m": 3.67164426110685
+      },
+      {
+        "events": [],
+        "nav_path_len": 2.90972582437098,
+        "seconds_at_walk_speed": 1.0802708073364,
+        "status": "ok",
+        "to": "Waypoint_living",
+        "walked_m": 2.59264993760735
+      },
+      {
+        "events": [],
+        "nav_path_len": 3.82489097490907,
+        "seconds_at_walk_speed": 1.46127143641934,
+        "status": "ok",
+        "to": "Waypoint_kitchen",
+        "walked_m": 3.50705144740641
+      },
+      {
+        "events": [],
+        "nav_path_len": 14.9446458052844,
+        "seconds_at_walk_speed": 6.09583307166758,
+        "status": "ok",
+        "to": "Waypoint_stair",
+        "walked_m": 14.6299993720022
+      },
+      {
+        "events": [],
+        "nav_path_len": 3.48664531111717,
+        "seconds_at_walk_speed": 1.3106846724016,
+        "status": "ok",
+        "to": "Waypoint_attic",
+        "walked_m": 3.14564321376383
+      }
+    ],
+    "route": [
+      [
+        0.0,
+        -0.1,
+        5.0
+      ],
+      [
+        0.0,
+        -0.1,
+        4.49
+      ],
+      [
+        0.0,
+        -0.1,
+        3.99
+      ],
+      [
+        0.0,
+        -0.1,
+        3.47
+      ],
+      [
+        0.0,
+        -0.1,
+        2.83
+      ],
+      [
+        0.0,
+        -0.1,
+        2.31
+      ],
+      [
+        0.0,
+        -0.1,
+        1.79
+      ],
+      [
+        0.0,
+        -0.1,
+        1.27
+      ],
+      [
+        0.0,
+        -0.1,
+        0.75
+      ],
+      [
+        0.0,
+        0.0,
+        0.22
+      ],
+      [
+        0.0,
+        0.0,
+        -0.3
+      ],
+      [
+        -0.01,
+        0.0,
+        -0.82
+      ],
+      [
+        -0.02,
+        0.01,
+        -1.33
+      ],
+      [
+        -0.03,
+        0.0,
+        -1.85
+      ],
+      [
+        -0.03,
+        0.0,
+        -2.37
+      ],
+      [
+        -0.03,
+        0.0,
+        -2.89
+      ],
+      [
+        -0.02,
+        0.0,
+        -3.41
+      ],
+      [
+        -0.01,
+        0.0,
+        -3.92
+      ],
+      [
+        -0.46,
+        0.0,
+        -3.66
+      ],
+      [
+        -0.96,
+        0.01,
+        -3.56
+      ],
+      [
+        -1.48,
+        0.0,
+        -3.58
+      ],
+      [
+        -2.0,
+        0.0,
+        -3.61
+      ],
+      [
+        -2.59,
+        0.0,
+        -3.64
+      ],
+      [
+        -3.11,
+        0.0,
+        -3.54
+      ],
+      [
+        -3.6,
+        0.0,
+        -3.4
+      ],
+      [
+        -4.1,
+        0.0,
+        -3.26
+      ],
+      [
+        -4.6,
+        0.0,
+        -3.12
+      ],
+      [
+        -5.11,
+        0.0,
+        -3.03
+      ],
+      [
+        -5.63,
+        0.01,
+        -2.95
+      ],
+      [
+        -5.12,
+        0.0,
+        -3.0
+      ],
+      [
+        -4.61,
+        0.0,
+        -3.06
+      ],
+      [
+        -4.09,
+        0.0,
+        -3.12
+      ],
+      [
+        -3.58,
+        0.0,
+        -3.18
+      ],
+      [
+        -3.06,
+        0.0,
+        -3.25
+      ],
+      [
+        -2.54,
+        0.0,
+        -3.31
+      ],
+      [
+        -2.03,
+        0.0,
+        -3.37
+      ],
+      [
+        -1.51,
+        0.0,
+        -3.43
+      ],
+      [
+        -0.99,
+        0.0,
+        -3.5
+      ],
+      [
+        -0.5,
+        0.0,
+        -3.6
+      ],
+      [
+        -0.21,
+        0.0,
+        -4.03
+      ],
+      [
+        -0.08,
+        0.0,
+        -4.52
+      ],
+      [
+        0.02,
+        0.0,
+        -5.03
+      ],
+      [
+        0.11,
+        0.0,
+        -5.54
+      ],
+      [
+        0.14,
+        0.0,
+        -6.06
+      ],
+      [
+        0.14,
+        0.0,
+        -6.58
+      ],
+      [
+        0.13,
+        0.0,
+        -7.1
+      ],
+      [
+        0.12,
+        0.01,
+        -7.62
+      ],
+      [
+        0.11,
+        0.0,
+        -8.14
+      ],
+      [
+        0.09,
+        0.0,
+        -8.66
+      ],
+      [
+        0.08,
+        0.09,
+        -9.16
+      ],
+      [
+        0.07,
+        0.36,
+        -9.59
+      ],
+      [
+        0.06,
+        0.63,
+        -10.02
+      ],
+      [
+        0.05,
+        0.9,
+        -10.46
+      ],
+      [
+        0.04,
+        1.17,
+        -10.89
+      ],
+      [
+        0.03,
+        1.4,
+        -11.35
+      ],
+      [
+        0.01,
+        1.4,
+        -11.87
+      ],
+      [
+        0.03,
+        1.4,
+        -12.37
+      ],
+      [
+        0.11,
+        1.4,
+        -12.9
+      ],
+      [
+        0.19,
+        1.41,
+        -13.41
+      ],
+      [
+        0.26,
+        1.4,
+        -13.92
+      ],
+      [
+        0.37,
+        1.4,
+        -14.43
+      ],
+      [
+        0.48,
+        1.4,
+        -14.94
+      ]
+    ]
+  }
+}

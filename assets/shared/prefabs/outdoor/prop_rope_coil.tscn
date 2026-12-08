@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="rope"]
+albedo_color = Color(0.6, 0.5, 0.34, 1)
+roughness = 1.0
+
+[node name="prop_rope_coil" type="Node3D"]
+metadata/radius = 0.35
+metadata/scatter = false
+metadata/summary = "Flaked-down coil of hemp mooring rope (CSG), 0.5 m across, 0.1 m high, with a loose tail; no collider, no shadow"
+metadata/tris = 600
+
+[node name="Rope" type="CSGCombiner3D" parent="."]
+material_override = SubResource("rope")
+cast_shadow = 0
+
+[node name="Turn1" type="CSGTorus3D" parent="Rope"]
+position = Vector3(0, 0.02, 0)
+inner_radius = 0.18
+outer_radius = 0.24
+sides = 16
+ring_sides = 5
+
+[node name="Turn2" type="CSGTorus3D" parent="Rope"]
+position = Vector3(0.01, 0.065, 0)
+rotation_degrees = Vector3(3, 0, 2)
+inner_radius = 0.15
+outer_radius = 0.21
+sides = 16
+ring_sides = 5
+
+[node name="Turn3" type="CSGTorus3D" parent="Rope"]
+position = Vector3(-0.01, 0.075, 0.01)
+rotation_degrees = Vector3(-2, 0, -3)
+inner_radius = 0.1
+outer_radius = 0.16
+sides = 16
+ring_sides = 5
+
+[node name="Tail" type="CSGCylinder3D" parent="Rope"]
+position = Vector3(0.36, 0.02, 0.1)
+rotation_degrees = Vector3(0, 20, 88)
+radius = 0.025
+height = 0.4
+sides = 6

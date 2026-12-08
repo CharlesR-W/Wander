@@ -1,0 +1,750 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://core/kit/indoors.gd" id="indoors"]
+[ext_resource type="Script" path="res://core/kit/ambient_zone.gd" id="zone"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_stone.tres" id="stone"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_floor_oak.tres" id="floor"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_ceiling.tres" id="ceil"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/trim_dark.tres" id="trim"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_wood_dark.tres" id="woodd"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_wood_beam.tres" id="beam"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_brass.tres" id="brass"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_brass_dull.tres" id="brassd"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_rug_red.tres" id="rug"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_cloth_navy.tres" id="navy"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_cloth_rust.tres" id="rust"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_paper.tres" id="paper"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_night_pane_tower.tres" id="pane"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/metal_dark.tres" id="metal"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_wind_muffled.ogg" id="wind"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/room_tone.ogg" id="tone"]
+[ext_resource type="PackedScene" path="res://assets/library/models/wooden_stool_01/wooden_stool_01.gltf" id="stool"]
+[ext_resource type="PackedScene" path="res://assets/library/models/painted_wooden_chair_01/painted_wooden_chair_01.gltf" id="chair"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/book_open.tscn" id="bookopen"]
+[ext_resource type="Script" path="res://core/kit/daylight_window.gd" id="daylight"]
+
+[sub_resource type="BoxShape3D" id="zoneShape"]
+size = Vector3(5, 3.2, 5)
+
+[sub_resource type="BoxShape3D" id="colStool"]
+size = Vector3(0.43, 0.44, 0.44)
+
+[sub_resource type="BoxShape3D" id="colChair"]
+size = Vector3(0.43, 0.96, 0.54)
+
+[sub_resource type="QuadMesh" id="qPane"]
+size = Vector2(0.9, 1.3)
+
+[node name="CurTower" type="Node3D"]
+metadata/module_kind = "room"
+metadata/style = "curious"
+metadata/indoor = true
+metadata/bounds_min = Vector3(-2.65, -0.15, -2.65)
+metadata/bounds_max = Vector3(2.65, 3.35, 2.65)
+metadata/lights = 3
+metadata/frame_ms = 35.8
+metadata/casing_material = "res://assets/shared/modules/source/materials/cur_stone_dark.tres"
+metadata/summary = "Octagonal stone tower room, 5 m across flat to flat, 3.2 m ceiling: a window in each of the six non-door flats, a brass telescope on a tripod, a round chart table, window benches, a hanging lantern; door sockets N and S"
+
+[node name="DaylightNW" type="Node3D" parent="."]
+position = Vector3(-1.8208, 1.55, -1.8208)
+rotation_degrees = Vector3(0, -135, 0)
+script = ExtResource("daylight")
+size = Vector2(0.9, 1.3)
+panes = Array[NodePath]([NodePath("WinNW/Pane")])
+
+[node name="DaylightSW" type="Node3D" parent="."]
+position = Vector3(-1.8208, 1.55, 1.8208)
+rotation_degrees = Vector3(0, -45, 0)
+script = ExtResource("daylight")
+size = Vector2(0.9, 1.3)
+panes = Array[NodePath]([NodePath("WinSW/Pane")])
+
+[node name="DaylightSE" type="Node3D" parent="."]
+position = Vector3(1.8208, 1.55, 1.8208)
+rotation_degrees = Vector3(0, 45, 0)
+script = ExtResource("daylight")
+size = Vector2(0.9, 1.3)
+panes = Array[NodePath]([NodePath("WinSE/Pane")])
+
+[node name="DaylightNE" type="Node3D" parent="."]
+position = Vector3(1.8208, 1.55, -1.8208)
+rotation_degrees = Vector3(0, 135, 0)
+script = ExtResource("daylight")
+size = Vector2(0.9, 1.3)
+panes = Array[NodePath]([NodePath("WinNE/Pane")])
+
+[node name="DaylightW" type="Node3D" parent="."]
+position = Vector3(-2.575, 1.55, 0)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("daylight")
+size = Vector2(0.9, 1.3)
+night_only = Array[NodePath]([NodePath("MoonW")])
+panes = Array[NodePath]([NodePath("WinW/Pane")])
+
+[node name="DaylightE" type="Node3D" parent="."]
+position = Vector3(2.575, 1.55, 0)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("daylight")
+size = Vector2(0.9, 1.3)
+night_only = Array[NodePath]([NodePath("MoonE")])
+panes = Array[NodePath]([NodePath("WinE/Pane")])
+
+[node name="SocketS" type="Marker3D" parent="."]
+position = Vector3(0, 0, 2.65)
+rotation_degrees = Vector3(0, 180, 0)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.15
+
+[node name="SocketN" type="Marker3D" parent="."]
+position = Vector3(0, 0, -2.65)
+rotation_degrees = Vector3(0, 0, 0)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.15
+
+[node name="AnchorWaypoint" type="Marker3D" parent="."]
+position = Vector3(0, 0, 0.3)
+
+[node name="AnchorViewScope" type="Marker3D" parent="."]
+position = Vector3(-1.4, 1.62, 1.6)
+metadata/aim_at = Vector3(1.0, 1.4, -1.0)
+
+[node name="AnchorViewTable" type="Marker3D" parent="."]
+position = Vector3(1.5, 1.62, 1.5)
+metadata/aim_at = Vector3(-1.5, 1.0, -0.6)
+
+[node name="Indoors" type="Node3D" parent="."]
+script = ExtResource("indoors")
+size = Vector3(3.6, 3.2, 3.6)
+sky_visible = false
+daylight = 0.0
+
+[node name="RoomTone" type="Area3D" parent="."]
+position = Vector3(0, 1.6, 0)
+script = ExtResource("zone")
+stream = ExtResource("wind")
+volume_db = -17.0
+
+[node name="Shape" type="CollisionShape3D" parent="RoomTone"]
+shape = SubResource("zoneShape")
+
+[node name="Lantern" type="Node3D" parent="."]
+position = Vector3(0, 2.35, 0)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(1, 0.78, 0.5, 1)
+energy = 1.6
+light_range = 6.0
+cord = 0.8
+
+[node name="MoonE" type="Node3D" parent="."]
+position = Vector3(5.4, 2.3, 0)
+rotation_degrees = Vector3(-22, 90, 0)
+script = ExtResource("fixture")
+kind = "window"
+color = Color(0.5, 0.62, 0.95, 1)
+energy = 1.5
+light_range = 7.5
+
+[node name="MoonW" type="Node3D" parent="."]
+position = Vector3(-5.4, 2.3, 0)
+rotation_degrees = Vector3(-22, -90, 0)
+script = ExtResource("fixture")
+kind = "window"
+color = Color(0.5, 0.6, 0.95, 1)
+energy = 1.0
+light_range = 7.5
+shadows = false
+
+[node name="Floor" type="CSGCylinder3D" parent="."]
+position = Vector3(0, -0.075, 0)
+rotation_degrees = Vector3(0, 22.5, 0)
+use_collision = true
+radius = 2.8143
+height = 0.15
+sides = 8
+smooth_faces = false
+material = ExtResource("floor")
+metadata/footstep = "wood"
+
+[node name="Ceiling" type="CSGCylinder3D" parent="."]
+position = Vector3(0, 3.15, 0)
+rotation_degrees = Vector3(0, 22.5, 0)
+radius = 2.8143
+height = 0.1
+sides = 8
+smooth_faces = false
+material = ExtResource("ceil")
+
+[node name="Walls" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="WallOuter" type="CSGCylinder3D" parent="Walls"]
+position = Vector3(0, 1.6, 0)
+rotation_degrees = Vector3(0, 22.5, 0)
+radius = 2.8683
+height = 3.5
+sides = 8
+smooth_faces = false
+material = ExtResource("stone")
+
+[node name="WallInner" type="CSGCylinder3D" parent="Walls"]
+position = Vector3(0, 1.5, 0)
+rotation_degrees = Vector3(0, 22.5, 0)
+operation = 2
+radius = 2.7060
+height = 3.4
+sides = 8
+smooth_faces = false
+material = ExtResource("stone")
+
+[node name="CutWinE" type="CSGBox3D" parent="Walls"]
+position = Vector3(2.5750, 1.55, -0.0000)
+rotation_degrees = Vector3(0, -90, 0)
+operation = 2
+size = Vector3(0.9, 1.3, 0.4)
+material = ExtResource("stone")
+
+[node name="CutWinW" type="CSGBox3D" parent="Walls"]
+position = Vector3(-2.5750, 1.55, -0.0000)
+rotation_degrees = Vector3(0, 90, 0)
+operation = 2
+size = Vector3(0.9, 1.3, 0.4)
+material = ExtResource("stone")
+
+[node name="CutWinNE" type="CSGBox3D" parent="Walls"]
+position = Vector3(1.8208, 1.55, -1.8208)
+rotation_degrees = Vector3(0, -45, 0)
+operation = 2
+size = Vector3(0.9, 1.3, 0.4)
+material = ExtResource("stone")
+
+[node name="CutWinSE" type="CSGBox3D" parent="Walls"]
+position = Vector3(1.8208, 1.55, 1.8208)
+rotation_degrees = Vector3(0, -135, 0)
+operation = 2
+size = Vector3(0.9, 1.3, 0.4)
+material = ExtResource("stone")
+
+[node name="CutWinSW" type="CSGBox3D" parent="Walls"]
+position = Vector3(-1.8208, 1.55, 1.8208)
+rotation_degrees = Vector3(0, 135, 0)
+operation = 2
+size = Vector3(0.9, 1.3, 0.4)
+material = ExtResource("stone")
+
+[node name="CutWinNW" type="CSGBox3D" parent="Walls"]
+position = Vector3(-1.8208, 1.55, -1.8208)
+rotation_degrees = Vector3(0, 45, 0)
+operation = 2
+size = Vector3(0.9, 1.3, 0.4)
+material = ExtResource("stone")
+
+[node name="CutDoorN" type="CSGBox3D" parent="Walls"]
+position = Vector3(-0.0000, 1.05, -2.5750)
+rotation_degrees = Vector3(0, 0, 0)
+operation = 2
+size = Vector3(1.0, 2.1, 0.4)
+material = ExtResource("stone")
+
+[node name="CutDoorS" type="CSGBox3D" parent="Walls"]
+position = Vector3(-0.0000, 1.05, 2.5750)
+rotation_degrees = Vector3(0, 180, 0)
+operation = 2
+size = Vector3(1.0, 2.1, 0.4)
+material = ExtResource("stone")
+
+[node name="WinE" type="Node3D" parent="."]
+position = Vector3(2.5750, 0, -0.0000)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Pane" type="MeshInstance3D" parent="WinE"]
+position = Vector3(0, 1.55, 0)
+mesh = SubResource("qPane")
+cast_shadow = 0
+surface_material_override/0 = ExtResource("pane")
+
+[node name="MuntinV" type="CSGBox3D" parent="WinE"]
+position = Vector3(0, 1.55, 0.0)
+size = Vector3(0.03, 1.3, 0.04)
+material = ExtResource("trim")
+
+[node name="MuntinH" type="CSGBox3D" parent="WinE"]
+position = Vector3(0, 1.7, 0.0)
+size = Vector3(0.9, 0.03, 0.04)
+material = ExtResource("trim")
+
+[node name="Sill" type="CSGBox3D" parent="WinE"]
+position = Vector3(0, 0.905, 0.2)
+size = Vector3(1.1, 0.04, 0.34)
+material = ExtResource("woodd")
+
+[node name="WinW" type="Node3D" parent="."]
+position = Vector3(-2.5750, 0, -0.0000)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Pane" type="MeshInstance3D" parent="WinW"]
+position = Vector3(0, 1.55, 0)
+mesh = SubResource("qPane")
+cast_shadow = 0
+surface_material_override/0 = ExtResource("pane")
+
+[node name="MuntinV" type="CSGBox3D" parent="WinW"]
+position = Vector3(0, 1.55, 0.0)
+size = Vector3(0.03, 1.3, 0.04)
+material = ExtResource("trim")
+
+[node name="MuntinH" type="CSGBox3D" parent="WinW"]
+position = Vector3(0, 1.7, 0.0)
+size = Vector3(0.9, 0.03, 0.04)
+material = ExtResource("trim")
+
+[node name="Sill" type="CSGBox3D" parent="WinW"]
+position = Vector3(0, 0.905, 0.2)
+size = Vector3(1.1, 0.04, 0.34)
+material = ExtResource("woodd")
+
+[node name="WinNE" type="Node3D" parent="."]
+position = Vector3(1.8208, 0, -1.8208)
+rotation_degrees = Vector3(0, -45, 0)
+
+[node name="Pane" type="MeshInstance3D" parent="WinNE"]
+position = Vector3(0, 1.55, 0)
+mesh = SubResource("qPane")
+cast_shadow = 0
+surface_material_override/0 = ExtResource("pane")
+
+[node name="MuntinV" type="CSGBox3D" parent="WinNE"]
+position = Vector3(0, 1.55, 0.0)
+size = Vector3(0.03, 1.3, 0.04)
+material = ExtResource("trim")
+
+[node name="MuntinH" type="CSGBox3D" parent="WinNE"]
+position = Vector3(0, 1.7, 0.0)
+size = Vector3(0.9, 0.03, 0.04)
+material = ExtResource("trim")
+
+[node name="Sill" type="CSGBox3D" parent="WinNE"]
+position = Vector3(0, 0.905, 0.2)
+size = Vector3(1.1, 0.04, 0.34)
+material = ExtResource("woodd")
+
+[node name="WinSE" type="Node3D" parent="."]
+position = Vector3(1.8208, 0, 1.8208)
+rotation_degrees = Vector3(0, -135, 0)
+
+[node name="Pane" type="MeshInstance3D" parent="WinSE"]
+position = Vector3(0, 1.55, 0)
+mesh = SubResource("qPane")
+cast_shadow = 0
+surface_material_override/0 = ExtResource("pane")
+
+[node name="MuntinV" type="CSGBox3D" parent="WinSE"]
+position = Vector3(0, 1.55, 0.0)
+size = Vector3(0.03, 1.3, 0.04)
+material = ExtResource("trim")
+
+[node name="MuntinH" type="CSGBox3D" parent="WinSE"]
+position = Vector3(0, 1.7, 0.0)
+size = Vector3(0.9, 0.03, 0.04)
+material = ExtResource("trim")
+
+[node name="Sill" type="CSGBox3D" parent="WinSE"]
+position = Vector3(0, 0.905, 0.2)
+size = Vector3(1.1, 0.04, 0.34)
+material = ExtResource("woodd")
+
+[node name="WinSW" type="Node3D" parent="."]
+position = Vector3(-1.8208, 0, 1.8208)
+rotation_degrees = Vector3(0, 135, 0)
+
+[node name="Pane" type="MeshInstance3D" parent="WinSW"]
+position = Vector3(0, 1.55, 0)
+mesh = SubResource("qPane")
+cast_shadow = 0
+surface_material_override/0 = ExtResource("pane")
+
+[node name="MuntinV" type="CSGBox3D" parent="WinSW"]
+position = Vector3(0, 1.55, 0.0)
+size = Vector3(0.03, 1.3, 0.04)
+material = ExtResource("trim")
+
+[node name="MuntinH" type="CSGBox3D" parent="WinSW"]
+position = Vector3(0, 1.7, 0.0)
+size = Vector3(0.9, 0.03, 0.04)
+material = ExtResource("trim")
+
+[node name="Sill" type="CSGBox3D" parent="WinSW"]
+position = Vector3(0, 0.905, 0.2)
+size = Vector3(1.1, 0.04, 0.34)
+material = ExtResource("woodd")
+
+[node name="WinNW" type="Node3D" parent="."]
+position = Vector3(-1.8208, 0, -1.8208)
+rotation_degrees = Vector3(0, 45, 0)
+
+[node name="Pane" type="MeshInstance3D" parent="WinNW"]
+position = Vector3(0, 1.55, 0)
+mesh = SubResource("qPane")
+cast_shadow = 0
+surface_material_override/0 = ExtResource("pane")
+
+[node name="MuntinV" type="CSGBox3D" parent="WinNW"]
+position = Vector3(0, 1.55, 0.0)
+size = Vector3(0.03, 1.3, 0.04)
+material = ExtResource("trim")
+
+[node name="MuntinH" type="CSGBox3D" parent="WinNW"]
+position = Vector3(0, 1.7, 0.0)
+size = Vector3(0.9, 0.03, 0.04)
+material = ExtResource("trim")
+
+[node name="Sill" type="CSGBox3D" parent="WinNW"]
+position = Vector3(0, 0.905, 0.2)
+size = Vector3(1.1, 0.04, 0.34)
+material = ExtResource("woodd")
+
+[node name="Skirting" type="CSGCombiner3D" parent="."]
+
+[node name="SkirtOuter" type="CSGCylinder3D" parent="Skirting"]
+position = Vector3(0, 0.05, 0)
+rotation_degrees = Vector3(0, 22.5, 0)
+radius = 2.7277
+height = 0.1
+sides = 8
+smooth_faces = false
+material = ExtResource("trim")
+
+[node name="SkirtInner" type="CSGCylinder3D" parent="Skirting"]
+position = Vector3(0, 0.05, 0)
+rotation_degrees = Vector3(0, 22.5, 0)
+operation = 2
+radius = 2.6844
+height = 0.2
+sides = 8
+smooth_faces = false
+material = ExtResource("trim")
+
+[node name="SkirtCutN" type="CSGBox3D" parent="Skirting"]
+position = Vector3(0, 0.05, -2.55)
+operation = 2
+size = Vector3(1.0, 0.3, 0.4)
+material = ExtResource("trim")
+
+[node name="SkirtCutS" type="CSGBox3D" parent="Skirting"]
+position = Vector3(0, 0.05, 2.55)
+operation = 2
+size = Vector3(1.0, 0.3, 0.4)
+material = ExtResource("trim")
+
+[node name="BeamX" type="CSGBox3D" parent="."]
+position = Vector3(0, 3.0, 0)
+size = Vector3(5.2, 0.2, 0.2)
+material = ExtResource("beam")
+
+[node name="BeamZ" type="CSGBox3D" parent="."]
+position = Vector3(0, 3.0, 0)
+size = Vector3(0.2, 0.2, 5.2)
+material = ExtResource("beam")
+
+[node name="BeamBoss" type="CSGCylinder3D" parent="."]
+position = Vector3(0, 2.95, 0)
+radius = 0.28
+height = 0.14
+sides = 8
+smooth_faces = false
+material = ExtResource("brassd")
+
+[node name="LanternCage1" type="CSGCylinder3D" parent="Lantern"]
+position = Vector3(0.1, 0, 0)
+radius = 0.006
+height = 0.24
+sides = 6
+cast_shadow = 0
+material = ExtResource("brass")
+
+[node name="LanternCage2" type="CSGCylinder3D" parent="Lantern"]
+position = Vector3(-0.1, 0, 0)
+radius = 0.006
+height = 0.24
+sides = 6
+cast_shadow = 0
+material = ExtResource("brass")
+
+[node name="LanternCage3" type="CSGCylinder3D" parent="Lantern"]
+position = Vector3(0, 0, 0.1)
+radius = 0.006
+height = 0.24
+sides = 6
+cast_shadow = 0
+material = ExtResource("brass")
+
+[node name="LanternCage4" type="CSGCylinder3D" parent="Lantern"]
+position = Vector3(0, 0, -0.1)
+radius = 0.006
+height = 0.24
+sides = 6
+cast_shadow = 0
+material = ExtResource("brass")
+
+[node name="LanternRingT" type="CSGTorus3D" parent="Lantern"]
+position = Vector3(0, 0.12, 0)
+inner_radius = 0.09
+outer_radius = 0.108
+sides = 14
+ring_sides = 5
+cast_shadow = 0
+material = ExtResource("brass")
+
+[node name="LanternRingB" type="CSGTorus3D" parent="Lantern"]
+position = Vector3(0, -0.12, 0)
+inner_radius = 0.09
+outer_radius = 0.108
+sides = 14
+ring_sides = 5
+cast_shadow = 0
+material = ExtResource("brass")
+
+[node name="Rug" type="CSGCylinder3D" parent="."]
+position = Vector3(0, 0.006, 0)
+radius = 1.6
+height = 0.012
+sides = 32
+material = ExtResource("rug")
+
+[node name="RugRing" type="CSGCylinder3D" parent="Rug"]
+position = Vector3(0, 0.001, 0)
+radius = 1.3
+height = 0.012
+sides = 32
+material = ExtResource("navy")
+
+[node name="RugCentre" type="CSGCylinder3D" parent="Rug"]
+position = Vector3(0, 0.002, 0)
+radius = 1.0
+height = 0.012
+sides = 32
+material = ExtResource("rug")
+
+[node name="Scope" type="Node3D" parent="."]
+position = Vector3(0.8, 0, -0.8)
+
+[node name="LegA" type="CSGCylinder3D" parent="Scope"]
+position = Vector3(0, 0.6, 0.225)
+rotation_degrees = Vector3(20.6, 180, 0)
+radius = 0.018
+height = 1.28
+sides = 8
+material = ExtResource("woodd")
+
+[node name="LegB" type="CSGCylinder3D" parent="Scope"]
+position = Vector3(-0.195, 0.6, -0.1125)
+rotation_degrees = Vector3(20.6, 60, 0)
+radius = 0.018
+height = 1.28
+sides = 8
+material = ExtResource("woodd")
+
+[node name="LegC" type="CSGCylinder3D" parent="Scope"]
+position = Vector3(0.195, 0.6, -0.1125)
+rotation_degrees = Vector3(20.6, -60, 0)
+radius = 0.018
+height = 1.28
+sides = 8
+material = ExtResource("woodd")
+
+[node name="Head" type="CSGCylinder3D" parent="Scope"]
+position = Vector3(0, 1.22, 0)
+radius = 0.05
+height = 0.08
+sides = 12
+material = ExtResource("brassd")
+
+[node name="Tube" type="CSGCylinder3D" parent="Scope"]
+position = Vector3(0.232, 1.42, -0.232)
+rotation_degrees = Vector3(-70, -45, 0)
+radius = 0.042
+height = 1.1
+sides = 16
+material = ExtResource("brass")
+
+[node name="Bell" type="CSGCylinder3D" parent="Scope"]
+position = Vector3(0.6, 1.6, -0.6)
+rotation_degrees = Vector3(-70, -45, 0)
+radius = 0.06
+height = 0.2
+sides = 16
+material = ExtResource("brassd")
+
+[node name="Eyepiece" type="CSGCylinder3D" parent="Scope"]
+position = Vector3(-0.16, 1.28, 0.16)
+rotation_degrees = Vector3(-70, -45, 0)
+radius = 0.022
+height = 0.14
+sides = 12
+material = ExtResource("metal")
+
+[node name="Ring1" type="CSGTorus3D" parent="Scope"]
+position = Vector3(0.28, 1.43, -0.28)
+rotation_degrees = Vector3(20, -45, 0)
+inner_radius = 0.04
+outer_radius = 0.052
+sides = 14
+ring_sides = 6
+material = ExtResource("brassd")
+
+[node name="Table" type="CSGCylinder3D" parent="."]
+position = Vector3(-1.0, 0.725, 0.3)
+use_collision = true
+radius = 0.55
+height = 0.05
+sides = 24
+material = ExtResource("woodd")
+
+[node name="TableStem" type="CSGCylinder3D" parent="Table"]
+position = Vector3(0, -0.375, 0)
+radius = 0.06
+height = 0.7
+sides = 10
+material = ExtResource("woodd")
+
+[node name="TableFoot" type="CSGCylinder3D" parent="Table"]
+position = Vector3(0, -0.69, 0)
+radius = 0.28
+height = 0.05
+sides = 16
+material = ExtResource("woodd")
+
+[node name="Chart" type="CSGCylinder3D" parent="."]
+position = Vector3(-1.0, 0.755, 0.3)
+rotation_degrees = Vector3(0, 12, 0)
+radius = 0.4
+height = 0.006
+sides = 24
+material = ExtResource("navy")
+
+[node name="ChartRing" type="CSGTorus3D" parent="Chart"]
+position = Vector3(0, 0.004, 0)
+inner_radius = 0.28
+outer_radius = 0.292
+sides = 28
+ring_sides = 4
+material = ExtResource("brass")
+
+[node name="ChartArm" type="CSGBox3D" parent="Chart"]
+position = Vector3(0, 0.01, 0)
+rotation_degrees = Vector3(0, 35, 0)
+size = Vector3(0.6, 0.008, 0.025)
+material = ExtResource("brass")
+
+[node name="Book" parent="." instance=ExtResource("bookopen")]
+position = Vector3(-0.75, 0.77, 0.55)
+rotation_degrees = Vector3(0, 50, 0)
+
+[node name="Stool" parent="." instance=ExtResource("stool")]
+position = Vector3(-1.1, 0, 1.0)
+rotation_degrees = Vector3(0, 15, 0)
+
+[node name="StoolBody" type="StaticBody3D" parent="Stool"]
+
+[node name="Shape" type="CollisionShape3D" parent="Stool/StoolBody"]
+position = Vector3(0, 0.22, 0)
+shape = SubResource("colStool")
+
+[node name="Chair" parent="." instance=ExtResource("chair")]
+position = Vector3(-1.75, 0, 0.0)
+rotation_degrees = Vector3(0, 80, 0)
+
+[node name="ChairBody" type="StaticBody3D" parent="Chair"]
+
+[node name="Shape" type="CollisionShape3D" parent="Chair/ChairBody"]
+position = Vector3(0, 0.48, 0)
+shape = SubResource("colChair")
+
+[node name="BenchE" type="CSGBox3D" parent="."]
+position = Vector3(2.25, 0.22, 0.0)
+use_collision = true
+size = Vector3(0.4, 0.44, 1.5)
+material = ExtResource("woodd")
+
+[node name="CushionE" type="CSGBox3D" parent="BenchE"]
+position = Vector3(0, 0.25, 0)
+size = Vector3(0.38, 0.07, 1.4)
+material = ExtResource("rust")
+
+[node name="BenchW" type="CSGBox3D" parent="."]
+position = Vector3(-2.25, 0.22, -1.0)
+use_collision = true
+size = Vector3(0.4, 0.44, 1.2)
+material = ExtResource("woodd")
+
+[node name="CushionW" type="CSGBox3D" parent="BenchW"]
+position = Vector3(0, 0.25, 0)
+size = Vector3(0.38, 0.07, 1.1)
+material = ExtResource("navy")
+
+[node name="Barometer" type="CSGBox3D" parent="."]
+position = Vector3(0.9, 1.65, 2.485)
+size = Vector3(0.14, 0.5, 0.03)
+material = ExtResource("woodd")
+
+[node name="BaroDial" type="CSGCylinder3D" parent="Barometer"]
+position = Vector3(0, 0.1, -0.02)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.055
+height = 0.01
+sides = 20
+material = ExtResource("paper")
+
+[node name="BaroRim" type="CSGTorus3D" parent="Barometer"]
+position = Vector3(0, 0.1, -0.022)
+rotation_degrees = Vector3(90, 0, 0)
+inner_radius = 0.055
+outer_radius = 0.066
+sides = 20
+ring_sides = 5
+material = ExtResource("brass")
+
+[node name="BaroTube" type="CSGBox3D" parent="Barometer"]
+position = Vector3(0, -0.12, -0.018)
+size = Vector3(0.02, 0.22, 0.006)
+material = ExtResource("brass")
+
+[node name="CoatHooks" type="CSGBox3D" parent="."]
+position = Vector3(-0.9, 1.75, -2.485)
+size = Vector3(0.7, 0.07, 0.025)
+material = ExtResource("woodd")
+
+[node name="Hook1" type="CSGCylinder3D" parent="CoatHooks"]
+position = Vector3(-0.22, 0, 0.03)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.01
+height = 0.06
+sides = 8
+material = ExtResource("brass")
+
+[node name="Hook2" type="CSGCylinder3D" parent="CoatHooks"]
+position = Vector3(0, 0, 0.03)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.01
+height = 0.06
+sides = 8
+material = ExtResource("brass")
+
+[node name="Hook3" type="CSGCylinder3D" parent="CoatHooks"]
+position = Vector3(0.22, 0, 0.03)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.01
+height = 0.06
+sides = 8
+material = ExtResource("brass")
+
+[node name="Coat" type="CSGBox3D" parent="CoatHooks"]
+position = Vector3(0.0, -0.4, 0.07)
+size = Vector3(0.34, 0.8, 0.08)
+material = ExtResource("navy")

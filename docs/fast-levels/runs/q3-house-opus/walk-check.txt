@@ -1,0 +1,10 @@
+navmesh polygons: 1592
+  -> Waypoint_porch       ok          walked 11.3 m  
+  -> Waypoint_hall        ok          walked 3.7 m  
+  -> Waypoint_kitchen     ok          walked 5.2 m  
+  -> Waypoint_living      ok          walked 7.8 m  
+  -> Waypoint_stair       ok          walked 7.9 m  
+  -> Waypoint_attic       ok          walked 3.2 m  
+total walk time at normal speed: 16 s
+route plan: /home/crw/Programming/Wander/places/q3-house-opus/_shots/20261207-135901-walk/plan_route.png
+walkthrough sheet: /home/crw/Programming/Wander/places/q3-house-opus/_shots/20261207-135901-walk/walk_sheet.png

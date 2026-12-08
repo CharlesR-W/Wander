@@ -60,7 +60,7 @@ Make confident choices where the brief is silent, and say what you chose. Their 
 
 ## When done
 1. `./wander check <your-testbed-slug>` passes and your final `shots` look right.
-2. Append a short section for your kit to `docs/RECIPES.md` with a single `cat >> docs/RECIPES.md <<'EOF'`
+2. Append a short section for your kit to its topic file under `docs/recipes/` (linked from `docs/RECIPES.md`) with a single append
    at the very end of your work (other agents append too, so never rewrite the file): what exists,
    file paths, how to use it in a `.tscn` (a copy-pasteable node snippet), and gotchas.
 3. Final report (self-contained): files created/changed; how to use it; perf numbers; the paths of

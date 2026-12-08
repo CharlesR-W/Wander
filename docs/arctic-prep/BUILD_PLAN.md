@@ -25,7 +25,7 @@ glass vault + snow-against-glass · polar looks/snowfield/weather node · shelf 
 white steel railings/walkways/straight+curved stairs/ladder · ice materials/formations/cave shell/
 crevasse/breath · light switch/slide+airlock door/rail car · CC0 textures, props, audio.
 Acceptance for each: looks like its concept at full size, `walk` ok where walkable, `perf` numbers
-reported at the stated stress scale, recipe appended to `docs/RECIPES.md`.
+reported at the stated stress scale, recipe appended to the matching topic file linked from `docs/RECIPES.md`.
 
 ## Phase 1: wings (parallel, one agent each, start as their kit lands)
 Order chosen so that nothing waits on the user's open decisions:

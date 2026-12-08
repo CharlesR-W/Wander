@@ -1,0 +1,148 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/relics/relic_doorway.gd" id="door"]
+[ext_resource type="Script" path="res://core/kit/relics/relic_stair.gd" id="stair"]
+[ext_resource type="Script" path="res://core/kit/relics/relic_ring.gd" id="ring"]
+[ext_resource type="Script" path="res://core/kit/relics/relic_avenue.gd" id="avenue"]
+[ext_resource type="Script" path="res://core/kit/relics/relic_obelisk.gd" id="obelisk"]
+[ext_resource type="Script" path="res://core/kit/relics/relic_line.gd" id="line"]
+[ext_resource type="Script" path="res://core/kit/relics/relic_winch.gd" id="winch"]
+
+[node name="Extras" type="Node3D"]
+
+[node name="Relics" type="Node3D" parent="."]
+
+[node name="Doorway" type="Node3D" parent="Relics"]
+position = Vector3(0, 8.7, -95)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("door")
+opening = Vector2(7, 18)
+post = 3.0
+depth = 2.6
+steps = 2
+sink = 5.0
+open_amount = 0.6
+portal = true
+age = 2
+
+[node name="StairIntoTarn" type="Node3D" parent="Relics"]
+position = Vector3(0, 7, -30.2)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("stair")
+stuff = "basalt"
+width = 8.0
+rise = 3.5
+below = 6
+base_y = -3.0
+cheeks = 0.0
+landing = 3.0
+age = 1
+
+[node name="Lanterns" type="Node3D" parent="Relics"]
+script = ExtResource("line")
+points = PackedVector3Array(0, 0, 146, 0, 0, 78)
+spacing = 11.0
+offset = 3.0
+wire = true
+sag = 0.5
+lit_count = 4
+leaning = PackedInt32Array(5)
+fallen = PackedInt32Array(6)
+age = 1
+
+[node name="Avenue" type="Node3D" parent="Relics"]
+script = ExtResource("avenue")
+points = PackedVector3Array(0, 0, 72, 0, 0, 8)
+spacing = 12.8
+half_width = 7.0
+height = 8.0
+grow = 0.6
+leaning = PackedInt32Array(6)
+stumps = PackedInt32Array(2)
+skip = PackedInt32Array(11)
+age = 2
+
+[node name="LastObelisk" type="Node3D" parent="Relics"]
+position = Vector3(7, 11.91, 8)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("obelisk")
+height = 11.0
+state = 2
+age = 1
+seed = 7
+
+[node name="Winch" type="Node3D" parent="Relics"]
+position = Vector3(10.5, 11.8, 8)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("winch")
+height = 12.0
+reach = 3.5
+slack = true
+age = 1
+
+[node name="RingA" type="Node3D" parent="Relics"]
+position = Vector3(-100, 13.13, 0)
+rotation_degrees = Vector3(0, 30, 0)
+script = ExtResource("ring")
+radius = 10.0
+sink = 0.3
+tilt = 8.0
+age = 2
+
+[node name="RingB" type="Node3D" parent="Relics"]
+position = Vector3(-80, 13.36, 25)
+rotation_degrees = Vector3(0, 70, 0)
+script = ExtResource("ring")
+radius = 7.0
+width = 1.4
+depth = 1.3
+sink = 0.42
+tilt = -15.0
+missing = 2
+age = 2
+cover = 1
+seed = 3
+
+[node name="RingC" type="Node3D" parent="Relics"]
+position = Vector3(-120, 13.26, -25)
+rotation_degrees = Vector3(0, -20, 0)
+script = ExtResource("ring")
+radius = 12.0
+width = 2.0
+depth = 1.8
+sink = 0.55
+tilt = 24.0
+inlay = true
+age = 1
+seed = 5
+
+[node name="LoneStair" type="Node3D" parent="Relics"]
+position = Vector3(52, 11.4, 6)
+rotation_degrees = Vector3(0, 27, 0)
+script = ExtResource("stair")
+width = 5.0
+rise = 9.0
+top = 1
+solid = false
+cheeks = 0.0
+age = 2
+
+[node name="Instruments" type="Node3D" parent="Relics"]
+script = ExtResource("line")
+points = PackedVector3Array(62, 0, 52, 96, 0, 20, 110, 0, -10)
+style = 1
+spacing = 14.0
+offset = 2.4
+age = 1
+
+[node name="Masts" type="Node3D" parent="Relics"]
+script = ExtResource("line")
+points = PackedVector3Array(-6, 0, 60, -40, 0, 50, -80, 0, 30, -100, 0, 0)
+style = 2
+spacing = 22.0
+offset = -3.0
+wire = true
+sag = 1.2
+lean_jitter = 4.0
+leaning = PackedInt32Array(4)
+age = 2

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/weather.gd" id="weather"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_blizzard_field.ogg" id="bed"]
+
+[node name="Environment" type="Node3D"]
+script = ExtResource("weather")
+state = "blizzard"
+indoor_fog = 0.6
+sound_blizzard = ExtResource("bed")
+metadata/summary = "Blizzard on the polar kit: grey-white storm breathing between lulls and gusts, blowing snow, ground drift, howling wind (core/look/polar_blizzard.tres, unchanged)."
+metadata/shadow_policy = "Weather's polar blizzard as in arctic-station: no sun; volumetric fog (64x64) is most of the cost; snow particles 1-2 ms."
+metadata/ground_material = ""
+metadata/ground_footstep = "snow"
+metadata/ground_shape = "field"
+metadata/frame_ms = "15-34 on Intel UHD 630, 1600x900, medium, places/mod-out (2026-12-07)"

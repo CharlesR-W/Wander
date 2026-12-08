@@ -1,0 +1,12 @@
+newmtl concrete
+Kd 0.8 0.8 0.8
+
+newmtl galv
+Kd 0.8 0.8 0.8
+
+newmtl housing
+Kd 0.8 0.8 0.8
+
+newmtl lens
+Kd 0.8 0.8 0.8
+

@@ -1,0 +1,318 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://assets/shared/prefabs/nature/nature_scatter.gd" id="scatter"]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Environment" path="res://places/forest-props/look.tres" id="look"]
+[ext_resource type="Material" path="res://places/forest-props/materials/ground.tres" id="ground"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/forest/understory/materials/bark_moss.tres" id="bark"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/log_mossy_a.tscn" id="p0"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/log_mossy_b.tscn" id="p1"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/log_mossy_long.tscn" id="p2"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/stump_mossy_a.tscn" id="p3"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/stump_mossy_b.tscn" id="p4"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/stump_broken_big.tscn" id="p5"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/roots_path_a.tscn" id="p6"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/roots_path_b.tscn" id="p7"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/roots_bank.tscn" id="p8"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/fern_bank.tscn" id="p9"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/fern_sword.tscn" id="p10"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/fern_small.tscn" id="p11"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/moss_mound.tscn" id="p12"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/moss_boulder.tscn" id="p13"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/fungi_caps.tscn" id="p14"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/fungi_bracket.tscn" id="p15"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/hanging_moss_a.tscn" id="p16"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/hanging_moss_b.tscn" id="p17"]
+
+[node name="ForestProps" type="Node3D"]
+script = ExtResource("place")
+title = "Forest Props"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("look")
+
+[node name="Sky" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-62, 35, 0)
+light_color = Color(0.86, 0.92, 0.78, 1)
+light_energy = 0.55
+shadow_enabled = true
+shadow_blur = 3.0
+
+[node name="Ground" type="CSGBox3D" parent="."]
+position = Vector3(5, -0.5, 0)
+use_collision = true
+size = Vector3(90, 1, 40)
+material = ExtResource("ground")
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(0, 0, 6)
+script = ExtResource("marker")
+kind = "spawn"
+
+[node name="LogA" parent="." instance=ExtResource("p0")]
+position = Vector3(-30, 0, 0)
+rotation_degrees = Vector3(0, 15, 0)
+
+[node name="ShotLogA" type="Marker3D" parent="."]
+position = Vector3(-29.0, 1.62, 4.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-30, 0.4, 0)
+
+[node name="LogB" parent="." instance=ExtResource("p1")]
+position = Vector3(-24, 0, 0)
+rotation_degrees = Vector3(0, -20, 0)
+
+[node name="ShotLogB" type="Marker3D" parent="."]
+position = Vector3(-23.5, 1.62, 4.0)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-24, 0.3, 0)
+
+[node name="LogLong" parent="." instance=ExtResource("p2")]
+position = Vector3(-16, 0, 0)
+rotation_degrees = Vector3(0, 5, 0)
+
+[node name="ShotLogLong" type="Marker3D" parent="."]
+position = Vector3(-18.5, 1.62, 5.0)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-16, 0.4, 0)
+
+[node name="StumpA" parent="." instance=ExtResource("p3")]
+position = Vector3(-10, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="ShotStumpA" type="Marker3D" parent="."]
+position = Vector3(-9.5, 1.62, 3.0)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-10, 0.2, 0)
+
+[node name="StumpB" parent="." instance=ExtResource("p4")]
+position = Vector3(-7, 0, 0)
+rotation_degrees = Vector3(0, 40, 0)
+
+[node name="ShotStumpB" type="Marker3D" parent="."]
+position = Vector3(-6.5, 1.62, 3.0)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-7, 0.2, 0)
+
+[node name="StumpBig" parent="." instance=ExtResource("p5")]
+position = Vector3(-3, 0, -0.5)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="ShotStumpBig" type="Marker3D" parent="."]
+position = Vector3(-2.2, 1.62, 4.0)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-3, 1.1, -0.5)
+
+[node name="RootsA" parent="." instance=ExtResource("p6")]
+position = Vector3(2, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="ShotRootsA" type="Marker3D" parent="."]
+position = Vector3(2.0, 1.62, 3.0)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(2, 0.0, 0)
+
+[node name="RootsB" parent="." instance=ExtResource("p7")]
+position = Vector3(5, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="ShotRootsB" type="Marker3D" parent="."]
+position = Vector3(5.0, 1.62, 3.0)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(5, 0.0, 0)
+
+[node name="RootsBank" parent="." instance=ExtResource("p8")]
+position = Vector3(10, 0, -0.5)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="ShotRootsBank" type="Marker3D" parent="."]
+position = Vector3(10.5, 1.62, 4.0)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(10, 0.6, -0.5)
+
+[node name="FernBank" parent="." instance=ExtResource("p9")]
+position = Vector3(16, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="ShotFernBank" type="Marker3D" parent="."]
+position = Vector3(16.5, 1.62, 4.0)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(16, 0.3, 0)
+
+[node name="FernSword" parent="." instance=ExtResource("p10")]
+position = Vector3(20.5, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="ShotFernSword" type="Marker3D" parent="."]
+position = Vector3(20.8, 1.62, 3.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(20.5, 0.4, 0)
+
+[node name="FernSmall" parent="." instance=ExtResource("p11")]
+position = Vector3(22.5, 0, 1.0)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="MossMound" parent="." instance=ExtResource("p12")]
+position = Vector3(25, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="ShotMossMound" type="Marker3D" parent="."]
+position = Vector3(25.5, 1.62, 3.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(25, 0.3, 0)
+
+[node name="MossBoulder" parent="." instance=ExtResource("p13")]
+position = Vector3(29.5, 0, 0)
+rotation_degrees = Vector3(0, 20, 0)
+
+[node name="ShotMossBoulder" type="Marker3D" parent="."]
+position = Vector3(30.0, 1.62, 4.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(29.5, 0.7, 0)
+
+[node name="FungiCaps" parent="." instance=ExtResource("p14")]
+position = Vector3(33, 0, 0.6)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="ShotFungiCaps" type="Marker3D" parent="."]
+position = Vector3(33.3, 1.62, 2.6)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(33, 0.05, 0.6)
+
+[node name="FungiLog" parent="." instance=ExtResource("p1")]
+position = Vector3(36, 0, 0)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Bracket1" parent="." instance=ExtResource("p15")]
+position = Vector3(36.56, 0.52, 0.0)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="ShotBracket1" type="Marker3D" parent="."]
+position = Vector3(38.760000000000005, 1.62, 1.6)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(36.56, 0.5, 0.0)
+
+[node name="Limb" type="CSGCylinder3D" parent="."]
+position = Vector3(41, 2.9, 0)
+rotation_degrees = Vector3(0, 0, 84)
+radius = 0.16
+height = 6.0
+sides = 12
+material = ExtResource("bark")
+
+[node name="Hang0" parent="." instance=ExtResource("p16")]
+position = Vector3(39.20, 2.94, 0)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Hang1" parent="." instance=ExtResource("p17")]
+position = Vector3(40.30, 2.82, 0)
+rotation_degrees = Vector3(0, 70, 0)
+
+[node name="Hang2" parent="." instance=ExtResource("p16")]
+position = Vector3(41.40, 2.71, 0)
+rotation_degrees = Vector3(0, 140, 0)
+
+[node name="Hang3" parent="." instance=ExtResource("p17")]
+position = Vector3(42.50, 2.59, 0)
+rotation_degrees = Vector3(0, 210, 0)
+
+[node name="ShotLimb" type="Marker3D" parent="."]
+position = Vector3(41.0, 1.62, 4.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(41, 2.4, 0)
+
+[node name="Scatter" type="Node3D" parent="."]
+position = Vector3(2, 0, -14)
+script = ExtResource("scatter")
+items = Array[PackedScene]([ExtResource("p10"), ExtResource("p11"), ExtResource("p9"), ExtResource("p12"), ExtResource("p4"), ExtResource("p14"), ExtResource("p7"), ExtResource("p1")])
+weights = PackedFloat32Array(3, 5, 1, 0.6, 0.4, 1.5, 0.6, 0.3)
+count = 140
+extent = Vector2(22, 12)
+spacing = 1.3
+cell_size = 12.0
+draw_distance = 60.0
+seed = 4
+
+[node name="ShotScatter" type="Marker3D" parent="."]
+position = Vector3(-3, 1.62, -5.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(3, 0.2, -14)
+
+[node name="VLog" parent="." instance=ExtResource("p2")]
+position = Vector3(0, 0, 14)
+rotation_degrees = Vector3(0, 8, 0)
+
+[node name="VFern1" parent="." instance=ExtResource("p9")]
+position = Vector3(-3.5, 0, 12.0)
+rotation_degrees = Vector3(0, 170, 0)
+
+[node name="VFern2" parent="." instance=ExtResource("p10")]
+position = Vector3(3.6, 0, 15.6)
+rotation_degrees = Vector3(0, 40, 0)
+
+[node name="VFern3" parent="." instance=ExtResource("p11")]
+position = Vector3(1.2, 0, 12.6)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="VRoots" parent="." instance=ExtResource("p6")]
+position = Vector3(-1.0, 0, 18.2)
+rotation_degrees = Vector3(0, 100, 0)
+
+[node name="VFungi" parent="." instance=ExtResource("p14")]
+position = Vector3(0.9, 1.08, 14.25)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="VMound" parent="." instance=ExtResource("p12")]
+position = Vector3(5.5, 0, 12.5)
+rotation_degrees = Vector3(0, 30, 0)
+
+[node name="VStump" parent="." instance=ExtResource("p5")]
+position = Vector3(-6.5, 0, 15)
+rotation_degrees = Vector3(0, 60, 0)
+
+[node name="VBracket" parent="." instance=ExtResource("p15")]
+position = Vector3(-2.2, 0.55, 14.68)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="VFern4" parent="." instance=ExtResource("p10")]
+position = Vector3(-4.8, 0, 17.5)
+rotation_degrees = Vector3(0, 200, 0)
+
+[node name="VFern5" parent="." instance=ExtResource("p11")]
+position = Vector3(2.6, 0, 18.5)
+rotation_degrees = Vector3(0, 70, 0)
+
+[node name="ShotVignette" type="Marker3D" parent="."]
+position = Vector3(0.6, 1.62, 21.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-0.5, 0.6, 14)
+
+[node name="ShotRow" type="Marker3D" parent="."]
+position = Vector3(-6, 1.62, 9)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(6, 0.3, -2)
+
+[node name="WpFar" type="Marker3D" parent="."]
+position = Vector3(0, 0, -6)
+script = ExtResource("marker")
+kind = "waypoint"

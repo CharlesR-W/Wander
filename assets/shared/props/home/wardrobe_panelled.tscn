@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/home/mesh/wardrobe_panelled.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/materials/furniture_walnut.tres" id="walnut"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/seam_dark.tres" id="dark"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/brass_hook.tres" id="brass"]
+
+[sub_resource type="BoxShape3D" id="shape_1p16_2p09_0p61"]
+size = Vector3(1.16, 2.09, 0.61)
+
+[node name="WardrobePanelled" type="StaticBody3D"]
+metadata/summary = "Panelled walnut wardrobe: plinth, two frame-and-panel doors with brass knobs, stepped crown (front -Z). 1.16x0.63x2.09 m (w x d x h), gen_homefit.py, box collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("walnut")
+surface_material_override/1 = ExtResource("dark")
+surface_material_override/2 = ExtResource("brass")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.04, 0)
+shape = SubResource("shape_1p16_2p09_0p61")

@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/traversal/trail_ladder.gd" id="script"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_timber_dark.tres" id="dark"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_iron.tres" id="iron"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_rope.tres" id="rope"]
+
+[node name="ladder_pole" type="Node3D"]
+script = ExtResource("script")
+height = 4.0
+style = "poles"
+timber_material = ExtResource("dark")
+iron_material = ExtResource("iron")
+rope_material = ExtResource("rope")
+metadata/summary = "Climbable pole ladder (TrailLadder): two rough timber rails, lashed rungs, 4 m to a landing 0.25 m behind it (-Z), rails 1 m above; climb face +Z; uses core/kit/ladder.gd so the player and `wander walk` climb it"
+metadata/radius = 0.6
+metadata/scatter = false

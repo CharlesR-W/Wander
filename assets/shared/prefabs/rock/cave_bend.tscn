@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/rock/rock_tunnel.gd" id="s"]
+
+[node name="cave_bend" type="Node3D"]
+script = ExtResource("s")
+points = PackedVector3Array(0, 0, 0, 0, 0, -2, -0.41, 0, -5.11, -1.61, 0, -8, -3.51, 0, -10.49, -4.93, 0, -11.9)
+mouth_start = false
+mouth_end = false
+metadata/summary = "Cave passage bending 45 deg left over ~13.5 m: in along -Z at the origin, out at (-4.93, 0, -11.9) heading yaw +45 (radius 12 m) (next piece: that position, rotation_degrees.y = 45)"

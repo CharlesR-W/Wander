@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-fantasy/models/detail-crate-ropes.glb" id="1_t5lkh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2v33t"]
+size = Vector3(1.0500001, 1.0500001, 1.0500001)
+
+[node name="detail_crate_ropes" type="Node3D" unique_id=1829325643]
+metadata/kind = "prop"
+metadata/size_m = Vector3(1.0500001, 1.0500001, 1.0500001)
+metadata/min_m = Vector3(-0.52500004, 0, -0.52500004)
+metadata/source = "res://assets/ps1/kenney-retro-fantasy/models/detail-crate-ropes.glb"
+metadata/scale = 3.5
+metadata/collision = "box"
+
+[node name="Model" type="Node3D" parent="." unique_id=1282581001 instance=ExtResource("1_t5lkh")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=997130134]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1912291618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52500004, 0)
+shape = SubResource("BoxShape3D_2v33t")

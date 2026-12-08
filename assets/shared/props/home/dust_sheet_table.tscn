@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/home/mesh/dust_sheet_table.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/dust_sheet.tres" id="sheet"]
+[ext_resource type="Material" path="res://assets/shared/materials/furniture_walnut.tres" id="walnut"]
+
+[sub_resource type="BoxShape3D" id="shape_1p44_0p75_0p84"]
+size = Vector3(1.44, 0.75, 0.84)
+
+[node name="DustSheetTable" type="StaticBody3D"]
+metadata/summary = "Dining table under an off-white dust sheet (sim cloth), turned walnut legs. 1.88x1.46x0.76 m, gen_cloth.py, box collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("sheet")
+surface_material_override/1 = ExtResource("walnut")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.375, 0)
+shape = SubResource("shape_1p44_0p75_0p84")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/volcanic/geo_mud_pot.gd" id="s"]
+
+[node name="MudPot" type="Node3D"]
+script = ExtResource("s")
+metadata/summary = "Mud pot: a 1.5 m (radius) disc of grey-brown mud with thick bubbles swelling, bursting and ringing out, a steam wisp, sinter crust and a blub loop. Snaps to the Terrain; put it on flat ground. Works as a [[prop]]. docs/recipes/volcanic.md"

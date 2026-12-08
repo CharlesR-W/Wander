@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/rail/rail_halt.gd" id="r0"]
+
+
+[node name="Halt" type="Node3D"]
+script = ExtResource("r0")
+metadata/summary = "Rail halt (rail_halt.gd): platform on +X flush with the car deck, ramps or piers, shelter, name board, lamp, call post. Normally placed by a RailLine from its halts."

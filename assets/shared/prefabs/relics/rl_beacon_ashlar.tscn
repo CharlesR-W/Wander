@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/relics/relic_beacon.gd" id="scr"]
+
+[node name="BeaconAshlar" type="Node3D"]
+script = ExtResource("scr")
+stuff = "stone"
+style = 1
+height = 26.0
+girth = 3.4
+lit = 1.0
+metadata/summary = "Slender tapering ashlar beacon tower, 26 m, corbelled gallery and a burning fire basket (lit 0..1, light()/douse(), halo); state broken = top fallen. Footprint 5.2 x 5.2 m."
+metadata/pad = Vector2(8, 8)

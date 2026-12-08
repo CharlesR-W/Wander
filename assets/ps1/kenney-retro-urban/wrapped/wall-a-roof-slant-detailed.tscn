@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-urban/models/wall-a-roof-slant-detailed.glb" id="1_a5gsw"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_747gb"]
+data = PackedVector3Array(1.75, 1.75, -1.75, -1.75, 0, -1.75, 1.75, 0, -1.75, 1.75, 1.75, 1.75, 1.75, 0, 1.75, -1.75, 0, 1.75, 1.75, 1.75, 1.75, 1.75, 1.75, -1.75, 1.75, 0, -1.75, 1.75, 0, -1.75, 1.75, 0, 1.75, 1.75, 1.75, 1.75, 1.75, 1.75, 1.75, -1.75, 0, 1.75, -1.75, 0, -1.75, -1.75, 0, -1.75, 1.75, 1.75, -1.75, 1.75, 1.75, 1.75, 1.75, 1.75, -1.75, -1.75, 0, -1.75, -1.75, 0, -1.9901, -1.75, 0, -1.9901, 1.75, 1.75, -1.9901, 1.75, 1.75, -1.75, 1.75, 1.75, -1.9901, -1.75, 0, -1.9901, 1.75, 1.75, -1.75, -1.75, 0, -1.75, 1.75, 1.75, -1.75, -1.75, 0, -1.9901, -1.75, 0, 1.75, 1.75, 1.75, 1.75, 1.75, 1.75, 1.9901, 1.75, 1.75, 1.9901, -1.75, 0, 1.9901, -1.75, 0, 1.75, 1.75, 1.75, 1.75, -1.75, 0, 1.75, 1.75, 1.75, 1.9901, -1.75, 0, 1.9901, 1.75, 1.75, 1.9901, -1.75, 0, 1.75, -1.75, 0, 1.75, 1.75, 0, 1.75, 1.75, 0, -1.75, 1.75, 0, -1.75, -1.75, 0, -1.75, -1.75, 0, 1.75)
+backface_collision = true
+
+[node name="wall_a_roof_slant_detailed" type="Node3D" unique_id=762010790]
+metadata/kind = "wall"
+metadata/size_m = Vector3(3.5, 1.75, 3.9800754)
+metadata/min_m = Vector3(-1.75, 0, -1.9900377)
+metadata/source = "res://assets/ps1/kenney-retro-urban/models/wall-a-roof-slant-detailed.glb"
+metadata/scale = 3.5
+metadata/collision = "trimesh"
+
+[node name="Model" type="Node3D" parent="." unique_id=774383999 instance=ExtResource("1_a5gsw")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=609912610]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1173144343]
+shape = SubResource("ConcavePolygonShape3D_747gb")

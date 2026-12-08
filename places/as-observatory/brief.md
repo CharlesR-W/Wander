@@ -11,7 +11,7 @@ the dock and rough base stand-ins 80+ m south. Check skies with `WANDER_WEATHER=
 - 2026-12-06: helix walkable end to end (own helicoid collider + keep-out, nav_partition=2); single continuous helix
   rail (no doubled posts); collar mouth frame and glass gasket; lamp shade glows; buried meshes moved to the
   sun-free layer 20 (wings/obs_underground.gd); tunnel ambient lowered for pools of light. walk: 12/12 ok, 87 s.
-  perf (Intel, medium, machine busy): 42-80 ms, dominated by Weather and the crevasse (see RECIPES).
+  perf (Intel, medium, machine busy): 42-80 ms, dominated by Weather and the crevasse (see `docs/recipes/arctic-observatory.md`).
 - 2026-12-06 (later): storm is the default (dev place Weather = blizzard). Glass made lit so the sphere goes dark at
   night; three cool obstruction beacons (crown, E, W); reading lamp dimmed. Final perf (blizzard, Intel, medium,
   load avg ~5, 3 other Godot processes): 40-55 ms median.

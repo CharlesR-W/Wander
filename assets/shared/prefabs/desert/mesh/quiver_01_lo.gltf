@@ -1,0 +1,250 @@
+{
+ "asset": {
+  "version": "2.0",
+  "generator": "gltfpack 1.3"
+ },
+ "buffers": [
+  {
+   "uri": "quiver_01_lo.bin",
+   "byteLength": 306940
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 94836,
+   "byteStride": 12,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 94836,
+   "byteLength": 94836,
+   "byteStride": 12,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 189672,
+   "byteLength": 63224,
+   "byteStride": 8,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 252896,
+   "byteLength": 54042,
+   "target": 34963
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "byteOffset": 0,
+   "componentType": 5126,
+   "count": 1276,
+   "type": "VEC3",
+   "min": [
+    -0.318973005,
+    -0.0417819321,
+    -0.199950323
+   ],
+   "max": [
+    0.292689681,
+    2.39211798,
+    0.25011152
+   ]
+  },
+  {
+   "bufferView": 1,
+   "byteOffset": 0,
+   "componentType": 5126,
+   "count": 1276,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "byteOffset": 0,
+   "componentType": 5126,
+   "count": 1276,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "byteOffset": 0,
+   "componentType": 5123,
+   "count": 6654,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 0,
+   "byteOffset": 15312,
+   "componentType": 5126,
+   "count": 6627,
+   "type": "VEC3",
+   "min": [
+    -0.546596885,
+    1.96194959,
+    -0.463433146
+   ],
+   "max": [
+    0.632436097,
+    2.6720078,
+    0.502195835
+   ]
+  },
+  {
+   "bufferView": 1,
+   "byteOffset": 15312,
+   "componentType": 5126,
+   "count": 6627,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "byteOffset": 10208,
+   "componentType": 5126,
+   "count": 6627,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "byteOffset": 13308,
+   "componentType": 5123,
+   "count": 20367,
+   "type": "SCALAR"
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987
+  }
+ ],
+ "images": [
+  {
+   "name": "quiver_tree_01_trunk_nor_gl",
+   "uri": "../../../../library/models/quiver_tree_01/textures/quiver_tree_01_trunk_nor_gl_1k.jpg"
+  },
+  {
+   "name": "quiver_tree_01_trunk_diff",
+   "uri": "../../../../library/models/quiver_tree_01/textures/quiver_tree_01_trunk_diff_1k.jpg"
+  },
+  {
+   "name": "quiver_tree_01_trunk_rough",
+   "uri": "../../../../library/models/quiver_tree_01/textures/quiver_tree_01_trunk_arm_1k.jpg"
+  },
+  {
+   "name": "quiver_tree_01_leaf_nor_gl",
+   "uri": "../../../../library/models/quiver_tree_01/textures/quiver_tree_01_leaf_nor_gl_1k.jpg"
+  },
+  {
+   "name": "quiver_tree_01_leaf_diff",
+   "uri": "../../../../library/models/quiver_tree_01/textures/quiver_tree_01_leaf_diff_1k.jpg"
+  },
+  {
+   "name": "quiver_tree_01_leaf_rough",
+   "uri": "../../../../library/models/quiver_tree_01/textures/quiver_tree_01_leaf_arm_1k.jpg"
+  }
+ ],
+ "textures": [
+  {
+   "sampler": 0,
+   "source": 0
+  },
+  {
+   "sampler": 0,
+   "source": 1
+  },
+  {
+   "sampler": 0,
+   "source": 2
+  },
+  {
+   "sampler": 0,
+   "source": 3
+  },
+  {
+   "sampler": 0,
+   "source": 4
+  },
+  {
+   "sampler": 0,
+   "source": 5
+  }
+ ],
+ "materials": [
+  {
+   "name": "quiver_tree_01_trunk",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 1
+    },
+    "metallicFactor": 0,
+    "metallicRoughnessTexture": {
+     "index": 2
+    }
+   },
+   "normalTexture": {
+    "index": 0
+   },
+   "doubleSided": true
+  },
+  {
+   "name": "quiver_tree_01_leaf",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 4
+    },
+    "metallicFactor": 0,
+    "metallicRoughnessTexture": {
+     "index": 5
+    }
+   },
+   "normalTexture": {
+    "index": 3
+   },
+   "doubleSided": true
+  }
+ ],
+ "meshes": [
+  {
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    },
+    {
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5,
+      "TEXCOORD_0": 6
+     },
+     "indices": 7,
+     "material": 1
+    }
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "name": "quiver_tree_01",
+   "mesh": 0
+  }
+ ],
+ "scenes": [
+  {
+   "name": "Scene",
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "scene": 0
+}

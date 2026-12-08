@@ -1,0 +1,153 @@
+{
+ "duration_api_ms": 54040,
+ "stop_reason": "end_turn",
+ "session_id": "4f2bba30-eafd-47c9-9fb2-083b1246f171",
+ "total_cost_usd": 0.2503622,
+ "usage": {
+  "input_tokens": 16,
+  "cache_creation_input_tokens": 12855,
+  "cache_read_input_tokens": 217442,
+  "output_tokens": 5190,
+  "output_tokens_details": {
+   "thinking_tokens": 1739
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 12855,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 524,
+    "cache_read_input_tokens": 30636,
+    "cache_creation_input_tokens": 3614,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3614
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1618,
+   "outputTokens": 16,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00016980000000000003,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-opus-5-5": {
+   "inputTokens": 16,
+   "outputTokens": 5190,
+   "cacheReadInputTokens": 217442,
+   "cacheCreationInputTokens": 12855,
+   "webSearchRequests": 0,
+   "costUSD": 0.2501924,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1739,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 12855,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 13,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "It only partly delivers its idea: the rainy, neon-lit walkway gives the lonely night feeling, but the empty black lot, the glaring white office and the bare, boxy Room 12 stop it feeling like a place you'd want to stand in and listen.\n\nI wrote `places/q-motel/REVIEW.md` with six ranked changes:\n\n1. **Empty lot and world edge:** put a parked car, a distant streetlight, a kerb and a treeline in the dark, and add fog so the edge of the ground can't be seen.\n2. **Office too bright:** remove or dim the blown-out ceiling panel, cut the fill light, and let the counter lamp and the neon show.\n3. **Black and clipping objects:**\n   - a pure-black box in the first view from the spawn point\n   - a black bed base and a black lamp shade in Room 12\n   - the camera sitting inside a prop in ShotBack\n4. **Rain:** the streaks look like opaque sticks, and one passes right in front of the camera in ShotLot. Make the ground wet so the lights reflect.\n5. **Room 12:** the walkway's brick shows on the inside of the room's front wall. The room also needs a curtained window with neon leaking in, a picture above the bed and a bedspread in a different colour from the walls.\n6. **Office front:** it's a flat slab with no corner, no glass and no door, and the sign is never readable and has nothing holding it up.\n\nI couldn't list the full-size shots folder without running commands, so I opened only one full-size image (the ShotLot view). Everything else comes from the contact sheets.",
+ "ttft_ms": 1198,
+ "type": "result",
+ "duration_ms": 54059,
+ "uuid": "d2a13f00-0418-4329-bdcf-56f7764e765d",
+ "ttft_stream_ms": 604,
+ "time_to_request_ms": 175,
+ "first_content_frame_ms": 604,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1618,
+   "outputTokens": 16,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00016980000000000003,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-opus-5-5": {
+   "inputTokens": 16,
+   "outputTokens": 5190,
+   "cacheReadInputTokens": 217442,
+   "cacheCreationInputTokens": 12855,
+   "webSearchRequests": 0,
+   "costUSD": 0.2501924,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1739,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 12855,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2026-12-22T01:53:32.688Z",
+ "written_at": "2026-12-07T18:43:13.703Z"
+}

@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/water/water_lake.gd" id="s"]
+
+[node name="WaterPool" type="Node3D"]
+script = ExtResource("s")
+polygon = PackedVector2Array(-4, -2.5, -1.5, -4, 2.5, -3.5, 4.5, -1, 4, 2.5, 1, 4, -3, 3.5, -4.5, 1)
+max_radius = 20.0
+depth = 0.8
+wade_depth = 0.0
+clarity = 0.8
+metadata/summary = "Small pool (9 x 8 m) from a polygon, for a hollow, a garden, a spring: with a terrain the depth comes from the ground (sink the node's y to the water level), without one it is depth 0.8 m in the middle on any flat floor. Same look and sound as water_lake. docs/recipes/water.md"

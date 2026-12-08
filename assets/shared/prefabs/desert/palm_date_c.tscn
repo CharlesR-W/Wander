@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/desert/mesh/palm_date_c.obj" id="mesh"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/desert/mesh/palm_date_c_far.obj" id="far"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/desert/mesh/palm_date_c_shadow.obj" id="shadow"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/desert/materials/palm_date_c_bark.tres" id="bark"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/desert/materials/palm_date_c_leaf.tres" id="leaf"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/desert/materials/palm_date_c_far.tres" id="farmat"]
+
+[sub_resource type="CylinderShape3D" id="trunk"]
+radius = 0.416
+height = 3.0
+
+[node name="palm_date_c" type="Node3D"]
+metadata/summary = "Young date palm: short thick trunk, crown of arching fronds from head height to 6 m. Crown 7.2 x 7.6 m, 5.3 m tall (generated, gen_palms.py; bark Poly Haven palm_bark, fronds GPT-image art). Near 1276 tris (90 m2 of frond cards) to 32 m (dithered crossfade +-4 m), then a 90-tri trimmed crossed impostor; shadows from an opaque 496-tri proxy; trunk collider"
+metadata/radius = 2.29
+metadata/scatter = true
+metadata/tris = 1276
+metadata/tris_far = 90
+metadata/height = 5.3
+
+[node name="Near" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("bark")
+surface_material_override/1 = ExtResource("leaf")
+visibility_range_end = 40.0
+
+[node name="Far" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("far")
+surface_material_override/0 = ExtResource("farmat")
+visibility_range_begin = 24.0
+
+[node name="Shadow" type="MeshInstance3D" parent="."]
+cast_shadow = 3
+mesh = ExtResource("shadow")
+visibility_range_end = 40.0
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("trunk")

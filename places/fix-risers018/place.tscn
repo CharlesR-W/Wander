@@ -1,0 +1,310 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/module_lights.gd" id="module_lights"]
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/doorway.gd" id="doorway"]
+[ext_resource type="Environment" path="res://places/mod-cur/look.tres" id="look"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/trim_paint.tres" id="trim"]
+[ext_resource type="Material" path="res://assets/shared/materials/door_wood.tres" id="leafmat"]
+[ext_resource type="Material" path="res://assets/shared/materials/knob.tres" id="knob"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/cur_workshop.tscn" id="m_cur_workshop"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/cur_study.tscn" id="m_cur_study"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/cur_tower.tscn" id="m_cur_tower"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/cur_attic.tscn" id="m_cur_attic"]
+[ext_resource type="PackedScene" path="res://places/fix-risers018/cur_cellar.tscn" id="m_cur_cellar"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_wood_dark.tres" id="casing_cur_wood_dark"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_stone_dark.tres" id="casing_cur_stone_dark"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_wood_beam.tres" id="casing_cur_wood_beam"]
+
+[node name="ModulesCurious" type="Node3D"]
+script = ExtResource("place")
+title = "Modules: Curious"
+vfog_grid = Vector2i(64, 64)
+shadow_filter = 1
+
+[node name="ModuleLights" type="Node" parent="."]
+script = ExtResource("module_lights")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("look")
+
+[node name="workshop" parent="." instance=ExtResource("m_cur_workshop")]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="study" parent="." instance=ExtResource("m_cur_study")]
+position = Vector3(-5.4, 0, -0.5)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="CapS" type="Node3D" parent="study"]
+position = Vector3(1, 0, 2.35)
+rotation_degrees = Vector3(0, -180, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("casing_cur_wood_dark")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="tower" parent="." instance=ExtResource("m_cur_tower")]
+position = Vector3(1.1, 0, -4.7)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="attic" parent="." instance=ExtResource("m_cur_attic")]
+position = Vector3(1.7, 0, -9.7)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="cellar" parent="." instance=ExtResource("m_cur_cellar")]
+position = Vector3(0.5, -1.62, -17.75)
+rotation_degrees = Vector3(0, -180, 0)
+
+[node name="CapE" type="Node3D" parent="cellar"]
+position = Vector3(2.65, 0, 0.6)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("casing_cur_stone_dark")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="Joins" type="Node3D" parent="."]
+
+[node name="Join_workshop-W_study-E" type="Node3D" parent="Joins"]
+position = Vector3(-2.75, 0, 0.9)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0.15
+leaf = "none"
+trim_material = ExtResource("casing_cur_wood_dark")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="Join_workshop-N_tower-S" type="Node3D" parent="Joins"]
+position = Vector3(1.1, 0, -2.05)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0.15
+leaf = "none"
+trim_material = ExtResource("casing_cur_wood_dark")
+trim_material_out = ExtResource("casing_cur_stone_dark")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="Join_tower-N_attic-S" type="Node3D" parent="Joins"]
+position = Vector3(1.1, 0, -7.35)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0.15
+leaf = "none"
+trim_material = ExtResource("casing_cur_stone_dark")
+trim_material_out = ExtResource("casing_cur_wood_beam")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="Join_attic-N_cellar-N" type="Node3D" parent="Joins"]
+position = Vector3(2.3, 0, -12.05)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0.15
+leaf = "none"
+trim_material = ExtResource("casing_cur_wood_beam")
+trim_material_out = ExtResource("casing_cur_stone_dark")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="Spawn" type="Marker3D" parent="Markers"]
+position = Vector3(-5.2, 0, 0)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(-2.75, 0, 0.9)
+
+[node name="Waypoint_workshop" type="Marker3D" parent="Markers"]
+position = Vector3(0.9, 0, 0.8)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 1
+
+[node name="Waypoint_tower" type="Marker3D" parent="Markers"]
+position = Vector3(1.1, 0, -4.4)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 2
+
+[node name="Waypoint_attic" type="Marker3D" parent="Markers"]
+position = Vector3(1.7, 0, -9.7)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 3
+
+[node name="Waypoint_cellar" type="Marker3D" parent="Markers"]
+position = Vector3(0.3, -1.62, -17.75)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 4
+
+[node name="Shot_workshop_Bench" type="Marker3D" parent="Markers"]
+position = Vector3(-1.8, 1.62, 1.1)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(2.3, 1.2, -0.2)
+note = "workshop: module view ViewBench"
+
+[node name="Shot_workshop_Automaton" type="Marker3D" parent="Markers"]
+position = Vector3(1.1, 1.62, 1.5)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.5, 1.05, -0.3)
+note = "workshop: module view ViewAutomaton"
+
+[node name="Shot_study_Desk" type="Marker3D" parent="Markers"]
+position = Vector3(-5.9, 1.62, 1.2)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-3.7, 1, -2.4)
+note = "study: module view ViewDesk"
+
+[node name="Shot_study_Shelves" type="Marker3D" parent="Markers"]
+position = Vector3(-3.6, 1.62, 1)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-7.4, 1.4, -1.5)
+note = "study: module view ViewShelves"
+
+[node name="Shot_tower_Scope" type="Marker3D" parent="Markers"]
+position = Vector3(-0.3, 1.62, -3.1)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(2.1, 1.4, -5.7)
+note = "tower: module view ViewScope"
+
+[node name="Shot_tower_Table" type="Marker3D" parent="Markers"]
+position = Vector3(2.6, 1.62, -3.2)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.4, 1, -5.3)
+note = "tower: module view ViewTable"
+
+[node name="Shot_attic_Shaft" type="Marker3D" parent="Markers"]
+position = Vector3(2.2, 1.62, -7.9)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0.2, 1.2, -10.7)
+note = "attic: module view ViewShaft"
+
+[node name="Shot_attic_Roof" type="Marker3D" parent="Markers"]
+position = Vector3(1.4, 1.62, -11.4)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(3, 1.5, -8.3)
+note = "attic: module view ViewRoof"
+
+[node name="Shot_cellar_Stair" type="Marker3D" parent="Markers"]
+position = Vector3(-1.3, 0, -19.15)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(2.3, -0.42, -15.15)
+note = "cellar: module view ViewStair"
+
+[node name="Shot_cellar_Shelves" type="Marker3D" parent="Markers"]
+position = Vector3(0.3, 0, -16.25)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0.3, -0.62, -19.65)
+note = "cellar: module view ViewShelves"
+
+[node name="ShotJoin_workshop-W_study" type="Marker3D" parent="Markers"]
+position = Vector3(-0.15, 1.62, 0.55)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-3.35, 1.1, 0.9)
+note = "join workshop.W - study.E, seen from workshop"
+
+[node name="ShotJoin_study-E_workshop" type="Marker3D" parent="Markers"]
+position = Vector3(-5.35, 1.62, 1.25)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-2.15, 1.1, 0.9)
+note = "join workshop.W - study.E, seen from study"
+
+[node name="ShotJoin_workshop-N_tower" type="Marker3D" parent="Markers"]
+position = Vector3(1.45, 1.62, 0.55)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(1.1, 1.1, -2.65)
+note = "join workshop.N - tower.S, seen from workshop"
+
+[node name="ShotJoin_tower-S_workshop" type="Marker3D" parent="Markers"]
+position = Vector3(0.75, 1.62, -4.65)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(1.1, 1.1, -1.45)
+note = "join workshop.N - tower.S, seen from tower"
+
+[node name="ShotJoin_tower-N_attic" type="Marker3D" parent="Markers"]
+position = Vector3(1.45, 1.62, -4.75)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(1.1, 1.1, -7.95)
+note = "join tower.N - attic.S, seen from tower"
+
+[node name="ShotJoin_attic-S_tower" type="Marker3D" parent="Markers"]
+position = Vector3(0.75, 1.62, -9.95)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(1.1, 1.1, -6.75)
+note = "join tower.N - attic.S, seen from attic"
+
+[node name="ShotJoin_attic-N_cellar" type="Marker3D" parent="Markers"]
+position = Vector3(2.65, 1.62, -9.45)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(2.3, 1.1, -12.65)
+note = "join attic.N - cellar.N, seen from attic"
+
+[node name="ShotJoin_cellar-N_attic" type="Marker3D" parent="Markers"]
+position = Vector3(1.95, 1.62, -14.65)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(2.3, 1.1, -11.45)
+note = "join attic.N - cellar.N, seen from cellar"

@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/kitchen_fridge.tscn" id="k_fridge"]
+
+[node name="FridgeKitchen" type="Node3D"]
+metadata/summary = "Kitchen fridge with handles, magnet and note, 0.74x0.74x1.68 m, from home_kitchen Fridge, collider: CSG"
+
+[node name="Pivot" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Fridge" parent="Pivot" instance=ExtResource("k_fridge")]
+position = Vector3(0, 0, 0)

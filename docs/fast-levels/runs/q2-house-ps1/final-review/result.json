@@ -1,0 +1,153 @@
+{
+ "duration_api_ms": 44234,
+ "stop_reason": "end_turn",
+ "session_id": "1c8f32ce-198d-4017-989b-5608d5b0805d",
+ "total_cost_usd": 0.26088959999999994,
+ "usage": {
+  "input_tokens": 16,
+  "cache_creation_input_tokens": 18538,
+  "cache_read_input_tokens": 196153,
+  "output_tokens": 3655,
+  "output_tokens_details": {
+   "thinking_tokens": 786
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 18538,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 222,
+    "cache_read_input_tokens": 34630,
+    "cache_creation_input_tokens": 2683,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2683
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1845,
+   "outputTokens": 13,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.000191,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-opus-5-5": {
+   "inputTokens": 16,
+   "outputTokens": 3655,
+   "cacheReadInputTokens": 196153,
+   "cacheCreationInputTokens": 18538,
+   "webSearchRequests": 0,
+   "costUSD": 0.2606986,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 786,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 18538,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 12,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I've written the review to `docs/fast-levels/runs/q2-house-ps1/final-review/REVIEW.md`.\n\n**Verdict:** It mostly delivers the idea: a quiet, warm-toned walk from a SOLD sign through hall, living room, kitchen and up to an attic reads clearly as \"grandmother's house before the sale\". But the key details (coats on hooks, the TV that is off, the chair facing the window, the dust sheets, low sun through windows) are weak or wrong, so it stays generic.\n\n**Score:** 5/10. It's pleasant and coherent but forgettable. Every room has the same flat beige light, and the emotional props don't land.",
+ "ttft_ms": 1052,
+ "type": "result",
+ "duration_ms": 44142,
+ "uuid": "60bfa224-2569-41da-a7a9-e0c7dda4d9f0",
+ "ttft_stream_ms": 557,
+ "time_to_request_ms": 184,
+ "first_content_frame_ms": 558,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1845,
+   "outputTokens": 13,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.000191,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-opus-5-5": {
+   "inputTokens": 16,
+   "outputTokens": 3655,
+   "cacheReadInputTokens": 196153,
+   "cacheCreationInputTokens": 18538,
+   "webSearchRequests": 0,
+   "costUSD": 0.2606986,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 786,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 18538,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2026-12-22T01:53:32.688Z",
+ "written_at": "2026-12-07T20:37:18.127Z"
+}

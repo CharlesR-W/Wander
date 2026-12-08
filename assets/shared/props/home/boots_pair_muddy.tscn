@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/rubber_boots/rubber_boots.gltf" id="rubber_boots"]
+
+
+[node name="BootsPairMuddy" type="Node3D"]
+metadata/summary = "Pair of muddy rubber wellingtons, one slightly toppled, 0.35 x 0.3 x 0.37 m (Poly Haven rubber_boots, dirty pair). No collider"
+
+[node name="Model" parent="." instance=ExtResource("rubber_boots")]
+position = Vector3(-0.3, 0, 0)
+
+[node name="rubber_boots_l" parent="Model"]
+visible = false
+
+[node name="rubber_boots_r" parent="Model"]
+visible = false
+
+[editable path="Model"]

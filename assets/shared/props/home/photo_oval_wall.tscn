@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/hanging_picture_frame_03/hanging_picture_frame_03.gltf" id="hanging_picture_frame_03"]
+
+
+[node name="PhotoOvalWall" type="Node3D"]
+metadata/summary = "Oval carved-wood frame with an old sepia photograph, wall-hung, 0.39 x 0.5 m, 2 cm deep (Poly Haven hanging_picture_frame_03). Origin on the wall plane; hang at y 1.5"
+
+[node name="Model" parent="." instance=ExtResource("hanging_picture_frame_03")]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 180, 0)

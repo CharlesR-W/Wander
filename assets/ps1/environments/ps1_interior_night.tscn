@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/weather.gd" id="weather"]
+[ext_resource type="Script" path="res://core/style/ps1/ps1_style.gd" id="ps1style"]
+[ext_resource type="Environment" path="res://assets/ps1/environments/looks/ps1_interior_night.tres" id="look"]
+
+[node name="Environment" type="Node3D"]
+script = ExtResource("weather")
+state = "ps1_interior_night"
+looks = {"ps1_interior_night": ExtResource("look")}
+precipitation = false
+indoor_fog = 0.0
+volume_db = -6.0
+sun_shadow_distance = 40.0
+metadata/summary = "PS1 interior-only night: no sky or moon light, near-black ambient; the place's own fixtures light it (with shadows)."
+metadata/shadow_policy = "Moon off; every place light keeps its shadows (light_shadows = true); depth fog."
+metadata/ground_material = "res://assets/shared/environments/ground/grass_shore.tres"
+metadata/ground_footstep = "grass"
+metadata/ground_shape = "field"
+metadata/style = "ps1"
+
+[node name="PS1Style" type="Node" parent="."]
+script = ExtResource("ps1style")
+light_shadows = true

@@ -1,0 +1,153 @@
+{
+ "duration_api_ms": 188337,
+ "stop_reason": "end_turn",
+ "session_id": "c781db8e-b8ca-4dcb-9d15-0c98958f784f",
+ "total_cost_usd": 0.5997383000000001,
+ "usage": {
+  "input_tokens": 44,
+  "cache_creation_input_tokens": 59128,
+  "cache_read_input_tokens": 1228847,
+  "output_tokens": 24010,
+  "output_tokens_details": {
+   "thinking_tokens": 9726
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 59128,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1110,
+    "cache_read_input_tokens": 76816,
+    "cache_creation_input_tokens": 1011,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1011
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1441,
+   "outputTokens": 19,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001536,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 44,
+   "outputTokens": 24010,
+   "cacheReadInputTokens": 1228847,
+   "cacheCreationInputTokens": 59128,
+   "webSearchRequests": 0,
+   "costUSD": 0.5995847000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 9726,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 59128,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 25,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I worked through the review's fixes in order and made all six, though some only partly. The final walk is all ok (6 of 6 waypoints) and `check` is OK. I looked at the final full sheet myself. I used 6 of the 10 renders.\n\n**Fixes made**\n1. **Outside:**\n   - Added a roof slab over the office and walkway with a fascia and a lit soffit strip. It overhangs about 0.85 m.\n   - The sky is now dark blue-grey, with distance fog.\n   - Added two sodium streetlights, a curb and road, a treeline, parking-bay lines and a parked car.\n   - Halved the sign glow.\n   - The streetlights, road and treeline don't show in any shot. The lot still fades to black behind the spawn view.\n2. **Walkway open side:**\n   - Replaced the solid black parapet with an open double rail and posts.\n   - Added a rain particle sheet over the lot and five puddles.\n   - Rain streaks look chunky near the camera. The black lot beyond the rail is still dark.\n3. **Room 12:**\n   - Wallpaper is now beige and the carpet is dimmer.\n   - Ambient light is halved, and the bedside lamp and bulb ranges are shorter.\n   - The TV glow is now a flickering blue fixture.\n   - I added one dim warm fill after the first draft because the room went too dark.\n4. **Geometry:**\n   - The floating slab turned out to be the CRT prop's keyboard at 1.8\u00d7 scale. I replaced the TV with a CSG box and a blue emissive screen.\n   - Replaced the side table with a CSG nightstand.\n   - Gave the dresser a separate top, added a dark throw and fold, and made the pillows larger.\n5. **Textures:**\n   - Furniture and door trim use a local painted laminate instead of the striped wood.\n   - Brick is at a smaller scale (about twice the courses per metre), and the carpet is dimmer.\n6. **Dressing:**\n   - Key hooks and tags, a bell and a ledger on the counter.\n   - A cold fluorescent tube in the office.\n   - Open door slabs at the Room 12 doorway and the office east door, plus a \"12\" plaque.\n   - Readable MOTEL and VACANCY text on the sign (not in the review).\n\n**Skipped or limited**\n- I didn't change the lot's blackness beyond the roof edge, since I had no cheap part for it.\n- I couldn't use the library bed, nightstand or pillow models. They are multi-variant sets or at the wrong scale, so the bed is still CSG with a throw.\n- The office east door is open rather than closed, because a closed slab would block the route.\n\n**Perf:** median 30.8\u201335.6 ms across views, so a little over the 40 ms target is not an issue but the median is still at the edge of it. The two slowest are ShotBack (35.6 ms, p95 40.6) and ShotWalk (35.3 ms, p95 39.4). It is flat across views and GPU-bound. I didn't investigate why.\n\n**Render runs:** shots draft \u00d72, walk \u00d72, full shots, perf. The first walk failed because my door slabs blocked the navmesh, and the second passed.\n\nI appended the missing parts to `places/q-motel/GAPS.md` and the pass notes to `brief.md`. There were no new downloads.",
+ "ttft_ms": 3605,
+ "type": "result",
+ "duration_ms": 518327,
+ "uuid": "0f6ccec7-b7bc-43ed-ac4b-a1735dd36782",
+ "ttft_stream_ms": 3308,
+ "time_to_request_ms": 724,
+ "first_content_frame_ms": 3309,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1441,
+   "outputTokens": 19,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001536,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 44,
+   "outputTokens": 24010,
+   "cacheReadInputTokens": 1228847,
+   "cacheCreationInputTokens": 59128,
+   "webSearchRequests": 0,
+   "costUSD": 0.5995847000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 9726,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 59128,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2026-12-22T01:53:32.688Z",
+ "written_at": "2026-12-07T18:42:18.624Z"
+}

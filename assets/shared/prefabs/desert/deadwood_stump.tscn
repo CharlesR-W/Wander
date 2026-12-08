@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/mesh/dead_quiver_lo.gltf" id="m"]
+
+[sub_resource type="CylinderShape3D" id="col"]
+radius = 0.150
+height = 2.00
+
+[node name="deadwood_stump" type="Node3D"]
+metadata/summary = "Dead standing quiver-tree trunk, a pale fibrous post (Poly Haven dead_quiver_trunk, scaled 1.4x). 0.43 x 0.38 m, 2.79 m tall; 3594 tris (decimated scan, auto-LOD); visible to 140 m; trunk collider"
+metadata/radius = 0.19
+metadata/scatter = true
+metadata/tris = 3594
+metadata/height = 2.79
+
+[node name="Model" parent="." instance=ExtResource("m")]
+position = Vector3(0.0245, -0.0166, -0.0042)
+scale = Vector3(1.4, 1.4, 1.4)
+
+[node name="dead_quiver_trunk_LOD0" parent="Model"]
+visibility_range_end = 140
+visibility_range_end_margin = 14.0
+visibility_range_fade_mode = 1
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0.0414, 1.0000, 0.0186)
+shape = SubResource("col")
+
+[editable path="Model"]

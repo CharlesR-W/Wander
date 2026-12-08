@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" load_steps=6 format=3]
+
+[ext_resource type="Shader" path="res://core/kit/rail/lining.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/stone_brick_wall_001/stone_brick_wall_001_diff_2k.jpg" id="albedo"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/stone_brick_wall_001/stone_brick_wall_001_nor_gl_2k.jpg" id="normal"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/stone_brick_wall_001/stone_brick_wall_001_rough_2k.jpg" id="roughness"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/stone_brick_wall_001/stone_brick_wall_001_ao_2k.jpg" id="ao"]
+
+[resource]
+resource_name = "rail kit: lining (stone_brick_wall_001, lamps only)"
+shader = ExtResource("shader")
+shader_parameter/albedo_tex = ExtResource("albedo")
+shader_parameter/normal_tex = ExtResource("normal")
+shader_parameter/rough_tex = ExtResource("roughness")
+shader_parameter/ao_tex = ExtResource("ao")
+shader_parameter/tint = Color(0.42, 0.4, 0.38, 1)
+shader_parameter/scale = 0.42
+shader_parameter/sharpness = 4.0
+shader_parameter/sky_light = 0.0

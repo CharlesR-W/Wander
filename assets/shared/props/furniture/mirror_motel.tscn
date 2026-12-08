@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/furniture/mesh/mirror_motel.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_wood_dark.tres" id="wooddark"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_mirror.tres" id="mirror"]
+
+
+[node name="MirrorMotel" type="Node3D"]
+metadata/summary = "Wall mirror in a moulded dark wood frame, origin = centre on the wall plane, front -Z, 0.98x0.03x0.78 m, gen_room_furniture.py, no collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("wooddark")
+surface_material_override/1 = ExtResource("mirror")

@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/weather.gd" id="weather"]
+[ext_resource type="Script" path="res://core/style/ps1/ps1_style.gd" id="ps1style"]
+[ext_resource type="Environment" path="res://assets/ps1/environments/looks/ps1_night_moon.tres" id="look"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/env_crickets.ogg" id="bed"]
+
+[node name="Environment" type="Node3D"]
+script = ExtResource("weather")
+state = "ps1_night_moon"
+looks = {"ps1_night_moon": ExtResource("look")}
+precipitation = false
+indoor_fog = 0.0
+sounds = {"ps1_night_moon": ExtResource("bed")}
+volume_db = -6.0
+sun_shadow_distance = 40.0
+metadata/summary = "PS1 moonlit night: stars, pale blue moon with shadows, dark fog from 8 m to 34 m, crickets."
+metadata/shadow_policy = "Dim moon with shadows to 40 m; lamps unshadowed; depth fog."
+metadata/ground_material = "res://assets/shared/environments/ground/grass_shore.tres"
+metadata/ground_footstep = "grass"
+metadata/ground_shape = "field"
+metadata/style = "ps1"
+
+[node name="PS1Style" type="Node" parent="."]
+script = ExtResource("ps1style")
+light_shadows = false

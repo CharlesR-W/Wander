@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/electric_stove/electric_stove.gltf" id="stove"]
+
+[sub_resource type="BoxShape3D" id="colStove"]
+size = Vector3(0.56, 0.88, 0.6)
+
+[node name="StoveKitchen" type="Node3D"]
+metadata/summary = "Electric stove with dials and oven door, 0.55x0.6x0.89 m, from home_kitchen Stove (electric_stove), collider: box"
+
+[node name="Pivot" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Stove" type="Node3D" parent="Pivot"]
+position = Vector3(0, 0, 0)
+
+[node name="Model" parent="Pivot/Stove" instance=ExtResource("stove")]
+scale = Vector3(1.1, 1.03, 0.93)
+
+[node name="Body" type="StaticBody3D" parent="Pivot/Stove"]
+
+[node name="Shape" type="CollisionShape3D" parent="Pivot/Stove/Body"]
+position = Vector3(0, 0.44, 0)
+shape = SubResource("colStove")

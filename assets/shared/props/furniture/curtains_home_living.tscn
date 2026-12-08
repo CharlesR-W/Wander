@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/furniture/mesh/curtains_home_living.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_curtain_mustard.tres" id="curtain_mustard"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_frame_dark.tres" id="rail_dark"]
+
+[sub_resource type="BoxShape3D" id="shape_2p41_1p572_0p163"]
+size = Vector3(2.41, 1.572, 0.163)
+
+[node name="CurtainsHomeLiving" type="StaticBody3D"]
+metadata/summary = "Pair of mustard curtains drawn back each side of a 1.5 m window, dark wood rail 2.3 m; origin = wall plane under the rail centre, rail at 2.2 m, hem at 0.68 m, 2.41x0.16x1.57 m, gen_room_furniture.py, box collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("curtain_mustard")
+surface_material_override/1 = ExtResource("rail_dark")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.454, -0.081)
+shape = SubResource("shape_2p41_1p572_0p163")

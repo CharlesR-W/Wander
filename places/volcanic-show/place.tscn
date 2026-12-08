@@ -1,0 +1,323 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/doorway.gd" id="doorway"]
+[ext_resource type="PackedScene" path="res://assets/shared/environments/vista_overcast_far.tscn" id="environment"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/trim_paint.tres" id="trim"]
+[ext_resource type="Material" path="res://assets/shared/materials/door_wood.tres" id="leafmat"]
+[ext_resource type="Material" path="res://assets/shared/materials/knob.tres" id="knob"]
+[ext_resource type="Script" path="res://core/kit/terrain.gd" id="terrain"]
+[ext_resource type="Material" path="res://assets/shared/materials/volcanic/ground_volcanic.tres" id="t_material"]
+[ext_resource type="Script" path="res://core/kit/module_lights.gd" id="module_lights"]
+[ext_resource type="Texture2D" path="res://assets/shared/prefabs/volcanic/textures/moss_cushion.png" id="gt_moss_cushion"]
+[ext_resource type="Texture2D" path="res://assets/shared/prefabs/volcanic/textures/moss_cushion_grey.png" id="gt_moss_cushion_grey"]
+[ext_resource type="Script" path="res://core/kit/farland.gd" id="farland"]
+[ext_resource type="Script" path="res://assets/shared/prefabs/nature/nature_scatter.gd" id="nature_scatter"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/volcanic/lava_boulder_small.tscn" id="sc_lava_boulder_small"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/volcanic/lava_boulder_medium.tscn" id="sc_lava_boulder_medium"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/volcanic/lava_boulder_large.tscn" id="sc_lava_boulder_large"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/volcanic/lava_outcrop.tscn" id="sc_lava_outcrop"]
+[ext_resource type="PackedScene" path="res://places/volcanic-show/extras.tscn" id="pf_extras"]
+[ext_resource type="PackedScene" path="res://places/volcanic-show/basalt.tscn" id="pf_basalt"]
+[ext_resource type="PackedScene" path="res://places/volcanic-show/geothermal.tscn" id="pf_geothermal"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/water/water_lake.tscn" id="water_lake"]
+
+[node name="VolcanicShow" type="Node3D"]
+script = ExtResource("place")
+title = "Volcanic Show"
+vfog_grid = Vector2i(64, 64)
+shadow_filter = 1
+metadata/nav_cell = 0.25
+metadata/nav_parse = 1
+metadata/scaffold_hash = "7f906ba6bf4f7008"
+
+[node name="ModuleLights" type="Node" parent="."]
+script = ExtResource("module_lights")
+
+[node name="Environment" parent="." instance=ExtResource("environment")]
+
+[node name="Ground" type="Node3D" parent="."]
+script = ExtResource("terrain")
+shape = "map"
+material = ExtResource("t_material")
+height_map = "res://places/volcanic-show/terrain/height.r16"
+size = 400
+cell = 2
+chunk = 64
+horizon = 3000
+relief = 0.1
+swell = 0
+far_relief = 0
+water = false
+rocks = 0
+skirt_fine_cell = 6
+grass = 220000
+grass_textures = Array[Texture2D]([ExtResource("gt_moss_cushion"), ExtResource("gt_moss_cushion"), ExtResource("gt_moss_cushion_grey")])
+grass_height = Vector2(0.1, 0.22)
+grass_width = 2.4
+grass_tint = Color(0.9, 0.9, 0.85, 1)
+grass_fade = Vector2(18, 32)
+grass_thin = 0.6
+grass_margin = 0.6
+grass_far = 0.85
+footstep = "grass"
+clear = Array[AABB]([AABB(-1.2, 0, -1.2, 2.4, 0, 2.4), AABB(-1.2, 0, -1.2, 2.4, 0, 2.4), AABB(-1.2, 0, -1.2, 2.4, 0, 2.4)])
+
+[node name="Ranges" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+script = ExtResource("farland")
+radius = 900
+far_radius = 3000
+layers = 3
+height = Vector2(120, 420)
+arc = 360
+arc_center = 0
+coverage = Vector2(0.6, 0.9)
+ridged = 0.6
+
+[node name="Boulders" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("sc_lava_boulder_small"), ExtResource("sc_lava_boulder_medium"), ExtResource("sc_lava_boulder_large")])
+weights = PackedFloat32Array(4, 2, 0.4)
+count = 260
+extent = Vector2(400, 400)
+clumping = 0.7
+max_slope = 0.8
+seed = 21
+
+[node name="LavaRocks" type="Node3D" parent="."]
+position = Vector3(-165, 0, 60)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("sc_lava_boulder_small"), ExtResource("sc_lava_boulder_medium"), ExtResource("sc_lava_outcrop")])
+weights = PackedFloat32Array(3, 2, 0.6)
+count = 150
+extent = Vector2(170, 160)
+clumping = 0.4
+seed = 22
+
+[node name="PathStones" type="Node3D" parent="."]
+position = Vector3(56, 0, 40)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("sc_lava_boulder_small")])
+count = 160
+extent = Vector2(50, 150)
+clumping = 0.2
+seed = 23
+
+[node name="Joins" type="Node3D" parent="."]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="extras" parent="Props" instance=ExtResource("pf_extras")]
+position = Vector3(0, 0, 0)
+
+[node name="basalt" parent="Props" instance=ExtResource("pf_basalt")]
+position = Vector3(0, 0, 0)
+
+[node name="geothermal" parent="Props" instance=ExtResource("pf_geothermal")]
+position = Vector3(0, 0, 0)
+
+[node name="Water" type="Node3D" parent="."]
+
+[node name="crater" parent="Water" instance=ExtResource("water_lake")]
+position = Vector3(-10, 23.2, -178)
+sill = 0.3
+deep_color = Color(0.1, 0.5, 0.52, 1)
+shallow_color = Color(0.3, 0.58, 0.55, 1)
+clarity = 2.5
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="Spawn" type="Marker3D" parent="Markers"]
+position = Vector3(30, 19.61, 172)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(60, 30, -20)
+
+[node name="Wp01" type="Marker3D" parent="Markers"]
+position = Vector3(55, 19.4552, 120)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 1
+
+[node name="Wp02" type="Marker3D" parent="Markers"]
+position = Vector3(72, 18.8482, 60)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 2
+
+[node name="WpBreach" type="Marker3D" parent="Markers"]
+position = Vector3(70, 23.1803, 10)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 3
+
+[node name="Wp04" type="Marker3D" parent="Markers"]
+position = Vector3(62, 24.83, -30)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 4
+
+[node name="WpGeo" type="Marker3D" parent="Markers"]
+position = Vector3(52, 25.2781, -55)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 5
+
+[node name="Wp06" type="Marker3D" parent="Markers"]
+position = Vector3(44, 24.7881, -86)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 6
+
+[node name="WpCausewayHead" type="Marker3D" parent="Markers"]
+position = Vector3(40, 24.6114, -100)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 7
+
+[node name="WpCauseway" type="Marker3D" parent="Markers"]
+position = Vector3(31, 25.9, -113)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 8
+
+[node name="Wp09" type="Marker3D" parent="Markers"]
+position = Vector3(25, 24.3137, -104)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 9
+
+[node name="Wp10" type="Marker3D" parent="Markers"]
+position = Vector3(28, 24.545, -98)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 10
+
+[node name="Wp11" type="Marker3D" parent="Markers"]
+position = Vector3(-10, 24.6241, -100)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 11
+
+[node name="Wp12" type="Marker3D" parent="Markers"]
+position = Vector3(-50, 24.5004, -103)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 12
+
+[node name="Wp13" type="Marker3D" parent="Markers"]
+position = Vector3(-90, 24.5977, -108)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 13
+
+[node name="Wp14" type="Marker3D" parent="Markers"]
+position = Vector3(-118, 28.0492, -90)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 14
+
+[node name="WpSaddle" type="Marker3D" parent="Markers"]
+position = Vector3(-134, 33.5368, -66)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 15
+
+[node name="Wp16" type="Marker3D" parent="Markers"]
+position = Vector3(-128, 41.2871, -30)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 16
+
+[node name="Wp17" type="Marker3D" parent="Markers"]
+position = Vector3(-112, 41.5533, 10)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 17
+
+[node name="WpLava" type="Marker3D" parent="Markers"]
+position = Vector3(-95, 25.7722, 50)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 18
+
+[node name="Wp19" type="Marker3D" parent="Markers"]
+position = Vector3(-62, 20.7419, 82)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 19
+
+[node name="Wp20" type="Marker3D" parent="Markers"]
+position = Vector3(-20, 20.0662, 95)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 20
+
+[node name="WpHome" type="Marker3D" parent="Markers"]
+position = Vector3(55, 19.4552, 120)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 21
+
+[node name="ShotStart" type="Marker3D" parent="Markers"]
+position = Vector3(30, 21.23, 172)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(60, 30, -20)
+note = "start on the black plain: the breach in the rim, steam inside"
+
+[node name="ShotBreach" type="Marker3D" parent="Markers"]
+position = Vector3(68, 24.9912, 8)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(10, 24, -160)
+note = "in the breach: columns on the right, the geothermal field and the lake ahead"
+
+[node name="ShotGeo" type="Marker3D" parent="Markers"]
+position = Vector3(56, 26.6753, -45)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 23, -170)
+note = "the geothermal field: vents, the hot spring, the lake beyond (concept 1)"
+
+[node name="ShotColumns" type="Marker3D" parent="Markers"]
+position = Vector3(60, 26.4038, -26)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(80, 16, -10)
+note = "the organ-pipe wall close up"
+
+[node name="ShotCauseway" type="Marker3D" parent="Markers"]
+position = Vector3(46, 26.3343, -92)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(10, 22, -140)
+note = "the causeway stepping down into the crater lake"
+
+[node name="ShotSaddle" type="Marker3D" parent="Markers"]
+position = Vector3(-134, 35.1568, -66)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(10, 23, -180)
+note = "the saddle on the rim: the whole lake (the reveal on the rim path)"
+
+[node name="ShotLava" type="Marker3D" parent="Markers"]
+position = Vector3(-100, 30.6589, 40)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-200, 24, 90)
+note = "on the lava field: moss cushions, aa rock and boulders"

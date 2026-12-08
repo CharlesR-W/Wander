@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+shading_mode = 0
+transparency = 1
+albedo_color = Color(0.7, 0.8, 1, 0.35)
+billboard_mode = 2
+distance_fade_mode = 1
+distance_fade_min_distance = 1.8
+distance_fade_max_distance = 3.5

@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/Television_01/Television_01.gltf" id="Television_01"]
+[ext_resource type="PackedScene" path="res://assets/library/models/side_table_01/side_table_01.gltf" id="side_table_01"]
+
+[sub_resource type="BoxShape3D" id="col"]
+size = Vector3(0.6, 0.91, 0.55)
+
+[node name="TvOldOnTable" type="Node3D"]
+metadata/summary = "Old wood-cased television (screen off) on a small side table, 0.6 x 0.55 x 0.91 m (Poly Haven Television_01 + side_table_01); box collider"
+
+[node name="Table" parent="." instance=ExtResource("side_table_01")]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Tv" parent="." instance=ExtResource("Television_01")]
+position = Vector3(0, 0.45, 0.02)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.455, 0)
+shape = SubResource("col")

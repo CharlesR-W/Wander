@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/ambient/air.gd" id="s"]
+
+[node name="mist_hollow" type="Node3D"]
+script = ExtResource("s")
+kind = "mist"
+metadata/summary = "Low mist lying in a hollow and creeping downwind (18 soft sprites, soft-edged on the ground). Node at the hollow floor; extent = half-size (default 18 x 0.6 x 18 m). Dawn, valley floor, lake edge."

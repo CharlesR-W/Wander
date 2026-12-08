@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/rock_moss_set_02/rock_moss_set_02.gltf" id="m0"]
+
+[sub_resource type="ConvexPolygonShape3D" id="c0"]
+
+points = PackedVector3Array(-0.92801, 0.24202, 0.20540, -0.91759, 0.20252, 0.21831, -0.84945, 0.65792, 0.18053, -0.75499, -0.00688, -0.06868, -0.67411, 0.28222, -0.57453, -0.65305, 0.30450, 0.55566, -0.65240, 0.72774, 0.44827, -0.62408, 0.33663, -0.58072, -0.60671, -0.12688, -0.31357, -0.37128, 0.24514, 0.68789, -0.12437, 0.56942, -0.63733, -0.03395, 0.99600, 0.24281, 0.08560, 0.92103, 0.39922, 0.15182, 0.39379, 0.72622, 0.24021, -0.24900, -0.21270, 0.60896, 0.23680, 0.51689, 0.62208, 0.35326, -0.72622, 0.67166, -0.10272, -0.53533, 0.73856, -0.13959, -0.45928, 0.75234, 0.74947, 0.37449, 0.79955, -0.03513, -0.52284, 0.81930, 0.56637, 0.38778, 0.82396, 0.72508, 0.28534, 0.85002, 0.41499, -0.53466, 0.88400, 0.25761, -0.53847, 0.92801, 0.39267, -0.40771)
+
+[node name="rock_boulder_medium" type="Node3D"]
+
+metadata/summary = "Grey lichen rock, 1.86 x 1.45 x 1.24 m W x D x H (Poly Haven rock_moss_set_02 rock11, CC0); 1 convex collider(s); 8000 tris"
+
+metadata/radius = 1.037
+
+metadata/tris = 8000
+
+metadata/scatter = true
+
+[node name="Model0" parent="." instance=ExtResource("m0")]
+
+position = Vector3(2.02670, -0.00453, 1.09254)
+
+rotation_degrees = Vector3(0.00000, 0.00000, 0.00000)
+
+scale = Vector3(0.95000, 0.95000, 0.95000)
+
+[node name="rock_moss_set_02_rock08" parent="Model0"]
+
+visible = false
+
+[node name="rock_moss_set_02_rock09" parent="Model0"]
+
+visible = false
+
+[node name="rock_moss_set_02_rock12" parent="Model0"]
+
+visible = false
+
+[node name="rock_moss_set_02_rock13" parent="Model0"]
+
+visible = false
+
+[node name="rock_moss_set_02_rock10" parent="Model0"]
+
+visible = false
+
+[node name="rock_moss_set_02_rock11" parent="Model0"]
+
+visibility_range_end = 160.0
+
+visibility_range_end_margin = 16.0
+
+visibility_range_fade_mode = 1
+
+[node name="rock_moss_set_02_rock07" parent="Model0"]
+
+visible = false
+
+[node name="Body0" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body0"]
+
+shape = SubResource("c0")
+
+[editable path="Model0"]

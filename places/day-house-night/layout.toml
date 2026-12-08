@@ -1,0 +1,77 @@
+title = "Day House (night check)"
+environment = "night_stars"
+route = ["yard", "porch", "hall", "kitchen", "living", "stair", "attic"]
+
+[terrain]
+center = [0, 6]
+size = 90
+shape = "field"
+relief = 0.3
+grass = 3000
+rocks = 6
+grass_margin = 1.2
+props = ["veg_fern_clump", "veg_shrub_small", "veg_shrub_tall", "veg_shrub_wide", "veg_grass_tuft", "veg_weeds", "veg_stump", "prop_rock_moss_a"]
+props_count = 90
+props_near = 7.0
+worn = 0.6
+
+[[treeline]]
+radius = 50
+depth = 20
+arc = 300
+arc_center = 0
+bank = false
+bands = 2
+band_height = 12.0
+scrub_height = 2.5
+count = 200
+height = [10.0, 15.0]
+
+[[module]]
+id = "porch"
+scene = "source/out_porch"
+
+[[module]]
+id = "yard"
+scene = "source/out_yard"
+join = "N porch.S"
+
+[[module]]
+id = "hall"
+scene = "source/home_hall"
+join = "S porch.N"
+
+[[module]]
+id = "kitchen"
+scene = "source/home_kitchen"
+join = "W hall.E"
+
+[[module]]
+id = "living"
+scene = "source/home_living"
+join = "E hall.W"
+
+[[module]]
+id = "stair"
+scene = "source/stair_half"
+join = "S living.W"
+
+[[module]]
+id = "attic"
+scene = "source/cur_attic"
+join = "S stair.N"
+
+[[facade]]
+modules = ["hall"]
+material = "res://assets/library/textures/WoodSiding009/WoodSiding009.tres"
+roof = "gable"
+
+[[facade]]
+modules = ["kitchen"]
+material = "res://assets/library/textures/WoodSiding009/WoodSiding009.tres"
+roof = "gable"
+
+[[facade]]
+modules = ["living"]
+material = "res://assets/library/textures/WoodSiding009/WoodSiding009.tres"
+roof = "gable"

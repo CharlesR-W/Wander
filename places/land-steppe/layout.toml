@@ -1,0 +1,168 @@
+title = "Land Steppe"
+environment = "vista_moonlit"
+look = "./materials/look_steppe_moon.tres"   # the shared look with only the moon turned ahead of the start view (yaw 150); barn gets a fill in extras
+
+spawn = { at = [-205, 195], look = [175, 60, -225] }
+
+waypoint = [
+  { at = [-160, 150] }, { at = [-110, 100] }, { at = [-60, 70], name = "WpBarn" }, { at = [-20, 30] },
+  { at = [20, -10], name = "WpJunction" }, { at = [40, -60] }, { at = [55, -110] }, { at = [70, -150], name = "WpGap" },
+  { at = [100, -190] }, { at = [140, -215] }, { at = [170, -222], name = "WpMast" },
+  { at = [70, -150] }, { at = [20, -10], name = "WpJunction2" },
+  { at = [70, 20] }, { at = [120, 70] }, { at = [150, 85], name = "WpStones" },
+  { at = [110, 150] }, { at = [50, 200] }, { at = [-60, 220] }, { at = [-150, 215] }, { at = [-205, 195], name = "WpHome" },
+]
+
+shot = [
+  { name = "ShotStart", at = [-205, 195], look = [175, 40, -225], note = "start: the plain, the mast's red light far off" },
+  { name = "ShotBarn", at = [-80, 95], look = [-28, 24, 88], note = "the barn with its one lit window" },
+  { name = "ShotEscarpment", at = [20, -10], look = [60, 40, -170], note = "junction: the escarpment line and the gap" },
+  { name = "ShotMast", at = [150, -212], look = [175, 56, -225], note = "on the plateau: the mast and beacon" },
+  { name = "ShotTurbines", at = [90, -170], look = [-100, 85, -560], note = "the turbine line on the skyline" },
+  { name = "ShotStones", at = [100, 70], look = [150, 30, 95], note = "stones on their rise" },
+  { name = "ShotPlain", at = [60, 150], look = [-200, 22, 60], note = "mid-plain, looking west across the open grass" },
+  { name = "ShotBack", at = [150, 85], look = [-205, 24, 195], note = "from the stones: back across the plain" },
+]
+
+[terrain]
+shape = "map"
+material = "res://places/land-steppe/materials/ground_steppe.tres"
+height_map = "res://places/land-steppe/terrain/height.r16"
+size = 480
+cell = 2.0
+chunk = 64
+horizon = 3000
+relief = 0.1
+swell = 0.0
+far_relief = 0.0
+water = false
+rocks = 0
+grass = 150000
+grass_textures = ["moor_tufts_grass", "moor_tufts_grass", "moor_tufts_heath"]
+grass_height = [0.15, 0.36]
+grass_width = 1.2
+grass_tint = [0.78, 0.74, 0.55, 1.0]
+grass_fade = [14.0, 26.0]
+grass_thin = 0.6
+grass_margin = 0.6
+
+[[farland]]
+name = "Ranges"
+radius = 1300
+far_radius = 3300
+layers = 3
+height = [40, 190]
+arc = 360
+arc_center = 0
+coverage = [0.4, 0.7]
+ridged = 0.35
+
+[[prop]]
+name = "barn"
+scene = "res://assets/shared/prefabs/landmarks/lm_barn_silo.tscn"
+at = [-28, 88]   # beside the track, not on it
+yaw = 90
+
+[[prop]]
+name = "stones"
+scene = "res://assets/shared/prefabs/landmarks/lm_standing_stones.tscn"
+at = [150, 95]
+yaw = 20
+
+[[prop]]
+name = "mast"
+scene = "res://assets/shared/prefabs/landmarks/lm_radio_mast.tscn"
+at = [175, -225]
+yaw = 0
+
+[[prop]]
+name = "t1"
+scene = "res://assets/shared/prefabs/landmarks/lm_wind_turbine.tscn"
+at = [-470, -520]
+yaw = 10
+
+[[prop]]
+name = "t2"
+scene = "res://assets/shared/prefabs/landmarks/lm_wind_turbine.tscn"
+at = [-320, -580]
+yaw = 5
+
+[[prop]]
+name = "t3"
+scene = "res://assets/shared/prefabs/landmarks/lm_wind_turbine.tscn"
+at = [-170, -540]
+yaw = 0
+
+[[prop]]
+name = "t4"
+scene = "res://assets/shared/prefabs/landmarks/lm_wind_turbine.tscn"
+at = [-20, -600]
+yaw = 8
+
+[[prop]]
+name = "t5"
+scene = "res://assets/shared/prefabs/landmarks/lm_wind_turbine.tscn"
+at = [150, -560]
+yaw = 3
+
+[[prop]]
+name = "t6"
+scene = "res://assets/shared/prefabs/landmarks/lm_wind_turbine.tscn"
+at = [330, -620]
+yaw = 12
+
+[[prop]]
+name = "t7"
+scene = "res://assets/shared/prefabs/landmarks/lm_wind_turbine.tscn"
+at = [480, -570]
+yaw = 6
+
+[[prop]]
+name = "extras"
+scene = "./extras.tscn"   # wind, Soundscape, mast creak, stones lantern, barn moon fill, far farm hut
+
+[[lake]]
+name = "pond"
+clarity = 0.8
+
+# the shelter belt: a few wind-bent oaks and gorse beside the barn, and one lone tree on the plain
+[[scatter]]
+name = "ShelterBelt"
+center = [-52, 95]   # upwind (west) of the barn
+items = ["tree_oak_wind", "tree_oak_wind_b", "shrub_gorse"]
+weights = [1, 1, 1.5]
+count = 14
+extent = [8, 50]
+clumping = 0.2
+spacing = 5
+seed = 4
+
+[[scatter]]
+name = "LoneTree"
+center = [60, 150]
+items = ["tree_oak_wind"]
+count = 1
+extent = [2, 2]
+seed = 9
+
+[[scatter]]
+name = "Rocks"
+items = ["rock_boulder_small", "rock_boulder_medium", "rock_outcrop"]
+count = 40
+extent = [480, 480]
+avoid = [[80, 50, 50, 45]]
+clumping = 0.6
+seed = 6
+
+# far ground: rock and gorse scattered beyond the walkable square so the plain has texture to 700 m
+[[scatter]]
+name = "FarRocks"
+items = ["rock_boulder_medium", "rock_outcrop", "shrub_gorse"]
+weights = [1, 1, 1]
+count = 800
+extent = [1100, 1100]
+clumping = 0.7
+clump_scale = 60
+spacing = 3
+seed = 12
+avoid = [[120, -250, 80, 50], [70, 40, 70, 70]]

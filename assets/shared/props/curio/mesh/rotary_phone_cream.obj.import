@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dog4c4aea711"
+path="res://.godot/imported/rotary_phone_cream.obj-23fe1c2df74b7494b8697254b063c66a.mesh"
+
+[deps]
+
+files=["res://.godot/imported/rotary_phone_cream.obj-23fe1c2df74b7494b8697254b063c66a.mesh"]
+
+source_file="res://assets/shared/props/curio/mesh/rotary_phone_cream.obj"
+dest_files=["res://.godot/imported/rotary_phone_cream.obj-23fe1c2df74b7494b8697254b063c66a.mesh", "res://.godot/imported/rotary_phone_cream.obj-23fe1c2df74b7494b8697254b063c66a.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

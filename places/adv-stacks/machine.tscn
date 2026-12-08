@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/events/sequence.gd" id="seq"]
+[ext_resource type="Script" path="res://core/kit/events/seq_step.gd" id="step"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Environment" path="res://places/adv-stacks/materials/look_tide_night.tres" id="night"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/sfx/ev_chime.ogg" id="chime"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/wind.tscn" id="a_wind"]
+
+[sub_resource type="Resource" id="align"]
+script = ExtResource("step")
+kind = "call"
+at = 0.0
+target = NodePath("../../Orrery")
+method = "align"
+reverse_method = "reset_align"
+
+[sub_resource type="Resource" id="settle"]
+script = ExtResource("step")
+kind = "call"
+at = 16.6
+target = NodePath("../../Orrery")
+method = "finish_align"
+
+[sub_resource type="Resource" id="chime_step"]
+script = ExtResource("step")
+kind = "sound"
+at = 18.0
+target = NodePath("../../Orrery")
+stream = ExtResource("chime")
+volume_db = -6.0
+unit_size = 40.0
+
+[sub_resource type="Resource" id="nightfall"]
+script = ExtResource("step")
+kind = "weather"
+at = 18.5
+duration = 45.0
+state = "tide_night"
+look = ExtResource("night")
+
+[node name="Machine" type="Node3D"]
+
+[node name="Align" type="Node3D" parent="."]
+script = ExtResource("seq")
+steps = Array[ExtResource("step")]([SubResource("align"), SubResource("settle"), SubResource("chime_step"), SubResource("nightfall")])
+metadata/summary = "The hub lever: the Orrery lowers its outer ring into a bridge to the moon and lights its sun (align), then the sky turns to a moonlit night over 45 s."
+
+[node name="Wind" parent="." instance=ExtResource("a_wind")]
+toward_deg = 20.0
+strength = 0.7
+
+[node name="Views" type="Node3D" parent="."]
+
+[node name="ShotHubAfter" type="Marker3D" parent="Views"]
+position = Vector3(3.21, 39.7, 2.4)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(30, 33.5, -12)
+note = "after the lever: the ring aligned, the sun lit, night coming"
+metadata/events = {"*": "done"}
+
+[node name="ShotSpurAfter" type="Marker3D" parent="Views"]
+position = Vector3(27.51, 29.7, 15.8)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(44, 30, -8)
+note = "after: the ring is a bridge from the spur to the moon"
+metadata/events = {"*": "done"}
+
+[node name="ShotNightFromCauseway" type="Marker3D" parent="Views"]
+position = Vector3(-14.01, 3.1, -104)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 28, 0)
+note = "after: the machine lit at night from the causeway, lanterns lit"
+metadata/events = {"*": "done"}

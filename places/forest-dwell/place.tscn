@@ -1,0 +1,375 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/env/forest_mist.tscn" id="env"]
+[ext_resource type="Environment" path="res://places/forest-dwell/look_dusk.tres" id="dusk"]
+[ext_resource type="Material" path="res://assets/library/textures/forrest_ground_01/forrest_ground_01.tres" id="ground"]
+[ext_resource type="Material" path="res://assets/library/textures/bark_willow/bark_willow.tres" id="bark"]
+[ext_resource type="Script" path="res://core/kit/forest/trunk_stair.gd" id="stair"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/trunk_door.tscn" id="door"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/lantern_hanging.tscn" id="lantern"]
+[ext_resource type="Script" path="res://core/kit/forest/lantern_cloud.gd" id="cloud"]
+[ext_resource type="Script" path="res://core/kit/events/sequence.gd" id="seq"]
+[ext_resource type="Script" path="res://core/kit/events/seq_step.gd" id="step"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/fern_bank.tscn" id="ferns"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/moss_boulder.tscn" id="boulder"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/log_mossy_a.tscn" id="log"]
+
+[sub_resource type="Resource" id="dusk_sky"]
+script = ExtResource("step")
+kind = "weather"
+duration = 4.0
+state = "forest_dusk"
+look = ExtResource("dusk")
+
+[sub_resource type="Resource" id="dusk_door"]
+script = ExtResource("step")
+target = NodePath("../TrunkDoor")
+property = "lantern_lit"
+to = 1.0
+duration = 1.5
+
+[sub_resource type="Resource" id="dusk_l1"]
+script = ExtResource("step")
+at = 0.5
+target = NodePath("../DeckLantern1")
+property = "lit"
+to = 1.0
+duration = 1.5
+
+[sub_resource type="Resource" id="dusk_l2"]
+script = ExtResource("step")
+at = 0.8
+target = NodePath("../DeckLantern2")
+property = "lit"
+to = 1.0
+duration = 1.5
+
+[sub_resource type="Resource" id="dusk_l3"]
+script = ExtResource("step")
+at = 1.1
+target = NodePath("../DeckLantern3")
+property = "lit"
+to = 1.0
+duration = 1.5
+
+[sub_resource type="Resource" id="dusk_l4"]
+script = ExtResource("step")
+at = 0.3
+target = NodePath("../DoorLantern")
+property = "lit"
+to = 1.0
+duration = 1.5
+
+[sub_resource type="Resource" id="dusk_cloud"]
+script = ExtResource("step")
+at = 1.0
+target = NodePath("../Lanterns")
+property = "lit"
+to = 1.0
+duration = 12.0
+trans = 0
+
+[sub_resource type="Resource" id="open_door"]
+script = ExtResource("step")
+target = NodePath("../TrunkDoor")
+property = "open_amount"
+to = 1.0
+duration = 3.0
+
+[node name="ForestDwell" type="Node3D"]
+script = ExtResource("place")
+title = "Forest Dwell (kit bench: trunk stair, trunk door, hanging lanterns)"
+
+[node name="Environment" parent="." instance=ExtResource("env")]
+
+[node name="Ground" type="CSGBox3D" parent="."]
+position = Vector3(0, -0.5, 0)
+use_collision = true
+size = Vector3(140, 1, 140)
+material = ExtResource("ground")
+metadata/footstep = "grass"
+
+[node name="Trunk" type="CSGCylinder3D" parent="."]
+position = Vector3(0, 9, 0)
+use_collision = true
+radius = 2.2
+height = 18.0
+sides = 28
+material = ExtResource("bark")
+
+[node name="BgTrunk1" type="CSGCylinder3D" parent="."]
+position = Vector3(-15, 12, -14)
+use_collision = true
+radius = 2.6
+height = 24.0
+sides = 24
+material = ExtResource("bark")
+
+[node name="BgTrunk2" type="CSGCylinder3D" parent="."]
+position = Vector3(17, 12, -20)
+use_collision = true
+radius = 3.0
+height = 24.0
+sides = 24
+material = ExtResource("bark")
+
+[node name="BgTrunk3" type="CSGCylinder3D" parent="."]
+position = Vector3(-22, 12, 8)
+use_collision = true
+radius = 2.0
+height = 24.0
+sides = 20
+material = ExtResource("bark")
+
+[node name="BgTrunk4" type="CSGCylinder3D" parent="."]
+position = Vector3(22, 12, 7)
+use_collision = true
+radius = 2.4
+height = 24.0
+sides = 24
+material = ExtResource("bark")
+
+[node name="BgTrunk5" type="CSGCylinder3D" parent="."]
+position = Vector3(4, 12, -32)
+use_collision = true
+radius = 3.4
+height = 24.0
+sides = 24
+material = ExtResource("bark")
+
+[node name="Bough1" type="CSGCylinder3D" parent="."]
+position = Vector3(-7, 17.5, -7)
+rotation_degrees = Vector3(0, -45, 84)
+radius = 0.7
+height = 20.0
+sides = 12
+material = ExtResource("bark")
+
+[node name="Bough2" type="CSGCylinder3D" parent="."]
+position = Vector3(9, 18, -10)
+rotation_degrees = Vector3(0, 52, 86)
+radius = 0.8
+height = 24.0
+sides = 12
+material = ExtResource("bark")
+
+[node name="Bough3" type="CSGCylinder3D" parent="."]
+position = Vector3(10, 16.5, 5)
+rotation_degrees = Vector3(0, -15, 85)
+radius = 0.6
+height = 22.0
+sides = 12
+material = ExtResource("bark")
+
+[node name="Stair" type="Node3D" parent="."]
+script = ExtResource("stair")
+trunk_radius = 2.3
+width = 1.1
+rise = 9.0
+start_angle_deg = -55.0
+
+[node name="TrunkDoor" parent="." instance=ExtResource("door")]
+position = Vector3(0, 0, 2.25)
+lantern_side = -1.0
+lantern_lit = 0.25
+light = true
+
+[node name="DoorLantern" parent="." instance=ExtResource("lantern")]
+position = Vector3(-2.3, 4.2, 3.6)
+cord_length = 1.5
+phase = 0.3
+
+[node name="DeckLantern1" parent="." instance=ExtResource("lantern")]
+position = Vector3(3.88, 8.72, 0)
+cord_length = 1.1
+phase = 0.6
+
+[node name="DeckLantern2" parent="." instance=ExtResource("lantern")]
+position = Vector3(2.97, 8.72, -2.49)
+cord_length = 1.7
+phase = 0.15
+
+[node name="DeckLantern3" parent="." instance=ExtResource("lantern")]
+position = Vector3(3.36, 8.72, 1.94)
+cord_length = 2.3
+phase = 0.85
+
+[node name="Lanterns" type="Node3D" parent="."]
+script = ExtResource("cloud")
+count = 170
+extent = Vector2(64, 64)
+hang_from = Vector2(13, 19)
+float_height = Vector2(3, 14)
+trunks = PackedVector3Array(0, 0, 4.6, -15, -14, 3, 17, -20, 3.4, -22, 8, 2.4, 22, 7, 2.8, 4, -32, 3.8)
+keep_clear = PackedVector3Array(2.5, 0, 12, 1.5, 0, 3.5)
+keep_clear_radius = 1.5
+seed = 4
+
+[node name="Dusk" type="Node3D" parent="."]
+script = ExtResource("seq")
+steps = Array[ExtResource("step")]([SubResource("dusk_sky"), SubResource("dusk_door"), SubResource("dusk_l1"), SubResource("dusk_l2"), SubResource("dusk_l3"), SubResource("dusk_l4"), SubResource("dusk_cloud")])
+
+[node name="OpenDoor" type="Node3D" parent="."]
+script = ExtResource("seq")
+steps = Array[ExtResource("step")]([SubResource("open_door")])
+
+[node name="Ferns1" parent="." instance=ExtResource("ferns")]
+position = Vector3(-3.2, 0, 3.6)
+rotation_degrees = Vector3(0, 30, 0)
+
+[node name="Ferns2" parent="." instance=ExtResource("ferns")]
+position = Vector3(7, 0, 1.5)
+rotation_degrees = Vector3(0, -100, 0)
+
+[node name="Boulder" parent="." instance=ExtResource("boulder")]
+position = Vector3(-6.5, 0, 6)
+rotation_degrees = Vector3(0, 40, 0)
+
+[node name="Log" parent="." instance=ExtResource("log")]
+position = Vector3(8.5, 0, 4)
+rotation_degrees = Vector3(0, 70, 0)
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(2.5, 0, 11)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(0, 0, 0)
+
+[node name="ShotApproach" type="Marker3D" parent="."]
+position = Vector3(4.5, 1.62, 10)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0.5, 3.6, 1.5)
+note = "approach: door, stair foot, the stair climbing out of view"
+
+[node name="ShotDoor" type="Marker3D" parent="."]
+position = Vector3(-0.3, 1.62, 5.4)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0.1, 1.2, 2.2)
+note = "the trunk door at 3 m"
+
+[node name="ShotOnStair" type="Marker3D" parent="."]
+position = Vector3(2.79, 3.88, -0.68)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(1.0, 5.2, -2.9)
+note = "on the stair, looking up its curve"
+
+[node name="ShotDeck" type="Marker3D" parent="."]
+position = Vector3(2.9, 10.62, -0.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(14, 9, 6)
+note = "on the platform looking out over the lanterns"
+
+[node name="ShotDeckAlong" type="Marker3D" parent="."]
+position = Vector3(2.4, 10.62, 2.0)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(1.6, 10.0, -3.4)
+note = "along the ring deck: boards, rail, trunk"
+
+[node name="ShotUnder" type="Marker3D" parent="."]
+position = Vector3(6.5, 1.62, -4)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(1.5, 6.5, -1)
+note = "from the ground: stair underside, brackets, deck"
+
+[node name="ShotNightWide" type="Marker3D" parent="."]
+position = Vector3(8, 1.62, 13)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 6, -2)
+note = "dusk, lanterns lit (Dusk done)"
+metadata/events = {"Dusk": "done"}
+
+[node name="ShotNightDoor" type="Marker3D" parent="."]
+position = Vector3(-0.8, 1.62, 6.0)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0.2, 1.5, 2.2)
+note = "dusk at the door"
+metadata/events = {"Dusk": "done"}
+
+[node name="ShotDoorHalf" type="Marker3D" parent="."]
+position = Vector3(-0.29, 1.62, 5.4)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0.1, 1.2, 2.2)
+note = "the trunk door half open (OpenDoor 1.5 s of 3)"
+metadata/events = {"OpenDoor": 1.5}
+
+[node name="ShotDoorOpen" type="Marker3D" parent="."]
+position = Vector3(-0.31, 1.62, 5.4)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0.1, 1.2, 2.2)
+note = "the trunk door fully open"
+metadata/events = {"OpenDoor": "done"}
+
+[node name="ShotDoorOpenSide" type="Marker3D" parent="."]
+position = Vector3(1.9, 1.62, 4.6)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-0.1, 1.1, 2.1)
+note = "open door from the side: the inner room must not show through the bark"
+metadata/events = {"OpenDoor": "done"}
+
+[node name="ShotNightDoorOpen" type="Marker3D" parent="."]
+position = Vector3(-0.81, 1.62, 6.0)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0.2, 1.5, 2.2)
+note = "dusk, door open: the light spills out of the doorway"
+metadata/events = {"Dusk": "done", "OpenDoor": "done"}
+
+[node name="ShotNightDeck" type="Marker3D" parent="."]
+position = Vector3(2.9, 10.62, -0.49)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(14, 9, 6)
+note = "dusk from the platform"
+metadata/events = {"Dusk": "done"}
+
+[node name="ShotWave" type="Marker3D" parent="."]
+position = Vector3(14, 1.62, 16)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-2, 7, -6)
+note = "mid-wave: the lanterns lighting outward from the trunk"
+metadata/events = {"Dusk": 7.0}
+
+[node name="WpFoot" type="Marker3D" parent="."]
+position = Vector3(1.6, 0, 3.6)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 1
+
+[node name="WpStairMid" type="Marker3D" parent="."]
+position = Vector3(0.06, 4.56, -2.87)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 2
+
+[node name="WpDeckFar" type="Marker3D" parent="."]
+position = Vector3(3.07, 9, -0.54)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 3
+
+[node name="WpDeckEnd" type="Marker3D" parent="."]
+position = Vector3(-2.02, 9, -2.38)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 4
+
+[node name="WpBack" type="Marker3D" parent="."]
+position = Vector3(3, 0, 8)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 5

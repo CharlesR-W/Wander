@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/shrub_03/shrub_03.gltf" id="m"]
+
+[node name="veg_weeds" type="Node3D"]
+metadata/radius = 0.35
+metadata/scatter = true
+metadata/summary = "Four thin leafy weed stems 0.25-0.4 m tall in a 0.4 m patch (Poly Haven shrub_03 a-d); no collider, no shadow"
+metadata/tris = 8287
+
+[node name="Model" parent="." instance=ExtResource("m")]
+position = Vector3(0.000, -0.030, 0.000)
+
+[node name="shrub_03_a" parent="Model"]
+position = Vector3(0.000, 0.000, 0.000)
+cast_shadow = 0
+
+[node name="shrub_03_b" parent="Model"]
+position = Vector3(0.170, 0.000, 0.100)
+rotation_degrees = Vector3(0, 60, 0)
+cast_shadow = 0
+
+[node name="shrub_03_c" parent="Model"]
+position = Vector3(-0.130, 0.000, 0.140)
+rotation_degrees = Vector3(0, 130, 0)
+cast_shadow = 0
+
+[node name="shrub_03_d" parent="Model"]
+position = Vector3(0.050, 0.000, -0.160)
+rotation_degrees = Vector3(0, 250, 0)
+cast_shadow = 0
+
+[editable path="Model"]

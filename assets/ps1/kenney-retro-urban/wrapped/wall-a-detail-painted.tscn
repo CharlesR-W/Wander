@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-urban/models/wall-a-detail-painted.glb" id="1_31omn"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_6c41v"]
+data = PackedVector3Array(-1.05, 0, 0.34999996, 1.05, 0, 0.34999996, 0.6999999, 0, -0.34999996, 0.6999999, 0, -0.34999996, -0.6999999, 0, -0.34999996, -1.05, 0, 0.34999996, 0.6999999, 3.5, -0.34999996, 1.05, 3.5, 0.34999996, -1.05, 3.5, 0.34999996, -1.05, 3.5, 0.34999996, -0.6999999, 3.5, -0.34999996, 0.6999999, 3.5, -0.34999996, -1.05, 0, 0.34999996, -0.6999999, 0, -0.34999996, -0.6999999, 3.5, -0.34999996, -0.6999999, 3.5, -0.34999996, -1.05, 3.5, 0.34999996, -1.05, 0, 0.34999996, -0.6999999, 3.5, -0.34999996, -0.6999999, 0, -0.34999996, 0.6999999, 0, -0.34999996, 0.6999999, 0, -0.34999996, 0.6999999, 3.5, -0.34999996, -0.6999999, 3.5, -0.34999996, 1.05, 3.5, 0.34999996, 0.6999999, 3.5, -0.34999996, 0.6999999, 0, -0.34999996, 0.6999999, 0, -0.34999996, 1.05, 0, 0.34999996, 1.05, 3.5, 0.34999996, 1.05, 3.5, 0.34999996, 1.05, 0, 0.34999996, -1.05, 0, 0.34999996, -1.05, 0, 0.34999996, -1.05, 3.5, 0.34999996, 1.05, 3.5, 0.34999996)
+backface_collision = true
+
+[node name="wall_a_detail_painted" type="Node3D" unique_id=1051769576]
+metadata/kind = "wall"
+metadata/size_m = Vector3(2.1000001, 3.500035, 0.7)
+metadata/min_m = Vector3(-1.0500001, 0, -0.35)
+metadata/source = "res://assets/ps1/kenney-retro-urban/models/wall-a-detail-painted.glb"
+metadata/scale = 3.5
+metadata/collision = "trimesh"
+
+[node name="Model" type="Node3D" parent="." unique_id=510118133 instance=ExtResource("1_31omn")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1686906494]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1166610359]
+shape = SubResource("ConcavePolygonShape3D_6c41v")

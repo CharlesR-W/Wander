@@ -138,3 +138,171 @@ freesound:405636,freesound,footsteps - ice 07.wav,audio,CC0,https://freesound.or
 freesound:405637,freesound,footsteps - ice 06.wav,audio,CC0,https://freesound.org/people/Anthousai/sounds/405637/,Anthousai,2026-12-06
 freesound:405638,freesound,footsteps - ice 05.wav,audio,CC0,https://freesound.org/people/Anthousai/sounds/405638/,Anthousai,2026-12-06
 freesound:539683,freesound,footsteps - ice 09.wav,audio,CC0,https://freesound.org/people/Anthousai/sounds/539683/,Anthousai,2026-12-06
+ambientcg:Grass001,ambientcg,Grass 001,texture,CC0,https://ambientcg.com/a/Grass001,,2026-12-07
+polyhaven:old_stone_wall,polyhaven,Old Stone Wall,texture,CC0,https://polyhaven.com/a/old_stone_wall,Charlotte Baglioni,2026-12-07
+polyhaven:gravel_ground_01,polyhaven,Gravel Ground 01,texture,CC0,https://polyhaven.com/a/gravel_ground_01,Rob Tuytel,2026-12-07
+polyhaven:painted_wooden_cabinet,polyhaven,Painted Wooden Cabinet,model,CC0,https://polyhaven.com/a/painted_wooden_cabinet,Kirill Sannikov,2026-12-07
+polyhaven:painted_wooden_cabinet_02,polyhaven,Painted Wooden Cabinet 02,model,CC0,https://polyhaven.com/a/painted_wooden_cabinet_02,Kirill Sannikov,2026-12-07
+polyhaven:painted_wooden_nightstand,polyhaven,Painted Wooden Nightstand,model,CC0,https://polyhaven.com/a/painted_wooden_nightstand,Kirill Sannikov,2026-12-07
+polyhaven:alarm_clock_01,polyhaven,Alarm Clock 01,model,CC0,https://polyhaven.com/a/alarm_clock_01,Yann Kervran; James Ray Cock,2026-12-07
+polyhaven:dining_table,polyhaven,Dining Table,model,CC0,https://polyhaven.com/a/dining_table,Aron Łyczek,2026-12-07
+polyhaven:painted_wooden_chair_01,polyhaven,Painted Wooden Chair 01,model,CC0,https://polyhaven.com/a/painted_wooden_chair_01,Kuutti Siitonen,2026-12-07
+polyhaven:modular_industrial_pipes_01,polyhaven,Modular Industrial Pipes 01,model,CC0,https://polyhaven.com/a/modular_industrial_pipes_01,Jorge Camacho,2026-12-07
+polyhaven:industrial_caged_sconce,polyhaven,Industrial Caged Sconce,model,CC0,https://polyhaven.com/a/industrial_caged_sconce,Ulan Cabanilla,2026-12-07
+polyhaven:industrial_storage_cart,polyhaven,Industrial Storage Cart,model,CC0,https://polyhaven.com/a/industrial_storage_cart,Jule Bielitz,2026-12-07
+polyhaven:Barrel_02,polyhaven,Barrel 02,model,CC0,https://polyhaven.com/a/Barrel_02,Jorge Camacho,2026-12-07
+polyhaven:industrial_wall_lamp,polyhaven,Industrial Wall Lamp,model,CC0,https://polyhaven.com/a/industrial_wall_lamp,Kuutti Siitonen,2026-12-07
+ambientcg:Asphalt025C,ambientcg,Asphalt 025 C,texture,CC0,https://ambientcg.com/a/Asphalt025C,,2026-12-07
+polyhaven:coast_sand_04,polyhaven,Coast Sand 04,texture,CC0,https://polyhaven.com/a/coast_sand_04,Rob Tuytel; Dario Barresi,2026-12-07
+ambientcg:WoodSiding009,ambientcg,Wood Siding 009,texture,CC0,https://ambientcg.com/a/WoodSiding009,,2026-12-07
+ambientcg:RoofingTiles013B,ambientcg,Roofing Tiles 013 B,texture,CC0,https://ambientcg.com/a/RoofingTiles013B,,2026-12-07
+ambientcg:Rock013,ambientcg,Rock 013,texture,CC0,https://ambientcg.com/a/Rock013,,2026-12-07
+kenney:retro-fantasy-kit,kenney,Retro Fantasy Kit 2.0,model-pack,CC0,https://kenney.nl/assets/retro-fantasy-kit,Kenney,2026-12-07
+kenney:retro-urban-kit,kenney,Retro Urban Kit 2.0,model-pack,CC0,https://kenney.nl/assets/retro-urban-kit,Kenney,2026-12-07
+kenney:retro-textures-fantasy,kenney,"Retro Textures Fantasy (floor_ground_grass, floor_ground_dirt)",texture,CC0,https://kenney.nl/assets/retro-textures-fantasy,Kenney,2026-12-07
+github:MenacingMecha/godot-psx-style-demo,github,godot-psx-style-demo v2 shaders (adapted in core/style/ps1/),shader,MIT,https://github.com/MenacingMecha/godot-psx-style-demo,MenacingMecha,2026-12-07
+polyhaven:boulder_01,polyhaven,Boulder 01,model,CC0,https://polyhaven.com/a/boulder_01,Rico Cilliers,2026-12-07
+polyhaven:shrub_02,polyhaven,Shrub 02,model,CC0,https://polyhaven.com/a/shrub_02,Rico Cilliers,2026-12-07
+polyhaven:fern_02,polyhaven,Fern 02,model,CC0,https://polyhaven.com/a/fern_02,Rob Tuytel; Rico Cilliers,2026-12-07
+polyhaven:tree_stump_01,polyhaven,Tree Stump 01,model,CC0,https://polyhaven.com/a/tree_stump_01,Rob Tuytel,2026-12-07
+polyhaven:dry_branches_medium_01,polyhaven,Dry Branches Medium 01,model,CC0,https://polyhaven.com/a/dry_branches_medium_01,Rico Cilliers,2026-12-07
+polyhaven:rock_moss_set_02,polyhaven,Rock Moss Set 02,model,CC0,https://polyhaven.com/a/rock_moss_set_02,Kless Gyzen,2026-12-07
+polyhaven:ocean_buoy,polyhaven,Ocean Buoy,model,CC0,https://polyhaven.com/a/ocean_buoy,Mateusz Sadek,2026-12-07
+polyhaven:wooden_crate_02,polyhaven,Wooden Crate 02,model,CC0,https://polyhaven.com/a/wooden_crate_02,James Ray Cock; Jurita Burger,2026-12-07
+polyhaven:wine_barrel_01,polyhaven,Wine Barrel 01,model,CC0,https://polyhaven.com/a/wine_barrel_01,James Ray Cock,2026-12-07
+polyhaven:shrub_03,polyhaven,Shrub 03,model,CC0,https://polyhaven.com/a/shrub_03,Rico Cilliers,2026-12-07
+freesound:409610,freesound,Pasos piedra,audio,CC0,https://freesound.org/people/Pipe98x/sounds/409610/,Pipe98x,2026-12-07
+polyhaven:jogging_melange,polyhaven,Jogging Melange,texture,CC0,https://polyhaven.com/a/jogging_melange,colormass; Rico Cilliers,2026-12-07
+polyhaven:wool_boucle,polyhaven,Wool Boucle,texture,CC0,https://polyhaven.com/a/wool_boucle,colormass; Rico Cilliers,2026-12-07
+polyhaven:cotton_jersey,polyhaven,Cotton Jersey,texture,CC0,https://polyhaven.com/a/cotton_jersey,colormass; Rico Cilliers,2026-12-07
+polyhaven:covered_car,polyhaven,Covered Car,model,CC0,https://polyhaven.com/a/covered_car,MP,2026-12-07
+polyhaven:street_lamp_01,polyhaven,Street Lamp 01,model,CC0,https://polyhaven.com/a/street_lamp_01,Josh Dean,2026-12-07
+polyhaven:korean_public_payphone_01,polyhaven,Korean Public Payphone 01,model,CC0,https://polyhaven.com/a/korean_public_payphone_01,UM JOORIN,2026-12-07
+polyhaven:Television_01,polyhaven,Television 01,model,CC0,https://polyhaven.com/a/Television_01,Gabriel Radić,2026-12-07
+polyhaven:hanging_picture_frame_03,polyhaven,Hanging Picture Frame 03,model,CC0,https://polyhaven.com/a/hanging_picture_frame_03,James Ray Cock,2026-12-07
+polyhaven:standing_picture_frame_02,polyhaven,Standing Picture Frame 02,model,CC0,https://polyhaven.com/a/standing_picture_frame_02,James Ray Cock,2026-12-07
+polyhaven:fancy_picture_frame_01,polyhaven,Fancy Picture Frame 01,model,CC0,https://polyhaven.com/a/fancy_picture_frame_01,Rob Tuytel; Rico Cilliers,2026-12-07
+polyhaven:mantel_clock_01,polyhaven,Mantel Clock 01,model,CC0,https://polyhaven.com/a/mantel_clock_01,Yann Kervran; Rico Cilliers,2026-12-07
+polyhaven:Lantern_01,polyhaven,Lantern 01,model,CC0,https://polyhaven.com/a/Lantern_01,Rajil Jose Macatangay,2026-12-07
+polyhaven:modular_chainlink_fence,polyhaven,Modular Chainlink Fence,model,CC0,https://polyhaven.com/a/modular_chainlink_fence,James Ray Cock; Amal Kumar,2026-12-07
+polyhaven:fire_hydrant,polyhaven,Fire Hydrant,model,CC0,https://polyhaven.com/a/fire_hydrant,Gonçalo Felício,2026-12-07
+polyhaven:tea_set_01,polyhaven,Tea Set 01,model,CC0,https://polyhaven.com/a/tea_set_01,James Ray Cock; Rico Cilliers; Jurita Burger,2026-12-07
+freesound:649637,freesound,Tv Static,audio,CC0,https://freesound.org/people/Flying_Cow/sounds/649637/,Flying_Cow,2026-12-07
+freesound:613963,freesound,single car drives by on a wet country road field recording,audio,CC0,https://freesound.org/people/Garuda1982/sounds/613963/,Garuda1982,2026-12-07
+freesound:462862,freesound,Passing Car (Wet road),audio,CC0,https://freesound.org/people/Breviceps/sounds/462862/,Breviceps,2026-12-07
+polyhaven:kloofendal_48d_partly_cloudy_puresky,polyhaven,Kloofendal 48d Partly Cloudy (Pure Sky),hdri,CC0,https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky,Greg Zaal; Jarod Guest,2026-12-07
+polyhaven:overcast_soil_puresky,polyhaven,Overcast Soil (Pure Sky),hdri,CC0,https://polyhaven.com/a/overcast_soil_puresky,Jarod Guest; Sergej Majboroda,2026-12-07
+polyhaven:belfast_sunset_puresky,polyhaven,Belfast Sunset (Pure Sky),hdri,CC0,https://polyhaven.com/a/belfast_sunset_puresky,Greg Zaal; Dimitrios Savva; Jarod Guest,2026-12-07
+polyhaven:rock_face_02,polyhaven,Rock Face 02,model,CC0,https://polyhaven.com/a/rock_face_02,Dario Barresi; Rico Cilliers,2026-12-07
+ambientcg:Bark001,ambientcg,Bark 001,texture,CC0,https://ambientcg.com/a/Bark001,,2026-12-07
+ambientcg:Bark004,ambientcg,Bark 004,texture,CC0,https://ambientcg.com/a/Bark004,,2026-12-07
+polyhaven:modular_fort_01,polyhaven,Modular Fort 01,model,CC0,https://polyhaven.com/a/modular_fort_01,Rico Cilliers,2026-12-07
+polyhaven:coast_sand_rocks_02,polyhaven,Coast Sand Rocks 02,texture,CC0,https://polyhaven.com/a/coast_sand_rocks_02,Rob Tuytel,2026-12-07
+polyhaven:rock_path,polyhaven,Rock Path,texture,CC0,https://polyhaven.com/a/rock_path,Amal Kumar,2026-12-07
+freesound:393567,freesound,Gale In The Dunes,audio,CC0,https://freesound.org/people/Kinoton/sounds/393567/,Kinoton,2026-12-07
+freesound:785224,freesound,"winter wind ocean ""ile aux vaches""6",audio,CC0,https://freesound.org/people/bruno.auzet/sounds/785224/,bruno.auzet,2026-12-07
+freesound:656680,freesound,"Heavy Wind, Through Grass & Bushes",audio,CC0,https://freesound.org/people/Kinoton/sounds/656680/,Kinoton,2026-12-07
+freesound:670307,freesound,silent windy pine forest.wav,audio,CC0,https://freesound.org/people/bruno.auzet/sounds/670307/,bruno.auzet,2026-12-07
+freesound:579250,freesound,Wind in Cottonwood Trees Utah MP3.mp3,audio,CC0,https://freesound.org/people/Danjocross/sounds/579250/,Danjocross,2026-12-07
+freesound:666177,freesound,"Wind in dry grass, microphone close to the ground, wind shaking tree behind, slight bird singing recorded in the countryside in Nebraska",audio,CC0,https://freesound.org/people/felix.blume/sounds/666177/,felix.blume,2026-12-07
+freesound:577324,freesound,"Waves, distant crashes, ocean surf, summer, PEI, 2011.wav",audio,CC0,https://freesound.org/people/TRP/sounds/577324/,TRP,2026-12-07
+freesound:717853,freesound,"230619 Surf distant ocean waves like pink noise, R-07 EM272s, Brackley PEI, 7am",audio,CC0,https://freesound.org/people/TRP/sounds/717853/,TRP,2026-12-07
+freesound:401160,freesound,Sea Waves Beach 01.wav,audio,CC0,https://freesound.org/people/acollier123/sounds/401160/,acollier123,2026-12-07
+freesound:573191,freesound,Waves gentle med cu lake water TTP 24-96 180618.wav,audio,CC0,https://freesound.org/people/TRP/sounds/573191/,TRP,2026-12-07
+freesound:567730,freesound,"200620 Brook, Stream, flowing water, close, gentle, Mineral Springs Rd, Hamilton, 3pm.flac",audio,CC0,https://freesound.org/people/TRP/sounds/567730/,TRP,2026-12-07
+freesound:442475,freesound,Big waterfall in forest.wav,audio,CC0,https://freesound.org/people/BonnyOrbit/sounds/442475/,BonnyOrbit,2026-12-07
+freesound:788715,freesound,distant waterfall,audio,CC0,https://freesound.org/people/pippone59/sounds/788715/,pippone59,2026-12-07
+freesound:584268,freesound,Rain on grass and leaves,audio,CC0,https://freesound.org/people/SamsterBirdies/sounds/584268/,SamsterBirdies,2026-12-07
+freesound:637083,freesound,Ambiance_Nature_Night_Cricket_Calm_Loop_Stereo.wav,audio,CC0,https://freesound.org/people/Nox_Sound/sounds/637083/,Nox_Sound,2026-12-07
+freesound:587907,freesound,Forest at Night Ambience,audio,CC0,https://freesound.org/people/timothyd4y/sounds/587907/,timothyd4y,2026-12-07
+freesound:852696,freesound,Dawn Chorus at a Lakeside Marina Germany,audio,CC0,https://freesound.org/people/Garuda1982/sounds/852696/,Garuda1982,2026-12-07
+freesound:688868,freesound,Larks and wind.wav,audio,CC0,https://freesound.org/people/Elanor1995/sounds/688868/,Elanor1995,2026-12-07
+freesound:317676,freesound,STC_moewen.flac,audio,CC0,https://freesound.org/people/nikitralala/sounds/317676/,nikitralala,2026-12-07
+freesound:796529,freesound,Dry storm thunders,audio,CC0,https://freesound.org/people/fran_marenco/sounds/796529/,fran_marenco,2026-12-07
+freesound:196125,freesound,distant thunders meadow,audio,CC0,https://freesound.org/people/Yuval/sounds/196125/,Yuval,2026-12-07
+freesound:726217,freesound,Tree creaks,audio,CC0,https://freesound.org/people/Sacha.Julien/sounds/726217/,Sacha.Julien,2026-12-07
+freesound:611149,freesound,Windmill 01.wav,audio,CC0,https://freesound.org/people/LiftPizzas/sounds/611149/,LiftPizzas,2026-12-07
+freesound:723570,freesound,Solitary raven cawing,audio,CC0,https://freesound.org/people/SoundsLikeYukon/sounds/723570/,SoundsLikeYukon,2026-12-07
+freesound:194678,freesound,a buzzard call,audio,CC0,https://freesound.org/people/Jaturo/sounds/194678/,Jaturo,2026-12-07
+freesound:189526,freesound,Turdus_merula_06.wav,audio,CC0,https://freesound.org/people/tinga/sounds/189526/,tinga,2026-12-07
+freesound:683402,freesound,wren2.wav,audio,CC0,https://freesound.org/people/Joker313/sounds/683402/,Joker313,2026-12-07
+freesound:387426,freesound,Single Skylark,audio,CC0,https://freesound.org/people/Kinoton/sounds/387426/,Kinoton,2026-12-07
+freesound:735744,freesound,"Bird - Tawny owl, female",audio,CC0,https://freesound.org/people/Vrymaa/sounds/735744/,Vrymaa,2026-12-07
+freesound:726317,freesound,wind 6,audio,CC0,https://freesound.org/people/ZIP.Creates/sounds/726317/,ZIP.Creates,2026-12-07
+freesound:726316,freesound,wind 5,audio,CC0,https://freesound.org/people/ZIP.Creates/sounds/726316/,ZIP.Creates,2026-12-07
+freesound:846302,freesound,"Altenthann – Isolated Bavarian Church Bell at Distance (300 m, Open Window, Post‑Rain Ambience) - 260224_002",audio,CC0,https://freesound.org/people/TSP-Talk/sounds/846302/,TSP-Talk,2026-12-07
+freesound:576103,freesound,S_O_1_Rocks_Falling_04.wav,audio,CC0,https://freesound.org/people/Tim_Verberne/sounds/576103/,Tim_Verberne,2026-12-07
+freesound:576104,freesound,S_O_1_Rocks_Falling_03.wav,audio,CC0,https://freesound.org/people/Tim_Verberne/sounds/576104/,Tim_Verberne,2026-12-07
+freesound:573146,freesound,dog barking in the distance,audio,CC0,https://freesound.org/people/fleurescence/sounds/573146/,fleurescence,2026-12-07
+freesound:383144,freesound,Sheep bleating,audio,CC0,https://freesound.org/people/zachrau/sounds/383144/,zachrau,2026-12-07
+polyhaven:pine_tree_01,polyhaven,Pine Tree 01 (bark textures only: prefabs/nature/textures/pine_bark_*),texture,CC0,https://polyhaven.com/a/pine_tree_01,Rob Tuytel; Rico Cilliers,2026-12-07
+polyhaven:fir_tree_01,polyhaven,Fir Tree 01 (twig texture only: prefabs/nature/generators/src/fir_tree_01_twigs.png -> textures/spruce_sprays.png),texture,CC0,https://polyhaven.com/a/fir_tree_01,Rob Tuytel; Rico Cilliers,2026-12-07
+polyhaven:cliff_side,polyhaven,Cliff Side,texture,CC0,https://polyhaven.com/a/cliff_side,James Ray Cock; Jenelle van Heerden; Dario Barresi,2026-12-08
+ambientcg:Rock029,ambientcg,Rock 029,texture,CC0,https://ambientcg.com/a/Rock029,,2026-12-08
+polyhaven:red_sand,polyhaven,Red Sand,texture,CC0,https://polyhaven.com/a/red_sand,Rohit Seervi,2026-12-08
+polyhaven:cracked_red_ground,polyhaven,Cracked Red Ground,texture,CC0,https://polyhaven.com/a/cracked_red_ground,Amal Kumar,2026-12-08
+polyhaven:dry_ground_01,polyhaven,Dry Ground 01,texture,CC0,https://polyhaven.com/a/dry_ground_01,Rob Tuytel,2026-12-08
+polyhaven:red_laterite_soil_stones,polyhaven,Red Laterite Soil Stones,texture,CC0,https://polyhaven.com/a/red_laterite_soil_stones,Amal Kumar,2026-12-08
+polyhaven:rough_wood,polyhaven,Rough Wood,texture,CC0,https://polyhaven.com/a/rough_wood,Rob Tuytel,2026-12-08
+ambientcg:Gravel024,ambientcg,Gravel 024,texture,CC0,https://ambientcg.com/a/Gravel024,,2026-12-08
+polyhaven:mossy_rock,polyhaven,Mossy Rock,texture,CC0,https://polyhaven.com/a/mossy_rock,Rob Tuytel,2026-12-08
+ambientcg:Rock014,ambientcg,Rock 014,texture,CC0,https://ambientcg.com/a/Rock014,,2026-12-08
+ambientcg:Rock012,ambientcg,Rock 012,texture,CC0,https://ambientcg.com/a/Rock012,,2026-12-08
+polyhaven:tree_stump_02,polyhaven,Tree Stump 02,model,CC0,https://polyhaven.com/a/tree_stump_02,Rob Tuytel,2026-12-08
+polyhaven:dead_tree_trunk_02,polyhaven,Dead Tree Trunk 02,model,CC0,https://polyhaven.com/a/dead_tree_trunk_02,Jenelle van Heerden; Rico Cilliers,2026-12-08
+polyhaven:root_cluster_01,polyhaven,Root Cluster 01,model,CC0,https://polyhaven.com/a/root_cluster_01,Jenelle van Heerden; Rico Cilliers,2026-12-08
+polyhaven:pine_roots,polyhaven,Pine Roots,model,CC0,https://polyhaven.com/a/pine_roots,Rob Tuytel,2026-12-08
+ambientcg:Moss002,ambientcg,Moss 002,texture,CC0,https://ambientcg.com/a/Moss002,,2026-12-08
+polyhaven:palm_bark,polyhaven,Palm Bark,texture,CC0,https://polyhaven.com/a/palm_bark,Charlotte Baglioni,2026-12-08
+polyhaven:forrest_ground_01,polyhaven,Forest Ground 01,texture,CC0,https://polyhaven.com/a/forrest_ground_01,Rob Tuytel,2026-12-08
+polyhaven:quiver_tree_01,polyhaven,Quiver Tree 01,model,CC0,https://polyhaven.com/a/quiver_tree_01,James Ray Cock; Dario Barresi; Rico Cilliers,2026-12-08
+polyhaven:quiver_tree_02,polyhaven,Quiver Tree 02,model,CC0,https://polyhaven.com/a/quiver_tree_02,Dario Barresi; Rico Cilliers,2026-12-08
+polyhaven:cheiridopsis_succulent,polyhaven,Cheiridopsis Succulent,model,CC0,https://polyhaven.com/a/cheiridopsis_succulent,James Ray Cock; Jenelle van Heerden,2026-12-08
+polyhaven:searsia_lucida,polyhaven,Searsia Lucida,model,CC0,https://polyhaven.com/a/searsia_lucida,James Ray Cock; Jenelle van Heerden,2026-12-08
+polyhaven:dead_tree_trunk,polyhaven,Dead Tree Trunk,model,CC0,https://polyhaven.com/a/dead_tree_trunk,Rob Tuytel,2026-12-08
+polyhaven:dead_quiver_trunk,polyhaven,Dead Quiver Trunk,model,CC0,https://polyhaven.com/a/dead_quiver_trunk,James Ray Cock; Dario Barresi; Rico Cilliers,2026-12-08
+polyhaven:bark_debris_01,polyhaven,Bark Debris 01,model,CC0,https://polyhaven.com/a/bark_debris_01,Greg Zaal; Jenelle van Heerden,2026-12-08
+polyhaven:namaqualand_boulder_03,polyhaven,Namaqualand Boulder 03,model,CC0,https://polyhaven.com/a/namaqualand_boulder_03,Jenelle van Heerden; Dario Barresi,2026-12-08
+polyhaven:namaqualand_boulder_04,polyhaven,Namaqualand Boulder 04,model,CC0,https://polyhaven.com/a/namaqualand_boulder_04,Jenelle van Heerden,2026-12-08
+polyhaven:namaqualand_boulder_05,polyhaven,Namaqualand Boulder 05,model,CC0,https://polyhaven.com/a/namaqualand_boulder_05,Jenelle van Heerden; Dario Barresi,2026-12-08
+polyhaven:namaqualand_boulder_06,polyhaven,Namaqualand Boulder 06,model,CC0,https://polyhaven.com/a/namaqualand_boulder_06,Greg Zaal; Jenelle van Heerden,2026-12-08
+polyhaven:othonna_cerarioides,polyhaven,Othonna Cerarioides,model,CC0,https://polyhaven.com/a/othonna_cerarioides,James Ray Cock; Jenelle van Heerden,2026-12-08
+polyhaven:rusty_metal_05,polyhaven,Rusty Metal 05,texture,CC0,https://polyhaven.com/a/rusty_metal_05,Amal Kumar,2026-12-08
+polyhaven:stone_brick_wall_001,polyhaven,Stone Brick Wall 001,texture,CC0,https://polyhaven.com/a/stone_brick_wall_001,Dimitrios Savva; Rico Cilliers,2026-12-08
+polyhaven:rusty_metal_04,polyhaven,Rusty Metal 04,texture,CC0,https://polyhaven.com/a/rusty_metal_04,Amal Kumar,2026-12-08
+ambientcg:Metal008,ambientcg,Metal 008,texture,CC0,https://ambientcg.com/a/Metal008,,2026-12-08
+ambientcg:Metal017,ambientcg,Metal 017,texture,CC0,https://ambientcg.com/a/Metal017,,2026-12-08
+polyhaven:stone_block_wall,polyhaven,Stone Block Wall,texture,CC0,https://polyhaven.com/a/stone_block_wall,Amal Kumar,2026-12-08
+polyhaven:marble_bust_01,polyhaven,Marble Bust 01,model,CC0,https://polyhaven.com/a/marble_bust_01,Rico Cilliers,2026-12-08
+polyhaven:gothic_statue,polyhaven,Gothic Statue,model,CC0,https://polyhaven.com/a/gothic_statue,Benny Weimer,2026-12-08
+ambientcg:Metal047B,ambientcg,Metal 047 B,texture,CC0,https://ambientcg.com/a/Metal047B,,2026-12-08
+ambientcg:Metal058B,ambientcg,Metal 058 B,texture,CC0,https://ambientcg.com/a/Metal058B,,2026-12-08
+ambientcg:Metal058C,ambientcg,Metal 058 C,texture,CC0,https://ambientcg.com/a/Metal058C,,2026-12-08
+freesound:441152,freesound,GEYSER_SOLDEMANANA_BOLIVIA.wav,audio,CC0,https://freesound.org/people/keng-wai-chane-chick-te/sounds/441152/,keng-wai-chane-chick-te,2026-12-07
+freesound:414762,freesound,Bubbling Hot Spring,audio,CC0,https://freesound.org/people/tammarpokk/sounds/414762/,tammarpokk,2026-12-07
+freesound:456806,freesound,Hot Bubbling Mud,audio,CC0,https://freesound.org/people/Breviceps/sounds/456806/,Breviceps,2026-12-07
+freesound:783118,freesound,Mudpool Loop with Background Sounds,audio,CC0,https://freesound.org/people/qubodup/sounds/783118/,qubodup,2026-12-07
+polyhaven:large_sandstone_blocks,polyhaven,Large Sandstone Blocks,texture,CC0,https://polyhaven.com/a/large_sandstone_blocks,Rob Tuytel,2026-12-08
+polyhaven:sandstone_blocks_08,polyhaven,Sandstone Blocks 08,texture,CC0,https://polyhaven.com/a/sandstone_blocks_08,Rob Tuytel,2026-12-08
+freesound:578490,freesound,Heavy stone door opens,audio,CC0,https://freesound.org/people/PostProdDog/sounds/578490/,PostProdDog,2026-12-07
+freesound:424169,freesound,stone_sliding.wav,audio,CC0,https://freesound.org/people/Rooms_Boxes/sounds/424169/,Rooms_Boxes,2026-12-07
+freesound:578491,freesound,Heavy stone door opens 2,audio,CC0,https://freesound.org/people/PostProdDog/sounds/578491/,PostProdDog,2026-12-07
+freesound:442773,freesound,Big Water Splash,audio,CC0,https://freesound.org/people/qubodup/sounds/442773/,qubodup,2026-12-07
+freesound:870683,freesound,"Earthquake Rumble, Low Frequency",audio,CC0,https://freesound.org/people/CHallSmith/sounds/870683/,CHallSmith,2026-12-07
+freesound:217657,freesound,earth rumble.wav,audio,CC0,https://freesound.org/people/Reitanna/sounds/217657/,Reitanna,2026-12-07
+freesound:20837,freesound,water.wav,audio,CC0,https://freesound.org/people/bOmbhead/sounds/20837/,bOmbhead,2026-12-07
+freesound:244926,freesound,fire-whoosh.wav,audio,CC0,https://freesound.org/people/hnhnh/sounds/244926/,hnhnh,2026-12-07
+freesound:414298,freesound,ASTRONOMER FIREPLACE AMBI.wav,audio,CC0,https://freesound.org/people/schulmancreative/sounds/414298/,schulmancreative,2026-12-07
+freesound:611469,freesound,Church Bell.wav,audio,CC0,https://freesound.org/people/Kalomina/sounds/611469/,Kalomina,2026-12-07
+freesound:73678,freesound,TollBell.wav,audio,CC0,https://freesound.org/people/daytripper/sounds/73678/,daytripper,2026-12-07
+freesound:616623,freesound,"121003 Pigeon flock fly away, wing flaps, Toronto.wav",audio,CC0,https://freesound.org/people/TRP/sounds/616623/,TRP,2026-12-07
+freesound:637533,freesound,flame burst ignite bbq barbecue.flac,audio,CC0,https://freesound.org/people/kyles/sounds/637533/,kyles,2026-12-07
+freesound:449951,freesound,Singing Bowl Male Frequency,audio,CC0,https://freesound.org/people/steffcaffrey/sounds/449951/,steffcaffrey,2026-12-07
+polyhaven:watering_can_metal_01,polyhaven,Watering Can Metal 01,model,CC0,https://polyhaven.com/a/watering_can_metal_01,Charles Nderitu,2026-12-08
+polyhaven:rusted_spade_01,polyhaven,Rusted Spade 01,model,CC0,https://polyhaven.com/a/rusted_spade_01,Blemonade,2026-12-08
+polyhaven:planter_pot_clay,polyhaven,Planter Pot Clay,model,CC0,https://polyhaven.com/a/planter_pot_clay,Amal Kumar,2026-12-08
+polyhaven:ArmChair_01,polyhaven,Arm Chair 01,model,CC0,https://polyhaven.com/a/ArmChair_01,Kirill Sannikov,2026-12-08
+polyhaven:bark_willow,polyhaven,Bark Willow,texture,CC0,https://polyhaven.com/a/bark_willow,Dario Barresi; Dimitrios Savva,2026-12-08
+polyhaven:leaves_forest_ground,polyhaven,Leaves Forest Ground,texture,CC0,https://polyhaven.com/a/leaves_forest_ground,Dario Barresi; Dimitrios Savva,2026-12-08
+polyhaven:forest_ground_04,polyhaven,Forest Ground 04,texture,CC0,https://polyhaven.com/a/forest_ground_04,Rob Tuytel; Rico Cilliers,2026-12-08
+sketchfab:787834f9caa2474d9f1814b807c072d7,sketchfab,Realistic Animated Elk 3D Model,model,CC BY 4.0,https://sketchfab.com/3d-models/realistic-animated-elk-3d-model-787834f9caa2474d9f1814b807c072d7,WildMesh 3D (WildMesh_3D),2026-12-07

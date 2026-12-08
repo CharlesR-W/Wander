@@ -1,0 +1,105 @@
+title = "The Water That Remembers"
+environment = "vista_golden_hour"
+look = "./materials/look_lastlight.tres"
+spawn = { at = [-85,192], look = [-52,39,25] }
+waypoint = [
+ {name="WpApproach",at=[-68,147]}, {name="WpPool",at=[-78,140]}, {name="WpBell",at=[-81,125]},
+ {name="WpPoolExit",at=[-54,95]}, {name="WpCamp",at=[-30,65]}, {name="WpAvenue",at=[-5,30]},
+ {name="WpKeepers",at=[18,-8]}, {name="WpCutFoot",at=[42,-55]}, {name="WpLanterns",at=[60,-85]},
+ {name="WpLowerCut",at=[77,-120]}, {name="WpUpperCut",at=[96,-165]}, {name="WpSource",at=[110,-192]}, {name="WpCrank",at=[110,-196]},
+]
+shot = [
+ {name="ShotApproach",at=[-85,192],look=[-52,39,25]},
+ {name="ShotPool",at=[-99,146],look=[-84,30,114]},
+ {name="ShotCamp",at=[-30,72],look=[-41,24,61]},
+ {name="ShotAvenue",at=[-5,30],look=[55,43,-120]},
+ {name="ShotCut",at=[60,-85],look=[95,47,-170]},
+ {name="ShotSource",at=[110,-180],look=[100,65,-205]},
+ {name="ShotLookBack",at=[120,-191],look=[-91,25,108]},
+]
+[terrain]
+shape="map"
+material="res://places/adv-aqueduct-g/materials/ground_steppe.tres"
+height_map="res://places/adv-aqueduct-g/terrain/height.r16"
+size=560
+cell=2.0
+chunk=64
+horizon=3000
+relief=0.05
+swell=0.0
+far_relief=0.0
+water=false
+rocks=0
+skirt_fine_cell=6.0
+grass=430000
+grass_textures=["res://places/adv-aqueduct-g/materials/steppe_tuft.png"]
+grass_height=[0.4,0.8]
+grass_width=0.48
+grass_tint=[0.94,0.96,1.0,1.0]
+grass_fade=[16.0,30.0]
+grass_thin=0.6
+grass_margin=0.6
+[[lake]]
+name="bell_pool"
+clarity=0.9
+ripple=0.09
+gust_ripple=0.12
+shallow_color=[0.1,0.15,0.14,1.0]
+deep_color=[0.025,0.075,0.09,1.0]
+[[prop]]
+name="Works"
+scene="./extras.tscn"
+pos=[0,0,0]
+[[prop]]
+name="RepairCamp"
+scene="rl_camp"
+at=[-37,63]
+yaw=125
+[[prop]]
+name="RepairCrane"
+scene="rl_winch_abandoned"
+at=[-51,58]
+yaw=55
+set={height=8.0,reach=3.0}
+[[farland]]
+name="DistantSteppe"
+radius=1400
+far_radius=3500
+layers=3
+height=[30,130]
+arc=360
+coverage=[0.35,0.6]
+ridged=0.25
+[[scatter]]
+name="PlainStones"
+items=["rock_boulder_small","rock_boulder_medium","rock_outcrop"]
+count=160
+extent=[510,510]
+clumping=0.65
+spacing=4
+seed=12
+[[scatter]]
+name="FarStones"
+items=["rock_boulder_medium","rock_outcrop","shrub_gorse"]
+weights=[2,1,0.4]
+count=520
+extent=[1100,1100]
+clumping=0.65
+spacing=5
+seed=42
+[[scatter]]
+name="RouteScrub"
+items=["shrub_gorse","rock_boulder_small"]
+weights=[0.6,2]
+count=90
+extent=[190,380]
+center=[20,-30]
+clumping=0.7
+spacing=3
+seed=16
+
+[[prop]]
+name="HighRookCircle"
+scene="birds_flock"
+pos=[0,65,-30]
+set={count=12,radius=45.0,spread=[9,3,9],speed=7.0,span=0.8}

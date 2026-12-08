@@ -1,0 +1,153 @@
+{
+ "duration_api_ms": 33381,
+ "stop_reason": "end_turn",
+ "session_id": "fb4f181e-b663-42a1-8fe8-660d6bd175fd",
+ "total_cost_usd": 0.19068639999999998,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 11704,
+  "cache_read_input_tokens": 167666,
+  "output_tokens": 3164,
+  "output_tokens_details": {
+   "thinking_tokens": 640
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11704,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 266,
+    "cache_read_input_tokens": 31388,
+    "cache_creation_input_tokens": 1832,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1832
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1772,
+   "outputTokens": 16,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001852,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-opus-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 3164,
+   "cacheReadInputTokens": 167666,
+   "cacheCreationInputTokens": 11704,
+   "webSearchRequests": 0,
+   "costUSD": 0.19050119999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 640,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 11704,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 11,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Verdict: It mostly delivers the idea. The fog, the jetty, the stone cottage and an inviting book-lined study read clearly. But the \"short round tower\" is a tall, hard-edged faceted block crowding the jetty, and the climb ends at a blank fog wall. So the payoff the idea promises, looking out over the fog, never arrives.\n\nScore: 6/10. The arrival and the study are pleasant to walk through, but the tower half is dim and repetitive and ends in nothing to see.\n\nI judged from the contact sheet, the walk sheet and the plan only. I couldn't open any full-size shots because none were at the names I tried. The review with the six ranked changes is in `places/q2-island/REVIEW.md`.",
+ "ttft_ms": 1120,
+ "type": "result",
+ "duration_ms": 33410,
+ "uuid": "4150623d-5579-4514-8376-c9ee62c30a99",
+ "ttft_stream_ms": 623,
+ "time_to_request_ms": 163,
+ "first_content_frame_ms": 623,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1772,
+   "outputTokens": 16,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001852,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-opus-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 3164,
+   "cacheReadInputTokens": 167666,
+   "cacheCreationInputTokens": 11704,
+   "webSearchRequests": 0,
+   "costUSD": 0.19050119999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 640,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 11704,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2026-12-22T01:53:32.688Z",
+ "written_at": "2026-12-07T19:52:45.874Z"
+}

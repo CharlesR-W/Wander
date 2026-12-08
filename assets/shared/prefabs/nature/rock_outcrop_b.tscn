@@ -1,0 +1,169 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/rock_moss_set_02/rock_moss_set_02.gltf" id="m2"]
+
+[sub_resource type="ConvexPolygonShape3D" id="c0"]
+
+points = PackedVector3Array(-0.75192, 0.50119, -0.51925, -0.74841, 0.50952, -0.56637, -0.74602, 0.42635, -0.53153, -0.61402, 0.64924, 0.76170, -0.58290, 1.38509, -0.51441, -0.51027, 1.60035, 0.18081, -0.47442, 0.53756, 0.86549, -0.28259, 1.57273, 0.57367, -0.11907, -0.01448, -0.83012, 0.43235, -0.26711, -1.07338, 0.63124, 0.59414, -1.60480, 0.74824, 2.09684, 0.57773, 0.99980, 1.19982, -1.18275, 1.21519, 0.74524, 1.95738, 1.41592, 0.51124, 1.84250, 1.77109, -0.52421, 0.12326, 1.83423, 1.61034, 1.73455, 2.17639, 1.52649, 1.68705, 2.17865, 1.32362, 1.81383, 2.90471, -0.21626, 0.08786, 2.92827, -0.29388, 0.29979, 3.04973, 0.74370, -0.30120, 3.15234, 0.95933, 0.38545, 3.27470, 0.54234, 0.33884)
+
+[sub_resource type="ConvexPolygonShape3D" id="c1"]
+
+points = PackedVector3Array(-3.20603, 0.25453, 0.48082, -3.17920, 0.20550, 0.37553, -2.93219, 0.24917, 1.18719, -2.91876, 0.02564, -0.53332, -2.90089, 0.60433, 0.69977, -2.87813, 0.18795, -0.63570, -2.69218, 0.63501, 1.31166, -2.46441, 0.54069, -0.84480, -2.15119, -0.10575, 1.80342, -2.05741, -0.00185, 1.89382, -1.98165, 0.77466, 1.68746, -1.97063, -0.12564, 1.87172, -1.74981, -0.21066, 1.62468, -1.73861, -0.10141, -0.80100, -1.53861, 0.46230, -1.01487, -1.04271, 1.17256, 0.47824, -0.26161, 0.64804, -0.90478, 0.16548, -0.16204, 0.49623, 0.30421, -0.08154, 0.42392, 0.50130, 0.83752, -0.00102, 0.53746, -0.08819, 0.01669, 0.57964, 0.05586, -0.19252, 0.61056, 0.60850, -0.47499, 0.63020, 0.80454, -0.21254, 0.65418, 0.69577, -0.40128, 0.68164, 0.72743, -0.24069)
+
+[sub_resource type="ConvexPolygonShape3D" id="c2"]
+
+points = PackedVector3Array(-1.52459, 0.35542, -0.61194, -1.42248, 0.89800, -0.72631, -1.41429, 0.13176, -0.80573, -1.29998, 0.15404, -0.07519, -1.26477, 0.18258, -0.01747, -1.11811, 0.96956, -1.23429, -1.03339, 0.95082, -0.20462, -0.95161, -0.05021, -1.59850, -0.90617, 0.27421, -1.75189, -0.86685, 0.08193, -0.10267, -0.77597, 1.11883, -1.06931, -0.45517, 0.58369, 0.12204, -0.43016, 0.96420, -0.08145, -0.42028, -0.20599, -0.68196, -0.09769, 0.82286, -2.13996, 0.24500, 0.38820, -2.27398, 0.28539, 0.09245, -2.17311, 0.56616, 0.57104, -0.01864, 1.13699, 0.13053, -0.31725, 1.23891, -0.07656, -0.50301, 1.36565, -0.11337, -0.86999, 1.41589, 0.32829, -1.69107, 1.47450, 0.21501, -1.72937, 1.48564, 0.13009, -1.68942, 1.49249, 0.32625, -1.47972, 1.55069, 0.21630, -1.61678)
+
+[node name="rock_outcrop_b" type="Node3D"]
+
+metadata/summary = "Grey lichen rock, 6.48 x 4.23 x 2.62 m W x D x H (Poly Haven rock_moss_set_02 rock11, rock10, rock12, CC0); 3 convex collider(s); 23999 tris"
+
+metadata/radius = 3.301
+
+metadata/tris = 23999
+
+metadata/scatter = true
+
+[node name="Model0" parent="." instance=ExtResource("m2")]
+
+position = Vector3(3.27582, -0.00954, 4.53142)
+
+rotation_degrees = Vector3(0.00000, -35.00000, 0.00000)
+
+scale = Vector3(2.00000, 2.00000, 2.00000)
+
+[node name="rock_moss_set_02_rock08" parent="Model0"]
+
+visible = false
+
+[node name="rock_moss_set_02_rock09" parent="Model0"]
+
+visible = false
+
+[node name="rock_moss_set_02_rock12" parent="Model0"]
+
+visible = false
+
+[node name="rock_moss_set_02_rock13" parent="Model0"]
+
+visible = false
+
+[node name="rock_moss_set_02_rock10" parent="Model0"]
+
+visible = false
+
+[node name="rock_moss_set_02_rock11" parent="Model0"]
+
+visibility_range_end = 400.0
+
+visibility_range_end_margin = 40.0
+
+visibility_range_fade_mode = 1
+
+[node name="rock_moss_set_02_rock07" parent="Model0"]
+
+visible = false
+
+[node name="Body0" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body0"]
+
+shape = SubResource("c0")
+
+[node name="Model1" parent="." instance=ExtResource("m2")]
+
+position = Vector3(-7.39020, -0.16688, 1.00546)
+
+rotation_degrees = Vector3(0.00000, 20.00000, 0.00000)
+
+scale = Vector3(1.80000, 1.80000, 1.80000)
+
+[node name="rock_moss_set_02_rock08" parent="Model1"]
+
+visible = false
+
+[node name="rock_moss_set_02_rock09" parent="Model1"]
+
+visible = false
+
+[node name="rock_moss_set_02_rock12" parent="Model1"]
+
+visible = false
+
+[node name="rock_moss_set_02_rock13" parent="Model1"]
+
+visible = false
+
+[node name="rock_moss_set_02_rock10" parent="Model1"]
+
+visibility_range_end = 400.0
+
+visibility_range_end_margin = 40.0
+
+visibility_range_fade_mode = 1
+
+[node name="rock_moss_set_02_rock11" parent="Model1"]
+
+visible = false
+
+[node name="rock_moss_set_02_rock07" parent="Model1"]
+
+visible = false
+
+[node name="Body1" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body1"]
+
+shape = SubResource("c1")
+
+[node name="Model2" parent="." instance=ExtResource("m2")]
+
+position = Vector3(-0.78321, -0.14799, 0.58908)
+
+rotation_degrees = Vector3(0.00000, -15.00000, 0.00000)
+
+scale = Vector3(1.80000, 1.80000, 1.80000)
+
+[node name="rock_moss_set_02_rock08" parent="Model2"]
+
+visible = false
+
+[node name="rock_moss_set_02_rock09" parent="Model2"]
+
+visible = false
+
+[node name="rock_moss_set_02_rock12" parent="Model2"]
+
+visibility_range_end = 400.0
+
+visibility_range_end_margin = 40.0
+
+visibility_range_fade_mode = 1
+
+[node name="rock_moss_set_02_rock13" parent="Model2"]
+
+visible = false
+
+[node name="rock_moss_set_02_rock10" parent="Model2"]
+
+visible = false
+
+[node name="rock_moss_set_02_rock11" parent="Model2"]
+
+visible = false
+
+[node name="rock_moss_set_02_rock07" parent="Model2"]
+
+visible = false
+
+[node name="Body2" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body2"]
+
+shape = SubResource("c2")
+
+[editable path="Model0"]
+
+[editable path="Model1"]
+
+[editable path="Model2"]

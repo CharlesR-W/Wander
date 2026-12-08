@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/traversal/trail_bridge.gd" id="script"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_timber_dark.tres" id="dark"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_rope.tres" id="rope"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_stone.tres" id="stone"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_timber.tres" id="timber"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_timber_new.tres" id="new"]
+
+[node name="bridge_rope" type="Node3D"]
+script = ExtResource("script")
+style = "rope"
+to = Vector3(0, 0, -20)
+plank_material = ExtResource("timber")
+new_plank_material = ExtResource("new")
+post_material = ExtResource("dark")
+rope_material = ExtResource("rope")
+stone_material = ExtResource("stone")
+metadata/summary = "Rope-and-plank suspension footbridge (TrailBridge, core/kit/traversal/trail_bridge.gd): 20 m toward -Z from the origin (near lip), ends snapped to the ground, 1.2 m slatted deck sagging 4% of the span (0.8 m), optional `missing`/`repairs` wear, rope hand rails, timber end posts with backstays; sways a little and creaks underfoot; walkable deck + 1.2 m guard walls. Set `to` for another span"
+metadata/radius = 11.0
+metadata/scatter = false

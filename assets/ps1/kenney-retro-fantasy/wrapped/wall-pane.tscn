@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-fantasy/models/wall-pane.glb" id="1_8rf6f"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_pm4wx"]
+data = PackedVector3Array(-1.75, 3.5, 0, -1.75, 0, 0, 1.75, 0, 0, 1.75, 0, 0, 1.75, 3.5, 0, -1.75, 3.5, 0, -1.75, 0, 0, -1.75, 3.5, 0, 1.75, 0, 0, 1.75, 3.5, 0, 1.75, 0, 0, -1.75, 3.5, 0)
+backface_collision = true
+
+[node name="wall_pane" type="Node3D" unique_id=1070740285]
+metadata/kind = "wall"
+metadata/size_m = Vector3(3.5, 3.5, 3.4999997e-05)
+metadata/min_m = Vector3(-1.75, 0, 0)
+metadata/source = "res://assets/ps1/kenney-retro-fantasy/models/wall-pane.glb"
+metadata/scale = 3.5
+metadata/collision = "trimesh"
+
+[node name="Model" type="Node3D" parent="." unique_id=1564755926 instance=ExtResource("1_8rf6f")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=868054483]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1263836157]
+shape = SubResource("ConcavePolygonShape3D_pm4wx")

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/furniture/mesh/wall_thermostat.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_enamel_cream.tres" id="plate"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_brass.tres" id="brass"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_black.tres" id="black"]
+
+
+[node name="WallThermostat" type="Node3D"]
+metadata/summary = "Round dial thermostat (cream, brass dial), origin = centre on the wall plane (hang at y 1.5), 0.08x0.03x0.08 m, gen_room_furniture.py, no collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("plate")
+surface_material_override/1 = ExtResource("brass")
+surface_material_override/2 = ExtResource("black")

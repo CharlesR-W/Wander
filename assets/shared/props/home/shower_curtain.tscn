@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/home/mesh/shower_curtain.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_chrome.tres" id="chrome"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/shower_curtain_pleated.tres" id="shower"]
+
+[sub_resource type="BoxShape3D" id="shape_0p56_1p5_0p12"]
+size = Vector3(0.56, 1.5, 0.12)
+
+[node name="ShowerCurtain" type="StaticBody3D"]
+metadata/summary = "Chrome shower rail 1.7 m with a pleated curtain on rings, gathered at one end; origin at the rail centre (symmetric in z). 1.70x0.08x1.53 m (w x d x h), gen_homefit.py, box collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("chrome")
+surface_material_override/1 = ExtResource("shower")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0.54, -0.75, 0)
+shape = SubResource("shape_0p56_1p5_0p12")

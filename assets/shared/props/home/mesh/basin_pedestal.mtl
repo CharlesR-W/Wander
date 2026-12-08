@@ -1,0 +1,12 @@
+newmtl ceramic
+Kd 0.6 0.45 0.3
+
+newmtl dark
+Kd 0.6 0.45 0.3
+
+newmtl chrome
+Kd 0.6 0.45 0.3
+
+newmtl glass
+Kd 0.6 0.45 0.3
+

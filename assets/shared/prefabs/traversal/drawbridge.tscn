@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/traversal/drawbridge.gd" id="script"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_timber_dark.tres" id="dark"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_rope.tres" id="rope"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_timber.tres" id="timber"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/sfx/out_creak_a.ogg" id="creak_a"]
+
+[node name="drawbridge" type="Node3D"]
+script = ExtResource("script")
+length = 4.0
+width = 1.4
+plank_material = ExtResource("timber")
+post_material = ExtResource("dark")
+rope_material = ExtResource("rope")
+sound = ExtResource("creak_a")
+metadata/summary = "Timber drawbridge (Drawbridge): 4 x 1.4 m deck hinged at the origin (near lip), running -Z onto the far lip, raised 78 deg until `toggle()` (an Actuator); hinge posts 2.6 m with ropes to the tip; starts lowered under `wander walk`"
+metadata/radius = 2.5
+metadata/scatter = false

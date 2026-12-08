@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://core/look/vista_drift.gdshader" id="drift_shader"]
+[ext_resource type="Script" path="res://core/kit/vista_drift.gd" id="drift_script"]
+
+[sub_resource type="ShaderMaterial" id="drift_mat"]
+render_priority = -10
+shader = ExtResource("drift_shader")
+
+[sub_resource type="SphereMesh" id="dome"]
+radius = 1.0
+height = 2.0
+radial_segments = 32
+rings = 8
+is_hemisphere = true
+
+[node name="Drift" type="MeshInstance3D"]
+visible = false
+script = ExtResource("drift_script")
+mesh = SubResource("dome")
+material_override = SubResource("drift_mat")
+cast_shadow = 0
+gi_mode = 0
+extra_cull_margin = 16384.0
+metadata/summary = "Slow second cloud layer for photographed vista skies (core/look/vista_drift.gdshader): a dome around the camera at 3.9 km, one alpha-blended draw; settings from the current look's `drift` metadata (core/kit/vista_drift.gd)."

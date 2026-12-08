@@ -1,0 +1,57 @@
+# Showroom for the old-stone modules: chapel, cloister walk, crypt, stair turret, scriptorium.
+title = "Day stone check"
+environment = "dusk"
+route = ["cloistera", "turret", "crypt", "cloisterb", "chapel", "cloisterc", "cloisterd", "scriptorium"]
+
+[terrain]
+center = [-6, 8]
+size = 130
+shape = "island"
+island_radius = 34
+shore = 8
+coast_noise = 3
+water = true
+water_level = -0.8
+relief = 0.2
+swell = 0.5
+grass = 3000
+rocks = 8
+
+[[module]]
+id = "cloistera"
+scene = "source/stone_cloister"
+
+[[module]]
+id = "turret"
+scene = "source/stone_turret"
+join = "WLow cloistera.W1"
+
+[[module]]
+id = "crypt"
+scene = "source/stone_crypt"
+join = "N turret.SLow"
+
+[[module]]
+id = "cloisterb"
+scene = "source/stone_cloister"
+join = "N cloistera.S"
+
+[[module]]
+id = "chapel"
+scene = "source/stone_chapel"
+join = "W cloisterb.W1"
+
+[[module]]
+id = "cloisterc"
+scene = "source/stone_cloister"
+join = "N cloisterb.S"
+
+[[module]]
+id = "cloisterd"
+scene = "source/stone_cloister"
+join = "N cloisterc.S"
+
+[[module]]
+id = "scriptorium"
+scene = "source/stone_scriptorium"
+join = "S cloisterd.W1"

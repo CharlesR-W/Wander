@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-fantasy/models/roof-high-side-corner-inner.glb" id="1_xuqm6"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_bg2on"]
+data = PackedVector3Array(-1.75, 3.5, 1.75, -1.75, 0, 1.75, -1.75, 0, -1.75, -1.75, 0, 1.75, -1.75, 3.5, 1.75, -1.75, 0, -1.75, 1.75, 3.5, -1.75, -1.75, 0, -1.75, 1.75, 0, -1.75, -1.75, 0, -1.75, 1.75, 3.5, -1.75, 1.75, 0, -1.75, 1.75, 3.5, 1.75, 1.75, 3.5, -1.75, 1.75, 0, -1.75, 1.75, 0, -1.75, 1.75, 0, 1.75, 1.75, 3.5, 1.75, 1.75, 3.5, -1.75, 1.75, 3.5, 1.75, 1.75, 0, -1.75, 1.75, 0, 1.75, 1.75, 0, -1.75, 1.75, 3.5, 1.75, 1.75, 3.5, 1.75, 1.75, 0, 1.75, -1.75, 0, 1.75, -1.75, 0, 1.75, -1.75, 3.5, 1.75, 1.75, 3.5, 1.75, 1.75, 0, 1.75, 1.75, 3.5, 1.75, -1.75, 0, 1.75, -1.75, 3.5, 1.75, -1.75, 0, 1.75, 1.75, 3.5, 1.75, -1.75, 3.5, 1.75, -1.75, 0, -1.75, 1.75, 3.5, 1.75, -1.75, 0, -1.75, -1.75, 3.5, 1.75, 1.75, 3.5, 1.75, -1.75, 0, -1.75, 1.75, 3.5, -1.75, 1.75, 3.5, 1.75, 1.75, 3.5, -1.75, -1.75, 0, -1.75, 1.75, 3.5, 1.75, -1.75, 0, 1.75, 1.75, 0, 1.75, 1.75, 0, -1.75, 1.75, 0, -1.75, -1.75, 0, -1.75, -1.75, 0, 1.75, 1.75, 0, 1.75, -1.75, 0, 1.75, 1.75, 0, -1.75, -1.75, 0, -1.75, 1.75, 0, -1.75, -1.75, 0, 1.75)
+backface_collision = true
+
+[node name="roof_high_side_corner_inner" type="Node3D" unique_id=407073982]
+metadata/kind = "roof"
+metadata/size_m = Vector3(3.5, 3.5, 3.5)
+metadata/min_m = Vector3(-1.75, 0, -1.75)
+metadata/source = "res://assets/ps1/kenney-retro-fantasy/models/roof-high-side-corner-inner.glb"
+metadata/scale = 3.5
+metadata/collision = "trimesh"
+
+[node name="Model" type="Node3D" parent="." unique_id=1857327631 instance=ExtResource("1_xuqm6")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=2082344881]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=834800966]
+shape = SubResource("ConcavePolygonShape3D_bg2on")

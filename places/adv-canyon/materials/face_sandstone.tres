@@ -1,0 +1,36 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://core/kit/relics/relic_statue.gdshader" id="sh"]
+[ext_resource type="Texture2D" path="res://assets/library/models/marble_bust_01/textures/marble_bust_01_diff_1k.jpg" id="ma"]
+[ext_resource type="Texture2D" path="res://assets/library/models/marble_bust_01/textures/marble_bust_01_nor_gl_1k.jpg" id="mn"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/cliff_side/cliff_side_diff_2k.jpg" id="da"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/cliff_side/cliff_side_nor_gl_2k.jpg" id="dn"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/cliff_side/cliff_side_rough_2k.jpg" id="dr"]
+[ext_resource type="Texture2D" path="res://assets/shared/prefabs/relics/textures/relic_noise.png" id="nz"]
+
+[resource]
+resource_name = "adv-canyon: the colossal bust scan as carved red sandstone (rl_statue_bust with cliff_side detail, sand on its ledges)"
+render_priority = 0
+shader = ExtResource("sh")
+shader_parameter/model_albedo = ExtResource("ma")
+shader_parameter/model_normal = ExtResource("mn")
+shader_parameter/detail_albedo = ExtResource("da")
+shader_parameter/detail_normal_tex = ExtResource("dn")
+shader_parameter/detail_rough = ExtResource("dr")
+shader_parameter/noise_tex = ExtResource("nz")
+shader_parameter/detail_mean = 0.12
+shader_parameter/stone_color = Color(0.66, 0.4, 0.28, 1)
+shader_parameter/own_color = 0.0
+shader_parameter/cavity_mean = 0.6
+shader_parameter/cavity = 0.7
+shader_parameter/detail_size = 7.0
+shader_parameter/detail = 0.6
+shader_parameter/detail_normal = 0.6
+shader_parameter/ground_drop = 0.0
+shader_parameter/grime = 0.0
+shader_parameter/streaks = 0.5
+shader_parameter/streak_color = Color(0.2, 0.1, 0.07, 1)
+shader_parameter/lichen = 0.0
+shader_parameter/moss = 0.0
+shader_parameter/cover = 0.35
+shader_parameter/cover_color = Color(0.86, 0.6, 0.46, 1)

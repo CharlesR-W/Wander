@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/traversal/trail_bridge.gd" id="script"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_timber_dark.tres" id="dark"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_rope.tres" id="rope"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_stone.tres" id="stone"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_timber.tres" id="timber"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_timber_new.tres" id="new"]
+
+[node name="bridge_plank" type="Node3D"]
+script = ExtResource("script")
+style = "plank"
+to = Vector3(0, 0, -6)
+width = 1.3
+plank_material = ExtResource("timber")
+new_plank_material = ExtResource("new")
+post_material = ExtResource("dark")
+rope_material = ExtResource("rope")
+stone_material = ExtResource("stone")
+metadata/summary = "Plain timber footbridge (TrailBridge style plank): 6 m toward -Z from the origin, ends snapped to the ground, 1.3 m plank deck on two squared stringers, post-and-rail both sides, stone sills; walkable deck + guard walls. Set `to`, `rails`, `arch`"
+metadata/radius = 3.5
+metadata/scatter = false

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/weather.gd" id="weather"]
+[ext_resource type="Environment" path="res://places/adv-forest/env/forest_dusk.tres" id="dusk"]
+[ext_resource type="Environment" path="res://places/adv-forest/env/forest_night.tres" id="night"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/env_birds_wind.ogg" id="bed"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/env_crickets.ogg" id="night_bed"]
+
+[node name="Environment" type="Node3D"]
+script = ExtResource("weather")
+state = "dusk"
+looks = {"dusk": ExtResource("dusk"), "night": ExtResource("night")}
+precipitation = false
+indoor_fog = 1.0
+sounds = {"dusk": ExtResource("bed"), "night": ExtResource("night_bed")}
+volume_db = -8.0
+sun_shadow_distance = 40.0
+metadata/summary = "The Lantern Wood: blue-green dusk under the canopy turning to night (weather step 'night')."

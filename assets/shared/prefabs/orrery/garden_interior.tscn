@@ -1,0 +1,298 @@
+[gd_scene format=3]
+; The orrery's glass Earth: a kept garden gone a little wild around one oak.
+; Instanced by core/kit/orrery/orrery.gd. Origin = centre of the bronze floor, on its top;
+; +X = outward (the sea), -X = the orrery's centre, the gallery deck crosses along Z.
+; Keep clear: x in [-2.0, 1.6] for every z (the deck) and |z| < 1.3 for x < -2 (the spoke).
+
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/tree_oak_wind_b.tscn" id="oak"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/veg_fern.tscn" id="fern"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/prop_bench.tscn" id="bench"]
+[ext_resource type="PackedScene" path="res://assets/library/models/watering_can_metal_01/watering_can_metal_01.gltf" id="can"]
+[ext_resource type="PackedScene" path="res://assets/library/models/rusted_spade_01/rusted_spade_01.gltf" id="spade"]
+[ext_resource type="PackedScene" path="res://assets/library/models/planter_pot_clay/planter_pot_clay.gltf" id="pot"]
+[ext_resource type="PackedScene" path="res://assets/library/models/fern_02/fern_02.gltf" id="fernset"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/orrery/interiors/materials/garden_oak_bark.tres" id="bark"]
+[ext_resource type="Material" path="res://assets/library/textures/old_stone_wall/old_stone_wall.tres" id="stone"]
+[ext_resource type="Material" path="res://assets/library/textures/forrest_ground_01/forrest_ground_01.tres" id="soil"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/orrery/materials/bronze_dark.tres" id="bronze"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/orrery/materials/brass.tres" id="brass"]
+
+[node name="GardenInterior" type="Node3D"]
+metadata/summary = "part of the orrery: the glass garden's furnishing, instanced by orrery.gd (interiors = true); not placed alone"
+
+[node name="BedMain" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Kerb" type="CSGPolygon3D" parent="BedMain"]
+rotation_degrees = Vector3(90, 0, 0)
+polygon = PackedVector2Array(1.720, -4.300, 2.000, -4.500, 2.441, -4.591, 3.119, -4.161, 3.723, -3.631, 4.237, -3.014, 4.651, -2.326, 4.953, -1.582, 5.138, -0.801, 5.200, 0.000, 5.138, 0.801, 4.953, 1.582, 4.651, 2.326, 4.237, 3.014, 3.723, 3.631, 3.119, 4.161, 2.441, 4.591, 2.000, 4.500, 1.720, 4.300)
+depth = 0.4
+material = ExtResource("stone")
+
+[node name="Hollow" type="CSGPolygon3D" parent="BedMain"]
+operation = 2
+position = Vector3(0, 0.1, 0)
+rotation_degrees = Vector3(90, 0, 0)
+polygon = PackedVector2Array(1.900, -4.120, 2.180, -4.320, 2.434, -4.391, 3.071, -3.971, 3.637, -3.460, 4.119, -2.869, 4.506, -2.212, 4.790, -1.504, 4.962, -0.761, 5.020, 0.000, 4.962, 0.761, 4.790, 1.504, 4.506, 2.212, 4.119, 2.869, 3.637, 3.460, 3.071, 3.971, 2.434, 4.391, 2.180, 4.320, 1.900, 4.120)
+depth = 0.5
+material = ExtResource("stone")
+
+[node name="Soil" type="CSGPolygon3D" parent="BedMain"]
+position = Vector3(0, 0.05, 0)
+rotation_degrees = Vector3(90, 0, 0)
+polygon = PackedVector2Array(1.900, -4.120, 2.180, -4.320, 2.434, -4.391, 3.071, -3.971, 3.637, -3.460, 4.119, -2.869, 4.506, -2.212, 4.790, -1.504, 4.962, -0.761, 5.020, 0.000, 4.962, 0.761, 4.790, 1.504, 4.506, 2.212, 4.119, 2.869, 3.637, 3.460, 3.071, 3.971, 2.434, 4.391, 2.180, 4.320, 1.900, 4.120)
+depth = 0.28
+material = ExtResource("soil")
+
+[node name="Mound" type="CSGSphere3D" parent="BedMain"]
+position = Vector3(3.5, 0.2, 0.5)
+scale = Vector3(1, 0.16, 1)
+radius = 1.3
+radial_segments = 16
+rings = 8
+material = ExtResource("soil")
+
+[node name="Coping" type="CSGBox3D" parent="."]
+position = Vector3(1.81, 0.415, 0)
+size = Vector3(0.22, 0.03, 8.6)
+material = ExtResource("bronze")
+
+[node name="Oak" parent="." instance=ExtResource("oak")]
+position = Vector3(3.5, 0.3, 0.5)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="Near" parent="Oak"]
+surface_material_override/0 = ExtResource("bark")
+
+[node name="Label" type="CSGCombiner3D" parent="."]
+position = Vector3(2.45, 0.33, 1.15)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Stake" type="CSGCylinder3D" parent="Label"]
+position = Vector3(0, 0.14, 0)
+radius = 0.006
+height = 0.32
+sides = 6
+material = ExtResource("bronze")
+
+[node name="Plate" type="CSGBox3D" parent="Label"]
+position = Vector3(0, 0.31, -0.01)
+rotation_degrees = Vector3(-35, 0, 0)
+size = Vector3(0.14, 0.07, 0.005)
+material = ExtResource("brass")
+
+[node name="FernA" parent="." instance=ExtResource("fern")]
+position = Vector3(4.5, 0.33, -1.9)
+rotation_degrees = Vector3(0, 40, 0)
+scale = Vector3(1.7, 1.7, 1.7)
+
+[node name="FernD" parent="." instance=ExtResource("fern")]
+position = Vector3(4.3, 0.33, 2.4)
+rotation_degrees = Vector3(0, -70, 0)
+scale = Vector3(1.7, 1.7, 1.7)
+
+[node name="Spade" parent="." instance=ExtResource("spade")]
+position = Vector3(2.35, 0.7, -1.55)
+rotation_degrees = Vector3(0, 70, -9)
+
+[node name="BedSmall" type="CSGCombiner3D" parent="."]
+position = Vector3(-3.4, 0, 2.65)
+use_collision = true
+
+[node name="Kerb" type="CSGCylinder3D" parent="BedSmall"]
+position = Vector3(0, 0.19, 0)
+radius = 0.85
+height = 0.38
+sides = 20
+material = ExtResource("stone")
+
+[node name="Hollow" type="CSGCylinder3D" parent="BedSmall"]
+operation = 2
+position = Vector3(0, 0.3, 0)
+radius = 0.68
+height = 0.4
+sides = 20
+material = ExtResource("stone")
+
+[node name="Soil" type="CSGCylinder3D" parent="BedSmall"]
+position = Vector3(0, 0.16, 0)
+radius = 0.69
+height = 0.32
+sides = 20
+material = ExtResource("soil")
+
+[node name="Bench" parent="." instance=ExtResource("bench")]
+position = Vector3(-3.3, 0, -2.6)
+rotation_degrees = Vector3(0, 65, 0)
+
+[node name="Can" parent="." instance=ExtResource("can")]
+position = Vector3(-2.95, 0, -3.55)
+rotation_degrees = Vector3(0, 130, 0)
+
+[node name="PotA" parent="." instance=ExtResource("pot")]
+position = Vector3(-4.35, 0, -1.75)
+
+[node name="FernF" parent="." instance=ExtResource("fernset")]
+position = Vector3(3.348, 0.378, 1.198)
+rotation_degrees = Vector3(0, 20, 0)
+scale = Vector3(1.60, 1.60, 1.60)
+
+[node name="fern_02_c" parent="FernF"]
+cast_shadow = 0
+
+[node name="fern_02_a" parent="FernF"]
+visible = false
+
+[node name="fern_02_b" parent="FernF"]
+visible = false
+
+[node name="fern_02_d" parent="FernF"]
+visible = false
+
+[node name="FernG" parent="." instance=ExtResource("fernset")]
+position = Vector3(0.900, 0.384, -1.599)
+rotation_degrees = Vector3(0, 75, 0)
+scale = Vector3(1.80, 1.80, 1.80)
+
+[node name="fern_02_d" parent="FernG"]
+cast_shadow = 0
+
+[node name="fern_02_a" parent="FernG"]
+visible = false
+
+[node name="fern_02_b" parent="FernG"]
+visible = false
+
+[node name="fern_02_c" parent="FernG"]
+visible = false
+
+[node name="FernH" parent="." instance=ExtResource("fernset")]
+position = Vector3(3.543, 0.372, 2.794)
+rotation_degrees = Vector3(0, 160, 0)
+scale = Vector3(1.40, 1.40, 1.40)
+
+[node name="fern_02_c" parent="FernH"]
+cast_shadow = 0
+
+[node name="fern_02_a" parent="FernH"]
+visible = false
+
+[node name="fern_02_b" parent="FernH"]
+visible = false
+
+[node name="fern_02_d" parent="FernH"]
+visible = false
+
+[node name="FernI" parent="." instance=ExtResource("fernset")]
+position = Vector3(5.483, 0.381, 2.649)
+rotation_degrees = Vector3(0, 250, 0)
+scale = Vector3(1.70, 1.70, 1.70)
+
+[node name="fern_02_d" parent="FernI"]
+cast_shadow = 0
+
+[node name="fern_02_a" parent="FernI"]
+visible = false
+
+[node name="fern_02_b" parent="FernI"]
+visible = false
+
+[node name="fern_02_c" parent="FernI"]
+visible = false
+
+[node name="FernJ" parent="." instance=ExtResource("fernset")]
+position = Vector3(1.504, 0.375, -4.740)
+rotation_degrees = Vector3(0, 300, 0)
+scale = Vector3(1.50, 1.50, 1.50)
+
+[node name="fern_02_c" parent="FernJ"]
+cast_shadow = 0
+
+[node name="fern_02_a" parent="FernJ"]
+visible = false
+
+[node name="fern_02_b" parent="FernJ"]
+visible = false
+
+[node name="fern_02_d" parent="FernJ"]
+visible = false
+
+[node name="FernK" parent="." instance=ExtResource("fernset")]
+position = Vector3(3.926, 0.378, -1.008)
+rotation_degrees = Vector3(0, 130, 0)
+scale = Vector3(1.60, 1.60, 1.60)
+
+[node name="fern_02_d" parent="FernK"]
+cast_shadow = 0
+
+[node name="fern_02_a" parent="FernK"]
+visible = false
+
+[node name="fern_02_b" parent="FernK"]
+visible = false
+
+[node name="fern_02_c" parent="FernK"]
+visible = false
+
+[node name="FernL" parent="." instance=ExtResource("fernset")]
+position = Vector3(3.877, 0.366, -0.798)
+rotation_degrees = Vector3(0, 200, 0)
+scale = Vector3(1.20, 1.20, 1.20)
+
+[node name="fern_02_c" parent="FernL"]
+cast_shadow = 0
+
+[node name="fern_02_a" parent="FernL"]
+visible = false
+
+[node name="fern_02_b" parent="FernL"]
+visible = false
+
+[node name="fern_02_d" parent="FernL"]
+visible = false
+
+[node name="FernM" parent="." instance=ExtResource("fernset")]
+position = Vector3(1.260, 0.369, 1.046)
+rotation_degrees = Vector3(0, 20, 0)
+scale = Vector3(1.30, 1.30, 1.30)
+
+[node name="fern_02_d" parent="FernM"]
+cast_shadow = 0
+
+[node name="fern_02_a" parent="FernM"]
+visible = false
+
+[node name="fern_02_b" parent="FernM"]
+visible = false
+
+[node name="fern_02_c" parent="FernM"]
+visible = false
+
+[node name="FernE" parent="BedSmall" instance=ExtResource("fernset")]
+position = Vector3(1.246, 0.352, 0.671)
+rotation_degrees = Vector3(0, 150, 0)
+scale = Vector3(1.40, 1.40, 1.40)
+
+[node name="fern_02_c" parent="BedSmall/FernE"]
+cast_shadow = 0
+
+[node name="fern_02_a" parent="BedSmall/FernE"]
+visible = false
+
+[node name="fern_02_b" parent="BedSmall/FernE"]
+visible = false
+
+[node name="fern_02_d" parent="BedSmall/FernE"]
+visible = false
+
+[editable path="Oak"]
+[editable path="FernF"]
+[editable path="FernG"]
+[editable path="FernH"]
+[editable path="FernI"]
+[editable path="FernJ"]
+[editable path="FernK"]
+[editable path="FernL"]
+[editable path="FernM"]
+[editable path="BedSmall/FernE"]

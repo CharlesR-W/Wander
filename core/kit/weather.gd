@@ -116,6 +116,10 @@ const META := {
 
 @export_group("Precipitation")
 @export var precipitation := true
+## Share of the outdoor depth fog kept while the camera is inside an `Indoors` (0 = cleared inside,
+## the arctic behaviour). Presets for open landscapes set 1 so the view out of a door stays fogged
+## (use depth fog with fog_depth_begin beyond room size, so the room itself stays clear).
+@export_range(0.0, 1.0) var indoor_fog := 0.0
 ## Particle budget at amount 1.0 (blizzard). Per-state density is the look's `precip_amount`.
 @export var max_particles := 20000
 ## Particle budget of the ground-drift layer (storms) at drift_amount 1.0.
@@ -353,6 +357,22 @@ func get_states() -> PackedStringArray:
 
 func get_environment() -> Environment:
 	return _env
+
+
+## The current wind near the ground, m/s, horizontal: the look's `precip_wind` metadata (lerped
+## through transitions; the vista_* presets set it even though they have no precipitation), times
+## the storm gust multiplier in looks with `gust_wind`. Zero when the look sets none.
+## Read-only: for AmbientWind and anything else that sways or drifts.
+func wind_vector() -> Vector3:
+	var w: Vector3 = _cur.get("precip_wind", Vector3.ZERO)
+	var gw: Vector2 = _cur.get("gust_wind", Vector2.ONE)
+	return Vector3(w.x, 0.0, w.z) * lerpf(gw.x, gw.y, _gust)
+
+
+## Current gust value 0 (lull) .. 1 (gust), breathing over `gust_period` in every look (only looks
+## with `storm` / `gust_*` metadata act on it themselves).
+func gust() -> float:
+	return _gust
 
 
 ## Environment overrides that sit on top of the weather (used by EnvZone): {property: value}.
@@ -756,7 +776,7 @@ func _apply_inside() -> void:
 	cast = clampf(cast * lerpf(0.75, 1.25, _gust * float(_cur.get("storm", 0.0)) + 0.5 * (1.0 - float(_cur.get("storm", 0.0)))), 0.0, 1.0)
 	for key in look:
 		look[key] = lerpf(float(look[key]), float(_cur["env:" + key]), cast)
-	look["fog_density"] = 0.0
+	look["fog_density"] = float(_cur["env:fog_density"]) * indoor_fog
 	for key in look:
 		if ov.has(key): continue
 		var v := lerpf(float(_cur["env:" + key]), float(look[key]), k)

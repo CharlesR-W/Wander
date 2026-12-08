@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/relics/relic_beacon.gd" id="scr"]
+
+[node name="BeaconColumns" type="Node3D"]
+script = ExtResource("scr")
+stuff = "basalt"
+style = 0
+height = 28.0
+girth = 3.2
+lit = 1.0
+metadata/summary = "Beacon tower of iron-hooped basalt prisms, 28 m, burning fire basket on top (lit 0..1, light()/douse(), halo seen from 1 km); state broken = top fallen. Footprint 7 x 7 m."
+metadata/pad = Vector2(9, 9)

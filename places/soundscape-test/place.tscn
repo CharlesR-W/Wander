@@ -1,0 +1,107 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="PackedScene" path="res://assets/shared/environments/vista_clear_day.tscn" id="environment"]
+[ext_resource type="Script" path="res://core/kit/terrain.gd" id="terrain"]
+[ext_resource type="Material" path="res://assets/shared/environments/ground/grass_shore.tres" id="ground"]
+[ext_resource type="Script" path="res://assets/shared/prefabs/nature/nature_scatter.gd" id="nature_scatter"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/tree_pine_a.tscn" id="pine_a"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/tree_pine_b.tscn" id="pine_b"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/tree_oak_wind.tscn" id="oak_a"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/tree_oak_wind_b.tscn" id="oak_b"]
+[ext_resource type="Script" path="res://core/kit/soundscape.gd" id="soundscape"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/sound_stream.tscn" id="stream"]
+
+[node name="SoundscapeTest" type="Node3D"]
+script = ExtResource("place")
+title = "Soundscape Test"
+blurb = "Test land for core/kit/soundscape.gd: a bare ridge, a hollow with a spring, a mixed wood, a sand beach and a cliff headland. WANDER_SOUNDSCAPE_PROBE=1 prints the mix at each marker."
+
+[node name="Environment" parent="." instance=ExtResource("environment")]
+
+[node name="Ground" type="Node3D" parent="."]
+script = ExtResource("terrain")
+shape = "map"
+material = ExtResource("ground")
+height_map = "res://places/soundscape-test/terrain/height.r16"
+size = 400
+cell = 2
+chunk = 64
+horizon = 3000
+relief = 0.12
+swell = 0
+far_relief = 0
+water = true
+water_level = 0
+grass = 0
+rocks = 0
+footstep = "grass"
+
+[node name="Pines" type="Node3D" parent="."]
+position = Vector3(-85, 0, 30)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("pine_a"), ExtResource("pine_b")])
+count = 30
+extent = Vector2(40, 50)
+seed = 11
+
+[node name="Oaks" type="Node3D" parent="."]
+position = Vector3(-50, 0, 30)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("oak_a"), ExtResource("oak_b")])
+count = 24
+extent = Vector2(36, 50)
+seed = 12
+
+[node name="Soundscape" type="Node3D" parent="."]
+script = ExtResource("soundscape")
+
+[node name="Spring" parent="." instance=ExtResource("stream")]
+position = Vector3(100, 5.8, -40)
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="Spawn" type="Marker3D" parent="Markers"]
+position = Vector3(0, 8.7, 40)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(0, 8, 120)
+
+[node name="Ridge" type="Marker3D" parent="Markers"]
+position = Vector3(-50, 42.02, -80)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 1
+note = "bare ridge crest, 42 m above the sea, 200 m from it"
+
+[node name="Hollow" type="Marker3D" parent="Markers"]
+position = Vector3(100, 5.58, -40)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 2
+note = "floor of a hollow ringed by 20 m hills, beside the spring"
+
+[node name="Trees" type="Marker3D" parent="Markers"]
+position = Vector3(-70, 10.8, 30)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 3
+note = "between the pines (west) and the oaks (east)"
+
+[node name="Shore" type="Marker3D" parent="Markers"]
+position = Vector3(-20, 0.72, 112)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 4
+note = "on the sand a few metres from the waterline"
+
+[node name="Clifftop" type="Marker3D" parent="Markers"]
+position = Vector3(175, 24.69, 96)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 5
+note = "cliff edge 25 m above the sea"

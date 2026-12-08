@@ -109,7 +109,7 @@ Each as a prefab with a one-line catalogue entry. No physics props.
 
 ### 7. Keeping RECIPES useful
 `docs/RECIPES.md` (127 KB) is split into a short index plus topic files under `docs/recipes/`; wing
-build logs move to `docs/arctic-prep/`. AGENTS.md points at the index. Content is moved, not rewritten.
+build logs move to `docs/recipes/arctic-*.md`. AGENTS.md points at the index. Content is moved, not rewritten.
 
 ## Work packages and ownership (no package edits another's paths; nobody edits `places/arctic-station*` or `places/as-*`)
 | # | package | owns | depends on |
@@ -142,3 +142,45 @@ by one agent at the end of C.
 - The whole working tree is uncommitted (the user asked for no commits during the arctic build); a
   checkpoint commit before this work would make mistakes recoverable. Needs the user's say-so.
 - PS1 mode touching shared rendering settings and changing the look of existing places.
+
+## Revision after Codex critique (round 1, 2026-12-07)
+Codex would not start the plan as written; its main point: prove the cheap path first, then build
+only what the proof shows is missing. Accepted, with the user's wish to use tonight's budget:
+
+**Order now**
+0. **Baseline proofs first (running):** two lean single-builder levels (Sonnet, `tools/quick/launch.sh`,
+   `QUICK.md` v0, existing parts only, hand-authored scene, 15 render runs), fully timed and costed.
+   Preparation cost and per-level cost are recorded separately.
+1. **Spike, one builder, before any module production:** one baseline environment; three modules
+   (framed-door room, corridor, outdoor pad) plus a stair landing; prove a framed join, a rotated
+   repeat of the same module, a cap, an elevated socket, and one mixed indoor/outdoor assembly with
+   an assembled-sightline `perf`. The join spec comes out of this spike, not from this document:
+   exact authored socket transforms (no forced 0.5 m grid), who owns casing/leaf/cap, clear passage
+   size, tolerance. Stairs are ordinary sockets at another height.
+2. Only then: modules, prefabs and tooling, sized by what the baseline proofs' GAPS files show.
+3. PS1 is deferred until one source round-trip (proof → gaps → kit → second proof) has been measured;
+   asset research and downloads for it may proceed since they cost little.
+
+**Design corrections**
+- Module scenes have a plain `Node3D` root (never `Place`), carry no WorldEnvironment/Weather, and
+  `Indoors` only where they are indoors. The place owns environment and weather.
+- Module markers are **inert anchors** (`kind = anchor`, or plain Marker3D with metadata). The scaffold
+  writes the place's own uniquely named shot markers and one ordered route with waypoints inside
+  rooms; capped exits get none.
+- After scaffolding, `place.tscn` is the only authority; caps and anchors are children of their
+  instance. The layout file is kept for reference only. One refinement trial is part of the proof:
+  copy a shared module into the place, repoint one instance, change it, keep route and views valid.
+- Lint shrinks to what is cheap and certain: socket compatibility, conservative bounds overlap,
+  broken references, duplicate marker names; everything else advisory. `walk` and `shots` remain the
+  physical and visual evidence. No histogram render, no "lint clean" gate.
+- Frame time: budget stated as Intel UHD 630, 1600×900, medium, off-screen `perf`, ≤ 40 ms on the two
+  worst views of the assembled level. Per-module timings are reference notes, not a budget.
+- Cost: 22 M weighted units is a provisional proxy, not the subscription meter. Each proof records
+  tokens by type, API calls, wall-clock including queueing, and render runs; the user's meter reading
+  before and after a proof is the real check when they can give it.
+- Interactivity starts with ungated exploration: switches and buttons wired by relative path inside
+  a module (shared groups would cross instances). Keys and locked doors wait until `walk` can verify them.
+- Proof review reads the walkthrough frames as well as the sheet, and asks whether the place
+  delivers its idea, not a fixed duration.
+- QUICK.md is an explicit exception recorded in AGENTS.md (one paragraph), allows targeted recipe
+  lookups and bounded local material copies. Measured lean launch: 17–20k tokens against 57k.

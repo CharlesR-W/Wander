@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/rock/rock_tunnel.gd" id="tunnel"]
+[ext_resource type="Script" path="res://core/kit/rock/slot_canyon.gd" id="slot"]
+[ext_resource type="Script" path="res://core/kit/rock/rock_stack.gd" id="stack"]
+[ext_resource type="Script" path="res://core/kit/rock/rock_arch.gd" id="arch"]
+[ext_resource type="Script" path="res://core/kit/rock/rock_overhang.gd" id="overhang"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/rock/cave_mouth.tscn" id="c_mouth"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/rock/cave_bend.tscn" id="c_bend"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/rock/cave_straight.tscn" id="c_straight"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/rock/materials/rock_layered.tres" id="layered"]
+
+; Hand-made parts of rock-show (layout.toml [[prop]] "Extras"): the cave (RockTunnel) and the slot canyon
+; on the same centrelines as the trenches in terrain/landform.py.
+[node name="Extras" type="Node3D"]
+
+[node name="Cave" type="Node3D" parent="."]
+script = ExtResource("tunnel")
+points = PackedVector3Array(0, 8, 66, 0, 8, 56, 6, 8, 46, 12, 8, 34, 8, 8, 22, 2, 8, 12, 0, 8, 2)
+sizes = PackedVector2Array(1, 1, 1, 1, 1.5, 1.3, 3.1, 2.3, 1.5, 1.3, 1, 1, 1, 1)
+skylights = PackedVector3Array(13, 33, 2.0)
+lid_width = 20.0
+
+[node name="Slot" type="Node3D" parent="."]
+script = ExtResource("slot")
+points = PackedVector3Array(0, 7.8, 2, -5, 7, -16, 2, 5.9, -36, -4, 4.7, -58, 3, 3.6, -80, 0.6, 2.7, -98)
+material = ExtResource("layered")
+end_returns = 6.0
+
+[node name="StackA" type="Node3D" parent="."]
+position = Vector3(-40, 0, -190)
+script = ExtResource("stack")
+height = 26.0
+radius = 11.0
+aspect = 1.5
+top_radius = 0.8
+notch = 1.2
+flare = 0.45
+
+[node name="StackB" type="Node3D" parent="."]
+position = Vector3(25, 0, -205)
+script = ExtResource("stack")
+height = 16.0
+radius = 4.5
+top_radius = 0.7
+seed = 4
+notch = 0.9
+
+[node name="ArchWalk" type="Node3D" parent="."]
+position = Vector3(40, 0.8, -132)
+rotation_degrees = Vector3(0, 70, 0)
+script = ExtResource("arch")
+
+[node name="ArchBig" type="Node3D" parent="."]
+position = Vector3(-95, -2, -235)
+rotation_degrees = Vector3(0, 20, 0)
+script = ExtResource("arch")
+span = 26.0
+height = 20.0
+leg = 9.0
+crown = 6.0
+depth = 12.0
+crown_depth = 9.0
+fin = 6.0
+shoulder = 7.0
+cell = 0.9
+seed = 3
+
+[node name="Overhang" type="Node3D" parent="."]
+position = Vector3(-40, 1.6, -113)
+script = ExtResource("overhang")
+width = 22.0
+under_h = 2.8
+undercut = 3.0
+overhang = 3.0
+shelf = 2.0
+wall_above = 11.0
+back = 8.0
+end_taper = 6.0
+
+[node name="Cave2Mouth" parent="." instance=ExtResource("c_mouth")]
+position = Vector3(60, 8, 66)
+mouth_dressed = true
+
+[node name="Cave2Bend" parent="." instance=ExtResource("c_bend")]
+position = Vector3(60, 8, 52)
+daylight_start = 14.0
+
+[node name="Cave2End" parent="." instance=ExtResource("c_straight")]
+position = Vector3(55.07, 8, 40.1)
+rotation_degrees = Vector3(0, 45, 0)
+cap_end = true
+daylight_start = 27.0

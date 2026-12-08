@@ -1,0 +1,15 @@
+You are reviewing a small first-person level with fresh eyes. You have not seen how it was made.
+It was built from this idea: {IDEA}
+The level is meant to be a modest, quickly made place, not a polished one; judge it as a place someone
+would enjoy walking through for a few minutes while listening to something.
+Look at these images with the Read tool: {SHOTS}/sheet.png (the views), then {WALK}/walk_sheet.png
+(frames along the route) and {SHOTS}/plan_annotated.png (top-down plan); open at most three full-size
+shots from {SHOTS}/ where the sheet is unclear. Read nothing else.
+Write {OUT} (overwrite) in this form:
+  Verdict: one sentence on whether it delivers its idea.
+  Score: N/10 for "would a person enjoy ten minutes here" (5 = fine but forgettable, 7 = good, 9 = memorable).
+  Then the 6 changes that would improve it most, ranked, each concrete enough to act on (which view,
+  what is wrong, what to do), favouring cheap changes: lighting balance and darkness, bare or box-like
+  surfaces, scale errors, missing dressing where the eye lands, what is visible through windows and at
+  the world's edge, anything broken (floating, intersecting, blown out, black, unreadable).
+Do not run any commands and do not edit anything except {OUT}. Reply with the verdict and score lines.

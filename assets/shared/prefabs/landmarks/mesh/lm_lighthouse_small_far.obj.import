@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cej4ohko75nyl"
+path="res://.godot/imported/lm_lighthouse_small_far.obj-0e95310122c779a91910b282f692b714.mesh"
+
+[deps]
+
+files=["res://.godot/imported/lm_lighthouse_small_far.obj-0e95310122c779a91910b282f692b714.mesh"]
+
+source_file="res://assets/shared/prefabs/landmarks/mesh/lm_lighthouse_small_far.obj"
+dest_files=["res://.godot/imported/lm_lighthouse_small_far.obj-0e95310122c779a91910b282f692b714.mesh", "res://.godot/imported/lm_lighthouse_small_far.obj-0e95310122c779a91910b282f692b714.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

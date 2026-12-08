@@ -1,0 +1,875 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
+[ext_resource type="Script" path="res://core/kit/stairs.gd" id="stairs"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://core/kit/indoors.gd" id="indoors"]
+[ext_resource type="Script" path="res://core/kit/ambient_zone.gd" id="zone"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_stone_dark.tres" id="wall"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_flags.tres" id="floor"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_brick.tres" id="ceil"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/trim_dark.tres" id="trim"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_wood_dark.tres" id="woodd"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_wood_beam.tres" id="beam"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_iron.tres" id="iron"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_brass_dull.tres" id="brassd"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_jar_amber.tres" id="jara"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_jar_green.tres" id="jarg"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_wet.tres" id="wet"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_sheet.tres" id="sheet"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/metal_dark.tres" id="metal"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_room_quiet.ogg" id="tone"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_fridge_hum.ogg" id="hum"]
+
+[sub_resource type="BoxShape3D" id="zoneShape"]
+size = Vector3(5, 2.2, 4)
+
+[sub_resource type="BoxShape3D" id="zoneShapeB"]
+size = Vector3(1.4, 3.9, 3.4)
+
+[sub_resource type="CylinderMesh" id="jarTall"]
+top_radius = 0.04
+bottom_radius = 0.045
+height = 0.19
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="jarShort"]
+top_radius = 0.05
+bottom_radius = 0.055
+height = 0.12
+radial_segments = 10
+rings = 1
+
+[node name="CurCellar" type="Node3D"]
+metadata/module_kind = "room"
+metadata/style = "curious"
+metadata/indoor = true
+metadata/bounds_min = Vector3(-2.65, -0.15, -5.7)
+metadata/bounds_max = Vector3(2.65, 4.05, 2.15)
+metadata/lights = 3
+metadata/frame_ms = 32.6
+metadata/casing_material = "res://assets/shared/modules/source/materials/cur_stone_dark.tres"
+metadata/summary = "5 x 4 m stone cellar, 2.2 m brick-vault ceiling: jar shelves, barrels, crates, a sealed iron door, a wet floor, a caged bulb and a candle; a 1.4 m stair shaft at the north end climbs 1.62 m to a raised door socket N at y = 1.62; door socket E at floor level"
+
+[node name="Room" type="Node3D" parent="."]
+script = ExtResource("room")
+size = Vector3(5, 2.2, 4)
+thickness = 0.15
+openings = [{"wall": "n", "at": -1.8, "w": 1.4, "h": 2.15, "frame": false}, {"wall": "e", "at": 0.6, "w": 1.0, "h": 2.1, "frame": false}]
+floor_material = ExtResource("floor")
+wall_material = ExtResource("wall")
+ceiling_material = ExtResource("ceil")
+trim_material = ExtResource("trim")
+footstep = "concrete"
+
+[node name="Shaft" type="Node3D" parent="."]
+position = Vector3(-1.8, 0, -3.85)
+script = ExtResource("room")
+size = Vector3(1.4, 3.9, 3.4)
+thickness = 0.15
+skip_walls = "s"
+openings = [{"wall": "n", "at": 0.0, "w": 1.0, "h": 2.1, "sill": 1.62, "frame": false}]
+floor_material = ExtResource("floor")
+wall_material = ExtResource("wall")
+ceiling_material = ExtResource("ceil")
+trim_material = ExtResource("trim")
+footstep = "concrete"
+
+[node name="ShaftPlug" type="CSGBox3D" parent="."]
+position = Vector3(-1.8, 3.025, -2.075)
+size = Vector3(1.4, 1.75, 0.15)
+material = ExtResource("wall")
+
+[node name="SocketN" type="Marker3D" parent="."]
+position = Vector3(-1.8, 1.62, -5.7)
+rotation_degrees = Vector3(0, 0, 0)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.15
+
+[node name="SocketE" type="Marker3D" parent="."]
+position = Vector3(2.65, 0, 0.6)
+rotation_degrees = Vector3(0, -90, 0)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.15
+
+[node name="AnchorWaypoint" type="Marker3D" parent="."]
+position = Vector3(0.2, 0, 0.0)
+
+[node name="AnchorViewStair" type="Marker3D" parent="."]
+position = Vector3(1.8, 1.62, 1.4)
+metadata/aim_at = Vector3(-1.8, 1.2, -2.6)
+
+[node name="AnchorViewShelves" type="Marker3D" parent="."]
+position = Vector3(0.2, 1.62, -1.5)
+metadata/aim_at = Vector3(0.2, 1.0, 1.9)
+
+[node name="Indoors" type="Node3D" parent="."]
+script = ExtResource("indoors")
+size = Vector3(5, 2.2, 4)
+sky_visible = false
+daylight = 0.0
+
+[node name="IndoorsShaft" type="Node3D" parent="."]
+position = Vector3(-1.8, 0, -3.85)
+script = ExtResource("indoors")
+size = Vector3(1.4, 3.9, 3.4)
+sky_visible = false
+daylight = 0.0
+
+[node name="RoomTone" type="Area3D" parent="."]
+position = Vector3(0, 1.1, 0)
+script = ExtResource("zone")
+stream = ExtResource("tone")
+volume_db = -11.0
+
+[node name="Shape" type="CollisionShape3D" parent="RoomTone"]
+shape = SubResource("zoneShape")
+
+[node name="ShaftTone" type="Area3D" parent="."]
+position = Vector3(-1.8, 1.95, -3.85)
+script = ExtResource("zone")
+stream = ExtResource("tone")
+volume_db = -13.0
+
+[node name="Shape" type="CollisionShape3D" parent="ShaftTone"]
+shape = SubResource("zoneShapeB")
+
+[node name="Hum" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(2.2, 0.6, -1.2)
+stream = ExtResource("hum")
+volume_db = -20.0
+unit_size = 2.0
+max_distance = 6.0
+autoplay = true
+
+[node name="CageBulb" type="Node3D" parent="."]
+position = Vector3(0.5, 1.9, 0.1)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(1, 0.82, 0.58, 1)
+energy = 1.4
+light_range = 6.0
+cord = 0.3
+
+[node name="LandingBulb" type="Node3D" parent="."]
+position = Vector3(-1.8, 3.5, -4.9)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(1, 0.8, 0.55, 1)
+energy = 1.0
+light_range = 5.5
+cord = 0.3
+shadows = false
+
+[node name="Candle" type="Node3D" parent="."]
+position = Vector3(2.15, 0.86, 1.4)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(1, 0.62, 0.3, 1)
+energy = 0.45
+light_range = 3.0
+cord = 0.0
+shadows = false
+
+[node name="CandleStub" type="CSGCylinder3D" parent="Candle"]
+position = Vector3(0, -0.06, 0)
+radius = 0.018
+height = 0.08
+sides = 8
+cast_shadow = 0
+material = ExtResource("sheet")
+
+[node name="CandleDish" type="CSGCylinder3D" parent="Candle"]
+position = Vector3(0, -0.11, 0)
+radius = 0.05
+height = 0.012
+sides = 12
+cast_shadow = 0
+material = ExtResource("brassd")
+
+[node name="Stairs" type="Node3D" parent="."]
+position = Vector3(-1.8, 0, -2.15)
+script = ExtResource("stairs")
+rise = 1.62
+run = 2.24
+width = 1.38
+step_height = 0.147
+material = ExtResource("floor")
+footstep = "concrete"
+
+[node name="Landing" type="CSGBox3D" parent="."]
+position = Vector3(-1.8, 0.81, -4.97)
+use_collision = true
+size = Vector3(1.38, 1.62, 1.16)
+material = ExtResource("floor")
+metadata/footstep = "concrete"
+
+[node name="Handrail" type="CSGCylinder3D" parent="."]
+position = Vector3(-1.17, 1.71, -3.27)
+rotation_degrees = Vector3(-54.1, 0, 0)
+radius = 0.025
+height = 2.76
+sides = 8
+material = ExtResource("iron")
+
+[node name="HandrailPostA" type="CSGCylinder3D" parent="."]
+position = Vector3(-1.17, 0.45, -2.2)
+radius = 0.02
+height = 0.9
+sides = 8
+material = ExtResource("iron")
+
+[node name="HandrailPostB" type="CSGCylinder3D" parent="."]
+position = Vector3(-1.17, 2.07, -4.35)
+radius = 0.02
+height = 0.9
+sides = 8
+material = ExtResource("iron")
+
+[node name="HandrailLanding" type="CSGCylinder3D" parent="."]
+position = Vector3(-1.17, 2.52, -4.97)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.025
+height = 1.16
+sides = 8
+material = ExtResource("iron")
+
+[node name="RibA" type="CSGBox3D" parent="."]
+position = Vector3(0, 2.05, -1.0)
+size = Vector3(5.0, 0.3, 0.3)
+material = ExtResource("wall")
+
+[node name="RibB" type="CSGBox3D" parent="."]
+position = Vector3(0, 2.05, 1.0)
+size = Vector3(5.0, 0.3, 0.3)
+material = ExtResource("wall")
+
+[node name="Pipe" type="CSGCylinder3D" parent="."]
+position = Vector3(2.25, 1.95, 0)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.035
+height = 3.9
+sides = 10
+material = ExtResource("iron")
+
+[node name="PipeBracket1" type="CSGBox3D" parent="."]
+position = Vector3(2.4, 1.95, -1.0)
+size = Vector3(0.2, 0.06, 0.05)
+material = ExtResource("iron")
+
+[node name="PipeBracket2" type="CSGBox3D" parent="."]
+position = Vector3(2.4, 1.95, 1.0)
+size = Vector3(0.2, 0.06, 0.05)
+material = ExtResource("iron")
+
+[node name="ShelfS" type="Node3D" parent="."]
+position = Vector3(0, 0, 1.83)
+
+[node name="UpL" type="CSGBox3D" parent="ShelfS"]
+position = Vector3(-1.35, 0.9, 0)
+use_collision = true
+size = Vector3(0.06, 1.8, 0.3)
+material = ExtResource("woodd")
+
+[node name="UpM" type="CSGBox3D" parent="ShelfS"]
+position = Vector3(0, 0.9, 0)
+size = Vector3(0.05, 1.8, 0.3)
+material = ExtResource("woodd")
+
+[node name="UpR" type="CSGBox3D" parent="ShelfS"]
+position = Vector3(1.35, 0.9, 0)
+use_collision = true
+size = Vector3(0.06, 1.8, 0.3)
+material = ExtResource("woodd")
+
+[node name="B0" type="CSGBox3D" parent="ShelfS"]
+position = Vector3(0, 0.1, 0)
+use_collision = true
+size = Vector3(2.7, 0.04, 0.3)
+material = ExtResource("woodd")
+
+[node name="B1" type="CSGBox3D" parent="ShelfS"]
+position = Vector3(0, 0.45, 0)
+size = Vector3(2.7, 0.03, 0.3)
+material = ExtResource("woodd")
+
+[node name="B2" type="CSGBox3D" parent="ShelfS"]
+position = Vector3(0, 0.95, 0)
+size = Vector3(2.7, 0.03, 0.3)
+material = ExtResource("woodd")
+
+[node name="B3" type="CSGBox3D" parent="ShelfS"]
+position = Vector3(0, 1.45, 0)
+size = Vector3(2.7, 0.03, 0.3)
+material = ExtResource("woodd")
+
+[node name="B4" type="CSGBox3D" parent="ShelfS"]
+position = Vector3(0, 1.8, 0)
+size = Vector3(2.7, 0.04, 0.3)
+material = ExtResource("woodd")
+
+[node name="Tubs" type="CSGBox3D" parent="ShelfS"]
+position = Vector3(-0.8, 0.25, 0.0)
+size = Vector3(0.55, 0.3, 0.26)
+material = ExtResource("sheet")
+
+[node name="Tubs2" type="CSGBox3D" parent="ShelfS"]
+position = Vector3(0.7, 0.25, 0.0)
+size = Vector3(0.7, 0.25, 0.26)
+material = ExtResource("beam")
+
+[node name="ShelfE" type="Node3D" parent="."]
+position = Vector3(2.33, 0, -1.2)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="UpL" type="CSGBox3D" parent="ShelfE"]
+position = Vector3(-0.85, 0.9, 0)
+use_collision = true
+size = Vector3(0.06, 1.8, 0.3)
+material = ExtResource("woodd")
+
+[node name="UpR" type="CSGBox3D" parent="ShelfE"]
+position = Vector3(0.85, 0.9, 0)
+use_collision = true
+size = Vector3(0.06, 1.8, 0.3)
+material = ExtResource("woodd")
+
+[node name="B0" type="CSGBox3D" parent="ShelfE"]
+position = Vector3(0, 0.1, 0)
+use_collision = true
+size = Vector3(1.7, 0.04, 0.3)
+material = ExtResource("woodd")
+
+[node name="B1" type="CSGBox3D" parent="ShelfE"]
+position = Vector3(0, 0.45, 0)
+size = Vector3(1.7, 0.03, 0.3)
+material = ExtResource("woodd")
+
+[node name="B2" type="CSGBox3D" parent="ShelfE"]
+position = Vector3(0, 0.95, 0)
+size = Vector3(1.7, 0.03, 0.3)
+material = ExtResource("woodd")
+
+[node name="B3" type="CSGBox3D" parent="ShelfE"]
+position = Vector3(0, 1.45, 0)
+size = Vector3(1.7, 0.03, 0.3)
+material = ExtResource("woodd")
+
+[node name="B4" type="CSGBox3D" parent="ShelfE"]
+position = Vector3(0, 1.8, 0)
+size = Vector3(1.7, 0.04, 0.3)
+material = ExtResource("woodd")
+
+[node name="IronDoor" type="CSGBox3D" parent="."]
+position = Vector3(-2.465, 1.0, 0.5)
+size = Vector3(0.07, 2.0, 1.0)
+material = ExtResource("iron")
+
+[node name="IronFrame" type="CSGBox3D" parent="."]
+position = Vector3(-2.455, 1.04, 0.5)
+size = Vector3(0.05, 2.1, 1.12)
+material = ExtResource("metal")
+
+[node name="IronBandA" type="CSGBox3D" parent="IronDoor"]
+position = Vector3(0.045, 0.55, 0)
+size = Vector3(0.025, 0.1, 0.96)
+material = ExtResource("metal")
+
+[node name="IronBandB" type="CSGBox3D" parent="IronDoor"]
+position = Vector3(0.045, -0.55, 0)
+size = Vector3(0.025, 0.1, 0.96)
+material = ExtResource("metal")
+
+[node name="IronHandle" type="CSGTorus3D" parent="IronDoor"]
+position = Vector3(0.06, 0.0, 0.3)
+rotation_degrees = Vector3(0, 0, 90)
+inner_radius = 0.035
+outer_radius = 0.05
+sides = 12
+ring_sides = 5
+material = ExtResource("metal")
+
+[node name="Padlock" type="CSGBox3D" parent="IronDoor"]
+position = Vector3(0.06, -0.12, 0.3)
+size = Vector3(0.04, 0.09, 0.07)
+material = ExtResource("brassd")
+
+[node name="Wet" type="CSGBox3D" parent="."]
+position = Vector3(0.2, 0.003, -0.4)
+rotation_degrees = Vector3(0, 12, 0)
+size = Vector3(1.5, 0.004, 0.9)
+material = ExtResource("wet")
+
+[node name="Drain" type="CSGBox3D" parent="."]
+position = Vector3(0.4, 0.004, -0.3)
+size = Vector3(0.3, 0.006, 0.3)
+material = ExtResource("metal")
+
+[node name="CrateA" type="CSGBox3D" parent="."]
+position = Vector3(-2.1, 0.25, 1.4)
+rotation_degrees = Vector3(0, 10, 0)
+use_collision = true
+size = Vector3(0.7, 0.5, 0.5)
+material = ExtResource("woodd")
+
+[node name="CrateASlat" type="CSGBox3D" parent="CrateA"]
+position = Vector3(0, 0.1, 0)
+size = Vector3(0.72, 0.06, 0.52)
+material = ExtResource("beam")
+
+[node name="CrateB" type="CSGBox3D" parent="."]
+position = Vector3(-2.05, 0.75, 1.42)
+rotation_degrees = Vector3(0, -15, 0)
+use_collision = true
+size = Vector3(0.55, 0.5, 0.45)
+material = ExtResource("woodd")
+
+[node name="CrateBSlat" type="CSGBox3D" parent="CrateB"]
+position = Vector3(0, 0, 0)
+size = Vector3(0.57, 0.06, 0.47)
+material = ExtResource("beam")
+
+[node name="Keg1" type="CSGCylinder3D" parent="."]
+position = Vector3(2.1, 0.35, 1.4)
+use_collision = true
+radius = 0.26
+height = 0.7
+sides = 14
+material = ExtResource("woodd")
+
+[node name="Keg1BandA" type="CSGCylinder3D" parent="Keg1"]
+position = Vector3(0, 0.20, 0)
+radius = 0.272
+height = 0.04
+sides = 14
+material = ExtResource("iron")
+
+[node name="Keg1BandB" type="CSGCylinder3D" parent="Keg1"]
+position = Vector3(0, -0.20, 0)
+radius = 0.272
+height = 0.04
+sides = 14
+material = ExtResource("iron")
+
+[node name="Keg2" type="CSGCylinder3D" parent="."]
+position = Vector3(1.55, 0.31, 1.6)
+use_collision = true
+radius = 0.24
+height = 0.62
+sides = 14
+material = ExtResource("woodd")
+
+[node name="Keg2BandA" type="CSGCylinder3D" parent="Keg2"]
+position = Vector3(0, 0.17, 0)
+radius = 0.252
+height = 0.04
+sides = 14
+material = ExtResource("iron")
+
+[node name="Keg2BandB" type="CSGCylinder3D" parent="Keg2"]
+position = Vector3(0, -0.17, 0)
+radius = 0.252
+height = 0.04
+sides = 14
+material = ExtResource("iron")
+
+[node name="Keg3" type="CSGCylinder3D" parent="."]
+position = Vector3(2.1, 0.35, -0.2)
+use_collision = true
+radius = 0.26
+height = 0.7
+sides = 14
+material = ExtResource("woodd")
+
+[node name="Keg3BandA" type="CSGCylinder3D" parent="Keg3"]
+position = Vector3(0, 0.20, 0)
+radius = 0.272
+height = 0.04
+sides = 14
+material = ExtResource("iron")
+
+[node name="Keg3BandB" type="CSGCylinder3D" parent="Keg3"]
+position = Vector3(0, -0.20, 0)
+radius = 0.272
+height = 0.04
+sides = 14
+material = ExtResource("iron")
+
+[node name="BarrelTop" type="CSGCylinder3D" parent="."]
+position = Vector3(2.1, 0.71, 1.4)
+radius = 0.22
+height = 0.02
+sides = 14
+material = ExtResource("woodd")
+
+[node name="Cage0" type="CSGCylinder3D" parent="CageBulb"]
+position = Vector3(0.09, 0, 0)
+radius = 0.005
+height = 0.2
+sides = 6
+cast_shadow = 0
+material = ExtResource("metal")
+
+[node name="Cage1" type="CSGCylinder3D" parent="CageBulb"]
+position = Vector3(-0.09, 0, 0)
+radius = 0.005
+height = 0.2
+sides = 6
+cast_shadow = 0
+material = ExtResource("metal")
+
+[node name="Cage2" type="CSGCylinder3D" parent="CageBulb"]
+position = Vector3(0, 0, 0.09)
+radius = 0.005
+height = 0.2
+sides = 6
+cast_shadow = 0
+material = ExtResource("metal")
+
+[node name="Cage3" type="CSGCylinder3D" parent="CageBulb"]
+position = Vector3(0, 0, -0.09)
+radius = 0.005
+height = 0.2
+sides = 6
+cast_shadow = 0
+material = ExtResource("metal")
+
+[node name="CageRingT" type="CSGTorus3D" parent="CageBulb"]
+position = Vector3(0, 0.1, 0)
+inner_radius = 0.085
+outer_radius = 0.095
+cast_shadow = 0
+material = ExtResource("metal")
+
+[node name="CageRingB" type="CSGTorus3D" parent="CageBulb"]
+position = Vector3(0, -0.1, 0)
+inner_radius = 0.085
+outer_radius = 0.095
+cast_shadow = 0
+material = ExtResource("metal")
+
+[node name="J1" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(-1.200, 0.560, -0.040)
+mesh = SubResource("jarTall")
+surface_material_override/0 = ExtResource("jarg")
+
+[node name="J2" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(-1.014, 0.560, -0.043)
+mesh = SubResource("jarTall")
+surface_material_override/0 = ExtResource("jarg")
+
+[node name="J3" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(-0.828, 0.525, 0.030)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J4" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(-0.609, 0.560, 0.004)
+mesh = SubResource("jarTall")
+surface_material_override/0 = ExtResource("jarg")
+
+[node name="J5" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(-0.434, 0.560, -0.039)
+mesh = SubResource("jarTall")
+surface_material_override/0 = ExtResource("jarg")
+
+[node name="J6" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(-0.265, 0.525, 0.033)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J7" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(-0.043, 0.525, -0.031)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J8" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(0.135, 0.525, 0.023)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J9" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(0.362, 0.525, -0.041)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J10" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(0.567, 0.525, 0.001)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J11" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(0.733, 0.525, -0.041)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J12" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(0.967, 0.525, 0.005)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J13" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(1.144, 0.525, 0.007)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J14" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(-1.200, 1.025, 0.001)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J15" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(-1.013, 1.025, -0.007)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J16" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(-0.848, 1.060, 0.031)
+mesh = SubResource("jarTall")
+surface_material_override/0 = ExtResource("jarg")
+
+[node name="J17" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(-0.694, 1.060, 0.013)
+mesh = SubResource("jarTall")
+surface_material_override/0 = ExtResource("jarg")
+
+[node name="J18" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(-0.519, 1.025, -0.003)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J19" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(-0.338, 1.025, -0.030)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J20" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(-0.151, 1.060, 0.013)
+mesh = SubResource("jarTall")
+surface_material_override/0 = ExtResource("jarg")
+
+[node name="J21" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(0.024, 1.060, 0.025)
+mesh = SubResource("jarTall")
+surface_material_override/0 = ExtResource("jarg")
+
+[node name="J22" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(0.203, 1.025, 0.040)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J23" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(0.362, 1.060, -0.027)
+mesh = SubResource("jarTall")
+surface_material_override/0 = ExtResource("jarg")
+
+[node name="J24" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(0.581, 1.025, -0.026)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J25" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(0.760, 1.060, -0.004)
+mesh = SubResource("jarTall")
+surface_material_override/0 = ExtResource("jarg")
+
+[node name="J26" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(0.914, 1.025, 0.040)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J27" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(1.150, 1.025, 0.046)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J28" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(-1.200, 1.560, 0.047)
+mesh = SubResource("jarTall")
+surface_material_override/0 = ExtResource("jarg")
+
+[node name="J29" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(-0.980, 1.525, 0.044)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J30" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(-0.774, 1.525, -0.021)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J31" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(-0.607, 1.525, -0.036)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J32" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(-0.423, 1.525, -0.017)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J33" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(-0.272, 1.560, -0.033)
+mesh = SubResource("jarTall")
+surface_material_override/0 = ExtResource("jarg")
+
+[node name="J34" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(-0.051, 1.560, -0.021)
+mesh = SubResource("jarTall")
+surface_material_override/0 = ExtResource("jarg")
+
+[node name="J35" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(0.107, 1.525, -0.008)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J36" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(0.276, 1.560, -0.044)
+mesh = SubResource("jarTall")
+surface_material_override/0 = ExtResource("jarg")
+
+[node name="J37" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(0.441, 1.525, -0.035)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J38" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(0.595, 1.525, -0.025)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J39" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(0.835, 1.560, 0.003)
+mesh = SubResource("jarTall")
+surface_material_override/0 = ExtResource("jarg")
+
+[node name="J40" type="MeshInstance3D" parent="ShelfS"]
+position = Vector3(1.054, 1.525, 0.049)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J41" type="MeshInstance3D" parent="ShelfE"]
+position = Vector3(-0.700, 0.560, -0.009)
+mesh = SubResource("jarTall")
+surface_material_override/0 = ExtResource("jarg")
+
+[node name="J42" type="MeshInstance3D" parent="ShelfE"]
+position = Vector3(-0.547, 0.560, -0.025)
+mesh = SubResource("jarTall")
+surface_material_override/0 = ExtResource("jarg")
+
+[node name="J43" type="MeshInstance3D" parent="ShelfE"]
+position = Vector3(-0.317, 0.525, -0.000)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J44" type="MeshInstance3D" parent="ShelfE"]
+position = Vector3(-0.164, 0.560, -0.026)
+mesh = SubResource("jarTall")
+surface_material_override/0 = ExtResource("jarg")
+
+[node name="J45" type="MeshInstance3D" parent="ShelfE"]
+position = Vector3(0.005, 0.560, 0.037)
+mesh = SubResource("jarTall")
+surface_material_override/0 = ExtResource("jarg")
+
+[node name="J46" type="MeshInstance3D" parent="ShelfE"]
+position = Vector3(0.168, 0.560, 0.043)
+mesh = SubResource("jarTall")
+surface_material_override/0 = ExtResource("jarg")
+
+[node name="J47" type="MeshInstance3D" parent="ShelfE"]
+position = Vector3(0.369, 0.525, -0.010)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J48" type="MeshInstance3D" parent="ShelfE"]
+position = Vector3(0.600, 0.525, 0.029)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J49" type="MeshInstance3D" parent="ShelfE"]
+position = Vector3(-0.700, 1.060, -0.041)
+mesh = SubResource("jarTall")
+surface_material_override/0 = ExtResource("jarg")
+
+[node name="J50" type="MeshInstance3D" parent="ShelfE"]
+position = Vector3(-0.531, 1.025, 0.040)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J51" type="MeshInstance3D" parent="ShelfE"]
+position = Vector3(-0.298, 1.060, 0.016)
+mesh = SubResource("jarTall")
+surface_material_override/0 = ExtResource("jarg")
+
+[node name="J52" type="MeshInstance3D" parent="ShelfE"]
+position = Vector3(-0.076, 1.025, 0.031)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J53" type="MeshInstance3D" parent="ShelfE"]
+position = Vector3(0.122, 1.025, 0.019)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J54" type="MeshInstance3D" parent="ShelfE"]
+position = Vector3(0.296, 1.025, 0.046)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J55" type="MeshInstance3D" parent="ShelfE"]
+position = Vector3(0.453, 1.025, 0.046)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J56" type="MeshInstance3D" parent="ShelfE"]
+position = Vector3(0.663, 1.060, 0.040)
+mesh = SubResource("jarTall")
+surface_material_override/0 = ExtResource("jarg")
+
+[node name="J57" type="MeshInstance3D" parent="ShelfE"]
+position = Vector3(-0.700, 1.525, 0.017)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J58" type="MeshInstance3D" parent="ShelfE"]
+position = Vector3(-0.545, 1.560, 0.014)
+mesh = SubResource("jarTall")
+surface_material_override/0 = ExtResource("jarg")
+
+[node name="J59" type="MeshInstance3D" parent="ShelfE"]
+position = Vector3(-0.343, 1.525, 0.043)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J60" type="MeshInstance3D" parent="ShelfE"]
+position = Vector3(-0.174, 1.560, 0.042)
+mesh = SubResource("jarTall")
+surface_material_override/0 = ExtResource("jarg")
+
+[node name="J61" type="MeshInstance3D" parent="ShelfE"]
+position = Vector3(-0.022, 1.525, -0.038)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J62" type="MeshInstance3D" parent="ShelfE"]
+position = Vector3(0.200, 1.525, 0.038)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J63" type="MeshInstance3D" parent="ShelfE"]
+position = Vector3(0.400, 1.525, -0.030)
+mesh = SubResource("jarShort")
+surface_material_override/0 = ExtResource("jara")
+
+[node name="J64" type="MeshInstance3D" parent="ShelfE"]
+position = Vector3(0.610, 1.560, 0.039)
+mesh = SubResource("jarTall")
+surface_material_override/0 = ExtResource("jarg")
+

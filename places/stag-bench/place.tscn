@@ -1,0 +1,168 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/doorway.gd" id="doorway"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/env/forest_mist.tscn" id="environment"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/trim_paint.tres" id="trim"]
+[ext_resource type="Material" path="res://assets/shared/materials/door_wood.tres" id="leafmat"]
+[ext_resource type="Material" path="res://assets/shared/materials/knob.tres" id="knob"]
+[ext_resource type="Script" path="res://core/kit/terrain.gd" id="terrain"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/forest/materials/ground_forest.tres" id="t_material"]
+[ext_resource type="Script" path="res://core/kit/module_lights.gd" id="module_lights"]
+[ext_resource type="Texture2D" path="res://assets/shared/prefabs/forest/textures/forest_tuft_fern.png" id="gt_forest_tuft_fern"]
+[ext_resource type="Texture2D" path="res://assets/shared/prefabs/forest/textures/forest_tuft_herb.png" id="gt_forest_tuft_herb"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/stone_stag.tscn" id="pf_stone_stag"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/water/water_river.tscn" id="water_river"]
+
+[node name="StagBench" type="Node3D"]
+script = ExtResource("place")
+title = "Stag Bench"
+vfog_grid = Vector2i(64, 64)
+shadow_filter = 1
+metadata/nav_cell = 0.25
+metadata/nav_parse = 1
+metadata/scaffold_hash = "00c74ed992c29007"
+
+[node name="ModuleLights" type="Node" parent="."]
+script = ExtResource("module_lights")
+
+[node name="Environment" parent="." instance=ExtResource("environment")]
+
+[node name="Ground" type="Node3D" parent="."]
+script = ExtResource("terrain")
+shape = "map"
+material = ExtResource("t_material")
+height_map = "res://places/stag-bench/terrain/height.r16"
+size = 160
+cell = 2
+chunk = 64
+horizon = 1000
+relief = 0.1
+swell = 0
+far_relief = 0
+water = false
+rocks = 0
+skirt_fine_cell = 6
+grass = 40000
+grass_textures = Array[Texture2D]([ExtResource("gt_forest_tuft_fern"), ExtResource("gt_forest_tuft_fern"), ExtResource("gt_forest_tuft_herb")])
+grass_height = Vector2(0.35, 0.9)
+grass_width = 1.5
+grass_tint = Color(0.55, 0.65, 0.45, 1)
+grass_fade = Vector2(16, 30)
+grass_thin = 0.6
+grass_margin = 0.6
+footstep = "grass"
+pads = Array[AABB]([AABB(-4, 20, -22, 8, 0, 8), AABB(-4, 20, 14, 8, 0, 8)])
+clear = Array[AABB]([AABB(-5, 20, -23, 10, 0, 10), AABB(-5, 20, 13, 10, 0, 10)])
+
+[node name="Joins" type="Node3D" parent="."]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Stag" parent="Props" instance=ExtResource("pf_stone_stag")]
+position = Vector3(0, 20, 0)
+
+[node name="Water" type="Node3D" parent="."]
+
+[node name="stream" parent="Water" instance=ExtResource("water_river")]
+points = PackedVector3Array(-200, 0, 0, -60, 0, 1, 0, 0, 0, 60, 0, -1, 200, 0, 0)
+width = 3
+depth = 0.3
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="Spawn" type="Marker3D" parent="Markers"]
+position = Vector3(0, 19.545, 40)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(0, 21, 0)
+
+[node name="WpSouthLip" type="Marker3D" parent="Markers"]
+position = Vector3(0, 19.9719, 24)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 1
+
+[node name="WpBack" type="Marker3D" parent="Markers"]
+position = Vector3(0, 22.6, 0)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 2
+
+[node name="WpNorthLip" type="Marker3D" parent="Markers"]
+position = Vector3(0, 20, -22)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 3
+
+[node name="WpNorth" type="Marker3D" parent="Markers"]
+position = Vector3(-6, 19.47, -40)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 4
+
+[node name="ShotApproach" type="Marker3D" parent="Markers"]
+position = Vector3(0, 21.5106, 26)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 21.5, -10)
+note = "walking up to it from the south lip: along its back to the head"
+
+[node name="ShotSide" type="Marker3D" parent="Markers"]
+position = Vector3(-38, 21.5759, 17)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(2, 15, -4)
+note = "from the south rim, west: the flank across the ravine"
+
+[node name="ShotFloor" type="Marker3D" parent="Markers"]
+position = Vector3(-30, 9.4076, 1.5)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 15, 0)
+note = "on the ravine floor: up at the belly over the stream"
+
+[node name="ShotBack" type="Marker3D" parent="Markers"]
+position = Vector3(0, 24.3, 4)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(4, 23, -26)
+note = "on its back mid-span, toward the head and antlers"
+
+[node name="ShotHead" type="Marker3D" parent="Markers"]
+position = Vector3(-2, 21.62, -19)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(9, 22, -25)
+note = "stepping off onto the north bank beside its cheek"
+
+[node name="ShotHeadOn" type="Marker3D" parent="Markers"]
+position = Vector3(-4, 21.1808, -50)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(4, 26, -18)
+note = "from the north: the sleeping head and antlers"
+
+[node name="ShotNorthApproach" type="Marker3D" parent="Markers"]
+position = Vector3(-1.5, 21.0376, -38)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(3, 22.5, -14)
+note = "walking up from the north (head end): its face beside the path, the back beyond"
+
+[node name="ShotCheek" type="Marker3D" parent="Markers"]
+position = Vector3(-1, 21.5667, -24)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(8, 22, -28)
+note = "on the north bank beside its cheek"

@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/Lantern_01/Lantern_01.gltf" id="model"]
+[ext_resource type="Material" path="res://assets/shared/props/curio/materials/lantern_glass_clear.tres" id="glassmat"]
+
+
+[node name="LanternUnlit" type="Node3D"]
+metadata/summary = "Poly Haven Lantern_01 (CC0), unlit, plain model. 0.12 x 0.29 x 0.1 m, no collider"
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="Lantern_01_glass" parent="Model"]
+material_override = ExtResource("glassmat")
+
+[editable path="Model"]

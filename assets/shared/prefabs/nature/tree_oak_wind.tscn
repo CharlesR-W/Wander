@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/nature/mesh/tree_oak_wind.obj" id="mesh"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/nature/mesh/tree_oak_wind_far.obj" id="far"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/nature/mesh/tree_oak_wind_shadow.obj" id="shadow"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/nature/materials/tree_oak_wind_bark.tres" id="bark"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/nature/materials/tree_oak_wind_leaf.tres" id="leaf"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/nature/materials/tree_oak_wind_far.tres" id="farmat"]
+
+[sub_resource type="CylinderShape3D" id="trunk"]
+radius = 0.378
+height = 3.0
+
+[node name="tree_oak_wind" type="Node3D"]
+metadata/summary = "Wind-bent sessile oak / hawthorn: short leaning trunk, crown streaming toward +X (leeward). 6.1 x 6.4 m, 7 m tall (generated, gen_trees.py; bark Bark001_1K-JPG_Color, foliage leaf_sprays). Near 1120 tris to 32 m (dithered per-tree crossfade +-4 m), then a 82-tri trimmed crossed impostor; shadows from an opaque 628-tri proxy (bark + crown blobs, shadows-only); trunk collider"
+metadata/radius = 2.25
+metadata/scatter = true
+metadata/tris = 1120
+metadata/tris_far = 82
+metadata/height = 7.0
+
+[node name="Near" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("bark")
+surface_material_override/1 = ExtResource("leaf")
+visibility_range_end = 40.0
+
+[node name="Far" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("far")
+surface_material_override/0 = ExtResource("farmat")
+visibility_range_begin = 24.0
+
+[node name="Shadow" type="MeshInstance3D" parent="."]
+cast_shadow = 3
+mesh = ExtResource("shadow")
+visibility_range_end = 40.0
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("trunk")

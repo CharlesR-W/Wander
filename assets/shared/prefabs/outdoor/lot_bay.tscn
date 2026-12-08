@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/library/textures/Concrete046/Concrete046.tres" id="concrete"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/lot_paint_white.tres" id="paint"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/outdoor/mesh/lot_bay.obj" id="mesh"]
+
+[sub_resource type="BoxShape3D" id="stop"]
+size = Vector3(1.8, 0.115, 0.22)
+
+[node name="LotBay" type="Node3D"]
+metadata/summary = "Parking bay: painted lines 2.7 m apart, 5.4 m long along Z, concrete wheel stop at the +Z (kerb) end; total 2.7 x 5.4 m. Low colliders on the stops"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("concrete")
+surface_material_override/1 = ExtResource("paint")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Stop0" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.0575, 2.15)
+shape = SubResource("stop")

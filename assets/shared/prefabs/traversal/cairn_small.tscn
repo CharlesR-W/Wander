@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/traversal/cairn.gd" id="script"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_stone.tres" id="stone"]
+
+[node name="cairn_small" type="Node3D"]
+script = ExtResource("script")
+height = 0.75
+radius = 0.42
+material = ExtResource("stone")
+seed = 3
+metadata/summary = "Small trail cairn (Cairn): rough stones stacked to 0.75 m on a 0.85 m base, capstone; cylinder collider. Change `seed` for another pile"
+metadata/radius = 0.45
+metadata/scatter = true

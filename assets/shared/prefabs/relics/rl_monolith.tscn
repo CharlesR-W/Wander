@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/relics/relic_obelisk.gd" id="s"]
+
+[node name="rl_monolith" type="Node3D"]
+script = ExtResource("s")
+kind = 1
+height = 7.0
+age = 2
+metadata/summary = "rough standing stone 7 m, slightly twisted slab"
+metadata/pad = Vector2(3, 3)

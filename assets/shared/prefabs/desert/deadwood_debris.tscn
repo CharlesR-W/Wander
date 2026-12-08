@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/mesh/bark_debris_lo.gltf" id="m"]
+
+[node name="deadwood_debris" type="Node3D"]
+metadata/summary = "A scatter of dry bark slabs and sticks on the ground (Poly Haven bark_debris_01). 1.21 x 0.67 m, 0.11 m tall; 5670 tris (decimated scan, auto-LOD); visible to 40 m; no collider; no shadow"
+metadata/radius = 0.54
+metadata/scatter = true
+metadata/tris = 5670
+metadata/height = 0.11
+
+[node name="Model" parent="." instance=ExtResource("m")]
+position = Vector3(0.0036, 0.0568, 0.0461)
+scale = Vector3(1.0, 1.0, 1.0)
+
+[node name="bark_debris_01_a" parent="Model"]
+visibility_range_end = 40
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+cast_shadow = 0
+
+[node name="bark_debris_01_b" parent="Model"]
+visibility_range_end = 40
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+cast_shadow = 0
+
+[node name="bark_debris_01_c" parent="Model"]
+visibility_range_end = 40
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+cast_shadow = 0
+
+[node name="bark_debris_01_d" parent="Model"]
+visibility_range_end = 40
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+cast_shadow = 0
+
+[editable path="Model"]

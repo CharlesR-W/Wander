@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/mesh/quiver_02_lo.gltf" id="m"]
+
+[sub_resource type="CylinderShape3D" id="col"]
+radius = 0.207
+height = 2.00
+
+[node name="tree_quiver_b" type="Node3D"]
+metadata/summary = "Young quiver tree / tree aloe: one stout trunk under a single big rosette (Poly Haven quiver_tree_02, scaled 2.2x). 1.90 x 1.93 m, 3.22 m tall; 8578 tris (decimated scan, auto-LOD); visible to 220 m; trunk collider"
+metadata/radius = 0.87
+metadata/scatter = true
+metadata/tris = 8578
+metadata/height = 3.22
+
+[node name="Model" parent="." instance=ExtResource("m")]
+position = Vector3(0.1094, 0.1018, -0.0163)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="quiver_tree_02" parent="Model"]
+visibility_range_end = 220
+visibility_range_end_margin = 22.0
+visibility_range_fade_mode = 1
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0.0739, 1.0000, -0.0263)
+shape = SubResource("col")
+
+[editable path="Model"]

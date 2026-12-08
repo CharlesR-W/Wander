@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/shared/prefabs/rail/materials/red_paint.tres" id="r0"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/rail/materials/white_paint.tres" id="r1"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/rail/materials/rail_rust.tres" id="r2"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/rail/materials/timber.tres" id="r3"]
+
+[sub_resource type="BoxMesh" id="s0"]
+size = Vector3(2, 0.32, 0.3)
+
+[sub_resource type="BoxMesh" id="s1"]
+size = Vector3(0.18, 0.325, 0.305)
+
+[sub_resource type="BoxMesh" id="s2"]
+size = Vector3(0.18, 0.325, 0.305)
+
+[sub_resource type="BoxMesh" id="s3"]
+size = Vector3(0.18, 0.325, 0.305)
+
+[sub_resource type="BoxMesh" id="s4"]
+size = Vector3(0.1, 0.7, 0.1)
+
+[sub_resource type="BoxMesh" id="s5"]
+size = Vector3(0.09, 0.09, 2)
+
+[sub_resource type="BoxMesh" id="s6"]
+size = Vector3(0.1, 0.7, 0.1)
+
+[sub_resource type="BoxMesh" id="s7"]
+size = Vector3(0.09, 0.09, 2)
+
+[sub_resource type="BoxMesh" id="s8"]
+size = Vector3(1.9, 0.14, 0.3)
+
+[sub_resource type="BoxShape3D" id="s9"]
+size = Vector3(2, 1, 0.4)
+
+[node name="BufferStop" type="Node3D"]
+metadata/summary = "Buffer stop: red-and-white timber beam (2 x 0.32 m at 0.34 m over the rail head) facing +Z on two raked rail struts. Origin on the track centre at rail-head height."
+metadata/scatter = false
+
+[node name="Beam" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.34, 0)
+mesh = SubResource("s0")
+material_override = ExtResource("r0")
+
+[node name="Stripe-0.55" type="MeshInstance3D" parent="."]
+position = Vector3(-0.55, 0.34, 0)
+mesh = SubResource("s1")
+material_override = ExtResource("r1")
+cast_shadow = 0
+
+[node name="Stripe+0.00" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.34, 0)
+mesh = SubResource("s2")
+material_override = ExtResource("r1")
+cast_shadow = 0
+
+[node name="Stripe+0.55" type="MeshInstance3D" parent="."]
+position = Vector3(0.55, 0.34, 0)
+mesh = SubResource("s3")
+material_override = ExtResource("r1")
+cast_shadow = 0
+
+[node name="Upright-1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.53, 0, -0.18)
+mesh = SubResource("s4")
+material_override = ExtResource("r2")
+
+[node name="Strut-1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.53, -0.1, -0.95)
+mesh = SubResource("s5")
+material_override = ExtResource("r2")
+rotation_degrees = Vector3(-14, 0, 0)
+
+[node name="Upright1" type="MeshInstance3D" parent="."]
+position = Vector3(0.53, 0, -0.18)
+mesh = SubResource("s6")
+material_override = ExtResource("r2")
+
+[node name="Strut1" type="MeshInstance3D" parent="."]
+position = Vector3(0.53, -0.1, -0.95)
+mesh = SubResource("s7")
+material_override = ExtResource("r2")
+rotation_degrees = Vector3(-14, 0, 0)
+
+[node name="Sleeper" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.4, -1.9)
+mesh = SubResource("s8")
+material_override = ExtResource("r3")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.1, -0.05)
+shape = SubResource("s9")

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/traversal/trail_gate.gd" id="script"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_timber_dark.tres" id="dark"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_iron.tres" id="iron"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_timber.tres" id="timber"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/sfx/out_creak_b.ogg" id="creak_b"]
+
+[node name="gate_field" type="Node3D"]
+script = ExtResource("script")
+width = 1.6
+timber_material = ExtResource("timber")
+post_material = ExtResource("dark")
+iron_material = ExtResource("iron")
+sound = ExtResource("creak_b")
+metadata/summary = "Wooden five-bar field gate on [E] (TrailGate): 1.6 m gateway along X, posts 1.35 m, leaf hinged on -X swinging to -Z (door.gd: `wander walk` opens it); line it up with a wall or fence along X"
+metadata/radius = 1.1
+metadata/scatter = false

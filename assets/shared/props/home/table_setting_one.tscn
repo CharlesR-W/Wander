@@ -1,0 +1,143 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/arctic_white_plate/arctic_white_plate.gltf" id="arctic_white_plate"]
+[ext_resource type="PackedScene" path="res://assets/library/models/arctic_cutlery/arctic_cutlery.gltf" id="arctic_cutlery"]
+[ext_resource type="PackedScene" path="res://assets/library/models/tea_set_01/tea_set_01.gltf" id="tea_set_01"]
+
+
+[node name="TableSettingOne" type="Node3D"]
+metadata/summary = "Place setting for one on a table top: white plate, fork left, knife and spoon right, cup on saucer at top right; 0.55 x 0.35 m. Origin at the plate centre on the table surface (sitter at +Z). No collider"
+
+[node name="Plate" parent="." instance=ExtResource("arctic_white_plate")]
+position = Vector3(0, 0.009, 0)
+scale = Vector3(1.15, 1.15, 1.15)
+
+[node name="Fork" parent="." instance=ExtResource("arctic_cutlery")]
+position = Vector3(-0.1463, 0.004, -0.0692)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(0.037, 0.037, 0.037)
+
+[node name="Fork2_low_0" parent="Fork/Sketchfab_model/root/GLTF_SceneRootNode"]
+visible = false
+
+[node name="Spoon1_low_1" parent="Fork/Sketchfab_model/root/GLTF_SceneRootNode"]
+visible = false
+
+[node name="Spoon2_low_2" parent="Fork/Sketchfab_model/root/GLTF_SceneRootNode"]
+visible = false
+
+[node name="Knife1_low_5" parent="Fork/Sketchfab_model/root/GLTF_SceneRootNode"]
+visible = false
+
+[node name="Knife2_low_4" parent="Fork/Sketchfab_model/root/GLTF_SceneRootNode"]
+visible = false
+
+[node name="Knife" parent="." instance=ExtResource("arctic_cutlery")]
+position = Vector3(0.0152, 0.004, -0.0659)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(0.037, 0.037, 0.037)
+
+[node name="Fork1_low_3" parent="Knife/Sketchfab_model/root/GLTF_SceneRootNode"]
+visible = false
+
+[node name="Fork2_low_0" parent="Knife/Sketchfab_model/root/GLTF_SceneRootNode"]
+visible = false
+
+[node name="Spoon1_low_1" parent="Knife/Sketchfab_model/root/GLTF_SceneRootNode"]
+visible = false
+
+[node name="Spoon2_low_2" parent="Knife/Sketchfab_model/root/GLTF_SceneRootNode"]
+visible = false
+
+[node name="Knife2_low_4" parent="Knife/Sketchfab_model/root/GLTF_SceneRootNode"]
+visible = false
+
+[node name="Spoon" parent="." instance=ExtResource("arctic_cutlery")]
+position = Vector3(0.1676, 0.004, -0.0681)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(0.037, 0.037, 0.037)
+
+[node name="Fork1_low_3" parent="Spoon/Sketchfab_model/root/GLTF_SceneRootNode"]
+visible = false
+
+[node name="Fork2_low_0" parent="Spoon/Sketchfab_model/root/GLTF_SceneRootNode"]
+visible = false
+
+[node name="Spoon2_low_2" parent="Spoon/Sketchfab_model/root/GLTF_SceneRootNode"]
+visible = false
+
+[node name="Knife1_low_5" parent="Spoon/Sketchfab_model/root/GLTF_SceneRootNode"]
+visible = false
+
+[node name="Knife2_low_4" parent="Spoon/Sketchfab_model/root/GLTF_SceneRootNode"]
+visible = false
+
+[node name="Saucer" parent="." instance=ExtResource("tea_set_01")]
+position = Vector3(0.0466, 0, 0.0187)
+
+[node name="tea_set_01_plate_large_square_01" parent="Saucer"]
+visible = false
+
+[node name="tea_set_01_cup_small_01" parent="Saucer"]
+visible = false
+
+[node name="tea_set_01_saucer_circular_03" parent="Saucer"]
+visible = false
+
+[node name="tea_set_01_plate_large_circular_03" parent="Saucer"]
+visible = false
+
+[node name="tea_set_01_sugar_cup_01" parent="Saucer"]
+visible = false
+
+[node name="tea_set_01_teapot_01" parent="Saucer"]
+visible = false
+
+[node name="tea_set_01_cup_small_02" parent="Saucer"]
+visible = false
+
+[node name="tea_set_01_sugar_cup_01_lid" parent="Saucer"]
+visible = false
+
+[node name="tea_set_01_teapot_01_lid" parent="Saucer"]
+visible = false
+
+[node name="Cup" parent="." instance=ExtResource("tea_set_01")]
+position = Vector3(0.0466, 0.012, -0.2313)
+
+[node name="tea_set_01_plate_large_square_01" parent="Cup"]
+visible = false
+
+[node name="tea_set_01_saucer_circular_03" parent="Cup"]
+visible = false
+
+[node name="tea_set_01_plate_large_circular_03" parent="Cup"]
+visible = false
+
+[node name="tea_set_01_sugar_cup_01" parent="Cup"]
+visible = false
+
+[node name="tea_set_01_teapot_01" parent="Cup"]
+visible = false
+
+[node name="tea_set_01_cup_small_02" parent="Cup"]
+visible = false
+
+[node name="tea_set_01_saucer_circular_04" parent="Cup"]
+visible = false
+
+[node name="tea_set_01_sugar_cup_01_lid" parent="Cup"]
+visible = false
+
+[node name="tea_set_01_teapot_01_lid" parent="Cup"]
+visible = false
+
+[editable path="Fork"]
+
+[editable path="Knife"]
+
+[editable path="Spoon"]
+
+[editable path="Saucer"]
+
+[editable path="Cup"]

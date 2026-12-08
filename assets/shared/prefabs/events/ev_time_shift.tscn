@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/events/sequence.gd" id="s"]
+[ext_resource type="Script" path="res://core/kit/events/seq_step.gd" id="step"]
+[ext_resource type="Environment" path="res://assets/shared/environments/looks/vista_golden_hour.tres" id="look"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/sfx/ev_chime.ogg" id="chime"]
+
+[sub_resource type="Resource" id="chime_step"]
+script = ExtResource("step")
+kind = "sound"
+at = 0.0
+stream = ExtResource("chime")
+volume_db = -4.0
+unit_size = 30.0
+
+[sub_resource type="Resource" id="sky_step"]
+script = ExtResource("step")
+kind = "weather"
+at = 0.5
+duration = 30.0
+state = "vista_golden_hour"
+look = ExtResource("look")
+
+[node name="ev_time_shift" type="Node3D"]
+script = ExtResource("s")
+steps = Array[ExtResource("step")]([SubResource("chime_step"), SubResource("sky_step")])
+metadata/summary = "Time-of-day shift: a soft chime, then the place's Weather turns to another look over 30 s (default vista_golden_hour; edit the weather step's state and look). Pure data: a Sequence with two steps"

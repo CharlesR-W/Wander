@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/rock_moss_set_02/rock_moss_set_02.gltf" id="m"]
+
+[sub_resource type="BoxShape3D" id="col"]
+size = Vector3(1.3, 0.7, 1.2)
+
+[node name="prop_rock_moss_a" type="Node3D"]
+metadata/radius = 1.1
+metadata/scatter = true
+metadata/summary = "Grey lichen boulder, about 1.6 x 1.45 m, 0.7 m high (Poly Haven rock_moss_set_02 rock12); box collider"
+metadata/tris = 7999
+
+[node name="Model" parent="." instance=ExtResource("m")]
+position = Vector3(-0.130, -0.030, 0.960)
+
+[node name="rock_moss_set_02_rock08" parent="Model"]
+visible = false
+
+[node name="rock_moss_set_02_rock09" parent="Model"]
+visible = false
+
+[node name="rock_moss_set_02_rock13" parent="Model"]
+visible = false
+
+[node name="rock_moss_set_02_rock10" parent="Model"]
+visible = false
+
+[node name="rock_moss_set_02_rock11" parent="Model"]
+visible = false
+
+[node name="rock_moss_set_02_rock07" parent="Model"]
+visible = false
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.32, 0)
+shape = SubResource("col")
+
+[editable path="Model"]

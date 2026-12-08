@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/curio/mesh/sextant.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/props/curio/materials/curio_brass.tres" id="m_brass"]
+[ext_resource type="Material" path="res://assets/shared/materials/furniture_walnut.tres" id="m_wood"]
+[ext_resource type="Material" path="res://assets/shared/props/curio/materials/curio_mirror.tres" id="m_glass"]
+[ext_resource type="Material" path="res://assets/shared/props/curio/materials/curio_ink.tres" id="m_ink"]
+[ext_resource type="Material" path="res://assets/shared/props/curio/materials/curio_steel.tres" id="m_steel"]
+
+
+[node name="Sextant" type="Node3D"]
+metadata/summary = "Brass sextant lying on its feet: 60 deg arc frame, index arm, mirrors, telescope, wood grip. 0.26 x 0.3 x 0.08 m, generated, no collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_brass")
+surface_material_override/1 = ExtResource("m_wood")
+surface_material_override/2 = ExtResource("m_glass")
+surface_material_override/3 = ExtResource("m_ink")
+surface_material_override/4 = ExtResource("m_steel")

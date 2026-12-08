@@ -1,0 +1,153 @@
+{
+ "duration_api_ms": 417236,
+ "stop_reason": "end_turn",
+ "session_id": "5da07448-476b-4b3c-9331-1242734aef19",
+ "total_cost_usd": 2.951999199999999,
+ "usage": {
+  "input_tokens": 126,
+  "cache_creation_input_tokens": 126509,
+  "cache_read_input_tokens": 5323638,
+  "output_tokens": 43727,
+  "output_tokens_details": {
+   "thinking_tokens": 22514
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 126509,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1620,
+    "cache_read_input_tokens": 142310,
+    "cache_creation_input_tokens": 2974,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2974
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1451,
+   "outputTokens": 21,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00015560000000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-opus-5-5": {
+   "inputTokens": 126,
+   "outputTokens": 43727,
+   "cacheReadInputTokens": 5323638,
+   "cacheCreationInputTokens": 126509,
+   "webSearchRequests": 0,
+   "costUSD": 2.9518435999999992,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 22514,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 126509,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 67,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**What I built:** \"Under Offer\" is a dusk cottage made of three cross-gabled blocks behind a picket fence. A FOR SALE / UNDER OFFER board stands at the gate, and the path leads to a lit porch. Inside, a hall with two rails of coats and letters on the floor leads to a kitchen with the table laid for one and a note you can read from \"J.\" about the removal van on Thursday. The living room has an old TV switched off, empty shelves and moving boxes, and one armchair turned to the window while low sun falls across the wall. A narrow wooden half-stair climbs to an attic of furniture under dust sheets, with a dressmaker's dummy. To make the sun come through the living-room window I gave each part of the house its own outer skin, and I made my own copies of five rooms to replace the terminal-style TV and the institutional stair finish and to add the props for this idea.\n\n**Render runs used:** 10 of 15: one draft and three full `shots`, four `walk`, two `perf`. One walk failed at the stair because an open moving box narrowed the way to the stair door. I moved the box, and the last two walks were all ok.\n\n**Quality bar** (final shots `_shots/20261207-134512-shots`):\n1. A light source and some darkness in every view, nothing blown out: **pass**. The attic's only light in frame is its window.\n2. No grey, untextured or stretched surfaces: **pass**\n3. Nothing floating or intersecting: **pass**. The kitchen place setting was hanging off the table edge; I moved it onto the cloth and re-shot.\n4. No bare wall filling half a view: **pass, barely**. The living room's west wall and the attic's end wall are plain.\n5. Outdoor edges and windows: **pass**. A ring of trees and haze at the edge; windows show sky and trees.\n6. Every element in the idea is visible: **pass**. Porch and garden in the spawn view, coats in the hall, table for one in the kitchen, TV and chair in the living-room window view, the stair, and the dust sheets in the attic.\n7. `walk` all ok and the spawn view draws you in: **pass**\n\n**Speed:** the hall view looking out of the front door misses the 40 ms target at 41.7 ms; the spawn view is 35.4 ms. Shortening the sun-shadow range didn't help in a noisy re-run, and that was my last run, so I put the setting back. The final shots therefore still match the scene.\n\n**`places/q3-house-opus/GAPS.md`:**\n```\n# GAPS: q3-house-opus\n- home_living's `Tv` is a computer terminal (`crt.tscn`: blue screen + keyboard), not a television; swapped in `tv_old_on_table` in a module copy. The module could ship the old TV.\n- stair_half uses terrazzo/concrete/steel (reads institutional in a house); re-materialed a copy to oak/cream/walnut. A `home_stair` variant (and a stair that climbs a full storey with a home finish) would help: 1.4 m makes the \"attic\" a half-storey wing, not an upper floor.\n- Hall + kitchen + living don't share a flush north wall, so one facade around them leaves the living-room window recessed; used three facade groups (cross gables). Works, but a facade that follows an L/stepped footprint would be cleaner.\n- The stair+attic facade is a long blank box from outside; added fake windows by hand. The scaffold could add fake windows to long blank facade walls.\n- cur_attic N socket sits on its window wall (known): a capped door beside the window; I removed the facade door cut there so no door hangs 1.4 m up outside.\n- DaylightWindow sun patch at a 7\u00b0 dusk sun lands high on the far wall as a crisp rectangle; hard to aim it onto a chosen object (I turned the place's `sun_azimuth` to -25 to bring it across the armchair/TV corner). A \"sun patch target\" option would help.\n- An open moving box in the living room narrowed the stair-door approach to 0.4 m and broke `walk` (no_nav_path at stair/attic); ~3 min to spot. A walk warning naming the narrowing prop would help.\n- `table_setting_one` placed with yaw 180 near the table edge put the cup off the cloth; needed one re-shoot.\n- Hall look-out view (`ShotJoin_hall-S_porch`) median 41.7 ms (target 40); a shorter `sun_shadow_distance` (20) didn't help in a noisy re-run, so I reverted it.\n- Minutes lost: ~8. Downloads: 0. Generated art: 1 (`art/sale_sign.png`).\n```",
+ "ttft_ms": 1119,
+ "type": "result",
+ "duration_ms": 1096003,
+ "uuid": "4d4901cb-ef53-4f77-a0fd-e26871002a47",
+ "ttft_stream_ms": 781,
+ "time_to_request_ms": 227,
+ "first_content_frame_ms": 781,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1451,
+   "outputTokens": 21,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00015560000000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-opus-5-5": {
+   "inputTokens": 126,
+   "outputTokens": 43727,
+   "cacheReadInputTokens": 5323638,
+   "cacheCreationInputTokens": 126509,
+   "webSearchRequests": 0,
+   "costUSD": 2.9518435999999992,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 22514,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 126509,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2026-12-22T01:53:32.688Z",
+ "written_at": "2026-12-07T21:48:53.604Z"
+}

@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/soundscape.gd" id="soundscape"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/wind.tscn" id="wind"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/sound_mast_creak.tscn" id="creak"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/curio/lantern_lit.tscn" id="lantern"]
+[ext_resource type="Shader" path="res://assets/shared/prefabs/landmarks/beacon_halo.gdshader" id="halo_sh"]
+[ext_resource type="Script" path="res://assets/shared/prefabs/landmarks/beacon_halo.gd" id="halo_gd"]
+
+[sub_resource type="ShaderMaterial" id="halo_amber"]
+render_priority = 1
+shader = ExtResource("halo_sh")
+shader_parameter/tint = Color(1, 0.62, 0.22, 1)
+shader_parameter/energy = 12.0
+shader_parameter/near_size = 1.0
+shader_parameter/min_angle = 0.012
+shader_parameter/max_size = 14.0
+shader_parameter/fade_dist = 1500.0
+
+[sub_resource type="QuadMesh" id="quad"]
+size = Vector2(1, 1)
+
+[sub_resource type="StandardMaterial3D" id="hut_wall"]
+albedo_color = Color(0.2, 0.2, 0.22, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="win"]
+albedo_color = Color(0.1, 0.07, 0.03, 1)
+emission_enabled = true
+emission = Color(1, 0.6, 0.25, 1)
+emission_energy_multiplier = 2.0
+
+[node name="Extras" type="Node3D"]
+
+[node name="Wind" parent="." instance=ExtResource("wind")]
+toward_deg = 55.0
+speed = 5.0
+strength = 1.2
+gust_size = 90.0
+
+[node name="Soundscape" type="Node3D" parent="."]
+script = ExtResource("soundscape")
+master_db = -16.0
+
+[node name="MastCreak" parent="." instance=ExtResource("creak")]
+position = Vector3(172, 49, -224)
+
+[node name="StonesLantern" parent="." instance=ExtResource("lantern")]
+position = Vector3(150, 27.65, 95)
+scale = Vector3(2.5, 2.5, 2.5)
+
+[node name="BarnMoonFill" type="OmniLight3D" parent="."]
+position = Vector3(-44, 22.5, 96)
+light_color = Color(0.55, 0.66, 0.95, 1)
+light_energy = 0.9
+omni_range = 48.0
+shadow_enabled = false
+
+[node name="FarmHut" type="Node3D" parent="."]
+position = Vector3(330, 21, -20)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Body" type="CSGBox3D" parent="FarmHut"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+size = Vector3(6, 2.8, 4)
+material = SubResource("hut_wall")
+
+[node name="Roof" type="CSGBox3D" parent="FarmHut"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0, 0)
+size = Vector3(6.6, 0.4, 4.6)
+material = SubResource("hut_wall")
+
+[node name="Window" type="MeshInstance3D" parent="FarmHut"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3.02, 1.5, 0.4)
+mesh = SubResource("quad")
+surface_material_override/0 = SubResource("win")
+
+[node name="Halo" type="MeshInstance3D" parent="FarmHut"]
+position = Vector3(-3.6, 1.5, 0.4)
+cast_shadow = 0
+extra_cull_margin = 16.0
+mesh = SubResource("quad")
+surface_material_override/0 = SubResource("halo_amber")
+script = ExtResource("halo_gd")

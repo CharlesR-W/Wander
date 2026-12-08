@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-urban/models/wall-steps-type-b.glb" id="1_dl422"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xpeti"]
+points = PackedVector3Array(1.75, 1.75, 0.1225, 1.75, 1.75, -0.1225, 1.75, 0, -0.1225, 1.75, 0, 0.1225, 1.5049999, 1.3999999, 0.1225, 1.5049999, 1.75, 0.1225, -1.75, 0, 0.1225, 0.50505, 1.3999999, 0.1225, 0.50505, 1.155, 0.1225, 0.15505, 0.875, 0.1225, 0.15505, 1.155, 0.1225, -0.96495, 0.525, 0.1225, -0.96495, 0.875, 0.1225, -1.48995, 0.525, 0.1225, -1.75, 0.875, 0.1225, -1.48995, 0.875, 0.1225, -1.75, 0, -0.1225, -1.75, 0.875, -0.1225, -1.48995, 0.525, -0.1225, -1.48995, 0.875, -0.1225, -0.96495, 0.525, -0.1225, 0.15505, 0.875, -0.1225, -0.96495, 0.875, -0.1225, 1.5049999, 1.3999999, -0.1225, 1.5049999, 1.75, -0.1225, 0.50505, 1.155, -0.1225, 0.15505, 1.155, -0.1225, 0.50505, 1.3999999, -0.1225)
+
+[node name="wall_steps_type_b" type="Node3D" unique_id=1277339089]
+metadata/kind = "stairs"
+metadata/size_m = Vector3(3.5, 1.75, 0.245)
+metadata/min_m = Vector3(-1.75, 0, -0.1225)
+metadata/source = "res://assets/ps1/kenney-retro-urban/models/wall-steps-type-b.glb"
+metadata/scale = 3.5
+metadata/collision = "convex"
+
+[node name="Model" type="Node3D" parent="." unique_id=657496963 instance=ExtResource("1_dl422")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1002376024]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=2077685875]
+shape = SubResource("ConvexPolygonShape3D_xpeti")

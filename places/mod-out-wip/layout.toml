@@ -1,0 +1,47 @@
+# WIP showroom for the outdoor modules out_yard, out_jetty, out_path_slope, out_lookout.
+# The island centre is the origin; the group sits on its east edge so the jetty runs out to sea.
+title = "Mod: Outdoors WIP"
+environment = "foggy_island"
+route = ["house", "porch", "yard", "jetty", "slope", "lookout"]
+
+[terrain]
+size = 120
+shape = "island"
+island_radius = 35.5
+shore = 6
+coast_noise = 2
+water = true
+water_level = -0.8
+relief = 0.35
+swell = 0.6
+
+[[module]]
+id = "porch"
+scene = "./out_porch_fixed.tscn"   # bounds_max z 0.65 -> 0.6 (GAPS.md)
+at = [30.0, 0.0, -8.6]
+
+[[module]]
+id = "house"
+scene = "source/room_square"
+join = "S porch.N"
+
+[[module]]
+id = "yard"
+scene = "source/out_yard"
+join = "N porch.S"
+
+[[module]]
+id = "jetty"
+scene = "source/out_jetty"
+join = "S yard.E"
+
+[[module]]
+id = "slope"
+scene = "source/out_path_slope"
+join = "S yard.S"
+
+[[module]]
+id = "lookout"
+scene = "source/out_lookout"
+join = "S slope.N"
+

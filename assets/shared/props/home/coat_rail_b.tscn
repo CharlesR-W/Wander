@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/home/mesh/coat_rail_b.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/materials/furniture_oak.tres" id="oak"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/brass_hook.tres" id="brass"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/coat_raincoat.tres" id="raincoat"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/scarf_plaid.tres" id="scarf"]
+
+[sub_resource type="BoxShape3D" id="shape_0p92_1p131_0p192"]
+size = Vector3(0.92, 1.131, 0.192)
+
+[node name="CoatRailB" type="StaticBody3D"]
+metadata/summary = "Oak rail, 4 brass hooks, a belted tan raincoat and a plaid scarf; wall-hung. 0.92x0.19x1.13 m, gen_cloth.py, box collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("oak")
+surface_material_override/1 = ExtResource("brass")
+surface_material_override/2 = ExtResource("raincoat")
+surface_material_override/3 = ExtResource("scarf")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0.0101, 1.2167, -0.0962)
+shape = SubResource("shape_0p92_1p131_0p192")

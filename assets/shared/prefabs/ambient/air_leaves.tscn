@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/ambient/air.gd" id="s"]
+
+[node name="air_leaves" type="Node3D"]
+script = ExtResource("s")
+kind = "leaves"
+metadata/summary = "A few leaves blowing and tumbling through in gusts (30 particles, lit). Follows the camera."

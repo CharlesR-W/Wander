@@ -1,0 +1,232 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/shared/prefabs/rail/materials/white_paint.tres" id="r0"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/rail/materials/black_iron.tres" id="r1"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/rail/materials/red_paint.tres" id="r2"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/rail/materials/lamp_glass.tres" id="r3"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/rail/materials/timber.tres" id="r4"]
+
+[sub_resource type="CylinderMesh" id="s0"]
+top_radius = 0.07
+bottom_radius = 0.1
+height = 5.2
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s1"]
+top_radius = 0.0
+bottom_radius = 0.08
+height = 0.3
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="s2"]
+size = Vector3(1.15, 0.22, 0.03)
+
+[sub_resource type="BoxMesh" id="s3"]
+size = Vector3(0.12, 0.225, 0.032)
+
+[sub_resource type="BoxMesh" id="s4"]
+size = Vector3(0.35, 0.3, 0.03)
+
+[sub_resource type="BoxMesh" id="s5"]
+size = Vector3(0.2, 0.3, 0.2)
+
+[sub_resource type="CylinderMesh" id="s6"]
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.02
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s7"]
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.32
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s8"]
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.32
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s9"]
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.32
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s10"]
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.32
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s11"]
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.32
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s12"]
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.32
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s13"]
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.32
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s14"]
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.32
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="s15"]
+size = Vector3(0.03, 3.8, 0.03)
+
+[sub_resource type="BoxMesh" id="s16"]
+size = Vector3(0.03, 3.8, 0.03)
+
+[sub_resource type="BoxMesh" id="s17"]
+size = Vector3(0.5, 0.3, 0.5)
+
+[sub_resource type="BoxShape3D" id="s18"]
+size = Vector3(0.3, 5.2, 0.3)
+
+[node name="Signal" type="Node3D"]
+metadata/summary = "adv-railway copy of rail/signal.tscn with the arm, band and spectacle under ArmPivot (at the post, 4.6 m) so a Sequence can drop it (tween ArmPivot rotation_degrees:z). Semaphore signal: 5.2 m white post, red arm with a white band at danger toward -X, lamp case, ladder, faces +Z. Origin at the foot."
+metadata/scatter = false
+
+[node name="Post" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.6, 0)
+mesh = SubResource("s0")
+material_override = ExtResource("r0")
+
+[node name="Finial" type="MeshInstance3D" parent="."]
+position = Vector3(0, 5.35, 0)
+mesh = SubResource("s1")
+material_override = ExtResource("r1")
+
+[node name="ArmPivot" type="Node3D" parent="."]
+position = Vector3(0, 4.6, 0.1)
+
+[node name="Arm" type="MeshInstance3D" parent="ArmPivot"]
+position = Vector3(-0.62, 0, 0)
+mesh = SubResource("s2")
+material_override = ExtResource("r2")
+
+[node name="Band" type="MeshInstance3D" parent="ArmPivot"]
+position = Vector3(-0.95, 0, 0)
+mesh = SubResource("s3")
+material_override = ExtResource("r0")
+cast_shadow = 0
+
+[node name="Spectacle" type="MeshInstance3D" parent="ArmPivot"]
+position = Vector3(-0.1, -0.15, 0)
+mesh = SubResource("s4")
+material_override = ExtResource("r1")
+
+[node name="Lamp" type="MeshInstance3D" parent="."]
+position = Vector3(0, 4.45, -0.08)
+mesh = SubResource("s5")
+material_override = ExtResource("r1")
+
+[node name="LampGlass" type="MeshInstance3D" parent="."]
+position = Vector3(0, 4.45, 0.03)
+mesh = SubResource("s6")
+material_override = ExtResource("r3")
+rotation_degrees = Vector3(90, 0, 0)
+cast_shadow = 0
+
+[node name="Rung0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.5, -0.25)
+mesh = SubResource("s7")
+material_override = ExtResource("r1")
+rotation_degrees = Vector3(0, 0, 90)
+cast_shadow = 0
+
+[node name="Rung1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.95, -0.25)
+mesh = SubResource("s8")
+material_override = ExtResource("r1")
+rotation_degrees = Vector3(0, 0, 90)
+cast_shadow = 0
+
+[node name="Rung2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.4, -0.25)
+mesh = SubResource("s9")
+material_override = ExtResource("r1")
+rotation_degrees = Vector3(0, 0, 90)
+cast_shadow = 0
+
+[node name="Rung3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.85, -0.25)
+mesh = SubResource("s10")
+material_override = ExtResource("r1")
+rotation_degrees = Vector3(0, 0, 90)
+cast_shadow = 0
+
+[node name="Rung4" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.3, -0.25)
+mesh = SubResource("s11")
+material_override = ExtResource("r1")
+rotation_degrees = Vector3(0, 0, 90)
+cast_shadow = 0
+
+[node name="Rung5" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.75, -0.25)
+mesh = SubResource("s12")
+material_override = ExtResource("r1")
+rotation_degrees = Vector3(0, 0, 90)
+cast_shadow = 0
+
+[node name="Rung6" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.2, -0.25)
+mesh = SubResource("s13")
+material_override = ExtResource("r1")
+rotation_degrees = Vector3(0, 0, 90)
+cast_shadow = 0
+
+[node name="Rung7" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.65, -0.25)
+mesh = SubResource("s14")
+material_override = ExtResource("r1")
+rotation_degrees = Vector3(0, 0, 90)
+cast_shadow = 0
+
+[node name="Stile-0.16" type="MeshInstance3D" parent="."]
+position = Vector3(-0.16, 2.2, -0.25)
+mesh = SubResource("s15")
+material_override = ExtResource("r1")
+cast_shadow = 0
+
+[node name="Stile+0.16" type="MeshInstance3D" parent="."]
+position = Vector3(0.16, 2.2, -0.25)
+mesh = SubResource("s16")
+material_override = ExtResource("r1")
+cast_shadow = 0
+
+[node name="Base" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.1, 0)
+mesh = SubResource("s17")
+material_override = ExtResource("r4")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 2.6, 0)
+shape = SubResource("s18")

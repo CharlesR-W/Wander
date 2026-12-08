@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/relics/relic_obelisk.gd" id="s"]
+
+[node name="rl_obelisk_toppled" type="Node3D"]
+script = ExtResource("s")
+state = 2
+age = 2
+metadata/summary = "obelisk fallen in two beside its empty pedestal (falls toward -Z, 12 m)"
+metadata/pad = Vector2(5, 14)

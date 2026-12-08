@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/water/water_river.gd" id="s"]
+
+[node name="WaterRiver" type="Node3D"]
+script = ExtResource("s")
+metadata/summary = "River or stream along `points` (local XZ, source first; heights come from the terrain): flowing ribbon, faster and white where steep, banked, soft edges even on an uncarved bed; starts on a WaterLake, ends on a lake or the sea without a seam, or at a WaterFall's lip. Adds sound_stream every 20 m. Set points in a scene (not a [[prop]]). docs/recipes/water.md"

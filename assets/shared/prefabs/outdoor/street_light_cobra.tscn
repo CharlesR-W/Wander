@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/street_galv.tres" id="galv"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/street_housing.tres" id="housing"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/street_lens_sodium.tres" id="lens"]
+[ext_resource type="Material" path="res://assets/library/textures/Concrete046/Concrete046.tres" id="concrete"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/outdoor/mesh/street_light_cobra.obj" id="mesh"]
+
+[sub_resource type="CylinderShape3D" id="pole"]
+radius = 0.17
+height = 3.0
+
+[node name="StreetLightCobra" type="Node3D"]
+metadata/summary = "Cobra-head streetlight: galvanised 7.6 m pole, arm reaching 2.2 m toward -Z, warm sodium SpotLight3D (shadowed, range 18 m); cylinder collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("concrete")
+surface_material_override/1 = ExtResource("galv")
+surface_material_override/2 = ExtResource("housing")
+surface_material_override/3 = ExtResource("lens")
+
+[node name="Light" type="SpotLight3D" parent="."]
+position = Vector3(0, 7.64, -2.25)
+rotation_degrees = Vector3(-90, 0, 0)
+light_color = Color(1, 0.7, 0.42, 1)
+light_energy = 9
+light_volumetric_fog_energy = 1.5
+shadow_enabled = true
+shadow_blur = 1.5
+spot_range = 18
+spot_attenuation = 0.9
+spot_angle = 62
+spot_angle_attenuation = 0.7
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 1.5, 0)
+shape = SubResource("pole")

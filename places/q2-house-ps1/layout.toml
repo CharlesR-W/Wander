@@ -1,0 +1,61 @@
+title = "The Grandmother's House"
+environment = "dusk"
+route = ["yard", "porch", "hall", "living", "kitchen", "stair", "attic"]
+
+[terrain]
+center = [0, 6]
+size = 80
+shape = "field"
+relief = 0.2
+grass = 2500
+rocks = 6
+grass_margin = 1.2
+props = ["veg_fern_clump", "veg_shrub_small", "veg_shrub_tall", "veg_grass_tuft", "veg_weeds", "veg_stump"]
+props_count = 80
+props_near = 6.0
+worn = 0.6
+
+[[treeline]]
+radius = 40
+depth = 14
+arc = 330
+arc_center = 0
+bands = 2
+band_height = 10.0
+scrub_height = 2.0
+count = 160
+height = [9.0, 14.0]
+
+[[module]]
+id = "porch"
+scene = "source/out_porch"
+
+[[module]]
+id = "yard"
+scene = "source/out_yard"
+join = "N porch.S"
+
+[[module]]
+id = "hall"
+scene = "source/home_hall"
+join = "S porch.N"
+
+[[module]]
+id = "living"
+scene = "source/home_living"
+join = "S hall.N"
+
+[[module]]
+id = "kitchen"
+scene = "source/home_kitchen"
+join = "W living.E"
+
+[[module]]
+id = "stair"
+scene = "source/stair_half"
+join = "S hall.W"
+
+[[module]]
+id = "attic"
+scene = "source/cur_attic"
+join = "S stair.N"

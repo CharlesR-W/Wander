@@ -1,0 +1,153 @@
+{
+ "duration_api_ms": 79167,
+ "stop_reason": "end_turn",
+ "session_id": "dd12a554-6ec2-45af-966b-e2784af07f1f",
+ "total_cost_usd": 0.3738952,
+ "usage": {
+  "input_tokens": 40,
+  "cache_creation_input_tokens": 46929,
+  "cache_read_input_tokens": 924678,
+  "output_tokens": 9348,
+  "output_tokens_details": {
+   "thinking_tokens": 2324
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 46929,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 865,
+    "cache_read_input_tokens": 64825,
+    "cache_creation_input_tokens": 803,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 803
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1419,
+   "outputTokens": 19,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001514,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 40,
+   "outputTokens": 9348,
+   "cacheReadInputTokens": 924678,
+   "cacheCreationInputTokens": 46929,
+   "webSearchRequests": 0,
+   "costUSD": 0.37374379999999996,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2324,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 46929,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 23,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I built `q3-motel` (\"Vacancy\"), a rainy-night motel. It has three modules: a front office with its hung VACANCY sign glowing in the window, a covered walkway, and Room 2 with the made bed, the lit bedside lamp and a CRT showing static. I added a wet parking lot with a sedan and a pickup, puddles, a hydrant, conifers all round, a utility pole and a bench and barrel on the walkway. I also added rain and distant car-pass sound. The spawn view looks down the walkway toward the office door.\n\n**Render runs used: 8** (within the 5\u201315 budget): 1 draft `shots`, 3 full `shots`, 3 `walk`, 1 `perf`. `check` was free.\n\n**Quality bar**\n1. Light sources and real darkness in every view: pass. I opened the spawn, lot overview, room TV and walkway frames full-size.\n2. No grey, untextured or stretched surfaces: pass.\n3. Nothing floating, sunk or intersecting: pass. The bench overlaps a module crate slightly, which is cosmetic.\n4. No bare wall or floor filling half a view: pass. The walkway wall was bare at spawn, so I added a bench and barrel.\n5. Edges and windows: pass. Trees and sky glow ring the lot, and the windows show lit or green glow.\n6. Named elements visible: pass. The office sign, TV static, lamp and made bed all show.\n7. `walk` all ok and the spawn view invites a walk: pass. After I moved a barrel that blocked Door2, both waypoints came back ok.\n\nPerf medians were 28.5 ms for `00_spawn` and 29.6 ms for `Shot_room_Bed`, both under the 40 ms target.\n\n**GAPS.md**\n```\n# GAPS q3-motel\n- Wished for: a ready lit pylon sign outside (the office only has a hung VACANCY sign in its window); a rain-on-roof drip sound; a wet-lot ground material with reflections.\n- Modules already contained the idea (office, walkway, room), so there is no custom room; the touches are the lot, cars, puddles, trees, bench, barrel, pole and rain/car-pass sound.\n- The walkway's module crate overlaps my bench slightly (cosmetic).\n- Minutes lost: ~3 (a barrel I put in front of Door2 broke walk; a Label3D room number duplicated the module's own door numbers and was removed).\n- Downloads: 0. Renders: 8 (shots draft 1, shots 3, walk 3, perf 1; check free).\n```",
+ "ttft_ms": 1659,
+ "type": "result",
+ "duration_ms": 354709,
+ "uuid": "67a283fd-65cb-43dd-9fc1-ded6e870a732",
+ "ttft_stream_ms": 1364,
+ "time_to_request_ms": 228,
+ "first_content_frame_ms": 1365,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1419,
+   "outputTokens": 19,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001514,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 40,
+   "outputTokens": 9348,
+   "cacheReadInputTokens": 924678,
+   "cacheCreationInputTokens": 46929,
+   "webSearchRequests": 0,
+   "costUSD": 0.37374379999999996,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2324,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 46929,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2026-12-22T01:53:32.688Z",
+ "written_at": "2026-12-07T21:36:32.208Z"
+}

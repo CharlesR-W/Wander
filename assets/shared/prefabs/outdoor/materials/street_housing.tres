@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" load_steps=1 format=3]
+
+
+[resource]
+resource_name = "street_housing"
+albedo_color = Color(0.34, 0.35, 0.34, 1)
+metallic = 0.3
+roughness = 0.45

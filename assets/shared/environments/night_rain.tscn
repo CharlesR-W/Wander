@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/weather.gd" id="weather"]
+[ext_resource type="Environment" path="res://assets/shared/environments/looks/night_rain.tres" id="look"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/env_rain.ogg" id="bed"]
+
+[node name="Environment" type="Node3D"]
+script = ExtResource("weather")
+state = "night_rain"
+looks = {"night_rain": ExtResource("look")}
+precipitation = true
+indoor_fog = 1.0
+sounds = {"night_rain": ExtResource("bed")}
+volume_db = -6.0
+sun_shadow_distance = 90.0
+metadata/summary = "Night with steady rain: dark low cloud, rain streaks and haze in every lamp pool, wet ground."
+metadata/shadow_policy = "No moon; light only from Fixtures. Rain = Weather streak particles (lamp-lit), volumetric fog on (64x64 grid) for lamp halos."
+metadata/ground_material = "res://assets/shared/environments/ground/grass_wet.tres"
+metadata/ground_footstep = "grass"
+metadata/ground_shape = "field"
+metadata/frame_ms = "19-31 on Intel UHD 630, 1600x900, medium, places/mod-out (2026-12-07)"

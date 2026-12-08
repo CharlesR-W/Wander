@@ -1,0 +1,42 @@
+# Reference only: `wander scaffold spike-modules` wrote place.tscn from this once.
+title = "Spike: Modules"
+look = "dusk"
+
+[ground]
+material = "res://assets/library/textures/gravel_ground_01/gravel_ground_01.tres"
+y = -0.1
+size = 60
+footstep = "gravel"
+
+[sun]
+pitch = 9
+yaw = 140
+color = [1.0, 0.72, 0.5]
+energy = 0.7
+
+[[module]]
+id = "porch"
+scene = "source/porch_pad"
+
+[[module]]
+id = "hall"
+scene = "source/room_square"
+join = "S porch.N"
+
+[[module]]
+id = "corridor"
+scene = "source/corridor"
+join = "S hall.N"
+
+[[module]]
+id = "stair"
+scene = "source/stair_half"
+join = "S corridor.N"
+
+[[module]]
+id = "office"
+scene = "source/room_square"
+join = "W stair.N"
+
+# order of the walk; the first module holds Spawn
+# route = ["porch", "hall", "corridor", "stair", "office"]

@@ -24,6 +24,8 @@ extends Node3D
 ##  - Ground material: with no `material` (or the shared snow.tres) it uses snowfield.tres, a shader
 ##    that lays ripples, streaks and lee/windward tone along `wind` and shows the baked vertex tone
 ##    (hollows darker and cooler, crests brighter; strength `tone`).
+##  - `chunk` (m, 0 = one mesh): split the walkable mesh into square tiles this size, so the tiles
+##    behind the camera are culled (worth it from ~200 m up; Terrain landscapes use 64).
 ## Slopes stay gentle, so everything here is walkable.
 
 @export var size := 160.0:
@@ -79,11 +81,27 @@ extends Node3D
 ## Far skirt cells grow by this factor per step; lower keeps more shape at distance (more triangles).
 @export_range(1.1, 1.5) var skirt_growth := 1.2:
 	set(v): skirt_growth = v; _queue()
+## Out to this distance from the centre (m) the skirt cells grow by only 1.04 per step, so far land
+## that matters (a Terrain map's island or headland) keeps its shape; 0 = off. Terrain shape "map"
+## uses the map's half size when this is 0.
+@export var skirt_fine := 0.0:
+	set(v): skirt_fine = v; _queue()
+## Inside `skirt_fine`, cells of this size (m) instead of growing 1.04x: steep far land (a sea cliff
+## 600 m off) needs several cells across its face, or each grid column shades as a vertical stripe.
+## With `chunk` the cells inside skirt_fine are also split into tiles (2 x chunk) and culled.
+@export var skirt_fine_cell := 0.0:
+	set(v): skirt_fine_cell = v; _queue()
 @export_group("")
 ## Let the walkable mesh cast sun shadows (long low-sun shadows behind swells; costs a shadow pass
 ## of the ground mesh). Also keeps a sun from lighting anything buried under the ground.
 @export var cast_shadows := false:
 	set(v): cast_shadows = v; _queue()
+## Draw the walkable ground in `wander plan` (contours and hill shade, core/harness/plan_terrain.gdshader)
+## instead of hiding it. Off for Snowfields over underground wings; Terrain shape "map" turns it on.
+@export var plan_visible := false
+## Tile size (m) of the walkable mesh; 0 = one mesh (see header).
+@export var chunk := 0.0:
+	set(v): chunk = v; _queue()
 @export var material: Material:
 	set(v): material = v; _queue()
 @export var footstep := "snow":
@@ -98,8 +116,8 @@ var _nh := FastNoiseLite.new()   # hollows
 var _nf := FastNoiseLite.new()   # far relief
 var _wd := Vector2(1, 0)
 var _half := 80.0
-var _skirt_rid := RID()
-var _skirt_mesh: ArrayMesh
+var _skirt_rids: Array[RID] = []          # one instance per skirt mesh (see `_skirt_meshes`)
+var _skirt_meshes: Array[ArrayMesh] = []   # the far skirt, plus its tiles inside `skirt_fine` with `chunk`
 
 
 func _enter_tree() -> void:
@@ -121,10 +139,25 @@ var _plan_hidden := false
 func _process(_dt: float) -> void:
 	var cam := get_viewport().get_camera_3d()
 	var plan := cam != null and cam.projection == Camera3D.PROJECTION_ORTHOGONAL
+	if _show_in_plan():
+		# the plan draws the walkable mesh; the far skirt (and Terrain's sea plane) stay out of it
+		if plan != _plan_hidden:
+			_plan_hidden = plan
+			_set_far_visible(not plan)
+		return
 	if plan and visible:
 		visible = false; _plan_hidden = true
 	elif not plan and _plan_hidden:
 		visible = true; _plan_hidden = false
+
+
+func _show_in_plan() -> bool:
+	return plan_visible
+
+
+func _set_far_visible(on: bool) -> void:
+	for r in _skirt_rids:
+		RenderingServer.instance_set_visible(r, on and is_visible_in_tree())
 
 
 func _setup_noise() -> void:
@@ -156,12 +189,12 @@ func ground_at(world: Vector3) -> float:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PREDELETE or what == NOTIFICATION_EXIT_TREE:
 		_free_skirt()
-	elif what == NOTIFICATION_ENTER_TREE and _skirt_mesh and not _skirt_rid.is_valid():
+	elif what == NOTIFICATION_ENTER_TREE and not _skirt_meshes.is_empty() and _skirt_rids.is_empty():
 		_make_skirt_instance()
-	elif what == NOTIFICATION_TRANSFORM_CHANGED and _skirt_rid.is_valid():
-		RenderingServer.instance_set_transform(_skirt_rid, global_transform)
-	elif what == NOTIFICATION_VISIBILITY_CHANGED and _skirt_rid.is_valid():
-		RenderingServer.instance_set_visible(_skirt_rid, is_visible_in_tree())
+	elif what == NOTIFICATION_TRANSFORM_CHANGED:
+		for r in _skirt_rids: RenderingServer.instance_set_transform(r, global_transform)
+	elif what == NOTIFICATION_VISIBILITY_CHANGED:
+		for r in _skirt_rids: RenderingServer.instance_set_visible(r, is_visible_in_tree())
 
 
 func _queue() -> void:
@@ -280,8 +313,12 @@ func _axis() -> PackedFloat32Array:
 	var s := step
 	var x := half
 	var outer := PackedFloat32Array()
+	var fine := _fine_extent()
 	while x < horizon:
-		s *= skirt_growth
+		if x < fine and skirt_fine_cell > 0.0:
+			s = maxf(s, minf(s * 1.1, skirt_fine_cell))   # grade up to the fine cell, then hold it
+		else:
+			s *= 1.04 if x < fine else skirt_growth
 		x = minf(x + s, horizon)
 		outer.append(x)
 	var out := PackedFloat32Array()
@@ -289,6 +326,10 @@ func _axis() -> PackedFloat32Array:
 	out.append_array(pos)
 	out.append_array(outer)
 	return out
+
+
+func _fine_extent() -> float:
+	return skirt_fine
 
 
 func _rebuild() -> void:
@@ -305,11 +346,7 @@ func _rebuild() -> void:
 	var na := ax.size()
 	var nz := az.size()
 	var half := size * 0.5 + 0.001
-	var inner := []
-	var outer := []
-	for side in [inner, outer]:
-		side.append(PackedVector3Array()); side.append(PackedVector3Array()); side.append(PackedInt32Array())
-		side.append(PackedColorArray())
+	var outer := [PackedVector3Array(), PackedVector3Array(), PackedInt32Array(), PackedColorArray()]
 	# per-vertex data shared by both meshes
 	var verts := PackedVector3Array()
 	var norms := PackedVector3Array()
@@ -331,16 +368,35 @@ func _rebuild() -> void:
 			var hx := (verts[j * na + i1].y - verts[j * na + i0].y) / (ax[i1] - ax[i0])
 			var hz := (verts[j1 * na + i].y - verts[j0 * na + i].y) / (az[j1] - az[j0])
 			norms[j * na + i] = Vector3(-hx, 1.0, -hz).normalized()
-	var remap_in := {}
+	var tiles := {}   # tile key -> [verts, norms, indices, colours, remap]; one tile unless `chunk`
 	var remap_out := {}
+	var far_tiles := {}
+	var fine := _fine_extent()
+	var fine_tiles := chunk > 0.0 and fine > 0.0
 	for j in nz - 1:
 		for i in na - 1:
 			var cx := (ax[i] + ax[i + 1]) * 0.5
 			var cz := (az[j] + az[j + 1]) * 0.5
 			if _in_hole(cx, cz): continue
 			var is_in := absf(cx) < half and absf(cz) < half
-			var side: Array = inner if is_in else outer
-			var remap: Dictionary = remap_in if is_in else remap_out
+			var side: Array
+			var remap: Dictionary
+			if is_in:
+				var key := Vector2i(floori((cx + half) / chunk), floori((cz + half) / chunk)) if chunk > 0.0 else Vector2i.ZERO
+				if not tiles.has(key):
+					tiles[key] = [PackedVector3Array(), PackedVector3Array(), PackedInt32Array(), PackedColorArray(), {}]
+				side = tiles[key]
+				remap = side[4]
+			elif fine_tiles and maxf(absf(cx), absf(cz)) < fine:
+				# far land that matters (inside skirt_fine): its own tiles, so they are culled too
+				var fk := Vector2i(floori(cx / (chunk * 2.0)), floori(cz / (chunk * 2.0)))
+				if not far_tiles.has(fk):
+					far_tiles[fk] = [PackedVector3Array(), PackedVector3Array(), PackedInt32Array(), PackedColorArray(), {}]
+				side = far_tiles[fk]
+				remap = side[4]
+			else:
+				side = outer
+				remap = remap_out
 			var q := [j * na + i, j * na + i + 1, (j + 1) * na + i + 1, (j + 1) * na + i]
 			var idx := []
 			for k in q:
@@ -349,12 +405,16 @@ func _rebuild() -> void:
 					side[0].append(verts[k]); side[1].append(norms[k]); side[3].append(cols[k])
 				idx.append(remap[k])
 			side[2].append_array(PackedInt32Array([idx[0], idx[1], idx[2], idx[0], idx[2], idx[3]]))
-	var mesh_in := _mesh(inner, mat)
-	var mi := MeshInstance3D.new()
-	mi.set_meta("_snowfield", true)
-	mi.mesh = mesh_in
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if cast_shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(mi, false, Node.INTERNAL_MODE_FRONT)
+	var faces := PackedVector3Array()
+	for key in tiles:
+		var mesh_in := _mesh(tiles[key], mat)
+		var mi := MeshInstance3D.new()
+		mi.set_meta("_snowfield", true)
+		mi.mesh = mesh_in
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if cast_shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(mi, false, Node.INTERNAL_MODE_FRONT)
+		if not holes.is_empty() and mesh_in.get_surface_count() > 0:
+			faces.append_array(mesh_in.get_faces())
 
 	var body := StaticBody3D.new()
 	body.set_meta("_snowfield", true)
@@ -362,12 +422,12 @@ func _rebuild() -> void:
 	if not holes.is_empty():
 		# collision: the walkable mesh itself (holes left open)
 		var tri := ConcavePolygonShape3D.new()
-		tri.set_faces(mesh_in.get_faces() if mesh_in.get_surface_count() > 0 else PackedVector3Array())
+		tri.set_faces(faces)
 		var tcs := CollisionShape3D.new()
 		tcs.shape = tri
 		body.add_child(tcs)
 		add_child(body, false, Node.INTERNAL_MODE_FRONT)
-		_skirt_mesh = _mesh(outer, mat)
+		_skirt_meshes = _far_meshes(outer, far_tiles, mat)
 		if is_inside_tree():
 			_make_skirt_instance()
 		return
@@ -388,9 +448,16 @@ func _rebuild() -> void:
 	body.add_child(cs)
 	add_child(body, false, Node.INTERNAL_MODE_FRONT)
 
-	_skirt_mesh = _mesh(outer, mat)
+	_skirt_meshes = _far_meshes(outer, far_tiles, mat)
 	if is_inside_tree():
 		_make_skirt_instance()
+
+
+func _far_meshes(outer: Array, far_tiles: Dictionary, mat: Material) -> Array[ArrayMesh]:
+	var out: Array[ArrayMesh] = [_mesh(outer, mat)]
+	for key in far_tiles:
+		out.append(_mesh(far_tiles[key], mat))
+	return out
 
 
 const SNOW_SHARED := "res://assets/shared/materials/snow.tres"
@@ -432,14 +499,16 @@ func _mesh(side: Array, mat: Material) -> ArrayMesh:
 
 
 func _make_skirt_instance() -> void:
-	if _skirt_mesh == null or _skirt_mesh.get_surface_count() == 0: return
-	_skirt_rid = RenderingServer.instance_create2(_skirt_mesh.get_rid(), get_world_3d().scenario)
-	RenderingServer.instance_set_transform(_skirt_rid, global_transform)
-	RenderingServer.instance_geometry_set_cast_shadows_setting(_skirt_rid, RenderingServer.SHADOW_CASTING_SETTING_OFF)
+	for m in _skirt_meshes:
+		if m == null or m.get_surface_count() == 0: continue
+		var r := RenderingServer.instance_create2(m.get_rid(), get_world_3d().scenario)
+		RenderingServer.instance_set_transform(r, global_transform)
+		RenderingServer.instance_geometry_set_cast_shadows_setting(r, RenderingServer.SHADOW_CASTING_SETTING_OFF)
+		_skirt_rids.append(r)
 	set_notify_transform(true)
 
 
 func _free_skirt() -> void:
-	if _skirt_rid.is_valid():
-		RenderingServer.free_rid(_skirt_rid)
-		_skirt_rid = RID()
+	for r in _skirt_rids:
+		RenderingServer.free_rid(r)
+	_skirt_rids.clear()

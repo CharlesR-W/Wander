@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/rock/rock_tunnel.gd" id="s"]
+
+[node name="cave_chamber" type="Node3D"]
+script = ExtResource("s")
+points = PackedVector3Array(0, 0, 0, 0, 0, -5, 0, 0, -13, 0, 0, -21, 0, 0, -26)
+sizes = PackedVector2Array(1, 1, 1.4, 1.25, 3.1, 2.3, 1.4, 1.25, 1, 1)
+skylights = PackedVector3Array(0.8, -13, 2.0)
+mouth_start = false
+mouth_end = false
+lid_width = 22.0
+metadata/summary = "Cave chamber ~11 x 7.5 m with a skylight chimney up through the lid, 26 m along -Z, open both ends (joins at the origin and (0, 0, -26))"

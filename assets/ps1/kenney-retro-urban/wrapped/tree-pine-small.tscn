@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-urban/models/tree-pine-small.glb" id="1_ytkbp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_otqda"]
+size = Vector3(0.3675, 0.7, 0.3675)
+
+[node name="tree_pine_small" type="Node3D" unique_id=906236392]
+metadata/kind = "tree"
+metadata/size_m = Vector3(2.45, 1.4, 2.45)
+metadata/min_m = Vector3(-1.225, 0, -1.225)
+metadata/source = "res://assets/ps1/kenney-retro-urban/models/tree-pine-small.glb"
+metadata/scale = 3.5
+metadata/collision = "trunk"
+
+[node name="Model" type="Node3D" parent="." unique_id=63423554 instance=ExtResource("1_ytkbp")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1781613201]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1258492764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("BoxShape3D_otqda")

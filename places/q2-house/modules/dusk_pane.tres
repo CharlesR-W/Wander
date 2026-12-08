@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3]
+
+[sub_resource type="Gradient" id="g"]
+offsets = PackedFloat32Array(0, 0.45, 0.8, 1)
+colors = PackedColorArray(0.38, 0.4, 0.62, 1, 0.9, 0.55, 0.5, 1, 1, 0.62, 0.3, 1, 0.55, 0.3, 0.18, 1)
+
+[sub_resource type="GradientTexture2D" id="gt"]
+gradient = SubResource("g")
+fill_from = Vector2(0, 0)
+fill_to = Vector2(0, 1)
+
+[resource]
+shading_mode = 0
+albedo_texture = SubResource("gt")

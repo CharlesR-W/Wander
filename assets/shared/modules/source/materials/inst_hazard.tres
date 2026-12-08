@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/shared/modules/source/materials/inst_hazard_stripe.png" id="albedo"]
+
+[resource]
+albedo_texture = ExtResource("albedo")
+roughness = 0.7
+uv1_scale = Vector3(6, 1, 1)
+texture_repeat = true

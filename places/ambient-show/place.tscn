@@ -1,0 +1,223 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="PackedScene" path="res://assets/shared/environments/vista_clear_day.tscn" id="environment"]
+[ext_resource type="Environment" path="res://assets/shared/environments/looks/vista_clear_day.tres" id="lk_vista_clear_day"]
+[ext_resource type="Environment" path="res://assets/shared/environments/looks/vista_golden_hour.tres" id="lk_vista_golden_hour"]
+[ext_resource type="Script" path="res://core/kit/terrain.gd" id="terrain"]
+[ext_resource type="Material" path="res://assets/shared/environments/ground/grass_shore.tres" id="t_material"]
+[ext_resource type="Script" path="res://core/kit/farland.gd" id="farland"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/wind.tscn" id="a_wind"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/cloud_shadows.tscn" id="a_clouds"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/birds_flock.tscn" id="a_flock"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/birds_gulls.tscn" id="a_gulls"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/bird_raptor.tscn" id="a_raptor"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/air_motes.tscn" id="a_motes"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/air_fluff.tscn" id="a_fluff"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/air_leaves.tscn" id="a_leaves"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/mist_hollow.tscn" id="a_mist"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/sea_spray.tscn" id="a_spray"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/shoreline.tscn" id="a_shore"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/time_drift.tscn" id="a_drift"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/wind_sway.tscn" id="a_sway"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/veg_shrub_tall.tscn" id="p_shrub_tall"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/veg_shrub_wide.tscn" id="p_shrub_wide"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/veg_fern_clump.tscn" id="p_fern"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/veg_weeds.tscn" id="p_weeds"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/prop_rock_moss_a.tscn" id="p_rock_a"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/prop_rock_moss_c.tscn" id="p_rock_c"]
+
+[node name="AmbientShow" type="Node3D"]
+script = ExtResource("place")
+title = "Ambient life"
+blurb = "Showroom for the ambient-life kit (docs/recipes/ambient-life.md): wind in grass and shrubs, cloud shadows, birds, motes, fluff, leaves, mist, spray, surf, slow time of day."
+
+[node name="Environment" parent="." instance=ExtResource("environment")]
+looks = {"vista_clear_day": ExtResource("lk_vista_clear_day"), "vista_golden_hour": ExtResource("lk_vista_golden_hour")}
+
+[node name="Ground" type="Node3D" parent="."]
+script = ExtResource("terrain")
+size = 240
+cell = 2.0
+shape = "island"
+island_radius = 95
+shore = 25
+coast_noise = 12
+sea_depth = 6
+water = true
+water_level = -0.8
+relief = 0.4
+swell = 2.5
+material = ExtResource("t_material")
+footstep = "grass"
+grass = 14000
+rocks = 30
+
+[node name="Ranges" type="Node3D" parent="."]
+script = ExtResource("farland")
+radius = 900.0
+far_radius = 3200.0
+layers = 3
+height = Vector2(90, 560)
+arc = 210.0
+arc_center = 0.0
+coverage = Vector2(0.6, 1)
+ridged = 0.7
+snow_line = 300.0
+
+[node name="Plants" type="Node3D" parent="."]
+
+[node name="ShrubTall" parent="Plants" instance=ExtResource("p_shrub_tall")]
+position = Vector3(-22, 0.85, 9)
+
+[node name="Sway" parent="Plants/ShrubTall" instance=ExtResource("a_sway")]
+sway = 0.14
+sway_height = 1.6
+
+[node name="ShrubWide" parent="Plants" instance=ExtResource("p_shrub_wide")]
+position = Vector3(-17.5, 0.8, 8)
+rotation_degrees = Vector3(0, 70, 0)
+
+[node name="Sway" parent="Plants/ShrubWide" instance=ExtResource("a_sway")]
+sway = 0.12
+sway_height = 1.3
+
+[node name="Fern" parent="Plants" instance=ExtResource("p_fern")]
+position = Vector3(-19.5, 0.85, 11.5)
+
+[node name="Sway" parent="Plants/Fern" instance=ExtResource("a_sway")]
+sway = 0.07
+sway_height = 0.7
+
+[node name="Weeds" parent="Plants" instance=ExtResource("p_weeds")]
+position = Vector3(-23.5, 0.9, 12.5)
+
+[node name="Sway" parent="Plants/Weeds" instance=ExtResource("a_sway")]
+sway = 0.16
+sway_height = 0.8
+
+[node name="Weeds2" parent="Plants" instance=ExtResource("p_weeds")]
+position = Vector3(-16, 0.85, 12)
+rotation_degrees = Vector3(0, 140, 0)
+
+[node name="Sway" parent="Plants/Weeds2" instance=ExtResource("a_sway")]
+sway = 0.16
+sway_height = 0.8
+
+[node name="RockA" parent="Plants" instance=ExtResource("p_rock_a")]
+position = Vector3(26.5, -1.0, 102.5)
+scale = Vector3(1.6, 1.6, 1.6)
+
+[node name="RockC" parent="Plants" instance=ExtResource("p_rock_c")]
+position = Vector3(25.6, -1.0, 105.6)
+scale = Vector3(1.4, 1.4, 1.4)
+rotation_degrees = Vector3(0, 60, 0)
+
+[node name="Ambient" type="Node3D" parent="."]
+
+[node name="Wind" parent="Ambient" instance=ExtResource("a_wind")]
+toward_deg = 60.0
+speed = 4.5
+
+[node name="Clouds" parent="Ambient" instance=ExtResource("a_clouds")]
+
+[node name="Birds" type="Node3D" parent="Ambient"]
+
+[node name="Flock" parent="Ambient/Birds" instance=ExtResource("a_flock")]
+position = Vector3(-20, 32, -45)
+radius = 50.0
+
+[node name="Gulls" parent="Ambient/Birds" instance=ExtResource("a_gulls")]
+position = Vector3(10, 16, 112)
+
+[node name="Raptor" parent="Ambient/Birds" instance=ExtResource("a_raptor")]
+position = Vector3(30, 80, -20)
+
+[node name="Air" type="Node3D" parent="Ambient"]
+
+[node name="Motes" parent="Ambient/Air" instance=ExtResource("a_motes")]
+
+[node name="Fluff" parent="Ambient/Air" instance=ExtResource("a_fluff")]
+
+[node name="Leaves" parent="Ambient/Air" instance=ExtResource("a_leaves")]
+
+[node name="Mist" parent="Ambient/Air" instance=ExtResource("a_mist")]
+position = Vector3(58, -0.8, -22)
+extent = Vector3(22, 0.6, 16)
+
+[node name="Spray" parent="Ambient/Air" instance=ExtResource("a_spray")]
+position = Vector3(27, -0.8, 104)
+rotation_degrees = Vector3(0, 80, 0)
+extent = Vector3(3, 0.2, 1)
+
+[node name="Water" type="Node3D" parent="Ambient"]
+
+[node name="Shoreline" parent="Ambient/Water" instance=ExtResource("a_shore")]
+
+[node name="Drift" parent="Ambient" instance=ExtResource("a_drift")]
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="Spawn" type="Marker3D" parent="Markers"]
+position = Vector3(0, 0.8, 30)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(0, 0.8, 0)
+
+[node name="Field" type="Marker3D" parent="Markers"]
+position = Vector3(-50, 2.5, 35)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(30, -1, -60)
+note = "Grass in the wind (gusts rolling across) and cloud shadows on the island and the range"
+
+[node name="Shrubs" type="Marker3D" parent="Markers"]
+position = Vector3(-20, 2.4, 17.5)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-20, 1.0, 9)
+note = "Shrubs, fern and weeds with WindSway; leaves and fluff passing"
+
+[node name="Sky" type="Marker3D" parent="Markers"]
+position = Vector3(0, 2.4, 0)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-30, 40, -70)
+note = "The rook flock wheeling over the island; the raptor higher up"
+
+[node name="Coast" type="Marker3D" parent="Markers"]
+position = Vector3(0, 3.5, 90)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(20, -0.8, 106)
+note = "Surf on the south beach, spray at the rocks, gulls"
+
+[node name="Surf" type="Marker3D" parent="Markers"]
+position = Vector3(40, 3, 116)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(27, 1, 104)
+note = "From the sea: breakers rolling in to the south-east point, spray on the rocks"
+
+[node name="Mist" type="Marker3D" parent="Markers"]
+position = Vector3(22, 2.2, -2)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(60, -0.5, -26)
+note = "Low mist over the eastern marsh pond"
+
+[node name="Vista" type="Marker3D" parent="Markers"]
+position = Vector3(0, 2.4, 40)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 8, -300)
+note = "Overview north: grass, island, range; everything on (perf view)"

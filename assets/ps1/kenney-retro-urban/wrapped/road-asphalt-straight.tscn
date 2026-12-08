@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-urban/models/road-asphalt-straight.glb" id="1_mewsp"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_yq1ok"]
+data = PackedVector3Array(-1.75, 0, 3.5, -1.75, 0, 1.75, -1.75, 0.17499998, 1.75, -1.75, 0.17499998, 1.75, -1.75, 0.17499998, 3.5, -1.75, 0, 3.5, -1.75, 0.17499998, 1.75, 1.75, 0.17499998, 1.75, 1.75, 0.17499998, 3.5, 1.75, 0.17499998, 3.5, -1.75, 0.17499998, 3.5, -1.75, 0.17499998, 1.75, 1.75, 0.17499998, 3.5, 1.75, 0.17499998, 1.75, 1.75, 0, 1.75, 1.75, 0, 1.75, 1.75, 0, 3.5, 1.75, 0.17499998, 3.5, -1.75, 0.17499998, 1.75, -1.75, 0, 1.75, 1.75, 0, 1.75, 1.75, 0, 1.75, 1.75, 0.17499998, 1.75, -1.75, 0.17499998, 1.75, 1.75, 0.17499998, 3.5, 1.75, 0, 3.5, -1.75, 0, 3.5, -1.75, 0, 3.5, -1.75, 0.17499998, 3.5, 1.75, 0.17499998, 3.5, -1.75, 0.17499998, -3.5, -1.75, 0, -3.5, 1.75, 0, -3.5, 1.75, 0, -3.5, 1.75, 0.17499998, -3.5, -1.75, 0.17499998, -3.5, 1.75, 0.17499998, -1.75, 1.75, 0.17499998, -3.5, 1.75, 0, -3.5, 1.75, 0, -3.5, 1.75, 0, -1.75, 1.75, 0.17499998, -1.75, 1.75, 0.17499998, -1.75, 1.75, 0, -1.75, -1.75, 0, -1.75, -1.75, 0, -1.75, -1.75, 0.17499998, -1.75, 1.75, 0.17499998, -1.75, 1.75, 0.17499998, -3.5, 1.75, 0.17499998, -1.75, -1.75, 0.17499998, -1.75, -1.75, 0.17499998, -1.75, -1.75, 0.17499998, -3.5, 1.75, 0.17499998, -3.5, -1.75, 0, -1.75, -1.75, 0, -3.5, -1.75, 0.17499998, -3.5, -1.75, 0.17499998, -3.5, -1.75, 0.17499998, -1.75, -1.75, 0, -1.75, 1.75, 0, -1.75, 1.75, 0, 1.75, -1.75, 0, 1.75, -1.75, 0, 1.75, -1.75, 0, -1.75, 1.75, 0, -1.75)
+backface_collision = true
+
+[node name="road_asphalt_straight" type="Node3D" unique_id=90269775]
+metadata/kind = "floor"
+metadata/size_m = Vector3(3.5, 0.175, 7)
+metadata/min_m = Vector3(-1.75, 0, -3.5)
+metadata/source = "res://assets/ps1/kenney-retro-urban/models/road-asphalt-straight.glb"
+metadata/scale = 3.5
+metadata/collision = "trimesh"
+
+[node name="Model" type="Node3D" parent="." unique_id=1093247016 instance=ExtResource("1_mewsp")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=351037730]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=752600092]
+shape = SubResource("ConcavePolygonShape3D_yq1ok")

@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/volcanic/basalt_wall.tscn" id="wall"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/volcanic/basalt_causeway.tscn" id="causeway"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/volcanic/basalt_stack.tscn" id="stack"]
+
+; Basalt in volcanic-show (layout.toml [[prop]] "basalt"): the organ-pipe wall along the breach's steep east
+; side, a causeway stepping down into the crater lake, and the island built of columns with a tower stack.
+[node name="Basalt" type="Node3D"]
+
+[node name="OrganWall" parent="." instance=ExtResource("wall")]
+points = PackedVector3Array(59.9, 0, -48.3, 63.6, 0, -38, 67.4, 0, -27.7, 71.2, 0, -17.3, 74.9, 0, -7, 78.7, 0, 3.3, 82.5, 0, 13.7)
+flip = true
+radius = 0.65
+rows = 4
+height = Vector2(9, 18)
+height_scale = 9.0
+row_rise = 2.0
+hang = 0.08
+rubble = 90
+rubble_spread = 5.0
+seed = 3
+
+[node name="Causeway" parent="." instance=ExtResource("causeway")]
+position = Vector3(31, 24.2, -113)
+extent = Vector2(9, 7)
+radius = 0.5
+top = 0.5
+dome = 1.0
+tilt = Vector2(0.05, 0.08)
+top_noise = 0.4
+step = 0.15
+ramp_max = 0.5
+edge_ramp = true
+rubble = 10
+seed = 5
+
+[node name="Island" parent="." instance=ExtResource("causeway")]
+position = Vector3(-10, 23.2, -165)
+extent = Vector2(14, 11)
+radius = 0.6
+top = 3.0
+dome = 5.0
+top_noise = 1.0
+top_scale = 5.0
+step = 0.3
+ramp_max = 0.5
+edge_ramp = false
+ragged = 0.5
+rubble = 25
+seed = 7
+
+[node name="Tower" parent="." instance=ExtResource("stack")]
+position = Vector3(-10, 30.5, -165)
+on_ground = false
+extent = Vector2(3.4, 3.4)
+radius = 0.6
+height = Vector2(3, 30)
+stack_shape = 1.3
+top_jitter = 2.0
+sink = 3.0
+rubble = 0
+seed = 9

@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/home/mesh/tablecloth_dining.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/gingham_red.tres" id="gingham"]
+
+
+[node name="TableclothDining" type="StaticBody3D"]
+metadata/summary = "Gingham tablecloth draped over the dining table, 0.25 m skirt with soft folds and fuller corners; origin = table origin. 1.73x1.05x0.30 m (w x d x h), gen_homefit.py, box collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("gingham")

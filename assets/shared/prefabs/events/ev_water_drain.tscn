@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/events/water_drain.gd" id="s"]
+
+[node name="ev_water_drain" type="Node3D"]
+script = ExtResource("s")
+metadata/summary = "Water drain: a WaterLake's level drops (drop m over duration s) to uncover a causeway; wade walls off where it is then shallow; lake = NodePath"

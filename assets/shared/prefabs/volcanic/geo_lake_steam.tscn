@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/volcanic/geo_steam.gd" id="s"]
+
+[node name="LakeSteam" type="Node3D"]
+script = ExtResource("s")
+kind = "surface"
+radius = 14.0
+height = 3.5
+amount = 12
+density = 0.7
+snap_to_ground = false
+stain = "none"
+hiss = false
+metadata/summary = "Sparse low steam lifting off warm water (a crater lake's shallows, a hot stream) over radius 14 m and drifting downwind; 12 puffs. Node at the water surface (pos y = the level). docs/recipes/volcanic.md"

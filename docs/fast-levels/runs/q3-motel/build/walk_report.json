@@ -1,0 +1,387 @@
+{
+  "errors": [],
+  "gpu": "Quadro P620",
+  "navmesh_bake_area": [
+    [
+      -29.02,
+      -2.0,
+      -27.8
+    ],
+    [
+      25.18,
+      22.0,
+      25.2
+    ]
+  ],
+  "navmesh_polygons": 1012,
+  "navmesh_tiles": 1,
+  "plan": {
+    "bounds": [
+      [
+        -69.82,
+        -2.0,
+        -70.0
+      ],
+      [
+        69.82,
+        22.0,
+        30.0
+      ]
+    ],
+    "center": [
+      0.0,
+      -20.0
+    ],
+    "cut_y": 2.3,
+    "markers": [
+      {
+        "kind": "spawn",
+        "name": "Spawn",
+        "pos": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "yaw_deg": 71.7605970429844
+      },
+      {
+        "fov": 60.0,
+        "kind": "shot",
+        "name": "Shot_walk_Length",
+        "pos": [
+          -5.4,
+          1.62,
+          0.5
+        ],
+        "yaw_deg": -81.2025890799075
+      },
+      {
+        "fov": 60.0,
+        "kind": "shot",
+        "name": "Shot_walk_Ice",
+        "pos": [
+          0.2,
+          1.62,
+          0.6
+        ],
+        "yaw_deg": -55.7131188144582
+      },
+      {
+        "fov": 60.0,
+        "kind": "shot",
+        "name": "Shot_office_Counter",
+        "pos": [
+          -3.4,
+          1.62,
+          -1.6
+        ],
+        "yaw_deg": 38.4180518925159
+      },
+      {
+        "fov": 60.0,
+        "kind": "shot",
+        "name": "Shot_office_Window",
+        "pos": [
+          -5.8,
+          1.62,
+          -2.1
+        ],
+        "yaw_deg": -48.1221319482707
+      },
+      {
+        "fov": 60.0,
+        "kind": "shot",
+        "name": "Shot_room_Bed",
+        "pos": [
+          0.7,
+          1.62,
+          -1.7
+        ],
+        "yaw_deg": 33.2748852965504
+      },
+      {
+        "fov": 60.0,
+        "kind": "shot",
+        "name": "Shot_room_TV",
+        "pos": [
+          -1.2,
+          1.62,
+          -2.0
+        ],
+        "yaw_deg": -49.3987045494298
+      },
+      {
+        "fov": 60.0,
+        "kind": "shot",
+        "name": "ShotJoin_walk-Door1_office",
+        "pos": [
+          -4.05,
+          1.62,
+          0.84
+        ],
+        "yaw_deg": 7.70339641200032
+      },
+      {
+        "fov": 60.0,
+        "kind": "shot",
+        "name": "ShotJoin_walk-Door2_room",
+        "pos": [
+          0.35,
+          1.62,
+          0.84
+        ],
+        "yaw_deg": 7.70339811954762
+      },
+      {
+        "fov": 60.0,
+        "kind": "shot",
+        "name": "Shot_lot_Overview",
+        "pos": [
+          -3.0,
+          1.62,
+          12.0
+        ],
+        "yaw_deg": -12.9946167497359
+      },
+      {
+        "fov": 60.0,
+        "kind": "waypoint",
+        "name": "Waypoint_office",
+        "pos": [
+          -4.0,
+          0.0,
+          -2.5
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "fov": 60.0,
+        "kind": "waypoint",
+        "name": "Waypoint_room",
+        "pos": [
+          0.2,
+          0.0,
+          -2.7
+        ],
+        "yaw_deg": 0.0
+      }
+    ],
+    "path": "/home/crw/Programming/Wander/places/q3-motel/_shots/20261207-133513-walk/plan.png",
+    "px": [
+      960,
+      540
+    ],
+    "size_m": 110.0
+  },
+  "quality": "medium",
+  "renderer": "forward_plus",
+  "title": "Vacancy",
+  "walk": {
+    "frames": [
+      {
+        "leg": "Waypoint_office",
+        "path": "/home/crw/Programming/Wander/places/q3-motel/_shots/20261207-133513-walk/walk_000.png",
+        "pos": [
+          -2.15,
+          0.0,
+          0.01
+        ]
+      },
+      {
+        "leg": "Waypoint_office",
+        "path": "/home/crw/Programming/Wander/places/q3-motel/_shots/20261207-133513-walk/walk_001.png",
+        "pos": [
+          -3.93,
+          0.0,
+          -0.62
+        ]
+      },
+      {
+        "leg": "Waypoint_room",
+        "path": "/home/crw/Programming/Wander/places/q3-motel/_shots/20261207-133513-walk/walk_002.png",
+        "pos": [
+          -4.08,
+          0.0,
+          -2.0
+        ]
+      },
+      {
+        "leg": "Waypoint_room",
+        "path": "/home/crw/Programming/Wander/places/q3-motel/_shots/20261207-133513-walk/walk_003.png",
+        "pos": [
+          -3.46,
+          0.0,
+          -0.32
+        ]
+      },
+      {
+        "leg": "Waypoint_room",
+        "path": "/home/crw/Programming/Wander/places/q3-motel/_shots/20261207-133513-walk/walk_004.png",
+        "pos": [
+          -1.47,
+          0.0,
+          -0.08
+        ]
+      },
+      {
+        "leg": "Waypoint_room",
+        "path": "/home/crw/Programming/Wander/places/q3-motel/_shots/20261207-133513-walk/walk_005.png",
+        "pos": [
+          -0.02,
+          0.01,
+          -1.33
+        ]
+      }
+    ],
+    "legs": [
+      {
+        "events": [],
+        "nav_path_len": 6.11700587812811,
+        "seconds_at_walk_speed": 2.41142275704381,
+        "status": "ok",
+        "to": "Waypoint_office",
+        "walked_m": 5.78741461690515
+      },
+      {
+        "events": [],
+        "nav_path_len": 7.85301732085645,
+        "seconds_at_walk_speed": 3.13437266750649,
+        "status": "ok",
+        "to": "Waypoint_room",
+        "walked_m": 7.52249440201558
+      }
+    ],
+    "route": [
+      [
+        0.0,
+        0.0,
+        0.3
+      ],
+      [
+        -0.5,
+        0.0,
+        0.23
+      ],
+      [
+        -1.01,
+        0.0,
+        0.16
+      ],
+      [
+        -1.52,
+        0.0,
+        0.09
+      ],
+      [
+        -2.15,
+        0.0,
+        0.01
+      ],
+      [
+        -2.67,
+        0.0,
+        -0.07
+      ],
+      [
+        -3.16,
+        0.0,
+        -0.21
+      ],
+      [
+        -3.64,
+        0.0,
+        -0.42
+      ],
+      [
+        -4.07,
+        0.0,
+        -0.71
+      ],
+      [
+        -4.23,
+        0.01,
+        -1.21
+      ],
+      [
+        -4.15,
+        0.0,
+        -1.71
+      ],
+      [
+        -4.04,
+        0.0,
+        -2.28
+      ],
+      [
+        -4.12,
+        0.0,
+        -1.78
+      ],
+      [
+        -4.22,
+        0.01,
+        -1.28
+      ],
+      [
+        -4.15,
+        0.0,
+        -0.78
+      ],
+      [
+        -3.75,
+        0.0,
+        -0.46
+      ],
+      [
+        -3.28,
+        0.0,
+        -0.24
+      ],
+      [
+        -2.78,
+        0.0,
+        -0.14
+      ],
+      [
+        -2.26,
+        0.0,
+        -0.11
+      ],
+      [
+        -1.74,
+        0.0,
+        -0.04
+      ],
+      [
+        -1.25,
+        0.0,
+        -0.16
+      ],
+      [
+        -0.78,
+        0.0,
+        -0.37
+      ],
+      [
+        -0.33,
+        0.0,
+        -0.63
+      ],
+      [
+        -0.07,
+        0.01,
+        -1.1
+      ],
+      [
+        0.03,
+        0.0,
+        -1.6
+      ],
+      [
+        0.11,
+        0.0,
+        -2.12
+      ]
+    ]
+  }
+}

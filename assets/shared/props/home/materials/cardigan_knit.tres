@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" load_steps=5 format=3]
+
+; Oatmeal knitted cardigan (Poly Haven jogging_melange, a melange knit, CC0). UV-mapped, double sided.
+[ext_resource type="Texture2D" path="res://assets/library/textures/jogging_melange/jogging_melange_diff_2k.jpg" id="albedo"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/jogging_melange/jogging_melange_nor_gl_2k.jpg" id="normal"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/jogging_melange/jogging_melange_rough_2k.jpg" id="roughness"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/jogging_melange/jogging_melange_ao_2k.jpg" id="ao"]
+
+[resource]
+texture_filter = 5
+cull_mode = 2
+uv1_scale = Vector3(3.0, 3.0, 1)
+albedo_color = Color(1.1, 1.0, 0.82, 1)
+albedo_texture = ExtResource("albedo")
+roughness_texture = ExtResource("roughness")
+roughness_texture_channel = 0
+normal_enabled = true
+normal_scale = 1.0
+normal_texture = ExtResource("normal")
+ao_enabled = true
+ao_texture = ExtResource("ao")
+ao_texture_channel = 0

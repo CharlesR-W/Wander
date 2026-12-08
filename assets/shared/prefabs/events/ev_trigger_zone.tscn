@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/events/trigger_zone.gd" id="s"]
+
+[node name="ev_trigger_zone" type="Area3D"]
+script = ExtResource("s")
+size = Vector3(4, 3, 4)
+metadata/summary = "Trigger zone: walk in and it calls trigger() on its targets (once by default); box of size, base at the origin"

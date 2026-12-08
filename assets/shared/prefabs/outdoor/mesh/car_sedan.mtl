@@ -1,0 +1,27 @@
+newmtl paint
+Kd 0.6 0.45 0.3
+
+newmtl glass
+Kd 0.6 0.45 0.3
+
+newmtl chrome
+Kd 0.6 0.45 0.3
+
+newmtl rubber
+Kd 0.6 0.45 0.3
+
+newmtl vinyl
+Kd 0.6 0.45 0.3
+
+newmtl white
+Kd 0.6 0.45 0.3
+
+newmtl lens
+Kd 0.6 0.45 0.3
+
+newmtl red
+Kd 0.6 0.45 0.3
+
+newmtl plate
+Kd 0.6 0.45 0.3
+

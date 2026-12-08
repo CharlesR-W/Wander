@@ -1,0 +1,153 @@
+{
+ "duration_api_ms": 390952,
+ "stop_reason": "end_turn",
+ "session_id": "e1eb38ad-a73c-4b03-9209-e89b9b5b4f4a",
+ "total_cost_usd": 2.9225564000000013,
+ "usage": {
+  "input_tokens": 124,
+  "cache_creation_input_tokens": 125585,
+  "cache_read_input_tokens": 5356587,
+  "output_tokens": 42295,
+  "output_tokens_details": {
+   "thinking_tokens": 18877
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 125585,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1121,
+    "cache_read_input_tokens": 142965,
+    "cache_creation_input_tokens": 1395,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1395
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1530,
+   "outputTokens": 20,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.000163,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-opus-5-5": {
+   "inputTokens": 124,
+   "outputTokens": 42295,
+   "cacheReadInputTokens": 5356587,
+   "cacheCreationInputTokens": 125585,
+   "webSearchRequests": 0,
+   "costUSD": 2.922393400000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 18877,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 125585,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 66,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I worked through all six of the review's fixes, plus its minor note about the back garden. The final full shots run reads clean against the quality bar, and the final walk is all ok. Two things are only partly fixed: the living-room sun patch is still a hard-edged rectangle, and the stairwell is quite dark.\n\n**Fixes made**\n1. **Windows were blown-out white.** The living room, kitchen and attic windows now show the garden, trees and dusk sky. The cause was the window script's default of doubling a room's exposure in daylight, plus a pale wash on the glass. I turned both down and raised the window light to make up for it. I also put shrubs and two conifers outside the living-room window so the chair has something to look at.\n2. **Chair not facing the window.** The armchair now faces the window square-on, on the rug's edge. Beside it is a side table with a mug and a book.\n3. **Weak sunlight, flat overhead lighting.** The sun patches and light shafts are now amber, the hall ceiling light is dimmer, and the stair's ceiling light is replaced by a dim bare bulb. The patch on the living-room wall is softer but still a hard rectangle. The sun is so low that the patch always lands high on the far wall, and neither its edges nor the sun's height can be changed from inside the level.\n4. **Stair too wide and bare.** It's now 1.1 m wide, with 10 shallower steps instead of 8, a red runner, and three pictures up the walls.\n5. **Broken tablecloth.** The cloth's own 3D model was faulty and a new material made it worse, so I hid it and built a simple cloth with the same gingham pattern. I added a tea towel on the oven and a handwritten calendar on the fridge (\"THURS, van 9 am\u2026\").\n6. **Bare living room and attic.** Living room: a few books left on the shelves, a box in front, and pale outlines where three pictures used to hang. Attic: a dust-sheeted table with a rolled rug on it and a second rolled rug, with the open box and a covered picture moved to make room.\n\nThe minor note: the back garden now has a washing line with sheets.\n\n**Skipped**\n- **The 1 m move toward the window:** the chair is about 0.25 m closer, which is as far as the window wall allows.\n- **Second dust-sheeted tall wardrobe in the attic:** there's no such ready-made piece, and the sloping roof is too low for a plain wardrobe anywhere you'd see it.\n- **Rafters clipping the attic's low side wall:** no view shows that spot, so I couldn't check it.\n- **Re-measuring frame time:** the polish pass only requires shots and a walk. The hall view looking out the front door was 41.7 ms last time, just over the 40 ms target. It's probably lighter now that the stair has two fewer lights, but I haven't measured it.\n\n**Render runs used: 6 of 10** (shots: 1 draft and 3 full; walk: 2). I wasted one draft because the wall-picture pieces face the opposite way from what I assumed. Another level, `q3-house`, places its stair pictures the same way and may have the same bug. That's in GAPS.md, along with the window exposure default, the hard sun-patch edges, the broken tablecloth model and the missing props. `brief.md` has the quality bar results item by item.",
+ "ttft_ms": 1415,
+ "type": "result",
+ "duration_ms": 563540,
+ "uuid": "8b2104a6-ebcd-4cdd-878f-8bd128e17ea2",
+ "ttft_stream_ms": 1106,
+ "time_to_request_ms": 400,
+ "first_content_frame_ms": 1106,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1530,
+   "outputTokens": 20,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.000163,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-opus-5-5": {
+   "inputTokens": 124,
+   "outputTokens": 42295,
+   "cacheReadInputTokens": 5356587,
+   "cacheCreationInputTokens": 125585,
+   "webSearchRequests": 0,
+   "costUSD": 2.922393400000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 18877,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 125585,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2026-12-22T01:53:32.688Z",
+ "written_at": "2026-12-07T21:58:53.275Z"
+}

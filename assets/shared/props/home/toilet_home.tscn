@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/home/mesh/toilet_home.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_ceramic.tres" id="ceramic"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_enamel_white.tres" id="enamel"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_chrome.tres" id="chrome"]
+
+[sub_resource type="BoxShape3D" id="shape_0p42_0p9_0p6"]
+size = Vector3(0.42, 0.9, 0.6)
+
+[node name="ToiletHome" type="StaticBody3D"]
+metadata/summary = "Close-coupled toilet: lathe bowl, seat and closed lid, cistern with lever (front -Z; origin at the floor under the bowl, wall at z +0.30). 0.42x0.62x0.90 m (w x d x h), gen_homefit.py, box collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("ceramic")
+surface_material_override/1 = ExtResource("enamel")
+surface_material_override/2 = ExtResource("chrome")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.45, 0.03)
+shape = SubResource("shape_0p42_0p9_0p6")

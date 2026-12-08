@@ -1,0 +1,363 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/module_lights.gd" id="module_lights"]
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/doorway.gd" id="doorway"]
+[ext_resource type="Script" path="res://core/kit/door.gd" id="door"]
+[ext_resource type="Environment" path="res://places/spike-modules/look.tres" id="look"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/trim_paint.tres" id="trim"]
+[ext_resource type="Material" path="res://assets/shared/materials/door_wood.tres" id="leafmat"]
+[ext_resource type="Material" path="res://assets/shared/materials/knob.tres" id="knob"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/porch_pad.tscn" id="m_porch_pad"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/room_square.tscn" id="m_room_square"]
+[ext_resource type="PackedScene" path="res://places/spike-modules/modules/office_study.tscn" id="m_office_study"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/corridor.tscn" id="m_corridor"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/stair_half.tscn" id="m_stair_half"]
+[ext_resource type="Material" path="res://assets/library/textures/gravel_ground_01/gravel_ground_01.tres" id="ground"]
+
+[sub_resource type="BoxShape3D" id="leafshape"]
+size = Vector3(0.968, 2.07, 0.045)
+
+[node name="SpikeModules" type="Node3D"]
+script = ExtResource("place")
+title = "Spike: Modules"
+vfog_grid = Vector2i(64, 64)
+shadow_filter = 1
+
+
+[node name="ModuleLights" type="Node" parent="."]
+script = ExtResource("module_lights")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("look")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-9, 140, 0)
+light_color = Color(1, 0.72, 0.5, 1)
+light_energy = 0.7
+shadow_enabled = true
+
+[node name="Ground" type="CSGBox3D" parent="."]
+position = Vector3(0, -0.2, 0)
+use_collision = true
+size = Vector3(60, 0.2, 60)
+material = ExtResource("ground")
+metadata/footstep = "gravel"
+
+[node name="porch" parent="." instance=ExtResource("m_porch_pad")]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="hall" parent="." instance=ExtResource("m_room_square")]
+position = Vector3(0, 0, -4.65)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="CapE" type="Node3D" parent="hall"]
+position = Vector3(3.15, 0, 0)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="CapW" type="Node3D" parent="hall"]
+position = Vector3(-3.15, 0, 0)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="corridor" parent="." instance=ExtResource("m_corridor")]
+position = Vector3(0, 0, -11.45)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="CapE" type="Node3D" parent="corridor"]
+position = Vector3(1.15, 0, -1.5)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="stair" parent="." instance=ExtResource("m_stair_half")]
+position = Vector3(0, 0, -17.85)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="office" parent="." instance=ExtResource("m_office_study")]
+position = Vector3(0, 1.4, -23.75)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CapN" type="Node3D" parent="office"]
+position = Vector3(0, 0, -3.15)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="CapS" type="Node3D" parent="office"]
+position = Vector3(0, 0, 3.15)
+rotation_degrees = Vector3(0, -180, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="CapE" type="Node3D" parent="office"]
+position = Vector3(3.15, 0, 0)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="Joins" type="Node3D" parent="."]
+
+[node name="Join_porch-N_hall-S" type="Node3D" parent="Joins"]
+position = Vector3(0, 0, -1.5)
+rotation_degrees = Vector3(0, -180, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "none"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="Join_hall-N_corridor-S" type="Node3D" parent="Joins"]
+position = Vector3(0, 0, -7.8)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0.15
+leaf = "none"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="Leaf" type="Node3D" parent="Joins/Join_hall-N_corridor-S"]
+position = Vector3(-0.488, 0, 0.115)
+script = ExtResource("door")
+open_angle = -88.0
+start_open = true
+
+[node name="Body" type="AnimatableBody3D" parent="Joins/Join_hall-N_corridor-S/Leaf"]
+sync_to_physics = false
+
+[node name="Shape" type="CollisionShape3D" parent="Joins/Join_hall-N_corridor-S/Leaf/Body"]
+position = Vector3(0.486, 1.049, 0)
+shape = SubResource("leafshape")
+
+[node name="Slab" type="CSGBox3D" parent="Joins/Join_hall-N_corridor-S/Leaf/Body"]
+position = Vector3(0.486, 1.049, 0)
+size = Vector3(0.968, 2.07, 0.045)
+material = ExtResource("leafmat")
+
+[node name="KnobA" type="CSGSphere3D" parent="Joins/Join_hall-N_corridor-S/Leaf/Body"]
+position = Vector3(0.88, 1.0, 0.07)
+radius = 0.03
+material = ExtResource("knob")
+
+[node name="KnobB" type="CSGSphere3D" parent="Joins/Join_hall-N_corridor-S/Leaf/Body"]
+position = Vector3(0.88, 1.0, -0.07)
+radius = 0.03
+material = ExtResource("knob")
+
+[node name="Join_corridor-N_stair-S" type="Node3D" parent="Joins"]
+position = Vector3(0, 0, -15.1)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0.15
+leaf = "none"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="Join_stair-N_office-W" type="Node3D" parent="Joins"]
+position = Vector3(0, 1.4, -20.6)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0.15
+leaf = "none"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="Spawn" type="Marker3D" parent="Markers"]
+position = Vector3(0, 0, 0.6)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(0, 0, -1.5)
+
+[node name="Waypoint_hall" type="Marker3D" parent="Markers"]
+position = Vector3(0.8, 0, -3.85)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 1
+
+[node name="Waypoint_corridor" type="Marker3D" parent="Markers"]
+position = Vector3(0, 0, -11.05)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 2
+
+[node name="Waypoint_stair" type="Marker3D" parent="Markers"]
+position = Vector3(0, 1.4, -19.75)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 3
+
+[node name="Waypoint_office" type="Marker3D" parent="Markers"]
+position = Vector3(0.8, 1.4, -24.55)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 4
+
+[node name="Shot_porch_Approach" type="Marker3D" parent="Markers"]
+position = Vector3(1, 1.62, 1.35)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.3, 1.3, -2.5)
+note = "porch: module view ViewApproach"
+
+[node name="Shot_hall_Corner" type="Marker3D" parent="Markers"]
+position = Vector3(-2.4, 1.62, -2.25)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(2, 1, -6.65)
+note = "hall: module view ViewCorner"
+
+[node name="Shot_corridor_Length" type="Marker3D" parent="Markers"]
+position = Vector3(-0.3, 1.62, -8.35)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0.2, 1.2, -14.95)
+note = "corridor: module view ViewLength"
+
+[node name="Shot_stair_Climb" type="Marker3D" parent="Markers"]
+position = Vector3(-0.5, 1.62, -15.55)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0.2, 2.6, -20.45)
+note = "stair: module view ViewClimb"
+
+[node name="Shot_office_Corner" type="Marker3D" parent="Markers"]
+position = Vector3(2.4, 3.02, -21.35)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-2, 2.4, -25.75)
+note = "office: module view ViewCorner"
+
+[node name="ShotJoin_porch-N_hall" type="Marker3D" parent="Markers"]
+position = Vector3(0.35, 1.62, 0.75)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 1.1, -2.1)
+note = "join porch.N - hall.S, seen from porch"
+
+[node name="ShotJoin_hall-S_porch" type="Marker3D" parent="Markers"]
+position = Vector3(-0.35, 1.62, -4.1)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 1.1, -0.9)
+note = "join porch.N - hall.S, seen from hall"
+
+[node name="ShotJoin_hall-N_corridor" type="Marker3D" parent="Markers"]
+position = Vector3(0.35, 1.62, -5.2)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 1.1, -8.4)
+note = "join hall.N - corridor.S, seen from hall"
+
+[node name="ShotJoin_corridor-S_hall" type="Marker3D" parent="Markers"]
+position = Vector3(-0.35, 1.62, -10.4)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 1.1, -7.2)
+note = "join hall.N - corridor.S, seen from corridor"
+
+[node name="ShotJoin_corridor-N_stair" type="Marker3D" parent="Markers"]
+position = Vector3(0.35, 1.62, -12.5)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 1.1, -15.7)
+note = "join corridor.N - stair.S, seen from corridor"
+
+[node name="ShotJoin_stair-S_corridor" type="Marker3D" parent="Markers"]
+position = Vector3(-0.35, 1.62, -17.7)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 1.1, -14.5)
+note = "join corridor.N - stair.S, seen from stair"
+
+[node name="ShotJoin_stair-N_office" type="Marker3D" parent="Markers"]
+position = Vector3(0.35, 3.02, -18)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 2.5, -21.2)
+note = "join stair.N - office.W, seen from stair"
+
+[node name="ShotJoin_office-W_stair" type="Marker3D" parent="Markers"]
+position = Vector3(-0.35, 3.02, -23.2)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 2.5, -20)
+note = "join stair.N - office.W, seen from office"

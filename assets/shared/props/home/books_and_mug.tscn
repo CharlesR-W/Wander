@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/shared/props/book_stack.tscn" id="books"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/book_open.tscn" id="open"]
+[ext_resource type="PackedScene" path="res://assets/library/models/arctic_white_mug/arctic_white_mug.gltf" id="arctic_white_mug"]
+
+
+[node name="BooksAndMug" type="Node3D"]
+metadata/summary = "Desk still life: a stack of worn books, an open book face up and a white mug; 0.6 x 0.35 m. Origin on the table surface. No collider"
+
+[node name="Stack" parent="." instance=ExtResource("books")]
+position = Vector3(-0.17, 0, 0)
+rotation_degrees = Vector3(0, 8, 0)
+
+[node name="Open" parent="." instance=ExtResource("open")]
+position = Vector3(0.12, 0, 0.04)
+rotation_degrees = Vector3(0, -12, 0)
+
+[node name="Mug" parent="." instance=ExtResource("arctic_white_mug")]
+position = Vector3(0.0096, -0.0017, -0.13)
+scale = Vector3(0.006, 0.006, 0.006)

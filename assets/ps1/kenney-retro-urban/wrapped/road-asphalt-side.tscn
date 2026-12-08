@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-urban/models/road-asphalt-side.glb" id="1_i5nrq"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_vgu6y"]
+data = PackedVector3Array(-1.75, 0, -1.75, 1.75, 0, -1.75, 1.75, 0, 0, 1.75, 0, 0, -1.75, 0, 0, -1.75, 0, -1.75, -1.75, 0.17499998, 0, 1.75, 0.17499998, 0, 1.75, 0.17499998, 1.75, 1.75, 0.17499998, 1.75, -1.75, 0.17499998, 1.75, -1.75, 0.17499998, 0, 1.75, 0.17499998, 1.75, 1.75, 0.17499998, 0, 1.75, 0, 0, 1.75, 0, 0, 1.75, 0, 1.75, 1.75, 0.17499998, 1.75, -1.75, 0.17499998, 0, -1.75, 0, 0, 1.75, 0, 0, 1.75, 0, 0, 1.75, 0.17499998, 0, -1.75, 0.17499998, 0, -1.75, 0, 1.75, -1.75, 0, 0, -1.75, 0.17499998, 0, -1.75, 0.17499998, 0, -1.75, 0.17499998, 1.75, -1.75, 0, 1.75, 1.75, 0.17499998, 1.75, 1.75, 0, 1.75, -1.75, 0, 1.75, -1.75, 0, 1.75, -1.75, 0.17499998, 1.75, 1.75, 0.17499998, 1.75)
+backface_collision = true
+
+[node name="road_asphalt_side" type="Node3D" unique_id=1700689208]
+metadata/kind = "floor"
+metadata/size_m = Vector3(3.5, 0.175, 3.5)
+metadata/min_m = Vector3(-1.75, 0, -1.75)
+metadata/source = "res://assets/ps1/kenney-retro-urban/models/road-asphalt-side.glb"
+metadata/scale = 3.5
+metadata/collision = "trimesh"
+
+[node name="Model" type="Node3D" parent="." unique_id=72486971 instance=ExtResource("1_i5nrq")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=793322054]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=659843556]
+shape = SubResource("ConcavePolygonShape3D_vgu6y")

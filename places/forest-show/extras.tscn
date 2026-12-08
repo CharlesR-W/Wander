@@ -1,0 +1,254 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/forest/giant_tree.gd" id="giant"]
+[ext_resource type="Script" path="res://core/kit/forest/forest_canopy.gd" id="canopy"]
+[ext_resource type="Script" path="res://core/kit/forest/far_trunks.gd" id="far"]
+[ext_resource type="Script" path="res://core/kit/forest/sun_patch.gd" id="sun"]
+[ext_resource type="Texture2D" path="res://assets/shared/prefabs/forest/textures/clearing_a.png" id="clear_ck"]
+[ext_resource type="Script" path="res://core/kit/soundscape.gd" id="soundscape"]
+[ext_resource type="Script" path="res://core/kit/forest/trunk_stair.gd" id="stair"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/trunk_door.tscn" id="door"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/lantern_hanging.tscn" id="lantern"]
+[ext_resource type="Script" path="res://core/kit/forest/lantern_cloud.gd" id="cloud"]
+[ext_resource type="Script" path="res://core/kit/events/sequence.gd" id="seq"]
+[ext_resource type="Script" path="res://core/kit/events/seq_step.gd" id="step"]
+[ext_resource type="Script" path="res://core/kit/events/trigger_zone.gd" id="zone"]
+[ext_resource type="Environment" path="res://places/forest-show/look_dusk.tres" id="dusk_look"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/wind.tscn" id="a_wind"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/mist_hollow.tscn" id="a_mist"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/air_motes.tscn" id="a_motes"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/sound_stream.tscn" id="a_stream"]
+
+[sub_resource type="Resource" id="light_forest"]
+script = ExtResource("step")
+target = NodePath("../Lanterns")
+property = "lit"
+to = 1.0
+duration = 14.0
+trans = 0
+
+[sub_resource type="Resource" id="dusk_sky"]
+script = ExtResource("step")
+kind = "weather"
+duration = 4.0
+state = "forest_dusk"
+look = ExtResource("dusk_look")
+
+[sub_resource type="Resource" id="dusk_canopy"]
+script = ExtResource("step")
+target = NodePath("../Canopy")
+property = "transmit"
+to = 0.1
+duration = 4.0
+
+[node name="Extras" type="Node3D"]
+
+[node name="Giants" type="Node3D" parent="."]
+
+[node name="Dwelling" type="Node3D" parent="Giants"]
+position = Vector3(-16, 0, 34)
+script = ExtResource("giant")
+radius = 2.3
+height = 34.0
+buttresses = 6
+buttress_reach = 1.8
+keep_clear = PackedVector2Array(15, 190)
+limb_height = Vector2(13, 21)
+gnarl = 0.4
+seed = 3
+
+[node name="DwellingStair" type="Node3D" parent="Giants"]
+position = Vector3(-16, 19.45, 34)
+script = ExtResource("stair")
+trunk_radius = 2.75
+rise = 10.0
+start_angle_deg = 60.0
+
+[node name="DwellingDoor" parent="Giants" instance=ExtResource("door")]
+position = Vector3(-13.99, 19.57, 32.59)
+rotation_degrees = Vector3(0, 124.8, 0)
+lantern_side = 1.0
+lantern_lit = 1.0
+
+[node name="DeckLantern" parent="Giants" instance=ExtResource("lantern")]
+position = Vector3(-20.6, 29.2, 34)
+cord_length = 1.4
+lit = 1.0
+
+[node name="GiantSpawn" type="Node3D" parent="Giants"]
+position = Vector3(15, 0, 47)
+script = ExtResource("giant")
+radius = 2.7
+height = 34.0
+buttresses = 8
+buttress_reach = 2.2
+limbs = 6
+limb_length = Vector2(10, 16)
+seed = 7
+
+[node name="GiantBridgeS" type="Node3D" parent="Giants"]
+position = Vector3(-9, 0, 15)
+script = ExtResource("giant")
+radius = 1.8
+limbs = 4
+lean = 4.0
+lean_dir_deg = 270.0
+seed = 11
+
+[node name="GiantBridgeN" type="Node3D" parent="Giants"]
+position = Vector3(10, 0, -21)
+script = ExtResource("giant")
+radius = 2.0
+seed = 13
+
+[node name="GiantNorth" type="Node3D" parent="Giants"]
+position = Vector3(-13, 0, -36)
+script = ExtResource("giant")
+radius = 2.4
+buttresses = 7
+seed = 17
+
+[node name="GiantClearing" type="Node3D" parent="Giants"]
+position = Vector3(36, 0, -70)
+script = ExtResource("giant")
+radius = 2.0
+limbs = 6
+seed = 19
+
+[node name="GiantNear" type="Node3D" parent="Giants"]
+position = Vector3(-6, 0, 63)
+script = ExtResource("giant")
+radius = 1.5
+limbs = 4
+seed = 23
+
+[node name="GiantAscent" type="Node3D" parent="Giants"]
+position = Vector3(40, 0, 31)
+script = ExtResource("giant")
+radius = 2.2
+seed = 29
+
+[node name="GiantRim" type="Node3D" parent="Giants"]
+position = Vector3(70, 0, -28)
+script = ExtResource("giant")
+radius = 2.0
+seed = 31
+
+[node name="Canopy" type="Node3D" parent="."]
+position = Vector3(0, 20, 0)
+script = ExtResource("canopy")
+extent = Vector2(300, 300)
+height = 17.0
+clearings = PackedVector4Array(18, -58, 15, 6, -40, 4, 6, 5, 30, -4, 4, 4, 85, -5, 6, 5)
+edge_width = 60.0
+edge_droop = 22.0
+layers = 2
+layer_gap = 4.0
+relief = 4.0
+under_gaps = 0.0
+tint = Color(0.5, 0.6, 0.34, 1)
+
+[node name="FarTrunks" type="Node3D" parent="."]
+script = ExtResource("far")
+extent = Vector2(240, 240)
+count = 260
+paths = Array[PackedVector2Array]([PackedVector2Array(6, 72, 2, 52, -6, 40, -10, 30, -6, 22, 0, 16, 0, -16, 4, -28, 12, -42, 18, -58, 34, -48, 42, -32, 44, -20, 60, -16, 80, -12, 100, -8, 102, 0, 84, 4, 66, 9, 50, 16, 36, 22, 22, 28, 12, 38, 6, 52)])
+path_margin = 9.0
+avoid = PackedVector3Array(18, -58, 22, -16, 34, 8, 15, 47, 8, -9, 15, 7, 10, -21, 7, -13, -36, 8, 36, -70, 7, -6, 63, 7, 40, 31, 7, 70, -28, 7)
+height_band = Vector2(17, 40)
+crown_y = 32.0
+crown_clumps = 0
+crown_size = 9.0
+crown_depth = 7.0
+
+[node name="Sun" type="Node3D" parent="."]
+
+[node name="PatchDwelling" type="Node3D" parent="Sun"]
+position = Vector3(-4, 20.3, 42)
+script = ExtResource("sun")
+radius = 9.0
+sun_azimuth_deg = 135.0
+seed = 1
+
+[node name="PatchBridge" type="Node3D" parent="Sun"]
+position = Vector3(0, 19.7, -2)
+script = ExtResource("sun")
+radius = 8.0
+sun_azimuth_deg = 135.0
+seed = 2
+
+[node name="PatchClearing" type="Node3D" parent="Sun"]
+position = Vector3(18, 20, -58)
+script = ExtResource("sun")
+radius = 26.0
+sun_azimuth_deg = 135.0
+distance = 60.0
+energy = 6.0
+cookie = ExtResource("clear_ck")
+cookie_spots = "res://assets/shared/prefabs/forest/textures/clearing_a.json"
+shadows = true
+shaft_strength = 0.06
+seed = 3
+
+[node name="PatchAscent" type="Node3D" parent="Sun"]
+position = Vector3(36, 20, 24)
+script = ExtResource("sun")
+radius = 7.0
+sun_azimuth_deg = 135.0
+seed = 4
+
+[node name="Soundscape" type="Node3D" parent="."]
+script = ExtResource("soundscape")
+
+[node name="Ambient" type="Node3D" parent="."]
+
+[node name="Wind" parent="Ambient" instance=ExtResource("a_wind")]
+toward_deg = 60.0
+strength = 0.4
+
+[node name="Motes" parent="Ambient" instance=ExtResource("a_motes")]
+
+[node name="MistRavine" parent="Ambient" instance=ExtResource("a_mist")]
+position = Vector3(10, 8.5, -2)
+extent = Vector3(60, 1.5, 6)
+
+[node name="MistUpper" parent="Ambient" instance=ExtResource("a_mist")]
+position = Vector3(-60, 11, 5)
+extent = Vector3(25, 1.5, 6)
+
+[node name="Stream1" parent="Ambient" instance=ExtResource("a_stream")]
+position = Vector3(-20, 9, 2)
+
+[node name="Stream2" parent="Ambient" instance=ExtResource("a_stream")]
+position = Vector3(10, 8.5, -2)
+
+[node name="Stream3" parent="Ambient" instance=ExtResource("a_stream")]
+position = Vector3(60, 8, -5)
+
+[node name="Stream4" parent="Ambient" instance=ExtResource("a_stream")]
+position = Vector3(95, 7.8, -4)
+
+[node name="Lanterns" type="Node3D" parent="."]
+position = Vector3(-2, 0, 32)
+script = ExtResource("cloud")
+count = 170
+extent = Vector2(50, 80)
+hang_from = Vector2(13, 19)
+float_height = Vector2(3.5, 12)
+trunks = PackedVector3Array(-14, 2, 6.5, 17, 15, 5, -7, -17, 4, -4, 31, 3.5, 4, -51, 4)
+wave_origin = Vector3(-14, 0, 2)
+
+[node name="LightTheForest" type="Node3D" parent="."]
+script = ExtResource("seq")
+steps = Array[ExtResource("step")]([SubResource("light_forest")])
+
+[node name="DeckZone" type="Area3D" parent="."]
+position = Vector3(-16, 29.45, 34)
+script = ExtResource("zone")
+targets = Array[NodePath]([NodePath("../LightTheForest")])
+size = Vector3(10, 3, 10)
+
+[node name="Dusk" type="Node3D" parent="."]
+script = ExtResource("seq")
+steps = Array[ExtResource("step")]([SubResource("dusk_sky"), SubResource("dusk_canopy")])
+metadata/doc = "bench only: preview the kit at dusk with WANDER_EVENTS=Dusk=done,LightTheForest=done ./wander shots forest-show"

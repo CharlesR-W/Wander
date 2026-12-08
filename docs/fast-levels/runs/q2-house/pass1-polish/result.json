@@ -1,0 +1,153 @@
+{
+ "duration_api_ms": 195702,
+ "stop_reason": "end_turn",
+ "session_id": "9e8a1a12-20f7-4b81-9e62-3278c517b9f7",
+ "total_cost_usd": 0.8136464999999999,
+ "usage": {
+  "input_tokens": 74,
+  "cache_creation_input_tokens": 85472,
+  "cache_read_input_tokens": 2339884,
+  "output_tokens": 23746,
+  "output_tokens_details": {
+   "thinking_tokens": 7760
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 85472,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 874,
+    "cache_read_input_tokens": 103222,
+    "cache_creation_input_tokens": 949,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 949
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1521,
+   "outputTokens": 20,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001621,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 74,
+   "outputTokens": 23746,
+   "cacheReadInputTokens": 2339884,
+   "cacheCreationInputTokens": 85472,
+   "webSearchRequests": 0,
+   "costUSD": 0.8134844000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 7760,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 85472,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 42,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I made fixes 1 to 5 and parts of fix 6, but the walk still fails, so the quality bar's item 7 is not met. The walk gets stuck at the porch step, and the stair and attic waypoints report `no_nav_path`.\n\n**Fixes made**\n1. **Low sun:** The living, kitchen and attic windows now show a dusk gradient instead of a white blind, with warm orange window lights.\n   - I cut fake window holes in the facade, and dimmed the interior lamps by about 40\u201355%.\n   - A real `DirectionalLight3D` sun never lit the interiors. Instead I laid warm additive quads on the living-room rug and kitchen floor. The living-room patch reads clearly; I didn't confirm the kitchen one at full size.\n   - There are no dust motes, and I didn't raise the blind or curtains.\n2. **Coats:** I replaced the slab boxes with rounded hanging coats with shoulders and sleeves, and added a walking stick. The brown block turned out to be the mustard coat, so there was nothing separate to delete. I didn't add shoes.\n3. **Attic dust sheets:** The cubes are now draped shapes in the fabric material: a wardrobe, an armchair, a leaning mirror and a dresser. A rolled rug and two crates are left unsheeted. The orange marks are gone.\n4. **Attic window:** It now shows the same dusk sky as outside and a warm light.\n5. **Stairwell:** The treads are oak and the walls cream plaster, with three framed pictures on the climb. The ceiling light is halved. The walk route still doesn't climb the stair.\n6. **Glitches:**\n   - Mirror: dulled, so the white blob is gone.\n   - TV: swapped to a flat TV on the cabinet.\n\n**Skipped or failed**\n- **Kitchen ceiling smudge:** I didn't investigate it.\n- **Neighbouring buildings:** They are part of the shared `out_yard` module, which I can't edit, so they are still plain boxes.\n- **Walk:** A ramp wedge at the porch made the porch worse, and a ramp slab under the stair treads changed nothing, so I removed both.\n- **Perf:** The spawn view is 39 ms and the hall view 52 ms, over the 40 ms target.\n\n**Render runs used:** 9 of 10 (5 draft shots, 1 full shots, 2 walk, 1 perf). The final full shots run is from just before I removed the failed ramp experiments, which left the scene as it was then. I checked the living room, attic and hall at full size. GAPS.md and brief.md are updated.",
+ "ttft_ms": 1751,
+ "type": "result",
+ "duration_ms": 745390,
+ "uuid": "9f667d47-03c4-4365-b9aa-f2a1006f8fc7",
+ "ttft_stream_ms": 1461,
+ "time_to_request_ms": 164,
+ "first_content_frame_ms": 1461,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1521,
+   "outputTokens": 20,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001621,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 74,
+   "outputTokens": 23746,
+   "cacheReadInputTokens": 2339884,
+   "cacheCreationInputTokens": 85472,
+   "webSearchRequests": 0,
+   "costUSD": 0.8134844000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 7760,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 85472,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2026-12-22T01:53:32.688Z",
+ "written_at": "2026-12-07T20:23:52.327Z"
+}

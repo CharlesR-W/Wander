@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-urban/models/road-dirt-tile.glb" id="1_odvyp"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_kludm"]
+data = PackedVector3Array(-0.875, 0.17499998, -0.875, 0.875, 0.17499998, -0.875, 0.875, 0.17499998, 0.875, 0.875, 0.17499998, 0.875, -0.875, 0.17499998, 0.875, -0.875, 0.17499998, -0.875, -0.875, 0, 0.875, 0.875, 0, 0.875, 0.875, 0, -0.875, 0.875, 0, -0.875, -0.875, 0, -0.875, -0.875, 0, 0.875, -0.875, 0.17499998, -0.875, -0.875, 0, -0.875, 0.875, 0, -0.875, 0.875, 0, -0.875, 0.875, 0.17499998, -0.875, -0.875, 0.17499998, -0.875, -0.875, 0, 0.875, -0.875, 0, -0.875, -0.875, 0.17499998, -0.875, -0.875, 0.17499998, -0.875, -0.875, 0.17499998, 0.875, -0.875, 0, 0.875, 0.875, 0.17499998, 0.875, 0.875, 0, 0.875, -0.875, 0, 0.875, -0.875, 0, 0.875, -0.875, 0.17499998, 0.875, 0.875, 0.17499998, 0.875, 0.875, 0.17499998, 0.875, 0.875, 0.17499998, -0.875, 0.875, 0, -0.875, 0.875, 0, -0.875, 0.875, 0, 0.875, 0.875, 0.17499998, 0.875)
+backface_collision = true
+
+[node name="road_dirt_tile" type="Node3D" unique_id=1989837789]
+metadata/kind = "floor"
+metadata/size_m = Vector3(1.75, 0.175, 1.75)
+metadata/min_m = Vector3(-0.875, 0, -0.875)
+metadata/source = "res://assets/ps1/kenney-retro-urban/models/road-dirt-tile.glb"
+metadata/scale = 3.5
+metadata/collision = "trimesh"
+
+[node name="Model" type="Node3D" parent="." unique_id=721414508 instance=ExtResource("1_odvyp")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1472989483]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1309548379]
+shape = SubResource("ConcavePolygonShape3D_kludm")

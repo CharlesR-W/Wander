@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/relics/relic_aqueduct.gd" id="aq"]
+[ext_resource type="Script" path="res://core/kit/relics/relic_beacon.gd" id="bc"]
+
+[node name="BayA" type="Node3D"]
+
+[node name="Aqueduct" type="Node3D" parent="."]
+position = Vector3(70, 9, -74)
+script = ExtResource("aq")
+points = PackedVector3Array(106, 27, 5, 50, 26, 3, -6, 24.6, -2.5)
+fallen_spans = PackedInt32Array(6, 7)
+age = 2
+seed = 3
+
+[node name="Beacon" type="Node3D" parent="."]
+position = Vector3(-140, 35.7, -135)
+script = ExtResource("bc")
+height = 30.0
+age = 1
+seed = 2
+
+[node name="BeaconBroken" type="Node3D" parent="."]
+position = Vector3(180, 35.1, -100)
+script = ExtResource("bc")
+stuff = "stone"
+style = 1
+height = 26.0
+girth = 3.4
+state = 1
+age = 2
+seed = 5

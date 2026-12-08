@@ -1,0 +1,153 @@
+{
+ "duration_api_ms": 126417,
+ "stop_reason": "end_turn",
+ "session_id": "76911b31-36c0-4ced-8a55-6a72564718bb",
+ "total_cost_usd": 0.5764039,
+ "usage": {
+  "input_tokens": 48,
+  "cache_creation_input_tokens": 67854,
+  "cache_read_input_tokens": 1365623,
+  "output_tokens": 16817,
+  "output_tokens_details": {
+   "thinking_tokens": 3927
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 67854,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 936,
+    "cache_read_input_tokens": 85951,
+    "cache_creation_input_tokens": 602,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 602
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1496,
+   "outputTokens": 20,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001596,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 48,
+   "outputTokens": 16817,
+   "cacheReadInputTokens": 1365623,
+   "cacheCreationInputTokens": 67854,
+   "webSearchRequests": 0,
+   "costUSD": 0.5762442999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3927,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 67854,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 29,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I made fixes 1\u20135 and half of fix 6, and the last full `shots` run came out clean. I did not re-run `walk` after the final lighting tweak (it was all ok on the run before), and I only opened two frames full-size, not three.\n\n**Fixes made** (I copied the road room, office and walkway modules into `places/q2-motel/modules/` to edit them):\n1. **Curtains:** they are now flush with the wall, overlapping, with a fold piece and a shorter rail. The review's soft green and blue gap between two curtains isn't there, and the curtains are still flat boards because no folded mesh exists. In the draft and full sheets the room-view curtains still read as slightly tilted slabs.\n2. **Lot:**\n   - Added lane-line dashes, a road edge and parking bay lines.\n   - Added a red CSG car with tail lights, parked in front of room 2 and visible through the room door.\n   - Added a streetlight, two far pole lights, extra shrubs, and red and green sign light spilling onto the wet ground.\n   - Skipped the fence line, since a floating rail looked wrong.\n3. **Check-out notice and doorway:** the notice now sits clear of the door frame. Looking out of the door now shows the walkway, the lot and the car. The lot beyond is still very dark.\n4. **Bed:**\n   - Dark wood base, bedspread overhang, a folded-back sheet strip, and pillows in a softer colour.\n   - Removed the green blob at the foot of the bed by dimming and re-aiming the sign's spotlight.\n   - TV light is now cooler and a bit weaker.\n5. **Office:** the register now has a form, \"RING\" is on a tent card beside the bell, and the key board has keys with one gap. The lamp is dimmer, so the shade glows amber.\n6. **Part of this one:**\n   - Replaced the walkway crate with a chair and ashtray stand.\n   - Added a smoke detector in the room.\n   - Shrank the carpet pattern to a third and darkened it.\n   - Dimmed the office lamp.\n   - Skipped the second picture, the extra ceiling fixtures and the darker ambient light. The mirror already hangs over the dresser, and the ambient level is set by the shared environment, which I can't edit.\n\nI added one extra shot marker, `Shot_lot_Car`.\n\n**Render runs:** 6 of 10 \u2014 shots draft, shots \u00d73, walk, perf (1 each). The final `shots` run was after the last change.\n\n**Perf:** the spawn view is 25.6 ms and `Shot_room_Bed` is 29.7 ms median, both under the 40 ms target.\n\n**GAPS.md and brief.md:** both are updated.\n\n**Remaining:** the car is still a blocky slab, and the interior ceilings are still bright and evenly lit.",
+ "ttft_ms": 1564,
+ "type": "result",
+ "duration_ms": 906328,
+ "uuid": "98ac050d-b711-4533-823f-86e6dce3a568",
+ "ttft_stream_ms": 1267,
+ "time_to_request_ms": 188,
+ "first_content_frame_ms": 1267,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1496,
+   "outputTokens": 20,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001596,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 48,
+   "outputTokens": 16817,
+   "cacheReadInputTokens": 1365623,
+   "cacheCreationInputTokens": 67854,
+   "webSearchRequests": 0,
+   "costUSD": 0.5762442999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3927,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 67854,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2026-12-22T01:53:32.688Z",
+ "written_at": "2026-12-07T19:47:10.636Z"
+}

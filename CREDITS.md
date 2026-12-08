@@ -33,6 +33,7 @@ cases rescaled, re-centred or re-materialed for use in Wander.
 - "[Pillow02](https://sketchfab.com/3d-models/pillow02-df8913309a8449c899c2057a9db90d79)" by mayurmistry7293, via Sketchfab, licensed CC BY 4.0
 - "[Plastic Laundry Basket Free](https://sketchfab.com/3d-models/plastic-laundry-basket-free-e898ce6b3c7d4b5e885060deb740dbee)" by AMMediaGames, via Sketchfab, licensed CC BY 4.0
 - "[Puffer Scan MEDPOLY](https://sketchfab.com/3d-models/puffer-scan-medpoly-77d793c0c9a340f79947cfb291b9bd03)" by sixonetwo (evan4129), via Sketchfab, licensed CC BY 4.0
+- "[Realistic Animated Elk 3D Model](https://sketchfab.com/3d-models/realistic-animated-elk-3d-model-787834f9caa2474d9f1814b807c072d7)" by WildMesh 3D (WildMesh_3D), via Sketchfab, licensed CC BY 4.0
 - "[Realistic Flat-Screen Monitor Model](https://sketchfab.com/3d-models/realistic-flat-screen-monitor-model-78401f01d3f4439eb251335ae9ec073c)" by uhatelludi, via Sketchfab, licensed CC BY 4.0
 - "[Refrigerator - Grey Polished Metal](https://sketchfab.com/3d-models/refrigerator-grey-polished-metal-2071bda681b642218b6829b82e4fd93b)" by Glowbox 3D (glowbox3d), via Sketchfab, licensed CC BY 4.0
 - "[Simple cutlery set](https://sketchfab.com/3d-models/simple-cutlery-set-4b7c5f0ce7bf475bac9b2108bcd4531f)" by Akeelah (akeelah), via Sketchfab, licensed CC BY 4.0
@@ -53,6 +54,9 @@ No attribution is required; credited with thanks.
 
 | asset | type | author | source |
 |---|---|---|---|
+| [Asphalt 025 C](https://ambientcg.com/a/Asphalt025C) | texture | — | ambientCG |
+| [Bark 001](https://ambientcg.com/a/Bark001) | texture | — | ambientCG |
+| [Bark 004](https://ambientcg.com/a/Bark004) | texture | — | ambientCG |
 | [Carpet 001](https://ambientcg.com/a/Carpet001) | texture | — | ambientCG |
 | [Carpet 004](https://ambientcg.com/a/Carpet004) | texture | — | ambientCG |
 | [Carpet 012](https://ambientcg.com/a/Carpet012) | texture | — | ambientCG |
@@ -64,17 +68,30 @@ No attribution is required; credited with thanks.
 | [Corrugated Steel 009](https://ambientcg.com/a/CorrugatedSteel009) | texture | — | ambientCG |
 | [Diamond Plate 003](https://ambientcg.com/a/DiamondPlate003) | texture | — | ambientCG |
 | [Fabric 034](https://ambientcg.com/a/Fabric034) | texture | — | ambientCG |
+| [Grass 001](https://ambientcg.com/a/Grass001) | texture | — | ambientCG |
+| [Gravel 024](https://ambientcg.com/a/Gravel024) | texture | — | ambientCG |
 | [Ice 004](https://ambientcg.com/a/Ice004) | texture | — | ambientCG |
 | [Leather 007](https://ambientcg.com/a/Leather007) | texture | — | ambientCG |
 | [Marble 012](https://ambientcg.com/a/Marble012) | texture | — | ambientCG |
+| [Metal 008](https://ambientcg.com/a/Metal008) | texture | — | ambientCG |
 | [Metal 011](https://ambientcg.com/a/Metal011) | texture | — | ambientCG |
+| [Metal 017](https://ambientcg.com/a/Metal017) | texture | — | ambientCG |
 | [Metal 032](https://ambientcg.com/a/Metal032) | texture | — | ambientCG |
+| [Metal 047 B](https://ambientcg.com/a/Metal047B) | texture | — | ambientCG |
+| [Metal 058 B](https://ambientcg.com/a/Metal058B) | texture | — | ambientCG |
+| [Metal 058 C](https://ambientcg.com/a/Metal058C) | texture | — | ambientCG |
 | [Metal Walkway 006](https://ambientcg.com/a/MetalWalkway006) | texture | — | ambientCG |
+| [Moss 002](https://ambientcg.com/a/Moss002) | texture | — | ambientCG |
 | [Office Ceiling 001](https://ambientcg.com/a/OfficeCeiling001) | texture | — | ambientCG |
 | [Painted Plaster 017](https://ambientcg.com/a/PaintedPlaster017) | texture | — | ambientCG |
 | [Plaster 001](https://ambientcg.com/a/Plaster001) | texture | — | ambientCG |
 | [Plastic 010](https://ambientcg.com/a/Plastic010) | texture | — | ambientCG |
 | [Plastic 013 A](https://ambientcg.com/a/Plastic013A) | texture | — | ambientCG |
+| [Rock 012](https://ambientcg.com/a/Rock012) | texture | — | ambientCG |
+| [Rock 013](https://ambientcg.com/a/Rock013) | texture | — | ambientCG |
+| [Rock 014](https://ambientcg.com/a/Rock014) | texture | — | ambientCG |
+| [Rock 029](https://ambientcg.com/a/Rock029) | texture | — | ambientCG |
+| [Roofing Tiles 013 B](https://ambientcg.com/a/RoofingTiles013B) | texture | — | ambientCG |
 | [Rubber 001](https://ambientcg.com/a/Rubber001) | texture | — | ambientCG |
 | [Snow 001](https://ambientcg.com/a/Snow001) | texture | — | ambientCG |
 | [Snow 006](https://ambientcg.com/a/Snow006) | texture | — | ambientCG |
@@ -87,15 +104,37 @@ No attribution is required; credited with thanks.
 | [Wood 087](https://ambientcg.com/a/Wood087) | texture | — | ambientCG |
 | [Wood 090 A](https://ambientcg.com/a/Wood090A) | texture | — | ambientCG |
 | [Wood 090 B](https://ambientcg.com/a/Wood090B) | texture | — | ambientCG |
+| [Wood Siding 009](https://ambientcg.com/a/WoodSiding009) | texture | — | ambientCG |
+| [121003 Pigeon flock fly away, wing flaps, Toronto.wav](https://freesound.org/people/TRP/sounds/616623/) | audio | TRP | Freesound |
 | [130113 Room tone, quiet, hvac, hotel, London ON](https://freesound.org/people/TRP/sounds/715606/) | audio | TRP | Freesound |
+| [200620 Brook, Stream, flowing water, close, gentle, Mineral Springs Rd, Hamilton, 3pm.flac](https://freesound.org/people/TRP/sounds/567730/) | audio | TRP | Freesound |
+| [230619 Surf distant ocean waves like pink noise, R-07 EM272s, Brackley PEI, 7am](https://freesound.org/people/TRP/sounds/717853/) | audio | TRP | Freesound |
+| [a buzzard call](https://freesound.org/people/Jaturo/sounds/194678/) | audio | Jaturo | Freesound |
 | [air tone arctic wind blowing, distant water tone lowcut Quaqtaq, Nunavik.flac](https://freesound.org/people/kyles/sounds/450142/) | audio | kyles | Freesound |
+| [Altenthann – Isolated Bavarian Church Bell at Distance (300 m, Open Window, Post‑Rain Ambience) - 260224_002](https://freesound.org/people/TSP-Talk/sounds/846302/) | audio | TSP-Talk | Freesound |
+| [Ambiance_Nature_Night_Cricket_Calm_Loop_Stereo.wav](https://freesound.org/people/Nox_Sound/sounds/637083/) | audio | Nox_Sound | Freesound |
 | [ambience cave3.ogg](https://freesound.org/people/fonografico/sounds/636106/) | audio | fonografico | Freesound |
 | [Ambience Stereo_Interior Wind Through Window](https://freesound.org/people/JORDI77RS/sounds/840120/) | audio | JORDI77RS | Freesound |
 | [Arctic Winds Northpole 3 (Dramatic and more Realistic Snowbreeze)](https://freesound.org/people/enricoviets/sounds/441244/) | audio | enricoviets | Freesound |
+| [ASTRONOMER FIREPLACE AMBI.wav](https://freesound.org/people/schulmancreative/sounds/414298/) | audio | schulmancreative | Freesound |
+| [Big Water Splash](https://freesound.org/people/qubodup/sounds/442773/) | audio | qubodup | Freesound |
+| [Big waterfall in forest.wav](https://freesound.org/people/BonnyOrbit/sounds/442475/) | audio | BonnyOrbit | Freesound |
+| [Bird - Tawny owl, female](https://freesound.org/people/Vrymaa/sounds/735744/) | audio | Vrymaa | Freesound |
+| [Bubbling Hot Spring](https://freesound.org/people/tammarpokk/sounds/414762/) | audio | tammarpokk | Freesound |
+| [Church Bell.wav](https://freesound.org/people/Kalomina/sounds/611469/) | audio | Kalomina | Freesound |
+| [Dawn Chorus at a Lakeside Marina Germany](https://freesound.org/people/Garuda1982/sounds/852696/) | audio | Garuda1982 | Freesound |
+| [distant thunders meadow](https://freesound.org/people/Yuval/sounds/196125/) | audio | Yuval | Freesound |
+| [distant waterfall](https://freesound.org/people/pippone59/sounds/788715/) | audio | pippone59 | Freesound |
 | [DMP013016 HEAVY SNOW STORM MS.wav](https://freesound.org/people/martypinso/sounds/35480/) | audio | martypinso | Freesound |
+| [dog barking in the distance](https://freesound.org/people/fleurescence/sounds/573146/) | audio | fleurescence | Freesound |
+| [Dry storm thunders](https://freesound.org/people/fran_marenco/sounds/796529/) | audio | fran_marenco | Freesound |
+| [earth rumble.wav](https://freesound.org/people/Reitanna/sounds/217657/) | audio | Reitanna | Freesound |
+| [Earthquake Rumble, Low Frequency](https://freesound.org/people/CHallSmith/sounds/870683/) | audio | CHallSmith | Freesound |
 | [elevator door close 6a](https://freesound.org/people/Yoyodaman234/sounds/341185/) | audio | Yoyodaman234 | Freesound |
 | [elevator door open 6a](https://freesound.org/people/Yoyodaman234/sounds/341188/) | audio | Yoyodaman234 | Freesound |
 | [Elevator Shutting Down.wav](https://freesound.org/people/maxmaxmaxmaxmaxmaxmax/sounds/439431/) | audio | maxmaxmaxmaxmaxmaxmax | Freesound |
+| [fire-whoosh.wav](https://freesound.org/people/hnhnh/sounds/244926/) | audio | hnhnh | Freesound |
+| [flame burst ignite bbq barbecue.flac](https://freesound.org/people/kyles/sounds/637533/) | audio | kyles | Freesound |
 | [footsteps - ice 01.wav](https://freesound.org/people/Anthousai/sounds/405634/) | audio | Anthousai | Freesound |
 | [footsteps - ice 02.wav](https://freesound.org/people/Anthousai/sounds/405633/) | audio | Anthousai | Freesound |
 | [footsteps - ice 04.wav](https://freesound.org/people/Anthousai/sounds/405631/) | audio | Anthousai | Freesound |
@@ -106,55 +145,191 @@ No attribution is required; credited with thanks.
 | [footsteps - ice 09.wav](https://freesound.org/people/Anthousai/sounds/539683/) | audio | Anthousai | Freesound |
 | [Footsteps, Tile, Male Sneakers, Medium Pace.wav](https://freesound.org/people/SpliceSound/sounds/170503/) | audio | SpliceSound | Freesound |
 | [Footsteps_Mountain_Boots_Snow_Walk_Mono.wav](https://freesound.org/people/Nox_Sound/sounds/613849/) | audio | Nox_Sound | Freesound |
+| [Forest at Night Ambience](https://freesound.org/people/timothyd4y/sounds/587907/) | audio | timothyd4y | Freesound |
 | [Fridge hum cu hotel OTTAWA 190127.flac](https://freesound.org/people/TRP/sounds/573932/) | audio | TRP | Freesound |
 | [Funicular going down: close recording of the cable](https://freesound.org/people/felix.blume/sounds/434382/) | audio | felix.blume | Freesound |
 | [G32-13-Elevator Stopping and Starting.wav](https://freesound.org/people/craigsmith/sounds/438497/) | audio | craigsmith | Freesound |
+| [Gale In The Dunes](https://freesound.org/people/Kinoton/sounds/393567/) | audio | Kinoton | Freesound |
+| [GEYSER_SOLDEMANANA_BOLIVIA.wav](https://freesound.org/people/keng-wai-chane-chick-te/sounds/441152/) | audio | keng-wai-chane-chick-te | Freesound |
+| [Heavy stone door opens](https://freesound.org/people/PostProdDog/sounds/578490/) | audio | PostProdDog | Freesound |
+| [Heavy stone door opens 2](https://freesound.org/people/PostProdDog/sounds/578491/) | audio | PostProdDog | Freesound |
+| [Heavy Wind, Through Grass & Bushes](https://freesound.org/people/Kinoton/sounds/656680/) | audio | Kinoton | Freesound |
+| [Hot Bubbling Mud](https://freesound.org/people/Breviceps/sounds/456806/) | audio | Breviceps | Freesound |
 | [Ice - Fracture, roots or growing plants](https://freesound.org/people/Vrymaa/sounds/735401/) | audio | Vrymaa | Freesound |
 | [Ice - Lake fractures](https://freesound.org/people/Vrymaa/sounds/737896/) | audio | Vrymaa | Freesound |
 | [Kettle Boiling Contact Mic Recording 1 (Geofon)](https://freesound.org/people/Morphic__/sounds/645976/) | audio | Morphic__ | Freesound |
 | [kroupy na okně.flac](https://freesound.org/people/StaryTlustyKocour/sounds/155611/) | audio | StaryTlustyKocour | Freesound |
+| [Larks and wind.wav](https://freesound.org/people/Elanor1995/sounds/688868/) | audio | Elanor1995 | Freesound |
 | [Light Switch Turn On Sound](https://freesound.org/people/ChrisTutorials/sounds/440498/) | audio | ChrisTutorials | Freesound |
 | [Metal Footsteps](https://freesound.org/people/SoftDistortionFX/sounds/398937/) | audio | SoftDistortionFX | Freesound |
 | [metal heavy dungeon prison door latch unlatch open close thud rattle nice int perspective on offmic.wav](https://freesound.org/people/kyles/sounds/407318/) | audio | kyles | Freesound |
+| [Mudpool Loop with Background Sounds](https://freesound.org/people/qubodup/sounds/783118/) | audio | qubodup | Freesound |
+| [Pasos piedra](https://freesound.org/people/Pipe98x/sounds/409610/) | audio | Pipe98x | Freesound |
+| [Passing Car (Wet road)](https://freesound.org/people/Breviceps/sounds/462862/) | audio | Breviceps | Freesound |
+| [Rain on grass and leaves](https://freesound.org/people/SamsterBirdies/sounds/584268/) | audio | SamsterBirdies | Freesound |
 | [room tone large industrial heavy ventilation fan like inflated building4 distant soft.flac](https://freesound.org/people/kyles/sounds/453542/) | audio | kyles | Freesound |
+| [S_O_1_Rocks_Falling_03.wav](https://freesound.org/people/Tim_Verberne/sounds/576104/) | audio | Tim_Verberne | Freesound |
+| [S_O_1_Rocks_Falling_04.wav](https://freesound.org/people/Tim_Verberne/sounds/576103/) | audio | Tim_Verberne | Freesound |
+| [Sea Waves Beach 01.wav](https://freesound.org/people/acollier123/sounds/401160/) | audio | acollier123 | Freesound |
+| [Sheep bleating](https://freesound.org/people/zachrau/sounds/383144/) | audio | zachrau | Freesound |
+| [silent windy pine forest.wav](https://freesound.org/people/bruno.auzet/sounds/670307/) | audio | bruno.auzet | Freesound |
+| [Singing Bowl Male Frequency](https://freesound.org/people/steffcaffrey/sounds/449951/) | audio | steffcaffrey | Freesound |
+| [single car drives by on a wet country road field recording](https://freesound.org/people/Garuda1982/sounds/613963/) | audio | Garuda1982 | Freesound |
+| [Single Skylark](https://freesound.org/people/Kinoton/sounds/387426/) | audio | Kinoton | Freesound |
+| [Solitary raven cawing](https://freesound.org/people/SoundsLikeYukon/sounds/723570/) | audio | SoundsLikeYukon | Freesound |
+| [STC_moewen.flac](https://freesound.org/people/nikitralala/sounds/317676/) | audio | nikitralala | Freesound |
+| [stone_sliding.wav](https://freesound.org/people/Rooms_Boxes/sounds/424169/) | audio | Rooms_Boxes | Freesound |
+| [TollBell.wav](https://freesound.org/people/daytripper/sounds/73678/) | audio | daytripper | Freesound |
+| [Tree creaks](https://freesound.org/people/Sacha.Julien/sounds/726217/) | audio | Sacha.Julien | Freesound |
+| [Turdus_merula_06.wav](https://freesound.org/people/tinga/sounds/189526/) | audio | tinga | Freesound |
+| [Tv Static](https://freesound.org/people/Flying_Cow/sounds/649637/) | audio | Flying_Cow | Freesound |
+| [water.wav](https://freesound.org/people/bOmbhead/sounds/20837/) | audio | bOmbhead | Freesound |
+| [Waves gentle med cu lake water TTP 24-96 180618.wav](https://freesound.org/people/TRP/sounds/573191/) | audio | TRP | Freesound |
+| [Waves, distant crashes, ocean surf, summer, PEI, 2011.wav](https://freesound.org/people/TRP/sounds/577324/) | audio | TRP | Freesound |
+| [wind 5](https://freesound.org/people/ZIP.Creates/sounds/726316/) | audio | ZIP.Creates | Freesound |
+| [wind 6](https://freesound.org/people/ZIP.Creates/sounds/726317/) | audio | ZIP.Creates | Freesound |
+| [Wind in Cottonwood Trees Utah MP3.mp3](https://freesound.org/people/Danjocross/sounds/579250/) | audio | Danjocross | Freesound |
+| [Wind in dry grass, microphone close to the ground, wind shaking tree behind, slight bird singing recorded in the countryside in Nebraska](https://freesound.org/people/felix.blume/sounds/666177/) | audio | felix.blume | Freesound |
 | [Wind Through Window Screen Whistles, Rattles](https://freesound.org/people/CHallSmith/sounds/870882/) | audio | CHallSmith | Freesound |
+| [Windmill 01.wav](https://freesound.org/people/LiftPizzas/sounds/611149/) | audio | LiftPizzas | Freesound |
+| [winter wind ocean "ile aux vaches"6](https://freesound.org/people/bruno.auzet/sounds/785224/) | audio | bruno.auzet | Freesound |
+| [wren2.wav](https://freesound.org/people/Joker313/sounds/683402/) | audio | Joker313 | Freesound |
 | [Impact Sounds (footsteps)](https://kenney.nl/assets/impact-sounds) | audio | Kenney | Kenney |
+| [Retro Fantasy Kit 2.0](https://kenney.nl/assets/retro-fantasy-kit) | model-pack | Kenney | Kenney |
+| [Retro Urban Kit 2.0](https://kenney.nl/assets/retro-urban-kit) | model-pack | Kenney | Kenney |
+| [Retro Textures Fantasy (floor_ground_grass, floor_ground_dirt)](https://kenney.nl/assets/retro-textures-fantasy) | texture | Kenney | Kenney |
+| [Belfast Sunset (Pure Sky)](https://polyhaven.com/a/belfast_sunset_puresky) | hdri | Greg Zaal; Dimitrios Savva; Jarod Guest | Poly Haven |
 | [Kiara 1 Dawn](https://polyhaven.com/a/kiara_1_dawn) | hdri | Greg Zaal | Poly Haven |
+| [Kloofendal 48d Partly Cloudy (Pure Sky)](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) | hdri | Greg Zaal; Jarod Guest | Poly Haven |
+| [Overcast Soil (Pure Sky)](https://polyhaven.com/a/overcast_soil_puresky) | hdri | Jarod Guest; Sergej Majboroda | Poly Haven |
+| [Alarm Clock 01](https://polyhaven.com/a/alarm_clock_01) | model | Yann Kervran; James Ray Cock | Poly Haven |
+| [Arm Chair 01](https://polyhaven.com/a/ArmChair_01) | model | Kirill Sannikov | Poly Haven |
+| [Bark Debris 01](https://polyhaven.com/a/bark_debris_01) | model | Greg Zaal; Jenelle van Heerden | Poly Haven |
+| [Barrel 02](https://polyhaven.com/a/Barrel_02) | model | Jorge Camacho | Poly Haven |
 | [Binoculars](https://polyhaven.com/a/binoculars) | model | Derek Wight | Poly Haven |
+| [Boulder 01](https://polyhaven.com/a/boulder_01) | model | Rico Cilliers | Poly Haven |
 | [Calathea Orbifolia 01](https://polyhaven.com/a/calathea_orbifolia_01) | model | Rob Tuytel; Rico Cilliers | Poly Haven |
 | [Cardboard Box 01](https://polyhaven.com/a/cardboard_box_01) | model | Rahul Chaudhary | Poly Haven |
+| [Cheiridopsis Succulent](https://polyhaven.com/a/cheiridopsis_succulent) | model | James Ray Cock; Jenelle van Heerden | Poly Haven |
 | [Coffee Table Round 01](https://polyhaven.com/a/coffee_table_round_01) | model | Ulan Cabanilla | Poly Haven |
+| [Covered Car](https://polyhaven.com/a/covered_car) | model | MP | Poly Haven |
+| [Dead Quiver Trunk](https://polyhaven.com/a/dead_quiver_trunk) | model | James Ray Cock; Dario Barresi; Rico Cilliers | Poly Haven |
+| [Dead Tree Trunk](https://polyhaven.com/a/dead_tree_trunk) | model | Rob Tuytel | Poly Haven |
+| [Dead Tree Trunk 02](https://polyhaven.com/a/dead_tree_trunk_02) | model | Jenelle van Heerden; Rico Cilliers | Poly Haven |
 | [Desk Lamp Arm 01](https://polyhaven.com/a/desk_lamp_arm_01) | model | Yann Kervran; Kuutti Siitonen | Poly Haven |
+| [Dining Table](https://polyhaven.com/a/dining_table) | model | Aron Łyczek | Poly Haven |
+| [Dry Branches Medium 01](https://polyhaven.com/a/dry_branches_medium_01) | model | Rico Cilliers | Poly Haven |
 | [Electric Stove](https://polyhaven.com/a/electric_stove) | model | Kuutti Siitonen | Poly Haven |
+| [Fancy Picture Frame 01](https://polyhaven.com/a/fancy_picture_frame_01) | model | Rob Tuytel; Rico Cilliers | Poly Haven |
+| [Fern 02](https://polyhaven.com/a/fern_02) | model | Rob Tuytel; Rico Cilliers | Poly Haven |
+| [Fire Hydrant](https://polyhaven.com/a/fire_hydrant) | model | Gonçalo Felício | Poly Haven |
+| [Gothic Statue](https://polyhaven.com/a/gothic_statue) | model | Benny Weimer | Poly Haven |
+| [Hanging Picture Frame 03](https://polyhaven.com/a/hanging_picture_frame_03) | model | James Ray Cock | Poly Haven |
+| [Industrial Caged Sconce](https://polyhaven.com/a/industrial_caged_sconce) | model | Ulan Cabanilla | Poly Haven |
+| [Industrial Storage Cart](https://polyhaven.com/a/industrial_storage_cart) | model | Jule Bielitz | Poly Haven |
+| [Industrial Wall Lamp](https://polyhaven.com/a/industrial_wall_lamp) | model | Kuutti Siitonen | Poly Haven |
 | [Korean Fire Extinguisher 01](https://polyhaven.com/a/korean_fire_extinguisher_01) | model | UM JOORIN | Poly Haven |
+| [Korean Public Payphone 01](https://polyhaven.com/a/korean_public_payphone_01) | model | UM JOORIN | Poly Haven |
+| [Lantern 01](https://polyhaven.com/a/Lantern_01) | model | Rajil Jose Macatangay | Poly Haven |
+| [Mantel Clock 01](https://polyhaven.com/a/mantel_clock_01) | model | Yann Kervran; Rico Cilliers | Poly Haven |
+| [Marble Bust 01](https://polyhaven.com/a/marble_bust_01) | model | Rico Cilliers | Poly Haven |
 | [Metal Office Desk](https://polyhaven.com/a/metal_office_desk) | model | Ulan Cabanilla | Poly Haven |
 | [Metal Trash Can](https://polyhaven.com/a/metal_trash_can) | model | GurJas Studios | Poly Haven |
+| [Modular Chainlink Fence](https://polyhaven.com/a/modular_chainlink_fence) | model | James Ray Cock; Amal Kumar | Poly Haven |
+| [Modular Fort 01](https://polyhaven.com/a/modular_fort_01) | model | Rico Cilliers | Poly Haven |
+| [Modular Industrial Pipes 01](https://polyhaven.com/a/modular_industrial_pipes_01) | model | Jorge Camacho | Poly Haven |
+| [Namaqualand Boulder 03](https://polyhaven.com/a/namaqualand_boulder_03) | model | Jenelle van Heerden; Dario Barresi | Poly Haven |
+| [Namaqualand Boulder 04](https://polyhaven.com/a/namaqualand_boulder_04) | model | Jenelle van Heerden | Poly Haven |
+| [Namaqualand Boulder 05](https://polyhaven.com/a/namaqualand_boulder_05) | model | Jenelle van Heerden; Dario Barresi | Poly Haven |
+| [Namaqualand Boulder 06](https://polyhaven.com/a/namaqualand_boulder_06) | model | Greg Zaal; Jenelle van Heerden | Poly Haven |
+| [Ocean Buoy](https://polyhaven.com/a/ocean_buoy) | model | Mateusz Sadek | Poly Haven |
+| [Othonna Cerarioides](https://polyhaven.com/a/othonna_cerarioides) | model | James Ray Cock; Jenelle van Heerden | Poly Haven |
+| [Painted Wooden Cabinet](https://polyhaven.com/a/painted_wooden_cabinet) | model | Kirill Sannikov | Poly Haven |
+| [Painted Wooden Cabinet 02](https://polyhaven.com/a/painted_wooden_cabinet_02) | model | Kirill Sannikov | Poly Haven |
+| [Painted Wooden Chair 01](https://polyhaven.com/a/painted_wooden_chair_01) | model | Kuutti Siitonen | Poly Haven |
+| [Painted Wooden Nightstand](https://polyhaven.com/a/painted_wooden_nightstand) | model | Kirill Sannikov | Poly Haven |
+| [Pine Roots](https://polyhaven.com/a/pine_roots) | model | Rob Tuytel | Poly Haven |
+| [Planter Pot Clay](https://polyhaven.com/a/planter_pot_clay) | model | Amal Kumar | Poly Haven |
 | [Plastic Container](https://polyhaven.com/a/plastic_container) | model | PierreB3D | Poly Haven |
 | [Plastic Crate 02](https://polyhaven.com/a/plastic_crate_02) | model | Fabi_G | Poly Haven |
 | [Potted Plant 01](https://polyhaven.com/a/potted_plant_01) | model | Rico Cilliers | Poly Haven |
 | [Potted Plant 02](https://polyhaven.com/a/potted_plant_02) | model | Rico Cilliers | Poly Haven |
 | [Potted Plant 04](https://polyhaven.com/a/potted_plant_04) | model | James Ray Cock | Poly Haven |
+| [Quiver Tree 01](https://polyhaven.com/a/quiver_tree_01) | model | James Ray Cock; Dario Barresi; Rico Cilliers | Poly Haven |
+| [Quiver Tree 02](https://polyhaven.com/a/quiver_tree_02) | model | Dario Barresi; Rico Cilliers | Poly Haven |
+| [Rock Face 02](https://polyhaven.com/a/rock_face_02) | model | Dario Barresi; Rico Cilliers | Poly Haven |
+| [Rock Moss Set 02](https://polyhaven.com/a/rock_moss_set_02) | model | Kless Gyzen | Poly Haven |
+| [Root Cluster 01](https://polyhaven.com/a/root_cluster_01) | model | Jenelle van Heerden; Rico Cilliers | Poly Haven |
 | [Rubber Boots](https://polyhaven.com/a/rubber_boots) | model | L | Poly Haven |
+| [Rusted Spade 01](https://polyhaven.com/a/rusted_spade_01) | model | Blemonade | Poly Haven |
 | [School Chair 01](https://polyhaven.com/a/SchoolChair_01) | model | Ethan Place | Poly Haven |
+| [Searsia Lucida](https://polyhaven.com/a/searsia_lucida) | model | James Ray Cock; Jenelle van Heerden | Poly Haven |
+| [Shrub 02](https://polyhaven.com/a/shrub_02) | model | Rico Cilliers | Poly Haven |
+| [Shrub 03](https://polyhaven.com/a/shrub_03) | model | Rico Cilliers | Poly Haven |
 | [Side Table 01](https://polyhaven.com/a/side_table_01) | model | James Ray Cock | Poly Haven |
+| [Standing Picture Frame 02](https://polyhaven.com/a/standing_picture_frame_02) | model | James Ray Cock | Poly Haven |
 | [Steel Frame Shelves 01](https://polyhaven.com/a/steel_frame_shelves_01) | model | James Ray Cock | Poly Haven |
+| [Street Lamp 01](https://polyhaven.com/a/street_lamp_01) | model | Josh Dean | Poly Haven |
+| [Tea Set 01](https://polyhaven.com/a/tea_set_01) | model | James Ray Cock; Rico Cilliers; Jurita Burger | Poly Haven |
+| [Television 01](https://polyhaven.com/a/Television_01) | model | Gabriel Radić | Poly Haven |
+| [Tree Stump 01](https://polyhaven.com/a/tree_stump_01) | model | Rob Tuytel | Poly Haven |
+| [Tree Stump 02](https://polyhaven.com/a/tree_stump_02) | model | Rob Tuytel | Poly Haven |
 | [Wall Clock](https://polyhaven.com/a/wall_clock) | model | PierreB3D | Poly Haven |
+| [Watering Can Metal 01](https://polyhaven.com/a/watering_can_metal_01) | model | Charles Nderitu | Poly Haven |
 | [Wet Floor Sign 01](https://polyhaven.com/a/WetFloorSign_01) | model | Fran Calvente | Poly Haven |
+| [Wine Barrel 01](https://polyhaven.com/a/wine_barrel_01) | model | James Ray Cock | Poly Haven |
 | [Wooden Bookshelf Worn](https://polyhaven.com/a/wooden_bookshelf_worn) | model | Ulan Cabanilla | Poly Haven |
+| [Wooden Crate 02](https://polyhaven.com/a/wooden_crate_02) | model | James Ray Cock; Jurita Burger | Poly Haven |
 | [Wooden Stool 01](https://polyhaven.com/a/wooden_stool_01) | model | Kuutti Siitonen | Poly Haven |
+| [Bark Willow](https://polyhaven.com/a/bark_willow) | texture | Dario Barresi; Dimitrios Savva | Poly Haven |
 | [Black Walnut Veneer 02](https://polyhaven.com/a/black_walnut_veneer_02) | texture | Jenelle van Heerden | Poly Haven |
 | [Brick Wall 001](https://polyhaven.com/a/brick_wall_001) | texture | Rob Tuytel; Dimitrios Savva | Poly Haven |
+| [Cliff Side](https://polyhaven.com/a/cliff_side) | texture | James Ray Cock; Jenelle van Heerden; Dario Barresi | Poly Haven |
+| [Coast Sand 04](https://polyhaven.com/a/coast_sand_04) | texture | Rob Tuytel; Dario Barresi | Poly Haven |
+| [Coast Sand Rocks 02](https://polyhaven.com/a/coast_sand_rocks_02) | texture | Rob Tuytel | Poly Haven |
+| [Cotton Jersey](https://polyhaven.com/a/cotton_jersey) | texture | colormass; Rico Cilliers | Poly Haven |
+| [Cracked Red Ground](https://polyhaven.com/a/cracked_red_ground) | texture | Amal Kumar | Poly Haven |
+| [Dry Ground 01](https://polyhaven.com/a/dry_ground_01) | texture | Rob Tuytel | Poly Haven |
 | [European Walnut Veneer 04](https://polyhaven.com/a/european_walnut_veneer_04) | texture | Jenelle van Heerden | Poly Haven |
+| [Fir Tree 01 (twig texture only: prefabs/nature/generators/src/fir_tree_01_twigs.png -> textures/spruce_sprays.png)](https://polyhaven.com/a/fir_tree_01) | texture | Rob Tuytel; Rico Cilliers | Poly Haven |
+| [Forest Ground 01](https://polyhaven.com/a/forrest_ground_01) | texture | Rob Tuytel | Poly Haven |
+| [Forest Ground 04](https://polyhaven.com/a/forest_ground_04) | texture | Rob Tuytel; Rico Cilliers | Poly Haven |
+| [Gravel Ground 01](https://polyhaven.com/a/gravel_ground_01) | texture | Rob Tuytel | Poly Haven |
+| [Jogging Melange](https://polyhaven.com/a/jogging_melange) | texture | colormass; Rico Cilliers | Poly Haven |
+| [Large Sandstone Blocks](https://polyhaven.com/a/large_sandstone_blocks) | texture | Rob Tuytel | Poly Haven |
+| [Leaves Forest Ground](https://polyhaven.com/a/leaves_forest_ground) | texture | Dario Barresi; Dimitrios Savva | Poly Haven |
 | [Linoleum Brown](https://polyhaven.com/a/linoleum_brown) | texture | Rob Tuytel | Poly Haven |
+| [Mossy Rock](https://polyhaven.com/a/mossy_rock) | texture | Rob Tuytel | Poly Haven |
 | [Oak Veneer 01](https://polyhaven.com/a/oak_veneer_01) | texture | Jenelle van Heerden | Poly Haven |
 | [Oak Wood Planks](https://polyhaven.com/a/oak_wood_planks) | texture | Dimitrios Savva | Poly Haven |
 | [Old Linoleum Flooring 01](https://polyhaven.com/a/old_linoleum_flooring_01) | texture | Charlotte Baglioni | Poly Haven |
+| [Old Stone Wall](https://polyhaven.com/a/old_stone_wall) | texture | Charlotte Baglioni | Poly Haven |
+| [Palm Bark](https://polyhaven.com/a/palm_bark) | texture | Charlotte Baglioni | Poly Haven |
+| [Pine Tree 01 (bark textures only: prefabs/nature/textures/pine_bark_*)](https://polyhaven.com/a/pine_tree_01) | texture | Rob Tuytel; Rico Cilliers | Poly Haven |
 | [Plastered Wall](https://polyhaven.com/a/plastered_wall) | texture | Amal Kumar | Poly Haven |
 | [Plywood](https://polyhaven.com/a/plywood) | texture | Rob Tuytel | Poly Haven |
+| [Red Laterite Soil Stones](https://polyhaven.com/a/red_laterite_soil_stones) | texture | Amal Kumar | Poly Haven |
+| [Red Sand](https://polyhaven.com/a/red_sand) | texture | Rohit Seervi | Poly Haven |
+| [Rock Path](https://polyhaven.com/a/rock_path) | texture | Amal Kumar | Poly Haven |
 | [Rosewood Veneer 02](https://polyhaven.com/a/rosewood_veneer_02) | texture | Jenelle van Heerden | Poly Haven |
+| [Rough Wood](https://polyhaven.com/a/rough_wood) | texture | Rob Tuytel | Poly Haven |
 | [Rubber Tiles](https://polyhaven.com/a/rubber_tiles) | texture | Amal Kumar | Poly Haven |
+| [Rusty Metal 04](https://polyhaven.com/a/rusty_metal_04) | texture | Amal Kumar | Poly Haven |
+| [Rusty Metal 05](https://polyhaven.com/a/rusty_metal_05) | texture | Amal Kumar | Poly Haven |
+| [Sandstone Blocks 08](https://polyhaven.com/a/sandstone_blocks_08) | texture | Rob Tuytel | Poly Haven |
+| [Stone Block Wall](https://polyhaven.com/a/stone_block_wall) | texture | Amal Kumar | Poly Haven |
+| [Stone Brick Wall 001](https://polyhaven.com/a/stone_brick_wall_001) | texture | Dimitrios Savva; Rico Cilliers | Poly Haven |
 | [Walnut Veneer 02](https://polyhaven.com/a/walnut_veneer_02) | texture | Jenelle van Heerden | Poly Haven |
+| [Wool Boucle](https://polyhaven.com/a/wool_boucle) | texture | colormass; Rico Cilliers | Poly Haven |
 | [Scandinavian Corner Sofa](https://sketchfab.com/3d-models/scandinavian-corner-sofa-e106818c22574e16aebbd7d2ce4d2599) | model | Stuffin3D.com (noobozkurt) | Sketchfab |
+
+## MIT
+
+
+
+| asset | type | author | source |
+|---|---|---|---|
+| [godot-psx-style-demo v2 shaders (adapted in core/style/ps1/)](https://github.com/MenacingMecha/godot-psx-style-demo) | shader | MenacingMecha | github |
 
 ## Engine, tools and generated content
 

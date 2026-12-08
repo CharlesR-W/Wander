@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/relics/relic_avenue.gd" id="s"]
+
+[node name="rl_avenue" type="Node3D"]
+script = ExtResource("s")
+metadata/summary = "avenue of paired obelisks along points (default 60 m north, 12 m apart, 12 m wide), standing on the Terrain"

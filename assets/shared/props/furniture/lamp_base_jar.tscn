@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/furniture/mesh/lamp_base_jar.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/props/furniture/materials/lamp_ceramic_glaze.tres" id="ceramic"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_brass.tres" id="brass"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_wood_dark.tres" id="wooddark"]
+
+
+[node name="LampBaseJar" type="Node3D"]
+metadata/summary = "Ceramic ginger-jar lamp base (amber glaze) on a dark wood foot, brass collar and neck; put a Fixture lamp's centre 0.30 m above its origin, 0.17x0.17x0.18 m, gen_room_furniture.py, no collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("ceramic")
+surface_material_override/1 = ExtResource("brass")
+surface_material_override/2 = ExtResource("wooddark")

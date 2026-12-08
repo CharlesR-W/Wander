@@ -1,0 +1,306 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="PackedScene" path="res://assets/shared/environments/vista_golden_hour.tscn" id="environment"]
+[ext_resource type="Environment" path="res://assets/shared/environments/looks/vista_golden_hour.tres" id="lk_gold"]
+[ext_resource type="Environment" path="res://assets/shared/environments/looks/vista_clear_day.tres" id="lk_clear"]
+[ext_resource type="Script" path="res://core/kit/terrain.gd" id="terrain"]
+[ext_resource type="Material" path="res://assets/library/textures/red_sand/red_sand.tres" id="ground_mat"]
+[ext_resource type="Texture2D" path="res://assets/shared/prefabs/desert/textures/oasis_grass.png" id="grass_tex"]
+[ext_resource type="Script" path="res://assets/shared/prefabs/nature/nature_scatter.gd" id="scatter"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/water/water_pool.tscn" id="pool"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/palm_date_a.tscn" id="palm_date_a"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/palm_date_b.tscn" id="palm_date_b"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/palm_date_c.tscn" id="palm_date_c"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/reeds_plume.tscn" id="reeds_plume"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/reeds_green.tscn" id="reeds_green"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/grass_desert_tuft.tscn" id="grass_desert_tuft"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/boulder_sandstone_a.tscn" id="boulder_sandstone_a"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/boulder_sandstone_b.tscn" id="boulder_sandstone_b"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/boulder_sandstone_c.tscn" id="boulder_sandstone_c"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/boulder_sandstone_d.tscn" id="boulder_sandstone_d"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/tree_quiver_a.tscn" id="tree_quiver_a"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/tree_quiver_b.tscn" id="tree_quiver_b"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/deadwood_log.tscn" id="deadwood_log"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/deadwood_log_big.tscn" id="deadwood_log_big"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/deadwood_snag.tscn" id="deadwood_snag"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/deadwood_debris.tscn" id="deadwood_debris"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/deadwood_stump.tscn" id="deadwood_stump"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/shrub_desert_a.tscn" id="shrub_desert_a"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/shrub_desert_b.tscn" id="shrub_desert_b"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/shrub_oasis.tscn" id="shrub_oasis"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/succulent_rosette.tscn" id="succulent_rosette"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/succulent_shrub.tscn" id="succulent_shrub"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/veg_shrub_wide.tscn" id="veg_shrub_wide"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/veg_shrub_tall.tscn" id="veg_shrub_tall"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/veg_fern_clump.tscn" id="veg_fern_clump"]
+
+[node name="DesertPlants" type="Node3D"]
+script = ExtResource("place")
+title = "Desert plants"
+
+[node name="Environment" parent="." instance=ExtResource("environment")]
+looks = {"vista_golden_hour": ExtResource("lk_gold"), "vista_clear_day": ExtResource("lk_clear")}
+metadata/note = "WANDER_WEATHER=vista_clear_day ./wander shots desert-plants for midday"
+
+[node name="Ground" type="Node3D" parent="."]
+script = ExtResource("terrain")
+size = 240
+cell = 2.0
+relief = 0.12
+swell = 0.0
+material = ExtResource("ground_mat")
+footstep = "gravel"
+grass = 0
+grass_texture = ExtResource("grass_tex")
+grass_height = Vector2(0.22, 0.4)
+grass_width = 0.9
+grass_tint = Color(0.85, 0.82, 0.72, 1)
+grass_fade = Vector2(20, 30)
+pads = Array[AABB]([AABB(-11, -0.7, -46, 22, 0, 12)])
+pad_falloff = 7.0
+
+[node name="Pond" parent="." instance=ExtResource("pool")]
+position = Vector3(0, -0.1, -40)
+polygon = PackedVector2Array(-14, -4, -9, -8, 0, -8.5, 9, -7, 14, -2, 12, 5, 4, 8, -6, 7.5, -13, 4)
+
+[node name="Palms" type="Node3D" parent="."]
+position = Vector3(0, 0, -40)
+script = ExtResource("scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("palm_date_a"), ExtResource("palm_date_b"), ExtResource("palm_date_c")])
+weights = PackedFloat32Array(1, 0.8, 0.6)
+count = 60
+extent = Vector2(84, 60)
+disc = true
+core = 0.45
+edge_density = 0.12
+spacing = 1.0
+clumping = 0.25
+scale_range = Vector2(0.85, 1.15)
+tilt = 3.0
+cell_size = 16.0
+avoid = Array[Rect2]([Rect2(-15, -9, 30, 17.5)])
+seed = 2
+
+[node name="Understorey" type="Node3D" parent="."]
+position = Vector3(0, 0, -40)
+script = ExtResource("scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("shrub_oasis"), ExtResource("veg_shrub_wide"), ExtResource("veg_fern_clump"), ExtResource("reeds_green")])
+weights = PackedFloat32Array(1.4, 0.5, 0.6, 0.8)
+count = 110
+extent = Vector2(76, 54)
+disc = true
+core = 0.5
+edge_density = 0.1
+spacing = 1.2
+clumping = 0.45
+cell_size = 16.0
+avoid = Array[Rect2]([Rect2(-15, -9, 30, 17.5)])
+draw_distance = 90.0
+seed = 5
+
+[node name="ReedsPlume" type="Node3D" parent="."]
+position = Vector3(0, 0, -40)
+script = ExtResource("scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("reeds_plume"), ExtResource("reeds_plume"), ExtResource("reeds_green")])
+weights = PackedFloat32Array(1, 1, 0.5)
+line = PackedVector2Array(-14.00, -4.00, -9.00, -8.00, 0.00, -8.50, 9.00, -7.00, 14.00, -2.00, 12.00, 5.00, 4.00, 8.00, -6.00, 7.50, -13.00, 4.00, -14.00, -4.00)
+line_step = 0.55
+line_jitter = 0.7
+line_offset = 0.0
+scale_range = Vector2(0.8, 1.2)
+cell_size = 16.0
+seed = 7
+
+[node name="ReedsGreen" type="Node3D" parent="."]
+position = Vector3(0, 0, -40)
+script = ExtResource("scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("reeds_green"), ExtResource("reeds_plume")])
+weights = PackedFloat32Array(1, 0.4)
+line = PackedVector2Array(-15.68, -4.48, -10.08, -8.96, 0.00, -9.52, 10.08, -7.84, 15.68, -2.24, 13.44, 5.60, 4.48, 8.96, -6.72, 8.40, -14.56, 4.48, -15.68, -4.48)
+line_step = 0.8
+line_jitter = 1.0
+scale_range = Vector2(0.8, 1.2)
+cell_size = 16.0
+seed = 8
+
+[node name="DryCover" type="Node3D" parent="."]
+position = Vector3(70, 0, -30)
+script = ExtResource("scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("shrub_desert_a"), ExtResource("shrub_desert_b"), ExtResource("succulent_rosette"), ExtResource("succulent_shrub"), ExtResource("deadwood_debris"), ExtResource("grass_desert_tuft"), ExtResource("deadwood_log")])
+weights = PackedFloat32Array(0.8, 1.6, 1.2, 0.6, 0.5, 2, 0.25)
+count = 260
+extent = Vector2(70, 120)
+clumping = 0.5
+spacing = 1.4
+cell_size = 24.0
+seed = 11
+
+[node name="DryBig" type="Node3D" parent="."]
+position = Vector3(70, 0, -30)
+script = ExtResource("scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("tree_quiver_a"), ExtResource("tree_quiver_b"), ExtResource("deadwood_snag"), ExtResource("deadwood_log_big"), ExtResource("boulder_sandstone_a"), ExtResource("boulder_sandstone_b"), ExtResource("boulder_sandstone_c"), ExtResource("boulder_sandstone_d")])
+weights = PackedFloat32Array(1, 1, 0.6, 0.4, 0.8, 0.8, 1, 1.2)
+count = 45
+extent = Vector2(70, 120)
+clumping = 0.4
+spacing = 1.6
+cell_size = 24.0
+seed = 12
+
+[node name="LineUp" type="Node3D" parent="."]
+
+[node name="L_palm_date_a" parent="LineUp" instance=ExtResource("palm_date_a")]
+position = Vector3(-104, 0, 20)
+
+[node name="L_palm_date_b" parent="LineUp" instance=ExtResource("palm_date_b")]
+position = Vector3(-92, 0, 20)
+
+[node name="L_palm_date_c" parent="LineUp" instance=ExtResource("palm_date_c")]
+position = Vector3(-80, 0, 20)
+
+[node name="L_tree_quiver_a" parent="LineUp" instance=ExtResource("tree_quiver_a")]
+position = Vector3(-72, 0, 20)
+
+[node name="L_tree_quiver_b" parent="LineUp" instance=ExtResource("tree_quiver_b")]
+position = Vector3(-68, 0, 20)
+
+[node name="L_deadwood_snag" parent="LineUp" instance=ExtResource("deadwood_snag")]
+position = Vector3(-64.5, 0, 20)
+
+[node name="L_deadwood_log" parent="LineUp" instance=ExtResource("deadwood_log")]
+position = Vector3(-61, 0, 20)
+
+[node name="L_deadwood_log_big" parent="LineUp" instance=ExtResource("deadwood_log_big")]
+position = Vector3(-56, 0, 20)
+
+[node name="L_boulder_sandstone_a" parent="LineUp" instance=ExtResource("boulder_sandstone_a")]
+position = Vector3(-50.5, 0, 20)
+
+[node name="L_boulder_sandstone_b" parent="LineUp" instance=ExtResource("boulder_sandstone_b")]
+position = Vector3(-46.5, 0, 20)
+
+[node name="L_boulder_sandstone_c" parent="LineUp" instance=ExtResource("boulder_sandstone_c")]
+position = Vector3(-43, 0, 20)
+
+[node name="L_boulder_sandstone_d" parent="LineUp" instance=ExtResource("boulder_sandstone_d")]
+position = Vector3(-41, 0, 20)
+
+[node name="M_shrub_desert_a" parent="LineUp" instance=ExtResource("shrub_desert_a")]
+position = Vector3(-72, 0, 26)
+
+[node name="M_shrub_desert_b" parent="LineUp" instance=ExtResource("shrub_desert_b")]
+position = Vector3(-70, 0, 26)
+
+[node name="M_shrub_oasis" parent="LineUp" instance=ExtResource("shrub_oasis")]
+position = Vector3(-68.5, 0, 26)
+
+[node name="M_succulent_rosette" parent="LineUp" instance=ExtResource("succulent_rosette")]
+position = Vector3(-67.3, 0, 26)
+
+[node name="M_succulent_shrub" parent="LineUp" instance=ExtResource("succulent_shrub")]
+position = Vector3(-66, 0, 26)
+
+[node name="M_reeds_plume" parent="LineUp" instance=ExtResource("reeds_plume")]
+position = Vector3(-63.5, 0, 26)
+
+[node name="M_reeds_green" parent="LineUp" instance=ExtResource("reeds_green")]
+position = Vector3(-61.5, 0, 26)
+
+[node name="M_deadwood_debris" parent="LineUp" instance=ExtResource("deadwood_debris")]
+position = Vector3(-59.5, 0, 26)
+
+[node name="M_grass_desert_tuft" parent="LineUp" instance=ExtResource("grass_desert_tuft")]
+position = Vector3(-58, 0, 26)
+
+[node name="M_deadwood_stump" parent="LineUp" instance=ExtResource("deadwood_stump")]
+position = Vector3(-62, 0, 33)
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(0, 0, 15)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(0, 3, -40)
+
+[node name="ShotPalm3" type="Marker3D" parent="."]
+position = Vector3(-101, 1.62, 22.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-104, 7.5, 19.5)
+note = "3 m from palm_date_a, looking up into the crown"
+
+[node name="ShotPalmC3" type="Marker3D" parent="."]
+position = Vector3(-80, 1.62, 24)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-80, 2.6, 20)
+note = "3 m from the young palm_date_c"
+
+[node name="ShotDry3" type="Marker3D" parent="."]
+position = Vector3(-65, 1.62, 29.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-65, 0.4, 25.5)
+note = "3 m: dry shrubs, succulents, reeds, debris (second line-up row)"
+
+[node name="ShotRocks5" type="Marker3D" parent="."]
+position = Vector3(-58, 1.62, 26)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-47, 0.8, 20)
+note = "5-12 m: quivers, snag, logs and boulders of the line-up"
+
+[node name="ShotOasis30" type="Marker3D" parent="."]
+position = Vector3(6, 1.62, -6)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-2, 4, -42)
+note = "30 m: across the pond to the palm grove, reeds on the shore"
+
+[node name="ShotReeds" type="Marker3D" parent="."]
+position = Vector3(-6, 1.62, -26)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(2, 1.2, -38)
+note = "6-10 m: the reed fringe and the pond"
+
+[node name="ShotInside" type="Marker3D" parent="."]
+position = Vector3(-24, 1.62, -50)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(10, 3.5, -34)
+note = "inside the grove: densest view"
+
+[node name="ShotDry" type="Marker3D" parent="."]
+position = Vector3(40, 1.62, 10)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(80, 1, -40)
+note = "the dry side: shrubs, succulents, quivers, boulders"
+
+[node name="ShotOasis150" type="Marker3D" parent="."]
+position = Vector3(0, 1.62, 110)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 5, -40)
+note = "150 m: the oasis across open sand"
+
+[node name="ShotOasis150W" type="Marker3D" parent="."]
+position = Vector3(-110, 1.62, 40)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 5, -40)
+note = "150 m from the west, backlit"
+
+[node name="WpA" type="Marker3D" parent="."]
+position = Vector3(0, 0, 0)
+script = ExtResource("marker")
+kind = "waypoint"

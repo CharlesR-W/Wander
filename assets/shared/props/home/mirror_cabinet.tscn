@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/home/mesh/mirror_cabinet.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_enamel_white.tres" id="enamel"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_mirror.tres" id="mirror"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_chrome.tres" id="chrome"]
+
+[sub_resource type="BoxShape3D" id="shape_0p54_0p74_0p12"]
+size = Vector3(0.54, 0.74, 0.12)
+
+[node name="MirrorCabinet" type="StaticBody3D"]
+metadata/summary = "Wall-hung bathroom mirror cabinet with a framed mirror door and a pull (front -Z; origin at the centre, back at z +0.06). 0.54x0.14x0.74 m (w x d x h), gen_homefit.py, box collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("enamel")
+surface_material_override/1 = ExtResource("mirror")
+surface_material_override/2 = ExtResource("chrome")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0, 0)
+shape = SubResource("shape_0p54_0p74_0p12")

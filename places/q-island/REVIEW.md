@@ -1,0 +1,17 @@
+# Q Island: review
+
+**Verdict:** It mostly works as a small, quiet, foggy island: the walk from the jetty to the warm study and up the tower reads clearly. But the island is a flat rectangular slab, and the tower deck has nothing to look at, so the mystery stops at the edge of the lawn.
+
+## Changes, ranked (cheapest high-impact first)
+
+1. **The world edge looks like a tabletop (ShotBack, walk 17–20, plan).** The island is a perfect rectangle with straight, sharp edges dropping to flat water, and the few boulders sit inside it rather than on its rim. Fix: break up the outline. Put boulder_01/Rock013 rocks (several sizes, some half-sunk) along every edge, especially the corners and the two long sides seen from the deck. Bevel or slope the lawn edge down under the waterline so grass meets water at a shoreline rather than a cliff. Rotate or offset one or two edge segments so the silhouette isn't square.
+
+2. **The tower deck has no payoff (ShotDeck, walk 22–23).** The route ends at "look out over the fog", and the view is a uniform grey band with a telescope pointed at nothing. Fix: give the fog something to hide and reveal. Put two or three dark rock stacks or a small islet silhouette at 60–120 m in the telescope's direction, plus one faint warm point light or slow-blinking buoy light far out. Add a small lantern on the parapet so the deck has a warm accent like the study. The stairwell opening on the deck also has bright white/untextured trim slabs (ShotDeck, bottom-left; walk 21–22). Give them the stone or plank material.
+
+3. **The study windows are blank white panes (ShotStudy, walk 14–15).** Both windows show flat blown-out fog, with no glazing bars or sill, so they read as paper rectangles stuck on the wall. Fix: add a cross mullion and a deep sill to each, use a slightly tinted, slightly reflective glass plane, and put something just outside (a shrub, the terrace wall top, a rock) so there is depth. If the fog is still too bright, lower the interior exposure slightly or the sky energy seen through the panes.
+
+4. **Tower door looks broken (ShotTower, walk 18–20).** There is an untextured cream slab beside the opening, and the wooden door leaf stands out from the curved wall at an angle, floating rather than hinged. Fix: give the jamb/frame a dark wood or stone material, hinge the leaf at the jamb edge (open ~100° flat against the wall, or closed with a gap), and size it to the opening.
+
+5. **The lawn and path are bare (00_spawn, ShotPath, walk 02–09).** The lawn is a single flat green plane, and the gravel path and long terrace retaining wall are unbroken. Fix: scatter small rocks and a few grass/fern clumps along the path edges, put a beached rowboat or crate stack and a mooring post by the jetty, add a lamp post or cairn midway up the path, and break the retaining wall with a planter or a step in its height. Swap the bright blue plastic barrel by the cottage door (walk 12–13) for Barrel_02. It is the one modern object and it breaks the mood.
+
+6. **Lighting is flat and grey everywhere outside (all exterior views).** The fog and ambient light lift every shadow to the same mid-grey, so the warm lit windows and sconces barely register from the jetty, and they should be what draws the walker in. Fix: lower ambient/sky energy by ~20–30% and darken the fog colour slightly so the warm lamps glow against it. Also check the jetty lantern (00_spawn, walk 00): it is a bulb on a thin black line rising into the sky. Make it a proper post with an arm, or a short wire to a visible hook.

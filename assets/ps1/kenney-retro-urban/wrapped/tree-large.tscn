@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-urban/models/tree-large.glb" id="1_h8xmf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nn5ef"]
+size = Vector3(0.6, 2.975, 0.6)
+
+[node name="tree_large" type="Node3D" unique_id=664161091]
+metadata/kind = "tree"
+metadata/size_m = Vector3(4.5499997, 5.95, 4.5499997)
+metadata/min_m = Vector3(-2.2749999, 0, -2.2749999)
+metadata/source = "res://assets/ps1/kenney-retro-urban/models/tree-large.glb"
+metadata/scale = 3.5
+metadata/collision = "trunk"
+
+[node name="Model" type="Node3D" parent="." unique_id=1241573600 instance=ExtResource("1_h8xmf")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1187062666]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=306349110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4875, 0)
+shape = SubResource("BoxShape3D_nn5ef")

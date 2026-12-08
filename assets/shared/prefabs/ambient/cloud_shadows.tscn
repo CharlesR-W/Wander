@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/ambient/cloud_shadows.gd" id="s"]
+
+[node name="cloud_shadows" type="Node3D"]
+script = ExtResource("s")
+metadata/summary = "Cloud shadows drifting over land, sea and FarLand with the wind: one decal (a soft cloud mask, 3 x 1.6 km) following the camera. strength, coverage, cloud_size, cloud_speed. Sunny looks only."

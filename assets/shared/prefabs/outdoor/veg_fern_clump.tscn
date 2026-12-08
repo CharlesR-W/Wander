@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/fern_02/fern_02.gltf" id="m"]
+
+[node name="veg_fern_clump" type="Node3D"]
+metadata/radius = 0.8
+metadata/scatter = true
+metadata/summary = "Clump of four ferns, about 1.6 x 1.5 m and 0.4 m tall (Poly Haven fern_02 a-d); no collider, no shadow"
+metadata/tris = 6232
+
+[node name="Model" parent="." instance=ExtResource("m")]
+position = Vector3(0.000, -0.020, 0.000)
+
+[node name="fern_02_b" parent="Model"]
+position = Vector3(0.000, 0.000, 0.000)
+cast_shadow = 0
+
+[node name="fern_02_c" parent="Model"]
+position = Vector3(0.620, 0.000, 0.250)
+rotation_degrees = Vector3(0, 70, 0)
+cast_shadow = 0
+
+[node name="fern_02_a" parent="Model"]
+position = Vector3(-0.500, 0.000, 0.300)
+rotation_degrees = Vector3(0, 140, 0)
+cast_shadow = 0
+
+[node name="fern_02_d" parent="Model"]
+position = Vector3(0.050, 0.000, -0.550)
+rotation_degrees = Vector3(0, 200, 0)
+cast_shadow = 0
+
+[editable path="Model"]

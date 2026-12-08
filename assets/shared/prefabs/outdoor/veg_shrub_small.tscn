@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/shrub_02/shrub_02.gltf" id="m"]
+
+[sub_resource type="CylinderShape3D" id="col"]
+radius = 0.3
+height = 1.0
+
+[node name="veg_shrub_small" type="Node3D"]
+metadata/radius = 0.8
+metadata/scatter = true
+metadata/summary = "Small rounded green shrub, about 1.1 x 1.1 m and 1.2 m tall (Poly Haven shrub_02 d); core collider"
+metadata/tris = 5188
+
+[node name="Model" parent="." instance=ExtResource("m")]
+position = Vector3(-3.320, -0.040, 0.000)
+
+[node name="shrub_02_a" parent="Model"]
+visible = false
+
+[node name="shrub_02_b" parent="Model"]
+visible = false
+
+[node name="shrub_02_c" parent="Model"]
+visible = false
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("col")
+
+[editable path="Model"]

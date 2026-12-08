@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/street_lamp_01/street_lamp_01.gltf" id="model"]
+
+[sub_resource type="CylinderShape3D" id="post"]
+radius = 0.16
+height = 3.0
+
+[node name="StreetLampVictorian" type="Node3D"]
+metadata/summary = "Victorian cast-iron street lamp, 3.9 m, lantern lit warm (one unshadowed OmniLight3D, range 9 m) (Poly Haven street_lamp_01); post collider"
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="Light" type="OmniLight3D" parent="."]
+position = Vector3(0, 3.42, 0)
+light_color = Color(1, 0.76, 0.5, 1)
+light_energy = 1.6
+light_volumetric_fog_energy = 1.5
+omni_range = 9
+omni_attenuation = 1.2
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 1.5, 0)
+shape = SubResource("post")

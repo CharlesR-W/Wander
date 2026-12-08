@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/sound_point.gd" id="sp"]
+
+[node name="SoundStream" type="AudioStreamPlayer3D"]
+script = ExtResource("sp")
+sound_path = "res://assets/shared/audio/ambience/out_stream.ogg"
+volume_db = -8.0
+unit_size = 4.0
+max_distance = 45.0
+attenuation_filter_cutoff_hz = 6000.0
+attenuation_filter_db = -18.0
+metadata/summary = "A small stream or brook (out_stream, mono, -23 LUFS loop): put one every 15-25 m along the water, at the water surface. Audible to ~40 m; -8 dB at 4 m."

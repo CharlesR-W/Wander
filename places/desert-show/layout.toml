@@ -1,0 +1,187 @@
+# Desert kit showroom (docs/recipes/desert.md): a small piece of adv-canyon. A sand plain under a mesa wall,
+# a slot canyon through the mesa, a walled basin with a spring pool and palms, a gully up to the rim.
+# The land is terrain/landform.py (a copy of tools/wander/landforms/mesa_slot.py); this file places the
+# route, the views, the water, the plants and the air. Positions [x, z] stand on the height map.
+title = "Desert Show"
+environment = "vista_desert"
+
+spawn = { at = [0, 140], look = [2, 22, 40] }   # the mesa wall 100 m ahead, the slot a dark cleft in it
+
+# route: up the plain to the slot mouth, through the slot, out into the basin, round the pool, up the
+# gully to the rim and the overlook above the oasis
+waypoint = [
+  { at = [-4, 118] }, { at = [2, 88] }, { at = [3, 66] }, { at = [0.8, 48], name = "WpMouth" },
+  { at = [-1.3, 32.5] }, { at = [-5.1, 20.4] }, { at = [-0.5, 9.2] }, { at = [0.6, -3.2] }, { at = [1.4, -14.6] },
+  { at = [-0.9, -27], name = "WpReach" }, { at = [-0.3, -39] }, { at = [0.2, -51] }, { at = [0.8, -63], name = "WpSlotExit" },
+  { at = [-6, -86] }, { at = [-26, -100] }, { at = [-28, -126] }, { at = [-12, -144] }, { at = [4, -147], name = "WpDoor" },
+  { at = [24, -142] }, { at = [40, -128] }, { at = [47, -121], name = "WpGullyFoot" },
+  { at = [70, -134] }, { at = [92, -146] }, { at = [120, -142] }, { at = [140, -132] }, { at = [151, -104] },
+  { at = [150, -82], name = "WpGullyTop" }, { at = [128, -64] }, { at = [100, -70] }, { at = [72.5, -91.5], name = "WpOverlook" },
+]
+
+shot = [
+  { name = "ShotApproach", at = [0, 140], look = [2, 22, 40], note = "start: the mesa wall, the slot a cleft in it" },
+  { name = "ShotMouth", at = [3, 64], look = [-2, 10, 20], note = "the slot mouth: walls close in" },
+  { name = "ShotSlot", at = [-0.9, -27], look = [3, 9, -156], note = "dream 1: down the straight reach, across the pool to the north wall (room for bells, faces, a door)" },
+  { name = "ShotDoor", at = [-16, -134], look = [4, 12, -158], note = "the basin's straight north wall over the pool (room for a door)" },
+  { name = "ShotSlotExit", at = [0.4, -58], look = [3, 6, -156], note = "concept 1: the slot opens on the oasis" },
+  { name = "ShotPool", at = [-26, -102], look = [16, 4, -126], note = "concept 2: along the pool, basin walls lit beyond" },
+  { name = "ShotBasin", at = [36, -136], look = [-20, 10, -80], note = "across the basin to the slot exit" },
+  { name = "ShotOverlook", at = [72, -92], look = [6, 2, -116], note = "from the rim: down on the oasis" },
+  { name = "ShotPlain", at = [40, 100], look = [300, 20, 200], note = "the plain: buttes across the sand" },
+]
+
+[terrain]
+shape = "map"
+material = "res://assets/shared/materials/desert/ground_desert.tres"
+height_map = "res://places/desert-show/terrain/height.r16"
+size = 320
+cell = 1.0
+chunk = 64
+horizon = 3000
+relief = 0.05
+swell = 0.0
+far_relief = 0.0
+water = false
+rocks = 0
+skirt_fine_cell = 6.0
+cast_shadows = true   # canyon walls throw the shadows (sun_shadow_distance 150 in vista_desert)
+grass = 120000
+grass_textures = ["moor_tufts_grass"]
+grass_height = [0.2, 0.5]
+grass_width = 1.0
+grass_tint = [0.52, 0.62, 0.32, 1.0]
+grass_fade = [16.0, 30.0]
+grass_thin = 0.6
+grass_margin = 0.6
+grass_far = 0.5
+
+[[lake]]
+name = "pool"
+clarity = 1.6
+shallow_color = [0.3, 0.36, 0.22, 1]   # jade over sand
+deep_color = [0.05, 0.17, 0.14, 1]
+land_reflect = 0.6
+
+# far mesas and buttes all round, beyond the map's own buttes
+[[farland]]
+name = "Mesas"
+radius = 900
+far_radius = 3000
+layers = 3
+height = [70, 220]
+arc = 360
+coverage = [0.55, 0.85]
+ridged = 0.0
+cliff = 0.85
+color = [0.52, 0.3, 0.2, 1]
+far_color = [0.62, 0.46, 0.4, 1]
+rock_color = [0.56, 0.3, 0.2, 1]
+
+[[prop]]
+name = "extras"   # hand-made: wind, dust motes, haze in the slot and the basin, a raptor, the soundscape
+scene = "./extras.tscn"
+pos = [0, 0, 0]
+
+# nature (prefabs/desert, docs/recipes/desert.md "Plants"): palms round the pool, reeds in two arcs on its
+# shore (open toward the slot and toward the north wall), oasis bushes under the palms, dry scrub, quiver
+# trees and dead wood on the plain and the mesa, boulders on the talus at the wall feet
+[[scatter]]
+name = "OasisPalms"
+center = [3, -114]
+items = ["res://assets/shared/prefabs/desert/palm_date_a.tscn", "res://assets/shared/prefabs/desert/palm_date_b.tscn", "res://assets/shared/prefabs/desert/palm_date_c.tscn"]
+weights = [1, 1, 0.7]
+count = 24
+extent = [84, 60]
+disc = true
+core = 0.35
+edge_density = 0.25
+spacing = 2.0
+max_slope = 0.4
+avoid = [[-19, -13, 38, 26], [-22, -42, 48, 9]]   # local: the pool, the foot of the north wall
+seed = 21
+
+[[scatter]]
+name = "ReedsWest"
+center = [3, -114]
+items = ["res://assets/shared/prefabs/desert/reeds_plume.tscn", "res://assets/shared/prefabs/desert/reeds_green.tscn"]
+weights = [1, 1.3]
+count = 60
+line = [[-3.2, 12.3], [-6.8, 11.6], [-10.0, 10.5], [-12.9, 8.9], [-15.3, 7.0], [-17.0, 4.9], [-18.1, 2.5], [-18.5, 0.0], [-18.1, -2.5], [-17.0, -4.9], [-15.3, -7.0], [-12.9, -8.9], [-10.0, -10.5], [-6.8, -11.6], [-3.2, -12.3]]
+line_step = 1.1
+line_jitter = 1.4
+spacing = 0.4
+seed = 22
+
+[[scatter]]
+name = "ReedsEast"
+center = [3, -114]
+items = ["res://assets/shared/prefabs/desert/reeds_plume.tscn", "res://assets/shared/prefabs/desert/reeds_green.tscn"]
+weights = [1, 1.3]
+count = 50
+line = [[6.3, -11.7], [9.7, -10.6], [12.7, -9.1], [15.2, -7.2], [17.0, -5.0], [18.1, -2.5], [18.5, 0.0], [18.1, 2.5], [17.0, 5.0], [15.2, 7.2], [12.7, 9.1], [9.7, 10.6], [6.3, 11.7]]
+line_step = 1.1
+line_jitter = 1.4
+spacing = 0.4
+seed = 23
+
+[[scatter]]
+name = "OasisBushes"
+center = [3, -114]
+items = ["res://assets/shared/prefabs/desert/shrub_oasis.tscn", "res://assets/shared/prefabs/desert/grass_desert_tuft.tscn", "res://assets/shared/prefabs/desert/reeds_green.tscn"]
+weights = [1, 1.5, 0.6]
+count = 70
+extent = [76, 52]
+disc = true
+core = 0.5
+edge_density = 0.2
+spacing = 1.2
+clumping = 0.4
+max_slope = 0.4
+avoid = [[-19, -13, 38, 26], [-22, -42, 48, 9]]
+seed = 24
+
+[[scatter]]
+name = "DryScrub"
+items = ["res://assets/shared/prefabs/desert/grass_desert_tuft.tscn", "res://assets/shared/prefabs/desert/shrub_desert_b.tscn", "res://assets/shared/prefabs/desert/shrub_desert_a.tscn", "res://assets/shared/prefabs/desert/succulent_rosette.tscn", "res://assets/shared/prefabs/desert/succulent_shrub.tscn"]
+weights = [3, 1.5, 1, 1, 0.5]
+count = 700
+extent = [320, 320]
+clumping = 0.55
+max_slope = 0.45
+avoid = [[-60, -168, 130, 110]]   # the oasis basin
+seed = 25
+
+[[scatter]]
+name = "PlainTrees"
+items = ["res://assets/shared/prefabs/desert/tree_quiver_a.tscn", "res://assets/shared/prefabs/desert/tree_quiver_b.tscn", "res://assets/shared/prefabs/desert/deadwood_snag.tscn", "res://assets/shared/prefabs/desert/deadwood_log.tscn", "res://assets/shared/prefabs/desert/deadwood_debris.tscn", "res://assets/shared/prefabs/desert/deadwood_stump.tscn"]
+weights = [1, 1, 0.8, 1, 1.2, 0.6]
+count = 45
+extent = [320, 320]
+clumping = 0.4
+max_slope = 0.35
+avoid = [[-60, -168, 130, 110], [-8, 40, 16, 120]]   # the basin; the approach to the slot mouth
+seed = 26
+
+[[scatter]]
+name = "TalusBoulders"
+items = ["res://assets/shared/prefabs/desert/boulder_sandstone_a.tscn", "res://assets/shared/prefabs/desert/boulder_sandstone_b.tscn", "res://assets/shared/prefabs/desert/boulder_sandstone_c.tscn", "res://assets/shared/prefabs/desert/boulder_sandstone_d.tscn"]
+weights = [1, 1, 1.5, 2]
+count = 160
+extent = [320, 320]
+min_slope = 0.36   # over the gully ramp (0.3), or boulders land on its floor
+max_slope = 0.9
+clumping = 0.3
+avoid = [[-22, -160, 52, 10]]   # the foot of the north wall
+seed = 27
+
+[[scatter]]
+name = "SlotStones"   # fallen stones at the slot's wall feet (the rounded foot is the only gentle slope there)
+center = [0, -20]
+items = ["res://assets/shared/prefabs/desert/boulder_sandstone_d.tscn"]
+count = 50
+extent = [30, 110]
+min_slope = 0.32
+max_slope = 0.7
+scale_range = [0.4, 0.75]
+seed = 28

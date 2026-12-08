@@ -1,0 +1,153 @@
+{
+ "duration_api_ms": 279715,
+ "stop_reason": "end_turn",
+ "session_id": "4c1592c0-3e1c-4ec2-b40c-3b1d60aba91d",
+ "total_cost_usd": 1.1337933,
+ "usage": {
+  "input_tokens": 132,
+  "cache_creation_input_tokens": 92999,
+  "cache_read_input_tokens": 4335019,
+  "output_tokens": 32788,
+  "output_tokens_details": {
+   "thinking_tokens": 16806
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 92999,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1135,
+    "cache_read_input_tokens": 110633,
+    "cache_creation_input_tokens": 1065,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1065
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1424,
+   "outputTokens": 18,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001514,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 132,
+   "outputTokens": 32788,
+   "cacheReadInputTokens": 4335019,
+   "cacheCreationInputTokens": 92999,
+   "webSearchRequests": 0,
+   "costUSD": 1.1336419000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 16806,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 92999,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 70,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**What I built.** A foggy island you arrive on by a wooden jetty. You walk up a flagstone yard, then a stone stair, to a stone keeper's cottage with a book-lined study. The study has the brass armillary and a readable keeper's note. Beside the yard stands a round stone tower with a spiral stair up to a deck. There you look out over open fog and sea, with a far wooded shore at the edge. The scene has two buoys offshore and sea and wind sound.\n\n**Render runs used.** 14 of 15: 7 `walk`, 5 draft `shots`, 1 full `shots`, 1 `perf`. The last `walk` (all 7 legs ok) ran before the full `shots` and `perf`, and I changed nothing after it.\n\n**Quality bar.**\n\n| # | Item | Result |\n|---|---|---|\n| 1 | Light source and real darkness in every view | pass (study desk lamp, tower lantern, fog) |\n| 2 | No grey, untextured or stretched surfaces | pass |\n| 3 | Nothing floating, sunk or intersecting | pass |\n| 4 | No bare wall or floor filling half a view | pass |\n| 5 | Edges are fog, sea or trees | pass |\n| 6 | Named elements visible | pass (jetty at spawn, cottage, study desk, tower deck sea view) |\n| 7 | `walk` all ok and the spawn view invites a walk | pass |\n\nPerf median was about 26 ms on both views I measured, `00_spawn` and `Shot_jetty_End`, under the 40 ms target.\n\nOne weakness: the jetty runs over grass with sea only at its sides, so the arrival is weaker than I wanted. I ran out of render budget before fixing it.\n\n**places/q2-island/GAPS.md**\n\n```\n# Gaps (q2-island)\n- **Porch step-up blocks `walk` (and the player's capsule may snag too).** out_porch's 12 cm stoop riser\n  got the walker `stuck` from yard.E, yard.N and slope.N. Fixed by hand with two invisible tilted\n  box colliders (`Ramp1`, `Ramp2`, 13.5 deg) in place.tscn. The module should ship its own ramp.\n- **Tower walk needs `metadata/nav_partition = 2` on the place root** (known from mod-out-tower);\n  added by hand. Scaffold should copy it from out_tower.\n- **No way to place a module's terrain relationship:** with a jetty off the yard the island size/shore\n  decide whether the deck is buried or a cliff stands in front of it. ~6 draft renders spent on\n  centre/radius/shore. The final jetty still runs over grass; the sea shows only at the sides. Wanted:\n  a `beach`/`landing` module or a terrain flag that lowers ground along a module's footprint.\n- out_path_slope has a \"LOOKOUT\" fingerpost with no lookout in this level; no way to retext it\n  without copying the module.\n- cur_study already has the armillary, so my \"one odd brass instrument\" touch was only a note.\n- Tower beam sprite is visible in fog as a faint cone; nice, but not asked for.\n- Time lost: ~25 min on terrain/jetty and walk-stuck diagnosis. Downloads: 0.\n- Mistake: line-number sed on place.tscn after its header changed clobbered the root node (restored).\n```",
+ "ttft_ms": 1389,
+ "type": "result",
+ "duration_ms": 1444930,
+ "uuid": "bfa919d9-02dc-43fc-9ebc-115f4f98351e",
+ "ttft_stream_ms": 1103,
+ "time_to_request_ms": 181,
+ "first_content_frame_ms": 1103,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1424,
+   "outputTokens": 18,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001514,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 132,
+   "outputTokens": 32788,
+   "cacheReadInputTokens": 4335019,
+   "cacheCreationInputTokens": 92999,
+   "webSearchRequests": 0,
+   "costUSD": 1.1336419000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 16806,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 92999,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2026-12-22T01:53:32.688Z",
+ "written_at": "2026-12-07T19:46:17.150Z"
+}

@@ -1,0 +1,56 @@
+# Stone stag bench: one ravine, the stone stag bridge across it (assets/shared/prefabs/forest/stone_stag.tscn).
+title = "Stag Bench"
+environment = "res://assets/shared/prefabs/forest/env/forest_mist.tscn"
+
+spawn = { at = [0, 40], look = [0, 21, 0] }
+
+waypoint = [
+  { at = [0, 24], name = "WpSouthLip" },
+  { at = [0, 22.6, 0], name = "WpBack" },
+  { at = [0, -22], name = "WpNorthLip" },
+  { at = [-6, -40], name = "WpNorth" },
+]
+
+shot = [
+  { name = "ShotApproach", at = [0, 26], look = [0, 21.5, -10], note = "walking up to it from the south lip: along its back to the head" },
+  { name = "ShotSide", at = [-38, 17], look = [2, 15, -4], note = "from the south rim, west: the flank across the ravine" },
+  { name = "ShotFloor", at = [-30, 1.5], look = [0, 15, 0], note = "on the ravine floor: up at the belly over the stream" },
+  { name = "ShotBack", at = [0, 24.3, 4], look = [4, 23, -26], note = "on its back mid-span, toward the head and antlers" },
+  { name = "ShotHead", at = [-2, -19], look = [9, 22, -25], note = "stepping off onto the north bank beside its cheek" },
+  { name = "ShotHeadOn", at = [-4, -50], look = [4, 26, -18], note = "from the north: the sleeping head and antlers" },
+  { name = "ShotNorthApproach", at = [-1.5, -38], look = [3, 22.5, -14], note = "walking up from the north (head end): its face beside the path, the back beyond" },
+  { name = "ShotCheek", at = [-1, -24], look = [8, 22, -28], note = "on the north bank beside its cheek" },
+]
+
+[terrain]
+shape = "map"
+material = "res://assets/shared/prefabs/forest/materials/ground_forest.tres"
+height_map = "res://places/stag-bench/terrain/height.r16"
+size = 160
+cell = 2.0
+chunk = 64
+horizon = 1000
+relief = 0.1
+swell = 0.0
+far_relief = 0.0
+water = false
+rocks = 0
+skirt_fine_cell = 6.0
+grass = 40000
+grass_textures = ["res://assets/shared/prefabs/forest/textures/forest_tuft_fern.png", "res://assets/shared/prefabs/forest/textures/forest_tuft_fern.png", "res://assets/shared/prefabs/forest/textures/forest_tuft_herb.png"]
+grass_height = [0.35, 0.9]
+grass_width = 1.5
+grass_tint = [0.55, 0.65, 0.45, 1.0]
+grass_fade = [16.0, 30.0]
+grass_thin = 0.6
+grass_margin = 0.6
+
+[[river]]
+name = "stream"
+
+[[prop]]
+name = "Stag"
+scene = "res://assets/shared/prefabs/forest/stone_stag.tscn"
+at = [0, 0]
+yaw = 0
+level = 20.0

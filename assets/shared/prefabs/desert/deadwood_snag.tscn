@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/tree_dead.tscn" id="snag"]
+
+[node name="deadwood_snag" type="Node3D"]
+metadata/summary = "Dead desert tree (a bleached acacia-like snag): the nature set's tree_dead at 0.62x, 2.9 x 3.1 m, 5.6 m tall. Near 1514 tris to 32 m, then a 96-tri impostor; shadow proxy; trunk collider. Hand-written wrapper (edit nature/tree_dead via gen_trees.py)"
+metadata/radius = 1.08
+metadata/scatter = true
+metadata/tris = 1514
+metadata/tris_far = 96
+metadata/height = 5.6
+
+[node name="Snag" parent="." instance=ExtResource("snag")]
+scale = Vector3(0.62, 0.62, 0.62)

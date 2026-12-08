@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/cheiridopsis_succulent/cheiridopsis_succulent.gltf" id="m"]
+
+[node name="succulent_rosette" type="Node3D"]
+metadata/summary = "Low clump of grey-green finger-leaved succulent (Poly Haven cheiridopsis_succulent c, scaled 1.7x). 0.40 x 0.45 m, 0.34 m tall; 3936 tris (decimated scan, auto-LOD); visible to 40 m; no collider; no shadow"
+metadata/radius = 0.2
+metadata/scatter = true
+metadata/tris = 3936
+metadata/height = 0.34
+
+[node name="Model" parent="." instance=ExtResource("m")]
+position = Vector3(0.4276, 0.0733, -0.3076)
+scale = Vector3(1.7, 1.7, 1.7)
+
+[node name="cheiridopsis_succulent_a_LOD0" parent="Model"]
+visible = false
+
+[node name="cheiridopsis_succulent_b_LOD0" parent="Model"]
+visible = false
+
+[node name="cheiridopsis_succulent_c_LOD0" parent="Model"]
+visibility_range_end = 40
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+cast_shadow = 0
+
+[node name="cheiridopsis_succulent_d_LOD0" parent="Model"]
+visible = false
+
+[node name="cheiridopsis_succulent_e_LOD0" parent="Model"]
+visible = false
+
+[node name="cheiridopsis_succulent_f_LOD0" parent="Model"]
+visible = false
+
+[node name="cheiridopsis_succulent_g_LOD0" parent="Model"]
+visible = false
+
+[node name="cheiridopsis_succulent_h_LOD0" parent="Model"]
+visible = false
+
+[node name="cheiridopsis_succulent_i_LOD0" parent="Model"]
+visible = false
+
+[editable path="Model"]

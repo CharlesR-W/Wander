@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/marble_bust_01/marble_bust_01.gltf" id="bust"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/relics/materials/rl_statue_bust.tres" id="stone"]
+
+[sub_resource type="BoxShape3D" id="head"]
+size = Vector3(7.5, 8.5, 8.5)
+
+[node name="rl_colossal_head" type="Node3D"]
+metadata/summary = "Colossal head (relics): the Poly Haven marble bust at 40x, sunk to the chin, tilted and gazing a little upward, 8 m tall, about 8 x 10 m; face toward +Z. Weathered-stone shader (relic_statue.gdshader) over the scan. Box collider"
+metadata/pad = Vector2(10, 11)
+metadata/radius = 6.0
+
+[node name="Bust" parent="." instance=ExtResource("bust")]
+transform = Transform3D(39.2651, 7.5581, -1.0622, -7.6324, 38.883, -5.4646, 0, 5.5669, 39.6107, 0, -12.3, 0)
+
+[node name="marble_bust_01" parent="Bust"]
+surface_material_override/0 = ExtResource("stone")
+
+[node name="Body" type="StaticBody3D" parent="."]
+metadata/footstep = "stone"
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 3.5, 0.5)
+shape = SubResource("head")

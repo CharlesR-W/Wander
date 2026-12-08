@@ -1,0 +1,18 @@
+newmtl body
+Kd 0.8 0.8 0.8
+
+newmtl dial_card
+Kd 0.8 0.8 0.8
+
+newmtl steel
+Kd 0.8 0.8 0.8
+
+newmtl ink
+Kd 0.8 0.8 0.8
+
+newmtl brass
+Kd 0.8 0.8 0.8
+
+newmtl cord
+Kd 0.8 0.8 0.8
+

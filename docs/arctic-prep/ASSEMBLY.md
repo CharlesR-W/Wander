@@ -7,7 +7,7 @@ sets the shared nodes (weather, snowfield, look), and wires cross-wing reference
 changing after assembly (instanced scenes pick that up), so write nothing that copies wing content.
 
 Read first: `AGENTS.md`, `docs/arctic-prep/MASTER_PLAN.md`, `docs/arctic-prep/WING_BRIEF.md`,
-`docs/RECIPES.md` (every wing has a section with its interface notes), the dev places
+`docs/RECIPES.md` (links to each wing's interface notes in `docs/recipes/arctic-*.md`), the dev places
 `places/as-*/place.tscn` (each shows how its wing is instanced, with which Weather/Snowfield/look
 settings), and `places/arctic-station/brief.md` (the user's direction, verbatim sections).
 
@@ -25,7 +25,7 @@ settings), and `places/arctic-station/brief.md` (the user's direction, verbatim 
 | far_room.tscn | FarRoom | (0, 0.8824, −141.0) |
 | cavern.tscn | Cavern | (−112, −23, −6.2) |
 
-Verify each against the wing's dev place and RECIPES section before trusting this table; where they
+Verify each against the wing's dev place and recipe topic file before trusting this table; where they
 disagree, the wing's own notes win, and tell me. A rail line v2 (`wings/crossing_v2.tscn`, far room
 moved to about z −262) is being built separately (`docs/arctic-prep/RAIL_V2.md`); assemble with v1
 and keep the crossing/far-room placement easy to swap.
@@ -38,7 +38,7 @@ and keep the crossing/far-room placement easy to swap.
   the far room's west pilaster (x −1.585..−1.165, 6 cm proud, face at z −141.36). Use the free
   strip: (−1.06, 2.03, −141.3). If the box is in the crossing wing, override its position from the
   master place and tell me so the crossing builder can fix the source.
-- Place root: `nav_partition = 2` (see the harness/RECIPES for what it does; the cavern and
+- Place root: `nav_partition = 2` (see `docs/recipes/arctic-observatory.md` for what it does; the cavern and
   crossing builders asked for it).
 - Weather: one global `Weather` in the master place with `sound_blizzard = arctic_blizzard_howl.ogg`,
   `volume_db −8`, `indoor_volume_db −12`, `indoor_cutoff_hz 600` (SOUND_PLAN §4 "Orchestrator").

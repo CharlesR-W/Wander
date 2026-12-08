@@ -1,0 +1,593 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/module_lights.gd" id="module_lights"]
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/doorway.gd" id="doorway"]
+[ext_resource type="PackedScene" path="res://assets/shared/environments/foggy_island.tscn" id="environment"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/trim_paint.tres" id="trim"]
+[ext_resource type="Material" path="res://assets/shared/materials/door_wood.tres" id="leafmat"]
+[ext_resource type="Material" path="res://assets/shared/materials/knob.tres" id="knob"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/stone_cloister.tscn" id="m_stone_cloister"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/stone_turret.tscn" id="m_stone_turret"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/stone_crypt.tscn" id="m_stone_crypt"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/stone_chapel.tscn" id="m_stone_chapel"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/stone_scriptorium.tscn" id="m_stone_scriptorium"]
+[ext_resource type="Script" path="res://core/kit/terrain.gd" id="terrain"]
+[ext_resource type="Material" path="res://assets/shared/environments/ground/grass_shore.tres" id="t_material"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_ashlar_dark.tres" id="casing_stone_ashlar_dark"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_door_planks.tres" id="leaf_stone_door_planks"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_iron.tres" id="knob_stone_iron"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_oak.tres" id="casing_stone_oak"]
+
+[node name="ModOldStone" type="Node3D"]
+script = ExtResource("place")
+title = "Mod: Old stone"
+vfog_grid = Vector2i(64, 64)
+shadow_filter = 1
+
+
+[node name="ModuleLights" type="Node" parent="."]
+script = ExtResource("module_lights")
+
+[node name="Environment" parent="." instance=ExtResource("environment")]
+
+[node name="Ground" type="Node3D" parent="."]
+position = Vector3(-6, 0, 8)
+script = ExtResource("terrain")
+size = 130
+shape = "island"
+island_radius = 34
+shore = 8
+coast_noise = 3
+water = true
+water_level = -0.8
+relief = 0.2
+swell = 0.5
+grass = 3000
+rocks = 8
+material = ExtResource("t_material")
+footstep = "grass"
+pads = Array[AABB]([AABB(4.65, 0, -11, 2.95, 0, 6), AABB(7.6, 0, -11, 3, 0, 6), AABB(1.35, -0.04, -11, 3.3, 0, 4.9), AABB(1.2, -1.44, -20.65, 5.3, 0, 9.65), AABB(4.65, 0, -5, 2.95, 0, 6), AABB(7.6, 0, -5, 3, 0, 6), AABB(-0.85, -0.04, -5.45, 5.5, 0, 9.3), AABB(4.65, 0, 1, 2.95, 0, 6), AABB(7.6, 0, 1, 3, 0, 6), AABB(4.65, 0, 7, 2.95, 0, 6), AABB(7.6, 0, 7, 3, 0, 6), AABB(-3.65, -0.04, 5.15, 8.3, 0, 5.3)])
+clear = Array[AABB]([AABB(4.15, -0.6, -11.5, 6.95, 0, 7), AABB(0.85, -0.15, -11.5, 4.3, 0, 5.9), AABB(0.7, -1.55, -21.15, 6.3, 0, 10.65), AABB(4.15, -0.6, -5.5, 6.95, 0, 7), AABB(-1.35, -0.15, -5.95, 6.5, 0, 10.3), AABB(4.15, -0.6, 0.5, 6.95, 0, 7), AABB(4.15, -0.6, 6.5, 6.95, 0, 7), AABB(-4.15, -0.15, 4.65, 9.3, 0, 6.3)])
+
+[node name="cloistera" parent="." instance=ExtResource("m_stone_cloister")]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="CapW2" type="Node3D" parent="cloistera"]
+position = Vector3(-1.35, 0, 2.2)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("casing_stone_ashlar_dark")
+leaf_material = ExtResource("leaf_stone_door_planks")
+knob_material = ExtResource("knob_stone_iron")
+
+[node name="turret" parent="." instance=ExtResource("m_stone_turret")]
+position = Vector3(-3, 0, -0.55)
+rotation_degrees = Vector3(0, -180, 0)
+
+[node name="CapSUp" type="Node3D" parent="turret"]
+position = Vector3(0.85, 3, 2.45)
+rotation_degrees = Vector3(0, -180, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("casing_stone_ashlar_dark")
+leaf_material = ExtResource("leaf_stone_door_planks")
+knob_material = ExtResource("knob_stone_iron")
+
+[node name="CapEUp" type="Node3D" parent="turret"]
+position = Vector3(1.65, 3, 1.65)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("casing_stone_ashlar_dark")
+leaf_material = ExtResource("leaf_stone_door_planks")
+knob_material = ExtResource("knob_stone_iron")
+
+[node name="crypt" parent="." instance=ExtResource("m_stone_crypt")]
+position = Vector3(-2.15, -1.4, -9.5)
+rotation_degrees = Vector3(0, -180, 0)
+
+[node name="CapS" type="Node3D" parent="crypt"]
+position = Vector3(0, 0, 3.15)
+rotation_degrees = Vector3(0, -180, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("casing_stone_ashlar_dark")
+leaf_material = ExtResource("leaf_stone_door_planks")
+knob_material = ExtResource("knob_stone_iron")
+
+[node name="cloisterb" parent="." instance=ExtResource("m_stone_cloister")]
+position = Vector3(0, 0, 6)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="CapW2" type="Node3D" parent="cloisterb"]
+position = Vector3(-1.35, 0, 2.2)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("casing_stone_ashlar_dark")
+leaf_material = ExtResource("leaf_stone_door_planks")
+knob_material = ExtResource("knob_stone_iron")
+
+[node name="chapel" parent="." instance=ExtResource("m_stone_chapel")]
+position = Vector3(-4.1, 0, 7.2)
+rotation_degrees = Vector3(0, -180, 0)
+
+[node name="CapS" type="Node3D" parent="chapel"]
+position = Vector3(0, 0, 4.65)
+rotation_degrees = Vector3(0, -180, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("casing_stone_ashlar_dark")
+leaf_material = ExtResource("leaf_stone_door_planks")
+knob_material = ExtResource("knob_stone_iron")
+
+[node name="cloisterc" parent="." instance=ExtResource("m_stone_cloister")]
+position = Vector3(0, 0, 12)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="CapW1" type="Node3D" parent="cloisterc"]
+position = Vector3(-1.35, 0, -2.2)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("casing_stone_ashlar_dark")
+leaf_material = ExtResource("leaf_stone_door_planks")
+knob_material = ExtResource("knob_stone_iron")
+
+[node name="CapW2" type="Node3D" parent="cloisterc"]
+position = Vector3(-1.35, 0, 2.2)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("casing_stone_ashlar_dark")
+leaf_material = ExtResource("leaf_stone_door_planks")
+knob_material = ExtResource("knob_stone_iron")
+
+[node name="cloisterd" parent="." instance=ExtResource("m_stone_cloister")]
+position = Vector3(0, 0, 18)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="CapW2" type="Node3D" parent="cloisterd"]
+position = Vector3(-1.35, 0, 2.2)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("casing_stone_ashlar_dark")
+leaf_material = ExtResource("leaf_stone_door_planks")
+knob_material = ExtResource("knob_stone_iron")
+
+[node name="scriptorium" parent="." instance=ExtResource("m_stone_scriptorium")]
+position = Vector3(-5.5, 0, 15.8)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CapN" type="Node3D" parent="scriptorium"]
+position = Vector3(0, 0, -4.15)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("casing_stone_oak")
+leaf_material = ExtResource("leaf_stone_door_planks")
+knob_material = ExtResource("knob_stone_iron")
+
+[node name="Joins" type="Node3D" parent="."]
+
+[node name="Join_cloistera-W1_turret-WLow" type="Node3D" parent="Joins"]
+position = Vector3(-1.35, 0, -2.2)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0.15
+leaf = "none"
+trim_material = ExtResource("casing_stone_ashlar_dark")
+leaf_material = ExtResource("leaf_stone_door_planks")
+knob_material = ExtResource("knob_stone_iron")
+
+[node name="SkyPortal" type="VisibleOnScreenNotifier3D" parent="Joins/Join_cloistera-W1_turret-WLow" groups=["sky_portals"]]
+aabb = AABB(-0.5, 0, -0.6, 1, 2.1, 1.2)
+
+[node name="Join_turret-SLow_crypt-N" type="Node3D" parent="Joins"]
+position = Vector3(-2.15, 0, -3)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0.15
+leaf = "none"
+trim_material = ExtResource("casing_stone_ashlar_dark")
+leaf_material = ExtResource("leaf_stone_door_planks")
+knob_material = ExtResource("knob_stone_iron")
+
+[node name="Join_cloisterb-W1_chapel-W" type="Node3D" parent="Joins"]
+position = Vector3(-1.35, 0, 3.8)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0.15
+leaf = "none"
+trim_material = ExtResource("casing_stone_ashlar_dark")
+leaf_material = ExtResource("leaf_stone_door_planks")
+knob_material = ExtResource("knob_stone_iron")
+
+[node name="SkyPortal" type="VisibleOnScreenNotifier3D" parent="Joins/Join_cloisterb-W1_chapel-W" groups=["sky_portals"]]
+aabb = AABB(-0.5, 0, -0.6, 1, 2.1, 1.2)
+
+[node name="Join_cloisterd-W1_scriptorium-S" type="Node3D" parent="Joins"]
+position = Vector3(-1.35, 0, 15.8)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0.15
+leaf = "none"
+trim_material = ExtResource("casing_stone_ashlar_dark")
+trim_material_out = ExtResource("casing_stone_oak")
+leaf_material = ExtResource("leaf_stone_door_planks")
+knob_material = ExtResource("knob_stone_iron")
+
+[node name="SkyPortal" type="VisibleOnScreenNotifier3D" parent="Joins/Join_cloisterd-W1_scriptorium-S" groups=["sky_portals"]]
+aabb = AABB(-0.5, 0, -0.6, 1, 2.1, 1.2)
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="Spawn" type="Marker3D" parent="Markers"]
+position = Vector3(0, 0, 0)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(-1.35, 0, -2.2)
+
+[node name="Waypoint_turret" type="Marker3D" parent="Markers"]
+position = Vector3(-2.15, 0, -2.35)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 1
+
+[node name="Waypoint2_turret" type="Marker3D" parent="Markers"]
+position = Vector3(-3.85, 3, -2.35)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 2
+
+[node name="Waypoint_crypt" type="Marker3D" parent="Markers"]
+position = Vector3(-2.15, -1.4, -10.5)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 3
+
+[node name="Waypoint2_crypt" type="Marker3D" parent="Markers"]
+position = Vector3(-2.15, 0, -3.65)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 4
+
+[node name="Waypoint_cloisterb" type="Marker3D" parent="Markers"]
+position = Vector3(0, 0, 6)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 5
+
+[node name="Waypoint_chapel" type="Marker3D" parent="Markers"]
+position = Vector3(-4.1, 0, 6.2)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 6
+
+[node name="Waypoint2_chapel" type="Marker3D" parent="Markers"]
+position = Vector3(-4.1, 0.2, 10.1)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 7
+
+[node name="Waypoint_cloisterc" type="Marker3D" parent="Markers"]
+position = Vector3(0, 0, 12)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 8
+
+[node name="Waypoint_cloisterd" type="Marker3D" parent="Markers"]
+position = Vector3(0, 0, 18)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 9
+
+[node name="Waypoint_scriptorium" type="Marker3D" parent="Markers"]
+position = Vector3(-2.9, 0, 17.25)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 10
+
+[node name="Waypoint2_scriptorium" type="Marker3D" parent="Markers"]
+position = Vector3(-8.1, 0, 17.25)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 11
+
+[node name="Shot_cloistera_Walk" type="Marker3D" parent="Markers"]
+position = Vector3(0, 1.62, -2.6)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 1.5, 2.8)
+note = "cloistera: module view ViewWalk"
+
+[node name="Shot_cloistera_Garth" type="Marker3D" parent="Markers"]
+position = Vector3(-0.9, 1.62, -0.6)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(3.4, 1, 0.8)
+note = "cloistera: module view ViewGarth"
+
+[node name="Shot_turret_Foot" type="Marker3D" parent="Markers"]
+position = Vector3(-2.7, 1.62, -2.65)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-2.1, 2.2, 0.85)
+note = "turret: module view ViewFoot"
+
+[node name="Shot_turret_Landing" type="Marker3D" parent="Markers"]
+position = Vector3(-2.2, 3.12, 1.15)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-3.9, 3, -2.45)
+note = "turret: module view ViewLanding"
+
+[node name="Shot_crypt_Door" type="Marker3D" parent="Markers"]
+position = Vector3(-2.15, 0.22, -12.1)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-2.15, 0, -6)
+note = "crypt: module view ViewDoor"
+
+[node name="Shot_crypt_Vault" type="Marker3D" parent="Markers"]
+position = Vector3(-2.95, 0.22, -6.9)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.35, -0.4, -11.7)
+note = "crypt: module view ViewVault"
+
+[node name="Shot_cloisterb_Walk" type="Marker3D" parent="Markers"]
+position = Vector3(0, 1.62, 3.4)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 1.5, 8.8)
+note = "cloisterb: module view ViewWalk"
+
+[node name="Shot_cloisterb_Garth" type="Marker3D" parent="Markers"]
+position = Vector3(-0.9, 1.62, 5.4)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(3.4, 1, 6.8)
+note = "cloisterb: module view ViewGarth"
+
+[node name="Shot_chapel_Nave" type="Marker3D" parent="Markers"]
+position = Vector3(-4.1, 1.62, 3.1)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-4.1, 1.6, 11.6)
+note = "chapel: module view ViewNave"
+
+[node name="Shot_chapel_Window" type="Marker3D" parent="Markers"]
+position = Vector3(-2.2, 1.62, 4.2)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-6.7, 3, 8.5)
+note = "chapel: module view ViewWindow"
+
+[node name="Shot_cloisterc_Walk" type="Marker3D" parent="Markers"]
+position = Vector3(0, 1.62, 9.4)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 1.5, 14.8)
+note = "cloisterc: module view ViewWalk"
+
+[node name="Shot_cloisterc_Garth" type="Marker3D" parent="Markers"]
+position = Vector3(-0.9, 1.62, 11.4)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(3.4, 1, 12.8)
+note = "cloisterc: module view ViewGarth"
+
+[node name="Shot_cloisterd_Walk" type="Marker3D" parent="Markers"]
+position = Vector3(0, 1.62, 15.4)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 1.5, 20.8)
+note = "cloisterd: module view ViewWalk"
+
+[node name="Shot_cloisterd_Garth" type="Marker3D" parent="Markers"]
+position = Vector3(-0.9, 1.62, 17.4)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(3.4, 1, 18.8)
+note = "cloisterd: module view ViewGarth"
+
+[node name="Shot_scriptorium_Hall" type="Marker3D" parent="Markers"]
+position = Vector3(-1.9, 1.62, 15.8)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-9, 1.2, 15.8)
+note = "scriptorium: module view ViewHall"
+
+[node name="Shot_scriptorium_Hearth" type="Marker3D" parent="Markers"]
+position = Vector3(-7.4, 1.62, 17.3)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-5, 1, 13.4)
+note = "scriptorium: module view ViewHearth"
+
+[node name="ShotJoin_cloistera-W1_turret" type="Marker3D" parent="Markers"]
+position = Vector3(1.25, 1.62, -2.55)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-1.95, 1.1, -2.2)
+note = "join cloistera.W1 - turret.WLow, seen from cloistera"
+
+[node name="ShotJoin_turret-WLow_cloistera" type="Marker3D" parent="Markers"]
+position = Vector3(-3.825, 1.62, -1.85)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.75, 1.1, -2.2)
+note = "join cloistera.W1 - turret.WLow, seen from turret"
+
+[node name="ShotJoin_turret-SLow_crypt" type="Marker3D" parent="Markers"]
+position = Vector3(-1.8, 1.62, -0.4)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-2.15, 1.1, -3.6)
+note = "join turret.SLow - crypt.N, seen from turret"
+
+[node name="ShotJoin_crypt-N_turret" type="Marker3D" parent="Markers"]
+position = Vector3(-2.5, 1.62, -5.6)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-2.15, 1.1, -2.4)
+note = "join turret.SLow - crypt.N, seen from crypt"
+
+[node name="ShotJoin_cloistera-S_cloisterb" type="Marker3D" parent="Markers"]
+position = Vector3(-0.35, 1.62, 0.4)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 1.1, 3.6)
+note = "join cloistera.S - cloisterb.N, seen from cloistera"
+
+[node name="ShotJoin_cloisterb-N_cloistera" type="Marker3D" parent="Markers"]
+position = Vector3(0.35, 1.62, 5.6)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 1.1, 2.4)
+note = "join cloistera.S - cloisterb.N, seen from cloisterb"
+
+[node name="ShotJoin_cloisterb-W1_chapel" type="Marker3D" parent="Markers"]
+position = Vector3(1.25, 1.62, 3.45)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-1.95, 1.1, 3.8)
+note = "join cloisterb.W1 - chapel.W, seen from cloisterb"
+
+[node name="ShotJoin_chapel-W_cloisterb" type="Marker3D" parent="Markers"]
+position = Vector3(-3.95, 1.62, 4.15)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.75, 1.1, 3.8)
+note = "join cloisterb.W1 - chapel.W, seen from chapel"
+
+[node name="ShotJoin_cloisterb-S_cloisterc" type="Marker3D" parent="Markers"]
+position = Vector3(-0.35, 1.62, 6.4)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 1.1, 9.6)
+note = "join cloisterb.S - cloisterc.N, seen from cloisterb"
+
+[node name="ShotJoin_cloisterc-N_cloisterb" type="Marker3D" parent="Markers"]
+position = Vector3(0.35, 1.62, 11.6)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 1.1, 8.4)
+note = "join cloisterb.S - cloisterc.N, seen from cloisterc"
+
+[node name="ShotJoin_cloisterc-S_cloisterd" type="Marker3D" parent="Markers"]
+position = Vector3(-0.35, 1.62, 12.4)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 1.1, 15.6)
+note = "join cloisterc.S - cloisterd.N, seen from cloisterc"
+
+[node name="ShotJoin_cloisterd-N_cloisterc" type="Marker3D" parent="Markers"]
+position = Vector3(0.35, 1.62, 17.6)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 1.1, 14.4)
+note = "join cloisterc.S - cloisterd.N, seen from cloisterd"
+
+[node name="ShotJoin_cloisterd-W1_scriptorium" type="Marker3D" parent="Markers"]
+position = Vector3(1.25, 1.62, 15.45)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-1.95, 1.1, 15.8)
+note = "join cloisterd.W1 - scriptorium.S, seen from cloisterd"
+
+[node name="ShotJoin_scriptorium-S_cloisterd" type="Marker3D" parent="Markers"]
+position = Vector3(-3.95, 1.62, 16.15)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.75, 1.1, 15.8)
+note = "join cloisterd.W1 - scriptorium.S, seen from scriptorium"

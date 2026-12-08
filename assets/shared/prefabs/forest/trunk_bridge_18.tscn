@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/forest/trunk_bridge.gd" id="tb"]
+
+[node name="trunk_bridge_18" type="Node3D"]
+script = ExtResource("tb")
+length = 18.0
+proud = 0.6
+metadata/abutments_x = 9.0
+metadata/span_axis = "X"
+metadata/deck_y = -0.6
+metadata/radius = 12.0
+metadata/summary = "Fallen mossy giant spanning 18 m (lips at x = +-9), walked on its worn top (a smooth 1.3 m deck that ramps 0.6 m down onto the ground past each lip; round body collides too), broken crown at +X, hanging moss under the span; origin = deck centre. [[prop]] at the gap centre, yaw along the span, level = lip ground: the scaffold pads both lips"

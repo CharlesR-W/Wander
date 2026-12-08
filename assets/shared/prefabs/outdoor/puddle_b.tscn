@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/puddle_water.tres" id="puddle"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/puddle_rim.tres" id="puddle_rim"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/outdoor/mesh/puddle_b.obj" id="mesh"]
+
+
+[node name="PuddleB" type="Node3D"]
+metadata/summary = "Rain puddle, irregular 4.8 x 2.5 m, 4 mm proud of the ground: glossy dark water that catches lamp highlights, soft wet rim. No collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("puddle_rim")
+surface_material_override/1 = ExtResource("puddle")

@@ -1,0 +1,303 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://core/kit/indoors.gd" id="indoors"]
+[ext_resource type="Script" path="res://core/kit/ambient_zone.gd" id="zone"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_carpet_motel.tres" id="floor"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_room_wall.tres" id="wall"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_ceiling.tres" id="ceil"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/trim_dark.tres" id="trim"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_wood_dark.tres" id="wooddark"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_enamel_cream.tres" id="cream"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_chrome.tres" id="chrome"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_brass.tres" id="brass"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_black.tres" id="black"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_mirror.tres" id="mirror"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_painting.tres" id="m_paint"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_night_pane_rain.tres" id="pane"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_steel_white.tres" id="white"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_static.tres" id="m_static"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_room_quiet.ogg" id="tone"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_hvac_soft.ogg" id="hvac"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/crt.tscn" id="crt"]
+[ext_resource type="PackedScene" path="res://assets/library/models/painted_wooden_nightstand/painted_wooden_nightstand.gltf" id="stand"]
+[ext_resource type="PackedScene" path="res://assets/library/models/alarm_clock_01/alarm_clock_01.gltf" id="alarm"]
+[ext_resource type="PackedScene" path="res://assets/library/models/arctic_pillow/arctic_pillow.gltf" id="pillow"]
+[ext_resource type="PackedScene" path="res://assets/library/models/arctic_white_mug/arctic_white_mug.gltf" id="mug"]
+[ext_resource type="Script" path="res://core/kit/daylight_window.gd" id="daylight"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/furniture/bed_motel.tscn" id="bed"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/furniture/dresser_motel.tscn" id="dresser"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/furniture/wardrobe_motel.tscn" id="wardrobe"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/furniture/curtains_motel_drawn.tscn" id="drapes"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/furniture/lamp_base_jar.tscn" id="lampbase"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/furniture/wall_switch.tscn" id="switch"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/furniture/wall_outlet.tscn" id="outlet"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/furniture/wall_thermostat.tscn" id="thermo"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/painting_landscape.tscn" id="landscape"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/furniture/suitcase_stand.tscn" id="suitcase"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/furniture/mirror_motel.tscn" id="mirrorp"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_door_notice.tres" id="m_notice"]
+
+[sub_resource type="BoxShape3D" id="zoneShape"]
+size = Vector3(3.6, 2.4, 4.4)
+
+[sub_resource type="BoxShape3D" id="colStand"]
+size = Vector3(0.5, 0.66, 0.63)
+
+[sub_resource type="QuadMesh" id="q_paint"]
+material = ExtResource("m_paint")
+size = Vector2(0.9, 0.6)
+
+[sub_resource type="QuadMesh" id="q_pane"]
+material = ExtResource("pane")
+size = Vector2(1.0, 1.1)
+
+[sub_resource type="QuadMesh" id="q_notice"]
+material = ExtResource("m_notice")
+size = Vector2(0.2, 0.3)
+
+[sub_resource type="QuadMesh" id="q_static"]
+material = ExtResource("m_static")
+size = Vector2(0.29, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="m_ice"]
+albedo_color = Color(0.85, 0.35, 0.18, 1)
+roughness = 0.4
+
+[node name="RoadRoom" type="Node3D"]
+metadata/module_kind = "room"
+metadata/style = "source"
+metadata/indoor = true
+metadata/bounds_min = Vector3(-1.95, -0.15, -2.35)
+metadata/bounds_max = Vector3(1.95, 2.65, 2.35)
+metadata/lights = 3
+metadata/frame_ms = 32.4
+metadata/summary = "3.6 x 4.4 m motel guest room, 2.5 m ceiling, carpet: queen bed with a draped teal bedspread, runner and soft pillows under a padded headboard and a lighthouse print, ceramic bedside lamp left on, CRT showing static on a six-drawer dresser under a framed mirror, panelled wardrobe, suitcase on a luggage rack, heavy rust drapes drawn on the N window with a gap (rain-streaked glass, a shadowed green sign light through the gap), wall heater, switch, outlets, thermostat, fire-exit card; sockets S (centred, to walkway) and N (x 1.2, rear door). The sign-glow window light sits outside the N wall, outside bounds."
+
+[node name="DaylightN" type="Node3D" parent="."]
+position = Vector3(-0.1, 1.5, -2.275)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("daylight")
+size = Vector2(1.0, 1.1)
+night_only = Array[NodePath]([NodePath("SignGlow")])
+panes = Array[NodePath]([NodePath("WindowPane")])
+
+[node name="Room" type="Node3D" parent="."]
+script = ExtResource("room")
+size = Vector3(3.6, 2.5, 4.4)
+thickness = 0.15
+openings = [{"wall": "n", "at": -0.1, "w": 1.0, "h": 1.1, "sill": 0.95, "frame": true}, {"wall": "s", "at": 0.0, "w": 1.0, "h": 2.1, "frame": false}, {"wall": "n", "at": 1.2, "w": 1.0, "h": 2.1, "frame": false}]
+floor_material = ExtResource("floor")
+wall_material = ExtResource("wall")
+ceiling_material = ExtResource("ceil")
+trim_material = ExtResource("trim")
+footstep = "carpet"
+
+[node name="SocketS" type="Marker3D" parent="."]
+position = Vector3(0, 0, 2.35)
+rotation_degrees = Vector3(0, 180, 0)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.15
+
+[node name="SocketN" type="Marker3D" parent="."]
+position = Vector3(1.2, 0, -2.35)
+rotation_degrees = Vector3(0, 0, 0)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.15
+
+[node name="AnchorWaypoint" type="Marker3D" parent="."]
+position = Vector3(0.2, 0, 0.8)
+
+[node name="AnchorViewBed" type="Marker3D" parent="."]
+position = Vector3(0.7, 1.62, 1.8)
+metadata/aim_at = Vector3(-1.4, 0.7, -1.4)
+
+[node name="AnchorViewTV" type="Marker3D" parent="."]
+position = Vector3(-1.2, 1.62, 1.5)
+metadata/aim_at = Vector3(1.6, 0.95, -0.9)
+
+[node name="Indoors" type="Node3D" parent="."]
+script = ExtResource("indoors")
+size = Vector3(3.6, 2.5, 4.4)
+sky_visible = false
+daylight = 0.0
+
+[node name="RoomTone" type="Area3D" parent="."]
+position = Vector3(0, 1.25, 0)
+script = ExtResource("zone")
+stream = ExtResource("tone")
+volume_db = -13.0
+
+[node name="Shape" type="CollisionShape3D" parent="RoomTone"]
+shape = SubResource("zoneShape")
+
+[node name="Hvac" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(-0.1, 0.4, -2.0)
+stream = ExtResource("hvac")
+volume_db = -16.0
+unit_size = 1.5
+max_distance = 6.0
+autoplay = true
+
+[node name="BedLamp" type="Node3D" parent="."]
+position = Vector3(-1.5, 1.0, -1.95)
+script = ExtResource("fixture")
+kind = "lamp"
+color = Color(1, 0.76, 0.46, 1)
+energy = 1.3
+light_range = 3.0
+source_glow = 0.5
+shadows = false
+
+[node name="SignGlow" type="Node3D" parent="."]
+position = Vector3(-0.1, 2.0, -5.0)
+rotation_degrees = Vector3(-15, 180, 0)
+script = ExtResource("fixture")
+kind = "window"
+color = Color(0.45, 0.95, 0.7, 1)
+energy = 2.0
+light_range = 7.5
+shadows = true
+
+[node name="WindowPane" type="MeshInstance3D" parent="."]
+position = Vector3(-0.1, 1.5, -2.275)
+mesh = SubResource("q_pane")
+
+[node name="Heater" type="CSGBox3D" parent="."]
+position = Vector3(-0.1, 0.3, -2.07)
+size = Vector3(1.0, 0.5, 0.26)
+material = ExtResource("cream")
+
+[node name="HeaterGrille" type="CSGBox3D" parent="."]
+position = Vector3(-0.1, 0.38, -1.935)
+size = Vector3(0.8, 0.14, 0.012)
+material = ExtResource("black")
+
+[node name="StandA" type="Node3D" parent="."]
+position = Vector3(-1.545, 0.04, -1.95)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Model" parent="StandA" instance=ExtResource("stand")]
+
+[node name="Body" type="StaticBody3D" parent="StandA"]
+
+[node name="Shape" type="CollisionShape3D" parent="StandA/Body"]
+position = Vector3(0, 0.29, -0.06)
+shape = SubResource("colStand")
+
+[node name="StandB" type="Node3D" parent="."]
+position = Vector3(-1.545, 0.04, 0.1)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Model" parent="StandB" instance=ExtResource("stand")]
+
+[node name="Body" type="StaticBody3D" parent="StandB"]
+
+[node name="Shape" type="CollisionShape3D" parent="StandB/Body"]
+position = Vector3(0, 0.29, -0.06)
+shape = SubResource("colStand")
+
+[node name="Alarm" parent="." instance=ExtResource("alarm")]
+position = Vector3(-1.5, 0.7, 0.1)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Painting" type="MeshInstance3D" parent="."]
+position = Vector3(-1.766, 1.6, -0.9)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("q_paint")
+
+[node name="PaintFrame" type="CSGBox3D" parent="."]
+position = Vector3(-1.785, 1.6, -0.9)
+size = Vector3(0.03, 0.68, 0.98)
+material = ExtResource("wooddark")
+
+[node name="TV" parent="." instance=ExtResource("crt")]
+position = Vector3(1.55, 0.84, -0.8)
+rotation_degrees = Vector3(0, -90, 0)
+scale = Vector3(1.7, 1.7, 1.7)
+
+[node name="StaticScreen" type="MeshInstance3D" parent="TV"]
+position = Vector3(0, 0.225, 0.1935)
+mesh = SubResource("q_static")
+
+[node name="IceBucket" type="CSGCylinder3D" parent="."]
+position = Vector3(1.55, 0.93, -1.4)
+radius = 0.08
+height = 0.18
+sides = 12
+material = SubResource("m_ice")
+
+[node name="Mug" parent="." instance=ExtResource("mug")]
+position = Vector3(1.5, 0.84, -1.2)
+scale = Vector3(0.005, 0.005, 0.005)
+
+[node name="Curtains" parent="." instance=ExtResource("drapes")]
+position = Vector3(-0.1, 0, -2.15)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Bed" parent="." instance=ExtResource("bed")]
+position = Vector3(-0.765, 0, -0.9)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="LampBase" parent="." instance=ExtResource("lampbase")]
+position = Vector3(-1.5, 0.7, -1.95)
+
+[node name="Dresser" parent="." instance=ExtResource("dresser")]
+position = Vector3(1.55, 0, -0.9)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Wardrobe" parent="." instance=ExtResource("wardrobe")]
+position = Vector3(1.52, 0, 1.25)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Landscape" parent="." instance=ExtResource("landscape")]
+position = Vector3(-1.8, 1.55, 1.25)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Thermostat" parent="." instance=ExtResource("thermo")]
+position = Vector3(-1.8, 1.5, 1.95)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Switch" parent="." instance=ExtResource("switch")]
+position = Vector3(0.72, 1.2, 2.2)
+
+[node name="OutletBed" parent="." instance=ExtResource("outlet")]
+position = Vector3(-1.8, 0.3, 0.45)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="OutletDresser" parent="." instance=ExtResource("outlet")]
+position = Vector3(1.8, 0.3, -1.75)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="SuitcaseStand" parent="." instance=ExtResource("suitcase")]
+position = Vector3(-1.3, 0, 1.25)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Mirror" parent="." instance=ExtResource("mirrorp")]
+position = Vector3(1.8, 1.5, -0.9)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="NoticeFrame" type="CSGBox3D" parent="."]
+position = Vector3(0.88, 1.55, 2.193)
+size = Vector3(0.23, 0.33, 0.012)
+material = ExtResource("wooddark")
+
+[node name="Notice" type="MeshInstance3D" parent="."]
+position = Vector3(0.88, 1.55, 2.182)
+rotation_degrees = Vector3(0, 180, 0)
+mesh = SubResource("q_notice")
+
+[node name="Keyboard" parent="TV" index="4"]
+visible = false
+
+[node name="Glow" parent="TV" index="5"]
+position = Vector3(0, 0.3, 0.6)
+light_energy = 1.8
+omni_range = 4.5
+
+[editable path="TV"]

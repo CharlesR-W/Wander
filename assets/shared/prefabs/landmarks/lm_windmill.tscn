@@ -1,0 +1,148 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/shared/prefabs/landmarks/landmark.gd" id="lm"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/landmarks/mesh/lm_windmill.obj" id="near"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/landmarks/mesh/lm_windmill_far.obj" id="far"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/landmarks/materials/lm_windmill_far.tres" id="farmat"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/landmarks/materials/lm_windmill_brick.tres" id="m_brick"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/landmarks/materials/lm_windmill_stone.tres" id="m_stone"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/landmarks/materials/lm_windmill_board.tres" id="m_board"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/landmarks/materials/lm_windmill_plank.tres" id="m_plank"]
+[ext_resource type="Script" path="res://assets/shared/modules/source/out_tower_beam.gd" id="spin"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/landmarks/mesh/lm_windmill_sails.obj" id="part_sails"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/landmarks/mesh/lm_windmill_sails_far.obj" id="part_sails_far"]
+
+[sub_resource type="StandardMaterial3D" id="c_iron"]
+albedo_color = Color(0.07, 0.07, 0.08, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="c_sail"]
+albedo_color = Color(0.62, 0.6, 0.54, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="c_stock"]
+albedo_color = Color(0.16, 0.11, 0.08, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="c_trim"]
+albedo_color = Color(0.6, 0.58, 0.53, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="c_pane"]
+albedo_color = Color(0.025, 0.03, 0.04, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderShape3D" id="shape0"]
+radius = 4.1
+height = 7.4
+
+[sub_resource type="CylinderShape3D" id="shape1"]
+radius = 3
+height = 10
+
+[sub_resource type="CylinderShape3D" id="shape2"]
+radius = 3
+height = 4
+
+[sub_resource type="BoxShape3D" id="shape3"]
+size = Vector3(2, 0.7, 0.7)
+
+[sub_resource type="BoxShape3D" id="shape4"]
+size = Vector3(1.8, 0.76, 0.6)
+
+[sub_resource type="QuadMesh" id="litq"]
+size = Vector2(0.5, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="litm"]
+albedo_color = Color(1, 0.68, 0.3, 1)
+shading_mode = 0
+emission_enabled = true
+emission = Color(1, 0.6, 0.22, 1)
+emission_energy_multiplier = 1.8
+
+[node name="lm_windmill" type="Node3D"]
+script = ExtResource("lm")
+near_end = 150
+metadata/summary = "English tower mill, 22 m tip-to-tip sails, 20 m tall (tarred brick tower 7.5 m at the base tapering to 5 m at the curb 14 m up, white boat cap with finial, fantail, four lattice sails turning at 30 deg/s on a windshaft tilted 10 deg up, sail plane ~1.5 m in front of the tower); brick_wall_001 + old_stone_wall (CC0, darkened local copy); cylinder colliders; one lit window"
+metadata/landmark = true
+metadata/size = Vector3(8.3, 20.1, 16.947)
+metadata/pad = Vector2(24, 24)
+metadata/tris = 5692
+metadata/tris_far = 1552
+metadata/draws = "near 10 surfaces (+ shadow pass), far 2"
+metadata/radius = 11
+metadata/front = "-Z"
+metadata/sail_speed_dps = 30
+
+[node name="Near" type="Node3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="Near"]
+mesh = ExtResource("near")
+surface_material_override/0 = ExtResource("m_brick")
+surface_material_override/1 = ExtResource("m_stone")
+surface_material_override/2 = ExtResource("m_board")
+surface_material_override/3 = ExtResource("m_plank")
+surface_material_override/4 = SubResource("c_trim")
+surface_material_override/5 = SubResource("c_iron")
+surface_material_override/6 = SubResource("c_pane")
+
+[node name="Far" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("far")
+surface_material_override/0 = ExtResource("farmat")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Plinth" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 3.2, 0)
+shape = SubResource("shape0")
+
+[node name="Tower" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 9.2, 0)
+shape = SubResource("shape1")
+
+[node name="Cap" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 16.2, 0)
+shape = SubResource("shape2")
+
+[node name="Step1" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, -0.15, -4.75)
+shape = SubResource("shape3")
+
+[node name="Step2" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0, -4.2)
+shape = SubResource("shape4")
+
+[node name="Hub" type="Node3D" parent="Near"]
+position = Vector3(0, 16.4, -4.7)
+rotation_degrees = Vector3(-80.0, 0, 0)
+
+[node name="Spin" type="Node3D" parent="Near/Hub"]
+script = ExtResource("spin")
+degrees_per_second = 30.0
+
+[node name="Sails" type="MeshInstance3D" parent="Near/Hub/Spin"]
+mesh = ExtResource("part_sails")
+surface_material_override/0 = SubResource("c_iron")
+surface_material_override/1 = SubResource("c_sail")
+surface_material_override/2 = SubResource("c_stock")
+
+[node name="FarExtraSails" type="Node3D" parent="."]
+position = Vector3(0, 16.4, -4.7)
+rotation_degrees = Vector3(-80.0, 0, 0)
+
+[node name="Spin" type="Node3D" parent="FarExtraSails"]
+script = ExtResource("spin")
+degrees_per_second = 30.0
+
+[node name="Sails" type="MeshInstance3D" parent="FarExtraSails/Spin"]
+mesh = ExtResource("part_sails_far")
+cast_shadow = 0
+surface_material_override/0 = ExtResource("farmat")
+
+[node name="LitWindow" type="MeshInstance3D" parent="."]
+position = Vector3(0, 9.6, -2.9229)
+rotation_degrees = Vector3(0, 180, 0)
+cast_shadow = 0
+mesh = SubResource("litq")
+surface_material_override/0 = SubResource("litm")

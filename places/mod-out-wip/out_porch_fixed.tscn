@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Material" path="res://assets/library/textures/Concrete046/Concrete046.tres" id="concrete"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/trim_paint.tres" id="trim"]
+[ext_resource type="Material" path="res://assets/library/textures/RoofingTiles013B/RoofingTiles013B.tres" id="roof"]
+[ext_resource type="Material" path="res://assets/library/textures/Fabric034/Fabric034.tres" id="mat"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/metal_dark.tres" id="metal"]
+[ext_resource type="PackedScene" path="res://assets/library/models/potted_plant_04/potted_plant_04.gltf" id="plant"]
+[ext_resource type="PackedScene" path="res://assets/library/models/rubber_boots/rubber_boots.gltf" id="boots"]
+
+[sub_resource type="BoxShape3D" id="colPlant"]
+size = Vector3(0.45, 0.8, 0.45)
+
+[node name="OutPorch" type="Node3D"]
+metadata/module_kind = "outdoor"
+metadata/style = "source"
+metadata/indoor = false
+metadata/bounds_min = Vector3(-1.6, -0.3, -1.2)
+metadata/bounds_max = Vector3(1.6, 2.95, 0.6)
+metadata/lights = 1
+metadata/summary = "Covered stoop for a building's door: 3 x 1.5 m concrete stoop, one step down, tiled canopy on two posts, sconce; door socket N (to a building), open socket S (2 m path, 12 cm lower)"
+
+[node name="Stoop" type="CSGBox3D" parent="."]
+position = Vector3(0, -0.15, -0.45)
+use_collision = true
+size = Vector3(3, 0.3, 1.5)
+material = ExtResource("concrete")
+metadata/footstep = "concrete"
+
+[node name="Step" type="CSGBox3D" parent="."]
+position = Vector3(0, -0.21, 0.45)
+use_collision = true
+size = Vector3(2.2, 0.18, 0.3)
+material = ExtResource("concrete")
+metadata/footstep = "concrete"
+
+[node name="Mat" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.004, -0.85)
+size = Vector3(0.9, 0.008, 0.55)
+material = ExtResource("mat")
+
+[node name="PostW" type="CSGBox3D" parent="."]
+position = Vector3(-1.38, 1.3, 0.12)
+use_collision = true
+size = Vector3(0.12, 2.6, 0.12)
+material = ExtResource("trim")
+
+[node name="PostE" type="CSGBox3D" parent="."]
+position = Vector3(1.38, 1.3, 0.12)
+use_collision = true
+size = Vector3(0.12, 2.6, 0.12)
+material = ExtResource("trim")
+
+[node name="Beam" type="CSGBox3D" parent="."]
+position = Vector3(0, 2.66, 0.12)
+size = Vector3(3.0, 0.14, 0.14)
+material = ExtResource("trim")
+
+[node name="Canopy" type="CSGBox3D" parent="."]
+position = Vector3(0, 2.8, -0.48)
+rotation_degrees = Vector3(-8, 0, 0)
+size = Vector3(3.2, 0.1, 1.55)
+material = ExtResource("roof")
+
+[node name="Soffit" type="CSGBox3D" parent="."]
+position = Vector3(0, 2.735, -0.48)
+rotation_degrees = Vector3(-8, 0, 0)
+size = Vector3(3.1, 0.03, 1.5)
+material = ExtResource("trim")
+
+[node name="Sconce" type="Node3D" parent="."]
+position = Vector3(0.85, 2.05, -1.16)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("fixture")
+kind = "sconce"
+color = Color(1, 0.78, 0.5, 1)
+energy = 1.4
+light_range = 6.0
+shadows = false
+
+[node name="Plant" parent="." instance=ExtResource("plant")]
+position = Vector3(-1.1, 0, -0.85)
+rotation_degrees = Vector3(0, 35, 0)
+
+[node name="PlantCol" type="StaticBody3D" parent="."]
+position = Vector3(-1.1, 0.4, -0.85)
+
+[node name="Shape" type="CollisionShape3D" parent="PlantCol"]
+shape = SubResource("colPlant")
+
+[node name="Boots" parent="." instance=ExtResource("boots")]
+position = Vector3(1.05, 0, -0.95)
+rotation_degrees = Vector3(0, -20, 0)
+
+[node name="SocketN" type="Marker3D" parent="."]
+position = Vector3(0, 0, -1.2)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.0
+
+[node name="SocketS" type="Marker3D" parent="."]
+position = Vector3(0, -0.12, 0.6)
+rotation_degrees = Vector3(0, 180, 0)
+metadata/socket_kind = "open"
+metadata/socket_width = 2.0
+metadata/socket_height = 0.0
+metadata/wall_depth = 0.0
+
+[node name="GroundStoop" type="Marker3D" parent="."]
+position = Vector3(0, -0.16, -0.3)
+metadata/ground_size = Vector3(3.2, 0, 1.9)
+
+[node name="AnchorWaypoint" type="Marker3D" parent="."]
+position = Vector3(0, 0, -0.4)
+
+[node name="AnchorViewApproach" type="Marker3D" parent="."]
+position = Vector3(1.3, 1.5, 0.6)
+metadata/aim_at = Vector3(-0.4, 1.4, -1.6)

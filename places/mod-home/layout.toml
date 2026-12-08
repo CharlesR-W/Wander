@@ -1,0 +1,29 @@
+# Reference only: `wander scaffold mod-home` wrote place.tscn from this once.
+title = "Mod Home"
+look = "interior_night"
+
+[[module]]
+id = "hall"
+scene = "source/home_hall"
+
+[[module]]
+id = "living"
+scene = "source/home_living"
+join = "S hall.N"
+
+[[module]]
+id = "kitchen"
+scene = "source/home_kitchen"
+join = "W living.E"
+
+[[module]]
+id = "bedroom"
+scene = "source/home_bedroom"
+join = "S hall.W"
+
+[[module]]
+id = "bath"
+scene = "source/home_bathroom"
+join = "S hall.E"
+
+route = ["hall", "bath", "bedroom", "living", "kitchen"]

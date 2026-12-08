@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/forest/understory/mesh/fern_bank.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/forest/understory/materials/fern_frond.tres" id="mat"]
+
+[node name="fern_bank" type="Node3D"]
+metadata/radius = 1.6
+metadata/scatter = true
+metadata/summary = "Bank of five sword-fern rosettes for a path edge, about 3.6 x 2.2 m: two tall (0.8 m) at the back (-Z), three smaller in front (procedural); alpha cards, no collider, no shadow, gone by 55 m"
+metadata/tris = 3392
+
+[node name="Near" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("mat")
+visibility_range_end = 50.0
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1

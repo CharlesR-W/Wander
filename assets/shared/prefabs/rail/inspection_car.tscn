@@ -1,0 +1,1028 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/rail/line_car.gd" id="r0"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/rail/materials/car_timber.tres" id="r1"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/rail/materials/car_paint.tres" id="r2"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/rail/materials/black_iron.tres" id="r3"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/rail/materials/car_rust.tres" id="r4"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/rail/materials/red_paint.tres" id="r5"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/rail/materials/roof_iron.tres" id="r6"]
+[ext_resource type="AudioStream" path="res://assets/shared/prefabs/rail/audio/rail_engine_loop.ogg" id="r7"]
+[ext_resource type="AudioStream" path="res://assets/shared/prefabs/rail/audio/rail_roll_loop.ogg" id="r8"]
+[ext_resource type="AudioStream" path="res://assets/shared/prefabs/rail/audio/rail_clack.ogg" id="r9"]
+[ext_resource type="AudioStream" path="res://assets/shared/prefabs/rail/audio/rail_clack_b.ogg" id="r10"]
+[ext_resource type="AudioStream" path="res://assets/shared/prefabs/rail/audio/rail_brake.ogg" id="r11"]
+[ext_resource type="AudioStream" path="res://assets/shared/prefabs/rail/audio/rail_start.ogg" id="r12"]
+[ext_resource type="AudioStream" path="res://assets/shared/prefabs/rail/audio/rail_lever.ogg" id="r13"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(1.72, 0.12, 3.44)
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(1.72, 1.05, 0.08)
+
+[sub_resource type="BoxShape3D" id="s2"]
+size = Vector3(0.08, 1.05, 0.92)
+
+[sub_resource type="BoxShape3D" id="s3"]
+size = Vector3(0.08, 1.05, 0.92)
+
+[sub_resource type="BoxShape3D" id="s4"]
+size = Vector3(1.72, 1.05, 0.08)
+
+[sub_resource type="BoxShape3D" id="s5"]
+size = Vector3(0.08, 1.05, 0.92)
+
+[sub_resource type="BoxShape3D" id="s6"]
+size = Vector3(0.08, 1.05, 0.92)
+
+[sub_resource type="BoxShape3D" id="s7"]
+size = Vector3(0.08, 1.05, 1.62)
+
+[sub_resource type="BoxShape3D" id="s8"]
+size = Vector3(0.08, 1.05, 1.62)
+
+[sub_resource type="BoxShape3D" id="s9"]
+size = Vector3(1.3, 0.6, 0.62)
+
+[sub_resource type="BoxShape3D" id="s10"]
+size = Vector3(0.34, 0.55, 0.34)
+
+[sub_resource type="BoxShape3D" id="s11"]
+size = Vector3(0.34, 0.5, 0.34)
+
+[sub_resource type="BoxShape3D" id="s12"]
+size = Vector3(0.25, 1.7, 1.55)
+
+[sub_resource type="BoxShape3D" id="s13"]
+size = Vector3(0.25, 1.7, 1.55)
+
+[sub_resource type="BoxMesh" id="s14"]
+size = Vector3(1.72, 0.06, 3.44)
+
+[sub_resource type="BoxMesh" id="s15"]
+size = Vector3(0.1, 0.2, 3.5)
+
+[sub_resource type="BoxMesh" id="s16"]
+size = Vector3(0.1, 0.2, 3.5)
+
+[sub_resource type="BoxMesh" id="s17"]
+size = Vector3(1.82, 0.24, 0.12)
+
+[sub_resource type="CylinderMesh" id="s18"]
+top_radius = 0.06
+bottom_radius = 0.06
+height = 0.16
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s19"]
+top_radius = 0.06
+bottom_radius = 0.06
+height = 0.16
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s20"]
+top_radius = 0.04
+bottom_radius = 0.04
+height = 1.2
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s21"]
+top_radius = 0.26
+bottom_radius = 0.26
+height = 0.07
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s22"]
+top_radius = 0.29
+bottom_radius = 0.29
+height = 0.02
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="s23"]
+size = Vector3(0.12, 0.16, 0.2)
+
+[sub_resource type="CylinderMesh" id="s24"]
+top_radius = 0.26
+bottom_radius = 0.26
+height = 0.07
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s25"]
+top_radius = 0.29
+bottom_radius = 0.29
+height = 0.02
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="s26"]
+size = Vector3(0.12, 0.16, 0.2)
+
+[sub_resource type="BoxMesh" id="s27"]
+size = Vector3(1.72, 0.9, 0.05)
+
+[sub_resource type="CylinderMesh" id="s28"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 1.76
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="s29"]
+size = Vector3(1.82, 0.24, 0.12)
+
+[sub_resource type="CylinderMesh" id="s30"]
+top_radius = 0.06
+bottom_radius = 0.06
+height = 0.16
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s31"]
+top_radius = 0.06
+bottom_radius = 0.06
+height = 0.16
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s32"]
+top_radius = 0.04
+bottom_radius = 0.04
+height = 1.2
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s33"]
+top_radius = 0.26
+bottom_radius = 0.26
+height = 0.07
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s34"]
+top_radius = 0.29
+bottom_radius = 0.29
+height = 0.02
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="s35"]
+size = Vector3(0.12, 0.16, 0.2)
+
+[sub_resource type="CylinderMesh" id="s36"]
+top_radius = 0.26
+bottom_radius = 0.26
+height = 0.07
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s37"]
+top_radius = 0.29
+bottom_radius = 0.29
+height = 0.02
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="s38"]
+size = Vector3(0.12, 0.16, 0.2)
+
+[sub_resource type="BoxMesh" id="s39"]
+size = Vector3(1.72, 0.9, 0.05)
+
+[sub_resource type="CylinderMesh" id="s40"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 1.76
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s41"]
+top_radius = 0.025
+bottom_radius = 0.025
+height = 1.0
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s42"]
+top_radius = 0.025
+bottom_radius = 0.025
+height = 1.0
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s43"]
+top_radius = 0.025
+bottom_radius = 0.025
+height = 1.0
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s44"]
+top_radius = 0.025
+bottom_radius = 0.025
+height = 1.0
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s45"]
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.9199999999999999
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s46"]
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.9199999999999999
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s47"]
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.9199999999999999
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s48"]
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.9199999999999999
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s49"]
+top_radius = 0.025
+bottom_radius = 0.025
+height = 1.0
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s50"]
+top_radius = 0.025
+bottom_radius = 0.025
+height = 1.0
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s51"]
+top_radius = 0.025
+bottom_radius = 0.025
+height = 1.0
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s52"]
+top_radius = 0.025
+bottom_radius = 0.025
+height = 1.0
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s53"]
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.9199999999999999
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s54"]
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.9199999999999999
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s55"]
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.9199999999999999
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s56"]
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.9199999999999999
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s57"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 1.6
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s58"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 1.6
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s59"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.45
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s60"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 1.6
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s61"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 1.6
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s62"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.45
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s63"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 2.25
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s64"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 2.25
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s65"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 2.25
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s66"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 2.25
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="s67"]
+size = Vector3(1.92, 0.05, 3.74)
+
+[sub_resource type="BoxMesh" id="s68"]
+size = Vector3(1.96, 0.1, 0.08)
+
+[sub_resource type="BoxMesh" id="s69"]
+size = Vector3(1.96, 0.1, 0.08)
+
+[sub_resource type="BoxMesh" id="s70"]
+size = Vector3(1.3, 0.5, 0.6)
+
+[sub_resource type="BoxMesh" id="s71"]
+size = Vector3(1.36, 0.06, 0.66)
+
+[sub_resource type="CylinderMesh" id="s72"]
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.9
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="s73"]
+size = Vector3(0.1, 0.75, 0.1)
+
+[sub_resource type="CylinderMesh" id="s74"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.5
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s75"]
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.1
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="s76"]
+size = Vector3(0.1, 0.2, 0.1)
+
+[sub_resource type="CylinderMesh" id="s77"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.5
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s78"]
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.1
+radial_segments = 10
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="s79"]
+resource_local_to_scene = true
+albedo_color = Color(1, 0.9, 0.7, 1)
+emission_enabled = true
+emission = Color(1, 0.8, 0.5, 1)
+emission_energy_multiplier = 0.15
+
+[sub_resource type="BoxMesh" id="s80"]
+size = Vector3(0.2, 0.2, 0.14)
+
+[sub_resource type="CylinderMesh" id="s81"]
+top_radius = 0.07
+bottom_radius = 0.07
+height = 0.02
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="s82"]
+size = Vector3(0.2, 0.2, 0.14)
+
+[sub_resource type="CylinderMesh" id="s83"]
+top_radius = 0.07
+bottom_radius = 0.07
+height = 0.02
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="s84"]
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.08
+radial_segments = 10
+rings = 1
+
+[node name="InspectionCar" type="StaticBody3D"]
+script = ExtResource("r0")
+metadata/summary = "Open motor inspection car for a RailLine (line_car.gd): 1.72 x 3.44 m deck 0.5 m over the rail head, olive paint, canopy on four posts, rail-side gates that open toward a halt platform, levers at both ends (Control = toward increasing s, ControlBack), engine/roll/joint/brake sounds, tunnel lamps. Origin = deck; set `line`."
+metadata/footstep = "metal"
+
+[node name="Deck" type="CollisionShape3D" parent="."]
+position = Vector3(0, -0.06, 0)
+shape = SubResource("s0")
+
+[node name="EndF" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.52, -1.68)
+shape = SubResource("s1")
+
+[node name="SideLF" type="CollisionShape3D" parent="."]
+position = Vector3(-0.86, 0.52, -1.26)
+shape = SubResource("s2")
+
+[node name="SideRF" type="CollisionShape3D" parent="."]
+position = Vector3(0.86, 0.52, -1.26)
+shape = SubResource("s3")
+
+[node name="EndB" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.52, 1.68)
+shape = SubResource("s4")
+
+[node name="SideLB" type="CollisionShape3D" parent="."]
+position = Vector3(-0.86, 0.52, 1.26)
+shape = SubResource("s5")
+
+[node name="SideRB" type="CollisionShape3D" parent="."]
+position = Vector3(0.86, 0.52, 1.26)
+shape = SubResource("s6")
+
+[node name="BlockL" type="CollisionShape3D" parent="."]
+position = Vector3(-0.86, 0.52, 0)
+shape = SubResource("s7")
+
+[node name="BlockR" type="CollisionShape3D" parent="."]
+position = Vector3(0.86, 0.52, 0)
+shape = SubResource("s8")
+
+[node name="Seat" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.3, 1.33)
+shape = SubResource("s9")
+
+[node name="Control" type="Area3D" parent="."]
+position = Vector3(0.42, 0.95, -1.42)
+collision_layer = 1
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape3D" parent="Control"]
+position = Vector3(0, 0, 0)
+shape = SubResource("s10")
+
+[node name="ControlBack" type="Area3D" parent="."]
+position = Vector3(-0.45, 0.85, 1.3)
+collision_layer = 1
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape3D" parent="ControlBack"]
+position = Vector3(0, 0, 0)
+shape = SubResource("s11")
+
+[node name="GateL" type="Area3D" parent="."]
+position = Vector3(-0.86, 0.95, 0)
+collision_layer = 1
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape3D" parent="GateL"]
+position = Vector3(0, 0, 0)
+shape = SubResource("s12")
+
+[node name="GateR" type="Area3D" parent="."]
+position = Vector3(0.86, 0.95, 0)
+collision_layer = 1
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape3D" parent="GateR"]
+position = Vector3(0, 0, 0)
+shape = SubResource("s13")
+
+[node name="Body" type="Node3D" parent="."]
+
+[node name="Deck" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, -0.03, 0)
+mesh = SubResource("s14")
+material_override = ExtResource("r1")
+
+[node name="Solebar-1" type="MeshInstance3D" parent="Body"]
+position = Vector3(-0.81, -0.16, 0)
+mesh = SubResource("s15")
+material_override = ExtResource("r2")
+
+[node name="Solebar1" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.81, -0.16, 0)
+mesh = SubResource("s16")
+material_override = ExtResource("r2")
+
+[node name="Headstock-1" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, -0.16, -1.74)
+mesh = SubResource("s17")
+material_override = ExtResource("r2")
+
+[node name="Buffer-1-1" type="MeshInstance3D" parent="Body"]
+position = Vector3(-0.55, -0.16, -1.86)
+mesh = SubResource("s18")
+material_override = ExtResource("r3")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Buffer-11" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.55, -0.16, -1.86)
+mesh = SubResource("s19")
+material_override = ExtResource("r3")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Axle-1" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, -0.24, -0.95)
+mesh = SubResource("s20")
+material_override = ExtResource("r3")
+rotation_degrees = Vector3(0, 0, 90)
+
+[node name="Wheel-1-1" type="MeshInstance3D" parent="Body"]
+position = Vector3(-0.53, -0.24, -0.95)
+mesh = SubResource("s21")
+material_override = ExtResource("r3")
+rotation_degrees = Vector3(0, 0, 90)
+
+[node name="Flange-1-1" type="MeshInstance3D" parent="Body"]
+position = Vector3(-0.485, -0.24, -0.95)
+mesh = SubResource("s22")
+material_override = ExtResource("r3")
+rotation_degrees = Vector3(0, 0, 90)
+
+[node name="Axlebox-1-1" type="MeshInstance3D" parent="Body"]
+position = Vector3(-0.66, -0.24, -0.95)
+mesh = SubResource("s23")
+material_override = ExtResource("r2")
+
+[node name="Wheel-11" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.53, -0.24, -0.95)
+mesh = SubResource("s24")
+material_override = ExtResource("r3")
+rotation_degrees = Vector3(0, 0, 90)
+
+[node name="Flange-11" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.485, -0.24, -0.95)
+mesh = SubResource("s25")
+material_override = ExtResource("r3")
+rotation_degrees = Vector3(0, 0, 90)
+
+[node name="Axlebox-11" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.66, -0.24, -0.95)
+mesh = SubResource("s26")
+material_override = ExtResource("r2")
+
+[node name="Panel-1" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 0.47, -1.69)
+mesh = SubResource("s27")
+material_override = ExtResource("r2")
+
+[node name="PanelRail-1" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 0.98, -1.69)
+mesh = SubResource("s28")
+material_override = ExtResource("r4")
+rotation_degrees = Vector3(0, 0, 90)
+
+[node name="Headstock1" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, -0.16, 1.74)
+mesh = SubResource("s29")
+material_override = ExtResource("r2")
+
+[node name="Buffer1-1" type="MeshInstance3D" parent="Body"]
+position = Vector3(-0.55, -0.16, 1.86)
+mesh = SubResource("s30")
+material_override = ExtResource("r3")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Buffer11" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.55, -0.16, 1.86)
+mesh = SubResource("s31")
+material_override = ExtResource("r3")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Axle1" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, -0.24, 0.95)
+mesh = SubResource("s32")
+material_override = ExtResource("r3")
+rotation_degrees = Vector3(0, 0, 90)
+
+[node name="Wheel1-1" type="MeshInstance3D" parent="Body"]
+position = Vector3(-0.53, -0.24, 0.95)
+mesh = SubResource("s33")
+material_override = ExtResource("r3")
+rotation_degrees = Vector3(0, 0, 90)
+
+[node name="Flange1-1" type="MeshInstance3D" parent="Body"]
+position = Vector3(-0.485, -0.24, 0.95)
+mesh = SubResource("s34")
+material_override = ExtResource("r3")
+rotation_degrees = Vector3(0, 0, 90)
+
+[node name="Axlebox1-1" type="MeshInstance3D" parent="Body"]
+position = Vector3(-0.66, -0.24, 0.95)
+mesh = SubResource("s35")
+material_override = ExtResource("r2")
+
+[node name="Wheel11" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.53, -0.24, 0.95)
+mesh = SubResource("s36")
+material_override = ExtResource("r3")
+rotation_degrees = Vector3(0, 0, 90)
+
+[node name="Flange11" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.485, -0.24, 0.95)
+mesh = SubResource("s37")
+material_override = ExtResource("r3")
+rotation_degrees = Vector3(0, 0, 90)
+
+[node name="Axlebox11" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.66, -0.24, 0.95)
+mesh = SubResource("s38")
+material_override = ExtResource("r2")
+
+[node name="Panel1" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 0.47, 1.69)
+mesh = SubResource("s39")
+material_override = ExtResource("r2")
+
+[node name="PanelRail1" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 0.98, 1.69)
+mesh = SubResource("s40")
+material_override = ExtResource("r4")
+rotation_degrees = Vector3(0, 0, 90)
+
+[node name="Post-1-1.68" type="MeshInstance3D" parent="Body"]
+position = Vector3(-0.86, 0.5, -1.68)
+mesh = SubResource("s41")
+material_override = ExtResource("r4")
+
+[node name="Post-1-0.82" type="MeshInstance3D" parent="Body"]
+position = Vector3(-0.86, 0.5, -0.82)
+mesh = SubResource("s42")
+material_override = ExtResource("r4")
+
+[node name="Post-1+0.82" type="MeshInstance3D" parent="Body"]
+position = Vector3(-0.86, 0.5, 0.82)
+mesh = SubResource("s43")
+material_override = ExtResource("r4")
+
+[node name="Post-1+1.68" type="MeshInstance3D" parent="Body"]
+position = Vector3(-0.86, 0.5, 1.68)
+mesh = SubResource("s44")
+material_override = ExtResource("r4")
+
+[node name="Rail-1-10.98" type="MeshInstance3D" parent="Body"]
+position = Vector3(-0.86, 0.98, -1.26)
+mesh = SubResource("s45")
+material_override = ExtResource("r4")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Rail-1-10.55" type="MeshInstance3D" parent="Body"]
+position = Vector3(-0.86, 0.55, -1.26)
+mesh = SubResource("s46")
+material_override = ExtResource("r4")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Rail-110.98" type="MeshInstance3D" parent="Body"]
+position = Vector3(-0.86, 0.98, 1.26)
+mesh = SubResource("s47")
+material_override = ExtResource("r4")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Rail-110.55" type="MeshInstance3D" parent="Body"]
+position = Vector3(-0.86, 0.55, 1.26)
+mesh = SubResource("s48")
+material_override = ExtResource("r4")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Post1-1.68" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.86, 0.5, -1.68)
+mesh = SubResource("s49")
+material_override = ExtResource("r4")
+
+[node name="Post1-0.82" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.86, 0.5, -0.82)
+mesh = SubResource("s50")
+material_override = ExtResource("r4")
+
+[node name="Post1+0.82" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.86, 0.5, 0.82)
+mesh = SubResource("s51")
+material_override = ExtResource("r4")
+
+[node name="Post1+1.68" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.86, 0.5, 1.68)
+mesh = SubResource("s52")
+material_override = ExtResource("r4")
+
+[node name="Rail1-10.98" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.86, 0.98, -1.26)
+mesh = SubResource("s53")
+material_override = ExtResource("r4")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Rail1-10.55" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.86, 0.55, -1.26)
+mesh = SubResource("s54")
+material_override = ExtResource("r4")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Rail110.98" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.86, 0.98, 1.26)
+mesh = SubResource("s55")
+material_override = ExtResource("r4")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Rail110.55" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.86, 0.55, 1.26)
+mesh = SubResource("s56")
+material_override = ExtResource("r4")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="GateBarL" type="Node3D" parent="Body"]
+position = Vector3(-0.86, 0.98, -0.82)
+
+[node name="Top" type="MeshInstance3D" parent="Body/GateBarL"]
+position = Vector3(0, 0, 0.8)
+mesh = SubResource("s57")
+material_override = ExtResource("r5")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Mid" type="MeshInstance3D" parent="Body/GateBarL"]
+position = Vector3(0, -0.43, 0.8)
+mesh = SubResource("s58")
+material_override = ExtResource("r4")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Stile" type="MeshInstance3D" parent="Body/GateBarL"]
+position = Vector3(0, -0.215, 1.58)
+mesh = SubResource("s59")
+material_override = ExtResource("r4")
+
+[node name="GateBarR" type="Node3D" parent="Body"]
+position = Vector3(0.86, 0.98, -0.82)
+
+[node name="Top" type="MeshInstance3D" parent="Body/GateBarR"]
+position = Vector3(0, 0, 0.8)
+mesh = SubResource("s60")
+material_override = ExtResource("r5")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Mid" type="MeshInstance3D" parent="Body/GateBarR"]
+position = Vector3(0, -0.43, 0.8)
+mesh = SubResource("s61")
+material_override = ExtResource("r4")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Stile" type="MeshInstance3D" parent="Body/GateBarR"]
+position = Vector3(0, -0.215, 1.58)
+mesh = SubResource("s62")
+material_override = ExtResource("r4")
+
+[node name="Stanchion-1-1" type="MeshInstance3D" parent="Body"]
+position = Vector3(-0.8, 1.125, -1.62)
+mesh = SubResource("s63")
+material_override = ExtResource("r2")
+
+[node name="Stanchion-11" type="MeshInstance3D" parent="Body"]
+position = Vector3(-0.8, 1.125, 1.62)
+mesh = SubResource("s64")
+material_override = ExtResource("r2")
+
+[node name="Stanchion1-1" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.8, 1.125, -1.62)
+mesh = SubResource("s65")
+material_override = ExtResource("r2")
+
+[node name="Stanchion11" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.8, 1.125, 1.62)
+mesh = SubResource("s66")
+material_override = ExtResource("r2")
+
+[node name="Canopy" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 2.27, 0)
+mesh = SubResource("s67")
+material_override = ExtResource("r6")
+
+[node name="CanopyFrame" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 2.21, -1.83)
+mesh = SubResource("s68")
+material_override = ExtResource("r2")
+
+[node name="CanopyFrameB" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 2.21, 1.83)
+mesh = SubResource("s69")
+material_override = ExtResource("r2")
+
+[node name="EngineBox" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 0.25, 1.34)
+mesh = SubResource("s70")
+material_override = ExtResource("r2")
+
+[node name="Bench" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 0.53, 1.34)
+mesh = SubResource("s71")
+material_override = ExtResource("r1")
+
+[node name="Exhaust" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.72, 1.15, 1.52)
+mesh = SubResource("s72")
+material_override = ExtResource("r3")
+
+[node name="LeverStand" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.42, 0.375, -1.42)
+mesh = SubResource("s73")
+material_override = ExtResource("r3")
+
+[node name="LeverHandle" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.42, 0.95, -1.37)
+mesh = SubResource("s74")
+material_override = ExtResource("r4")
+rotation_degrees = Vector3(-20, 0, 0)
+
+[node name="LeverKnob" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.42, 1.19, -1.29)
+mesh = SubResource("s75")
+material_override = ExtResource("r5")
+rotation_degrees = Vector3(70, 0, 0)
+
+[node name="LeverBStand" type="MeshInstance3D" parent="Body"]
+position = Vector3(-0.45, 0.66, 1.3)
+mesh = SubResource("s76")
+material_override = ExtResource("r3")
+
+[node name="LeverBHandle" type="MeshInstance3D" parent="Body"]
+position = Vector3(-0.45, 0.98, 1.35)
+mesh = SubResource("s77")
+material_override = ExtResource("r4")
+rotation_degrees = Vector3(-20, 0, 0)
+
+[node name="LeverBKnob" type="MeshInstance3D" parent="Body"]
+position = Vector3(-0.45, 1.22, 1.43)
+mesh = SubResource("s78")
+material_override = ExtResource("r5")
+rotation_degrees = Vector3(70, 0, 0)
+
+[node name="LampGlassBox" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 0.72, -1.77)
+mesh = SubResource("s80")
+material_override = ExtResource("r3")
+
+[node name="LampGlass" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 0.72, -1.845)
+mesh = SubResource("s81")
+material_override = SubResource("s79")
+rotation_degrees = Vector3(90, 0, 0)
+cast_shadow = 0
+
+[node name="LampGlassBBox" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 0.72, 1.77)
+mesh = SubResource("s82")
+material_override = ExtResource("r3")
+
+[node name="LampGlassB" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 0.72, 1.845)
+mesh = SubResource("s83")
+material_override = SubResource("s79")
+rotation_degrees = Vector3(90, 0, 0)
+cast_shadow = 0
+
+[node name="HeadLamp" type="SpotLight3D" parent="."]
+position = Vector3(0, 0.72, -1.92)
+visible = false
+light_color = Color(1, 0.82, 0.58, 1)
+light_energy = 2.2
+spot_range = 34.0
+spot_angle = 24.0
+spot_attenuation = 0.8
+shadow_enabled = false
+
+[node name="TailLamp" type="SpotLight3D" parent="."]
+position = Vector3(0, 0.72, 1.92)
+rotation_degrees = Vector3(0, 180, 0)
+visible = false
+light_color = Color(1, 0.82, 0.58, 1)
+light_energy = 2.2
+spot_range = 34.0
+spot_angle = 24.0
+spot_attenuation = 0.8
+shadow_enabled = false
+
+[node name="CabLamp" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.05, 0)
+visible = false
+light_color = Color(1, 0.78, 0.5, 1)
+light_energy = 0.9
+omni_range = 4.5
+shadow_enabled = false
+
+[node name="CabBulb" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 2.18, 0)
+mesh = SubResource("s84")
+material_override = SubResource("s79")
+cast_shadow = 0
+
+[node name="Engine" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 0.3, 1.32)
+stream = ExtResource("r7")
+volume_db = -60.0
+unit_size = 5.0
+
+[node name="Roll" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, -0.3, 0)
+stream = ExtResource("r8")
+volume_db = -42.0
+unit_size = 6.0
+
+[node name="ClackF" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, -0.45, -0.95)
+stream = ExtResource("r9")
+volume_db = -8.0
+unit_size = 5.0
+max_polyphony = 2
+
+[node name="ClackR" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, -0.45, 0.95)
+stream = ExtResource("r10")
+volume_db = -8.0
+unit_size = 5.0
+max_polyphony = 2
+
+[node name="Brake" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, -0.3, 0)
+stream = ExtResource("r11")
+volume_db = -6.0
+unit_size = 5.0
+
+[node name="Start" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 0.3, 1.32)
+stream = ExtResource("r12")
+volume_db = -5.0
+unit_size = 5.0
+
+[node name="Lever" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 0.9, 0)
+stream = ExtResource("r13")
+volume_db = -6.0
+unit_size = 3.0

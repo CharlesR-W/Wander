@@ -1,0 +1,78 @@
+title = "Q2 Island"
+environment = "foggy_island"
+route = ["jetty", "yard", "slope", "porch", "study", "tower"]
+
+[terrain]
+center = [0, -8]
+size = 110
+shape = "island"
+island_radius = 18
+shore = 7
+coast_noise = 2.5
+water = true
+water_level = -0.8
+relief = 0.05
+swell = 0.5
+grass = 4000
+rocks = 14
+worn = 1.2
+
+[[treeline]]
+radius = 80
+depth = 22
+arc = 220
+arc_center = -20
+bank = true
+bank_base = -0.8
+bank_height = 1.0
+bank_relief = 1.2
+bands = 2
+band_height = 12.0
+scrub_height = 2.2
+count = 220
+height = [10.0, 15.5]
+
+[[module]]
+id = "yard"
+scene = "source/out_yard"
+
+[[module]]
+id = "slope"
+scene = "source/out_path_slope"
+join = "S yard.N"
+
+[[module]]
+id = "jetty"
+scene = "source/out_jetty"
+join = "S yard.S"
+
+[[module]]
+id = "porch"
+scene = "source/out_porch"
+join = "S slope.N"
+
+[[module]]
+id = "study"
+scene = "source/cur_study"
+join = "S porch.N"
+
+[[module]]
+id = "porch2"
+scene = "source/out_porch"
+join = "S yard.E"
+
+[[module]]
+id = "tower"
+scene = "source/out_tower"
+join = "S porch2.N"
+
+[[facade]]
+modules = ["study"]
+material = "res://assets/library/textures/old_stone_wall/old_stone_wall.tres"
+roof = "gable"
+chimney = [0, -2]
+sign_text = "KEEPER'S HOUSE"
+windows = [
+  { wall = "w", at = 0.0, w = 1.0, h = 1.3, sill = 0.9, lit = 0.6 },
+  { wall = "n", at = 1.0, w = 1.0, h = 1.3, sill = 0.9, lit = 0.0 },
+]

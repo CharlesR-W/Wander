@@ -34,7 +34,7 @@ in parallel by several agents. Thank you for taking it on. Please treat any agen
   put a simple stand-in beyond it (a lit stub of corridor, a dark box) so shots through the opening
   are not a void.
 - Place-specific materials go in `places/arctic-station/materials/` with a short prefix for your wing.
-  Reusable things go in `assets/shared/` with a line in `docs/RECIPES.md`.
+  Reusable things go in `assets/shared/` with a line in the matching topic file linked from `docs/RECIPES.md`.
 - Every light has a visible fixture. Wire room lights to `light_switch` props where a person would
   expect a switch.
 
@@ -45,7 +45,7 @@ in parallel by several agents. Thank you for taking it on. Please treat any agen
   more than you need (it takes both lanes).
 - Edit only your wing scene, your dev place, your prefixed materials, and new files you create. Kit
   scripts in `core/kit/` are being changed by other agents right now: do not edit them. If a kit piece
-  lacks something you need, work around it in the scene and report it. For `docs/RECIPES.md`, re-read
+  lacks something you need, work around it in the scene and report it. For the matching topic file under `docs/recipes/`, re-read
   just before editing and add only your own lines.
 - The glass-vault snow, the weather states, the rail car, the airlock door and the ice shader are
   being improved in parallel; their exported properties are staying the same, so use them as they are
@@ -90,7 +90,7 @@ and avoid large stacks of transparent surfaces.
 
 ## Weather kit update (2026-12-06, 11:15): what every wing must set
 
-The weather kit was reworked; read the polar section of `docs/RECIPES.md`. For your wing:
+The weather kit was reworked; read `docs/recipes/weather-and-polar.md`. For your wing:
 - Cover every interior with an `Indoors` box, reaching about 0.3 m into the walls.
 - Set `sky_visible = false` on every windowless room. Any room left `true` pays the full cost of
   the storm (about 15 ms); a windowless room now pays almost nothing.
@@ -116,12 +116,12 @@ headed "User direction, 2026-12-06"; read those before starting. What follows fr
   a hint of the storm ("I kinda like that pale-ish look"), but windows must not blow out.
 - **Lamp pools must read in the daytime storm.** In every glass room so far this needed a lower
   Indoors `daylight` (0.16–0.55) and warmer, stronger lamps. At night, unshaded snow and glass seen
-  from inside should go dark, not glow (see `wings/lib_storm_light.gd` and the library sections of
-  `docs/RECIPES.md`).
+  from inside should go dark, not glow (see `wings/lib_storm_light.gd` and
+  `docs/recipes/arctic-library.md`).
 - **Furniture.** "I sorta dont love the tables and chairs - a bit too spindly (this goes for a lot
   of the level I think)" and "I dislike those weird armless chairs". Use the sturdier shared props
   in `assets/shared/props/`: `reading_table.tscn`, `reading_chair.tscn`, `reading_armchair.tscn`
-  (and `_walnut` versions); see the furniture section of RECIPES. Replace every
+  (and `_walnut` versions); see `docs/recipes/props-and-furniture.md`. Replace every
   `arctic_reading_armchair` and thin-legged steel or plywood table and chair, or choose other
   solid pieces. Nothing spindly.
 - **Timber.** One coherent, good-looking wood family per wing (the earlier orange and grey-brown

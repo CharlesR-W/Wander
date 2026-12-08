@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/home/mesh/blanket_on_chair.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/blanket_knit.tres" id="blanket"]
+[ext_resource type="PackedScene" path="res://assets/library/models/painted_wooden_chair_01/painted_wooden_chair_01.gltf" id="chair"]
+
+[sub_resource type="BoxShape3D" id="shape_0p45_0p96_0p56"]
+size = Vector3(0.45, 0.96, 0.56)
+
+[node name="BlanketOnChair" type="StaticBody3D"]
+metadata/summary = "Painted wooden chair (Poly Haven) with a knitted terracotta throw over its back; faces -Z. 0.74x0.73x0.99 m, gen_cloth.py, box collider"
+
+[node name="Chair" parent="." instance=ExtResource("chair")]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("blanket")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.48, -0.03)
+shape = SubResource("shape_0p45_0p96_0p56")

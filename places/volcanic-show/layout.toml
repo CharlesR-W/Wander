@@ -1,0 +1,116 @@
+# Volcanic kit showroom (docs/recipes/volcanic.md): a piece of the adv-caldera level. A black plain, a caldera
+# breached on its south-east side with a basalt organ-pipe wall in the breach, a geothermal field and hot spring
+# inside, a turquoise crater lake with a column causeway, a lava field to the south-west, a path over the rim.
+# The land is terrain/landform.py (a copy of tools/wander/landforms/caldera.py).
+title = "Volcanic Show"
+environment = "vista_overcast_far"
+
+spawn = { at = [30, 172], look = [60, 30, -20] }
+
+# route: north across the plain, in through the breach under the columns, the geothermal field and the hot
+# spring, out over the causeway, along the south shore, up over the saddle and down past the lava field home
+waypoint = [
+  { at = [55, 120] }, { at = [72, 60] }, { at = [70, 10], name = "WpBreach" }, { at = [62, -30] },
+  { at = [52, -55], name = "WpGeo" }, { at = [44, -86] }, { at = [40, -100], name = "WpCausewayHead" },
+  { at = [31, 25.9, -113], name = "WpCauseway" }, { at = [25, -104] }, { at = [28, -98] }, { at = [-10, -100] }, { at = [-50, -103] }, { at = [-90, -108] }, { at = [-118, -90] },
+  { at = [-134, -66], name = "WpSaddle" }, { at = [-128, -30] }, { at = [-112, 10] }, { at = [-95, 50], name = "WpLava" },
+  { at = [-62, 82] }, { at = [-20, 95] }, { at = [55, 120], name = "WpHome" },
+]
+
+shot = [
+  { name = "ShotStart", at = [30, 172], look = [60, 30, -20], note = "start on the black plain: the breach in the rim, steam inside" },
+  { name = "ShotBreach", at = [68, 8], look = [10, 24, -160], note = "in the breach: columns on the right, the geothermal field and the lake ahead" },
+  { name = "ShotGeo", at = [56, -45], look = [0, 23, -170], note = "the geothermal field: vents, the hot spring, the lake beyond (concept 1)" },
+  { name = "ShotColumns", at = [60, -26], look = [80, 16, -10], note = "the organ-pipe wall close up" },
+  { name = "ShotCauseway", at = [46, -92], look = [10, 22, -140], note = "the causeway stepping down into the crater lake" },
+  { name = "ShotSaddle", at = [-134, -66], look = [10, 23, -180], note = "the saddle on the rim: the whole lake (the reveal on the rim path)" },
+  { name = "ShotLava", at = [-100, 40], look = [-200, 24, 90], note = "on the lava field: moss cushions, aa rock and boulders" },
+]
+
+[terrain]
+shape = "map"
+material = "res://assets/shared/materials/volcanic/ground_volcanic.tres"
+height_map = "res://places/volcanic-show/terrain/height.r16"
+size = 400
+cell = 2.0
+chunk = 64
+horizon = 3000
+relief = 0.1
+swell = 0.0
+far_relief = 0.0
+water = false
+rocks = 0
+skirt_fine_cell = 6.0
+# moss cushions (assets/shared/prefabs/volcanic/textures/make_moss_cushions.py) where the landform's cover
+# paint says: the lava field and patches on the plain; beyond the cards the ground is tinted moss-green
+grass = 220000
+grass_textures = ["res://assets/shared/prefabs/volcanic/textures/moss_cushion.png", "res://assets/shared/prefabs/volcanic/textures/moss_cushion.png", "res://assets/shared/prefabs/volcanic/textures/moss_cushion_grey.png"]
+grass_height = [0.1, 0.22]
+grass_width = 2.4
+grass_tint = [0.9, 0.9, 0.85, 1.0]
+grass_fade = [18.0, 32.0]
+grass_thin = 0.6
+grass_margin = 0.6
+grass_far = 0.85
+
+[[farland]]
+name = "Ranges"
+radius = 900
+far_radius = 3000
+layers = 3
+height = [120, 420]
+arc = 360
+arc_center = 0
+coverage = [0.6, 0.9]
+ridged = 0.6
+
+[[lake]]
+name = "crater"
+deep_color = [0.10, 0.50, 0.52, 1.0]     # opaque turquoise crater lake (geothermal: docs/recipes/volcanic.md)
+shallow_color = [0.30, 0.58, 0.55, 1.0]
+clarity = 2.5
+
+[[prop]]
+name = "extras"
+scene = "res://places/volcanic-show/extras.tscn"
+pos = [0, 0, 0]
+
+[[prop]]
+name = "basalt"   # organ-pipe wall, causeway, island and tower (BasaltColumns, docs/recipes/volcanic.md)
+scene = "res://places/volcanic-show/basalt.tscn"
+pos = [0, 0, 0]
+
+[[prop]]
+name = "geothermal"   # steam vents, fumaroles, hot spring, mud pot, crust decals (GeoSteam etc., docs/recipes/volcanic.md)
+scene = "res://places/volcanic-show/geothermal.tscn"
+pos = [0, 0, 0]
+
+# lava boulders (volcanic reskins of the nature rocks): scattered on the plain, thick on the lava field
+[[scatter]]
+name = "Boulders"
+items = ["res://assets/shared/prefabs/volcanic/lava_boulder_small.tscn", "res://assets/shared/prefabs/volcanic/lava_boulder_medium.tscn", "res://assets/shared/prefabs/volcanic/lava_boulder_large.tscn"]
+weights = [4, 2, 0.4]
+count = 260
+extent = [400, 400]
+clumping = 0.7
+max_slope = 0.8
+seed = 21
+
+[[scatter]]
+name = "LavaRocks"
+center = [-165, 60]
+items = ["res://assets/shared/prefabs/volcanic/lava_boulder_small.tscn", "res://assets/shared/prefabs/volcanic/lava_boulder_medium.tscn", "res://assets/shared/prefabs/volcanic/lava_outcrop.tscn"]
+weights = [3, 2, 0.6]
+count = 150
+extent = [170, 160]
+clumping = 0.4
+seed = 22
+
+[[scatter]]
+name = "PathStones"   # small stones lining the path in (concept 1)
+center = [56, 40]
+items = ["res://assets/shared/prefabs/volcanic/lava_boulder_small.tscn"]
+count = 160
+extent = [50, 150]
+clumping = 0.2
+seed = 23

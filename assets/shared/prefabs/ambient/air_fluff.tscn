@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/ambient/air.gd" id="s"]
+
+[node name="air_fluff" type="Node3D"]
+script = ExtResource("s")
+kind = "fluff"
+metadata/summary = "Seed fluff riding the wind past the camera, more in gusts (40 particles). Follows the camera."

@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-fantasy/models/floor-steps.glb" id="1_utt85"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_il31l"]
+points = PackedVector3Array(-1.75, 0, -1.75, 1.75, 0, -1.75, 1.75, 0, 0, -1.75, 0, 0, -1.75, 0.6999999, 1.3125, 1.75, 0.6999999, 1.3125, 1.75, 0.6999999, 1.75, -1.75, 0.6999999, 1.75, -1.75, 0.525, 0.875, 1.75, 0.525, 0.875, 1.75, 0.525, 1.3125, -1.75, 0.525, 1.3125, -1.75, 0.34999996, 0.4375, 1.75, 0.34999996, 0.4375, 1.75, 0.34999996, 0.875, -1.75, 0.34999996, 0.875, -1.75, 0.17499998, 0, 1.75, 0.17499998, 0, 1.75, 0.17499998, 0.4375, -1.75, 0.17499998, 0.4375, 1.75, 0, 1.75, -1.75, 0, 1.75)
+
+[node name="floor_steps" type="Node3D" unique_id=1641093479]
+metadata/kind = "stairs"
+metadata/size_m = Vector3(3.5, 0.7, 3.5)
+metadata/min_m = Vector3(-1.75, 0, -1.75)
+metadata/source = "res://assets/ps1/kenney-retro-fantasy/models/floor-steps.glb"
+metadata/scale = 3.5
+metadata/collision = "convex"
+
+[node name="Model" type="Node3D" parent="." unique_id=2053311618 instance=ExtResource("1_utt85")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=894331923]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1844729460]
+shape = SubResource("ConvexPolygonShape3D_il31l")

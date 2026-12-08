@@ -1,0 +1,27 @@
+newmtl brick
+Kd 0.8 0.8 0.8
+
+newmtl stone
+Kd 0.8 0.8 0.8
+
+newmtl board
+Kd 0.8 0.8 0.8
+
+newmtl plank
+Kd 0.8 0.8 0.8
+
+newmtl trim
+Kd 0.8 0.8 0.8
+
+newmtl iron
+Kd 0.8 0.8 0.8
+
+newmtl pane
+Kd 0.8 0.8 0.8
+
+newmtl sail
+Kd 0.8 0.8 0.8
+
+newmtl stock
+Kd 0.8 0.8 0.8
+

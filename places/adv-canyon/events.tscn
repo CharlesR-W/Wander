@@ -1,0 +1,383 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/relics/relic_bell_span.gd" id="span"]
+[ext_resource type="Script" path="res://core/kit/relics/relic_doorway.gd" id="doorway"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/events/ev_bell.tscn" id="handbell"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/events/ev_trigger_zone.tscn" id="zone"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/events/ev_lantern_line.tscn" id="lanterns"]
+[ext_resource type="Script" path="res://core/kit/events/sequence.gd" id="seq"]
+[ext_resource type="Script" path="res://core/kit/events/seq_step.gd" id="step"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/sfx/ev_rumble.ogg" id="rumble"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/sfx/ev_stone_grind.ogg" id="grind"]
+[ext_resource type="Environment" path="res://places/adv-canyon/materials/look_dusk.tres" id="dusk_look"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+
+; ---- the hand bell's answer: the great bells ring span by span down the reach
+[sub_resource type="Resource" id="r1_0"]
+script = ExtResource("step")
+kind = "call"
+at = 3.4
+target = NodePath("../Span1")
+method = &"ring"
+args = [2]
+
+[sub_resource type="Resource" id="r1_1"]
+script = ExtResource("step")
+kind = "call"
+at = 4.0
+target = NodePath("../Span1")
+method = &"ring"
+args = [1]
+
+[sub_resource type="Resource" id="r1_2"]
+script = ExtResource("step")
+kind = "call"
+at = 4.3
+target = NodePath("../Span1")
+method = &"ring"
+args = [3]
+
+[sub_resource type="Resource" id="r1_3"]
+script = ExtResource("step")
+kind = "call"
+at = 5.0
+target = NodePath("../Span1")
+method = &"ring"
+args = [0]
+
+[sub_resource type="Resource" id="r1_4"]
+script = ExtResource("step")
+kind = "call"
+at = 5.4
+target = NodePath("../Span1")
+method = &"ring"
+args = [4]
+
+[sub_resource type="Resource" id="r2_0"]
+script = ExtResource("step")
+kind = "call"
+at = 8.0
+target = NodePath("../Span2")
+method = &"ring"
+args = [1]
+
+[sub_resource type="Resource" id="r2_1"]
+script = ExtResource("step")
+kind = "call"
+at = 8.6
+target = NodePath("../Span2")
+method = &"ring"
+args = [2]
+
+[sub_resource type="Resource" id="r2_2"]
+script = ExtResource("step")
+kind = "call"
+at = 9.3
+target = NodePath("../Span2")
+method = &"ring"
+args = [0]
+
+[sub_resource type="Resource" id="r2_3"]
+script = ExtResource("step")
+kind = "call"
+at = 9.8
+target = NodePath("../Span2")
+method = &"ring"
+args = [3]
+
+[sub_resource type="Resource" id="r3_0"]
+script = ExtResource("step")
+kind = "call"
+at = 12.6
+target = NodePath("../Span3")
+method = &"ring"
+args = [1]
+
+[sub_resource type="Resource" id="r3_1"]
+script = ExtResource("step")
+kind = "call"
+at = 13.3
+target = NodePath("../Span3")
+method = &"ring"
+args = [0]
+
+[sub_resource type="Resource" id="r3_2"]
+script = ExtResource("step")
+kind = "call"
+at = 13.9
+target = NodePath("../Span3")
+method = &"ring"
+args = [2]
+
+; ---- the great door: a rumble, then it grinds wider open and the light inside swells
+[sub_resource type="Resource" id="d_rumble"]
+script = ExtResource("step")
+kind = "sound"
+at = 0.0
+target = NodePath("../Door")
+stream = ExtResource("rumble")
+volume_db = 4.0
+unit_size = 40.0
+
+[sub_resource type="Resource" id="d_grind"]
+script = ExtResource("step")
+kind = "sound"
+at = 1.5
+target = NodePath("../Door")
+stream = ExtResource("grind")
+volume_db = 6.0
+pitch = 0.6
+unit_size = 40.0
+
+[sub_resource type="Resource" id="d_open"]
+script = ExtResource("step")
+kind = "tween"
+at = 1.5
+duration = 14.0
+target = NodePath("../Door")
+property = "open_amount"
+to = 0.85
+
+[sub_resource type="Resource" id="d_spill"]
+script = ExtResource("step")
+kind = "tween"
+at = 1.5
+duration = 12.0
+target = NodePath("../DoorSpill")
+property = "light_energy"
+to = 14.0
+
+[sub_resource type="Resource" id="d_glow"]
+script = ExtResource("step")
+kind = "tween"
+at = 3.0
+duration = 10.0
+target = NodePath("../PassageGlow")
+property = "light_energy"
+to = 10.0
+
+; ---- the Spring Court: the light turns to dusk
+[sub_resource type="Resource" id="dusk_step"]
+script = ExtResource("step")
+kind = "weather"
+at = 1.0
+duration = 60.0
+state = "adv_dusk"
+look = ExtResource("dusk_look")
+
+; the warm glow in the door's vestibule: soft additive cards (radial gradient), fading out as you come
+; close, so it reads as lit haze from the basin and disappears when you walk through
+[sub_resource type="Gradient" id="glow_grad"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.35, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="glow_tex"]
+gradient = SubResource("glow_grad")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.55)
+fill_to = Vector2(0.5, 0.0)
+
+[sub_resource type="StandardMaterial3D" id="glow_mat"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+no_depth_test = false
+albedo_color = Color(0.45, 0.22, 0.08, 1)
+albedo_texture = SubResource("glow_tex")
+proximity_fade_enabled = true
+proximity_fade_distance = 1.5
+distance_fade_mode = 1
+distance_fade_min_distance = 3.0
+distance_fade_max_distance = 12.0
+
+[sub_resource type="QuadMesh" id="glow_quad"]
+size = Vector2(10, 20)
+
+[sub_resource type="Resource" id="d_haze"]
+script = ExtResource("step")
+kind = "tween"
+at = 2.0
+duration = 12.0
+target = NodePath("../DoorGlow")
+property = "material_override:albedo_color"
+to = Color(1, 0.5, 0.18, 1)
+
+; adv-canyon events (docs/recipes/events.md), instanced at the origin by layout.toml [[prop]] "events".
+; [E] on the hand bell at the head of the reach: the great bells answer span by span. At the door's
+; plinth the door grinds wider and the lanterns light down the passage. In the Spring Court the light
+; turns to dusk.
+[node name="Events" type="Node3D"]
+
+[node name="Span1" type="Node3D" parent="."]
+position = Vector3(-0.4, 0, -35)
+script = ExtResource("span")
+a = Vector3(-12.3, 16, 0)
+b = Vector3(12.3, 16, 0)
+count = 5
+big = 2.6
+small = 1.5
+drop = 1.0
+age = 2
+seed = 2
+
+[node name="Span2" type="Node3D" parent="."]
+position = Vector3(0.1, 0, -56)
+script = ExtResource("span")
+a = Vector3(-12.5, 17.5, 0)
+b = Vector3(12.5, 17.5, 0)
+count = 4
+big = 2.2
+small = 1.4
+drop = 1.4
+age = 2
+seed = 3
+
+[node name="Span3" type="Node3D" parent="."]
+position = Vector3(0.6, 0, -67)
+script = ExtResource("span")
+a = Vector3(-12.0, 15.5, 0)
+b = Vector3(12.0, 15.5, 0)
+count = 3
+big = 1.9
+small = 1.3
+drop = 1.6
+age = 2
+seed = 4
+
+[node name="HandBell" parent="." instance=ExtResource("handbell")]
+position = Vector3(4.6, 2.15, -28.5)
+rotation_degrees = Vector3(0, 90, 0)
+prompt = "Ring the bell"
+bell_size = 1.1
+frame_height = 3.3
+answers = PackedVector3Array()
+steps = Array[ExtResource("step")]([SubResource("r1_0"), SubResource("r1_1"), SubResource("r1_2"), SubResource("r1_3"), SubResource("r1_4"), SubResource("r2_0"), SubResource("r2_1"), SubResource("r2_2"), SubResource("r2_3"), SubResource("r3_0"), SubResource("r3_1"), SubResource("r3_2")])
+
+[node name="Door" type="Node3D" parent="."]
+position = Vector3(6, 3.45, -157.8)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("doorway")
+stuff = "sandstone"
+opening = Vector2(9, 20)
+steps = 3
+sink = 1.5
+open_amount = 0.25
+age = 1
+cover = 2
+cover_amount = 0.4
+
+[node name="DoorSpill" type="SpotLight3D" parent="."]
+position = Vector3(6, 9, -166.5)
+rotation_degrees = Vector3(-13, 180, 0)
+light_color = Color(1, 0.68, 0.38, 1)
+light_energy = 8.0
+shadow_enabled = true
+spot_range = 42.0
+spot_angle = 24.0
+
+[node name="PassageGlow" type="OmniLight3D" parent="."]
+position = Vector3(6, 7, -165.5)
+light_color = Color(1, 0.66, 0.36, 1)
+light_energy = 5.0
+omni_range = 20.0
+
+[node name="DoorGlow" type="MeshInstance3D" parent="."]
+position = Vector3(6, 10, -161)
+cast_shadow = 0
+mesh = SubResource("glow_quad")
+material_override = SubResource("glow_mat")
+
+[node name="DoorGlowOut" type="MeshInstance3D" parent="DoorGlow"]
+position = Vector3(0, -2, 5.5)
+cast_shadow = 0
+mesh = SubResource("glow_quad")
+material_override = SubResource("glow_mat")
+
+[node name="DoorOpen" type="Node3D" parent="."]
+script = ExtResource("seq")
+steps = Array[ExtResource("step")]([SubResource("d_rumble"), SubResource("d_grind"), SubResource("d_open"), SubResource("d_spill"), SubResource("d_glow"), SubResource("d_haze")])
+then = [NodePath("../Lanterns")]
+then_delay = 1.0
+
+[node name="DoorZone" parent="." instance=ExtResource("zone")]
+position = Vector3(6, 3.3, -149.5)
+size = Vector3(12, 4, 5)
+targets = [NodePath("../DoorOpen")]
+
+[node name="Lanterns" parent="." instance=ExtResource("lanterns")]
+points = PackedVector3Array(6, 0, -161, 6, 0, -165, 5.5, 0, -174, 6, 0, -185, 6, 0, -192)
+spacing = 6.5
+side = 2.0
+alternate = true
+interval = 0.8
+
+[node name="Dusk" type="Node3D" parent="."]
+script = ExtResource("seq")
+steps = Array[ExtResource("step")]([SubResource("dusk_step")])
+
+[node name="CourtZone" parent="." instance=ExtResource("zone")]
+position = Vector3(6, 4.2, -196)
+size = Vector3(18, 5, 12)
+targets = [NodePath("../Dusk")]
+
+; ---- event views (before / after pairs 1 cm apart)
+[node name="Views" type="Node3D" parent="."]
+
+[node name="EvBellBefore" type="Marker3D" parent="Views"]
+position = Vector3(-0.9, 3.75, -22)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(3, 12, -60)
+note = "the hand bell at the head of the reach, the great bells still"
+metadata/events = "start"
+
+[node name="EvBellAnswer" type="Marker3D" parent="Views"]
+position = Vector3(-0.9, 3.75, -22.01)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(3, 12, -60)
+note = "the great bells answering (10 s after the strike)"
+metadata/events = {"HandBell": 10.0, "*": "start"}
+
+[node name="EvDoorBefore" type="Marker3D" parent="Views"]
+position = Vector3(3, 5.2, -128)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(6, 11, -157)
+note = "the great door ajar, light in the gap"
+metadata/events = "start"
+
+[node name="EvDoorAfter" type="Marker3D" parent="Views"]
+position = Vector3(3, 5.2, -128.01)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(6, 11, -157)
+note = "the door ground open, the lanterns lit inside"
+metadata/events = {"DoorOpen": "done", "Lanterns": "done", "*": "start"}
+
+[node name="EvPassage" type="Marker3D" parent="Views"]
+position = Vector3(6, 5.4, -156)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(5.5, 5, -190)
+note = "the lantern-lit passage to the Spring Court"
+metadata/events = {"DoorOpen": "done", "Lanterns": "done", "*": "start"}
+
+[node name="EvReachDusk" type="Marker3D" parent="Views"]
+position = Vector3(1, 4.1, -72)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(5, 9, -160)
+note = "dream 2: after the court, the oasis at dusk, the door open and lit"
+metadata/events = "done"
+
+[node name="EvOverlookDusk" type="Marker3D" parent="Views"]
+position = Vector3(72, 46.8, -92)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(6, 4, -150)
+note = "from the rim at dusk, the door's light below"
+metadata/events = "done"

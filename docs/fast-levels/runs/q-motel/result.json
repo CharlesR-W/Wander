@@ -1,0 +1,153 @@
+{
+ "duration_api_ms": 122379,
+ "stop_reason": "end_turn",
+ "session_id": "1fa16afc-a307-4710-a59c-deb8c5710b66",
+ "total_cost_usd": 0.4837533,
+ "usage": {
+  "input_tokens": 34,
+  "cache_creation_input_tokens": 63159,
+  "cache_read_input_tokens": 739817,
+  "output_tokens": 15692,
+  "output_tokens_details": {
+   "thinking_tokens": 4507
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 63159,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 936,
+    "cache_read_input_tokens": 62160,
+    "cache_creation_input_tokens": 999,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 999
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1386,
+   "outputTokens": 18,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001476,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 34,
+   "outputTokens": 15692,
+   "cacheReadInputTokens": 739817,
+   "cacheCreationInputTokens": 63159,
+   "webSearchRequests": 0,
+   "costUSD": 0.48360569999999997,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 4507,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 63159,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 19,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**What I built:** `q-motel` is a night motel with three connected spaces. A front office has a counter, a lamp and a CRT, and a red and green \"MOTEL / VACANCY\" sign glows in through its window. A covered brick walkway has two bare bulbs and is open to the dark lot, and Room 12 at the end has a made bed, a lit bedside lamp and a dresser with a blue-glowing TV. Each space has its own sound zone (fluorescent hum, rain-on-glass stand-in, quiet room), and the walk route from the lot to the bedside is all ok.\n\n**Render runs used:** 6 of 15 (walk \u00d73, shots draft, shots full, perf). `check` runs were free. Perf is about 33 ms median in all six views, under the 40 ms target. I only looked at the contact sheets (draft and final) and never opened a full-size frame.\n\n**Wall-clock:** roughly 25\u201330 minutes.\n\n**Known weak spots:**\n- **TV:** it shows the CRT prop's screen texture, which I didn't confirm is static.\n- **Rain:** there is no rain, only the hail-on-glass loop as a stand-in.\n- **Office colour:** the office reads orange and red from the sign light.\n- **Sign:** it has no text on it.\n\n**`places/q-motel/GAPS.md`:**\n```\n# Gaps (q-motel)\n- No rain: no precipitation/rain-streak or window-drip part for a non-snow level; used the hail-on-glass loop as a stand-in. A \"rain\" kit node (particles + puddle sheen) is the big miss.\n- No bed, nightstand lamp, dresser, TV or reception-counter prefabs; the library bed model is a multi-variant set with a 2 m offset, so I built them from CSG boxes (~10 min).\n- Fixture has no TV-glow/screen-light kind; used a bare OmniLight3D. A static-screen TV prop (the CRT is small and its texture is not obviously static) was missing.\n- No neon/sign prop; sign is emissive boxes with no text. A text-to-emissive-sign helper would help.\n- No pre-made emissive/flickering material for signs.\n- First scene failed to load twice because sub_resource vs ext_resource ids are easy to mix up by hand (~3 min); `check` error only gave a line number.\n- Exterior walls inherit the interior material (office is red-orange plaster outside); Room has no separate outer material.\n- Lot/ground needed a manual slab sitting 1 cm under the floors (0.25 m step broke the navmesh; ~4 min).\n- Wood087 material tiles with strong stripes on CSG counters/bed; no UV-scale control per box.\n- Perf is flat ~33 ms everywhere (volumetric fog suspected); not investigated.\n```",
+ "ttft_ms": 2195,
+ "type": "result",
+ "duration_ms": 440583,
+ "uuid": "b183820c-8f31-4b67-82eb-aca744133cc2",
+ "ttft_stream_ms": 1718,
+ "time_to_request_ms": 219,
+ "first_content_frame_ms": 1719,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1386,
+   "outputTokens": 18,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001476,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 34,
+   "outputTokens": 15692,
+   "cacheReadInputTokens": 739817,
+   "cacheCreationInputTokens": 63159,
+   "webSearchRequests": 0,
+   "costUSD": 0.48360569999999997,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 4507,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 63159,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2026-12-22T01:53:32.688Z",
+ "written_at": "2026-12-07T17:39:10.917Z"
+}

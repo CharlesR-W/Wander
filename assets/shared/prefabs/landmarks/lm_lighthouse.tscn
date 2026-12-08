@@ -1,0 +1,170 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/shared/prefabs/landmarks/landmark.gd" id="lm"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/landmarks/mesh/lm_lighthouse.obj" id="near"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/landmarks/mesh/lm_lighthouse_far.obj" id="far"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/landmarks/materials/lm_lighthouse_far.tres" id="farmat"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/landmarks/materials/lm_lighthouse_render.tres" id="m_render"]
+[ext_resource type="Material" path="res://assets/library/textures/old_stone_wall/old_stone_wall.tres" id="m_stone"]
+[ext_resource type="Material" path="res://assets/library/textures/Concrete046/Concrete046.tres" id="m_ashlar"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_door_planks.tres" id="m_door"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/landmarks/materials/lm_chapel_slate.tres" id="m_slate"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/landmarks/mesh/lm_lighthouse_glass.obj" id="glassmesh"]
+[ext_resource type="Script" path="res://assets/shared/modules/source/out_tower_beam.gd" id="beamspin"]
+
+[sub_resource type="StandardMaterial3D" id="c_glass"]
+albedo_color = Color(1, 0.84, 0.55, 1)
+roughness = 0.8
+emission_enabled = true
+emission = Color(1, 0.84, 0.55, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="StandardMaterial3D" id="c_iron"]
+albedo_color = Color(0.06, 0.065, 0.07, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="c_gallery"]
+albedo_color = Color(0.13, 0.14, 0.14, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="c_pane"]
+albedo_color = Color(0.05, 0.06, 0.07, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderShape3D" id="shape0"]
+radius = 4
+height = 0.9
+
+[sub_resource type="CylinderShape3D" id="shape1"]
+radius = 3.7
+height = 20
+
+[sub_resource type="BoxShape3D" id="shape2"]
+size = Vector3(3.2, 4, 3.9)
+
+[sub_resource type="BoxShape3D" id="shape3"]
+size = Vector3(2, 0.75, 0.6)
+
+[sub_resource type="BoxShape3D" id="shape4"]
+size = Vector3(1.95, 3, 0.5)
+
+[sub_resource type="Shader" id="beamShader"]
+code = "shader_type spatial;
+render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
+// A soft additive light beam along a CylinderMesh (narrow end = +Y = the lens); as out_tower's.
+uniform vec4 tint : source_color = vec4(1.0, 0.86, 0.62, 1.0);
+uniform float strength = 0.12;
+uniform float half_length = 30.0;
+uniform float far_fade = 160.0;
+varying float along;
+void vertex() {
+	along = clamp((half_length - VERTEX.y) / (2.0 * half_length), 0.0, 1.0);
+}
+void fragment() {
+	float edge = pow(clamp(abs(dot(normalize(NORMAL), VIEW)), 0.0, 1.0), 2.0);
+	float fade = pow(1.0 - along, 1.6);
+	float d = length(VERTEX);
+	float near = smoothstep(0.6, 4.0, d);
+	float far = exp(-d / far_fade);
+	ALBEDO = tint.rgb * strength * edge * fade * near * far;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="beamMat"]
+render_priority = 0
+shader = SubResource("beamShader")
+
+[sub_resource type="CylinderMesh" id="beamMesh"]
+top_radius = 0.4
+bottom_radius = 4.5
+height = 60.0
+radial_segments = 16
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[node name="lm_lighthouse" type="Node3D"]
+script = ExtResource("lm")
+near_end = 150
+metadata/summary = "Tall coastal lighthouse, 27 m to the vane: white-rendered round tower tapering 7.2 -> 5.0 m on a stone plinth, corbelled gallery at 20.9 m with iron railing, dark iron lantern (glowing glazing drawn at every distance, black dome, vane), two sweeping beams, one unshadowed glow light; shut door on +Z up two 0.15 m steps, small windows, lean-to oil store on -X; exterior only, far mesh from 150 m. Origin = ground at the tower centre"
+metadata/landmark = true
+metadata/size = Vector3(9.9, 27, 8)
+metadata/pad = Vector2(12, 12)
+metadata/tris = 5066
+metadata/tris_far = 758
+metadata/draws = "near 9 surfaces (+ shadow pass), far 1"
+metadata/radius = 6
+metadata/lights = 1
+metadata/door = "+Z"
+
+[node name="Near" type="Node3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="Near"]
+mesh = ExtResource("near")
+surface_material_override/0 = ExtResource("m_render")
+surface_material_override/1 = ExtResource("m_stone")
+surface_material_override/2 = ExtResource("m_ashlar")
+surface_material_override/3 = SubResource("c_iron")
+surface_material_override/4 = SubResource("c_gallery")
+surface_material_override/5 = ExtResource("m_door")
+surface_material_override/6 = SubResource("c_pane")
+surface_material_override/7 = ExtResource("m_slate")
+
+[node name="Far" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("far")
+surface_material_override/0 = ExtResource("farmat")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Plinth" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, -0.15, 0)
+shape = SubResource("shape0")
+
+[node name="Tower" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 10, 0)
+shape = SubResource("shape1")
+
+[node name="Store" type="CollisionShape3D" parent="Body"]
+position = Vector3(-4.4, 1.5, 0)
+shape = SubResource("shape2")
+
+[node name="Step" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, -0.225, 4.25)
+shape = SubResource("shape3")
+
+[node name="DoorSurround" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 1.5, 3.8)
+shape = SubResource("shape4")
+
+[node name="Lantern" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("glassmesh")
+surface_material_override/0 = SubResource("c_glass")
+
+[node name="Glow" type="OmniLight3D" parent="."]
+position = Vector3(0, 23.05, 0)
+light_color = Color(1, 0.8, 0.52, 1)
+light_energy = 1.4
+omni_range = 5.5
+omni_attenuation = 1.4
+
+[node name="Beam" type="Node3D" parent="."]
+position = Vector3(0, 23.05, 0)
+script = ExtResource("beamspin")
+degrees_per_second = 20.0
+metadata/light_volume = true
+
+[node name="A" type="MeshInstance3D" parent="Beam"]
+position = Vector3(-30.4, 0, 0)
+rotation_degrees = Vector3(0, 0, -90)
+cast_shadow = 0
+mesh = SubResource("beamMesh")
+surface_material_override/0 = SubResource("beamMat")
+
+[node name="B" type="MeshInstance3D" parent="Beam"]
+position = Vector3(30.4, 0, 0)
+rotation_degrees = Vector3(0, 0, 90)
+cast_shadow = 0
+mesh = SubResource("beamMesh")
+surface_material_override/0 = SubResource("beamMat")

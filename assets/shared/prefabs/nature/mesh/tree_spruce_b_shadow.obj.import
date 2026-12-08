@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://c1c1qxne7ipge"
+path="res://.godot/imported/tree_spruce_b_shadow.obj-e31871dd100acfdc8ec17831a1c83b61.mesh"
+
+[deps]
+
+files=["res://.godot/imported/tree_spruce_b_shadow.obj-e31871dd100acfdc8ec17831a1c83b61.mesh"]
+
+source_file="res://assets/shared/prefabs/nature/mesh/tree_spruce_b_shadow.obj"
+dest_files=["res://.godot/imported/tree_spruce_b_shadow.obj-e31871dd100acfdc8ec17831a1c83b61.mesh", "res://.godot/imported/tree_spruce_b_shadow.obj-e31871dd100acfdc8ec17831a1c83b61.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=false
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

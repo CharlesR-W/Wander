@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-fantasy/models/water.glb" id="1_vs664"]
+
+[node name="water" type="Node3D" unique_id=165468854]
+metadata/kind = "water"
+metadata/size_m = Vector3(3.5, 0.7, 3.5)
+metadata/min_m = Vector3(-3.5, 0, 0)
+metadata/source = "res://assets/ps1/kenney-retro-fantasy/models/water.glb"
+metadata/scale = 3.5
+metadata/collision = "none"
+
+[node name="Model" type="Node3D" parent="." unique_id=28642195 instance=ExtResource("1_vs664")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)

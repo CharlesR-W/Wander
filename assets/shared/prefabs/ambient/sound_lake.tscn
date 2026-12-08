@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[node name="SoundLake" type="Marker3D" groups=["soundscape_lake"]]
+metadata/radius = 20.0
+metadata/summary = "Marks a lake or pond for Soundscape (group soundscape_lake): its out_lake_lap layer fades in within ~35 m of the edge. Put it at the lake's centre and set metadata/radius to the lake's radius (m). For a sea Terrain can't see, use group soundscape_sea instead."

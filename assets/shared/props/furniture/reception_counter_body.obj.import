@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bu13ly81bxgdh"
+path="res://.godot/imported/reception_counter_body.obj-552cff036b46c3e8b304d6ebd7cdc70d.mesh"
+
+[deps]
+
+files=["res://.godot/imported/reception_counter_body.obj-552cff036b46c3e8b304d6ebd7cdc70d.mesh"]
+
+source_file="res://assets/shared/props/furniture/reception_counter_body.obj"
+dest_files=["res://.godot/imported/reception_counter_body.obj-552cff036b46c3e8b304d6ebd7cdc70d.mesh", "res://.godot/imported/reception_counter_body.obj-552cff036b46c3e8b304d6ebd7cdc70d.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/mesh/dead_trunk_02_lo.gltf" id="m"]
+
+[sub_resource type="ConvexPolygonShape3D" id="col"]
+points = PackedVector3Array(-1.6172, -0.2306, -0.1297, -1.6644, -0.2361, -0.1692, -1.6572, -0.2428, -0.2088, -1.6354, -0.2461, -0.2209, -1.6052, -0.2500, -0.2061, -1.7942, 0.4288, 0.5058, -1.7687, 0.3862, 0.5233, -2.0013, 0.6877, 0.3472, -1.9750, 0.7194, 0.2915, -2.0195, 0.7078, 0.2511, -1.9934, 0.6713, 0.1833, -2.0238, 0.5302, 0.1581, -1.0767, 0.2438, -0.5233, 2.0238, 0.4208, 0.1172, 2.0062, 0.3474, 0.0463, 1.9590, 0.3611, -0.1075, 1.9590, 0.3855, -0.1680, 1.7411, 0.7851, -0.1736, 1.6850, 0.7920, -0.2036, 1.9150, 0.6929, 0.0139, 1.9767, 0.5293, 0.1883, 1.9958, 0.5200, 0.1856, 1.9910, 0.4090, -0.1299, 1.7177, 0.6499, -0.2975)
+
+[node name="deadwood_log_big" type="Node3D"]
+metadata/summary = "Big fallen dead trunk, split and decayed, about a metre thick (Poly Haven dead_tree_trunk_02). 4.05 x 1.05 m, 1.05 m tall; 4378 tris (decimated scan, auto-LOD); visible to 160 m; convex collider"
+metadata/radius = 1.82
+metadata/scatter = true
+metadata/tris = 4378
+metadata/height = 1.05
+
+[node name="Model" parent="." instance=ExtResource("m")]
+position = Vector3(-0.1011, 0.0782, -0.0244)
+scale = Vector3(1.0, 1.0, 1.0)
+
+[node name="dead_tree_trunk_02" parent="Model"]
+visibility_range_end = 160
+visibility_range_end_margin = 16.0
+visibility_range_fade_mode = 1
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0, 0)
+shape = SubResource("col")
+
+[editable path="Model"]

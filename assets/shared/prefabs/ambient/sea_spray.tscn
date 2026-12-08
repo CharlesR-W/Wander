@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/ambient/air.gd" id="s"]
+
+[node name="sea_spray" type="Node3D"]
+script = ExtResource("s")
+kind = "spray"
+metadata/summary = "Sea spray bursting up where waves hit rocks or a cliff foot, every ~7 s (period). Node at the water line; extent.x = length of shore (default 5 m)."

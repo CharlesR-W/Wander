@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-urban/models/window-small-type-a.glb" id="1_id3kr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dv6jr"]
+size = Vector3(1.2172785, 2.0922785, 0.175)
+
+[node name="window_small_type_a" type="Node3D" unique_id=160743024]
+metadata/kind = "opening"
+metadata/size_m = Vector3(1.2172785, 2.0922785, 0.175)
+metadata/min_m = Vector3(-0.60863924, 0, -0.0875)
+metadata/source = "res://assets/ps1/kenney-retro-urban/models/window-small-type-a.glb"
+metadata/scale = 3.5
+metadata/collision = "box"
+
+[node name="Model" type="Node3D" parent="." unique_id=143619035 instance=ExtResource("1_id3kr")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1792838329]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=2046023143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0461392, 0)
+shape = SubResource("BoxShape3D_dv6jr")

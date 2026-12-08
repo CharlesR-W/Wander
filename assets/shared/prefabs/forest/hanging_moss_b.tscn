@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/forest/understory/mesh/hanging_moss_b.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/forest/understory/materials/hanging_moss.tres" id="mat"]
+
+[node name="hanging_moss_b" type="Node3D"]
+metadata/radius = 0.3
+metadata/summary = "Short hanging moss tuft, 0.6 m wide, 0.9 m long: 2 crossed alpha cards (procedural). Origin = top, on the underside of a limb or a log edge; no collider, no shadow, gone by 35 m"
+metadata/tris = 16
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("mat")
+visibility_range_end = 38.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1

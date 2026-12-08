@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/gothic_statue/gothic_statue.gltf" id="statue"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/relics/materials/rl_statue_gothic.tres" id="stone"]
+[ext_resource type="Script" path="res://core/kit/relics/relic_plinth.gd" id="plinth"]
+
+[sub_resource type="BoxShape3D" id="fig"]
+size = Vector3(8, 5, 14)
+
+[node name="rl_toppled_statue" type="Node3D"]
+metadata/summary = "Toppled statue (relics): the Poly Haven gothic statue at 8x 14 m long, lying on its back along +Z (feet at the origin, face turned toward +X), half sunk, its empty plinth (behind the feet, -Z) (RelicPlinth with the broken ankles) standing beside it"
+metadata/pad = Vector2(24, 18)
+metadata/radius = 12.0
+
+[node name="Statue" parent="." instance=ExtResource("statue")]
+transform = Transform3D(-7.2505, -3.3727, 0.2358, 0, 0.5581, 7.9805, -3.3809, 7.2328, -0.5058, 0, 2.8, 0)
+
+[node name="gothic_statue" parent="Statue"]
+surface_material_override/0 = ExtResource("stone")
+
+[node name="Plinth" type="Node3D" parent="."]
+position = Vector3(0.5, 0, -6)
+script = ExtResource("plinth")
+size = Vector3(5, 2.6, 5)
+steps = 1
+age = 2
+
+[node name="Body" type="StaticBody3D" parent="."]
+metadata/footstep = "stone"
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 2, 7)
+shape = SubResource("fig")

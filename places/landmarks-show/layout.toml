@@ -1,0 +1,187 @@
+# Landmarks showroom (assets/shared/prefabs/landmarks/): one landscape with a site for every landmark prefab,
+# each shot from ~300 m, ~40 m and ~5 m. Land: terrain/landform.py (`wander landform landmarks-show`); pads there
+# hold the ground flat under each landmark (SITES). Props are placed at the pad level minus Terrain's horizon sink.
+title = "Landmarks Show"
+environment = "vista_golden_hour"
+
+spawn = { at = [40, -40], look = [-55, 21, -60] }
+
+# a short walk over the bridge deck (checks it is walkable)
+waypoint = [
+  { at = [-12, -50] }, { at = [-28, -60], name = "WpBridgeE" }, { at = [-55, 21.2, -60], name = "WpBridgeMid" },
+  { at = [-84, -62], name = "WpBridgeW" }, { at = [-110, -82] },
+]
+
+shot = [
+  { name = "ShotOverview", at = [-20, -110], look = [-90, 8, 120], note = "the glen from the north: the bridge, the copse, the beach and the sea" },
+  { name = "LmLighthouseFar", at = [-20, 0], look = [182, 29.6, 212], note = "lighthouse: from ~300 m" },
+  { name = "LmLighthouseMid", at = [150, 180], look = [182, 29.6, 212], note = "lighthouse: from ~45 m" },
+  { name = "LmLighthouseNear", at = [179, 203], look = [182, 29.6, 212], note = "lighthouse: from ~9 m" },
+  { name = "LmWreckFar", at = [-40, 4, 440], look = [-112, 2.8, 158], note = "wreck: from a boat ~290 m out" },
+  { name = "LmWreckMid", at = [-80, 135], look = [-112, 2.8, 158], note = "wreck: from ~39 m" },
+  { name = "LmWreckNear", at = [-112, 146], look = [-112, 1.6, 158], note = "wreck: from ~6-12 m, beside the bare ribs, hull beyond" },
+  { name = "LmBridgeFar", at = [-100, 165], look = [-55, 17.0, -60], note = "bridge: from the beach up the glen, ~230 m (the glen's longest sightline)" },
+  { name = "LmBridgeMid", at = [-50, -22], look = [-55, 18.0, -60], note = "bridge: from ~38 m" },
+  { name = "LmStonesFar", at = [-460, -60], look = [-175, 28.6, -140], note = "stones: from ~296 m, sun behind" },
+  { name = "LmStonesMid", at = [-205, -115], look = [-175, 28.0, -140], note = "stones: from ~39 m" },
+  { name = "LmStonesNear", at = [-188, -128], look = [-178, 28.6, -136], note = "stones: from ~7 m" },
+  { name = "LmKeepFar", at = [-150, -230], look = [-180, 37.9, 60], note = "keep: from ~292 m" },
+  { name = "LmKeepMid", at = [-205, 30], look = [-180, 37.9, 60], note = "keep: from ~39 m" },
+  { name = "LmKeepNear", at = [-186, 52], look = [-185, 36.9, 60], note = "keep: from ~10 m" },
+  { name = "LmWindmillFar", at = [-200, -80], look = [95, 31.3, -125], note = "windmill: from ~298 m" },
+  { name = "LmWindmillMid", at = [60, -112], look = [95, 31.3, -125], note = "windmill: from ~37 m" },
+  { name = "LmWindmillNear", at = [85, -127.5], look = [94, 26.3, -125.5], note = "windmill: from ~10 m, in front of the door under the sails" },
+  { name = "LmBarnFar", at = [-145, 32, -25], look = [150, 22.0, -22], note = "barn: from ~295 m" },
+  { name = "LmBarnMid", at = [108, -20], look = [150, 21.0, -24], note = "barn: from ~43 m" },
+  { name = "LmBarnNear", at = [135, -14], look = [150, 19.0, -16], note = "barn: from ~13 m" },
+  { name = "LmChapelFar", at = [290, -60], look = [55, 30.8, 95], note = "chapel: from ~281 m" },
+  { name = "LmChapelMid", at = [16, 111], look = [52, 30.0, 95], note = "chapel: from ~42 m, front-lit from WSW" },
+  { name = "LmChapelNear", at = [41.3, 77.5], look = [46.3, 24.5, 84.3], note = "chapel: west door and tower from ~7 m" },
+  { name = "LmMastFar", at = [-100, -180], look = [190, 62.0, -200], note = "mast: from ~291 m" },
+  { name = "LmMastMid", at = [150, -215], look = [190, 62.0, -200], note = "mast: from ~55 m" },
+  { name = "LmMastNear", at = [192, -209], look = [195, 39.0, -201], note = "mast: hut and base from ~9 m" },
+  { name = "LmTurbineFar", at = [200, 0], look = [10, 74.5, -225], note = "turbine: from ~294 m" },
+  { name = "LmTurbineMid", at = [-30, -120], look = [10, 70, -225], note = "turbine: from ~112 m, in front of the rotor" },
+  { name = "LmTurbineNear", at = [14.5, -217.5], look = [10.5, 32.3, -223], note = "turbine: from ~6 m, foot with door and stair" },
+  { name = "LmBridgeNear", at = [-50, 22.62, -61.2], look = [-80, 22.2, -59.5], note = "bridge: on the deck, looking west" },
+  { name = "LmBridgeUnder", at = [-62, -66], look = [-48, 16, -60], note = "bridge: from the glen floor under the arches" },
+]
+
+[terrain]
+shape = "map"
+material = "res://places/vista-pilot/materials/ground_moor.tres"
+height_map = "res://places/landmarks-show/terrain/height.r16"
+size = 480
+cell = 2.0
+chunk = 64
+horizon = 3000
+relief = 0.12
+swell = 0.0
+far_relief = 0.0
+water = true
+water_level = 0.0
+grass = 0
+rocks = 0
+
+[[farland]]
+name = "Ranges"
+radius = 1000
+far_radius = 3200
+layers = 3
+height = [120, 600]
+arc = 200
+arc_center = 0
+coverage = [0.7, 1]
+ridged = 0.6
+
+[[farland]]
+name = "Isles"
+radius = 1100
+far_radius = 2300
+layers = 2
+height = [50, 110]
+arc = 170
+arc_center = 180
+coverage = [0.35, 0.45]
+ridged = 0.3
+cliff = 0.7
+seed = 9
+
+[[scatter]]
+name = "Moor"
+items = ["cover_heather", "cover_moor_grass"]
+count = 14000
+extent = [480, 480]
+clumping = 0.45
+seed = 2
+avoid = [[-200, -165, 50, 50], [-197, 35, 44, 50], [62, -147, 66, 44], [118, -52, 64, 64], [25, 65, 60, 60], [170, -222, 40, 44], [-12, -250, 44, 50], [162, 192, 40, 40], [-140, 140, 56, 36], [-90, -70, 70, 20]]
+
+[[scatter]]
+name = "Gorse"
+items = ["shrub_gorse"]
+count = 220
+extent = [480, 480]
+clumping = 0.6
+seed = 3
+avoid = [[-200, -165, 50, 50], [-197, 35, 44, 50], [62, -147, 66, 44], [118, -52, 64, 64], [25, 65, 60, 60], [170, -222, 40, 44], [-12, -250, 44, 50], [162, 192, 40, 40], [-140, 140, 56, 36], [-90, -70, 70, 20]]
+
+[[scatter]]
+name = "Copse"
+center = [110, 50]
+items = ["tree_oak_wind", "tree_oak_wind_b"]
+count = 30
+extent = [40, 50]
+clumping = 0.3
+seed = 4
+
+[[scatter]]
+name = "Pines"
+center = [0, -420]
+items = ["tree_pine_a", "tree_pine_b", "tree_dead"]
+weights = [1, 1, 0.15]
+count = 220
+extent = [560, 120]
+clumping = 0.5
+colliders = false
+seed = 5
+
+[[prop]]
+name = "lighthouse"
+scene = "res://assets/shared/prefabs/landmarks/lm_lighthouse.tscn"
+pos = [182, 23.63, 212]
+yaw = 200
+
+[[prop]]
+name = "wreck"
+scene = "res://assets/shared/prefabs/landmarks/lm_shipwreck.tscn"
+pos = [-112, 0.35, 158]
+yaw = -30
+
+[[prop]]
+name = "bridge"
+scene = "res://assets/shared/prefabs/landmarks/lm_stone_bridge.tscn"
+pos = [-55, 20.97, -60]
+yaw = 0
+
+[[prop]]
+name = "stones"
+scene = "res://assets/shared/prefabs/landmarks/lm_standing_stones.tscn"
+pos = [-175, 25.75, -140]
+yaw = 20
+
+[[prop]]
+name = "keep"
+scene = "res://assets/shared/prefabs/landmarks/lm_fort.tscn"
+pos = [-180, 31.89, 60]
+yaw = 0
+
+[[prop]]
+name = "windmill"
+scene = "res://assets/shared/prefabs/landmarks/lm_windmill.tscn"
+pos = [95, 22.26, -125]
+yaw = 78
+
+[[prop]]
+name = "barn"
+scene = "res://assets/shared/prefabs/landmarks/lm_barn_silo.tscn"
+pos = [150, 16.66, -20]
+yaw = 90
+
+[[prop]]
+name = "chapel"
+scene = "res://assets/shared/prefabs/landmarks/lm_chapel_spire.tscn"
+pos = [55, 20.80, 95]
+yaw = 38
+
+[[prop]]
+name = "mast"
+scene = "res://assets/shared/prefabs/landmarks/lm_radio_mast.tscn"
+pos = [190, 37.04, -200]
+yaw = 0
+
+[[prop]]
+name = "turbine"
+scene = "res://assets/shared/prefabs/landmarks/lm_wind_turbine.tscn"
+pos = [10, 29.49, -225]
+yaw = 185
+

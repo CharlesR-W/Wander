@@ -1,0 +1,333 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/traversal/boardwalk.gd" id="boardwalk"]
+[ext_resource type="Script" path="res://core/kit/traversal/trail_bridge.gd" id="bridge"]
+[ext_resource type="Script" path="res://core/kit/traversal/trail_ladder.gd" id="ladder"]
+[ext_resource type="Script" path="res://core/kit/traversal/cliff_steps.gd" id="steps"]
+[ext_resource type="Script" path="res://core/kit/traversal/rope_rail.gd" id="rail"]
+[ext_resource type="Script" path="res://core/kit/traversal/cairn.gd" id="cairn"]
+[ext_resource type="Script" path="res://core/kit/soundscape.gd" id="soundscape"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_timber.tres" id="timber"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_timber_dark.tres" id="dark"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_timber_new.tres" id="new"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_rope.tres" id="rope"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_iron.tres" id="iron"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_stone.tres" id="stone"]
+[ext_resource type="Material" path="res://assets/library/textures/rock_path/rock_path.tres" id="fill"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/traversal/gate_field.tscn" id="gate"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/traversal/drawbridge.tscn" id="drawbridge"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/traversal/lever_post.tscn" id="lever"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/traversal/crank_post.tscn" id="crank"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/traversal/cairn_small.tscn" id="cairn_s"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/traversal/cairn_tall.tscn" id="cairn_t"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/traversal/waymark_post.tscn" id="waymark"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/traversal/marker_pole.tscn" id="pole"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/prop_stone_wall.tscn" id="wall"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/wind.tscn" id="a_wind"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/birds_flock.tscn" id="a_birds"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/sound_stream.tscn" id="a_stream"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/sound_waterfall.tscn" id="a_fall"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/sound_lake.tscn" id="a_lake"]
+
+; The traversal kit pieces of traversal-show (docs/recipes/traversal.md), instanced by layout.toml [[prop]] "extras"
+; at the origin, so `scaffold --force` keeps them. Polyline and span nodes snap to the Terrain themselves;
+; the gate, walls, cairns and posts carry the ground height in their position.
+[node name="Extras" type="Node3D"]
+
+[node name="MarshBoardwalk" type="Node3D" parent="."]
+script = ExtResource("boardwalk")
+points = PackedVector3Array(5, 0, 87, 1, 0, 80, -5, 0, 73, -11, 0, 65, -14.5, 0, 56, -14, 0, 48, -10, 0, 40, -5, 0, 34.5)
+clearance = 0.4
+deck_floor = 19.8
+width = 1.3
+seed = 2
+missing = 0.02
+repairs = 0.06
+new_plank_material = ExtResource("new")
+plank_material = ExtResource("timber")
+post_material = ExtResource("dark")
+rope_material = ExtResource("rope")
+
+[node name="Footbridge" type="Node3D" parent="."]
+script = ExtResource("bridge")
+style = "plank"
+from = Vector3(0, 0.00, 28.8)
+to = Vector3(0, 0.00, 20.3)
+width = 1.3
+arch = 0.12
+stone_material = ExtResource("stone")
+new_plank_material = ExtResource("new")
+plank_material = ExtResource("timber")
+post_material = ExtResource("dark")
+rope_material = ExtResource("rope")
+
+[node name="Gate" parent="." instance=ExtResource("gate")]
+position = Vector3(0, 20.50, 12)
+
+[node name="WallW0" parent="." instance=ExtResource("wall")]
+position = Vector3(-2, 20.44, 12)
+
+[node name="WallW1" parent="." instance=ExtResource("wall")]
+position = Vector3(-4, 20.36, 12)
+
+[node name="WallW2" parent="." instance=ExtResource("wall")]
+position = Vector3(-6, 20.31, 12)
+
+[node name="WallW3" parent="." instance=ExtResource("wall")]
+position = Vector3(-8, 20.27, 12)
+
+[node name="WallW4" parent="." instance=ExtResource("wall")]
+position = Vector3(-10, 20.26, 12)
+
+[node name="WallW5" parent="." instance=ExtResource("wall")]
+position = Vector3(-12, 20.25, 12)
+
+[node name="WallW6" parent="." instance=ExtResource("wall")]
+position = Vector3(-14, 20.25, 12)
+
+[node name="WallW7" parent="." instance=ExtResource("wall")]
+position = Vector3(-16, 20.27, 12)
+
+[node name="WallW8" parent="." instance=ExtResource("wall")]
+position = Vector3(-18, 20.31, 12)
+
+[node name="WallW9" parent="." instance=ExtResource("wall")]
+position = Vector3(-20, 20.35, 12)
+
+[node name="WallW10" parent="." instance=ExtResource("wall")]
+position = Vector3(-22, 20.37, 12)
+
+[node name="WallW11" parent="." instance=ExtResource("wall")]
+position = Vector3(-24, 20.38, 12)
+
+[node name="WallW12" parent="." instance=ExtResource("wall")]
+position = Vector3(-26, 20.39, 12)
+
+[node name="WallW13" parent="." instance=ExtResource("wall")]
+position = Vector3(-28, 20.39, 12)
+
+[node name="WallW14" parent="." instance=ExtResource("wall")]
+position = Vector3(-30, 20.41, 12)
+
+[node name="WallW15" parent="." instance=ExtResource("wall")]
+position = Vector3(-32, 20.42, 12)
+
+[node name="WallW16" parent="." instance=ExtResource("wall")]
+position = Vector3(-34, 20.44, 12)
+
+[node name="WallW17" parent="." instance=ExtResource("wall")]
+position = Vector3(-36, 20.46, 12)
+
+[node name="WallE0" parent="." instance=ExtResource("wall")]
+position = Vector3(2, 20.46, 12)
+
+[node name="WallE1" parent="." instance=ExtResource("wall")]
+position = Vector3(4, 20.49, 12)
+
+[node name="WallE2" parent="." instance=ExtResource("wall")]
+position = Vector3(6, 20.50, 12)
+
+[node name="WallE3" parent="." instance=ExtResource("wall")]
+position = Vector3(8, 20.53, 12)
+
+[node name="WallE4" parent="." instance=ExtResource("wall")]
+position = Vector3(10, 20.56, 12)
+
+[node name="WallE5" parent="." instance=ExtResource("wall")]
+position = Vector3(12, 20.59, 12)
+
+[node name="WallE6" parent="." instance=ExtResource("wall")]
+position = Vector3(14, 20.59, 12)
+
+[node name="WallE7" parent="." instance=ExtResource("wall")]
+position = Vector3(16, 20.60, 12)
+
+[node name="WallE8" parent="." instance=ExtResource("wall")]
+position = Vector3(18, 20.61, 12)
+
+[node name="WallE9" parent="." instance=ExtResource("wall")]
+position = Vector3(20, 20.58, 12)
+
+[node name="WallE10" parent="." instance=ExtResource("wall")]
+position = Vector3(22, 20.25, 12)
+
+[node name="RopeBridge" type="Node3D" parent="."]
+script = ExtResource("bridge")
+style = "rope"
+from = Vector3(0, 0.00, -7.6)
+to = Vector3(0, 0.00, -31.4)
+width = 1.2
+stone_material = ExtResource("stone")
+seed = 3
+missing = 0.03
+repairs = 0.08
+new_plank_material = ExtResource("new")
+plank_material = ExtResource("timber")
+post_material = ExtResource("dark")
+rope_material = ExtResource("rope")
+
+[node name="RopeBridgeLong" type="Node3D" parent="."]
+script = ExtResource("bridge")
+style = "rope"
+from = Vector3(-54, 0.00, -9)
+to = Vector3(-80, 0.00, -34.2)
+width = 1.0
+stone_material = ExtResource("stone")
+seed = 8
+missing = 0.08
+repairs = 0.05
+new_plank_material = ExtResource("new")
+plank_material = ExtResource("timber")
+post_material = ExtResource("dark")
+rope_material = ExtResource("rope")
+
+[node name="Ladder" type="Node3D" parent="."]
+script = ExtResource("ladder")
+position = Vector3(10, 22.73, -60)
+height = 6.13
+standoff = 0.25
+timber_material = ExtResource("dark")
+iron_material = ExtResource("iron")
+rope_material = ExtResource("rope")
+
+[node name="LadderLanding" type="Node3D" parent="."]
+script = ExtResource("boardwalk")
+points = PackedVector3Array(10, 28.86, -60.25, 10, 28.86, -64.2)
+snap = false
+ramp_ends = false
+width = 1.4
+rails = "both"
+post_spacing = 1.3
+seed = 4
+new_plank_material = ExtResource("new")
+plank_material = ExtResource("timber")
+post_material = ExtResource("dark")
+rope_material = ExtResource("rope")
+
+[node name="Drawbridge" parent="." instance=ExtResource("drawbridge")]
+position = Vector3(26, 28.80, -80)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Lever" parent="." instance=ExtResource("lever")]
+position = Vector3(24.6, 28.80, -77.9)
+rotation_degrees = Vector3(0, -90, 0)
+target = NodePath("../Drawbridge")
+
+[node name="Crank" parent="." instance=ExtResource("crank")]
+position = Vector3(31.4, 28.80, -82.1)
+rotation_degrees = Vector3(0, 90, 0)
+target = NodePath("../Drawbridge")
+
+[node name="LipRail" type="Node3D" parent="."]
+script = ExtResource("rail")
+points = PackedVector3Array(8, 0, -64.1, 0, 0, -64, -10, 0, -64.9, -20, 0, -65.3, -29, 0, -65.5)
+kind = "chain"
+posts = "iron"
+droop = 0.1
+timber_material = ExtResource("dark")
+rope_material = ExtResource("rope")
+iron_material = ExtResource("iron")
+
+[node name="Pole0" parent="." instance=ExtResource("pole")]
+position = Vector3(-8, 28.76, -68.2)
+rotation_degrees = Vector3(-2, 0, 0)
+
+[node name="Pole1" parent="." instance=ExtResource("pole")]
+position = Vector3(-24, 29.13, -68.4)
+rotation_degrees = Vector3(0, 37, 0)
+
+[node name="Pole2" parent="." instance=ExtResource("pole")]
+position = Vector3(14, 28.74, -71)
+rotation_degrees = Vector3(2, 74, 0)
+
+[node name="Pole3" parent="." instance=ExtResource("pole")]
+position = Vector3(38, 29.60, -85.5)
+rotation_degrees = Vector3(-2, 111, 0)
+
+[node name="Switchback" type="Node3D" parent="."]
+script = ExtResource("steps")
+points = PackedVector3Array(-40, 0, -55, -40, 0, -70)
+switchback_legs = 3
+switchback_width = 10.0
+width = 1.3
+stone_material = ExtResource("stone")
+timber_material = ExtResource("dark")
+fill_material = ExtResource("fill")
+seed = 5
+
+[node name="TimberSteps" type="Node3D" parent="."]
+script = ExtResource("steps")
+points = PackedVector3Array(1.5, 0, -39, 4, 0, -44, 7.5, 0, -50)
+style = "timber"
+width = 1.2
+stone_material = ExtResource("stone")
+timber_material = ExtResource("dark")
+fill_material = ExtResource("fill")
+seed = 6
+footstep = "gravel"
+
+[node name="CairnKnoll" parent="." instance=ExtResource("cairn_t")]
+position = Vector3(50, 31.68, -86)
+
+[node name="Cairn0" parent="." instance=ExtResource("cairn_s")]
+position = Vector3(19, 28.71, -75.5)
+seed = 11
+
+[node name="Cairn1" parent="." instance=ExtResource("cairn_s")]
+position = Vector3(-30, 29.16, -69.5)
+seed = 12
+
+[node name="Cairn2" parent="." instance=ExtResource("cairn_s")]
+position = Vector3(-36, 22.73, -51)
+seed = 13
+
+[node name="Cairn3" parent="." instance=ExtResource("cairn_s")]
+position = Vector3(3.2, 20.32, 85)
+seed = 14
+
+[node name="WaymarkGate" parent="." instance=ExtResource("waymark")]
+position = Vector3(1.6, 20.47, 15)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="WaymarkBridge" parent="." instance=ExtResource("waymark")]
+position = Vector3(1.8, 20.77, -35)
+rotation_degrees = Vector3(0, 60, 0)
+
+[node name="WaymarkSteps" parent="." instance=ExtResource("waymark")]
+position = Vector3(-38, 22.89, -53.5)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Soundscape" type="Node3D" parent="."]
+script = ExtResource("soundscape")
+
+[node name="Wind" parent="." instance=ExtResource("a_wind")]
+toward_deg = 70.0
+speed = 4.0
+
+[node name="Birds" parent="." instance=ExtResource("a_birds")]
+position = Vector3(-80, 60, -120)
+
+[node name="MereSound" parent="." instance=ExtResource("a_lake")]
+position = Vector3(-40, 19.40, 50)
+metadata/radius = 20.0
+
+[node name="Brook0" parent="." instance=ExtResource("a_stream")]
+position = Vector3(-10, 19.30, 28)
+
+[node name="Brook1" parent="." instance=ExtResource("a_stream")]
+position = Vector3(8, 19.30, 22)
+
+[node name="Brook2" parent="." instance=ExtResource("a_stream")]
+position = Vector3(26, 19.30, 11)
+
+[node name="BrookFall" parent="." instance=ExtResource("a_fall")]
+position = Vector3(42, 14.00, -8)
+
+[node name="GorgeStream0" parent="." instance=ExtResource("a_stream")]
+position = Vector3(-30, 8.30, -21.0225)
+
+[node name="GorgeStream1" parent="." instance=ExtResource("a_stream")]
+position = Vector3(0, 8.30, -20)
+
+[node name="GorgeStream2" parent="." instance=ExtResource("a_stream")]
+position = Vector3(30, 8.30, -18.9775)

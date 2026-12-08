@@ -1,0 +1,6 @@
+navmesh polygons: 1041
+  -> Waypoint_office      ok          walked 5.8 m  
+  -> Waypoint_room        ok          walked 7.5 m  
+total walk time at normal speed: 6 s
+route plan: /home/crw/Programming/Wander/places/q3-motel/_shots/20261207-134244-walk/plan_route.png
+walkthrough sheet: /home/crw/Programming/Wander/places/q3-motel/_shots/20261207-134244-walk/walk_sheet.png

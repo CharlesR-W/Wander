@@ -1,0 +1,686 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://core/kit/indoors.gd" id="indoors"]
+[ext_resource type="Script" path="res://core/kit/ambient_zone.gd" id="zone"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stn_panel_cream.tres" id="wall"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stn_lino_tex.tres" id="floor"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stn_panel_white.tres" id="ceil"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stn_panel_dark.tres" id="trim"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stn_panel_grey.tres" id="grey"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stn_panel_orange.tres" id="orange"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stn_panel_cream.tres" id="cream"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stn_panel_dark.tres" id="dark"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stn_steel.tres" id="steel"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stn_steel_dull.tres" id="dull"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stn_black.tres" id="black"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stn_wood.tres" id="wood"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stn_laminate.tres" id="laminate"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stn_led_red.tres" id="red"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stn_led_amber.tres" id="amber"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stn_dial.tres" id="dial"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stn_mattress.tres" id="mattress"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stn_blanket.tres" id="blanket"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stn_cloth_olive.tres" id="olive"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stn_cloth_grey.tres" id="c_grey"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stn_cloth_navy.tres" id="navy"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stn_curtain.tres" id="curtain"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stn_poster_aurora.tres" id="poster"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stn_mug.tres" id="mug_mat"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_room_quiet.ogg" id="tone"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_hvac_soft.ogg" id="hvac"]
+[ext_resource type="PackedScene" path="res://assets/library/models/painted_wooden_chair_01/painted_wooden_chair_01.gltf" id="chair"]
+[ext_resource type="PackedScene" path="res://assets/library/models/desk_lamp_arm_01/desk_lamp_arm_01.gltf" id="lamp"]
+[ext_resource type="PackedScene" path="res://assets/library/models/steel_frame_shelves_01/steel_frame_shelves_01.gltf" id="rack"]
+[ext_resource type="PackedScene" path="res://assets/library/models/plastic_crate_02/plastic_crate_02.gltf" id="crate"]
+[ext_resource type="PackedScene" path="res://assets/library/models/cardboard_box_01/cardboard_box_01.gltf" id="box"]
+[ext_resource type="PackedScene" path="res://assets/library/models/arctic_snow_boots/arctic_snow_boots.gltf" id="boots"]
+[ext_resource type="PackedScene" path="res://assets/library/models/arctic_white_mug/arctic_white_mug.gltf" id="mug"]
+[ext_resource type="PackedScene" path="res://assets/library/models/wall_clock/wall_clock.gltf" id="clock"]
+[ext_resource type="PackedScene" path="res://assets/library/models/alarm_clock_01/alarm_clock_01.gltf" id="alarm"]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/furniture/mesh/bunk_mattress.obj" id="m_mattress"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/furniture/mesh/bunk_pillow.obj" id="m_pillow"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/furniture/mesh/bunk_blanket.obj" id="m_blanket"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/furniture/mesh/bunk_curtain_lower.obj" id="m_c_lower"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/furniture/mesh/bunk_curtain_lower_short.obj" id="m_c_lower_short"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/furniture/mesh/bunk_curtain_upper.obj" id="m_c_upper"]
+
+[sub_resource type="BoxShape3D" id="zoneShape"]
+size = Vector3(3.6, 2.5, 4.0)
+
+[sub_resource type="BoxShape3D" id="colBunk"]
+size = Vector3(1.0, 2.0, 2.1)
+
+[sub_resource type="BoxShape3D" id="colLockers"]
+size = Vector3(1.24, 1.9, 0.42)
+
+[sub_resource type="BoxShape3D" id="colRack"]
+size = Vector3(1.1, 2.14, 0.5)
+
+[sub_resource type="BoxShape3D" id="colDesk"]
+size = Vector3(1.2, 0.78, 0.6)
+
+[sub_resource type="BoxShape3D" id="colChair"]
+size = Vector3(0.44, 0.9, 0.5)
+
+[sub_resource type="QuadMesh" id="posterQuad"]
+size = Vector2(0.5, 0.75)
+
+[node name="StnBunkroom" type="Node3D"]
+metadata/module_kind = "room"
+metadata/style = "station"
+metadata/indoor = true
+metadata/bounds_min = Vector3(-2.05, -0.15, -2.25)
+metadata/bounds_max = Vector3(2.05, 2.75, 2.25)
+metadata/lights = 3
+metadata/frame_ms = 29.4
+metadata/summary = "3.8 x 4.2 m bunk room, 2.6 m ceiling: two curtained double bunks facing across an aisle, lockers and a steel rack on the N wall, a small desk with an arm lamp on the S wall, a warm reading lamp left on in one upper berth and a dim cool night light; door sockets N (centre) and E (south end)"
+
+[node name="Room" type="Node3D" parent="."]
+script = ExtResource("room")
+size = Vector3(3.8, 2.6, 4.2)
+thickness = 0.15
+openings = [{"wall": "n", "at": 0.0, "w": 1.0, "h": 2.1, "frame": false}, {"wall": "e", "at": 1.4, "w": 1.0, "h": 2.1, "frame": false}]
+floor_material = ExtResource("floor")
+wall_material = ExtResource("wall")
+ceiling_material = ExtResource("ceil")
+trim_material = ExtResource("trim")
+footstep = "linoleum"
+
+[node name="SocketN" type="Marker3D" parent="."]
+position = Vector3(0, 0, -2.25)
+rotation_degrees = Vector3(0, 0, 0)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.15
+
+[node name="SocketE" type="Marker3D" parent="."]
+position = Vector3(2.05, 0, 1.4)
+rotation_degrees = Vector3(0, -90, 0)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.15
+
+[node name="AnchorWaypoint" type="Marker3D" parent="."]
+position = Vector3(0, 0, 0.4)
+
+[node name="AnchorViewBunks" type="Marker3D" parent="."]
+position = Vector3(0.7, 1.62, 1.6)
+metadata/aim_at = Vector3(-1.5, 1.4, -0.9)
+
+[node name="AnchorViewDesk" type="Marker3D" parent="."]
+position = Vector3(0.3, 1.62, -1.6)
+metadata/aim_at = Vector3(-1.2, 1.0, 1.9)
+
+[node name="Indoors" type="Node3D" parent="."]
+script = ExtResource("indoors")
+size = Vector3(3.8, 2.6, 4.2)
+sky_visible = false
+daylight = 0.0
+
+[node name="RoomTone" type="Area3D" parent="."]
+position = Vector3(0, 1.3, 0)
+script = ExtResource("zone")
+stream = ExtResource("tone")
+volume_db = -12.0
+
+[node name="Shape" type="CollisionShape3D" parent="RoomTone"]
+shape = SubResource("zoneShape")
+
+[node name="HeaterHum" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(1.2, 0.6, 2.0)
+stream = ExtResource("hvac")
+volume_db = -9.0
+unit_size = 2.0
+max_distance = 7.0
+autoplay = true
+
+[node name="NightLight" type="Node3D" parent="."]
+position = Vector3(0, 2.6, -0.45)
+script = ExtResource("fixture")
+color = Color(0.7, 0.86, 1, 1)
+energy = 0.55
+light_range = 5.5
+panel_size = Vector2(0.14, 0.9)
+source_glow = 0.7
+shadows = false
+ceiling_fill = false
+
+[node name="ReadingLight" type="Node3D" parent="."]
+position = Vector3(1.35, 1.92, 0.35)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(1, 0.78, 0.5, 1)
+energy = 1.0
+light_range = 3.4
+cord = 0.01
+shadows = false
+
+[node name="ReadingHood" type="CSGCylinder3D" parent="ReadingLight"]
+position = Vector3(0, 0.07, 0)
+radius = 0.07
+height = 0.06
+sides = 14
+cast_shadow = 0
+material = ExtResource("dull")
+
+[node name="ReadingArm" type="CSGBox3D" parent="ReadingLight"]
+position = Vector3(0.25, 0.07, 0.0)
+size = Vector3(0.5, 0.02, 0.02)
+cast_shadow = 0
+material = ExtResource("dull")
+
+[node name="DeskLampLight" type="Node3D" parent="."]
+position = Vector3(-1.62, 1.12, 1.78)
+script = ExtResource("fixture")
+kind = "lamp"
+color = Color(1, 0.8, 0.55, 1)
+energy = 0.8
+light_range = 3.4
+shadows = false
+
+[node name="BunkA" type="Node3D" parent="."]
+position = Vector3(-1.4, 0, -0.45)
+
+[node name="PostNW" type="CSGBox3D" parent="BunkA"]
+position = Vector3(-0.48, 1.0, -1.03)
+size = Vector3(0.05, 2.0, 0.05)
+material = ExtResource("steel")
+
+[node name="PostNE" type="CSGBox3D" parent="BunkA"]
+position = Vector3(0.48, 1.0, -1.03)
+size = Vector3(0.05, 2.0, 0.05)
+material = ExtResource("steel")
+
+[node name="PostSW" type="CSGBox3D" parent="BunkA"]
+position = Vector3(-0.48, 1.0, 1.03)
+size = Vector3(0.05, 2.0, 0.05)
+material = ExtResource("steel")
+
+[node name="PostSE" type="CSGBox3D" parent="BunkA"]
+position = Vector3(0.48, 1.0, 1.03)
+size = Vector3(0.05, 2.0, 0.05)
+material = ExtResource("steel")
+
+[node name="LowerDeck" type="CSGBox3D" parent="BunkA"]
+position = Vector3(0, 0.34, 0)
+size = Vector3(0.98, 0.05, 2.08)
+material = ExtResource("dull")
+
+[node name="LowerMattress" type="MeshInstance3D" parent="BunkA"]
+position = Vector3(0, 0.42, 0)
+mesh = ExtResource("m_mattress")
+surface_material_override/0 = ExtResource("mattress")
+
+[node name="LowerPillow" type="MeshInstance3D" parent="BunkA"]
+position = Vector3(0, 0.53, -0.8)
+mesh = ExtResource("m_pillow")
+surface_material_override/0 = ExtResource("c_grey")
+
+[node name="LowerBlanket" type="MeshInstance3D" parent="BunkA"]
+position = Vector3(0, 0.51, 0.35)
+rotation_degrees = Vector3(0, 0, 1.5)
+mesh = ExtResource("m_blanket")
+surface_material_override/0 = ExtResource("blanket")
+
+[node name="UpperDeck" type="CSGBox3D" parent="BunkA"]
+position = Vector3(0, 1.34, 0)
+size = Vector3(0.98, 0.05, 2.08)
+material = ExtResource("dull")
+
+[node name="UpperMattress" type="MeshInstance3D" parent="BunkA"]
+position = Vector3(0, 1.42, 0)
+mesh = ExtResource("m_mattress")
+surface_material_override/0 = ExtResource("mattress")
+
+[node name="UpperPillow" type="MeshInstance3D" parent="BunkA"]
+position = Vector3(0, 1.53, -0.8)
+mesh = ExtResource("m_pillow")
+surface_material_override/0 = ExtResource("c_grey")
+
+[node name="UpperBlanket" type="MeshInstance3D" parent="BunkA"]
+position = Vector3(0.02, 1.51, 0.3)
+rotation_degrees = Vector3(0, 0, -2)
+mesh = ExtResource("m_blanket")
+surface_material_override/0 = ExtResource("olive")
+
+[node name="Guard" type="CSGBox3D" parent="BunkA"]
+position = Vector3(0.49, 1.66, -0.3)
+size = Vector3(0.03, 0.22, 1.35)
+material = ExtResource("steel")
+
+[node name="LadderRailA" type="CSGBox3D" parent="BunkA"]
+position = Vector3(0.55, 0.9, 0.58)
+size = Vector3(0.03, 1.2, 0.03)
+material = ExtResource("steel")
+
+[node name="LadderRailB" type="CSGBox3D" parent="BunkA"]
+position = Vector3(0.55, 0.9, 0.95)
+size = Vector3(0.03, 1.2, 0.03)
+material = ExtResource("steel")
+
+[node name="Rung1" type="CSGBox3D" parent="BunkA"]
+position = Vector3(0.55, 0.55, 0.765)
+size = Vector3(0.03, 0.03, 0.37)
+material = ExtResource("steel")
+
+[node name="Rung2" type="CSGBox3D" parent="BunkA"]
+position = Vector3(0.55, 0.85, 0.765)
+size = Vector3(0.03, 0.03, 0.37)
+material = ExtResource("steel")
+
+[node name="Rung3" type="CSGBox3D" parent="BunkA"]
+position = Vector3(0.55, 1.15, 0.765)
+size = Vector3(0.03, 0.03, 0.37)
+material = ExtResource("steel")
+
+[node name="RodLower" type="CSGBox3D" parent="BunkA"]
+position = Vector3(0.52, 1.28, 0.0)
+size = Vector3(0.02, 0.02, 2.0)
+cast_shadow = 0
+material = ExtResource("steel")
+
+[node name="RodUpper" type="CSGBox3D" parent="BunkA"]
+position = Vector3(0.52, 1.98, 0.0)
+size = Vector3(0.02, 0.02, 2.0)
+cast_shadow = 0
+material = ExtResource("steel")
+
+[node name="CurtainLower" type="MeshInstance3D" parent="BunkA"]
+position = Vector3(0.56, 1.26, -0.08)
+mesh = ExtResource("m_c_lower")
+surface_material_override/0 = ExtResource("curtain")
+
+[node name="CurtainUpper" type="MeshInstance3D" parent="BunkA"]
+position = Vector3(0.56, 1.96, 0.0)
+mesh = ExtResource("m_c_upper")
+surface_material_override/0 = ExtResource("curtain")
+
+[node name="BunkABody" type="StaticBody3D" parent="BunkA"]
+
+[node name="Shape" type="CollisionShape3D" parent="BunkA/BunkABody"]
+position = Vector3(0, 1.0, 0)
+shape = SubResource("colBunk")
+
+[node name="BunkB" type="Node3D" parent="."]
+position = Vector3(1.4, 0, -0.45)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="PostNW" type="CSGBox3D" parent="BunkB"]
+position = Vector3(-0.48, 1.0, -1.03)
+size = Vector3(0.05, 2.0, 0.05)
+material = ExtResource("steel")
+
+[node name="PostNE" type="CSGBox3D" parent="BunkB"]
+position = Vector3(0.48, 1.0, -1.03)
+size = Vector3(0.05, 2.0, 0.05)
+material = ExtResource("steel")
+
+[node name="PostSW" type="CSGBox3D" parent="BunkB"]
+position = Vector3(-0.48, 1.0, 1.03)
+size = Vector3(0.05, 2.0, 0.05)
+material = ExtResource("steel")
+
+[node name="PostSE" type="CSGBox3D" parent="BunkB"]
+position = Vector3(0.48, 1.0, 1.03)
+size = Vector3(0.05, 2.0, 0.05)
+material = ExtResource("steel")
+
+[node name="LowerDeck" type="CSGBox3D" parent="BunkB"]
+position = Vector3(0, 0.34, 0)
+size = Vector3(0.98, 0.05, 2.08)
+material = ExtResource("dull")
+
+[node name="LowerMattress" type="MeshInstance3D" parent="BunkB"]
+position = Vector3(0, 0.42, 0)
+mesh = ExtResource("m_mattress")
+surface_material_override/0 = ExtResource("mattress")
+
+[node name="LowerPillow" type="MeshInstance3D" parent="BunkB"]
+position = Vector3(0, 0.53, -0.8)
+mesh = ExtResource("m_pillow")
+surface_material_override/0 = ExtResource("c_grey")
+
+[node name="LowerBlanket" type="MeshInstance3D" parent="BunkB"]
+position = Vector3(0, 0.51, 0.35)
+rotation_degrees = Vector3(0, 0, -1.5)
+mesh = ExtResource("m_blanket")
+surface_material_override/0 = ExtResource("navy")
+
+[node name="UpperDeck" type="CSGBox3D" parent="BunkB"]
+position = Vector3(0, 1.34, 0)
+size = Vector3(0.98, 0.05, 2.08)
+material = ExtResource("dull")
+
+[node name="UpperMattress" type="MeshInstance3D" parent="BunkB"]
+position = Vector3(0, 1.42, 0)
+mesh = ExtResource("m_mattress")
+surface_material_override/0 = ExtResource("mattress")
+
+[node name="UpperPillow" type="MeshInstance3D" parent="BunkB"]
+position = Vector3(0, 1.53, -0.8)
+mesh = ExtResource("m_pillow")
+surface_material_override/0 = ExtResource("c_grey")
+
+[node name="UpperBlanket" type="MeshInstance3D" parent="BunkB"]
+position = Vector3(-0.02, 1.51, 0.2)
+rotation_degrees = Vector3(0, 0, 2)
+scale = Vector3(1, 1, 1.083)
+mesh = ExtResource("m_blanket")
+surface_material_override/0 = ExtResource("blanket")
+
+[node name="Guard" type="CSGBox3D" parent="BunkB"]
+position = Vector3(0.49, 1.66, -0.3)
+size = Vector3(0.03, 0.22, 1.35)
+material = ExtResource("steel")
+
+[node name="LadderRailA" type="CSGBox3D" parent="BunkB"]
+position = Vector3(0.55, 0.9, 0.58)
+size = Vector3(0.03, 1.2, 0.03)
+material = ExtResource("steel")
+
+[node name="LadderRailB" type="CSGBox3D" parent="BunkB"]
+position = Vector3(0.55, 0.9, 0.95)
+size = Vector3(0.03, 1.2, 0.03)
+material = ExtResource("steel")
+
+[node name="Rung1" type="CSGBox3D" parent="BunkB"]
+position = Vector3(0.55, 0.55, 0.765)
+size = Vector3(0.03, 0.03, 0.37)
+material = ExtResource("steel")
+
+[node name="Rung2" type="CSGBox3D" parent="BunkB"]
+position = Vector3(0.55, 0.85, 0.765)
+size = Vector3(0.03, 0.03, 0.37)
+material = ExtResource("steel")
+
+[node name="Rung3" type="CSGBox3D" parent="BunkB"]
+position = Vector3(0.55, 1.15, 0.765)
+size = Vector3(0.03, 0.03, 0.37)
+material = ExtResource("steel")
+
+[node name="RodLower" type="CSGBox3D" parent="BunkB"]
+position = Vector3(0.52, 1.28, 0.0)
+size = Vector3(0.02, 0.02, 2.0)
+cast_shadow = 0
+material = ExtResource("steel")
+
+[node name="RodUpper" type="CSGBox3D" parent="BunkB"]
+position = Vector3(0.52, 1.98, 0.0)
+size = Vector3(0.02, 0.02, 2.0)
+cast_shadow = 0
+material = ExtResource("steel")
+
+[node name="CurtainLower" type="MeshInstance3D" parent="BunkB"]
+position = Vector3(0.56, 1.26, -0.6)
+mesh = ExtResource("m_c_lower_short")
+surface_material_override/0 = ExtResource("curtain")
+
+[node name="CurtainUpper" type="MeshInstance3D" parent="BunkB"]
+position = Vector3(0.56, 1.96, 0.0)
+mesh = ExtResource("m_c_upper")
+surface_material_override/0 = ExtResource("curtain")
+
+[node name="BunkBBody" type="StaticBody3D" parent="BunkB"]
+
+[node name="Shape" type="CollisionShape3D" parent="BunkB/BunkBBody"]
+position = Vector3(0, 1.0, 0)
+shape = SubResource("colBunk")
+
+[node name="BootsA" parent="." instance=ExtResource("boots")]
+position = Vector3(-0.75, 0.05, 0.75)
+rotation_degrees = Vector3(0, 80, 0)
+
+[node name="BootsB" parent="." instance=ExtResource("boots")]
+position = Vector3(-0.78, 0.05, 0.95)
+rotation_degrees = Vector3(0, 100, 0)
+
+[node name="Lockers" type="Node3D" parent="."]
+position = Vector3(-1.2, 0, -2.1)
+
+[node name="LockerA" type="CSGBox3D" parent="Lockers"]
+position = Vector3(-0.4, 0.95, 0.2)
+size = Vector3(0.39, 1.9, 0.4)
+material = ExtResource("grey")
+
+[node name="LockerB" type="CSGBox3D" parent="Lockers"]
+position = Vector3(0, 0.95, 0.2)
+size = Vector3(0.39, 1.9, 0.4)
+material = ExtResource("grey")
+
+[node name="LockerC" type="CSGBox3D" parent="Lockers"]
+position = Vector3(0.4, 0.95, 0.2)
+size = Vector3(0.39, 1.9, 0.4)
+material = ExtResource("grey")
+
+[node name="Plinth" type="CSGBox3D" parent="Lockers"]
+position = Vector3(0, 0.04, 0.2)
+size = Vector3(1.22, 0.08, 0.38)
+material = ExtResource("black")
+
+[node name="Cap" type="CSGBox3D" parent="Lockers"]
+position = Vector3(0, 1.92, 0.2)
+size = Vector3(1.24, 0.04, 0.42)
+material = ExtResource("dark")
+
+[node name="VentA" type="CSGBox3D" parent="Lockers"]
+position = Vector3(-0.4, 1.68, 0.402)
+size = Vector3(0.26, 0.1, 0.01)
+material = ExtResource("black")
+
+[node name="VentB" type="CSGBox3D" parent="Lockers"]
+position = Vector3(0, 1.68, 0.402)
+size = Vector3(0.26, 0.1, 0.01)
+material = ExtResource("black")
+
+[node name="VentC" type="CSGBox3D" parent="Lockers"]
+position = Vector3(0.4, 1.68, 0.402)
+size = Vector3(0.26, 0.1, 0.01)
+material = ExtResource("black")
+
+[node name="HandleA" type="CSGBox3D" parent="Lockers"]
+position = Vector3(-0.27, 1.1, 0.41)
+size = Vector3(0.025, 0.16, 0.03)
+material = ExtResource("steel")
+
+[node name="HandleB" type="CSGBox3D" parent="Lockers"]
+position = Vector3(0.13, 1.1, 0.41)
+size = Vector3(0.025, 0.16, 0.03)
+material = ExtResource("steel")
+
+[node name="HandleC" type="CSGBox3D" parent="Lockers"]
+position = Vector3(0.53, 1.1, 0.41)
+size = Vector3(0.025, 0.16, 0.03)
+material = ExtResource("steel")
+
+[node name="PlateA" type="CSGBox3D" parent="Lockers"]
+position = Vector3(-0.4, 1.45, 0.402)
+size = Vector3(0.08, 0.05, 0.01)
+material = ExtResource("orange")
+
+[node name="PlateB" type="CSGBox3D" parent="Lockers"]
+position = Vector3(0, 1.45, 0.402)
+size = Vector3(0.08, 0.05, 0.01)
+material = ExtResource("orange")
+
+[node name="PlateC" type="CSGBox3D" parent="Lockers"]
+position = Vector3(0.4, 1.45, 0.402)
+size = Vector3(0.08, 0.05, 0.01)
+material = ExtResource("orange")
+
+[node name="LockerBody" type="StaticBody3D" parent="Lockers"]
+
+[node name="Shape" type="CollisionShape3D" parent="Lockers/LockerBody"]
+position = Vector3(0, 0.95, 0.2)
+shape = SubResource("colLockers")
+
+[node name="Rack" type="Node3D" parent="."]
+position = Vector3(1.2, 0, -1.84)
+
+[node name="Model" parent="Rack" instance=ExtResource("rack")]
+scale = Vector3(0.1, 0.1, 0.1)
+
+[node name="Body" type="StaticBody3D" parent="Rack"]
+
+[node name="Shape" type="CollisionShape3D" parent="Rack/Body"]
+position = Vector3(0, 1.07, 0)
+shape = SubResource("colRack")
+
+[node name="CrateA" parent="." instance=ExtResource("crate")]
+position = Vector3(1.0, 0.0, -1.84)
+
+[node name="CrateB" parent="." instance=ExtResource("crate")]
+position = Vector3(1.5, 0.0, -1.84)
+rotation_degrees = Vector3(0, 5, 0)
+
+[node name="BoxA" parent="." instance=ExtResource("box")]
+position = Vector3(1.25, 0.0, -1.35)
+rotation_degrees = Vector3(0, 20, 0)
+
+[node name="Desk" type="Node3D" parent="."]
+position = Vector3(-1.2, 0, 1.8)
+
+[node name="Top" type="CSGBox3D" parent="Desk"]
+position = Vector3(0, 0.75, 0)
+size = Vector3(1.2, 0.04, 0.6)
+material = ExtResource("laminate")
+
+[node name="SideL" type="CSGBox3D" parent="Desk"]
+position = Vector3(-0.58, 0.365, 0)
+size = Vector3(0.03, 0.73, 0.56)
+material = ExtResource("dull")
+
+[node name="Back" type="CSGBox3D" parent="Desk"]
+position = Vector3(-0.1, 0.5, 0.27)
+size = Vector3(0.8, 0.4, 0.02)
+material = ExtResource("dull")
+
+[node name="Drawers" type="CSGBox3D" parent="Desk"]
+position = Vector3(0.37, 0.365, 0)
+size = Vector3(0.44, 0.73, 0.56)
+material = ExtResource("grey")
+
+[node name="DrawerA" type="CSGBox3D" parent="Desk"]
+position = Vector3(0.37, 0.55, -0.285)
+size = Vector3(0.4, 0.28, 0.01)
+material = ExtResource("cream")
+
+[node name="DrawerB" type="CSGBox3D" parent="Desk"]
+position = Vector3(0.37, 0.22, -0.285)
+size = Vector3(0.4, 0.28, 0.01)
+material = ExtResource("cream")
+
+[node name="PullA" type="CSGBox3D" parent="Desk"]
+position = Vector3(0.37, 0.58, -0.3)
+size = Vector3(0.12, 0.015, 0.02)
+material = ExtResource("steel")
+
+[node name="PullB" type="CSGBox3D" parent="Desk"]
+position = Vector3(0.37, 0.25, -0.3)
+size = Vector3(0.12, 0.015, 0.02)
+material = ExtResource("steel")
+
+[node name="Papers" type="CSGBox3D" parent="Desk"]
+position = Vector3(-0.05, 0.775, 0.05)
+rotation_degrees = Vector3(0, 12, 0)
+size = Vector3(0.3, 0.012, 0.22)
+material = ExtResource("cream")
+
+[node name="Body" type="StaticBody3D" parent="Desk"]
+
+[node name="Shape" type="CollisionShape3D" parent="Desk/Body"]
+position = Vector3(0, 0.39, 0)
+shape = SubResource("colDesk")
+
+[node name="DeskLamp" parent="." instance=ExtResource("lamp")]
+position = Vector3(-1.62, 0.77, 1.9)
+rotation_degrees = Vector3(0, -150, 0)
+
+[node name="Mug" parent="." instance=ExtResource("mug")]
+position = Vector3(-0.85, 0.77, 1.85)
+scale = Vector3(0.0042, 0.0042, 0.0042)
+
+[node name="Alarm" parent="." instance=ExtResource("alarm")]
+position = Vector3(-0.95, 0.77, 2.0)
+rotation_degrees = Vector3(0, 200, 0)
+
+[node name="Chair" type="Node3D" parent="."]
+position = Vector3(-1.25, 0, 1.2)
+rotation_degrees = Vector3(0, 160, 0)
+
+[node name="Model" parent="Chair" instance=ExtResource("chair")]
+
+[node name="Body" type="StaticBody3D" parent="Chair"]
+
+[node name="Shape" type="CollisionShape3D" parent="Chair/Body"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("colChair")
+
+[node name="Poster" type="MeshInstance3D" parent="."]
+position = Vector3(-1.2, 1.55, 2.081)
+rotation_degrees = Vector3(0, 180, 0)
+mesh = SubResource("posterQuad")
+surface_material_override/0 = ExtResource("poster")
+
+[node name="PosterFrame" type="CSGBox3D" parent="."]
+position = Vector3(-1.2, 1.55, 2.09)
+size = Vector3(0.54, 0.79, 0.01)
+material = ExtResource("black")
+
+[node name="Clock" parent="." instance=ExtResource("clock")]
+position = Vector3(0.95, 2.2, -2.07)
+
+[node name="Heater" type="Node3D" parent="."]
+position = Vector3(1.2, 0, 2.1)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="HeaterBody" type="CSGBox3D" parent="Heater"]
+position = Vector3(0, 0.42, 0.08)
+size = Vector3(0.7, 0.5, 0.16)
+material = ExtResource("cream")
+
+[node name="HeaterGrille" type="CSGBox3D" parent="Heater"]
+position = Vector3(0, 0.42, 0.165)
+size = Vector3(0.56, 0.3, 0.01)
+material = ExtResource("black")
+
+[node name="HeaterGlow" type="CSGBox3D" parent="Heater"]
+position = Vector3(0, 0.42, 0.172)
+size = Vector3(0.5, 0.05, 0.004)
+cast_shadow = 0
+material = ExtResource("amber")
+
+[node name="HeaterKnob" type="CSGCylinder3D" parent="Heater"]
+position = Vector3(0.28, 0.6, 0.17)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.02
+height = 0.03
+sides = 12
+material = ExtResource("black")
+
+[node name="Smoke" type="CSGCylinder3D" parent="."]
+position = Vector3(0.0, 2.58, 0.9)
+radius = 0.06
+height = 0.04
+sides = 14
+cast_shadow = 0
+material = ExtResource("cream")
+
+[node name="SmokeLed" type="CSGBox3D" parent="Smoke"]
+position = Vector3(0.0, -0.025, 0.0)
+size = Vector3(0.012, 0.012, 0.012)
+cast_shadow = 0
+material = ExtResource("red")
+
+[node name="Conduit" type="CSGCylinder3D" parent="."]
+position = Vector3(1.75, 2.52, -0.1)
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.02
+height = 4.0
+sides = 8
+cast_shadow = 0
+material = ExtResource("dull")

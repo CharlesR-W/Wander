@@ -1,0 +1,105 @@
+# Events showroom (the events kit): a meadow, a mere with a deep crossing (stepping stones rise there), a hill
+# with a bell bench and a summit, a shallow pool with a drowned causeway (it drains), a door in a notch
+# through a scarp, and the plateau beyond. The land is terrain/landform.py (`wander landform events-show`);
+# the event props are hand-placed in events.tscn, the soundscape and wind in extras.tscn.
+title = "Events Show"
+environment = "vista_overcast_far"
+
+spawn = { at = [0, 95], look = [0, 40, -40] }
+
+# route: meadow -> the mere's south shore | (crossing: stepping stones, added with the events) | north shore ->
+# switchback past the bell bench -> summit -> down the north face -> the pool's south shore | (causeway,
+# under water until the pool drains) | door apron -> through the notch -> the plateau.
+# WpStones and WpCauseway exist only with the events: walk runs every event at its end state.
+waypoint = [
+  { at = [0, 78] }, { at = [0, 62], name = "WpMereSouth" }, { at = [0, 10.3, 50], name = "WpStones" },
+  { at = [0, 39], name = "WpMereNorth" }, { at = [-6, 22] }, { at = [-13, 13] }, { at = [-20, 4] }, { at = [-26, -10], name = "WpBench" },
+  { at = [-14, -26] }, { at = [-4, -36] }, { at = [0, -40], name = "WpSummit" },
+  { at = [-3, -46] }, { at = [12, -54.5] }, { at = [-4, -63] }, { at = [6, -68.5] }, { at = [0, -72], name = "WpPoolSouth" },
+  { at = [0, -88], name = "WpCauseway" }, { at = [0, -107], name = "WpApron" }, { at = [0, -113], name = "WpNotchMouth" }, { at = [0, -126] },
+  { at = [0, -140] }, { at = [0, -150], name = "WpPlateau" },
+]
+
+shot = [
+  { name = "ShotStart", at = [0, 95], look = [0, 40, -40], note = "start: the meadow, the mere, the hill beyond" },
+  { name = "ShotMereSouth", at = [3, 64], look = [-2, 24, 0], note = "the mere's south shore: the crossing to the hill" },
+  { name = "ShotBench", at = [-31, -12], look = [2, 10, 50], note = "the bell bench, looking down at the mere" },
+  { name = "ShotSummitNorth", at = [0, -46], look = [0, 23, -104], note = "the summit's north edge: the pool, the causeway, the door" },
+  { name = "ShotPoolSouth", at = [4, -68], look = [0, 26, -112], note = "the pool's south shore, along the causeway to the notch" },
+  { name = "ShotDoor", at = [1.5, 23.2, -98], look = [0, 25.5, -111], note = "over the causeway, 12 m in front of the notch mouth" },
+  { name = "ShotBeyond", at = [19, -121], look = [0, 31, -45], note = "on the plateau by the scarp edge, looking back over the pool to the hill" },
+]
+
+[terrain]
+shape = "map"
+material = "res://places/events-show/materials/ground.tres"
+height_map = "res://places/events-show/terrain/height.r16"
+size = 320
+cell = 1.0
+chunk = 48
+horizon = 3000
+relief = 0.06
+swell = 0.0
+far_relief = 0.0
+water = false
+rocks = 0
+skirt_fine_cell = 6.0
+grass = 178000
+grass_textures = ["moor_tufts_grass"]
+grass_height = [0.15, 0.34]
+grass_width = 1.2
+grass_tint = [0.8, 0.86, 0.72, 1.0]
+grass_fade = [18.0, 30.0]
+grass_thin = 0.6
+grass_margin = 0.6
+
+[[farland]]
+name = "Ranges"
+radius = 900
+far_radius = 2600
+layers = 3
+height = [110, 340]
+arc = 360
+arc_center = 0
+coverage = [0.7, 1]
+ridged = 0.5
+
+[[lake]]
+name = "mere"
+
+[[lake]]
+name = "pool"
+clarity = 2.4   # the drowned causeway shows as a paler band
+ripple = 0.14
+
+[[prop]]
+name = "extras"   # soundscape, wind
+scene = "./extras.tscn"
+pos = [0, 0, 0]
+
+[[prop]]
+name = "events"   # the event props and their views
+scene = "res://places/events-show/events.tscn"
+pos = [0, 0, 0]
+
+[[scatter]]
+name = "Copse"
+center = [24, 72]
+items = ["tree_oak_wind", "tree_oak_wind_b"]
+count = 7
+extent = [20, 14]
+disc = true
+spacing = 2.2
+random_yaw = false
+yaw_jitter = 15
+seed = 4
+
+[[scatter]]
+name = "Rocks"
+items = ["rock_boulder_small", "rock_boulder_medium", "rock_outcrop"]
+weights = [3, 2, 0.4]
+count = 70
+extent = [320, 320]
+clumping = 0.6
+avoid = [[-40, 36, 80, 30], [-30, -108, 60, 40], [-8, -150, 16, 46], [-34, -42, 40, 84], [-10, -74, 28, 34]]   # water, door, notch, the hill paths
+seed = 6

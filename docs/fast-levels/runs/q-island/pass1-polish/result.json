@@ -1,0 +1,153 @@
+{
+ "duration_api_ms": 105740,
+ "stop_reason": "end_turn",
+ "session_id": "1054e835-92d1-4029-9485-bc8fa2830329",
+ "total_cost_usd": 0.39747479999999996,
+ "usage": {
+  "input_tokens": 30,
+  "cache_creation_input_tokens": 47659,
+  "cache_read_input_tokens": 716060,
+  "output_tokens": 13502,
+  "output_tokens_details": {
+   "thinking_tokens": 5035
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 47659,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 910,
+    "cache_read_input_tokens": 65513,
+    "cache_creation_input_tokens": 845,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 845
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1438,
+   "outputTokens": 18,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001528,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 30,
+   "outputTokens": 13502,
+   "cacheReadInputTokens": 716060,
+   "cacheCreationInputTokens": 47659,
+   "webSearchRequests": 0,
+   "costUSD": 0.39732199999999995,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5035,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 47659,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 16,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I made most of the review's fixes, skipped the study window view, the cottage chimney and the Rock013 lumps, and used 6 of the 10 render runs. The final walk is all ok, and I looked at the final sheet myself. The study haze is only partly improved.\n\n**Fixes made (review order)**\n1. **Tower deck:**\n   - The parapet is now 1.0 m above the deck, so the sea and the islets show over it.\n   - The tower's inner wall, which rendered plain grey, now has the stone material.\n   - I added a brass telescope on a tripod.\n   - The stray dark object on the rim was the binoculars, which I had placed inside the wall. I deleted them.\n   - The tower floor is now planks.\n2. **Fog:**\n   - Fog density is down from 0.035 to 0.02 and tinted cool, and ambient light is up to 1.0. The cottage and tower now read from the jetty.\n   - The sea is darker and glossier.\n   - The jetty lantern now sits on the middle post and is visible in the first frame.\n3. **Terrace, steps and path:**\n   - The terrace wall is now stone with a grass cap, so it shows a stone lip.\n   - The steps are stone and the path is `gravel_ground_01`.\n4. **Island edge:**\n   - 11 `boulder_01` instances along the shore, plus `coast_sand_04` strips on the east, west and south edges.\n5. **Study:**\n   - I dimmed the windows, gave the rug `Carpet004` and added three ceiling beams.\n   - I didn't clear the fog inside the study: the `Indoors` node only works with a Weather node, so lowering the global fog is all that helped.\n6. **Dressing:**\n   - Path posts, a bench and `Barrel_02` by the porch, and an ajar plank door leaf at the tower.\n\n**Skipped**\n- **Study window view:** there is no glass or view-through part, so the windows are still pale rectangles.\n- **Chimney:** the cottage already has one.\n- **Rock013 lumps:** the boulders covered the shoreline.\n\n**Things to know**\n- The `Carpet004` rug tiles as a loud checker pattern at this scale.\n- **Door leaf:** it first blocked the navmesh and broke the walk, so I moved it beside the doorway.\n\n**Perf:** the slowest views are ShotStudy at 30.0 ms median (p95 35.0) and ShotPath at 22.2 ms median (p95 26.1). Both meet the \u2264 40 ms target.\n\n**Render runs (6 of 10):** shots draft, shots, walk, walk, shots, perf.\n\nI appended the gaps (no new downloads) to `GAPS.md` and the pass summary to `brief.md`.",
+ "ttft_ms": 2294,
+ "type": "result",
+ "duration_ms": 913140,
+ "uuid": "ea8bb979-0341-49a7-8d08-4a1ceffe5128",
+ "ttft_stream_ms": 1776,
+ "time_to_request_ms": 598,
+ "first_content_frame_ms": 1779,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1438,
+   "outputTokens": 18,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001528,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 30,
+   "outputTokens": 13502,
+   "cacheReadInputTokens": 716060,
+   "cacheCreationInputTokens": 47659,
+   "webSearchRequests": 0,
+   "costUSD": 0.39732199999999995,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5035,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 47659,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2026-12-22T01:53:32.688Z",
+ "written_at": "2026-12-07T19:06:52.395Z"
+}

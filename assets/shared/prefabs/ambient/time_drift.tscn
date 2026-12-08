@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/ambient/time_drift.gd" id="s"]
+
+[node name="time_drift" type="Node"]
+script = ExtResource("s")
+metadata/summary = "Slow time of day for vista_* looks: the sun sinks 3 deg and swings 3 deg over 10 min (stepped every 4 s), shadows creep, a photographed sky turns with it. Or to_state for a full Weather transition."

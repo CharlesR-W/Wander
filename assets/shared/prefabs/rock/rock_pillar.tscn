@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/rock/rock_stack.gd" id="s"]
+
+[node name="rock_pillar" type="Node3D"]
+script = ExtResource("s")
+height = 12.0
+radius = 2.4
+waist = 0.35
+top_radius = 1.1
+strata = 0.3
+strata_h = 1.2
+joints = 0.3
+facets = 6
+wet_line = -100.0
+sink = 1.5
+cell = 0.4
+seed = 11
+metadata/summary = "Rock pillar / hoodoo on dry land: 12 m, pinched waist, ~5 m across (RockStack; wet_line off)"

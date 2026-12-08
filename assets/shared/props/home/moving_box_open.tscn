@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/home/mesh/moving_box_open.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/cardboard.tres" id="card"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/cardboard_inner.tres" id="inner"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/book_stack.tscn" id="books"]
+
+[sub_resource type="BoxShape3D" id="col"]
+size = Vector3(0.46, 0.34, 0.36)
+
+[node name="MovingBoxOpen" type="Node3D"]
+metadata/summary = "Open cardboard moving box, flaps flopped out, books inside, 0.46 x 0.36 x 0.34 m (0.8 x 0.7 m with flaps) (generated, 100 tris); box collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("card")
+surface_material_override/1 = ExtResource("inner")
+
+[node name="Books" parent="." instance=ExtResource("books")]
+position = Vector3(-0.08, 0.2, 0)
+rotation_degrees = Vector3(0, 95, 0)
+
+[node name="Books2" parent="." instance=ExtResource("books")]
+position = Vector3(0.12, 0.007, 0)
+rotation_degrees = Vector3(0, 80, 0)
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.17, 0)
+shape = SubResource("col")

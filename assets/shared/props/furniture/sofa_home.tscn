@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/arctic_sofa/arctic_sofa.gltf" id="sofa"]
+
+[sub_resource type="BoxShape3D" id="colSofa"]
+size = Vector3(0.89, 0.82, 2.31)
+
+[node name="SofaHome" type="Node3D"]
+metadata/summary = "Three-seat fabric sofa, 2.3x0.9x0.83 m, from home_living Sofa (arctic_sofa), collider: box"
+
+[node name="Pivot" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Sofa" type="Node3D" parent="Pivot"]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Model" parent="Pivot/Sofa" instance=ExtResource("sofa")]
+position = Vector3(0, 0.41, 0)
+scale = Vector3(2.3, 2.3, 2.3)
+
+[node name="Body" type="StaticBody3D" parent="Pivot/Sofa"]
+
+[node name="Shape" type="CollisionShape3D" parent="Pivot/Sofa/Body"]
+position = Vector3(0, 0.41, 0)
+rotation_degrees = Vector3(0, -90, 0)
+shape = SubResource("colSofa")

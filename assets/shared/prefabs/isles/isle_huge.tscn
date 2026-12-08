@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/isles/floating_island.gd" id="s"]
+
+[node name="isle_huge" type="Node3D"]
+script = ExtResource("s")
+radius = 37.0
+aspect = 1.3
+rise = 4.0
+rise_at = Vector2(-8, 6)
+rise_radius = 16.0
+cell = 1.4
+seed = 11
+metadata/summary = "Floating island ~84 x 65 m: broad turf top with a 4 m hill (origin = lip level), 22 m stratified cliff, underside to 55 m"

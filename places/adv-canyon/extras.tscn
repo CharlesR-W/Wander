@@ -1,0 +1,349 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/wind.tscn" id="a_wind"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/air_motes.tscn" id="a_motes"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/mist_hollow.tscn" id="a_mist"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/bird_raptor.tscn" id="a_raptor"]
+[ext_resource type="Script" path="res://core/kit/soundscape.gd" id="soundscape"]
+[ext_resource type="PackedScene" path="res://places/adv-canyon/props/face.tscn" id="face"]
+[ext_resource type="Script" path="res://core/kit/relics/relic_avenue.gd" id="avenue"]
+[ext_resource type="Script" path="res://core/kit/relics/relic_bell.gd" id="bell"]
+[ext_resource type="Script" path="res://core/kit/rock/rock_tunnel.gd" id="tunnel"]
+[ext_resource type="Material" path="res://assets/shared/materials/desert/sandstone_banded.tres" id="sandstone"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/boulder_sandstone_a.tscn" id="boulder_a"]
+[ext_resource type="Script" path="res://core/kit/relics/relic_line.gd" id="line"]
+[ext_resource type="Script" path="res://core/kit/ambient_zone.gd" id="amb_zone"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_wind_muffled.ogg" id="tone_passage"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/sound_stream.tscn" id="a_stream"]
+[ext_resource type="Script" path="res://core/kit/rock/rock_overhang.gd" id="overhang"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/boulder_sandstone_b.tscn" id="boulder_b"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/boulder_sandstone_c.tscn" id="boulder_c"]
+[ext_resource type="Script" path="res://places/adv-canyon/props/shadow_trim.gd" id="shadow_trim"]
+
+[sub_resource type="BoxShape3D" id="passage_box"]
+size = Vector3(12, 16, 36)
+
+; adv-canyon hand-made pieces, instanced at the origin by layout.toml [[prop]] "extras" (world positions).
+; Heights come from terrain/landform.py's printout (`./wander landform adv-canyon`).
+[node name="Extras" type="Node3D"]
+
+[node name="Relics" type="Node3D" parent="."]
+
+; ---- the plain: an avenue of sand-sunk monoliths along the approach (one toppled, one leaning, stumps)
+[node name="Avenue" type="Node3D" parent="Relics"]
+script = ExtResource("avenue")
+points = PackedVector3Array(-5.5, 0, 172, -7, 0, 146, -4, 0, 118, 2, 0, 90, 3, 0, 74)
+kind = 1
+item_stuff = "sandstone"
+spacing = 15.0
+half_width = 7.5
+height = 6.0
+grow = 0.5
+toppled = PackedInt32Array(3)
+leaning = PackedInt32Array(6)
+stumps = PackedInt32Array(0, 9)
+age = 2
+cover = 2
+cover_amount = 0.8
+
+; ---- the slot mouth: two colossal faces in the mesa front, sand banked to their chins
+[node name="MouthWest" parent="Relics" instance=ExtResource("face")]
+position = Vector3(-22, -15.7, 28.8)
+rotation_degrees = Vector3(0, 8, 0)
+scale = Vector3(2.1, 2.1, 2.1)
+
+[node name="MouthEast" parent="Relics" instance=ExtResource("face")]
+position = Vector3(28, -15.7, 33.5)
+rotation_degrees = Vector3(0, -8, 0)
+scale = Vector3(2.1, 2.1, 2.1)
+
+; ---- the widening: a bell fallen from a broken chain, half in the sand
+[node name="FallenBell" type="Node3D" parent="Relics"]
+position = Vector3(2.6, 1.8, 8.5)
+rotation_degrees = Vector3(0, 35, 0)
+script = ExtResource("bell")
+height = 2.6
+mount = 2
+age = 2
+cover = 2
+cover_amount = 0.7
+seed = 4
+
+[node name="WideningFace" parent="Relics" instance=ExtResource("face")]
+position = Vector3(-15, -12.9, 10.4)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.6, 1.6, 1.6)
+
+; ---- the slot: a chockstone wedged high between the walls
+[node name="Chockstone" parent="Relics" instance=ExtResource("boulder_a")]
+position = Vector3(1.7, 15.5, -12)
+rotation_degrees = Vector3(12, 40, 8)
+scale = Vector3(3.5, 3.5, 3.5)
+
+; ---- the Reach of Bells: a pair of faces looking at each other across the gap
+[node name="ReachEast" parent="Relics" instance=ExtResource("face")]
+position = Vector3(21.2, -12.7, -47)
+rotation_degrees = Vector3(0, -90, 0)
+scale = Vector3(2, 2, 2)
+
+[node name="ReachWest" parent="Relics" instance=ExtResource("face")]
+position = Vector3(-21.2, -12.7, -47)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(2, 2, 2)
+
+; ---- the basin: a face in the west wall looking across the pool (dream 2)
+[node name="BasinWest" parent="Relics" instance=ExtResource("face")]
+position = Vector3(-66.9, -13, -112)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+; ---- behind the great door: the passage through the north cliff to the Spring Court (trench TUN in the
+; landform, floor 0.3 m under these points), and the court's great face looking up over the spring
+[node name="Passage" type="Node3D" parent="Relics"]
+script = ExtResource("tunnel")
+points = PackedVector3Array(6, 3.75, -159.3, 6, 3.95, -165, 5.5, 4.15, -174, 6, 4.35, -186)
+width = 6.0
+height = 8.5
+sizes = PackedVector2Array(1.8, 2.65, 1.25, 1.45, 1.0, 1.0, 1.15, 1.2)
+material = ExtResource("sandstone")
+mouth_dressed = true
+lid_width = 18.0
+footstep = "stone"
+
+[node name="CourtFace" parent="Relics" instance=ExtResource("face")]
+position = Vector3(6, -16.2, -215)
+rotation_degrees = Vector3(-10, 0, 0)
+scale = Vector3(2, 2, 2)
+
+; ---- the traveller's way: lantern posts from the camp on the rim down the gully, lit near the camp,
+; crooked and then dark further down (points from the camp end)
+[node name="TravellerLanterns" type="Node3D" parent="Relics"]
+script = ExtResource("line")
+points = PackedVector3Array(76, 0, -89, 80, 0, -86, 100, 0, -70, 128, 0, -64, 150, 0, -80, 152, 0, -100, 138, 0, -138, 92, 0, -146, 52, 0, -122)
+spacing = 13.0
+offset = 2.0
+wire = true
+sag = 0.5
+lit_count = 5
+leaning = PackedInt32Array(9, 14)
+fallen = PackedInt32Array(12, 17)
+lean_jitter = 4.0
+age = 1
+seed = 6
+
+
+; ---- rock brows over the faces' foreheads, so each head reads as carved out of the wall under an
+; overhang rather than cut off flat where it meets the rock (RockOverhang, origin at the forehead front)
+[node name="BrowMouthWest" type="Node3D" parent="Relics"]
+position = Vector3(-20.69, 20.88, 38.12)
+rotation_degrees = Vector3(0, 188, 0)
+script = ExtResource("overhang")
+width = 15.75
+under_h = 0.8
+undercut = 2.1
+overhang = 1.05
+shelf = 3.15
+wall_above = 9.45
+back = 5.25
+end_taper = 5.78
+bow = 0.8
+walk_top = false
+sink = 1.5
+seed = 21
+material = ExtResource("sandstone")
+cell = 0.5
+
+[node name="BrowMouthEast" type="Node3D" parent="Relics"]
+position = Vector3(26.69, 20.88, 42.82)
+rotation_degrees = Vector3(0, 172, 0)
+script = ExtResource("overhang")
+width = 15.75
+under_h = 0.8
+undercut = 2.1
+overhang = 1.05
+shelf = 3.15
+wall_above = 9.45
+back = 5.25
+end_taper = 5.78
+bow = 0.8
+walk_top = false
+sink = 1.5
+seed = 22
+material = ExtResource("sandstone")
+cell = 0.5
+
+[node name="BrowWideningFace" type="Node3D" parent="Relics"]
+position = Vector3(-7.83, 14.78, 10.4)
+rotation_degrees = Vector3(0, 270, 0)
+script = ExtResource("overhang")
+width = 12
+under_h = 0.8
+undercut = 1.6
+overhang = 0.8
+shelf = 2.4
+wall_above = 7.2
+back = 4
+end_taper = 4.4
+bow = 0.8
+walk_top = false
+sink = 1.5
+seed = 23
+material = ExtResource("sandstone")
+cell = 0.5
+
+[node name="BrowReachEast" type="Node3D" parent="Relics"]
+position = Vector3(12.24, 22.1, -47)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("overhang")
+width = 15
+under_h = 0.8
+undercut = 2
+overhang = 1
+shelf = 3
+wall_above = 9
+back = 5
+end_taper = 5.5
+bow = 0.8
+walk_top = false
+sink = 1.5
+seed = 24
+material = ExtResource("sandstone")
+cell = 0.5
+
+[node name="BrowReachWest" type="Node3D" parent="Relics"]
+position = Vector3(-12.24, 22.1, -47)
+rotation_degrees = Vector3(0, 270, 0)
+script = ExtResource("overhang")
+width = 15
+under_h = 0.8
+undercut = 2
+overhang = 1
+shelf = 3
+wall_above = 9
+back = 5
+end_taper = 5.5
+bow = 0.8
+walk_top = false
+sink = 1.5
+seed = 25
+material = ExtResource("sandstone")
+cell = 0.5
+
+[node name="BrowBasinWest" type="Node3D" parent="Relics"]
+position = Vector3(-57.04, 25.36, -112)
+rotation_degrees = Vector3(0, 270, 0)
+script = ExtResource("overhang")
+width = 16.5
+under_h = 0.8
+undercut = 2.2
+overhang = 1.1
+shelf = 3.3
+wall_above = 9.9
+back = 5.5
+end_taper = 6.05
+bow = 0.8
+walk_top = false
+sink = 1.5
+seed = 26
+material = ExtResource("sandstone")
+cell = 0.5
+
+[node name="BrowCourtFace" type="Node3D" parent="Relics"]
+position = Vector3(6, 17.6, -211.8)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("overhang")
+width = 20
+under_h = 0.8
+undercut = 2
+overhang = 1.2
+shelf = 3
+wall_above = 3
+back = 5.0
+end_taper = 6
+bow = 0.8
+walk_top = false
+sink = 1.5
+seed = 28
+material = ExtResource("sandstone")
+cell = 0.5
+
+; ---- the great door's recess (landform NICHE): a rock brow roofing the niche over the lintel, its wall
+; closing the slot above up to the cliff top, and fallen blocks at the jamb feet
+[node name="DoorBrow" type="Node3D" parent="Relics"]
+position = Vector3(6, 27.6, -154.6)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("overhang")
+width = 22.0
+under_h = 2.6
+undercut = 4.5
+overhang = 3.0
+shelf = 2.6
+wall_above = 16.0
+back = 6.5
+end_taper = 4.0
+bow = 1.0
+walk_top = false
+sink = 2.0
+seed = 30
+material = ExtResource("sandstone")
+cell = 0.6
+
+[node name="JambRockW" parent="Relics" instance=ExtResource("boulder_b")]
+position = Vector3(-2.6, 3.3, -153.6)
+rotation_degrees = Vector3(0, 30, 6)
+scale = Vector3(2.4, 2.4, 2.4)
+
+[node name="JambRockE" parent="Relics" instance=ExtResource("boulder_c")]
+position = Vector3(14.8, 3.3, -153.8)
+rotation_degrees = Vector3(4, 200, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+; ---- perf: only the Terrain tiles round the canyon cast sun shadows (props/shadow_trim.gd)
+[node name="ShadowTrim" type="Node" parent="."]
+script = ExtResource("shadow_trim")
+keep = Array[Rect2]([Rect2(-35, -95, 75, 175), Rect2(-80, -175, 165, 120), Rect2(-20, -225, 50, 90), Rect2(40, -165, 130, 110)])
+
+[node name="Ambient" type="Node3D" parent="."]
+
+[node name="Wind" parent="Ambient" instance=ExtResource("a_wind")]
+toward_deg = 50.0
+strength = 0.8
+
+[node name="Dust" parent="Ambient" instance=ExtResource("a_motes")]
+amount = 60
+color = Color(1, 0.86, 0.68, 0.25)
+
+[node name="HazeReach" parent="Ambient" instance=ExtResource("a_mist")]
+position = Vector3(0, 3.5, -50)
+extent = Vector3(9, 4, 24)
+amount = 5
+color = Color(1, 0.84, 0.66, 0.14)
+
+[node name="HazeBasin" parent="Ambient" instance=ExtResource("a_mist")]
+position = Vector3(6, 2.5, -112)
+extent = Vector3(40, 3, 30)
+amount = 10
+color = Color(1, 0.86, 0.7, 0.07)
+
+[node name="Raptor" parent="Ambient" instance=ExtResource("a_raptor")]
+position = Vector3(10, 75, -105)
+
+[node name="PassageTone" type="Area3D" parent="Ambient"]
+position = Vector3(6, 8, -170)
+script = ExtResource("amb_zone")
+stream = ExtResource("tone_passage")
+volume_db = -20.0
+fade_time = 2.5
+
+[node name="Shape" type="CollisionShape3D" parent="Ambient/PassageTone"]
+shape = SubResource("passage_box")
+
+[node name="SpringTrickle" parent="Ambient" instance=ExtResource("a_stream")]
+position = Vector3(6, 4.3, -206)
+volume_db = -14.0
+
+[node name="Soundscape" type="Node3D" parent="."]
+script = ExtResource("soundscape")
+wind = 0.45
+layer_db = {"birds_day": -10.0, "gulls": -60.0, "sea_far": -60.0, "sea_shore": -60.0}
+event_weights = {"dog": 0.0, "sheep": 0.0, "bell": 0.0, "rocks": 2.0, "gust": 1.5}

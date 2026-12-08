@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://assets/shared/prefabs/nature/shaders/nature_foliage.gdshader" id="sh"]
+[ext_resource type="Texture2D" path="res://assets/shared/prefabs/desert/textures/palm_date_c_far.png" id="t"]
+
+[resource]
+shader = ExtResource("sh")
+shader_parameter/tex = ExtResource("t")
+shader_parameter/alpha_cut = 0.5
+shader_parameter/tint = Vector3(1, 1, 1)
+shader_parameter/crown_center = Vector3(-0.014, 2.060, 0.250)
+shader_parameter/crown_radius = Vector3(3.240, 2.340, 3.240)
+shader_parameter/ao_min = 1.0
+shader_parameter/normal_up = 0.45
+shader_parameter/sway = 0.05
+shader_parameter/sway_height = 5.6
+shader_parameter/translucency = 0.6
+shader_parameter/far_alpha_boost = 0.6
+shader_parameter/edge_fade = 0.3
+shader_parameter/lod_role = 2
+shader_parameter/lod_fade_begin = 28.0
+shader_parameter/lod_fade_end = 36.0
+shader_parameter/view_normal = true

@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/furniture/mesh/jukebox.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_black.tres" id="black"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_vinyl_red.tres" id="juke_red"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_chrome.tres" id="chrome"]
+[ext_resource type="Material" path="res://assets/shared/props/furniture/materials/jukebox_cards.tres" id="juke_card"]
+[ext_resource type="Material" path="res://assets/shared/props/furniture/materials/porthole_glass.tres" id="glass_dark"]
+[ext_resource type="Material" path="res://assets/shared/props/furniture/materials/jukebox_tube.tres" id="juke_tube"]
+
+[sub_resource type="BoxShape3D" id="shape_0p8_1p36_0p5"]
+size = Vector3(0.8, 1.36, 0.5)
+
+[node name="Jukebox" type="StaticBody3D"]
+metadata/summary = "1950s jukebox: red cabinet, chrome pilasters and grille bars, arched top edged by a glowing amber tube, dark glass dome over lit selection cards (emissive only, no light); front -Z, 0.80x0.54x1.35 m, gen_room_furniture.py, box collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("black")
+surface_material_override/1 = ExtResource("juke_red")
+surface_material_override/2 = ExtResource("chrome")
+surface_material_override/3 = ExtResource("juke_card")
+surface_material_override/4 = ExtResource("glass_dark")
+surface_material_override/5 = ExtResource("juke_tube")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.68, 0)
+shape = SubResource("shape_0p8_1p36_0p5")

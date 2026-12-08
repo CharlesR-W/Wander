@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/othonna_cerarioides/othonna_cerarioides.gltf" id="m"]
+
+[node name="succulent_shrub" type="Node3D"]
+metadata/summary = "Succulent shrub (Othonna cerarioides): fat grey stems with green leaf tufts, knee to waist high (Poly Haven othonna_cerarioides e). 0.56 x 0.46 m, 0.96 m tall; 3834 tris (decimated scan, auto-LOD); visible to 70 m; no collider"
+metadata/radius = 0.25
+metadata/scatter = true
+metadata/tris = 3834
+metadata/height = 0.96
+
+[node name="Model" parent="." instance=ExtResource("m")]
+position = Vector3(-0.5296, 0.0296, -0.3870)
+scale = Vector3(1.0, 1.0, 1.0)
+
+[node name="othonna_cerarioides_a" parent="Model"]
+visible = false
+
+[node name="othonna_cerarioides_b" parent="Model"]
+visible = false
+
+[node name="othonna_cerarioides_c" parent="Model"]
+visible = false
+
+[node name="othonna_cerarioides_d" parent="Model"]
+visible = false
+
+[node name="othonna_cerarioides_e" parent="Model"]
+visibility_range_end = 70
+visibility_range_end_margin = 7.0
+visibility_range_fade_mode = 1
+
+[node name="othonna_cerarioides_f" parent="Model"]
+visible = false
+
+[node name="othonna_cerarioides_g" parent="Model"]
+visible = false
+
+[editable path="Model"]

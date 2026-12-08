@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/forest/understory/mesh/roots_path.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/forest/understory/materials/root_bark.tres" id="mat"]
+
+[node name="roots_path_a" type="Node3D"]
+metadata/radius = 1.4
+metadata/scatter = true
+metadata/summary = "Four forking surface roots running from -X (the tree side) across +X, 2.9 x 2.3 m, half buried, at most 0.08 m proud (procedural, gen_understory.py; dark bark, moss on the crowns): lay across a path with -X toward the nearest big trunk; walk over them, no collider, no shadow"
+metadata/tris = 3408
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("mat")
+visibility_range_end = 40.0
+visibility_range_end_margin = 5.0
+visibility_range_fade_mode = 1

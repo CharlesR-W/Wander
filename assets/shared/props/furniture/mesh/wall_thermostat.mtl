@@ -1,0 +1,9 @@
+newmtl plate
+Kd 0.7 0.7 0.7
+
+newmtl brass
+Kd 0.7 0.7 0.7
+
+newmtl black
+Kd 0.7 0.7 0.7
+

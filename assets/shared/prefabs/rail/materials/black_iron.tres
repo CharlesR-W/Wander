@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "rail kit: black iron"
+albedo_color = Color(0.07, 0.07, 0.07, 1)
+metallic = 0.5
+roughness = 0.6

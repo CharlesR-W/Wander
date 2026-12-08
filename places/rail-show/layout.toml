@@ -1,0 +1,87 @@
+# Rail-kit showroom (docs/recipes/rail-ride.md). Land and line: terrain/landform.py (railbed.py writes
+# terrain/rail_main.json); the RailLine, the car and the ride waypoints live in extras.tscn.
+title = "Rail Show"
+environment = "vista_blue_hour"
+
+spawn = { at = [16.0, 50.95, -223.5], look = [8, 52, -185] }
+
+shot = [
+  { name = "ShotLedge", at = [16.4, 52.4, -201.9], look = [14, 51.4, -219], note = "Ledge Halt from across the track, the car waiting" },
+  { name = "ShotPortal", at = [7.6, 51.6, -182.0], look = [5, 52, -171], note = "the cutting and the north portal" },
+  { name = "ShotInTunnel", at = [-3.1, 51.2, -124.5], look = [-2.6, 51, -94.6], note = "inside the lined tunnel, toward the south portal" },
+  { name = "ShotInlet", at = [42.0, 43.0, -22.0], look = [4, 46, -38], note = "the tall viaduct over the flooded inlet, from the water" },
+  { name = "ShotLakeLine", at = [17.6, 47.8, 63.0], look = [70, 43, 155], note = "from the line by Inlet Halt: the low viaduct out across the lake" },
+  { name = "ShotRide", at = [85.6, 44.8, 173.0], look = [118, 43.6, 212], note = "riding out along the lake viaduct toward Lake Halt" },
+  { name = "ShotLakeHalt", at = [128.0, 44.5, 186.0], look = [108, 43.5, 201], note = "Lake Halt on its piers, from the water" },
+  { name = "ShotAfar", at = [190.0, 70.0, 60.0], look = [30, 48, 20], note = "from out over the lake: the shore line, both viaducts and the spur" },
+]
+
+[terrain]
+shape = "map"
+material = "res://places/rail-show/materials/ground_rail.tres"
+height_map = "res://places/rail-show/terrain/height.r16"
+size = 480
+cell = 2.0
+chunk = 64
+horizon = 3000
+relief = 0.1
+swell = 0.0
+far_relief = 0.0
+water = true
+water_level = 40.0
+rocks = 0
+skirt_fine_cell = 6.0
+grass = 200000
+grass_textures = ["moor_tufts_grass"]
+grass_height = [0.1, 0.24]
+grass_width = 1.1
+grass_tint = [0.6, 0.9, 0.5, 1.0]
+grass_fade = [18.0, 32.0]
+grass_thin = 0.6
+grass_margin = 0.6
+
+[[farland]]
+name = "Peaks"
+radius = 1300
+far_radius = 3300
+layers = 3
+height = [500, 1100]
+coverage = [0.85, 1]
+ridged = 0.45
+snow_line = 650
+color = [0.32, 0.34, 0.3]
+far_color = [0.42, 0.45, 0.5]
+rock_color = [0.4, 0.38, 0.36]
+
+# spruce on the mountain above the line, thinning upward; kept off the line's corridor
+[[scatter]]
+name = "Spruce"
+center = [-140, 0]
+items = ["tree_spruce_a", "tree_spruce_b"]
+weights = [1, 1.3]
+count = 520
+extent = [240, 480]
+height_band = [56, 200]
+height_fade = 40
+clumping = 0.5
+clump_scale = 40
+max_slope = 0.8
+colliders = false
+seed = 12
+
+[[scatter]]
+name = "Boulders"
+items = ["rock_boulder_small", "rock_boulder_medium", "rock_outcrop"]
+count = 60
+center = [-60, 0]
+extent = [100, 480]
+min_slope = 0.3
+max_slope = 1.0
+clumping = 0.7
+colliders = false
+seed = 31
+
+[[prop]]
+name = "Extras"
+scene = "./extras.tscn"
+pos = [0, 0, 0]

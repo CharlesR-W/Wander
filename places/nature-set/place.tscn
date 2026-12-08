@@ -1,0 +1,347 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="PackedScene" path="res://assets/shared/environments/overcast_day.tscn" id="environment"]
+[ext_resource type="Environment" path="res://assets/shared/environments/looks/overcast_day.tres" id="lk_overcast_day"]
+[ext_resource type="Environment" path="res://assets/shared/environments/looks/dusk.tres" id="lk_dusk"]
+[ext_resource type="Environment" path="res://assets/shared/environments/looks/vista_clear_day.tres" id="lk_vclear"]
+[ext_resource type="Environment" path="res://assets/shared/environments/looks/vista_overcast_far.tres" id="lk_vover"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/env_birds_wind.ogg" id="snd_birds"]
+[ext_resource type="Script" path="res://core/kit/terrain.gd" id="terrain"]
+[ext_resource type="Material" path="res://places/nature-set/materials/ground_moor.tres" id="ground_mat"]
+[ext_resource type="Texture2D" path="res://assets/shared/prefabs/nature/textures/moor_grass.png" id="grass_tex"]
+[ext_resource type="Script" path="res://assets/shared/prefabs/nature/nature_scatter.gd" id="scatter"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/tree_pine_a.tscn" id="pine_a"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/tree_pine_b.tscn" id="pine_b"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/tree_oak_wind.tscn" id="oak_a"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/tree_oak_wind_b.tscn" id="oak_b"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/tree_dead.tscn" id="dead"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/tree_spruce_a.tscn" id="spruce_a"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/tree_spruce_b.tscn" id="spruce_b"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/cover_heather.tscn" id="heather"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/cover_moor_grass.tscn" id="moorgrass"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/shrub_gorse.tscn" id="gorse"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/veg_fern_clump.tscn" id="fern"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_boulder_small.tscn" id="b_s"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_boulder_medium.tscn" id="b_m"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_boulder_large.tscn" id="b_l"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_outcrop.tscn" id="outcrop"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_outcrop_b.tscn" id="outcrop_b"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/cliff_face_a.tscn" id="cliff_a"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/cliff_face_b.tscn" id="cliff_b"]
+
+[node name="NatureSet" type="Node3D"]
+script = ExtResource("place")
+title = "Nature set"
+
+[node name="Environment" parent="." instance=ExtResource("environment")]
+looks = {"overcast_day": ExtResource("lk_overcast_day"), "dusk": ExtResource("lk_dusk"), "vista_clear_day": ExtResource("lk_vclear"), "vista_overcast_far": ExtResource("lk_vover")}
+sounds = {"overcast_day": ExtResource("snd_birds"), "dusk": ExtResource("snd_birds"), "vista_clear_day": ExtResource("snd_birds"), "vista_overcast_far": ExtResource("snd_birds")}
+metadata/note = "WANDER_WEATHER=dusk (or vista_clear_day, vista_overcast_far) ./wander shots nature-set for the other looks"
+
+[node name="Ground" type="Node3D" parent="."]
+script = ExtResource("terrain")
+size = 360
+cell = 2.0
+relief = 0.4
+swell = 1.2
+rim = 28.0
+material = ExtResource("ground_mat")
+footstep = "grass"
+flat_areas = Array[Rect2]([Rect2(-6, 52, 12, 14), Rect2(112, 140, 16, 16), Rect2(52, 112, 16, 16)])
+grass = 30000
+grass_texture = ExtResource("grass_tex")
+grass_height = Vector2(0.3, 0.55)
+grass_tint = Color(0.5, 0.56, 0.36, 1)
+
+[node name="PineStand" type="Node3D" parent="."]
+position = Vector3(0, 0, -60)
+script = ExtResource("scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("pine_a"), ExtResource("pine_b"), ExtResource("dead")])
+weights = PackedFloat32Array(1, 1.2, 0.12)
+count = 300
+extent = Vector2(190, 150)
+disc = true
+core = 0.4
+edge_density = 0.06
+spacing = 1.1
+scale_range = Vector2(0.75, 1.2)
+tilt = 4.0
+cell_size = 16.0
+seed = 3
+
+[node name="SpruceStand" type="Node3D" parent="."]
+position = Vector3(78, 0, -15)
+script = ExtResource("scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("spruce_a"), ExtResource("spruce_b")])
+weights = PackedFloat32Array(1, 1.3)
+count = 80
+extent = Vector2(70, 60)
+disc = true
+core = 0.5
+edge_density = 0.1
+spacing = 1.0
+scale_range = Vector2(0.75, 1.2)
+cell_size = 16.0
+seed = 9
+
+[node name="WindOaks" type="Node3D" parent="."]
+position = Vector3(30, 0, 40)
+script = ExtResource("scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("oak_a"), ExtResource("oak_b")])
+count = 45
+extent = Vector2(300, 220)
+clumping = 0.55
+clump_scale = 40.0
+spacing = 1.4
+random_yaw = false
+yaw_jitter = 20.0
+cell_size = 24.0
+seed = 5
+avoid = Array[Rect2]([Rect2(-40, 5, 20, 40)])
+
+[node name="Gorse" type="Node3D" parent="."]
+position = Vector3(20, 0, 50)
+script = ExtResource("scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("gorse")])
+count = 260
+extent = Vector2(320, 240)
+clumping = 0.6
+clump_scale = 22.0
+spacing = 1.6
+scale_range = Vector2(0.6, 1.3)
+cell_size = 40.0
+colliders = false
+seed = 9
+avoid = Array[Rect2]([Rect2(-30, 5, 20, 20)])
+
+[node name="Heather" type="Node3D" parent="."]
+position = Vector3(10, 0, 60)
+script = ExtResource("scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("heather"), ExtResource("moorgrass")])
+weights = PackedFloat32Array(1, 0.6)
+count = 6000
+extent = Vector2(300, 200)
+clumping = 0.45
+clump_scale = 14.0
+spacing = 1.2
+scale_range = Vector2(0.7, 1.3)
+cell_size = 24.0
+colliders = false
+seed = 11
+avoid = Array[Rect2]([Rect2(-16, -10, 12, 14)])
+
+[node name="Ferns" type="Node3D" parent="."]
+position = Vector3(0, 0, -30)
+script = ExtResource("scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("fern")])
+count = 400
+extent = Vector2(150, 70)
+disc = true
+clumping = 0.5
+clump_scale = 12.0
+spacing = 1.5
+draw_distance = 40.0
+cell_size = 24.0
+colliders = false
+seed = 13
+
+[node name="Rocks" type="Node3D" parent="."]
+position = Vector3(0, 0, 20)
+script = ExtResource("scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("b_s"), ExtResource("b_m"), ExtResource("b_l"), ExtResource("outcrop"), ExtResource("outcrop_b")])
+weights = PackedFloat32Array(3, 2, 1, 0.5, 0.5)
+count = 160
+extent = Vector2(340, 300)
+clumping = 0.5
+clump_scale = 35.0
+spacing = 2.0
+seed = 17
+avoid = Array[Rect2]([Rect2(-10, 30, 20, 20)])
+
+[node name="Cliffs" type="Node3D" parent="."]
+position = Vector3(100, -0.3, -183)
+rotation_degrees = Vector3(0, 180, 0)
+metadata/note = "cliff_face_a/b alternated about 5 m apart, staggered, scaled 0.8-1.35, boulders at the foot"
+
+[node name="Cliff0" parent="Cliffs" instance=ExtResource("cliff_a")]
+position = Vector3(0.0, -0.37, -1.43)
+rotation_degrees = Vector3(0, -2.9, 0)
+scale = Vector3(0.93, 0.93, 0.93)
+
+[node name="Cliff1" parent="Cliffs" instance=ExtResource("cliff_b")]
+position = Vector3(4.6, -0.35, -1.56)
+rotation_degrees = Vector3(0, -2.8, 0)
+scale = Vector3(0.89, 0.89, 0.89)
+
+[node name="Cliff2" parent="Cliffs" instance=ExtResource("cliff_a")]
+position = Vector3(9.0, -0.52, 1.08)
+rotation_degrees = Vector3(0, 7.4, 0)
+scale = Vector3(1.30, 1.30, 1.30)
+
+[node name="Cliff3" parent="Cliffs" instance=ExtResource("cliff_b")]
+position = Vector3(15.4, -0.37, 0.13)
+rotation_degrees = Vector3(0, -6.3, 0)
+scale = Vector3(0.92, 0.92, 0.92)
+
+[node name="Cliff4" parent="Cliffs" instance=ExtResource("cliff_a")]
+position = Vector3(20.0, -0.36, -1.42)
+rotation_degrees = Vector3(0, -8.0, 0)
+scale = Vector3(0.89, 0.89, 0.89)
+
+[node name="Cliff5" parent="Cliffs" instance=ExtResource("cliff_b")]
+position = Vector3(24.4, -0.52, 1.18)
+rotation_degrees = Vector3(0, 8.6, 0)
+scale = Vector3(1.31, 1.31, 1.31)
+
+[node name="Cliff6" parent="Cliffs" instance=ExtResource("cliff_a")]
+position = Vector3(30.9, -0.50, -1.10)
+rotation_degrees = Vector3(0, -5.3, 0)
+scale = Vector3(1.24, 1.24, 1.24)
+
+[node name="Cliff7" parent="Cliffs" instance=ExtResource("cliff_b")]
+position = Vector3(37.0, -0.46, 0.83)
+rotation_degrees = Vector3(0, 9.9, 0)
+scale = Vector3(1.14, 1.14, 1.14)
+
+[node name="Cliff8" parent="Cliffs" instance=ExtResource("cliff_a")]
+position = Vector3(42.6, -0.51, -1.49)
+rotation_degrees = Vector3(0, 3.0, 0)
+scale = Vector3(1.28, 1.28, 1.28)
+
+[node name="Cliff9" parent="Cliffs" instance=ExtResource("cliff_b")]
+position = Vector3(49.0, -0.47, 0.02)
+rotation_degrees = Vector3(0, -9.0, 0)
+scale = Vector3(1.17, 1.17, 1.17)
+
+[node name="Cliff10" parent="Cliffs" instance=ExtResource("cliff_a")]
+position = Vector3(54.8, -0.42, -1.48)
+rotation_degrees = Vector3(0, 12.2, 0)
+scale = Vector3(1.06, 1.06, 1.06)
+
+[node name="Talus0" parent="Cliffs" instance=ExtResource("outcrop")]
+position = Vector3(50.4, 0, -7.0)
+rotation_degrees = Vector3(0, 105, 0)
+
+[node name="Talus1" parent="Cliffs" instance=ExtResource("b_m")]
+position = Vector3(50.9, 0, -5.0)
+rotation_degrees = Vector3(0, 149, 0)
+
+[node name="Talus2" parent="Cliffs" instance=ExtResource("outcrop")]
+position = Vector3(17.3, 0, -5.2)
+rotation_degrees = Vector3(0, 84, 0)
+
+[node name="Talus3" parent="Cliffs" instance=ExtResource("b_m")]
+position = Vector3(48.8, 0, -6.8)
+rotation_degrees = Vector3(0, 17, 0)
+
+[node name="Talus4" parent="Cliffs" instance=ExtResource("b_m")]
+position = Vector3(31.1, 0, -4.4)
+rotation_degrees = Vector3(0, 252, 0)
+
+[node name="Talus5" parent="Cliffs" instance=ExtResource("b_m")]
+position = Vector3(59.8, 0, -6.2)
+rotation_degrees = Vector3(0, 149, 0)
+
+[node name="Talus6" parent="Cliffs" instance=ExtResource("b_m")]
+position = Vector3(38.1, 0, -5.2)
+rotation_degrees = Vector3(0, 66, 0)
+
+[node name="Talus7" parent="Cliffs" instance=ExtResource("b_s")]
+position = Vector3(44.8, 0, -5.7)
+rotation_degrees = Vector3(0, 201, 0)
+
+[node name="Talus8" parent="Cliffs" instance=ExtResource("b_m")]
+position = Vector3(6.1, 0, -6.8)
+rotation_degrees = Vector3(0, 82, 0)
+
+[node name="Showcase" type="Node3D" parent="."]
+
+[node name="PineNear" parent="Showcase" instance=ExtResource("pine_a")]
+position = Vector3(3.2, 0, 40.5)
+rotation_degrees = Vector3(0, 40, 0)
+
+[node name="OakNear" parent="Showcase" instance=ExtResource("oak_a")]
+position = Vector3(-7, 0, 44)
+
+[node name="DeadNear" parent="Showcase" instance=ExtResource("dead")]
+position = Vector3(9, 0, 33)
+
+[node name="BoulderNear" parent="Showcase" instance=ExtResource("b_l")]
+position = Vector3(-3.5, 0, 36)
+rotation_degrees = Vector3(0, 70, 0)
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(0, 0, 60)
+script = ExtResource("marker")
+kind = "spawn"
+
+[node name="ShotNear" type="Marker3D" parent="."]
+position = Vector3(1.5, 1.62, 43)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(3.5, 3.5, 40)
+note = "2 m: a mature pine (hand-placed prefab), the stand behind"
+
+[node name="ShotNearOak" type="Marker3D" parent="."]
+position = Vector3(-3, 1.62, 49)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-7, 3, 44)
+note = "5 m: wind-bent oak, heather and boulder"
+
+[node name="ShotMid" type="Marker3D" parent="."]
+position = Vector3(0, 1.62, 60)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 5, 0)
+note = "30-60 m: the edge of the pine stand across the moor"
+
+[node name="ShotVista" type="Marker3D" parent="."]
+position = Vector3(120, 4.5, 148)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-40, 6, -90)
+note = "300 m: across the moor to the stand and the cliffs on the rim"
+
+[node name="ShotRise" type="Marker3D" parent="."]
+position = Vector3(60, 14, 120)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 2, -40)
+note = "raised: the stand thinning to scattered trees"
+
+[node name="ShotInside" type="Marker3D" parent="."]
+position = Vector3(6, 1.8, -55)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-20, 4, -80)
+note = "inside the dense stand"
+
+[node name="ShotCliffs" type="Marker3D" parent="."]
+position = Vector3(110, 2.2, -70)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(82, 6, -183)
+note = "115 m: the cliff line at the foot of the rim hills"
+
+[node name="ShotSpruce" type="Marker3D" parent="."]
+position = Vector3(52, 1.62, 32)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(74, 7, -8)
+note = "20-50 m: the spruce grove (tree_spruce_a/b)"
+
+[node name="WpStand" type="Marker3D" parent="."]
+position = Vector3(0, 0, 20)
+script = ExtResource("marker")
+kind = "waypoint"
+

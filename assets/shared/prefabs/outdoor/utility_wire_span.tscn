@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/outdoor/mesh/utility_wire_span.obj" id="span"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/car_rubber.tres" id="wire"]
+
+
+[node name="UtilityWireSpan" type="MeshInstance3D"]
+mesh = ExtResource("span")
+surface_material_override/0 = ExtResource("wire")
+metadata/summary = "Power + telecom wires for one 30 m pole span along +X, origin = the pole they leave (same as utility_pole Span); generated; no collider"

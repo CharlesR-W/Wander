@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://places/vista-pilot/cove_surf.gd" id="surf"]
+[ext_resource type="Script" path="res://core/kit/soundscape.gd" id="soundscape"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/wind.tscn" id="wind"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/cloud_shadows.tscn" id="clouds"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/birds_flock.tscn" id="flock"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/birds_gulls.tscn" id="gulls"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/air_motes.tscn" id="motes"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/sea_spray.tscn" id="spray"]
+
+[node name="Extras" type="Node3D"]
+
+[node name="Soundscape" type="Node3D" parent="."]
+script = ExtResource("soundscape")
+
+[node name="Ambient" type="Node3D" parent="."]
+
+[node name="Wind" parent="Ambient" instance=ExtResource("wind")]
+toward_deg = 70.0
+
+[node name="Clouds" parent="Ambient" instance=ExtResource("clouds")]
+strength = 0.4
+toward_deg = 70.0
+
+[node name="Flock" parent="Ambient" instance=ExtResource("flock")]
+position = Vector3(-90, 75, -250)
+count = 22
+
+[node name="Gulls" parent="Ambient" instance=ExtResource("gulls")]
+position = Vector3(-30, 32, 135)
+
+[node name="Motes" parent="Ambient" instance=ExtResource("motes")]
+
+[node name="Surf" type="Node3D" parent="Ambient"]
+script = ExtResource("surf")
+centre = Vector2(2, 112)
+limit = 70.0
+
+[node name="Spray" parent="Ambient" instance=ExtResource("spray")]
+position = Vector3(-70, 0.3, 96)

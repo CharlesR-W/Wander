@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/rail/rail_line.gd" id="r0"]
+
+
+[node name="RailLine" type="Node3D"]
+script = ExtResource("r0")
+metadata/summary = "Narrow-gauge railway (rail_line.gd): rails, sleepers, ballast, viaducts, tunnels, halts, buffer stops, poles and signals along a line from railbed.py (line_file) or explicit points. Keep it at the place origin."

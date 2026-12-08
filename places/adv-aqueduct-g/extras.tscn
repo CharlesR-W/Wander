@@ -1,0 +1,563 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://core/kit/relics/relic_aqueduct.gd" id="aqueduct"]
+[ext_resource type="Script" path="res://core/kit/relics/relic_beacon.gd" id="tower"]
+[ext_resource type="Script" path="res://core/kit/relics/relic_avenue.gd" id="avenue"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/wind.tscn" id="wind"]
+[ext_resource type="Script" path="res://core/kit/soundscape.gd" id="sound"]
+[ext_resource type="Script" path="res://core/kit/relics/relic_obelisk.gd" id="stone"]
+[ext_resource type="Material" path="res://assets/library/textures/large_sandstone_blocks/large_sandstone_blocks.tres" id="masonry"]
+[ext_resource type="PackedScene" path="res://places/adv-aqueduct-g/events.tscn" id="events"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/water/water_fall.tscn" id="fall"]
+[node name="Works" type="Node3D"]
+[node name="Aqueduct" type="Node3D" parent="."]
+script=ExtResource("aqueduct")
+points=PackedVector3Array(100,64,-205, 40,58,-100, -30,55,20, -100,52,110, -150,50,175)
+span=18.0
+width=4.4
+pier=3.4
+sink=40.0
+falls=false
+tier_below=0.0
+fallen_spans=PackedInt32Array(20,22)
+age=2
+stuff="stone"
+spout=false
+[node name="SourceTower" type="Node3D" parent="."]
+position=Vector3(100,51,-205)
+script=ExtResource("tower")
+style=1
+height=36.0
+girth=8.0
+stuff="basalt"
+age=2
+lit=0.0
+[node name="KeepersAvenue" type="Node3D" parent="."]
+script=ExtResource("avenue")
+points=PackedVector3Array(-25,0,59, -5,0,30, 18,0,-8, 42,0,-55)
+spacing=22.0
+half_width=6.0
+height=4.2
+grow=0.3
+age=2
+leaning=PackedInt32Array(2,7)
+stumps=PackedInt32Array(4)
+skip=PackedInt32Array(9)
+[node name="Wind" parent="." instance=ExtResource("wind")]
+toward_deg=55.0
+speed=4.0
+strength=0.8
+[node name="Soundscape" type="Node3D" parent="."]
+script=ExtResource("sound")
+master_db=-17.0
+time_of_day="dusk"
+
+[node name="Events" parent="." instance=ExtResource("events")]
+
+[node name="PoolCoping00" type="CSGBox3D" parent="."]
+position=Vector3(-85.800,20.12,120.000)
+rotation_degrees=Vector3(0,-0.000,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping01" type="CSGBox3D" parent="."]
+position=Vector3(-85.895,20.12,121.702)
+rotation_degrees=Vector3(0,-6.429,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping02" type="CSGBox3D" parent="."]
+position=Vector3(-86.181,20.12,123.383)
+rotation_degrees=Vector3(0,-12.857,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping03" type="CSGBox3D" parent="."]
+position=Vector3(-86.653,20.12,125.020)
+rotation_degrees=Vector3(0,-19.286,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping04" type="CSGBox3D" parent="."]
+position=Vector3(-87.305,20.12,126.595)
+rotation_degrees=Vector3(0,-25.714,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping05" type="CSGBox3D" parent="."]
+position=Vector3(-88.130,20.12,128.087)
+rotation_degrees=Vector3(0,-32.143,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping06" type="CSGBox3D" parent="."]
+position=Vector3(-89.116,20.12,129.478)
+rotation_degrees=Vector3(0,-38.571,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping07" type="CSGBox3D" parent="."]
+position=Vector3(-90.252,20.12,130.748)
+rotation_degrees=Vector3(0,-45.000,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping08" type="CSGBox3D" parent="."]
+position=Vector3(-91.522,20.12,131.884)
+rotation_degrees=Vector3(0,-51.429,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping09" type="CSGBox3D" parent="."]
+position=Vector3(-92.913,20.12,132.870)
+rotation_degrees=Vector3(0,-57.857,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping10" type="CSGBox3D" parent="."]
+position=Vector3(-94.405,20.12,133.695)
+rotation_degrees=Vector3(0,-64.286,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping11" type="CSGBox3D" parent="."]
+position=Vector3(-95.980,20.12,134.347)
+rotation_degrees=Vector3(0,-70.714,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping12" type="CSGBox3D" parent="."]
+position=Vector3(-97.617,20.12,134.819)
+rotation_degrees=Vector3(0,-77.143,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping13" type="CSGBox3D" parent="."]
+position=Vector3(-99.298,20.12,135.105)
+rotation_degrees=Vector3(0,-83.571,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping14" type="CSGBox3D" parent="."]
+position=Vector3(-101.000,20.12,135.200)
+rotation_degrees=Vector3(0,-90.000,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping15" type="CSGBox3D" parent="."]
+position=Vector3(-102.702,20.12,135.105)
+rotation_degrees=Vector3(0,-96.429,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping16" type="CSGBox3D" parent="."]
+position=Vector3(-104.383,20.12,134.819)
+rotation_degrees=Vector3(0,-102.857,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping17" type="CSGBox3D" parent="."]
+position=Vector3(-106.020,20.12,134.347)
+rotation_degrees=Vector3(0,-109.286,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping18" type="CSGBox3D" parent="."]
+position=Vector3(-107.595,20.12,133.695)
+rotation_degrees=Vector3(0,-115.714,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping19" type="CSGBox3D" parent="."]
+position=Vector3(-109.087,20.12,132.870)
+rotation_degrees=Vector3(0,-122.143,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping20" type="CSGBox3D" parent="."]
+position=Vector3(-110.478,20.12,131.884)
+rotation_degrees=Vector3(0,-128.571,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping21" type="CSGBox3D" parent="."]
+position=Vector3(-111.748,20.12,130.748)
+rotation_degrees=Vector3(0,-135.000,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping22" type="CSGBox3D" parent="."]
+position=Vector3(-112.884,20.12,129.478)
+rotation_degrees=Vector3(0,-141.429,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping23" type="CSGBox3D" parent="."]
+position=Vector3(-113.870,20.12,128.087)
+rotation_degrees=Vector3(0,-147.857,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping24" type="CSGBox3D" parent="."]
+position=Vector3(-114.695,20.12,126.595)
+rotation_degrees=Vector3(0,-154.286,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping25" type="CSGBox3D" parent="."]
+position=Vector3(-115.347,20.12,125.020)
+rotation_degrees=Vector3(0,-160.714,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping26" type="CSGBox3D" parent="."]
+position=Vector3(-115.819,20.12,123.383)
+rotation_degrees=Vector3(0,-167.143,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping27" type="CSGBox3D" parent="."]
+position=Vector3(-116.105,20.12,121.702)
+rotation_degrees=Vector3(0,-173.571,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping28" type="CSGBox3D" parent="."]
+position=Vector3(-116.200,20.12,120.000)
+rotation_degrees=Vector3(0,-180.000,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping29" type="CSGBox3D" parent="."]
+position=Vector3(-116.105,20.12,118.298)
+rotation_degrees=Vector3(0,-186.429,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping30" type="CSGBox3D" parent="."]
+position=Vector3(-115.819,20.12,116.617)
+rotation_degrees=Vector3(0,-192.857,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping31" type="CSGBox3D" parent="."]
+position=Vector3(-115.347,20.12,114.980)
+rotation_degrees=Vector3(0,-199.286,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping32" type="CSGBox3D" parent="."]
+position=Vector3(-114.695,20.12,113.405)
+rotation_degrees=Vector3(0,-205.714,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping33" type="CSGBox3D" parent="."]
+position=Vector3(-113.870,20.12,111.913)
+rotation_degrees=Vector3(0,-212.143,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping34" type="CSGBox3D" parent="."]
+position=Vector3(-112.884,20.12,110.522)
+rotation_degrees=Vector3(0,-218.571,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping35" type="CSGBox3D" parent="."]
+position=Vector3(-111.748,20.12,109.252)
+rotation_degrees=Vector3(0,-225.000,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping36" type="CSGBox3D" parent="."]
+position=Vector3(-110.478,20.12,108.116)
+rotation_degrees=Vector3(0,-231.429,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping37" type="CSGBox3D" parent="."]
+position=Vector3(-109.087,20.12,107.130)
+rotation_degrees=Vector3(0,-237.857,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping38" type="CSGBox3D" parent="."]
+position=Vector3(-107.595,20.12,106.305)
+rotation_degrees=Vector3(0,-244.286,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping39" type="CSGBox3D" parent="."]
+position=Vector3(-106.020,20.12,105.653)
+rotation_degrees=Vector3(0,-250.714,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping40" type="CSGBox3D" parent="."]
+position=Vector3(-104.383,20.12,105.181)
+rotation_degrees=Vector3(0,-257.143,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping41" type="CSGBox3D" parent="."]
+position=Vector3(-102.702,20.12,104.895)
+rotation_degrees=Vector3(0,-263.571,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping42" type="CSGBox3D" parent="."]
+position=Vector3(-101.000,20.12,104.800)
+rotation_degrees=Vector3(0,-270.000,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping43" type="CSGBox3D" parent="."]
+position=Vector3(-99.298,20.12,104.895)
+rotation_degrees=Vector3(0,-276.429,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping44" type="CSGBox3D" parent="."]
+position=Vector3(-97.617,20.12,105.181)
+rotation_degrees=Vector3(0,-282.857,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping45" type="CSGBox3D" parent="."]
+position=Vector3(-95.980,20.12,105.653)
+rotation_degrees=Vector3(0,-289.286,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping46" type="CSGBox3D" parent="."]
+position=Vector3(-94.405,20.12,106.305)
+rotation_degrees=Vector3(0,-295.714,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping47" type="CSGBox3D" parent="."]
+position=Vector3(-92.913,20.12,107.130)
+rotation_degrees=Vector3(0,-302.143,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping48" type="CSGBox3D" parent="."]
+position=Vector3(-91.522,20.12,108.116)
+rotation_degrees=Vector3(0,-308.571,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping49" type="CSGBox3D" parent="."]
+position=Vector3(-90.252,20.12,109.252)
+rotation_degrees=Vector3(0,-315.000,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping50" type="CSGBox3D" parent="."]
+position=Vector3(-89.116,20.12,110.522)
+rotation_degrees=Vector3(0,-321.429,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping51" type="CSGBox3D" parent="."]
+position=Vector3(-88.130,20.12,111.913)
+rotation_degrees=Vector3(0,-327.857,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping52" type="CSGBox3D" parent="."]
+position=Vector3(-87.305,20.12,113.405)
+rotation_degrees=Vector3(0,-334.286,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping53" type="CSGBox3D" parent="."]
+position=Vector3(-86.653,20.12,114.980)
+rotation_degrees=Vector3(0,-340.714,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping54" type="CSGBox3D" parent="."]
+position=Vector3(-86.181,20.12,116.617)
+rotation_degrees=Vector3(0,-347.143,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolCoping55" type="CSGBox3D" parent="."]
+position=Vector3(-85.895,20.12,118.298)
+rotation_degrees=Vector3(0,-353.571,0)
+size=Vector3(1.25,1.65,1.76)
+material=ExtResource("masonry")
+use_collision=true
+
+[node name="PoolStone02" type="Node3D" parent="."]
+position=Vector3(-87.706,20.820,133.294)
+rotation_degrees=Vector3(0,-55.052,0)
+script=ExtResource("stone")
+kind=1
+height=2.697
+base=1.022
+pedestal=false
+capped=false
+age=2
+seed=15
+
+[node name="PoolStone06" type="Node3D" parent="."]
+position=Vector3(-114.294,20.820,133.294)
+rotation_degrees=Vector3(0,-132.439,0)
+script=ExtResource("stone")
+kind=1
+height=1.890
+base=1.078
+pedestal=false
+capped=false
+age=2
+seed=19
+
+[node name="PoolStone07" type="Node3D" parent="."]
+position=Vector3(-118.369,20.820,127.195)
+rotation_degrees=Vector3(0,-165.532,0)
+script=ExtResource("stone")
+kind=1
+height=2.103
+base=0.815
+pedestal=false
+capped=false
+age=2
+seed=20
+
+[node name="PoolStone08" type="Node3D" parent="."]
+position=Vector3(-119.800,20.820,120.000)
+rotation_degrees=Vector3(0,-165.073,0)
+script=ExtResource("stone")
+kind=1
+height=2.760
+base=1.106
+pedestal=false
+capped=false
+age=2
+seed=21
+
+[node name="PoolStone09" type="Node3D" parent="."]
+position=Vector3(-118.369,20.820,112.805)
+rotation_degrees=Vector3(0,-199.023,0)
+script=ExtResource("stone")
+kind=1
+height=1.844
+base=0.915
+pedestal=false
+capped=false
+age=2
+seed=22
+
+[node name="PoolStone10" type="Node3D" parent="."]
+position=Vector3(-114.294,20.820,106.706)
+rotation_degrees=Vector3(0,-225.073,0)
+script=ExtResource("stone")
+kind=1
+height=1.951
+base=1.133
+pedestal=false
+capped=false
+age=2
+seed=23
+
+[node name="PoolStone11" type="Node3D" parent="."]
+position=Vector3(-108.195,20.820,102.631)
+rotation_degrees=Vector3(0,-251.447,0)
+script=ExtResource("stone")
+kind=1
+height=2.001
+base=1.086
+pedestal=false
+capped=false
+age=2
+seed=24
+
+[node name="PoolStone12" type="Node3D" parent="."]
+position=Vector3(-101.000,20.820,101.200)
+rotation_degrees=Vector3(0,-281.254,0)
+script=ExtResource("stone")
+kind=1
+height=3.006
+base=0.959
+pedestal=false
+capped=false
+age=2
+seed=25
+
+[node name="PoolStone14" type="Node3D" parent="."]
+position=Vector3(-87.706,20.820,106.706)
+rotation_degrees=Vector3(0,-324.393,0)
+script=ExtResource("stone")
+kind=1
+height=1.848
+base=1.103
+pedestal=false
+capped=false
+age=2
+seed=27
+
+[node name="BrokenMouthFall" parent="." instance=ExtResource("fall")]
+position=Vector3(-95.567,51.57,104.3)
+rotation_degrees=Vector3(0,142.125,0)
+width=2.8
+lip_speed=3.5
+snap_to_river=false
+mist=true
+mist_amount=3

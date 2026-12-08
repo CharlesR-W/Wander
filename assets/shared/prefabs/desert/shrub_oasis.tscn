@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/desert/mesh/shrub_oasis.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/desert/materials/shrub_oasis.tres" id="mat"]
+
+[node name="shrub_oasis" type="Node3D"]
+metadata/summary = "Lush oasis bush (oleander-like): dense dark green narrow leaves, a few pink flowers, for under the palms. 2 m across, 1.9 m tall: 3 crossed alpha cards (GPT-image art, key_desert_art.py), 6 tris, fades out by 118 m; no collider, no shadow"
+metadata/radius = 0.8
+metadata/scatter = true
+metadata/tris = 6
+
+[node name="Near" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("mat")
+visibility_range_end = 110.0
+visibility_range_end_margin = 8.0
+visibility_range_fade_mode = 1

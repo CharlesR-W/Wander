@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-urban/models/wall-a-roof-slant.glb" id="1_gavuf"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_iqdec"]
+data = PackedVector3Array(1.75, 1.75, -1.75, -1.75, 0, -1.75, 1.75, 0, -1.75, 1.75, 1.75, 1.75, 1.75, 0, 1.75, -1.75, 0, 1.75, 1.75, 1.75, 1.75, 1.75, 1.75, -1.75, 1.75, 0, -1.75, 1.75, 0, -1.75, 1.75, 0, 1.75, 1.75, 1.75, 1.75, -1.75, 0, -1.75, 1.75, 1.75, -1.75, 1.75, 1.75, 1.75, 1.75, 1.75, 1.75, -1.75, 0, 1.75, -1.75, 0, -1.75, -1.75, 0, 1.75, 1.75, 0, 1.75, 1.75, 0, -1.75, 1.75, 0, -1.75, -1.75, 0, -1.75, -1.75, 0, 1.75)
+backface_collision = true
+
+[node name="wall_a_roof_slant" type="Node3D" unique_id=1572310961]
+metadata/kind = "wall"
+metadata/size_m = Vector3(3.5, 1.75, 3.5)
+metadata/min_m = Vector3(-1.75, 0, -1.75)
+metadata/source = "res://assets/ps1/kenney-retro-urban/models/wall-a-roof-slant.glb"
+metadata/scale = 3.5
+metadata/collision = "trimesh"
+
+[node name="Model" type="Node3D" parent="." unique_id=1591732920 instance=ExtResource("1_gavuf")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1832227448]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=588690982]
+shape = SubResource("ConcavePolygonShape3D_iqdec")

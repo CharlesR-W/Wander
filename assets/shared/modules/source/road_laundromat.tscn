@@ -1,0 +1,350 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://core/kit/indoors.gd" id="indoors"]
+[ext_resource type="Script" path="res://core/kit/ambient_zone.gd" id="zone"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_vct_floor.tres" id="floor"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_laundry_wall.tres" id="wall"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_ceiling.tres" id="ceil"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/trim_paint.tres" id="trim"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_steel_white.tres" id="white"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_chrome.tres" id="chrome"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_black.tres" id="black"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_formica.tres" id="formica"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_enamel_cream.tres" id="cream"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_plastic_orange.tres" id="orange"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_plastic_yellow.tres" id="yellow"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_post_green.tres" id="green"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_drum_lit.tres" id="drumlit"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/furniture/washer_front_load.tscn" id="wash"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/furniture/washer_front_load_running.tscn" id="washrun"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/furniture/dryer_coin.tscn" id="dryer"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_coin_glow.tres" id="coin"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_tube.tres" id="tube"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_night_pane.tres" id="pane"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_laundry_rules.tres" id="m_rules"]
+[ext_resource type="Material" path="res://assets/shared/materials/glass_clear.tres" id="glass"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/room_tone.ogg" id="tone"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/fluoro_hum.ogg" id="fluoro"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_hvac_soft.ogg" id="hvac"]
+[ext_resource type="PackedScene" path="res://assets/library/models/wall_clock/wall_clock.gltf" id="clock"]
+[ext_resource type="PackedScene" path="res://assets/library/models/SchoolChair_01/SchoolChair_01.gltf" id="chair"]
+[ext_resource type="PackedScene" path="res://assets/library/models/arctic_laundry_basket/arctic_laundry_basket.gltf" id="basket"]
+[ext_resource type="PackedScene" path="res://assets/library/models/arctic_folded_textile/arctic_folded_textile.gltf" id="folded"]
+[ext_resource type="Script" path="res://core/kit/daylight_window.gd" id="daylight"]
+
+[sub_resource type="BoxShape3D" id="zoneShape"]
+size = Vector3(4, 2.5, 4.6)
+
+[sub_resource type="BoxShape3D" id="colChair"]
+size = Vector3(0.57, 1.01, 0.68)
+
+[sub_resource type="QuadMesh" id="q_rules"]
+material = ExtResource("m_rules")
+size = Vector2(0.4, 0.6)
+
+[sub_resource type="QuadMesh" id="q_pane"]
+material = ExtResource("pane")
+size = Vector2(2.0, 1.2)
+
+[node name="RoadLaundromat" type="Node3D"]
+metadata/module_kind = "room"
+metadata/style = "source"
+metadata/indoor = true
+metadata/bounds_min = Vector3(-2.15, -0.15, -2.45)
+metadata/bounds_max = Vector3(2.15, 2.85, 2.45)
+metadata/lights = 3
+metadata/frame_ms = 31.0
+metadata/summary = "4 x 4.6 m all-night laundromat, 2.7 m ceiling: a row of four front-loading washers (one with a lit drum) along the W wall, two stacks of dryers on the N wall, folding table, plastic chairs, change machine, flickering fluorescent panel; sockets S (centred, to walkway) and N (x 1.2, rear door), big E window (no window light)."
+
+[node name="DaylightE" type="Node3D" parent="."]
+position = Vector3(2.075, 1.5, -0.6)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("daylight")
+size = Vector2(2.0, 1.2)
+panes = Array[NodePath]([NodePath("WindowPane")])
+
+[node name="Room" type="Node3D" parent="."]
+script = ExtResource("room")
+size = Vector3(4, 2.7, 4.6)
+thickness = 0.15
+openings = [{"wall": "s", "at": 0.0, "w": 1.0, "h": 2.1, "frame": false}, {"wall": "n", "at": 1.2, "w": 1.0, "h": 2.1, "frame": false}, {"wall": "e", "at": -0.6, "w": 2.0, "h": 1.2, "sill": 0.9, "frame": true}]
+floor_material = ExtResource("floor")
+wall_material = ExtResource("wall")
+ceiling_material = ExtResource("ceil")
+trim_material = ExtResource("trim")
+footstep = "tile"
+
+[node name="SocketS" type="Marker3D" parent="."]
+position = Vector3(0, 0, 2.45)
+rotation_degrees = Vector3(0, 180, 0)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.15
+
+[node name="SocketN" type="Marker3D" parent="."]
+position = Vector3(1.2, 0, -2.45)
+rotation_degrees = Vector3(0, 0, 0)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.15
+
+[node name="AnchorWaypoint" type="Marker3D" parent="."]
+position = Vector3(0.5, 0, 1.0)
+
+[node name="AnchorViewWashers" type="Marker3D" parent="."]
+position = Vector3(1.5, 1.62, 1.7)
+metadata/aim_at = Vector3(-1.6, 0.9, -0.8)
+
+[node name="AnchorViewDryers" type="Marker3D" parent="."]
+position = Vector3(0.3, 1.62, 1.5)
+metadata/aim_at = Vector3(-0.3, 1.0, -2.2)
+
+[node name="Indoors" type="Node3D" parent="."]
+script = ExtResource("indoors")
+size = Vector3(4, 2.7, 4.6)
+sky_visible = false
+daylight = 0.0
+
+[node name="RoomTone" type="Area3D" parent="."]
+position = Vector3(0, 1.35, 0)
+script = ExtResource("zone")
+stream = ExtResource("tone")
+volume_db = -15.0
+
+[node name="Shape" type="CollisionShape3D" parent="RoomTone"]
+shape = SubResource("zoneShape")
+
+[node name="Thrum" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(-1.4, 0.6, -0.05)
+stream = ExtResource("hvac")
+volume_db = -14.0
+unit_size = 1.5
+max_distance = 7.0
+autoplay = true
+
+[node name="Tubes" type="Node3D" parent="."]
+position = Vector3(0.0, 2.7, -0.2)
+script = ExtResource("fixture")
+kind = "panel"
+panel_size = Vector2(0.3, 1.2)
+color = Color(0.85, 0.97, 0.9, 1)
+energy = 1.3
+light_range = 6.5
+shadows = false
+flicker = 0.12
+hum = ExtResource("fluoro")
+hum_db = -20.0
+
+[node name="DrumGlow" type="OmniLight3D" parent="."]
+position = Vector3(-0.6, 0.6, -0.05)
+light_color = Color(0.7, 0.85, 1, 1)
+light_energy = 0.2
+omni_range = 2.2
+
+[node name="HousingB" type="CSGBox3D" parent="."]
+position = Vector3(0.0, 2.67, 1.4)
+size = Vector3(0.3, 0.06, 1.2)
+material = ExtResource("cream")
+
+[node name="TubeB" type="CSGBox3D" parent="."]
+position = Vector3(0.0, 2.635, 1.4)
+size = Vector3(0.18, 0.012, 1.1)
+material = ExtResource("tube")
+
+[node name="HousingC" type="CSGBox3D" parent="."]
+position = Vector3(0.0, 2.67, -1.8)
+size = Vector3(0.3, 0.06, 1.2)
+material = ExtResource("cream")
+
+[node name="WindowPane" type="MeshInstance3D" parent="."]
+position = Vector3(2.075, 1.5, -0.6)
+rotation_degrees = Vector3(0, -90, 0)
+mesh = SubResource("q_pane")
+
+[node name="Rules" type="MeshInstance3D" parent="."]
+position = Vector3(-1.4, 1.55, 2.29)
+rotation_degrees = Vector3(0, 180, 0)
+mesh = SubResource("q_rules")
+
+[node name="Clock" parent="." instance=ExtResource("clock")]
+position = Vector3(1.9, 2.15, 0.9)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Dado" type="CSGBox3D" parent="."]
+position = Vector3(1.99, 0.45, 0.7)
+size = Vector3(0.02, 0.9, 3.0)
+material = ExtResource("green")
+
+[node name="Washer1" parent="." instance=ExtResource("wash")]
+position = Vector3(-1.6, 0, -1.55)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Washer2" parent="." instance=ExtResource("wash")]
+position = Vector3(-1.6, 0, -0.8)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Washer3" parent="." instance=ExtResource("washrun")]
+position = Vector3(-1.6, 0, -0.05)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Washer4" parent="." instance=ExtResource("wash")]
+position = Vector3(-1.6, 0, 0.7)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="DryerLow1" parent="." instance=ExtResource("dryer")]
+position = Vector3(-0.7, 0.0, -1.93)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="DryerHigh1" parent="." instance=ExtResource("dryer")]
+position = Vector3(-0.7, 0.92, -1.93)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="DryerLow2" parent="." instance=ExtResource("dryer")]
+position = Vector3(0.05, 0.0, -1.93)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="DryerHigh2" parent="." instance=ExtResource("dryer")]
+position = Vector3(0.05, 0.92, -1.93)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Table" type="Node3D" parent="."]
+position = Vector3(1.35, 0, -0.5)
+
+[node name="Top" type="CSGBox3D" parent="Table"]
+position = Vector3(0, 0.74, 0)
+use_collision = true
+size = Vector3(0.75, 0.04, 1.7)
+material = ExtResource("formica")
+
+[node name="LegA" type="CSGBox3D" parent="Table"]
+position = Vector3(0, 0.36, -0.7)
+size = Vector3(0.62, 0.7, 0.03)
+material = ExtResource("chrome")
+
+[node name="LegB" type="CSGBox3D" parent="Table"]
+position = Vector3(0, 0.36, 0.7)
+size = Vector3(0.62, 0.7, 0.03)
+material = ExtResource("chrome")
+
+[node name="Basket" parent="." instance=ExtResource("basket")]
+position = Vector3(1.35, 0.76, -0.9)
+scale = Vector3(0.5, 0.5, 0.5)
+
+[node name="Folded" parent="." instance=ExtResource("folded")]
+position = Vector3(1.35, 0.76, 0.0)
+scale = Vector3(2.0, 2.0, 2.0)
+
+[node name="TableChair" type="Node3D" parent="."]
+position = Vector3(0.7, 0, -0.15)
+rotation_degrees = Vector3(0, 100, 0)
+
+[node name="Model" parent="TableChair" instance=ExtResource("chair")]
+
+[node name="Body" type="StaticBody3D" parent="TableChair"]
+
+[node name="Shape" type="CollisionShape3D" parent="TableChair/Body"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("colChair")
+
+[node name="ChairBeam" type="CSGBox3D" parent="."]
+position = Vector3(1.8, 0.28, 1.5)
+size = Vector3(0.04, 0.04, 1.5)
+material = ExtResource("black")
+
+[node name="ChairLegA" type="CSGBox3D" parent="."]
+position = Vector3(1.8, 0.14, 0.8)
+use_collision = true
+size = Vector3(0.04, 0.28, 0.04)
+material = ExtResource("black")
+
+[node name="ChairLegB" type="CSGBox3D" parent="."]
+position = Vector3(1.8, 0.14, 2.2)
+use_collision = true
+size = Vector3(0.04, 0.28, 0.04)
+material = ExtResource("black")
+
+[node name="PSeat1" type="CSGBox3D" parent="."]
+position = Vector3(1.7, 0.42, 1.05)
+use_collision = true
+size = Vector3(0.42, 0.04, 0.44)
+material = ExtResource("orange")
+
+[node name="PBack1" type="CSGBox3D" parent="."]
+position = Vector3(1.9, 0.68, 1.05)
+size = Vector3(0.04, 0.4, 0.42)
+material = ExtResource("orange")
+
+[node name="PSeat2" type="CSGBox3D" parent="."]
+position = Vector3(1.7, 0.42, 1.5)
+use_collision = true
+size = Vector3(0.42, 0.04, 0.44)
+material = ExtResource("orange")
+
+[node name="PBack2" type="CSGBox3D" parent="."]
+position = Vector3(1.9, 0.68, 1.5)
+size = Vector3(0.04, 0.4, 0.42)
+material = ExtResource("orange")
+
+[node name="PSeat3" type="CSGBox3D" parent="."]
+position = Vector3(1.7, 0.42, 1.95)
+use_collision = true
+size = Vector3(0.42, 0.04, 0.44)
+material = ExtResource("yellow")
+
+[node name="PBack3" type="CSGBox3D" parent="."]
+position = Vector3(1.9, 0.68, 1.95)
+size = Vector3(0.04, 0.4, 0.42)
+material = ExtResource("yellow")
+
+[node name="Change" type="Node3D" parent="."]
+position = Vector3(-1.78, 0, 1.85)
+
+[node name="Body" type="CSGBox3D" parent="Change"]
+position = Vector3(0, 0.7, 0)
+use_collision = true
+size = Vector3(0.4, 1.4, 0.55)
+material = ExtResource("green")
+
+[node name="Face" type="CSGBox3D" parent="Change"]
+position = Vector3(0.205, 1.1, 0)
+size = Vector3(0.012, 0.3, 0.4)
+material = ExtResource("coin")
+
+[node name="Slot" type="CSGBox3D" parent="Change"]
+position = Vector3(0.205, 0.85, 0.1)
+size = Vector3(0.014, 0.05, 0.16)
+material = ExtResource("black")
+
+[node name="Tray" type="CSGBox3D" parent="Change"]
+position = Vector3(0.205, 0.55, 0)
+size = Vector3(0.03, 0.1, 0.25)
+material = ExtResource("chrome")
+
+[node name="ChangeLabel" type="Label3D" parent="Change"]
+position = Vector3(0.213, 1.29, 0)
+rotation_degrees = Vector3(0, 90, 0)
+text = "CHANGE"
+pixel_size = 0.0022
+font_size = 60
+outline_size = 0
+modulate = Color(1, 0.9, 0.7, 1)
+
+[node name="Trash" type="CSGCylinder3D" parent="."]
+position = Vector3(-0.85, 0.38, 2.0)
+use_collision = true
+radius = 0.23
+height = 0.76
+sides = 14
+material = ExtResource("green")
+
+[node name="TrashRim" type="CSGCylinder3D" parent="."]
+position = Vector3(-0.85, 0.77, 2.0)
+radius = 0.25
+height = 0.04
+sides = 14
+material = ExtResource("black")
+

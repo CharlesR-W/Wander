@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/shared/props/furniture/washer_front_load.tscn" id="wash"]
+
+[node name="WasherCoin" type="Node3D"]
+metadata/summary = "Coin laundromat front-loading washer, 0.77x0.72x0.95 m, from road_laundromat Washer1, collider: CSG"
+
+[node name="Pivot" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Washer1" parent="Pivot" instance=ExtResource("wash")]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, -90, 0)

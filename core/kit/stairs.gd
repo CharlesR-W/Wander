@@ -2,7 +2,9 @@
 class_name Stairs
 extends Node3D
 ## Solid straight staircase. Origin = centre of the bottom edge of the first step;
-## climbs toward -Z. Visual steps + an invisible smooth ramp for walking.
+## climbs toward -Z. Visual steps + an invisible smooth ramp for walking. The player walks only the
+## ramp, so any `step_height` is walkable; `wander walk` also navigates the ramp (the steps are in the
+## group "nav_skip", which the harness leaves out of its navmesh).
 @export var rise := 2.8:
 	set(v): rise = v; _queue()
 @export var run := 4.2:
@@ -35,6 +37,7 @@ func _rebuild() -> void:
 	var sd := run / n
 	var csg := CSGCombiner3D.new()
 	csg.name = "_Steps"
+	csg.add_to_group("nav_skip")
 	add_child(csg, false, Node.INTERNAL_MODE_FRONT)
 	for i in n:
 		var b := CSGBox3D.new()

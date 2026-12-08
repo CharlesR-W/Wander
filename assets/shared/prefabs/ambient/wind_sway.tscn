@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/ambient/wind_sway.gd" id="s"]
+
+[node name="wind_sway" type="Node3D"]
+script = ExtResource("s")
+metadata/summary = "Add as a child at the root of a plant model: its StandardMaterial3D surfaces sway in the place's wind (foliage_wind shader copies, shared). sway m at sway_height."

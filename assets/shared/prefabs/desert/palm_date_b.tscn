@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/desert/mesh/palm_date_b.obj" id="mesh"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/desert/mesh/palm_date_b_far.obj" id="far"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/desert/mesh/palm_date_b_shadow.obj" id="shadow"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/desert/materials/palm_date_b_bark.tres" id="bark"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/desert/materials/palm_date_b_leaf.tres" id="leaf"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/desert/materials/palm_date_b_far.tres" id="farmat"]
+
+[sub_resource type="CylinderShape3D" id="trunk"]
+radius = 0.275
+height = 3.0
+
+[node name="palm_date_b" type="Node3D"]
+metadata/summary = "Date palm, tall and gently curved: rough trunk, a slightly smaller crown high up. Crown 8.5 x 9.0 m, 16.9 m tall (generated, gen_palms.py; bark Poly Haven palm_bark, fronds GPT-image art). Near 1404 tris (157 m2 of frond cards) to 32 m (dithered crossfade +-4 m), then a 82-tri trimmed crossed impostor; shadows from an opaque 528-tri proxy; trunk collider"
+metadata/radius = 2.7
+metadata/scatter = true
+metadata/tris = 1404
+metadata/tris_far = 82
+metadata/height = 16.9
+
+[node name="Near" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("bark")
+surface_material_override/1 = ExtResource("leaf")
+visibility_range_end = 40.0
+
+[node name="Far" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("far")
+surface_material_override/0 = ExtResource("farmat")
+visibility_range_begin = 24.0
+
+[node name="Shadow" type="MeshInstance3D" parent="."]
+cast_shadow = 3
+mesh = ExtResource("shadow")
+visibility_range_end = 40.0
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("trunk")

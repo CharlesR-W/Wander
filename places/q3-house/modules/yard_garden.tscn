@@ -1,0 +1,711 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/moving_boxes_stack.tscn" id="mbox"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/moving_box_open.tscn" id="mboxo"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Material" path="res://assets/library/textures/gravel_ground_01/gravel_ground_01.tres" id="gravel"]
+[ext_resource type="Material" path="res://assets/library/textures/Grass001/Grass001.tres" id="grass"]
+[ext_resource type="Material" path="res://assets/library/textures/Concrete048/Concrete048.tres" id="flag"]
+[ext_resource type="Material" path="res://assets/library/textures/old_stone_wall/old_stone_wall.tres" id="stone"]
+[ext_resource type="Material" path="res://assets/library/textures/brick_wall_001/brick_wall_001.tres" id="brick"]
+[ext_resource type="Material" path="res://assets/library/textures/Rock013/Rock013.tres" id="rock"]
+[ext_resource type="Material" path="res://assets/library/textures/oak_wood_planks/oak_wood_planks.tres" id="slat"]
+[ext_resource type="Material" path="res://assets/library/textures/plywood/plywood.tres" id="crate"]
+[ext_resource type="Material" path="res://assets/library/textures/Wood090B/Wood090B.tres" id="sleeper"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/trim_paint.tres" id="paint"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/metal_dark.tres" id="metal"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/veg_fern.tscn" id="plant"]
+[ext_resource type="PackedScene" path="res://assets/library/models/potted_plant_01/potted_plant_01.gltf" id="plant1"]
+[ext_resource type="PackedScene" path="res://assets/library/models/potted_plant_02/potted_plant_02.gltf" id="plant2"]
+[ext_resource type="PackedScene" path="res://assets/library/models/Barrel_02/Barrel_02.gltf" id="barrel"]
+[ext_resource type="PackedScene" path="res://assets/library/models/plastic_crate_02/plastic_crate_02.gltf" id="pcrate"]
+[ext_resource type="PackedScene" path="res://assets/library/models/metal_trash_can/metal_trash_can.gltf" id="bin"]
+
+[sub_resource type="StandardMaterial3D" id="soil"]
+albedo_color = Color(0.2, 0.14, 0.09, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="lanternGlass"]
+albedo_color = Color(1, 0.9, 0.75, 1)
+emission_enabled = true
+emission = Color(1, 0.72, 0.4, 1)
+emission_energy_multiplier = 2.5
+roughness = 0.6
+
+[sub_resource type="BoxShape3D" id="colBench"]
+size = Vector3(1.5, 0.85, 0.55)
+
+[sub_resource type="BoxShape3D" id="colPost"]
+size = Vector3(0.26, 3.4, 0.26)
+
+[sub_resource type="BoxShape3D" id="colCrates"]
+size = Vector3(1.0, 0.6, 0.68)
+
+[sub_resource type="BoxShape3D" id="colBin"]
+size = Vector3(0.6, 0.95, 0.56)
+
+[sub_resource type="BoxShape3D" id="colPlant"]
+size = Vector3(0.6, 1.3, 0.6)
+
+[node name="OutYard" type="Node3D"]
+metadata/module_kind = "outdoor"
+metadata/style = "source"
+metadata/indoor = false
+metadata/bounds_min = Vector3(-4.04, -0.5, -4.0)
+metadata/bounds_max = Vector3(4.0, 3.55, 4.0)
+metadata/lights = 1
+metadata/summary = "Cottage front garden 8 x 8 m: gravel yard with a flagstone T-path, lawn and bench behind a rubble-stone wall (W), white picket fence with gates (S, E), flower beds (N), water butt and crates, one lantern post; open sockets N, E, S (2 m, y 0)"
+
+[node name="Gravel" type="CSGBox3D" parent="."]
+position = Vector3(0, -0.2, 0)
+use_collision = true
+size = Vector3(8, 0.4, 8)
+material = ExtResource("gravel")
+metadata/footstep = "gravel"
+
+[node name="Lawn" type="CSGBox3D" parent="."]
+position = Vector3(-2.4, -0.044, 0.4)
+use_collision = true
+size = Vector3(2.4, 0.112, 7.2)
+material = ExtResource("grass")
+metadata/footstep = "grass"
+
+[node name="Path" type="CSGCombiner3D" parent="."]
+use_collision = true
+material_override = ExtResource("flag")
+metadata/footstep = "concrete"
+
+[node name="F0" type="CSGBox3D" parent="Path"]
+position = Vector3(-0.5, -0.02, -3.69)
+size = Vector3(0.965, 0.07, 0.585)
+
+[node name="F1" type="CSGBox3D" parent="Path"]
+position = Vector3(0.5, -0.02, -3.69)
+size = Vector3(0.965, 0.07, 0.585)
+
+[node name="F2" type="CSGBox3D" parent="Path"]
+position = Vector3(-0.7, -0.02, -3.105)
+size = Vector3(0.565, 0.07, 0.515)
+
+[node name="F3" type="CSGBox3D" parent="Path"]
+position = Vector3(0, -0.02, -3.105)
+size = Vector3(0.765, 0.07, 0.515)
+
+[node name="F4" type="CSGBox3D" parent="Path"]
+position = Vector3(0.7, -0.02, -3.105)
+size = Vector3(0.565, 0.07, 0.515)
+
+[node name="F5" type="CSGBox3D" parent="Path"]
+position = Vector3(-0.5, -0.02, -2.5)
+size = Vector3(0.965, 0.07, 0.625)
+
+[node name="F6" type="CSGBox3D" parent="Path"]
+position = Vector3(0.5, -0.02, -2.5)
+size = Vector3(0.965, 0.07, 0.625)
+
+[node name="F7" type="CSGBox3D" parent="Path"]
+position = Vector3(-0.7, -0.02, -1.88)
+size = Vector3(0.565, 0.07, 0.545)
+
+[node name="F8" type="CSGBox3D" parent="Path"]
+position = Vector3(0, -0.02, -1.88)
+size = Vector3(0.765, 0.07, 0.545)
+
+[node name="F9" type="CSGBox3D" parent="Path"]
+position = Vector3(0.7, -0.02, -1.88)
+size = Vector3(0.565, 0.07, 0.545)
+
+[node name="F10" type="CSGBox3D" parent="Path"]
+position = Vector3(-0.5, -0.02, -1.28)
+size = Vector3(0.965, 0.07, 0.585)
+
+[node name="F11" type="CSGBox3D" parent="Path"]
+position = Vector3(0.5, -0.02, -1.28)
+size = Vector3(0.965, 0.07, 0.585)
+
+[node name="F12" type="CSGBox3D" parent="Path"]
+position = Vector3(-0.7, -0.02, -0.695)
+size = Vector3(0.565, 0.07, 0.515)
+
+[node name="F13" type="CSGBox3D" parent="Path"]
+position = Vector3(0, -0.02, -0.695)
+size = Vector3(0.765, 0.07, 0.515)
+
+[node name="F14" type="CSGBox3D" parent="Path"]
+position = Vector3(0.7, -0.02, -0.695)
+size = Vector3(0.565, 0.07, 0.515)
+
+[node name="F15" type="CSGBox3D" parent="Path"]
+position = Vector3(-0.5, -0.02, -0.09)
+size = Vector3(0.965, 0.07, 0.625)
+
+[node name="F16" type="CSGBox3D" parent="Path"]
+position = Vector3(0.5, -0.02, -0.09)
+size = Vector3(0.965, 0.07, 0.625)
+
+[node name="F17" type="CSGBox3D" parent="Path"]
+position = Vector3(-0.7, -0.02, 0.53)
+size = Vector3(0.565, 0.07, 0.545)
+
+[node name="F18" type="CSGBox3D" parent="Path"]
+position = Vector3(0, -0.02, 0.53)
+size = Vector3(0.765, 0.07, 0.545)
+
+[node name="F19" type="CSGBox3D" parent="Path"]
+position = Vector3(0.7, -0.02, 0.53)
+size = Vector3(0.565, 0.07, 0.545)
+
+[node name="F20" type="CSGBox3D" parent="Path"]
+position = Vector3(-0.5, -0.02, 1.13)
+size = Vector3(0.965, 0.07, 0.585)
+
+[node name="F21" type="CSGBox3D" parent="Path"]
+position = Vector3(0.5, -0.02, 1.13)
+size = Vector3(0.965, 0.07, 0.585)
+
+[node name="F22" type="CSGBox3D" parent="Path"]
+position = Vector3(-0.7, -0.02, 1.715)
+size = Vector3(0.565, 0.07, 0.515)
+
+[node name="F23" type="CSGBox3D" parent="Path"]
+position = Vector3(0, -0.02, 1.715)
+size = Vector3(0.765, 0.07, 0.515)
+
+[node name="F24" type="CSGBox3D" parent="Path"]
+position = Vector3(0.7, -0.02, 1.715)
+size = Vector3(0.565, 0.07, 0.515)
+
+[node name="F25" type="CSGBox3D" parent="Path"]
+position = Vector3(-0.5, -0.02, 2.32)
+size = Vector3(0.965, 0.07, 0.625)
+
+[node name="F26" type="CSGBox3D" parent="Path"]
+position = Vector3(0.5, -0.02, 2.32)
+size = Vector3(0.965, 0.07, 0.625)
+
+[node name="F27" type="CSGBox3D" parent="Path"]
+position = Vector3(-0.7, -0.02, 2.94)
+size = Vector3(0.565, 0.07, 0.545)
+
+[node name="F28" type="CSGBox3D" parent="Path"]
+position = Vector3(0, -0.02, 2.94)
+size = Vector3(0.765, 0.07, 0.545)
+
+[node name="F29" type="CSGBox3D" parent="Path"]
+position = Vector3(0.7, -0.02, 2.94)
+size = Vector3(0.565, 0.07, 0.545)
+
+[node name="F30" type="CSGBox3D" parent="Path"]
+position = Vector3(-0.5, -0.02, 3.54)
+size = Vector3(0.965, 0.07, 0.585)
+
+[node name="F31" type="CSGBox3D" parent="Path"]
+position = Vector3(0.5, -0.02, 3.54)
+size = Vector3(0.965, 0.07, 0.585)
+
+[node name="F32" type="CSGBox3D" parent="Path"]
+position = Vector3(-0.7, -0.02, 3.925)
+size = Vector3(0.565, 0.07, 0.115)
+
+[node name="F33" type="CSGBox3D" parent="Path"]
+position = Vector3(0, -0.02, 3.925)
+size = Vector3(0.765, 0.07, 0.115)
+
+[node name="F34" type="CSGBox3D" parent="Path"]
+position = Vector3(0.7, -0.02, 3.925)
+size = Vector3(0.565, 0.07, 0.115)
+
+
+[node name="PathE" type="CSGCombiner3D" parent="."]
+use_collision = true
+material_override = ExtResource("flag")
+metadata/footstep = "concrete"
+
+[node name="F0" type="CSGBox3D" parent="PathE"]
+position = Vector3(1.33, -0.02, -0.5)
+size = Vector3(0.585, 0.07, 0.965)
+
+[node name="F1" type="CSGBox3D" parent="PathE"]
+position = Vector3(1.33, -0.02, 0.5)
+size = Vector3(0.585, 0.07, 0.965)
+
+[node name="F2" type="CSGBox3D" parent="PathE"]
+position = Vector3(1.915, -0.02, -0.7)
+size = Vector3(0.515, 0.07, 0.565)
+
+[node name="F3" type="CSGBox3D" parent="PathE"]
+position = Vector3(1.915, -0.02, 0)
+size = Vector3(0.515, 0.07, 0.765)
+
+[node name="F4" type="CSGBox3D" parent="PathE"]
+position = Vector3(1.915, -0.02, 0.7)
+size = Vector3(0.515, 0.07, 0.565)
+
+[node name="F5" type="CSGBox3D" parent="PathE"]
+position = Vector3(2.52, -0.02, -0.5)
+size = Vector3(0.625, 0.07, 0.965)
+
+[node name="F6" type="CSGBox3D" parent="PathE"]
+position = Vector3(2.52, -0.02, 0.5)
+size = Vector3(0.625, 0.07, 0.965)
+
+[node name="F7" type="CSGBox3D" parent="PathE"]
+position = Vector3(3.14, -0.02, -0.7)
+size = Vector3(0.545, 0.07, 0.565)
+
+[node name="F8" type="CSGBox3D" parent="PathE"]
+position = Vector3(3.14, -0.02, 0)
+size = Vector3(0.545, 0.07, 0.765)
+
+[node name="F9" type="CSGBox3D" parent="PathE"]
+position = Vector3(3.14, -0.02, 0.7)
+size = Vector3(0.545, 0.07, 0.565)
+
+[node name="F10" type="CSGBox3D" parent="PathE"]
+position = Vector3(3.715, -0.02, -0.5)
+size = Vector3(0.535, 0.07, 0.965)
+
+[node name="F11" type="CSGBox3D" parent="PathE"]
+position = Vector3(3.715, -0.02, 0.5)
+size = Vector3(0.535, 0.07, 0.965)
+
+
+[node name="Kerb" type="CSGBox3D" parent="."]
+position = Vector3(-1.09, -0.02, 0.4)
+use_collision = true
+size = Vector3(0.11, 0.14, 7.2)
+material = ExtResource("brick")
+
+[node name="StoneWall" type="CSGBox3D" parent="."]
+position = Vector3(-3.8, 0.125, 0)
+use_collision = true
+size = Vector3(0.4, 1.25, 8)
+material = ExtResource("stone")
+
+[node name="WallCoping" type="CSGBox3D" parent="."]
+position = Vector3(-3.8, 0.78, 0)
+size = Vector3(0.48, 0.06, 8.04)
+material = ExtResource("flag")
+
+[node name="BedW" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Soil" type="CSGBox3D" parent="BedW"]
+position = Vector3(-2.38, 0.03, -3.58)
+size = Vector3(2.3, 0.18, 0.66)
+material = SubResource("soil")
+
+[node name="Front" type="CSGBox3D" parent="BedW"]
+position = Vector3(-2.38, 0.06, -3.2)
+size = Vector3(2.46, 0.2, 0.1)
+material = ExtResource("sleeper")
+
+[node name="End" type="CSGBox3D" parent="BedW"]
+position = Vector3(-1.2, 0.06, -3.58)
+size = Vector3(0.1, 0.2, 0.76)
+material = ExtResource("sleeper")
+
+[node name="BedE" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Soil" type="CSGBox3D" parent="BedE"]
+position = Vector3(2.48, 0.03, -3.58)
+size = Vector3(2.5, 0.18, 0.66)
+material = SubResource("soil")
+
+[node name="Front" type="CSGBox3D" parent="BedE"]
+position = Vector3(2.48, 0.06, -3.2)
+size = Vector3(2.66, 0.2, 0.1)
+material = ExtResource("sleeper")
+
+[node name="End" type="CSGBox3D" parent="BedE"]
+position = Vector3(1.2, 0.06, -3.58)
+size = Vector3(0.1, 0.2, 0.76)
+material = ExtResource("sleeper")
+
+[node name="BedPlantW1" parent="." instance=ExtResource("plant")]
+position = Vector3(-3.1, 0.12, -3.45)
+rotation_degrees = Vector3(0, 20, 0)
+
+[node name="BedPlantW2" parent="." instance=ExtResource("plant")]
+position = Vector3(-1.75, 0.12, -3.45)
+rotation_degrees = Vector3(0, 140, 0)
+scale = Vector3(0.85, 1.1, 0.85)
+
+[node name="BedPlantE1" parent="." instance=ExtResource("plant")]
+position = Vector3(1.75, 0.12, -3.45)
+rotation_degrees = Vector3(0, -60, 0)
+scale = Vector3(0.85, 1.2, 0.85)
+
+[node name="BedPlantE2" parent="." instance=ExtResource("plant")]
+position = Vector3(3.2, 0.12, -3.45)
+rotation_degrees = Vector3(0, 75, 0)
+
+[node name="FenceS1" type="CSGCombiner3D" parent="."]
+position = Vector3(-3.6, 0, 3.93)
+use_collision = true
+material_override = ExtResource("paint")
+
+[node name="Pickets" type="CSGPolygon3D" parent="FenceS1"]
+polygon = PackedVector2Array(0, 0.05, 2.48, 0.05, 2.48, 0.93, 2.442, 0.99, 2.405, 0.93, 2.405, 0.14, 2.346, 0.14, 2.346, 0.93, 2.309, 0.99, 2.271, 0.93, 2.271, 0.14, 2.213, 0.14, 2.213, 0.93, 2.175, 0.99, 2.138, 0.93, 2.138, 0.14, 2.079, 0.14, 2.079, 0.93, 2.042, 0.99, 2.004, 0.93, 2.004, 0.14, 1.946, 0.14, 1.946, 0.93, 1.908, 0.99, 1.871, 0.93, 1.871, 0.14, 1.812, 0.14, 1.812, 0.93, 1.774, 0.99, 1.737, 0.93, 1.737, 0.14, 1.678, 0.14, 1.678, 0.93, 1.641, 0.99, 1.603, 0.93, 1.603, 0.14, 1.545, 0.14, 1.545, 0.93, 1.507, 0.99, 1.47, 0.93, 1.47, 0.14, 1.411, 0.14, 1.411, 0.93, 1.374, 0.99, 1.336, 0.93, 1.336, 0.14, 1.277, 0.14, 1.277, 0.93, 1.24, 0.99, 1.202, 0.93, 1.202, 0.14, 1.144, 0.14, 1.144, 0.93, 1.106, 0.99, 1.069, 0.93, 1.069, 0.14, 1.01, 0.14, 1.01, 0.93, 0.973, 0.99, 0.935, 0.93, 0.935, 0.14, 0.877, 0.14, 0.877, 0.93, 0.839, 0.99, 0.802, 0.93, 0.802, 0.14, 0.743, 0.14, 0.743, 0.93, 0.706, 0.99, 0.668, 0.93, 0.668, 0.14, 0.609, 0.14, 0.609, 0.93, 0.572, 0.99, 0.534, 0.93, 0.534, 0.14, 0.476, 0.14, 0.476, 0.93, 0.438, 0.99, 0.401, 0.93, 0.401, 0.14, 0.342, 0.14, 0.342, 0.93, 0.305, 0.99, 0.267, 0.93, 0.267, 0.14, 0.209, 0.14, 0.209, 0.93, 0.171, 0.99, 0.134, 0.93, 0.134, 0.14, 0.075, 0.14, 0.075, 0.93, 0.037, 0.99, 0, 0.93)
+depth = 0.022
+
+[node name="RailLow" type="CSGBox3D" parent="FenceS1"]
+position = Vector3(1.24, 0.3, -0.037)
+size = Vector3(2.48, 0.07, 0.03)
+
+[node name="RailHigh" type="CSGBox3D" parent="FenceS1"]
+position = Vector3(1.24, 0.74, -0.037)
+size = Vector3(2.48, 0.07, 0.03)
+
+[node name="PostA" type="CSGBox3D" parent="FenceS1"]
+position = Vector3(0.05, 0.49, -0.06)
+size = Vector3(0.1, 1.1, 0.1)
+
+[node name="PostB" type="CSGBox3D" parent="FenceS1"]
+position = Vector3(2.43, 0.52, -0.06)
+size = Vector3(0.1, 1.16, 0.1)
+
+[node name="FenceS2" type="CSGCombiner3D" parent="."]
+position = Vector3(1.12, 0, 3.93)
+use_collision = true
+material_override = ExtResource("paint")
+
+[node name="Pickets" type="CSGPolygon3D" parent="FenceS2"]
+polygon = PackedVector2Array(0, 0.05, 2.8, 0.05, 2.8, 0.93, 2.762, 0.99, 2.725, 0.93, 2.725, 0.14, 2.67, 0.14, 2.67, 0.93, 2.633, 0.99, 2.595, 0.93, 2.595, 0.14, 2.54, 0.14, 2.54, 0.93, 2.503, 0.99, 2.465, 0.93, 2.465, 0.14, 2.411, 0.14, 2.411, 0.93, 2.373, 0.99, 2.336, 0.93, 2.336, 0.14, 2.281, 0.14, 2.281, 0.93, 2.243, 0.99, 2.206, 0.93, 2.206, 0.14, 2.151, 0.14, 2.151, 0.93, 2.114, 0.99, 2.076, 0.93, 2.076, 0.14, 2.021, 0.14, 2.021, 0.93, 1.984, 0.99, 1.946, 0.93, 1.946, 0.14, 1.892, 0.14, 1.892, 0.93, 1.854, 0.99, 1.817, 0.93, 1.817, 0.14, 1.762, 0.14, 1.762, 0.93, 1.724, 0.99, 1.687, 0.93, 1.687, 0.14, 1.632, 0.14, 1.632, 0.93, 1.595, 0.99, 1.557, 0.93, 1.557, 0.14, 1.502, 0.14, 1.502, 0.93, 1.465, 0.99, 1.427, 0.93, 1.427, 0.14, 1.373, 0.14, 1.373, 0.93, 1.335, 0.99, 1.298, 0.93, 1.298, 0.14, 1.243, 0.14, 1.243, 0.93, 1.205, 0.99, 1.168, 0.93, 1.168, 0.14, 1.113, 0.14, 1.113, 0.93, 1.076, 0.99, 1.038, 0.93, 1.038, 0.14, 0.983, 0.14, 0.983, 0.93, 0.946, 0.99, 0.908, 0.93, 0.908, 0.14, 0.854, 0.14, 0.854, 0.93, 0.816, 0.99, 0.779, 0.93, 0.779, 0.14, 0.724, 0.14, 0.724, 0.93, 0.686, 0.99, 0.649, 0.93, 0.649, 0.14, 0.594, 0.14, 0.594, 0.93, 0.557, 0.99, 0.519, 0.93, 0.519, 0.14, 0.464, 0.14, 0.464, 0.93, 0.427, 0.99, 0.389, 0.93, 0.389, 0.14, 0.335, 0.14, 0.335, 0.93, 0.297, 0.99, 0.26, 0.93, 0.26, 0.14, 0.205, 0.14, 0.205, 0.93, 0.167, 0.99, 0.13, 0.93, 0.13, 0.14, 0.075, 0.14, 0.075, 0.93, 0.037, 0.99, 0, 0.93)
+depth = 0.022
+
+[node name="RailLow" type="CSGBox3D" parent="FenceS2"]
+position = Vector3(1.4, 0.3, -0.037)
+size = Vector3(2.8, 0.07, 0.03)
+
+[node name="RailHigh" type="CSGBox3D" parent="FenceS2"]
+position = Vector3(1.4, 0.74, -0.037)
+size = Vector3(2.8, 0.07, 0.03)
+
+[node name="PostA" type="CSGBox3D" parent="FenceS2"]
+position = Vector3(0.05, 0.52, -0.06)
+size = Vector3(0.1, 1.16, 0.1)
+
+[node name="PostB" type="CSGBox3D" parent="FenceS2"]
+position = Vector3(1.4, 0.49, -0.06)
+size = Vector3(0.1, 1.1, 0.1)
+
+[node name="PostC" type="CSGBox3D" parent="FenceS2"]
+position = Vector3(2.75, 0.49, -0.06)
+size = Vector3(0.1, 1.1, 0.1)
+
+[node name="FenceE1" type="CSGCombiner3D" parent="."]
+position = Vector3(3.93, 0, 3.82)
+rotation_degrees = Vector3(0, 90, 0)
+use_collision = true
+material_override = ExtResource("paint")
+
+[node name="Pickets" type="CSGPolygon3D" parent="FenceE1"]
+polygon = PackedVector2Array(0, 0.05, 2.7, 0.05, 2.7, 0.93, 2.663, 0.99, 2.625, 0.93, 2.625, 0.14, 2.569, 0.14, 2.569, 0.93, 2.531, 0.99, 2.494, 0.93, 2.494, 0.14, 2.438, 0.14, 2.438, 0.93, 2.4, 0.99, 2.363, 0.93, 2.363, 0.14, 2.306, 0.14, 2.306, 0.93, 2.269, 0.99, 2.231, 0.93, 2.231, 0.14, 2.175, 0.14, 2.175, 0.93, 2.138, 0.99, 2.1, 0.93, 2.1, 0.14, 2.044, 0.14, 2.044, 0.93, 2.006, 0.99, 1.969, 0.93, 1.969, 0.14, 1.913, 0.14, 1.913, 0.93, 1.875, 0.99, 1.838, 0.93, 1.838, 0.14, 1.781, 0.14, 1.781, 0.93, 1.744, 0.99, 1.706, 0.93, 1.706, 0.14, 1.65, 0.14, 1.65, 0.93, 1.613, 0.99, 1.575, 0.93, 1.575, 0.14, 1.519, 0.14, 1.519, 0.93, 1.481, 0.99, 1.444, 0.93, 1.444, 0.14, 1.387, 0.14, 1.387, 0.93, 1.35, 0.99, 1.312, 0.93, 1.312, 0.14, 1.256, 0.14, 1.256, 0.93, 1.219, 0.99, 1.181, 0.93, 1.181, 0.14, 1.125, 0.14, 1.125, 0.93, 1.088, 0.99, 1.05, 0.93, 1.05, 0.14, 0.994, 0.14, 0.994, 0.93, 0.956, 0.99, 0.919, 0.93, 0.919, 0.14, 0.863, 0.14, 0.863, 0.93, 0.825, 0.99, 0.788, 0.93, 0.788, 0.14, 0.731, 0.14, 0.731, 0.93, 0.694, 0.99, 0.656, 0.93, 0.656, 0.14, 0.6, 0.14, 0.6, 0.93, 0.562, 0.99, 0.525, 0.93, 0.525, 0.14, 0.469, 0.14, 0.469, 0.93, 0.431, 0.99, 0.394, 0.93, 0.394, 0.14, 0.338, 0.14, 0.338, 0.93, 0.3, 0.99, 0.263, 0.93, 0.263, 0.14, 0.206, 0.14, 0.206, 0.93, 0.169, 0.99, 0.131, 0.93, 0.131, 0.14, 0.075, 0.14, 0.075, 0.93, 0.037, 0.99, 0, 0.93)
+depth = 0.022
+
+[node name="RailLow" type="CSGBox3D" parent="FenceE1"]
+position = Vector3(1.35, 0.3, -0.037)
+size = Vector3(2.7, 0.07, 0.03)
+
+[node name="RailHigh" type="CSGBox3D" parent="FenceE1"]
+position = Vector3(1.35, 0.74, -0.037)
+size = Vector3(2.7, 0.07, 0.03)
+
+[node name="PostB" type="CSGBox3D" parent="FenceE1"]
+position = Vector3(2.65, 0.52, -0.06)
+size = Vector3(0.1, 1.16, 0.1)
+
+[node name="FenceE2" type="CSGCombiner3D" parent="."]
+position = Vector3(3.93, 0, -1.12)
+rotation_degrees = Vector3(0, 90, 0)
+use_collision = true
+material_override = ExtResource("paint")
+
+[node name="Pickets" type="CSGPolygon3D" parent="FenceE2"]
+polygon = PackedVector2Array(0, 0.05, 2.8, 0.05, 2.8, 0.93, 2.762, 0.99, 2.725, 0.93, 2.725, 0.14, 2.67, 0.14, 2.67, 0.93, 2.633, 0.99, 2.595, 0.93, 2.595, 0.14, 2.54, 0.14, 2.54, 0.93, 2.503, 0.99, 2.465, 0.93, 2.465, 0.14, 2.411, 0.14, 2.411, 0.93, 2.373, 0.99, 2.336, 0.93, 2.336, 0.14, 2.281, 0.14, 2.281, 0.93, 2.243, 0.99, 2.206, 0.93, 2.206, 0.14, 2.151, 0.14, 2.151, 0.93, 2.114, 0.99, 2.076, 0.93, 2.076, 0.14, 2.021, 0.14, 2.021, 0.93, 1.984, 0.99, 1.946, 0.93, 1.946, 0.14, 1.892, 0.14, 1.892, 0.93, 1.854, 0.99, 1.817, 0.93, 1.817, 0.14, 1.762, 0.14, 1.762, 0.93, 1.724, 0.99, 1.687, 0.93, 1.687, 0.14, 1.632, 0.14, 1.632, 0.93, 1.595, 0.99, 1.557, 0.93, 1.557, 0.14, 1.502, 0.14, 1.502, 0.93, 1.465, 0.99, 1.427, 0.93, 1.427, 0.14, 1.373, 0.14, 1.373, 0.93, 1.335, 0.99, 1.298, 0.93, 1.298, 0.14, 1.243, 0.14, 1.243, 0.93, 1.205, 0.99, 1.168, 0.93, 1.168, 0.14, 1.113, 0.14, 1.113, 0.93, 1.076, 0.99, 1.038, 0.93, 1.038, 0.14, 0.983, 0.14, 0.983, 0.93, 0.946, 0.99, 0.908, 0.93, 0.908, 0.14, 0.854, 0.14, 0.854, 0.93, 0.816, 0.99, 0.779, 0.93, 0.779, 0.14, 0.724, 0.14, 0.724, 0.93, 0.686, 0.99, 0.649, 0.93, 0.649, 0.14, 0.594, 0.14, 0.594, 0.93, 0.557, 0.99, 0.519, 0.93, 0.519, 0.14, 0.464, 0.14, 0.464, 0.93, 0.427, 0.99, 0.389, 0.93, 0.389, 0.14, 0.335, 0.14, 0.335, 0.93, 0.297, 0.99, 0.26, 0.93, 0.26, 0.14, 0.205, 0.14, 0.205, 0.93, 0.167, 0.99, 0.13, 0.93, 0.13, 0.14, 0.075, 0.14, 0.075, 0.93, 0.037, 0.99, 0, 0.93)
+depth = 0.022
+
+[node name="RailLow" type="CSGBox3D" parent="FenceE2"]
+position = Vector3(1.4, 0.3, -0.037)
+size = Vector3(2.8, 0.07, 0.03)
+
+[node name="RailHigh" type="CSGBox3D" parent="FenceE2"]
+position = Vector3(1.4, 0.74, -0.037)
+size = Vector3(2.8, 0.07, 0.03)
+
+[node name="PostA" type="CSGBox3D" parent="FenceE2"]
+position = Vector3(0.05, 0.52, -0.06)
+size = Vector3(0.1, 1.16, 0.1)
+
+[node name="PostC" type="CSGBox3D" parent="FenceE2"]
+position = Vector3(2.75, 0.49, -0.06)
+size = Vector3(0.1, 1.1, 0.1)
+
+[node name="Bench" type="Node3D" parent="."]
+position = Vector3(-2.35, 0.012, -0.3)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Slats" type="CSGCombiner3D" parent="Bench"]
+material_override = ExtResource("slat")
+
+[node name="Seat1" type="CSGBox3D" parent="Bench/Slats"]
+position = Vector3(0, 0.4325, 0.13)
+size = Vector3(1.5, 0.035, 0.11)
+
+[node name="Seat2" type="CSGBox3D" parent="Bench/Slats"]
+position = Vector3(0, 0.4325, 0)
+size = Vector3(1.5, 0.035, 0.11)
+
+[node name="Seat3" type="CSGBox3D" parent="Bench/Slats"]
+position = Vector3(0, 0.4325, -0.13)
+size = Vector3(1.5, 0.035, 0.11)
+
+[node name="Back1" type="CSGBox3D" parent="Bench/Slats"]
+position = Vector3(0, 0.6, -0.245)
+rotation_degrees = Vector3(-10, 0, 0)
+size = Vector3(1.5, 0.1, 0.03)
+
+[node name="Back2" type="CSGBox3D" parent="Bench/Slats"]
+position = Vector3(0, 0.76, -0.272)
+rotation_degrees = Vector3(-10, 0, 0)
+size = Vector3(1.5, 0.1, 0.03)
+
+[node name="Frame" type="CSGCombiner3D" parent="Bench"]
+material_override = ExtResource("metal")
+
+[node name="LegFL" type="CSGBox3D" parent="Bench/Frame"]
+position = Vector3(-0.64, 0.2075, 0.16)
+size = Vector3(0.05, 0.415, 0.05)
+
+[node name="LegFR" type="CSGBox3D" parent="Bench/Frame"]
+position = Vector3(0.64, 0.2075, 0.16)
+size = Vector3(0.05, 0.415, 0.05)
+
+[node name="LegBL" type="CSGBox3D" parent="Bench/Frame"]
+position = Vector3(-0.64, 0.42, -0.225)
+rotation_degrees = Vector3(-8, 0, 0)
+size = Vector3(0.05, 0.84, 0.05)
+
+[node name="LegBR" type="CSGBox3D" parent="Bench/Frame"]
+position = Vector3(0.64, 0.42, -0.225)
+rotation_degrees = Vector3(-8, 0, 0)
+size = Vector3(0.05, 0.84, 0.05)
+
+[node name="BearerL" type="CSGBox3D" parent="Bench/Frame"]
+position = Vector3(-0.64, 0.395, -0.03)
+size = Vector3(0.05, 0.04, 0.44)
+
+[node name="BearerR" type="CSGBox3D" parent="Bench/Frame"]
+position = Vector3(0.64, 0.395, -0.03)
+size = Vector3(0.05, 0.04, 0.44)
+
+[node name="ArmL" type="CSGBox3D" parent="Bench/Frame"]
+position = Vector3(-0.7, 0.64, -0.02)
+size = Vector3(0.06, 0.035, 0.46)
+
+[node name="ArmR" type="CSGBox3D" parent="Bench/Frame"]
+position = Vector3(0.7, 0.64, -0.02)
+size = Vector3(0.06, 0.035, 0.46)
+
+[node name="ArmPostL" type="CSGBox3D" parent="Bench/Frame"]
+position = Vector3(-0.7, 0.54, 0.16)
+size = Vector3(0.04, 0.2, 0.04)
+
+[node name="ArmPostR" type="CSGBox3D" parent="Bench/Frame"]
+position = Vector3(0.7, 0.54, 0.16)
+size = Vector3(0.04, 0.2, 0.04)
+
+[node name="Col" type="StaticBody3D" parent="Bench"]
+position = Vector3(0, 0.425, -0.03)
+
+[node name="Shape" type="CollisionShape3D" parent="Bench/Col"]
+shape = SubResource("colBench")
+
+[node name="LampPost" type="Node3D" parent="."]
+position = Vector3(1.45, 0, 1.45)
+
+[node name="Iron" type="CSGCombiner3D" parent="LampPost"]
+material_override = ExtResource("metal")
+
+[node name="Base" type="CSGCylinder3D" parent="LampPost/Iron"]
+position = Vector3(0, 0.2, 0)
+radius = 0.12
+height = 0.5
+sides = 12
+
+[node name="Collar" type="CSGCylinder3D" parent="LampPost/Iron"]
+position = Vector3(0, 0.5, 0)
+radius = 0.075
+height = 0.12
+sides = 12
+
+[node name="Pole" type="CSGCylinder3D" parent="LampPost/Iron"]
+position = Vector3(0, 1.72, 0)
+radius = 0.045
+height = 2.4
+sides = 10
+
+[node name="Cup" type="CSGCylinder3D" parent="LampPost/Iron"]
+position = Vector3(0, 2.96, 0)
+radius = 0.07
+height = 0.08
+sides = 10
+
+[node name="Floor" type="CSGBox3D" parent="LampPost/Iron"]
+position = Vector3(0, 3.01, 0)
+size = Vector3(0.24, 0.03, 0.24)
+
+[node name="Bar1" type="CSGBox3D" parent="LampPost/Iron"]
+position = Vector3(0.105, 3.17, 0.105)
+size = Vector3(0.02, 0.3, 0.02)
+
+[node name="Bar2" type="CSGBox3D" parent="LampPost/Iron"]
+position = Vector3(-0.105, 3.17, 0.105)
+size = Vector3(0.02, 0.3, 0.02)
+
+[node name="Bar3" type="CSGBox3D" parent="LampPost/Iron"]
+position = Vector3(0.105, 3.17, -0.105)
+size = Vector3(0.02, 0.3, 0.02)
+
+[node name="Bar4" type="CSGBox3D" parent="LampPost/Iron"]
+position = Vector3(-0.105, 3.17, -0.105)
+size = Vector3(0.02, 0.3, 0.02)
+
+[node name="Roof" type="CSGCylinder3D" parent="LampPost/Iron"]
+position = Vector3(0, 3.4, 0)
+rotation_degrees = Vector3(0, 45, 0)
+radius = 0.22
+height = 0.16
+sides = 4
+cone = true
+
+[node name="Finial" type="CSGSphere3D" parent="LampPost/Iron"]
+position = Vector3(0, 3.5, 0)
+radius = 0.03
+radial_segments = 8
+rings = 4
+
+[node name="Glass" type="CSGBox3D" parent="LampPost"]
+position = Vector3(0, 3.17, 0)
+size = Vector3(0.19, 0.29, 0.19)
+material = SubResource("lanternGlass")
+
+[node name="Light" type="Node3D" parent="LampPost"]
+position = Vector3(0, 3.15, 0)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(1, 0.74, 0.45, 1)
+energy = 2.2
+light_range = 10.0
+shadows = false
+cord = 0.02
+
+[node name="Col" type="StaticBody3D" parent="LampPost"]
+position = Vector3(0, 1.7, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LampPost/Col"]
+shape = SubResource("colPost")
+
+[node name="PottedPlant" parent="." instance=ExtResource("plant1")]
+position = Vector3(-3.15, 0.012, -1.4)
+rotation_degrees = Vector3(0, 40, 0)
+
+[node name="PottedPlantCol" type="StaticBody3D" parent="."]
+position = Vector3(-3.15, 0.65, -1.4)
+
+[node name="Shape" type="CollisionShape3D" parent="PottedPlantCol"]
+shape = SubResource("colPlant")
+
+[node name="Planter" parent="." instance=ExtResource("plant2")]
+position = Vector3(1.6, 0.1, 3.35)
+rotation_degrees = Vector3(0, 15, 0)
+
+[node name="Rocks" type="CSGCombiner3D" parent="."]
+use_collision = true
+material_override = ExtResource("rock")
+
+[node name="RockA" type="CSGSphere3D" parent="Rocks"]
+position = Vector3(3.15, 0.08, 3.05)
+rotation_degrees = Vector3(10, 25, -6)
+scale = Vector3(0.75, 0.42, 0.6)
+radius = 0.5
+radial_segments = 7
+rings = 4
+
+[node name="RockB" type="CSGSphere3D" parent="Rocks"]
+position = Vector3(2.45, 0.02, 3.45)
+rotation_degrees = Vector3(-8, 70, 5)
+scale = Vector3(0.45, 0.3, 0.38)
+radius = 0.5
+radial_segments = 6
+rings = 4
+
+[node name="RockC" type="CSGSphere3D" parent="Rocks"]
+position = Vector3(-3.15, 0.05, 2.9)
+rotation_degrees = Vector3(5, -30, 8)
+scale = Vector3(0.6, 0.38, 0.5)
+radius = 0.5
+radial_segments = 7
+rings = 4
+
+[node name="RockD" type="CSGSphere3D" parent="Rocks"]
+position = Vector3(-2.65, 0.02, 3.4)
+rotation_degrees = Vector3(-6, 15, -4)
+scale = Vector3(0.35, 0.25, 0.32)
+radius = 0.5
+radial_segments = 6
+rings = 4
+
+[node name="SocketN" type="Marker3D" parent="."]
+position = Vector3(0, 0, -4)
+metadata/socket_kind = "open"
+metadata/socket_width = 2.0
+metadata/socket_height = 0.0
+metadata/wall_depth = 0.0
+
+[node name="SocketE" type="Marker3D" parent="."]
+position = Vector3(4, 0, 0)
+rotation_degrees = Vector3(0, -90, 0)
+metadata/socket_kind = "open"
+metadata/socket_width = 2.0
+metadata/socket_height = 0.0
+metadata/wall_depth = 0.0
+
+[node name="SocketS" type="Marker3D" parent="."]
+position = Vector3(0, 0, 4)
+rotation_degrees = Vector3(0, 180, 0)
+metadata/socket_kind = "open"
+metadata/socket_width = 2.0
+metadata/socket_height = 0.0
+metadata/wall_depth = 0.0
+
+[node name="GroundYard" type="Marker3D" parent="."]
+position = Vector3(0, -0.04, 0)
+metadata/ground_size = Vector3(8.4, 0, 8.4)
+
+[node name="AnchorWaypoint" type="Marker3D" parent="."]
+position = Vector3(0, 0.015, 0.4)
+
+[node name="AnchorViewGate" type="Marker3D" parent="."]
+position = Vector3(1.4, 1.62, 3.4)
+metadata/aim_at = Vector3(-1.6, 0.7, -2.2)
+
+[node name="AnchorViewBench" type="Marker3D" parent="."]
+position = Vector3(2.9, 1.62, -1.9)
+metadata/aim_at = Vector3(-2.3, 0.5, 0.6)
+
+[node name="MovingBoxes" parent="." instance=ExtResource("mbox")]
+position = Vector3(2.7, 0, -2.6)
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="MovingBoxesCol" type="StaticBody3D" parent="."]
+position = Vector3(2.7, 0.3, -2.6)
+
+[node name="Shape" type="CollisionShape3D" parent="MovingBoxesCol"]
+shape = SubResource("colCrates")
+
+[node name="MovingBoxOpen" parent="." instance=ExtResource("mboxo")]
+position = Vector3(1.6, 0, -2.5)
+rotation_degrees = Vector3(0, -25, 0)

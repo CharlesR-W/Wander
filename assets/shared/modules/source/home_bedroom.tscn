@@ -1,0 +1,320 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://core/kit/indoors.gd" id="indoors"]
+[ext_resource type="Script" path="res://core/kit/ambient_zone.gd" id="zone"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_carpet_rose.tres" id="floor"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_wall_blue.tres" id="wall"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_ceiling.tres" id="ceil"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/trim_paint.tres" id="trim"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_rug_terracotta.tres" id="rug"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_curtain_blue.tres" id="curtain"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_frame_dark.tres" id="framemat"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_enamel_white.tres" id="enamel"]
+[ext_resource type="Material" path="res://assets/shared/materials/knob.tres" id="knob"]
+[ext_resource type="Material" path="res://assets/library/textures/walnut_veneer_02/walnut_veneer_02.tres" id="walnut"]
+[ext_resource type="Material" path="res://assets/shared/materials/glass_clear.tres" id="glass"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_room_quiet.ogg" id="tone"]
+[ext_resource type="Texture2D" path="res://assets/shared/modules/source/art/home_seascape.jpg" id="art_sea"]
+[ext_resource type="Texture2D" path="res://assets/shared/modules/source/art/home_photo.jpg" id="art_photo"]
+[ext_resource type="PackedScene" path="res://assets/library/models/arctic_single_bed/arctic_single_bed.gltf" id="bed"]
+[ext_resource type="PackedScene" path="res://assets/library/models/painted_wooden_nightstand/painted_wooden_nightstand.gltf" id="nightstand"]
+[ext_resource type="PackedScene" path="res://assets/library/models/painted_wooden_cabinet/painted_wooden_cabinet.gltf" id="dresser"]
+[ext_resource type="PackedScene" path="res://assets/library/models/painted_wooden_chair_01/painted_wooden_chair_01.gltf" id="chair"]
+[ext_resource type="PackedScene" path="res://assets/library/models/arctic_table_lamp/arctic_table_lamp.gltf" id="tablelamp"]
+[ext_resource type="PackedScene" path="res://assets/library/models/alarm_clock_01/alarm_clock_01.gltf" id="alarm"]
+[ext_resource type="PackedScene" path="res://assets/library/models/arctic_coat_hooks/arctic_coat_hooks.gltf" id="hooks"]
+[ext_resource type="PackedScene" path="res://assets/library/models/arctic_folded_textile/arctic_folded_textile.gltf" id="folded"]
+[ext_resource type="PackedScene" path="res://assets/library/models/cardboard_box_01/cardboard_box_01.gltf" id="box"]
+[ext_resource type="PackedScene" path="res://assets/library/models/potted_plant_04/potted_plant_04.gltf" id="plant_small"]
+[ext_resource type="PackedScene" path="res://assets/library/models/arctic_open_book/arctic_open_book.gltf" id="openbook"]
+[ext_resource type="Script" path="res://core/kit/daylight_window.gd" id="daylight"]
+
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_night_pane_garden.tres" id="pane_garden"]
+
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/wardrobe_panelled.tscn" id="wardp"]
+
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/coat_rail_c.tscn" id="crail"]
+
+[ext_resource type="PackedScene" path="res://assets/shared/props/furniture/curtains_home_bedroom.tscn" id="curt"]
+
+[sub_resource type="BoxShape3D" id="zoneShape"]
+size = Vector3(3.6, 2.6, 3.8)
+
+[sub_resource type="BoxShape3D" id="colBed"]
+size = Vector3(1.0, 0.9, 2.107)
+
+[sub_resource type="BoxShape3D" id="colNight"]
+size = Vector3(0.505, 0.616, 0.509)
+
+[sub_resource type="BoxShape3D" id="colDresser"]
+size = Vector3(1.135, 0.83, 0.586)
+
+[sub_resource type="BoxShape3D" id="colChair"]
+size = Vector3(0.43, 0.96, 0.54)
+
+[sub_resource type="StandardMaterial3D" id="m_sea"]
+albedo_texture = ExtResource("art_sea")
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="m_photo"]
+albedo_texture = ExtResource("art_photo")
+roughness = 0.5
+
+[sub_resource type="QuadMesh" id="q_sea"]
+material = SubResource("m_sea")
+size = Vector2(0.46, 0.345)
+
+[sub_resource type="QuadMesh" id="q_photo"]
+material = SubResource("m_photo")
+size = Vector2(0.16, 0.2)
+
+[sub_resource type="QuadMesh" id="q_pane"]
+material = ExtResource("pane_garden")
+size = Vector2(1.2, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="lampshade"]
+albedo_color = Color(0.85, 0.75, 0.58, 1)
+roughness = 0.9
+cull_mode = 2
+emission_enabled = true
+emission = Color(0.95, 0.8, 0.55, 1)
+emission_energy_multiplier = 0.55
+
+[node name="HomeBedroom" type="Node3D"]
+metadata/module_kind = "room"
+metadata/style = "source"
+metadata/indoor = true
+metadata/bounds_min = Vector3(-1.95, -0.15, -2.05)
+metadata/bounds_max = Vector3(1.95, 2.75, 2.05)
+metadata/lights = 2
+metadata/frame_ms = 31.6
+metadata/summary = "3.6 x 3.8 m bedroom, 2.6 m ceiling: single bed under a lighthouse picture, bedside lamp left on, moonlit curtained window over a dresser, panelled wardrobe, coat rail; sockets S (0.5 west), E (1.1 south)"
+
+[node name="DaylightN" type="Node3D" parent="."]
+position = Vector3(0.9, 1.5, -1.975)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("daylight")
+size = Vector2(1.2, 1.2)
+night_only = Array[NodePath]([NodePath("MoonLight")])
+lamps_off = Array[NodePath]([NodePath("BedsideLight")])
+glow_off = Array[NodePath]([NodePath("Lamp")])
+panes = Array[NodePath]([NodePath("WindowPane")])
+
+[node name="Room" type="Node3D" parent="."]
+script = ExtResource("room")
+size = Vector3(3.6, 2.6, 3.8)
+thickness = 0.15
+openings = [{"wall": "n", "at": 0.9, "w": 1.2, "h": 1.2, "sill": 0.9, "frame": true}, {"wall": "s", "at": -0.5, "w": 1.0, "h": 2.1, "frame": false}, {"wall": "e", "at": 1.1, "w": 1.0, "h": 2.1, "frame": false}]
+floor_material = ExtResource("floor")
+wall_material = ExtResource("wall")
+ceiling_material = ExtResource("ceil")
+trim_material = ExtResource("trim")
+footstep = "carpet"
+
+[node name="SocketS" type="Marker3D" parent="."]
+position = Vector3(-0.5, 0, 2.05)
+rotation_degrees = Vector3(0, 180, 0)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.15
+
+[node name="SocketE" type="Marker3D" parent="."]
+position = Vector3(1.95, 0, 1.1)
+rotation_degrees = Vector3(0, -90, 0)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.15
+
+[node name="AnchorWaypoint" type="Marker3D" parent="."]
+position = Vector3(0.5, 0, 0.6)
+
+[node name="AnchorViewBed" type="Marker3D" parent="."]
+position = Vector3(1.4, 1.62, 1.5)
+metadata/aim_at = Vector3(-1.2, 0.7, -1.0)
+
+[node name="AnchorViewWindow" type="Marker3D" parent="."]
+position = Vector3(-1.3, 1.62, 1.5)
+metadata/aim_at = Vector3(0.9, 1.2, -1.9)
+
+[node name="Indoors" type="Node3D" parent="."]
+script = ExtResource("indoors")
+size = Vector3(3.6, 2.6, 3.8)
+sky_visible = false
+daylight = 0.0
+
+[node name="RoomTone" type="Area3D" parent="."]
+position = Vector3(0, 1.3, 0)
+script = ExtResource("zone")
+stream = ExtResource("tone")
+volume_db = -14.0
+
+[node name="Shape" type="CollisionShape3D" parent="RoomTone"]
+shape = SubResource("zoneShape")
+
+[node name="BedsideLight" type="Node3D" parent="."]
+position = Vector3(-0.2, 0.948, -1.65)
+script = ExtResource("fixture")
+kind = "bulb"
+cord = 0.02
+color = Color(1, 0.74, 0.44, 1)
+energy = 1.1
+light_range = 4.8
+source_glow = 0.3
+shadows = false
+
+[node name="MoonLight" type="Node3D" parent="."]
+position = Vector3(0.9, 2.0, -4.9)
+rotation_degrees = Vector3(-20, 180, 0)
+script = ExtResource("fixture")
+kind = "window"
+color = Color(0.55, 0.66, 0.95, 1)
+energy = 1.1
+light_range = 6.5
+
+[node name="Bed" type="Node3D" parent="."]
+position = Vector3(-1.15, 0, -0.83)
+
+[node name="Model" parent="Bed" instance=ExtResource("bed")]
+
+[node name="Body" type="StaticBody3D" parent="Bed"]
+
+[node name="Shape" type="CollisionShape3D" parent="Bed/Body"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("colBed")
+
+[node name="Nightstand" type="Node3D" parent="."]
+position = Vector3(-0.2, 0, -1.65)
+
+[node name="Model" parent="Nightstand" instance=ExtResource("nightstand")]
+
+[node name="Body" type="StaticBody3D" parent="Nightstand"]
+
+[node name="Shape" type="CollisionShape3D" parent="Nightstand/Body"]
+position = Vector3(0, 0.31, 0)
+shape = SubResource("colNight")
+
+[node name="Lamp" type="Node3D" parent="."]
+position = Vector3(-0.2, 0.618, -1.65)
+
+[node name="Model" parent="Lamp" instance=ExtResource("tablelamp")]
+position = Vector3(-11.5782, -1.7576, -4.6453)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="AlarmClock" parent="." instance=ExtResource("alarm")]
+position = Vector3(-0.02, 0.69, -1.55)
+rotation_degrees = Vector3(0, -25, 0)
+
+[node name="OpenBook" parent="." instance=ExtResource("openbook")]
+position = Vector3(-0.32, 0.77, -1.45)
+rotation_degrees = Vector3(0, 15, 0)
+scale = Vector3(0.012, 0.012, 0.012)
+
+[node name="Dresser" type="Node3D" parent="."]
+position = Vector3(0.9, 0, -1.6)
+
+[node name="Model" parent="Dresser" instance=ExtResource("dresser")]
+scale = Vector3(0.95, 0.7, 0.95)
+
+[node name="Body" type="StaticBody3D" parent="Dresser"]
+
+[node name="Shape" type="CollisionShape3D" parent="Dresser/Body"]
+position = Vector3(0, 0.415, 0)
+shape = SubResource("colDresser")
+
+[node name="DresserPhoto" type="Node3D" parent="."]
+position = Vector3(0.6, 0.97, -1.7)
+rotation_degrees = Vector3(-8, 0, 0)
+
+[node name="Frame" type="CSGBox3D" parent="DresserPhoto"]
+size = Vector3(0.2, 0.25, 0.02)
+material = ExtResource("framemat")
+
+[node name="Art" type="MeshInstance3D" parent="DresserPhoto"]
+position = Vector3(0, 0, 0.0145)
+mesh = SubResource("q_photo")
+
+[node name="DresserPlant" parent="." instance=ExtResource("plant_small")]
+position = Vector3(1.2, 0.83, -1.68)
+
+[node name="TopBox" parent="." instance=ExtResource("box")]
+position = Vector3(1.5, 2.1, -0.95)
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="TopBox2" parent="." instance=ExtResource("box")]
+position = Vector3(1.55, 2.1, -0.5)
+rotation_degrees = Vector3(0, -8, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="Rug" type="CSGBox3D" parent="."]
+position = Vector3(-0.9, 0.006, 0.6)
+size = Vector3(1.5, 0.012, 0.9)
+material = ExtResource("rug")
+
+[node name="Chair" type="Node3D" parent="."]
+position = Vector3(-1.45, 0, 1.4)
+
+[node name="Model" parent="Chair" instance=ExtResource("chair")]
+rotation_degrees = Vector3(0, 125, 0)
+
+[node name="Body" type="StaticBody3D" parent="Chair"]
+
+[node name="Shape" type="CollisionShape3D" parent="Chair/Body"]
+position = Vector3(0, 0.48, 0)
+rotation_degrees = Vector3(0, 125, 0)
+shape = SubResource("colChair")
+
+[node name="Clothes" parent="." instance=ExtResource("folded")]
+position = Vector3(-1.43, 0.47, 1.4)
+rotation_degrees = Vector3(0, 35, 0)
+scale = Vector3(2.0, 2.0, 2.0)
+
+[node name="SeaFrame" type="Node3D" parent="."]
+position = Vector3(-1.15, 1.6, -1.885)
+
+[node name="Frame" type="CSGBox3D" parent="SeaFrame"]
+size = Vector3(0.58, 0.45, 0.03)
+material = ExtResource("framemat")
+
+[node name="Art" type="MeshInstance3D" parent="SeaFrame"]
+position = Vector3(0, 0, 0.0195)
+mesh = SubResource("q_sea")
+
+[node name="WindowPane" type="MeshInstance3D" parent="."]
+position = Vector3(0.9, 1.5, -1.975)
+mesh = SubResource("q_pane")
+
+[node name="MuntinV" type="CSGBox3D" parent="."]
+position = Vector3(0.9, 1.5, -1.975)
+size = Vector3(0.035, 1.2, 0.04)
+material = ExtResource("enamel")
+
+[node name="MuntinH" type="CSGBox3D" parent="."]
+position = Vector3(0.9, 1.55, -1.975)
+size = Vector3(1.2, 0.035, 0.04)
+material = ExtResource("enamel")
+
+[node name="Sill" type="CSGBox3D" parent="."]
+position = Vector3(0.9, 0.915, -1.8)
+size = Vector3(1.4, 0.03, 0.3)
+material = ExtResource("enamel")
+
+[node name="Object_6" parent="Lamp/Model/Sketchfab_model/root/GLTF_SceneRootNode/Circle_007_1" index="0"]
+surface_material_override/0 = SubResource("lampshade")
+
+[node name="Wardrobe" parent="." instance=ExtResource("wardp")]
+position = Vector3(1.515, 0, -0.9)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Coats" parent="." instance=ExtResource("crail")]
+position = Vector3(-1.8, 0, 0.7)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Curtains" parent="." instance=ExtResource("curt")]
+position = Vector3(0.9, 0, -1.9)
+rotation_degrees = Vector3(0, 180, 0)
+
+[editable path="Lamp/Model"]

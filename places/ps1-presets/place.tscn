@@ -1,0 +1,234 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="PackedScene" path="res://assets/ps1/environments/ps1_dusk_meadow.tscn" id="envpreset"]
+[ext_resource type="Material" path="res://assets/ps1/textures/k_grass.tres" id="m_grass"]
+[ext_resource type="Material" path="res://assets/ps1/textures/k_dirt.tres" id="m_gravel"]
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-fantasy/wrapped/wall-flat-gate.tscn" id="s0"]
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-fantasy/wrapped/wall-pane-wood.tscn" id="s1"]
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-fantasy/wrapped/wall-pane-wood-window.tscn" id="s2"]
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-fantasy/wrapped/wood-floor.tscn" id="s3"]
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-fantasy/wrapped/roof.tscn" id="s4"]
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-fantasy/wrapped/barrels.tscn" id="s5"]
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-fantasy/wrapped/detail-crate.tscn" id="s6"]
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-fantasy/wrapped/detail-crate-small.tscn" id="s7"]
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-fantasy/wrapped/detail-barrel.tscn" id="s8"]
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-fantasy/wrapped/detail-crate-ropes.tscn" id="s9"]
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-fantasy/wrapped/fence-wood.tscn" id="s10"]
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-fantasy/wrapped/tree-large.tscn" id="s11"]
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-fantasy/wrapped/tree-shrub.tscn" id="s12"]
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-urban/wrapped/tree-pine-large.tscn" id="s13"]
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-urban/wrapped/tree-park-pine-large.tscn" id="s14"]
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-urban/wrapped/tree-pine-small.tscn" id="s15"]
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-urban/wrapped/detail-bench.tscn" id="s16"]
+
+[sub_resource type="PlaneMesh" id="ground_mesh"]
+size = Vector2(80, 80)
+subdivide_width = 40
+subdivide_depth = 40
+
+[sub_resource type="BoxShape3D" id="ground_shape"]
+size = Vector3(80, 1, 80)
+
+[node name="SpikePS1" type="Node3D"]
+script = ExtResource("place")
+title = "PS1 presets testbed"
+
+[node name="Environment" parent="." instance=ExtResource("envpreset")]
+
+[node name="Ground" type="StaticBody3D" parent="."]
+metadata/footstep = "grass"
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("ground_mesh")
+surface_material_override/0 = ExtResource("m_grass")
+
+[node name="Shape" type="CollisionShape3D" parent="Ground"]
+position = Vector3(0, -0.5, 0)
+shape = SubResource("ground_shape")
+
+[node name="Path" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.01, 7.5)
+size = Vector3(1.4, 0.02, 11)
+material = ExtResource("m_gravel")
+
+[node name="Cottage" type="Node3D" parent="."]
+
+[node name="WallS" parent="Cottage" instance=ExtResource("s0")]
+position = Vector3(0, 0, 1.75)
+
+[node name="WallN" parent="Cottage" instance=ExtResource("s1")]
+position = Vector3(0, 0, -5.25)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="WallE1" parent="Cottage" instance=ExtResource("s2")]
+position = Vector3(1.75, 0, 0)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="WallE2" parent="Cottage" instance=ExtResource("s1")]
+position = Vector3(1.75, 0, -3.5)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="WallW1" parent="Cottage" instance=ExtResource("s1")]
+position = Vector3(-1.75, 0, 0)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="WallW2" parent="Cottage" instance=ExtResource("s2")]
+position = Vector3(-1.75, 0, -3.5)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Floor1" parent="Cottage" instance=ExtResource("s3")]
+position = Vector3(0, -0.4, 0)
+
+[node name="Floor2" parent="Cottage" instance=ExtResource("s3")]
+position = Vector3(0, -0.4, -3.5)
+
+[node name="Roof1" parent="Cottage" instance=ExtResource("s4")]
+position = Vector3(0, 3.5, 0)
+
+[node name="Roof2" parent="Cottage" instance=ExtResource("s4")]
+position = Vector3(0, 3.5, -3.5)
+
+[node name="Barrels" parent="." instance=ExtResource("s5")]
+position = Vector3(2.6, 0, 0.6)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Crate" parent="." instance=ExtResource("s6")]
+position = Vector3(-2.5, 0, 1.2)
+rotation_degrees = Vector3(0, 15, 0)
+
+[node name="CrateSmall" parent="." instance=ExtResource("s7")]
+position = Vector3(-2.4, 1.05, 1.1)
+rotation_degrees = Vector3(0, 40, 0)
+
+[node name="BarrelIn" parent="." instance=ExtResource("s8")]
+position = Vector3(-1.0, 0, -4.4)
+
+[node name="CrateIn" parent="." instance=ExtResource("s9")]
+position = Vector3(0.9, 0, -4.3)
+rotation_degrees = Vector3(0, 20, 0)
+
+[node name="Fence0" parent="." instance=ExtResource("s10")]
+position = Vector3(-8.75, 0, 6.5)
+
+[node name="Fence1" parent="." instance=ExtResource("s10")]
+position = Vector3(-5.25, 0, 6.5)
+
+[node name="Fence2" parent="." instance=ExtResource("s10")]
+position = Vector3(5.25, 0, 6.5)
+
+[node name="Fence3" parent="." instance=ExtResource("s10")]
+position = Vector3(8.75, 0, 6.5)
+
+[node name="Tree0" parent="." instance=ExtResource("s11")]
+position = Vector3(-7, 0, -3)
+
+[node name="Tree1" parent="." instance=ExtResource("s11")]
+position = Vector3(8, 0, -9)
+rotation_degrees = Vector3(0, 47, 0)
+
+[node name="Tree2" parent="." instance=ExtResource("s12")]
+position = Vector3(4.5, 0, 3.5)
+rotation_degrees = Vector3(0, 94, 0)
+
+[node name="Tree3" parent="." instance=ExtResource("s12")]
+position = Vector3(-4.2, 0, -6.5)
+rotation_degrees = Vector3(0, 141, 0)
+
+[node name="Tree4" parent="." instance=ExtResource("s13")]
+position = Vector3(-12, 0, -12)
+rotation_degrees = Vector3(0, 188, 0)
+
+[node name="Tree5" parent="." instance=ExtResource("s13")]
+position = Vector3(11, 0, 1)
+rotation_degrees = Vector3(0, 235, 0)
+
+[node name="Tree6" parent="." instance=ExtResource("s14")]
+position = Vector3(-2, 0, -15)
+rotation_degrees = Vector3(0, 282, 0)
+
+[node name="Tree7" parent="." instance=ExtResource("s15")]
+position = Vector3(-9, 0, 5)
+rotation_degrees = Vector3(0, 329, 0)
+
+[node name="Tree8" parent="." instance=ExtResource("s15")]
+position = Vector3(13, 0, -6)
+rotation_degrees = Vector3(0, 16, 0)
+
+[node name="Tree9" parent="." instance=ExtResource("s11")]
+position = Vector3(-15, 0, -2)
+rotation_degrees = Vector3(0, 63, 0)
+
+[node name="Tree10" parent="." instance=ExtResource("s13")]
+position = Vector3(6, 0, -17)
+rotation_degrees = Vector3(0, 110, 0)
+
+[node name="Tree11" parent="." instance=ExtResource("s12")]
+position = Vector3(3, 0, -8.5)
+rotation_degrees = Vector3(0, 157, 0)
+
+[node name="Bench" parent="." instance=ExtResource("s16")]
+position = Vector3(-3.2, 0, 4.2)
+rotation_degrees = Vector3(0, 30, 0)
+
+[node name="Bulb" type="Node3D" parent="."]
+position = Vector3(0, 2.9, -1.75)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(1, 0.72, 0.42, 1)
+energy = 2.5
+light_range = 5.5
+cord = 0.35
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(0, 0, 13)
+script = ExtResource("marker")
+kind = "spawn"
+
+[node name="W1" type="Marker3D" parent="."]
+position = Vector3(0, 0, 4)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 1
+
+[node name="W2" type="Marker3D" parent="."]
+position = Vector3(0, 0.05, -2)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 2
+
+[node name="W3" type="Marker3D" parent="."]
+position = Vector3(5, 0, -5)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 3
+
+[node name="ShotApproach" type="Marker3D" parent="."]
+position = Vector3(1.2, 1.62, 10)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 1.5, 0)
+note = "approach the hut along the path"
+
+[node name="ShotInterior" type="Marker3D" parent="."]
+position = Vector3(0.9, 1.62, 0.6)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-1.0, 1.3, -5)
+note = "inside the hut under the bulb"
+
+[node name="ShotLookBack" type="Marker3D" parent="."]
+position = Vector3(-1, 1.62, -12)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 2.0, 0)
+note = "behind the hut looking back toward the path"
+
+[node name="ShotSide" type="Marker3D" parent="."]
+position = Vector3(10, 1.62, 7)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 2.0, -2)
+note = "from the meadow: cottage among trees in the fog"

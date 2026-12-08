@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/isles/cloud_sea.gd" id="s"]
+
+[node name="CloudSea" type="Node3D"]
+script = ExtResource("s")
+metadata/summary = "Opaque sunlit cumulus deck to the horizon below floating islands (node y = typical cloud top); drifts with the wind; ~5 ms on Intel"

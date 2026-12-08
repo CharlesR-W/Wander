@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-urban/models/wall-b-flat.glb" id="1_dbopw"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_bs0c8"]
+data = PackedVector3Array(-1.75, 3.5, 0, -1.75, 0, 0, 1.75, 0, 0, 1.75, 0, 0, 1.75, 3.5, 0, -1.75, 3.5, 0)
+backface_collision = true
+
+[node name="wall_b_flat" type="Node3D" unique_id=1225707593]
+metadata/kind = "wall"
+metadata/size_m = Vector3(3.5, 3.5, 3.4999997e-05)
+metadata/min_m = Vector3(-1.75, 0, 2.52669e-15)
+metadata/source = "res://assets/ps1/kenney-retro-urban/models/wall-b-flat.glb"
+metadata/scale = 3.5
+metadata/collision = "trimesh"
+
+[node name="Model" type="Node3D" parent="." unique_id=1015319082 instance=ExtResource("1_dbopw")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1154616864]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1815385202]
+shape = SubResource("ConcavePolygonShape3D_bs0c8")

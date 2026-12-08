@@ -1,0 +1,17 @@
+Verdict: It mostly delivers its idea. The rain, the neon pools on wet asphalt and the warm porch-lit walkway feel like a lonely motel, but the blocky car, the black void past the lot and a flat, single-brown guest room keep it from being a place you'd stay in.
+
+Score: 6/10
+
+## Changes, ranked
+
+1. **The car is a stack of boxes with no wheels, and it seems to hover (Shot_lot_Car, walk frame 00).** It sits in the middle of the arrival view and is the least convincing thing in the level. Replace it with a real car model if the library has one. If it doesn't, add four dark cylinder wheels, lower the body so the tyres touch the asphalt, bevel or taper the cabin box, and add a dim windscreen. If neither is possible, remove the car and put a puddle and an oil stain in the empty bay.
+
+2. **Past the lot is a flat black void, and the plan shows a bare ground plane about 45 m across (00_spawn, Shot_lot_Sign, Shot_lot_Car).** A roadside motel needs the road. Add a strip of asphalt with a faded centre line just past the sign, along with two or three distant sodium streetlights fading into fog. Add a low treeline or hill silhouette against a slightly lighter sky. An occasional set of headlights hissing past on a timer would make the place feel like somewhere to stand and listen. The road could also double as the world edge.
+
+3. **The guest room reads as one brown tone (Shot_room_Bed, Shot_room_TV).** The curtains, wardrobe, entry door and bathroom door are all the same flat dark-brown slab, so the window looks like another door. Give the curtains a fabric texture in a different colour (mustard, or faded floral), leave a thin gap of blue-grey night between them, and lighten the wardrobe or make it a plain veneer. Give the bed a real duvet with a folded top edge and pillows, in place of the green box with a flat yellow runner block.
+
+4. **The TV static gives off almost no light (Shot_room_TV, walk frame 04).** The idea calls for "a TV showing static", which should be the room's second light source. Add a small, cool blue-white OmniLight in front of the screen with a fast random flicker on its energy, plus a faint static hiss loop. That gives the warm lamp a cold partner and something to stand and listen to. Pull the bedside lamp's energy down a little too, because the wall behind it blows out in Shot_room_Bed.
+
+5. **The ceilings and big walls are bare everywhere (Shot_walk_Length, Shot_office_Counter, ShotJoin_room-S_walk).** The walkway soffit is a flat grey plane, and the office and room ceilings are untextured. Give the walkway ceiling a slatted or stained panel texture with a water stain near a post. Put a popcorn or acoustic-tile texture on the room ceilings. "CHECK-OUT 11 A.M." floats as bare text on a big empty wall, so put it on a small framed placard on the back of the door. Add a mirror or a second picture above the dresser.
+
+6. **The walkway ends on a dark, empty wall, and the lot side is unfinished (Shot_walk_Length, walk frames 01–02).** At the far end, add an ice machine or a lit stairwell, plus a "3" door that is slightly ajar with light under it, so the eye has a destination. On the lot side, the long red planter or box near the posts is an untextured block: give it soil and a few dead shrubs, or replace it with a concrete wheel stop. Add a small dripping gutter or a splash puddle at the edge of the roof line, so the rain has a sound and a place to land beside the walkway.

@@ -1,0 +1,153 @@
+{
+ "duration_api_ms": 74085,
+ "stop_reason": "end_turn",
+ "session_id": "c40ed397-edd3-4129-9a72-e5d052e5cf4b",
+ "total_cost_usd": 0.3990766,
+ "usage": {
+  "input_tokens": 38,
+  "cache_creation_input_tokens": 58730,
+  "cache_read_input_tokens": 741392,
+  "output_tokens": 8979,
+  "output_tokens_details": {
+   "thinking_tokens": 1972
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 58730,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 654,
+    "cache_read_input_tokens": 58056,
+    "cache_creation_input_tokens": 674,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 674
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1419,
+   "outputTokens": 19,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001514,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 38,
+   "outputTokens": 8979,
+   "cacheReadInputTokens": 741392,
+   "cacheCreationInputTokens": 58730,
+   "webSearchRequests": 0,
+   "costUSD": 0.3989252,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1972,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 58730,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 22,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I built q2-motel: a lot at night in steady rain with a tall red-and-green \"MOTEL / VACANCY\" sign. A lit covered walkway runs along the front, with the front office on the left and the guest room on the right. Inside the room are a made bed, a bedside lamp left on and a CRT showing static. The office has a red sign glow in its window. I also added a rain loop, a trash can and wet-floor sign, shrubs at the dark edge, and a ramp from the lot onto the walkway. Without the ramp `walk` got stuck at the step up.\n\n**Render runs used:** 7 of 15 (3 `walk`, 1 draft `shots`, 2 full `shots`, 1 `perf`).\n\n**Quality bar:**\n1. Visible light and real darkness in every view: pass.\n2. No grey or untextured surfaces: pass.\n3. Nothing floating, sunk or z-fighting: pass.\n4. Dressing where the eye lands: pass. The walkway wall is plain but lit.\n5. Outdoors fades to dark fog and the windows show something: pass.\n6. Every named element is visible: pass (sign and office glow in `00_spawn`, bed and lamp in `Shot_room_Bed`, TV in `Shot_room_TV`).\n7. `walk` all ok, and the spawn view invites a walk: pass.\n\n`perf` medians were 27.7 ms for `00_spawn` and 32.6 ms for `Shot_office_Window`, both under the 40 ms target.\n\n**GAPS.md:**\n```\n# GAPS\n- Wished: a lot/car-park module with parking lines, a parked car prop, a buzzing neon sign prop (made with CSG+Label3D), a kerb/ramp piece.\n- Minutes lost: ~3 on walk \"stuck\" at the 0.18 m step from lot to walkway (fixed with a sloped CSG ramp; rotation sign flipped once).\n- Downloads: none.\n```",
+ "ttft_ms": 1494,
+ "type": "result",
+ "duration_ms": 574558,
+ "uuid": "a0bcd947-2562-497b-a702-9e18b8c04913",
+ "ttft_stream_ms": 1208,
+ "time_to_request_ms": 188,
+ "first_content_frame_ms": 1208,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1419,
+   "outputTokens": 19,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001514,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 38,
+   "outputTokens": 8979,
+   "cacheReadInputTokens": 741392,
+   "cacheCreationInputTokens": 58730,
+   "webSearchRequests": 0,
+   "costUSD": 0.3989252,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1972,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 58730,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2026-12-22T01:53:32.688Z",
+ "written_at": "2026-12-07T19:31:26.911Z"
+}

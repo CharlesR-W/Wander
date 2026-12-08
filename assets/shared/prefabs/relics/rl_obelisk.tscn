@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/relics/relic_obelisk.gd" id="s"]
+
+[node name="rl_obelisk" type="Node3D"]
+script = ExtResource("s")
+metadata/summary = "dressed stone obelisk 9 m on a stepped pedestal, bronze-capped pyramidion and bands"
+metadata/pad = Vector2(4, 4)

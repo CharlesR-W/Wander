@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" load_steps=4 format=3]
+
+; Orrery decks (gallery, roof walk, spur): weathered narrow planks (ambientCG Wood087, CC0) at about
+; 13 cm a plank, tinted toward sea-grey oak. Until 2026-12-07 this was oak_wood_planks, a polished
+; parquet that read as one flat brown sheet at a distance.
+[ext_resource type="Texture2D" path="res://assets/library/textures/Wood087/Wood087_2K-JPG_Color.jpg" id="albedo"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Wood087/Wood087_2K-JPG_NormalGL.jpg" id="normal"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Wood087/Wood087_2K-JPG_Roughness.jpg" id="roughness"]
+
+[resource]
+resource_name = "orrery deck planks"
+texture_filter = 5
+albedo_color = Color(0.66, 0.58, 0.48, 1)
+albedo_texture = ExtResource("albedo")
+uv1_scale = Vector3(0.08, 0.08, 1)
+normal_enabled = true
+normal_scale = 1.4
+normal_texture = ExtResource("normal")
+roughness_texture = ExtResource("roughness")
+roughness_texture_channel = 0

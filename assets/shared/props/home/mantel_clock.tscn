@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/mantel_clock_01/mantel_clock_01.gltf" id="mantel_clock_01"]
+
+
+[node name="MantelClock" type="Node3D"]
+metadata/summary = "Wooden mantel clock for a mantelpiece or dresser, 0.34 x 0.13 x 0.16 m (Poly Haven mantel_clock_01). No collider"
+
+[node name="Model" parent="." instance=ExtResource("mantel_clock_01")]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 180, 0)

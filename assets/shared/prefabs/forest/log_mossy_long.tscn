@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/forest/understory/mesh/log_long.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/forest/understory/materials/bark_moss.tres" id="bark"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/forest/understory/materials/rot_wood.tres" id="rot"]
+
+[sub_resource type="CapsuleShape3D" id="c"]
+radius = 0.55
+height = 5.2
+
+[node name="log_mossy_long" type="Node3D"]
+metadata/radius = 4.0
+metadata/scatter = true
+metadata/summary = "Long fallen mossy trunk, 9.2 m along X, 1.2 m thick, top at 1.1 m, gently bowed toward +Z, broken hollow ends (gen_understory.py, pine bark + Moss002 via moss_blend); two capsule colliders"
+metadata/tris = 3064
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("bark")
+surface_material_override/1 = ExtResource("rot")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="ShapeA" type="CollisionShape3D" parent="Body"]
+position = Vector3(-2.2, 0.52, 0.2)
+rotation_degrees = Vector3(0, 4, 90)
+shape = SubResource("c")
+
+[node name="ShapeB" type="CollisionShape3D" parent="Body"]
+position = Vector3(2.2, 0.47, 0.2)
+rotation_degrees = Vector3(0, -4, 90)
+shape = SubResource("c")

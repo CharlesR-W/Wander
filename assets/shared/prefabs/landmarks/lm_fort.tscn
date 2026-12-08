@@ -1,0 +1,412 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/shared/prefabs/landmarks/landmark.gd" id="lm"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/landmarks/mesh/lm_fort.obj" id="near"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/landmarks/mesh/lm_fort_far.obj" id="far"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/landmarks/materials/lm_fort_far.tres" id="farmat"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/landmarks/materials/lm_fort_stone.tres" id="m_stone"]
+[ext_resource type="PackedScene" path="res://assets/library/models/modular_fort_01/modular_fort_01.gltf" id="fort"]
+
+[sub_resource type="CylinderShape3D" id="shape0"]
+radius = 7.85
+height = 13.5
+
+[sub_resource type="BoxShape3D" id="shape1"]
+size = Vector3(14.5628, 8.5214, 4.2277)
+
+[sub_resource type="BoxShape3D" id="shape2"]
+size = Vector3(4.8493, 7.7937, 4.1721)
+
+[sub_resource type="BoxShape3D" id="shape3"]
+size = Vector3(4.1721, 8.5256, 14.5628)
+
+[sub_resource type="BoxShape3D" id="shape4"]
+size = Vector3(4.1721, 8.5256, 4.8493)
+
+[node name="lm_fort" type="Node3D"]
+script = ExtResource("lm")
+near_end = 150
+metadata/summary = "Old coastal fort, 34 x 34 x 13.5 m: a squat round gun tower (15.8 m across, 13.5 m) with two 15 m lengths of curtain wall (8.5 m) at right angles ending in broken ends with rubble; Poly Haven modular_fort_01 pieces (CC0) + generated rubble; tower and wall colliders; no light. Origin = tower centre at ground; walls run +X and +Z"
+metadata/landmark = true
+metadata/size = Vector3(34, 13.5, 34)
+metadata/pad = Vector2(36, 36)
+metadata/tris = 15032
+metadata/tris_far = 848
+metadata/draws = "near 11 surfaces (+ shadow pass), far 1"
+metadata/radius = 18
+metadata/source = "polyhaven:modular_fort_01 (CC0)"
+
+[node name="Near" type="Node3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="Near"]
+mesh = ExtResource("near")
+surface_material_override/0 = ExtResource("m_stone")
+
+[node name="Far" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("far")
+surface_material_override/0 = ExtResource("farmat")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Tower" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 6.6, 0)
+shape = SubResource("shape0")
+
+[node name="WallE" type="CollisionShape3D" parent="Body"]
+position = Vector3(13.4814, 4.2607, -0.0011)
+shape = SubResource("shape1")
+
+[node name="EndE" type="CollisionShape3D" parent="Body"]
+position = Vector3(23.1847, 3.8968, 0.001)
+shape = SubResource("shape2")
+
+[node name="WallS" type="CollisionShape3D" parent="Body"]
+position = Vector3(0.001, 4.2628, 13.4814)
+shape = SubResource("shape3")
+
+[node name="EndS" type="CollisionShape3D" parent="Body"]
+position = Vector3(0.001, 4.2628, 23.1847)
+shape = SubResource("shape4")
+
+[node name="Tower" parent="Near" instance=ExtResource("fort")]
+position = Vector3(-40.1159, -0.15, 26.0263)
+
+[node name="modular_fort_01_wall_thick_corner_02" parent="Near/Tower"]
+visible = false
+
+[node name="modular_fort_01_wall_thick_straight_01" parent="Near/Tower"]
+visible = false
+
+[node name="modular_fort_01_wall_thick_end_02" parent="Near/Tower"]
+visible = false
+
+[node name="modular_fort_01_wall_thick_corner_01" parent="Near/Tower"]
+visible = false
+
+[node name="modular_fort_01_wall_thick_thin_transition_01" parent="Near/Tower"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_straight_01" parent="Near/Tower"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_corner_01" parent="Near/Tower"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_corner_02" parent="Near/Tower"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_straight_02" parent="Near/Tower"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_straight_04" parent="Near/Tower"]
+visible = false
+
+[node name="modular_fort_01_wall_thick_end_01" parent="Near/Tower"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_gate_01" parent="Near/Tower"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_corner_03" parent="Near/Tower"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_straight_03" parent="Near/Tower"]
+visible = false
+
+[node name="modular_fort_01_wall_walkway_straight_01" parent="Near/Tower"]
+visible = false
+
+[node name="modular_fort_01_wall_walkway_corner_01" parent="Near/Tower"]
+visible = false
+
+[node name="modular_fort_01_wall_stairs_straight_01" parent="Near/Tower"]
+visible = false
+
+[node name="modular_fort_01_wall_walkway_corner_02" parent="Near/Tower"]
+visible = false
+
+[node name="modular_fort_01_wall_thick_straight_02" parent="Near/Tower"]
+visible = false
+
+[node name="modular_fort_01_wall_walkway_straight_02" parent="Near/Tower"]
+visible = false
+
+[node name="modular_fort_01_wall_walkway_end_01" parent="Near/Tower"]
+visible = false
+
+[node name="WallE" parent="Near" instance=ExtResource("fort")]
+position = Vector3(20.2, -0.15, 28.1127)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="modular_fort_01_wall_thick_corner_02" parent="Near/WallE"]
+visible = false
+
+[node name="modular_fort_01_tower_round" parent="Near/WallE"]
+visible = false
+
+[node name="modular_fort_01_wall_thick_straight_01" parent="Near/WallE"]
+visible = false
+
+[node name="modular_fort_01_wall_thick_end_02" parent="Near/WallE"]
+visible = false
+
+[node name="modular_fort_01_wall_thick_corner_01" parent="Near/WallE"]
+visible = false
+
+[node name="modular_fort_01_wall_thick_thin_transition_01" parent="Near/WallE"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_straight_01" parent="Near/WallE"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_corner_01" parent="Near/WallE"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_corner_02" parent="Near/WallE"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_straight_02" parent="Near/WallE"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_straight_04" parent="Near/WallE"]
+visible = false
+
+[node name="modular_fort_01_wall_thick_end_01" parent="Near/WallE"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_gate_01" parent="Near/WallE"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_corner_03" parent="Near/WallE"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_straight_03" parent="Near/WallE"]
+visible = false
+
+[node name="modular_fort_01_wall_walkway_straight_01" parent="Near/WallE"]
+visible = false
+
+[node name="modular_fort_01_wall_walkway_corner_01" parent="Near/WallE"]
+visible = false
+
+[node name="modular_fort_01_wall_stairs_straight_01" parent="Near/WallE"]
+visible = false
+
+[node name="modular_fort_01_wall_walkway_corner_02" parent="Near/WallE"]
+visible = false
+
+[node name="modular_fort_01_wall_walkway_straight_02" parent="Near/WallE"]
+visible = false
+
+[node name="modular_fort_01_wall_walkway_end_01" parent="Near/WallE"]
+visible = false
+
+[node name="EndE" parent="Near" instance=ExtResource("fort")]
+position = Vector3(0.7339, -0.15, 38.4649)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="modular_fort_01_wall_thick_corner_02" parent="Near/EndE"]
+visible = false
+
+[node name="modular_fort_01_tower_round" parent="Near/EndE"]
+visible = false
+
+[node name="modular_fort_01_wall_thick_straight_01" parent="Near/EndE"]
+visible = false
+
+[node name="modular_fort_01_wall_thick_end_02" parent="Near/EndE"]
+visible = false
+
+[node name="modular_fort_01_wall_thick_corner_01" parent="Near/EndE"]
+visible = false
+
+[node name="modular_fort_01_wall_thick_thin_transition_01" parent="Near/EndE"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_straight_01" parent="Near/EndE"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_corner_01" parent="Near/EndE"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_corner_02" parent="Near/EndE"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_straight_02" parent="Near/EndE"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_straight_04" parent="Near/EndE"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_gate_01" parent="Near/EndE"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_corner_03" parent="Near/EndE"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_straight_03" parent="Near/EndE"]
+visible = false
+
+[node name="modular_fort_01_wall_walkway_straight_01" parent="Near/EndE"]
+visible = false
+
+[node name="modular_fort_01_wall_walkway_corner_01" parent="Near/EndE"]
+visible = false
+
+[node name="modular_fort_01_wall_stairs_straight_01" parent="Near/EndE"]
+visible = false
+
+[node name="modular_fort_01_wall_walkway_corner_02" parent="Near/EndE"]
+visible = false
+
+[node name="modular_fort_01_wall_thick_straight_02" parent="Near/EndE"]
+visible = false
+
+[node name="modular_fort_01_wall_walkway_straight_02" parent="Near/EndE"]
+visible = false
+
+[node name="modular_fort_01_wall_walkway_end_01" parent="Near/EndE"]
+visible = false
+
+[node name="WallS" parent="Near" instance=ExtResource("fort")]
+position = Vector3(-12.085, -0.15, 40.2)
+
+[node name="modular_fort_01_wall_thick_corner_02" parent="Near/WallS"]
+visible = false
+
+[node name="modular_fort_01_tower_round" parent="Near/WallS"]
+visible = false
+
+[node name="modular_fort_01_wall_thick_end_02" parent="Near/WallS"]
+visible = false
+
+[node name="modular_fort_01_wall_thick_corner_01" parent="Near/WallS"]
+visible = false
+
+[node name="modular_fort_01_wall_thick_thin_transition_01" parent="Near/WallS"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_straight_01" parent="Near/WallS"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_corner_01" parent="Near/WallS"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_corner_02" parent="Near/WallS"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_straight_02" parent="Near/WallS"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_straight_04" parent="Near/WallS"]
+visible = false
+
+[node name="modular_fort_01_wall_thick_end_01" parent="Near/WallS"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_gate_01" parent="Near/WallS"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_corner_03" parent="Near/WallS"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_straight_03" parent="Near/WallS"]
+visible = false
+
+[node name="modular_fort_01_wall_walkway_straight_01" parent="Near/WallS"]
+visible = false
+
+[node name="modular_fort_01_wall_walkway_corner_01" parent="Near/WallS"]
+visible = false
+
+[node name="modular_fort_01_wall_stairs_straight_01" parent="Near/WallS"]
+visible = false
+
+[node name="modular_fort_01_wall_walkway_corner_02" parent="Near/WallS"]
+visible = false
+
+[node name="modular_fort_01_wall_thick_straight_02" parent="Near/WallS"]
+visible = false
+
+[node name="modular_fort_01_wall_walkway_straight_02" parent="Near/WallS"]
+visible = false
+
+[node name="modular_fort_01_wall_walkway_end_01" parent="Near/WallS"]
+visible = false
+
+[node name="EndS" parent="Near" instance=ExtResource("fort")]
+position = Vector3(-50.4628, -0.15, 0.5415)
+
+[node name="modular_fort_01_wall_thick_corner_02" parent="Near/EndS"]
+visible = false
+
+[node name="modular_fort_01_tower_round" parent="Near/EndS"]
+visible = false
+
+[node name="modular_fort_01_wall_thick_straight_01" parent="Near/EndS"]
+visible = false
+
+[node name="modular_fort_01_wall_thick_corner_01" parent="Near/EndS"]
+visible = false
+
+[node name="modular_fort_01_wall_thick_thin_transition_01" parent="Near/EndS"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_straight_01" parent="Near/EndS"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_corner_01" parent="Near/EndS"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_corner_02" parent="Near/EndS"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_straight_02" parent="Near/EndS"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_straight_04" parent="Near/EndS"]
+visible = false
+
+[node name="modular_fort_01_wall_thick_end_01" parent="Near/EndS"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_gate_01" parent="Near/EndS"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_corner_03" parent="Near/EndS"]
+visible = false
+
+[node name="modular_fort_01_wall_thin_straight_03" parent="Near/EndS"]
+visible = false
+
+[node name="modular_fort_01_wall_walkway_straight_01" parent="Near/EndS"]
+visible = false
+
+[node name="modular_fort_01_wall_walkway_corner_01" parent="Near/EndS"]
+visible = false
+
+[node name="modular_fort_01_wall_stairs_straight_01" parent="Near/EndS"]
+visible = false
+
+[node name="modular_fort_01_wall_walkway_corner_02" parent="Near/EndS"]
+visible = false
+
+[node name="modular_fort_01_wall_thick_straight_02" parent="Near/EndS"]
+visible = false
+
+[node name="modular_fort_01_wall_walkway_straight_02" parent="Near/EndS"]
+visible = false
+
+[node name="modular_fort_01_wall_walkway_end_01" parent="Near/EndS"]
+visible = false
+
+[editable path="Near/Tower"]
+
+[editable path="Near/WallE"]
+
+[editable path="Near/EndE"]
+
+[editable path="Near/WallS"]
+
+[editable path="Near/EndS"]

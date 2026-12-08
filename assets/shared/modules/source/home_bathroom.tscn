@@ -1,0 +1,196 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://core/kit/indoors.gd" id="indoors"]
+[ext_resource type="Script" path="res://core/kit/ambient_zone.gd" id="zone"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_tile_floor.tres" id="floor"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_tile_wall.tres" id="wall"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_ceiling.tres" id="ceil"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/trim_paint.tres" id="trim"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_ceramic.tres" id="ceramic"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_chrome.tres" id="chrome"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_mirror.tres" id="mirror"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_enamel_white.tres" id="enamel"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_shower_curtain.tres" id="showercurtain"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_curtain_mustard.tres" id="towel"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_curtain_blue.tres" id="mat_blue"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_frame_dark.tres" id="framemat"]
+[ext_resource type="Material" path="res://assets/shared/materials/glass_clear.tres" id="glass"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_room_quiet.ogg" id="tone"]
+[ext_resource type="Texture2D" path="res://assets/shared/modules/source/art/home_botanical.jpg" id="art_bot"]
+[ext_resource type="PackedScene" path="res://assets/library/models/arctic_white_mug/arctic_white_mug.gltf" id="mug"]
+[ext_resource type="Script" path="res://core/kit/daylight_window.gd" id="daylight"]
+
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_night_pane_garden.tres" id="pane_garden"]
+
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/bath_tub.tscn" id="b_tub"]
+
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/shower_curtain.tscn" id="b_shower"]
+
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/toilet_home.tscn" id="b_wc"]
+
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/basin_pedestal.tscn" id="b_basin"]
+
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/mirror_cabinet.tscn" id="b_mirror"]
+
+[ext_resource type="PackedScene" path="res://assets/shared/props/home/towel_rail.tscn" id="b_towel"]
+
+[sub_resource type="BoxShape3D" id="zoneShape"]
+size = Vector3(2.2, 2.5, 2.7)
+
+[sub_resource type="StandardMaterial3D" id="m_bot"]
+albedo_texture = ExtResource("art_bot")
+roughness = 0.7
+
+[sub_resource type="QuadMesh" id="q_bot"]
+material = SubResource("m_bot")
+size = Vector2(0.3, 0.4)
+
+[sub_resource type="QuadMesh" id="q_pane"]
+material = ExtResource("pane_garden")
+size = Vector2(0.6, 0.6)
+
+[node name="HomeBathroom" type="Node3D"]
+metadata/module_kind = "room"
+metadata/style = "source"
+metadata/indoor = true
+metadata/bounds_min = Vector3(-1.25, -0.15, -1.5)
+metadata/bounds_max = Vector3(1.25, 2.65, 1.5)
+metadata/lights = 3
+metadata/frame_ms = 31.6
+metadata/summary = "2.2 x 2.7 m tiled bathroom, 2.5 m ceiling: bath with shower curtain under a small moonlit window, toilet, pedestal basin and mirror cabinet; sockets W (0.2 south), S (0.4 west)"
+
+[node name="DaylightN" type="Node3D" parent="."]
+position = Vector3(-0.25, 1.8, -1.425)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("daylight")
+size = Vector2(0.6, 0.6)
+night_only = Array[NodePath]([NodePath("MoonLight")])
+lamps_off = Array[NodePath]([NodePath("Dome")])
+panes = Array[NodePath]([NodePath("WindowPane")])
+
+[node name="Room" type="Node3D" parent="."]
+script = ExtResource("room")
+size = Vector3(2.2, 2.5, 2.7)
+thickness = 0.15
+openings = [{"wall": "n", "at": -0.25, "w": 0.6, "h": 0.6, "sill": 1.5, "frame": true}, {"wall": "w", "at": 0.2, "w": 1.0, "h": 2.1, "frame": false}, {"wall": "s", "at": -0.4, "w": 1.0, "h": 2.1, "frame": false}]
+floor_material = ExtResource("floor")
+wall_material = ExtResource("wall")
+ceiling_material = ExtResource("ceil")
+trim_material = ExtResource("trim")
+footstep = "tile"
+
+[node name="SocketW" type="Marker3D" parent="."]
+position = Vector3(-1.25, 0, 0.2)
+rotation_degrees = Vector3(0, 90, 0)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.15
+
+[node name="SocketS" type="Marker3D" parent="."]
+position = Vector3(-0.4, 0, 1.5)
+rotation_degrees = Vector3(0, 180, 0)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.15
+
+[node name="AnchorWaypoint" type="Marker3D" parent="."]
+position = Vector3(-0.3, 0, 0.3)
+
+[node name="AnchorViewTub" type="Marker3D" parent="."]
+position = Vector3(0.5, 1.62, 1.1)
+metadata/aim_at = Vector3(-0.5, 0.8, -1.2)
+
+[node name="AnchorViewMirror" type="Marker3D" parent="."]
+position = Vector3(-0.8, 1.62, -0.2)
+metadata/aim_at = Vector3(1.0, 1.3, 0.9)
+
+[node name="Indoors" type="Node3D" parent="."]
+script = ExtResource("indoors")
+size = Vector3(2.2, 2.5, 2.7)
+sky_visible = false
+daylight = 0.0
+
+[node name="RoomTone" type="Area3D" parent="."]
+position = Vector3(0, 1.25, 0)
+script = ExtResource("zone")
+stream = ExtResource("tone")
+volume_db = -13.0
+
+[node name="Shape" type="CollisionShape3D" parent="RoomTone"]
+shape = SubResource("zoneShape")
+
+[node name="Dome" type="Node3D" parent="."]
+position = Vector3(0, 2.5, 0.1)
+script = ExtResource("fixture")
+kind = "dome"
+color = Color(1, 0.9, 0.74, 1)
+energy = 0.7
+light_range = 5.0
+dome_diameter = 0.34
+
+[node name="MoonLight" type="Node3D" parent="."]
+position = Vector3(-0.25, 2.2, -3.6)
+rotation_degrees = Vector3(-18, 180, 0)
+script = ExtResource("fixture")
+kind = "window"
+color = Color(0.55, 0.66, 0.95, 1)
+energy = 0.45
+light_range = 5.0
+shadows = false
+
+[node name="BathMat" type="CSGBox3D" parent="."]
+position = Vector3(-0.3, 0.006, -0.3)
+size = Vector3(0.9, 0.012, 0.55)
+material = ExtResource("mat_blue")
+
+[node name="BotFrame" type="Node3D" parent="."]
+position = Vector3(1.085, 1.5, -0.8)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Frame" type="CSGBox3D" parent="BotFrame"]
+size = Vector3(0.38, 0.48, 0.03)
+material = ExtResource("framemat")
+
+[node name="Art" type="MeshInstance3D" parent="BotFrame"]
+position = Vector3(0, 0, 0.0195)
+mesh = SubResource("q_bot")
+
+[node name="WindowPane" type="MeshInstance3D" parent="."]
+position = Vector3(-0.25, 1.8, -1.425)
+mesh = SubResource("q_pane")
+
+[node name="Muntin" type="CSGBox3D" parent="."]
+position = Vector3(-0.25, 1.8, -1.425)
+size = Vector3(0.03, 0.6, 0.04)
+material = ExtResource("enamel")
+
+[node name="Sill" type="CSGBox3D" parent="."]
+position = Vector3(-0.25, 1.515, -1.3)
+size = Vector3(0.7, 0.03, 0.24)
+material = ExtResource("enamel")
+
+[node name="Tub" parent="." instance=ExtResource("b_tub")]
+position = Vector3(-0.25, 0, -1.0)
+
+[node name="ShowerCurtain" parent="." instance=ExtResource("b_shower")]
+position = Vector3(-0.25, 1.95, -0.66)
+
+[node name="Toilet" parent="." instance=ExtResource("b_wc")]
+position = Vector3(0.79, 0, 0)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Basin" parent="." instance=ExtResource("b_basin")]
+position = Vector3(0.88, 0, 0.95)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="MirrorCabinet" parent="." instance=ExtResource("b_mirror")]
+position = Vector3(1.04, 1.58, 0.95)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="TowelRail" parent="." instance=ExtResource("b_towel")]
+position = Vector3(-1.04, 1.1, 1.0)
+rotation_degrees = Vector3(0, -90, 0)

@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/soundscape.gd" id="soundscape"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/wind.tscn" id="a_wind"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/birds_gulls.tscn" id="a_gulls"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/bird_raptor.tscn" id="a_raptor"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/mist_hollow.tscn" id="a_mist"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/sound_mast_creak.tscn" id="a_creak"]
+
+; Hand-made parts of land-gorge that `wander scaffold` can't write, instanced by layout.toml [[prop]] "extras"
+; at the origin, so `scaffold --force` keeps them: the soundscape, wind, gulls over the loch, a buzzard over
+; the moor, mist lying on the gorge floor below the bridge, and an occasional creak in the wreck.
+; The water and its sounds (lakes, rivers, the fall) are the layout's [[lake]] / [[river]] / [[fall]].
+[node name="Extras" type="Node3D"]
+
+[node name="Soundscape" type="Node3D" parent="."]
+script = ExtResource("soundscape")
+
+[node name="Wind" parent="." instance=ExtResource("a_wind")]
+toward_deg = 200.0
+speed = 5.0
+
+[node name="Gulls" parent="." instance=ExtResource("a_gulls")]
+position = Vector3(-30, 22, 130)
+
+[node name="Raptor" parent="." instance=ExtResource("a_raptor")]
+position = Vector3(40, 90, -120)
+
+[node name="GorgeMist" parent="." instance=ExtResource("a_mist")]
+position = Vector3(4, 1.1, -96)
+extent = Vector3(7, 0.8, 24)
+
+[node name="WreckCreak" parent="." instance=ExtResource("a_creak")]
+position = Vector3(-48, 3, 106)
+volume_db = -14.0
+pitch_scale = 0.85

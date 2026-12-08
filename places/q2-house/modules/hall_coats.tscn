@@ -1,0 +1,396 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://core/kit/indoors.gd" id="indoors"]
+[ext_resource type="Script" path="res://core/kit/ambient_zone.gd" id="zone"]
+[ext_resource type="Material" path="res://assets/library/textures/oak_wood_planks/oak_wood_planks.tres" id="floor"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_wall_cream.tres" id="wall"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_ceiling.tres" id="ceil"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/trim_paint.tres" id="trim"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_rug_navy.tres" id="runner"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_frame_dark.tres" id="framemat"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_mirror.tres" id="mirror"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_curtain_mustard.tres" id="coat_mustard"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_curtain_blue.tres" id="coat_blue"]
+[ext_resource type="Material" path="res://assets/library/textures/walnut_veneer_02/walnut_veneer_02.tres" id="walnut"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/room_tone.ogg" id="tone"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/clock_tick.ogg" id="tick"]
+[ext_resource type="Texture2D" path="res://assets/shared/modules/source/art/home_botanical.jpg" id="art_bot"]
+[ext_resource type="Texture2D" path="res://assets/shared/modules/source/art/home_photo.jpg" id="art_photo"]
+[ext_resource type="PackedScene" path="res://assets/library/models/arctic_table_lamp/arctic_table_lamp.gltf" id="tablelamp"]
+[ext_resource type="PackedScene" path="res://assets/library/models/arctic_coat_hooks/arctic_coat_hooks.gltf" id="hooks"]
+[ext_resource type="PackedScene" path="res://assets/library/models/wall_clock/wall_clock.gltf" id="clock"]
+[ext_resource type="PackedScene" path="res://assets/library/models/rubber_boots/rubber_boots.gltf" id="boots"]
+[ext_resource type="PackedScene" path="res://assets/library/models/potted_plant_04/potted_plant_04.gltf" id="plant"]
+[ext_resource type="PackedScene" path="res://assets/library/models/alarm_clock_01/alarm_clock_01.gltf" id="alarm"]
+
+[sub_resource type="BoxShape3D" id="zoneShape"]
+size = Vector3(1.2, 2.6, 6.2)
+
+[sub_resource type="StandardMaterial3D" id="mirror_dull"]
+albedo_color = Color(0.33, 0.31, 0.28, 1)
+roughness = 0.5
+metallic = 0.3
+
+[sub_resource type="StandardMaterial3D" id="coat_olive"]
+albedo_color = Color(0.3, 0.34, 0.22, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="mat_black_rubber"]
+albedo_color = Color(0.04, 0.04, 0.04, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="mat_brass"]
+albedo_color = Color(0.6, 0.48, 0.25, 1)
+roughness = 0.4
+metallic = 0.8
+
+[sub_resource type="StandardMaterial3D" id="m_bot"]
+albedo_texture = ExtResource("art_bot")
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="m_photo"]
+albedo_texture = ExtResource("art_photo")
+roughness = 0.5
+
+[sub_resource type="QuadMesh" id="q_bot"]
+material = SubResource("m_bot")
+size = Vector2(0.39, 0.52)
+
+[sub_resource type="QuadMesh" id="q_photo"]
+material = SubResource("m_photo")
+size = Vector2(0.2, 0.25)
+
+[node name="HomeHall" type="Node3D"]
+metadata/module_kind = "corridor"
+metadata/style = "source"
+metadata/indoor = true
+metadata/bounds_min = Vector3(-0.75, -0.15, -3.25)
+metadata/bounds_max = Vector3(0.75, 2.75, 3.25)
+metadata/lights = 2
+metadata/frame_ms = 51.8
+metadata/summary = "1.2 x 6.2 m home hallway, 2.6 m ceiling, oak boards with a navy runner, console and lamp, coat hooks; sockets N, S (ends), E (1.5 m north of centre), W (1 m south)"
+
+[node name="Room" type="Node3D" parent="."]
+script = ExtResource("room")
+size = Vector3(1.2, 2.6, 6.2)
+thickness = 0.15
+openings = [{"wall": "n", "at": 0.0, "w": 1.0, "h": 2.1, "frame": false}, {"wall": "s", "at": 0.0, "w": 1.0, "h": 2.1, "frame": false}, {"wall": "e", "at": -1.5, "w": 1.0, "h": 2.1, "frame": false}, {"wall": "w", "at": 1.0, "w": 1.0, "h": 2.1, "frame": false}]
+floor_material = ExtResource("floor")
+wall_material = ExtResource("wall")
+ceiling_material = ExtResource("ceil")
+trim_material = ExtResource("trim")
+footstep = "wood"
+
+[node name="SocketN" type="Marker3D" parent="."]
+position = Vector3(0, 0, -3.25)
+rotation_degrees = Vector3(0, 0, 0)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.15
+
+[node name="SocketS" type="Marker3D" parent="."]
+position = Vector3(0, 0, 3.25)
+rotation_degrees = Vector3(0, 180, 0)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.15
+
+[node name="SocketE" type="Marker3D" parent="."]
+position = Vector3(0.75, 0, -1.5)
+rotation_degrees = Vector3(0, -90, 0)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.15
+
+[node name="SocketW" type="Marker3D" parent="."]
+position = Vector3(-0.75, 0, 1.0)
+rotation_degrees = Vector3(0, 90, 0)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.15
+
+[node name="AnchorWaypoint" type="Marker3D" parent="."]
+position = Vector3(0, 0, 0.3)
+
+[node name="AnchorViewLength" type="Marker3D" parent="."]
+position = Vector3(0.2, 1.62, 2.9)
+metadata/aim_at = Vector3(-0.2, 1.1, -3.0)
+
+[node name="AnchorViewConsole" type="Marker3D" parent="."]
+position = Vector3(0.3, 1.62, 0.6)
+metadata/aim_at = Vector3(-0.55, 1.0, -1.7)
+
+[node name="Indoors" type="Node3D" parent="."]
+script = ExtResource("indoors")
+size = Vector3(1.2, 2.6, 6.2)
+sky_visible = false
+daylight = 0.0
+
+[node name="RoomTone" type="Area3D" parent="."]
+position = Vector3(0, 1.3, 0)
+script = ExtResource("zone")
+stream = ExtResource("tone")
+volume_db = -17.0
+
+[node name="Shape" type="CollisionShape3D" parent="RoomTone"]
+shape = SubResource("zoneShape")
+
+[node name="ClockTick" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0.55, 2.0, -2.55)
+stream = ExtResource("tick")
+volume_db = -22.0
+unit_size = 1.5
+max_distance = 7.0
+autoplay = true
+
+[node name="Pendant" type="Node3D" parent="."]
+position = Vector3(0, 2.15, 0.6)
+script = ExtResource("fixture")
+kind = "bulb"
+cord = 0.45
+color = Color(1, 0.8, 0.52, 1)
+energy = 0.55
+light_range = 5.0
+
+[node name="ConsoleLight" type="Node3D" parent="."]
+position = Vector3(-0.5, 1.15, -1.5)
+script = ExtResource("fixture")
+kind = "bulb"
+cord = 0.02
+color = Color(1, 0.78, 0.5, 1)
+energy = 0.35
+light_range = 3.2
+source_glow = 0.25
+shadows = false
+
+[node name="Runner" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.006, 0)
+size = Vector3(0.72, 0.012, 5.4)
+material = ExtResource("runner")
+
+[node name="RunnerEdgeW" type="CSGBox3D" parent="."]
+position = Vector3(-0.3, 0.0125, 0)
+size = Vector3(0.025, 0.002, 5.4)
+material = ExtResource("coat_mustard")
+
+[node name="RunnerEdgeE" type="CSGBox3D" parent="."]
+position = Vector3(0.3, 0.0125, 0)
+size = Vector3(0.025, 0.002, 5.4)
+material = ExtResource("coat_mustard")
+
+[node name="Console" type="Node3D" parent="."]
+position = Vector3(-0.47, 0, -1.5)
+
+[node name="Top" type="CSGBox3D" parent="Console"]
+position = Vector3(0, 0.8, 0)
+use_collision = true
+size = Vector3(0.26, 0.04, 0.95)
+material = ExtResource("walnut")
+
+[node name="Apron" type="CSGBox3D" parent="Console"]
+position = Vector3(0, 0.73, 0)
+use_collision = true
+size = Vector3(0.22, 0.1, 0.85)
+material = ExtResource("walnut")
+
+[node name="LegA" type="CSGBox3D" parent="Console"]
+position = Vector3(-0.03, 0.39, -0.4)
+use_collision = true
+size = Vector3(0.04, 0.78, 0.04)
+material = ExtResource("walnut")
+
+[node name="LegB" type="CSGBox3D" parent="Console"]
+position = Vector3(-0.03, 0.39, 0.4)
+use_collision = true
+size = Vector3(0.04, 0.78, 0.04)
+material = ExtResource("walnut")
+
+[node name="LegC" type="CSGBox3D" parent="Console"]
+position = Vector3(0.07, 0.39, -0.4)
+use_collision = true
+size = Vector3(0.04, 0.78, 0.04)
+material = ExtResource("walnut")
+
+[node name="LegD" type="CSGBox3D" parent="Console"]
+position = Vector3(0.07, 0.39, 0.4)
+use_collision = true
+size = Vector3(0.04, 0.78, 0.04)
+material = ExtResource("walnut")
+
+[node name="Shelf" type="CSGBox3D" parent="Console"]
+position = Vector3(0.02, 0.2, 0)
+size = Vector3(0.2, 0.025, 0.85)
+material = ExtResource("walnut")
+
+[node name="Lamp" type="Node3D" parent="."]
+position = Vector3(-0.5, 0.82, -1.5)
+
+[node name="Model" parent="Lamp" instance=ExtResource("tablelamp")]
+position = Vector3(-11.5782, -1.7576, -4.6453)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="AlarmClock" parent="." instance=ExtResource("alarm")]
+position = Vector3(-0.5, 0.89, -1.2)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Plant" parent="." instance=ExtResource("plant")]
+position = Vector3(-0.5, 0.82, -1.48)
+
+[node name="MirrorFrame" type="CSGBox3D" parent="."]
+position = Vector3(-0.585, 1.55, -1.5)
+size = Vector3(0.03, 0.74, 0.6)
+material = ExtResource("framemat")
+
+[node name="MirrorGlass" type="CSGBox3D" parent="."]
+position = Vector3(-0.57, 1.55, -1.5)
+size = Vector3(0.012, 0.64, 0.5)
+material = SubResource("mirror_dull")
+
+[node name="PhotoFrame" type="Node3D" parent="."]
+position = Vector3(-0.595, 1.5, -2.55)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Frame" type="CSGBox3D" parent="PhotoFrame"]
+size = Vector3(0.27, 0.32, 0.03)
+material = ExtResource("framemat")
+
+[node name="Art" type="MeshInstance3D" parent="PhotoFrame"]
+position = Vector3(0, 0, 0.0158)
+mesh = SubResource("q_photo")
+
+[node name="BotFrame" type="Node3D" parent="."]
+position = Vector3(-0.595, 1.5, 2.05)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Frame" type="CSGBox3D" parent="BotFrame"]
+size = Vector3(0.5, 0.63, 0.03)
+material = ExtResource("framemat")
+
+[node name="Art" type="MeshInstance3D" parent="BotFrame"]
+position = Vector3(0, 0, 0.0158)
+mesh = SubResource("q_bot")
+
+[node name="Clock" parent="." instance=ExtResource("clock")]
+position = Vector3(0.6, 2.0, -2.55)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Hooks" parent="." instance=ExtResource("hooks")]
+position = Vector3(0.661, 1.75, 1.9)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CoatA" type="CSGCylinder3D" parent="."]
+position = Vector3(0.540, 1.470, 1.55)
+scale = Vector3(0.7, 1, 1)
+radius = 0.2
+height = 1.05
+sides = 14
+material = ExtResource("coat_blue")
+
+[node name="CoatAShoulder" type="CSGSphere3D" parent="."]
+position = Vector3(0.570, 1.895, 1.55)
+scale = Vector3(0.45, 0.7, 1.15)
+radius = 0.13
+radial_segments = 12
+rings = 6
+material = ExtResource("coat_blue")
+
+[node name="CoatASleeve" type="CSGCylinder3D" parent="."]
+position = Vector3(0.500, 1.590, 1.714)
+scale = Vector3(1, 1, 1)
+radius = 0.05
+height = 0.65
+sides = 8
+material = ExtResource("coat_blue")
+
+[node name="CoatB" type="CSGCylinder3D" parent="."]
+position = Vector3(0.540, 1.520, 1.95)
+scale = Vector3(0.7, 1, 1)
+radius = 0.19
+height = 0.95
+sides = 14
+material = SubResource("coat_olive")
+
+[node name="CoatBShoulder" type="CSGSphere3D" parent="."]
+position = Vector3(0.570, 1.895, 1.95)
+scale = Vector3(0.45, 0.7, 1.15)
+radius = 0.13
+radial_segments = 12
+rings = 6
+material = SubResource("coat_olive")
+
+[node name="CoatBSleeve" type="CSGCylinder3D" parent="."]
+position = Vector3(0.500, 1.640, 2.106)
+scale = Vector3(1, 1, 1)
+radius = 0.05
+height = 0.59
+sides = 8
+material = SubResource("coat_olive")
+
+[node name="CoatC" type="CSGCylinder3D" parent="."]
+position = Vector3(0.540, 1.370, 2.33)
+scale = Vector3(0.7, 1, 1)
+radius = 0.21
+height = 1.1
+sides = 14
+material = ExtResource("coat_mustard")
+
+[node name="CoatCShoulder" type="CSGSphere3D" parent="."]
+position = Vector3(0.570, 1.820, 2.33)
+scale = Vector3(0.45, 0.7, 1.15)
+radius = 0.13
+radial_segments = 12
+rings = 6
+material = ExtResource("coat_mustard")
+
+[node name="CoatCSleeve" type="CSGCylinder3D" parent="."]
+position = Vector3(0.500, 1.490, 2.502)
+scale = Vector3(1, 1, 1)
+radius = 0.05
+height = 0.68
+sides = 8
+material = ExtResource("coat_mustard")
+
+[node name="WalkingStick" type="CSGCylinder3D" parent="."]
+position = Vector3(0.6, 0.45, 2.7)
+rotation_degrees = Vector3(0, 0, 6)
+radius = 0.013
+height = 0.95
+sides = 8
+material = SubResource("coat_olive")
+
+[node name="Boots" parent="." instance=ExtResource("boots")]
+position = Vector3(0.43, 0.014, 1.95)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="BootMat" type="CSGBox3D" parent="."]
+position = Vector3(0.38, 0.011, 1.95)
+size = Vector3(0.45, 0.022, 1.2)
+material = SubResource("mat_black_rubber")
+
+[node name="Umbrella" type="CSGCylinder3D" parent="."]
+position = Vector3(0.52, 0.42, 2.85)
+use_collision = true
+radius = 0.07
+height = 0.84
+sides = 14
+material = SubResource("coat_olive")
+
+[node name="HatBrim" type="CSGCylinder3D" parent="."]
+position = Vector3(0.62, 2.03, 1.95)
+radius = 0.17
+height = 0.012
+sides = 16
+material = SubResource("coat_olive")
+
+[node name="HatCrown" type="CSGCylinder3D" parent="."]
+position = Vector3(0.62, 2.08, 1.95)
+radius = 0.1
+height = 0.1
+sides = 16
+material = SubResource("coat_olive")

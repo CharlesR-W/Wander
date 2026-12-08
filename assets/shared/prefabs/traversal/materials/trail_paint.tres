@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "trail paint: waymark band (weathered red), flat colour; copy and change albedo for other routes"
+albedo_color = Color(0.62, 0.14, 0.1, 1)
+roughness = 0.85

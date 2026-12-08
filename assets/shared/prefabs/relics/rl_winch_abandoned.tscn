@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/relics/relic_winch.gd" id="s"]
+
+[node name="rl_winch_abandoned" type="Node3D"]
+script = ExtResource("s")
+slack = true
+age = 2
+metadata/summary = "timber shear-legs crane left mid-job: rope slack in a coil, hook on the ground"
+metadata/pad = Vector2(8, 14)

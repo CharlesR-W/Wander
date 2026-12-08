@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/rock/rock_stack.gd" id="s"]
+
+[node name="rock_stack_table" type="Node3D"]
+script = ExtResource("s")
+height = 26.0
+radius = 11.0
+aspect = 1.5
+top_radius = 0.8
+notch = 1.2
+flare = 0.45
+metadata/top_y = 26.0
+metadata/summary = "Tabular sea stack, flat top 26 m up that can carry a monument (RockStack.top_y()), ~33 x 22 m at the foot, wave notch and wet band at sea level"

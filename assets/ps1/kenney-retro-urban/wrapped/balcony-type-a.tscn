@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-urban/models/balcony-type-a.glb" id="1_pxj1m"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_cf7e3"]
+data = PackedVector3Array(-1.75, 0, -0.49665, 1.75, 0, -0.49665, 1.75, 0, 0.49665, 1.75, 0, 0.49665, -1.75, 0, 0.49665, -1.75, 0, -0.49665, 1.75, 0, -0.49665, -1.75, 0, -0.49665, 1.75, 0, 0.49665, -1.75, 0, 0.49665, 1.75, 0, 0.49665, -1.75, 0, -0.49665, 1.75, 0, 0.49665, 1.75, 0, -0.49665, 1.75, 0.98279995, -0.49665, 1.75, 0.98279995, -0.49665, 1.75, 0.98279995, 0.49665, 1.75, 0, 0.49665, 1.75, 0, -0.49665, 1.75, 0, 0.49665, 1.75, 0.98279995, -0.49665, 1.75, 0.98279995, 0.49665, 1.75, 0.98279995, -0.49665, 1.75, 0, 0.49665, -1.75, 0, 0.49665, -1.75, 0, -0.49665, -1.75, 0.98279995, -0.49665, -1.75, 0.98279995, -0.49665, -1.75, 0.98279995, 0.49665, -1.75, 0, 0.49665, -1.75, 0, -0.49665, -1.75, 0, 0.49665, -1.75, 0.98279995, -0.49665, -1.75, 0.98279995, 0.49665, -1.75, 0.98279995, -0.49665, -1.75, 0, 0.49665, -1.75, 0.98279995, -0.49665, -1.75, 0, -0.49665, 1.75, 0, -0.49665, 1.75, 0, -0.49665, 1.75, 0.98279995, -0.49665, -1.75, 0.98279995, -0.49665, -1.75, 0, -0.49665, -1.75, 0.98279995, -0.49665, 1.75, 0, -0.49665, 1.75, 0.98279995, -0.49665, 1.75, 0, -0.49665, -1.75, 0.98279995, -0.49665)
+backface_collision = true
+
+[node name="balcony_type_a" type="Node3D" unique_id=785200060]
+metadata/kind = "wall"
+metadata/size_m = Vector3(3.5, 0.9827677, 0.99310875)
+metadata/min_m = Vector3(-1.75, 0, -0.49655437)
+metadata/source = "res://assets/ps1/kenney-retro-urban/models/balcony-type-a.glb"
+metadata/scale = 3.5
+metadata/collision = "trimesh"
+
+[node name="Model" type="Node3D" parent="." unique_id=794659640 instance=ExtResource("1_pxj1m")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=789419088]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1156058216]
+shape = SubResource("ConcavePolygonShape3D_cf7e3")

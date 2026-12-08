@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/relics/relic_winch.gd" id="s"]
+
+[node name="rl_winch" type="Node3D"]
+script = ExtResource("s")
+metadata/summary = "timber shear-legs crane 11 m with a hand winch; hook hangs 3.5 m in front (-Z), hoist 0..1, optional cargo"
+metadata/pad = Vector2(8, 14)

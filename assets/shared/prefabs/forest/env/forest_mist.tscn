@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/weather.gd" id="weather"]
+[ext_resource type="Environment" path="res://assets/shared/prefabs/forest/env/forest_mist_look.tres" id="look"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/env_birds_wind.ogg" id="bed"]
+
+[node name="Environment" type="Node3D"]
+script = ExtResource("weather")
+state = "forest_mist"
+looks = {"forest_mist": ExtResource("look")}
+precipitation = false
+indoor_fog = 1.0
+sounds = {"forest_mist": ExtResource("bed")}
+volume_db = -6.0
+sun_shadow_distance = 40.0
+metadata/summary = "Deep forest, misty day: green ambient under the canopy, dense pale-green depth fog, bright sky in the gaps, no directional sun (SunPatch lights carry the sun)."
+metadata/shadow_policy = "No directional light. Sun through the canopy = forest kit SunPatch (spot light + cookie + fake shafts); one may cast shadows."
+metadata/ground_material = "res://assets/shared/prefabs/forest/materials/ground_forest.tres"
+metadata/ground_footstep = "grass"
+metadata/ground_shape = "map"
+metadata/frame_ms = "see docs/recipes/deep-forest.md"

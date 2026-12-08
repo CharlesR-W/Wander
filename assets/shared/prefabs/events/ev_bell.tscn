@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/events/event_bell.gd" id="s"]
+
+[node name="ev_bell" type="Node3D"]
+script = ExtResource("s")
+metadata/summary = "Bell in a timber frame: [E] rings it, distant bells answer from far-off points (answers); add fire steps to make the answer do something"

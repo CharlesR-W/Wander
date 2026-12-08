@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cmc0qd68hfiul"
+path="res://.godot/imported/curtains_motel_drawn.obj-fb06343114f428f4191199aadb3692eb.mesh"
+
+[deps]
+
+files=["res://.godot/imported/curtains_motel_drawn.obj-fb06343114f428f4191199aadb3692eb.mesh"]
+
+source_file="res://assets/shared/props/furniture/mesh/curtains_motel_drawn.obj"
+dest_files=["res://.godot/imported/curtains_motel_drawn.obj-fb06343114f428f4191199aadb3692eb.mesh", "res://.godot/imported/curtains_motel_drawn.obj-fb06343114f428f4191199aadb3692eb.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

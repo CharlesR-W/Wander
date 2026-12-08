@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/shared/materials/volcanic/lava_rock.tres" id="lava"]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/rock_moss_set_02/rock_moss_set_02.gltf" id="m0"]
+
+[sub_resource type="ConvexPolygonShape3D" id="c0"]
+
+points = PackedVector3Array(-0.60317, 0.05062, -0.27105, -0.57976, 0.03453, -0.44222, -0.57528, -0.00732, -0.39980, -0.57069, 0.00720, -0.44244, -0.53526, 0.15780, 0.46061, -0.51459, 0.21075, 0.45845, -0.51328, 0.11005, 0.46525, -0.47520, 0.18859, 0.49182, -0.45475, -0.00319, -0.46829, -0.45313, 0.22765, 0.47891, -0.40371, 0.45869, -0.05807, -0.38236, 0.43669, -0.36039, -0.24826, 0.48638, 0.02586, -0.17764, 0.03587, 0.42648, -0.10167, 0.41577, -0.49182, -0.09277, 0.43654, -0.47897, -0.02447, -0.04229, -0.30164, 0.02010, 0.42507, -0.45700, 0.42534, 0.01280, -0.28586, 0.43413, 0.02536, -0.28599, 0.49137, 0.03108, 0.31406, 0.51209, 0.17865, 0.26426, 0.54180, 0.11143, 0.30024, 0.55202, 0.12817, 0.28039, 0.60217, -0.00084, 0.09206, 0.60317, 0.00278, 0.10285)
+
+[node name="lava_boulder_small" type="Node3D"]
+
+metadata/summary = "Dark lava boulder (volcanic kit reskin of nature/rock_boulder_small: material lava_rock.tres), 1.21 x 0.98 x 0.53 m W x D x H (Poly Haven rock_moss_set_02 rock08, CC0); 1 convex collider(s); 8000 tris"
+
+metadata/radius = 0.729
+
+metadata/tris = 8000
+
+metadata/scatter = true
+
+[node name="Model0" parent="." instance=ExtResource("m0")]
+
+position = Vector3(0.89871, -0.03129, -0.77655)
+
+rotation_degrees = Vector3(0.00000, 0.00000, 0.00000)
+
+scale = Vector3(1.00000, 1.00000, 1.00000)
+
+[node name="rock_moss_set_02_rock08" parent="Model0"]
+
+material_override = ExtResource("lava")
+
+visibility_range_end = 90.0
+
+visibility_range_end_margin = 9.0
+
+visibility_range_fade_mode = 1
+
+cast_shadow = 0
+
+[node name="rock_moss_set_02_rock09" parent="Model0"]
+
+material_override = ExtResource("lava")
+
+visible = false
+
+[node name="rock_moss_set_02_rock12" parent="Model0"]
+
+material_override = ExtResource("lava")
+
+visible = false
+
+[node name="rock_moss_set_02_rock13" parent="Model0"]
+
+material_override = ExtResource("lava")
+
+visible = false
+
+[node name="rock_moss_set_02_rock10" parent="Model0"]
+
+material_override = ExtResource("lava")
+
+visible = false
+
+[node name="rock_moss_set_02_rock11" parent="Model0"]
+
+material_override = ExtResource("lava")
+
+visible = false
+
+[node name="rock_moss_set_02_rock07" parent="Model0"]
+
+material_override = ExtResource("lava")
+
+visible = false
+
+[node name="Body0" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body0"]
+
+shape = SubResource("c0")
+
+[editable path="Model0"]

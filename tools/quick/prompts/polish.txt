@@ -1,0 +1,7 @@
+You are improving an existing quick Wander level. Slug: {SLUG}. Its idea: {IDEA}
+Read docs/fast-levels/QUICK.md (the whole guide, with `./wander catalog`; its rules apply, and its
+"Polish pass" section sets this pass's render budget) and places/{SLUG}/REVIEW.md (a fresh reviewer's
+ranked fix list). Work through the fixes in order, as many as the budget allows; do not rebuild what
+works. Finish as the guide says: a full shots run, a walk that is all ok, the quality bar checked
+against the final sheet. Append to places/{SLUG}/GAPS.md anything that was missing.
+Reply with: which fixes you made, which you skipped and why, render runs used.

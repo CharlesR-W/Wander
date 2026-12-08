@@ -1,0 +1,384 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/doorway.gd" id="doorway"]
+[ext_resource type="PackedScene" path="res://assets/shared/environments/foggy_island.tscn" id="environment"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/trim_paint.tres" id="trim"]
+[ext_resource type="Material" path="res://assets/shared/materials/door_wood.tres" id="leafmat"]
+[ext_resource type="Material" path="res://assets/shared/materials/knob.tres" id="knob"]
+[ext_resource type="PackedScene" path="res://places/q2-island/modules/out_yard.tscn" id="m_out_yard"]
+[ext_resource type="PackedScene" path="res://places/q2-island/modules/out_path_slope.tscn" id="m_out_path_slope"]
+[ext_resource type="PackedScene" path="res://places/q2-island/modules/out_jetty.tscn" id="m_out_jetty"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/out_porch.tscn" id="m_out_porch"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/cur_study.tscn" id="m_cur_study"]
+[ext_resource type="PackedScene" path="res://places/q2-island/modules/out_tower.tscn" id="m_out_tower"]
+[ext_resource type="Script" path="res://core/kit/terrain.gd" id="terrain"]
+[ext_resource type="Material" path="res://assets/shared/environments/ground/grass_shore.tres" id="t_material"]
+[ext_resource type="Script" path="res://core/kit/facade.gd" id="facade"]
+[ext_resource type="Material" path="res://assets/library/textures/old_stone_wall/old_stone_wall.tres" id="f_material"]
+[ext_resource type="Script" path="res://core/kit/treeline.gd" id="treeline"]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/ocean_buoy/ocean_buoy.gltf" id="buoy"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/env_sea.ogg" id="a_sea"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/env_birds_wind.ogg" id="a_wind"]
+[ext_resource type="Script" path="res://core/kit/note.gd" id="note"]
+[ext_resource type="Environment" path="res://places/q2-island/modules/foggy_island_thick.tres" id="thicklook"]
+[ext_resource type="PackedScene" path="res://assets/library/models/boulder_01/boulder_01.gltf" id="boulder"]
+[ext_resource type="PackedScene" path="res://assets/library/models/fern_02/fern_02.gltf" id="fern"]
+[ext_resource type="PackedScene" path="res://assets/library/models/shrub_02/shrub_02.gltf" id="shrub"]
+[ext_resource type="PackedScene" path="res://assets/library/models/dry_branches_medium_01/dry_branches_medium_01.gltf" id="branches"]
+[sub_resource type="QuadMesh" id="q_fog"]
+size = Vector2(1.1, 1.5)
+[sub_resource type="StandardMaterial3D" id="m_fog"]
+shading_mode = 0
+albedo_color = Color(0.66, 0.72, 0.72, 1)
+cull_mode = 2
+
+[sub_resource type="BoxShape3D" id="sb_note"]
+size = Vector3(0.4, 0.15, 0.3)
+
+[sub_resource type="BoxShape3D" id="sb_ramp"]
+size = Vector3(0.52, 0.04, 2.0)
+
+[sub_resource type="BoxShape3D" id="sb_ramp1"]
+size = Vector3(2.0, 0.04, 0.52)
+
+[node name="Q2Island" type="Node3D"]
+script = ExtResource("place")
+title = "Q2 Island"
+metadata/nav_partition = 2
+
+[node name="Environment" parent="." instance=ExtResource("environment")]
+looks = {"foggy_island": ExtResource("thicklook")}
+
+[node name="Ground" type="Node3D" parent="."]
+position = Vector3(0, 0, -8)
+script = ExtResource("terrain")
+size = 110
+shape = "island"
+island_radius = 13
+shore = 6
+coast_noise = 1.5
+water = true
+water_level = -0.8
+relief = 0.05
+swell = 0.5
+grass = 4000
+rocks = 14
+material = ExtResource("t_material")
+footstep = "grass"
+patches_b = Array[Rect2]([Rect2(-2.5, 1.6, 5, 4.8), Rect2(1.6, 5.5, 4.8, 5), Rect2(-2.5, 9.6, 5, 4.8), Rect2(-2.5, 1.6, 5, 4.8), Rect2(-2.5, -6.4, 5, 4.8), Rect2(-2.5, 9.6, 5, 4.8), Rect2(-2, -8.2, 4, 4.8), Rect2(-2.5, -6.4, 5, 4.8), Rect2(3.4, 6, 4.8, 4), Rect2(1.6, 5.5, 4.8, 5)])
+pads = Array[AABB]([AABB(-4.2, -0.04, 3.8, 8.4, 0, 8.4), AABB(-1.5, -0.04, 0.9, 3, 0, 3.1), AABB(-1.5, 0.71, -2.2, 3, 0, 3.1), AABB(-1.5, 1.46, -4, 3, 0, 1.8), AABB(-1.5, -0.04, 12, 3, 0, 1.8), AABB(-1.6, 1.46, -5.85, 3.2, 0, 1.9), AABB(-3.65, 1.58, -10.5, 5.3, 0, 4.7), AABB(3.95, -0.04, 6.4, 1.9, 0, 3.2), AABB(5.8, 0.08, 4.8, 6.4, 0, 6.4)])
+clear = Array[AABB]([AABB(-4.54, -0.5, 3.5, 9.04, 0, 9), AABB(-1.95, -0.6, -4.5, 3.9, 0, 9), AABB(-1.95, -3, 11.5, 3.9, 0, 11.1), AABB(-2.1, 1.32, -6.3, 4.2, 0, 2.8), AABB(-4.15, 1.47, -11, 6.3, 0, 5.7), AABB(3.5, -0.18, 5.9, 2.8, 0, 4.2), AABB(5.3, -0.48, 4.3, 7.4, 0, 7.4)])
+
+[node name="yard" parent="." instance=ExtResource("m_out_yard")]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="slope" parent="." instance=ExtResource("m_out_path_slope")]
+position = Vector3(0, 0, -6)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="jetty" parent="." instance=ExtResource("m_out_jetty")]
+position = Vector3(0, 0, 9)
+rotation_degrees = Vector3(0, -180, 0)
+
+[node name="porch" parent="." instance=ExtResource("m_out_porch")]
+position = Vector3(0, 1.62, -12.6)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="study" parent="." instance=ExtResource("m_cur_study")]
+position = Vector3(-1, 1.62, -16.15)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="CapE" type="Node3D" parent="study"]
+position = Vector3(2.65, 0, 1.4)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="porch2" parent="." instance=ExtResource("m_out_porch")]
+position = Vector3(4.6, 0.12, 0)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="tower" parent="." instance=ExtResource("m_out_tower")]
+position = Vector3(9, 0.12, 0)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Joins" type="Node3D" parent="."]
+
+[node name="Join_porch-N_study-S" type="Node3D" parent="Joins"]
+position = Vector3(0, 1.62, -13.8)
+rotation_degrees = Vector3(0, -180, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "none"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="SkyPortal" type="VisibleOnScreenNotifier3D" parent="Joins/Join_porch-N_study-S" groups=["sky_portals"]]
+aabb = AABB(-0.5, 0, -0.6, 1, 2.1, 1.2)
+
+[node name="Join_porch2-N_tower-S" type="Node3D" parent="Joins"]
+position = Vector3(5.8, 0.12, 0)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.5
+depth_out = 0
+leaf = "none"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="SkyPortal" type="VisibleOnScreenNotifier3D" parent="Joins/Join_porch2-N_tower-S" groups=["sky_portals"]]
+aabb = AABB(-0.5, 0, -0.6, 1, 2.1, 1.2)
+
+[node name="Facade" type="Node3D" parent="."]
+position = Vector3(-1, 1.62, -16.15)
+script = ExtResource("facade")
+size = Vector3(5.3, 3.15, 4.7)
+material = ExtResource("f_material")
+roof = "gable"
+chimney = Vector2(0, -2)
+sign_text = "KEEPER'S HOUSE"
+windows = [{"wall": "w", "at": 0, "w": 1, "h": 1.3, "sill": 0.9, "lit": 0.6}, {"wall": "n", "at": 1.45, "w": 1.1, "h": 1.5, "sill": 0.9, "lit": 0}]
+door_openings = [{"wall": "s", "at": 1, "w": 1, "h": 2.1, "sill": 0}, {"wall": "e", "at": 1.4, "w": 1, "h": 2.1, "sill": 0}]
+metadata/modules = "study"
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="Spawn" type="Marker3D" parent="Markers"]
+position = Vector3(0, 0, 12.6)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(0, 0, 4)
+
+[node name="Waypoint_yard" type="Marker3D" parent="Markers"]
+position = Vector3(0, 0.015, 0.4)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 1
+
+[node name="Waypoint_slope" type="Marker3D" parent="Markers"]
+position = Vector3(0.2, 1.5, -11.2)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 2
+
+[node name="Waypoint_porch" type="Marker3D" parent="Markers"]
+position = Vector3(0, 1.62, -13)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 3
+
+[node name="Waypoint_study" type="Marker3D" parent="Markers"]
+position = Vector3(-0.8, 1.62, -15.65)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 4
+
+[node name="Waypoint_tower" type="Marker3D" parent="Markers"]
+position = Vector3(8.1, 0.12, -0.3)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 5
+
+[node name="Waypoint2_tower" type="Marker3D" parent="Markers"]
+position = Vector3(9, 3.52, 0)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 6
+
+[node name="Waypoint3_tower" type="Marker3D" parent="Markers"]
+position = Vector3(10.7321, 6.92, 1)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 7
+
+[node name="Shot_yard_Gate" type="Marker3D" parent="Markers"]
+position = Vector3(1.4, 1.62, 3.4)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-1.6, 0.7, -2.2)
+note = "yard: module view ViewGate"
+
+[node name="Shot_slope_Foot" type="Marker3D" parent="Markers"]
+position = Vector3(0.45, 1.62, -4.1)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.2, 1.5, -11)
+note = "slope: module view ViewFoot"
+
+[node name="Shot_slope_Top" type="Marker3D" parent="Markers"]
+position = Vector3(-0.4, 3.12, -11.6)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0.3, 0.4, -4.5)
+note = "slope: module view ViewTop"
+
+[node name="Shot_jetty_End" type="Marker3D" parent="Markers"]
+position = Vector3(0.5, 1.62, 13.2)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.6, 0.9, 3)
+note = "jetty: module view ViewEnd"
+
+[node name="Shot_porch_Approach" type="Marker3D" parent="Markers"]
+position = Vector3(1.3, 3.12, -12)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.4, 3.02, -14.2)
+note = "porch: module view ViewApproach"
+
+[node name="Shot_study_Desk" type="Marker3D" parent="Markers"]
+position = Vector3(-1.5, 3.24, -14.45)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0.7, 2.62, -18.05)
+note = "study: module view ViewDesk"
+
+[node name="Shot_study_Shelves" type="Marker3D" parent="Markers"]
+position = Vector3(0.8, 3.24, -14.65)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-3, 3.02, -17.15)
+note = "study: module view ViewShelves"
+
+[node name="Shot_tower_Lamp" type="Marker3D" parent="Markers"]
+position = Vector3(7.9, 8.54, 1.9)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(9, 8.92, 0)
+note = "tower: module view ViewLamp"
+
+[node name="Shot_tower_Sea" type="Marker3D" parent="Markers"]
+position = Vector3(7.4, 8.5, -0.6)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-1, 3.0, -14)
+note = "tower: module view ViewSea"
+
+[node name="Shot_tower_Outside" type="Marker3D" parent="Markers"]
+position = Vector3(0.5, 1.72, 6)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(9, 5.12, 0)
+note = "tower: module view ViewOutside"
+
+[node name="Buoy1" parent="." instance=ExtResource("buoy")]
+position = Vector3(-2.6, -0.7, 12.6)
+
+[node name="Buoy2" parent="." instance=ExtResource("buoy")]
+position = Vector3(3.4, -0.8, 16.5)
+rotation_degrees = Vector3(0, 40, 6)
+
+[node name="SeaSound" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 0.5, 12)
+stream = ExtResource("a_sea")
+autoplay = true
+unit_size = 8.0
+max_distance = 60.0
+
+[node name="WindSound" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(2, 3, -2)
+stream = ExtResource("a_wind")
+autoplay = true
+unit_size = 12.0
+max_distance = 60.0
+
+[node name="DeskNote" type="StaticBody3D" parent="."]
+position = Vector3(0.85, 2.4, -17.6)
+script = ExtResource("note")
+prompt = "Read the keeper's note"
+text = "The brass instrument turns by itself when the fog is thick. I have stopped winding it. If you have come up from the jetty, go and see the sea from the tower. Then you will understand why I never left."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DeskNote"]
+shape = SubResource("sb_note")
+
+
+
+[node name="WindowFog" type="MeshInstance3D" parent="."]
+position = Vector3(0.45, 3.27, -18.44)
+mesh = SubResource("q_fog")
+surface_material_override/0 = SubResource("m_fog")
+
+[node name="Boulder1" parent="." instance=ExtResource("boulder")]
+position = Vector3(-3.0, -0.3, 6.2)
+rotation_degrees = Vector3(0, 30, 0)
+
+[node name="Boulder2" parent="." instance=ExtResource("boulder")]
+position = Vector3(3.2, -0.4, 7.4)
+rotation_degrees = Vector3(0, 110, 0)
+
+[node name="Boulder3" parent="." instance=ExtResource("boulder")]
+position = Vector3(-4.2, -0.5, 9.0)
+
+[node name="Fern1" parent="." instance=ExtResource("fern")]
+position = Vector3(-3.3, 0, -1.6)
+
+[node name="Fern2" parent="." instance=ExtResource("fern")]
+position = Vector3(-3.0, 0, 2.2)
+
+[node name="Shrub1" parent="." instance=ExtResource("shrub")]
+position = Vector3(3.5, 0, -1.2)
+
+[node name="Branches1" parent="." instance=ExtResource("branches")]
+position = Vector3(-2.0, 0, 3.0)
+
+[node name="FarRock1" parent="." instance=ExtResource("boulder")]
+position = Vector3(38, -1.5, -22)
+rotation_degrees = Vector3(0, 70, 0)
+scale = Vector3(7, 7, 7)
+
+[node name="FarRock2" parent="." instance=ExtResource("boulder")]
+position = Vector3(46, -1.5, -10)
+rotation_degrees = Vector3(0, 200, 0)
+scale = Vector3(11, 9, 11)
+
+[node name="FarRock3" parent="." instance=ExtResource("boulder")]
+position = Vector3(-34, -1.5, 22)
+rotation_degrees = Vector3(0, 10, 0)
+scale = Vector3(9, 8, 9)
+
+[node name="FarRock4" parent="." instance=ExtResource("boulder")]
+position = Vector3(24, -1.5, 40)
+scale = Vector3(14, 10, 12)
+
+[node name="StudyFill" type="OmniLight3D" parent="."]
+position = Vector3(-2.3, 3.9, -16.6)
+light_color = Color(1, 0.78, 0.5, 1)
+light_energy = 0.7
+omni_range = 3.5
+shadow_enabled = false
+
+[node name="DeskSpot" type="OmniLight3D" parent="."]
+position = Vector3(0.8, 3.5, -17.3)
+light_color = Color(1, 0.8, 0.5, 1)
+light_energy = 0.5
+omni_range = 1.6
+shadow_enabled = false

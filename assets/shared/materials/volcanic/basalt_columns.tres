@@ -1,0 +1,39 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://core/kit/volcanic/basalt.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Rock014/Rock014_2K-JPG_Color.jpg" id="alb"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Rock014/Rock014_2K-JPG_NormalGL.jpg" id="nrm"]
+
+[sub_resource type="FastNoiseLite" id="n"]
+noise_type = 1
+frequency = 0.02
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="nt"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("n")
+
+[resource]
+resource_name = "basalt columns (core/kit/volcanic/basalt.gdshader): Rock014 darkened, cross joints, pale arrises, lichen spots, moss on the tops"
+render_priority = 0
+shader = ExtResource("shader")
+shader_parameter/albedo_tex = ExtResource("alb")
+shader_parameter/normal_tex = ExtResource("nrm")
+shader_parameter/spot_noise = SubResource("nt")
+shader_parameter/tex_size = 2.5
+shader_parameter/tint = Color(0.6, 0.59, 0.57, 1)
+shader_parameter/roughness = 0.88
+shader_parameter/normal_depth = 0.9
+shader_parameter/joint_dark = 0.45
+shader_parameter/joint_width = 0.03
+shader_parameter/joint_dip = 0.12
+shader_parameter/arris_light = 0.35
+shader_parameter/arris_width = 0.1
+shader_parameter/lichen_color = Color(0.5, 0.52, 0.47, 1)
+shader_parameter/lichen = 0.16
+shader_parameter/lichen_size = 2.2
+shader_parameter/moss_color = Color(0.2, 0.23, 0.08, 1)
+shader_parameter/top_moss = 0.4
+shader_parameter/side_moss = 0.08

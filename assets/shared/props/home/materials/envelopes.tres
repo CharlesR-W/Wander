@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/shared/props/home/art/envelopes.png" id="t"]
+
+[resource]
+resource_name = "envelopes"
+albedo_texture = ExtResource("t")
+roughness = 0.9

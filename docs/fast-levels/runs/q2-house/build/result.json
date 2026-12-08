@@ -1,0 +1,153 @@
+{
+ "duration_api_ms": 371461,
+ "stop_reason": "end_turn",
+ "session_id": "ada1914b-1dc3-41e3-97bd-f86ab47f8064",
+ "total_cost_usd": 1.2708485999999999,
+ "usage": {
+  "input_tokens": 130,
+  "cache_creation_input_tokens": 97270,
+  "cache_read_input_tokens": 4412651,
+  "output_tokens": 44009,
+  "output_tokens_details": {
+   "thinking_tokens": 27319
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 97270,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 826,
+    "cache_read_input_tokens": 115051,
+    "cache_creation_input_tokens": 918,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 918
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1445,
+   "outputTokens": 18,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00015350000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 130,
+   "outputTokens": 44009,
+   "cacheReadInputTokens": 4412651,
+   "cacheCreationInputTokens": 97270,
+   "webSearchRequests": 0,
+   "costUSD": 1.2706950999999997,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 27319,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 97270,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 68,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**What I built.** `q2-house` is a dusk walk through a grandmother's house, in the order the idea gave. It runs from a front garden and porch into a hall with coats on hooks, a kitchen, a living room, a narrow stair and a dust-sheeted attic. The kitchen is trimmed to one chair, one plate and a readable note. In the living room the armchair now faces the window and the TV is dark. A clock ticks in the hall, and the attic has white boxes standing in for dust sheets.\n\n**Render runs.** I used 15 of 15: 1 draft shots, 3 full shots and 10 walks (counting generously), plus a final perf run on top of that. That is at or over the budget.\n\n**Quality bar**\n1. Light and darkness: pass.\n2. Surfaces and textures: pass.\n3. Nothing floating, sunk or intersecting: pass, though I only checked the views by eye.\n4. No bare wall or floor filling a view: pass, with the hall's left wall on the bare side.\n5. World edge and windows: pass.\n6. Named elements visible: pass. Coats, the table for one, the dark TV, the chair at the window and the sheeted attic all show. I didn't catch the kitchen note in a frame.\n7. `walk` all ok: **fail**. The first leg gets stuck at the 0.12 m porch step. The stair and attic legs return `no_nav_path`, and I never found out why. The spawn view does make me want to walk in.\n8. Perf, target median \u2264 40 ms: **fail**. The spawn view is 39.4 ms, which passes. The hall view is 55.0 ms, which fails.\n\n**places/q2-house/GAPS.md**\n```\n# GAPS\n- No dust-sheet / draped-furniture prop; used plain CSG boxes (look blocky).\n- `walk` reports no_nav_path for stair_half joined at living.W (yaw 90) and the attic; reason unfound after ~8 runs (ruled out: facade, side table, terrain relief). Joining the stair east of the kitchen made the whole interior unnavigable. Hall-N join overlaps any side room (stair 2.7 wide vs hall 1.5).\n- `walk` stuck at the out_porch step (-0.12) when the first leg starts from the yard; a Waypoint on the stoop fails.\n- No grandmother-style props (photo frames, knitting, coats are module-only).\n- ~35 min lost on the walk/stair nav; 0 downloads.\n```",
+ "ttft_ms": 1719,
+ "type": "result",
+ "duration_ms": 1136564,
+ "uuid": "35e75e25-b27e-40c3-97eb-f61d360843ff",
+ "ttft_stream_ms": 1402,
+ "time_to_request_ms": 145,
+ "first_content_frame_ms": 1402,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1445,
+   "outputTokens": 18,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00015350000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 130,
+   "outputTokens": 44009,
+   "cacheReadInputTokens": 4412651,
+   "cacheCreationInputTokens": 97270,
+   "webSearchRequests": 0,
+   "costUSD": 1.2706950999999997,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 27319,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 97270,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2026-12-22T01:53:32.688Z",
+ "written_at": "2026-12-07T20:10:52.229Z"
+}

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/volcanic/basalt_columns.gd" id="s"]
+
+[node name="BasaltCauseway" type="Node3D"]
+script = ExtResource("s")
+metadata/summary = "BasaltColumns field: a walkable causeway / island top of stepped hex columns in `extent` or `outline`, with an invisible ramp collision"
+mode = "field"
+extent = Vector2(8, 5)
+radius = 0.5
+top = 0.4
+dome = 1.2
+top_noise = 0.45
+step = 0.15
+edge_ramp = true
+rubble = 8

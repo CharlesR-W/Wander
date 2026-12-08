@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/rock/rock_overhang.gd" id="s"]
+
+[node name="rock_overhang" type="Node3D"]
+script = ExtResource("s")
+width = 22.0
+wall_above = 7.0
+end_taper = 6.0
+metadata/summary = "Overhang / ledge: 22 m wide shelf 2.8 m over the ground (walkable top at 4.8 m), recess 3 m deep, wall 7 m above; face toward -Z, back against a slope or cliff"

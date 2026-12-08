@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bfb156h2jprij"
+path="res://.godot/imported/radiator_column.obj-872c121213a0929cb5055f92db666c24.mesh"
+
+[deps]
+
+files=["res://.godot/imported/radiator_column.obj-872c121213a0929cb5055f92db666c24.mesh"]
+
+source_file="res://assets/shared/props/home/mesh/radiator_column.obj"
+dest_files=["res://.godot/imported/radiator_column.obj-872c121213a0929cb5055f92db666c24.mesh", "res://.godot/imported/radiator_column.obj-872c121213a0929cb5055f92db666c24.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/furniture/mesh/dresser_motel.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_wood_dark.tres" id="wooddark"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_wood_panel.tres" id="wood"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_brass.tres" id="brass"]
+
+[sub_resource type="BoxShape3D" id="shape_1p39_0p84_0p522"]
+size = Vector3(1.39, 0.84, 0.522)
+
+[node name="DresserMotel" type="StaticBody3D"]
+metadata/summary = "Motel dresser: six drawers with proud fronts and shadow gaps, brass bar pulls, chamfered dark top, recessed plinth; front -Z, top at 0.84 m, 1.39x0.52x0.84 m, gen_room_furniture.py, box collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("wooddark")
+surface_material_override/1 = ExtResource("wood")
+surface_material_override/2 = ExtResource("brass")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.42, -0.006)
+shape = SubResource("shape_1p39_0p84_0p522")

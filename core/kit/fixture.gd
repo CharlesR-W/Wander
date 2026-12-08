@@ -33,6 +33,10 @@ extends Node3D
 ## Diameter of the opal dome (dome only).
 @export var dome_diameter := 0.4:
 	set(v): dome_diameter = v; _queue()
+## panel/dome only: the small unshadowed OmniLight3D that lights the ceiling around the source.
+## It is a second light (per-pixel cost); turn it off where the room has other light on its ceiling.
+@export var ceiling_fill := true:
+	set(v): ceiling_fill = v; _queue()
 ## Flicker amount 0..1 (dying fluorescent tube etc.).
 @export_range(0.0, 1.0) var flicker := 0.0:
 	set(v):
@@ -144,8 +148,11 @@ func _rebuild() -> void:
 			fill.light_energy = 0.25 * energy
 			fill.light_color = color
 			fill.light_indirect_energy = 0.5
-			add_child(fill, false, Node.INTERNAL_MODE_FRONT)
-			_fill = fill
+			if ceiling_fill:
+				add_child(fill, false, Node.INTERNAL_MODE_FRONT)
+				_fill = fill
+			else:
+				fill.free()
 		"dome":
 			var r := dome_diameter / 2.0
 			var rim := CylinderMesh.new(); rim.top_radius = r; rim.bottom_radius = r; rim.height = 0.02
@@ -169,15 +176,19 @@ func _rebuild() -> void:
 			fill.light_energy = 0.25 * energy
 			fill.light_color = color
 			fill.light_indirect_energy = 0.5
-			add_child(fill, false, Node.INTERNAL_MODE_FRONT)
-			_fill = fill
+			if ceiling_fill:
+				add_child(fill, false, Node.INTERNAL_MODE_FRONT)
+				_fill = fill
+			else:
+				fill.free()
 		"bulb":
 			var sph := SphereMesh.new(); sph.radius = 0.04; sph.height = 0.1
 			_mat = _emissive(8.0 * energy)
 			_mesh(sph, Vector3.ZERO, _mat)
-			var cyl := CylinderMesh.new(); cyl.top_radius = 0.004; cyl.bottom_radius = 0.004; cyl.height = cord
-			var cm := StandardMaterial3D.new(); cm.albedo_color = Color(0.05, 0.05, 0.05)
-			_mesh(cyl, Vector3(0, 0.05 + cord / 2, 0), cm)
+			if cord > 0.005:   # a zero-height cord mesh has degenerate normals ("Vector3 cannot be normalized")
+				var cyl := CylinderMesh.new(); cyl.top_radius = 0.004; cyl.bottom_radius = 0.004; cyl.height = cord
+				var cm := StandardMaterial3D.new(); cm.albedo_color = Color(0.05, 0.05, 0.05)
+				_mesh(cyl, Vector3(0, 0.05 + cord / 2, 0), cm)
 			var o := OmniLight3D.new(); o.omni_range = light_range; o.light_size = 0.04
 			o.position = Vector3(0, -0.06, 0)
 			_light = o

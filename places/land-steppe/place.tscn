@@ -1,0 +1,378 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/doorway.gd" id="doorway"]
+[ext_resource type="PackedScene" path="res://assets/shared/environments/vista_moonlit.tscn" id="environment"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/trim_paint.tres" id="trim"]
+[ext_resource type="Material" path="res://assets/shared/materials/door_wood.tres" id="leafmat"]
+[ext_resource type="Material" path="res://assets/shared/materials/knob.tres" id="knob"]
+[ext_resource type="Script" path="res://core/kit/terrain.gd" id="terrain"]
+[ext_resource type="Material" path="res://places/land-steppe/materials/ground_steppe.tres" id="t_material"]
+[ext_resource type="Script" path="res://core/kit/module_lights.gd" id="module_lights"]
+[ext_resource type="Environment" path="res://places/land-steppe/materials/look_steppe_moon.tres" id="look_override"]
+[ext_resource type="Texture2D" path="res://assets/shared/prefabs/nature/textures/moor_tufts_grass.png" id="gt_moor_tufts_grass"]
+[ext_resource type="Texture2D" path="res://assets/shared/prefabs/nature/textures/moor_tufts_heath.png" id="gt_moor_tufts_heath"]
+[ext_resource type="Script" path="res://core/kit/farland.gd" id="farland"]
+[ext_resource type="Script" path="res://assets/shared/prefabs/nature/nature_scatter.gd" id="nature_scatter"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/tree_oak_wind.tscn" id="sc_tree_oak_wind"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/tree_oak_wind_b.tscn" id="sc_tree_oak_wind_b"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/shrub_gorse.tscn" id="sc_shrub_gorse"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_boulder_small.tscn" id="sc_rock_boulder_small"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_boulder_medium.tscn" id="sc_rock_boulder_medium"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/nature/rock_outcrop.tscn" id="sc_rock_outcrop"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/landmarks/lm_barn_silo.tscn" id="pf_lm_barn_silo"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/landmarks/lm_standing_stones.tscn" id="pf_lm_standing_stones"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/landmarks/lm_radio_mast.tscn" id="pf_lm_radio_mast"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/landmarks/lm_wind_turbine.tscn" id="pf_lm_wind_turbine"]
+[ext_resource type="PackedScene" path="res://places/land-steppe/extras.tscn" id="pf_extras"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/water/water_lake.tscn" id="water_lake"]
+
+[node name="LandSteppe" type="Node3D"]
+script = ExtResource("place")
+title = "Land Steppe"
+vfog_grid = Vector2i(64, 64)
+shadow_filter = 1
+metadata/nav_cell = 0.25
+metadata/nav_parse = 1
+metadata/scaffold_hash = "3fa1a6c3afd23f30"
+
+[node name="ModuleLights" type="Node" parent="."]
+script = ExtResource("module_lights")
+
+[node name="Environment" parent="." instance=ExtResource("environment")]
+looks = {"vista_moonlit": ExtResource("look_override")}
+
+[node name="Ground" type="Node3D" parent="."]
+script = ExtResource("terrain")
+shape = "map"
+material = ExtResource("t_material")
+height_map = "res://places/land-steppe/terrain/height.r16"
+size = 480
+cell = 2
+chunk = 64
+horizon = 3000
+relief = 0.1
+swell = 0
+far_relief = 0
+water = false
+rocks = 0
+grass = 150000
+grass_textures = Array[Texture2D]([ExtResource("gt_moor_tufts_grass"), ExtResource("gt_moor_tufts_grass"), ExtResource("gt_moor_tufts_heath")])
+grass_height = Vector2(0.15, 0.36)
+grass_width = 1.2
+grass_tint = Color(0.78, 0.74, 0.55, 1)
+grass_fade = Vector2(14, 26)
+grass_thin = 0.6
+grass_margin = 0.6
+footstep = "grass"
+pads = Array[AABB]([AABB(-41, 16.8251, 69, 26, 0, 38), AABB(126.7564, 28.2115, 66.9751, 46.4871, 0, 56.0499), AABB(165, 46.9961, -231, 20, 0, 12), AABB(-487.3768, 49.3667, -537.3768, 34.7537, 0, 34.7537), AABB(-336.2503, 50.3721, -596.2503, 32.5005, 0, 32.5005), AABB(-185, 50.1114, -555, 30, 0, 30), AABB(-36.9416, 51.0572, -616.9416, 33.8832, 0, 33.8832), AABB(134.2355, 52.4548, -575.7645, 31.529, 0, 31.529), AABB(312.2091, 47.8776, -637.7909, 35.5818, 0, 35.5818), AABB(463.5142, 49.3693, -586.4858, 32.9715, 0, 32.9715)])
+clear = Array[AABB]([AABB(-42, 16.8251, 68, 28, 0, 40), AABB(125.7564, 28.2115, 65.9751, 48.4871, 0, 58.0499), AABB(164, 46.9961, -232, 22, 0, 14), AABB(-488.3768, 49.3667, -538.3768, 36.7537, 0, 36.7537), AABB(-337.2503, 50.3721, -597.2503, 34.5005, 0, 34.5005), AABB(-186, 50.1114, -556, 32, 0, 32), AABB(-37.9416, 51.0572, -617.9416, 35.8832, 0, 35.8832), AABB(133.2355, 52.4548, -576.7645, 33.529, 0, 33.529), AABB(311.2091, 47.8776, -638.7909, 37.5818, 0, 37.5818), AABB(462.5142, 49.3693, -587.4858, 34.9715, 0, 34.9715)])
+
+[node name="Ranges" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+script = ExtResource("farland")
+radius = 1300
+far_radius = 3300
+layers = 3
+height = Vector2(40, 190)
+arc = 360
+arc_center = 0
+coverage = Vector2(0.4, 0.7)
+ridged = 0.35
+
+[node name="ShelterBelt" type="Node3D" parent="."]
+position = Vector3(-52, 0, 95)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("sc_tree_oak_wind"), ExtResource("sc_tree_oak_wind_b"), ExtResource("sc_shrub_gorse")])
+weights = PackedFloat32Array(1, 1, 1.5)
+count = 14
+extent = Vector2(8, 50)
+clumping = 0.2
+spacing = 5
+seed = 4
+
+[node name="LoneTree" type="Node3D" parent="."]
+position = Vector3(60, 0, 150)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("sc_tree_oak_wind")])
+count = 1
+extent = Vector2(2, 2)
+seed = 9
+
+[node name="Rocks" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("sc_rock_boulder_small"), ExtResource("sc_rock_boulder_medium"), ExtResource("sc_rock_outcrop")])
+avoid = Array[Rect2]([Rect2(80, 50, 50, 45)])
+count = 40
+extent = Vector2(480, 480)
+clumping = 0.6
+seed = 6
+
+[node name="FarRocks" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+script = ExtResource("nature_scatter")
+ground = NodePath("../Ground")
+items = Array[PackedScene]([ExtResource("sc_rock_boulder_medium"), ExtResource("sc_rock_outcrop"), ExtResource("sc_shrub_gorse")])
+weights = PackedFloat32Array(1, 1, 1)
+avoid = Array[Rect2]([Rect2(120, -250, 80, 50), Rect2(70, 40, 70, 70)])
+count = 800
+extent = Vector2(1100, 1100)
+clumping = 0.7
+clump_scale = 60
+spacing = 3
+seed = 12
+
+[node name="Joins" type="Node3D" parent="."]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="barn" parent="Props" instance=ExtResource("pf_lm_barn_silo")]
+position = Vector3(-28, 16.8251, 88)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="stones" parent="Props" instance=ExtResource("pf_lm_standing_stones")]
+position = Vector3(150, 28.2115, 95)
+rotation_degrees = Vector3(0, 20, 0)
+
+[node name="mast" parent="Props" instance=ExtResource("pf_lm_radio_mast")]
+position = Vector3(175, 46.9961, -225)
+
+[node name="t1" parent="Props" instance=ExtResource("pf_lm_wind_turbine")]
+position = Vector3(-470, 49.3667, -520)
+rotation_degrees = Vector3(0, 10, 0)
+
+[node name="t2" parent="Props" instance=ExtResource("pf_lm_wind_turbine")]
+position = Vector3(-320, 50.3721, -580)
+rotation_degrees = Vector3(0, 5, 0)
+
+[node name="t3" parent="Props" instance=ExtResource("pf_lm_wind_turbine")]
+position = Vector3(-170, 50.1114, -540)
+
+[node name="t4" parent="Props" instance=ExtResource("pf_lm_wind_turbine")]
+position = Vector3(-20, 51.0572, -600)
+rotation_degrees = Vector3(0, 8, 0)
+
+[node name="t5" parent="Props" instance=ExtResource("pf_lm_wind_turbine")]
+position = Vector3(150, 52.4548, -560)
+rotation_degrees = Vector3(0, 3, 0)
+
+[node name="t6" parent="Props" instance=ExtResource("pf_lm_wind_turbine")]
+position = Vector3(330, 47.8776, -620)
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="t7" parent="Props" instance=ExtResource("pf_lm_wind_turbine")]
+position = Vector3(480, 49.3693, -570)
+rotation_degrees = Vector3(0, 6, 0)
+
+[node name="extras" parent="Props" instance=ExtResource("pf_extras")]
+
+[node name="Water" type="Node3D" parent="."]
+
+[node name="pond" parent="Water" instance=ExtResource("water_lake")]
+position = Vector3(-175, 16.6007, 62)
+sill = 0.3
+clarity = 0.8
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="Spawn" type="Marker3D" parent="Markers"]
+position = Vector3(-205, 17.4805, 195)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(175, 60, -225)
+
+[node name="Wp01" type="Marker3D" parent="Markers"]
+position = Vector3(-160, 15.9532, 150)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 1
+
+[node name="Wp02" type="Marker3D" parent="Markers"]
+position = Vector3(-110, 17.4829, 100)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 2
+
+[node name="WpBarn" type="Marker3D" parent="Markers"]
+position = Vector3(-60, 17.997, 70)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 3
+
+[node name="Wp04" type="Marker3D" parent="Markers"]
+position = Vector3(-20, 18.4265, 30)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 4
+
+[node name="WpJunction" type="Marker3D" parent="Markers"]
+position = Vector3(20, 18.6837, -10)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 5
+
+[node name="Wp06" type="Marker3D" parent="Markers"]
+position = Vector3(40, 16.5608, -60)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 6
+
+[node name="Wp07" type="Marker3D" parent="Markers"]
+position = Vector3(55, 17.0956, -110)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 7
+
+[node name="WpGap" type="Marker3D" parent="Markers"]
+position = Vector3(70, 23.653, -150)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 8
+
+[node name="Wp09" type="Marker3D" parent="Markers"]
+position = Vector3(100, 32.0602, -190)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 9
+
+[node name="Wp10" type="Marker3D" parent="Markers"]
+position = Vector3(140, 41.0079, -215)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 10
+
+[node name="WpMast" type="Marker3D" parent="Markers"]
+position = Vector3(170, 46.9961, -222)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 11
+
+[node name="Wp12" type="Marker3D" parent="Markers"]
+position = Vector3(70, 23.653, -150)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 12
+
+[node name="WpJunction2" type="Marker3D" parent="Markers"]
+position = Vector3(20, 18.6837, -10)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 13
+
+[node name="Wp14" type="Marker3D" parent="Markers"]
+position = Vector3(70, 19.5109, 20)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 14
+
+[node name="Wp15" type="Marker3D" parent="Markers"]
+position = Vector3(120, 24.1569, 70)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 15
+
+[node name="WpStones" type="Marker3D" parent="Markers"]
+position = Vector3(150, 28.2115, 85)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 16
+
+[node name="Wp17" type="Marker3D" parent="Markers"]
+position = Vector3(110, 23.0051, 150)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 17
+
+[node name="Wp18" type="Marker3D" parent="Markers"]
+position = Vector3(50, 18.6205, 200)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 18
+
+[node name="Wp19" type="Marker3D" parent="Markers"]
+position = Vector3(-60, 16.9474, 220)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 19
+
+[node name="Wp20" type="Marker3D" parent="Markers"]
+position = Vector3(-150, 18.0271, 215)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 20
+
+[node name="WpHome" type="Marker3D" parent="Markers"]
+position = Vector3(-205, 17.4805, 195)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 21
+
+[node name="ShotStart" type="Marker3D" parent="Markers"]
+position = Vector3(-205, 19.1005, 195)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(175, 40, -225)
+note = "start: the plain, the mast's red light far off"
+
+[node name="ShotBarn" type="Marker3D" parent="Markers"]
+position = Vector3(-80, 19.767, 95)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-28, 24, 88)
+note = "the barn with its one lit window"
+
+[node name="ShotEscarpment" type="Marker3D" parent="Markers"]
+position = Vector3(20, 20.3037, -10)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(60, 40, -170)
+note = "junction: the escarpment line and the gap"
+
+[node name="ShotMast" type="Marker3D" parent="Markers"]
+position = Vector3(150, 46.9285, -212)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(175, 56, -225)
+note = "on the plateau: the mast and beacon"
+
+[node name="ShotTurbines" type="Marker3D" parent="Markers"]
+position = Vector3(90, 29.9463, -170)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-100, 85, -560)
+note = "the turbine line on the skyline"
+
+[node name="ShotStones" type="Marker3D" parent="Markers"]
+position = Vector3(100, 23.0087, 70)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(150, 30, 95)
+note = "stones on their rise"
+
+[node name="ShotPlain" type="Marker3D" parent="Markers"]
+position = Vector3(60, 19.538, 150)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-200, 22, 60)
+note = "mid-plain, looking west across the open grass"
+
+[node name="ShotBack" type="Marker3D" parent="Markers"]
+position = Vector3(150, 29.8315, 85)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-205, 24, 195)
+note = "from the stones: back across the plain"

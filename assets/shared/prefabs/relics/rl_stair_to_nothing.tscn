@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/relics/relic_stair.gd" id="s"]
+
+[node name="rl_stair_to_nothing" type="Node3D"]
+script = ExtResource("s")
+width = 5.0
+rise = 9.0
+top = 1
+solid = false
+cheeks = 0.0
+age = 2
+metadata/summary = "a stair climbing to nothing: 5 m wide, 9 m up on a soffit and piers, ending in air; climbs toward -Z (21 m run)"

@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/desert/mesh/palm_date_a.obj" id="mesh"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/desert/mesh/palm_date_a_far.obj" id="far"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/desert/mesh/palm_date_a_shadow.obj" id="shadow"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/desert/materials/palm_date_a_bark.tres" id="bark"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/desert/materials/palm_date_a_leaf.tres" id="leaf"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/desert/materials/palm_date_a_far.tres" id="farmat"]
+
+[sub_resource type="CylinderShape3D" id="trunk"]
+radius = 0.297
+height = 3.0
+
+[node name="palm_date_a" type="Node3D"]
+metadata/summary = "Date palm (Phoenix dactylifera), mature: straight rough trunk, dense crown of long arching fronds, dead fronds hanging under it. Crown 9.1 x 9.7 m, 13.9 m tall (generated, gen_palms.py; bark Poly Haven palm_bark, fronds GPT-image art). Near 1548 tris (190 m2 of frond cards) to 32 m (dithered crossfade +-4 m), then a 84-tri trimmed crossed impostor; shadows from an opaque 564-tri proxy; trunk collider"
+metadata/radius = 2.92
+metadata/scatter = true
+metadata/tris = 1548
+metadata/tris_far = 84
+metadata/height = 13.9
+
+[node name="Near" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("bark")
+surface_material_override/1 = ExtResource("leaf")
+visibility_range_end = 40.0
+
+[node name="Far" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("far")
+surface_material_override/0 = ExtResource("farmat")
+visibility_range_begin = 24.0
+
+[node name="Shadow" type="MeshInstance3D" parent="."]
+cast_shadow = 3
+mesh = ExtResource("shadow")
+visibility_range_end = 40.0
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("trunk")

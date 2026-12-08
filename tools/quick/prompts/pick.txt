@@ -1,0 +1,8 @@
+Prepare choices for a quick Wander level; do not build it yet. Slug: {SLUG}.
+Idea: {IDEA}
+Read docs/fast-levels/QUICK.md (the whole guide) and run `./wander catalog`. Then make three distinct
+options, each buildable from the catalogue (environment, 3-6 modules, the one or two touches that make
+it this idea): `./wander concept {SLUG} "<prompt>" -n 1` once per option (about 1-2 min each).
+Write places/{SLUG}/PICK.md: per option a name, the concept image path, two sentences on the mood,
+the environment, the module list with joins, the route, and the touches. Make nothing else.
+Reply with the three option names and one line each.

@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/weather.gd" id="weather"]
+[ext_resource type="Environment" path="res://places/adv-canyon/materials/look_afternoon.tres" id="look"]
+[ext_resource type="Environment" path="res://places/adv-canyon/materials/look_dusk.tres" id="look_dusk"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/out_wind_soft.ogg" id="bed"]
+
+[ext_resource type="PackedScene" path="res://assets/shared/environments/vista_drift.tscn" id="drift"]
+
+[node name="Environment" type="Node3D"]
+script = ExtResource("weather")
+state = "vista_desert"
+looks = {"vista_desert": ExtResource("look"), "vista_desert_dusk": ExtResource("look_dusk"), "adv_dusk": ExtResource("look_dusk")}
+precipitation = false
+indoor_fog = 1.0
+sounds = {"vista_desert": ExtResource("bed"), "vista_desert_dusk": ExtResource("bed"), "adv_dusk": ExtResource("bed")}
+volume_db = -6.0
+sun_shadow_distance = 120.0
+metadata/summary = "adv-canyon: vista_desert with the place's late-afternoon and dusk looks and sun shadows to 120 m (perf). From: Vista, desert afternoon (desert kit): warm sun 34 deg up from the south-west, clear sky, terracotta bounce in shadows, warm dust haze to ~3 km."
+metadata/shadow_policy = "Sun shadows to 40 m (2 splits). No volumetric fog: exponential fog with aerial perspective does the distance."
+metadata/ground_material = "res://assets/shared/materials/desert/ground_desert.tres"
+metadata/ground_footstep = "gravel"
+metadata/ground_shape = "island"
+metadata/frame_ms = "not yet measured"
+
+[node name="Drift" parent="." instance=ExtResource("drift")]

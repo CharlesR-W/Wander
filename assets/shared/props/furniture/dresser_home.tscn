@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/painted_wooden_cabinet/painted_wooden_cabinet.gltf" id="dresser"]
+
+[sub_resource type="BoxShape3D" id="colDresser"]
+size = Vector3(1.135, 0.83, 0.586)
+
+[node name="DresserHome" type="Node3D"]
+metadata/summary = "Painted wooden dresser, drawers and doors, 1.13x0.59x0.83 m, from home_bedroom Dresser, collider: box"
+
+[node name="Pivot" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Dresser" type="Node3D" parent="Pivot"]
+position = Vector3(0, 0, 0)
+
+[node name="Model" parent="Pivot/Dresser" instance=ExtResource("dresser")]
+scale = Vector3(0.95, 0.7, 0.95)
+
+[node name="Body" type="StaticBody3D" parent="Pivot/Dresser"]
+
+[node name="Shape" type="CollisionShape3D" parent="Pivot/Dresser/Body"]
+position = Vector3(0, 0.415, 0)
+shape = SubResource("colDresser")

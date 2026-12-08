@@ -1,0 +1,13 @@
+status COMPLETE
+usage_source result aggregate
+wall_clock_s 44
+api_calls 6
+render_commands 0
+input 12
+cache_write 16177
+cache_read 167495
+output 3872
+weighted_units 56343
+reported_cost_usd 0.2405717
+num_turns 10
+duration_ms 42159

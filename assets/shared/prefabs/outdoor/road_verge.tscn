@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/library/textures/Concrete046/Concrete046.tres" id="concrete"]
+[ext_resource type="Material" path="res://assets/library/textures/Grass001/Grass001.tres" id="grass"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/outdoor/mesh/road_verge.obj" id="mesh"]
+
+[sub_resource type="BoxShape3D" id="kerb"]
+size = Vector3(4, 0.135, 2.4)
+
+[node name="RoadVerge" type="Node3D"]
+metadata/summary = "Road edge, 4 m run along X: concrete gutter apron (road side, -Z), 13 cm kerb, 2 m grass verge sloping back to ground; abut runs end to end. Kerb collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("concrete")
+surface_material_override/1 = ExtResource("grass")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape_kerb" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.0675, 1)
+shape = SubResource("kerb")

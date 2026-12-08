@@ -1,0 +1,70 @@
+[gd_resource type="Environment" format=3]
+
+[ext_resource type="Shader" path="res://core/look/vista_sky.gdshader" id="sky_shader"]
+[ext_resource type="Texture2D" path="res://assets/library/hdris/overcast_soil_puresky.hdr" id="pano"]
+
+[sub_resource type="ShaderMaterial" id="sky_mat"]
+shader = ExtResource("sky_shader")
+shader_parameter/panorama = ExtResource("pano")
+shader_parameter/pano_mix = 1.0
+shader_parameter/pano_energy = 0.12
+shader_parameter/pano_sun_u = 0.4673
+shader_parameter/pano_follow_sun = false
+shader_parameter/pano_rotation = 0.0
+shader_parameter/pano_clamp = 12.0
+shader_parameter/pano_horizon_deg = 1.0
+shader_parameter/top_color = Color(0.05, 0.08, 0.11, 1)
+shader_parameter/horizon_color = Color(0.09, 0.13, 0.14, 1)
+shader_parameter/ground_color = Color(0.03, 0.04, 0.03, 1)
+shader_parameter/horizon_sharpness = 2.5
+shader_parameter/energy = 1.0
+shader_parameter/sun_disc = 0.0
+shader_parameter/sun_halo = 0.0
+shader_parameter/sun_halo_power = 200.0
+shader_parameter/sun_glow = 0.0
+shader_parameter/sun_glow_power = 6.0
+shader_parameter/sun_horizon_glow = 0.0
+shader_parameter/clouds = 0.0
+shader_parameter/cloud_lit = Color(1, 0.98, 0.95, 1)
+shader_parameter/cloud_shade = Color(0.55, 0.6, 0.7, 1)
+shader_parameter/cloud_scale = 1.0
+shader_parameter/cloud_softness = 0.2
+shader_parameter/stars = 0.0
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[resource]
+resource_name = "forest_dusk"
+sky = SubResource("sky")
+background_mode = 2
+ambient_light_source = 3
+ambient_light_color = Color(0.16, 0.24, 0.26, 1)
+ambient_light_sky_contribution = 0.55
+ambient_light_energy = 0.45
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_exposure = 1.15
+ssao_enabled = true
+ssao_radius = 1.4
+ssao_intensity = 1.6
+glow_enabled = true
+glow_intensity = 0.8
+glow_bloom = 0.04
+glow_hdr_threshold = 0.8
+fog_enabled = true
+fog_mode = 0
+fog_light_color = Color(0.07, 0.1, 0.11, 1)
+fog_light_energy = 1.0
+fog_density = 0.02
+fog_aerial_perspective = 0.35
+fog_sky_affect = 0.75
+fog_sun_scatter = 0.0
+volumetric_fog_enabled = false
+volumetric_fog_density = 0.0
+adjustment_enabled = true
+adjustment_contrast = 1.06
+adjustment_saturation = 1.05
+metadata/doc = "forest-dwell bench: dusk after the lanterns are lit (a dark copy of forest_mist). Inside an ancient broadleaf forest under a bright misty sky: green ambient, dense pale-green depth fog (half gone by ~40 m), no sun (the forest kit's SunPatch lights fake the sun through the canopy)."
+metadata/sun_rotation = Vector3(-50, 30, 0)
+metadata/sun_energy = 0.0

@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-fantasy/models/wood-floor-quarter.glb" id="1_0j32e"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_5ii2f"]
+data = PackedVector3Array(-1.75, 0.4375, 0, 0, 0.4375, 0, -1.75, 0.4375, 1.75, 0, 0.4375, 0, -1.75, 0.4375, 0, -1.75, 0.4375, 1.75, -1.75, 0.4375, 1.75, 0, 0.4375, 0, 0, 0.4375, 1.75, 0, 0.4375, 0, -1.75, 0.4375, 1.75, 0, 0.4375, 1.75, 0, 0.4375, 1.75, 0, 0, 1.75, -1.75, 0, 1.75, -1.75, 0, 1.75, -1.75, 0.4375, 1.75, 0, 0.4375, 1.75, 0, 0, 1.75, 0, 0.4375, 1.75, -1.75, 0, 1.75, -1.75, 0.4375, 1.75, -1.75, 0, 1.75, 0, 0.4375, 1.75, -1.75, 0.4375, 0, -1.75, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.4375, 0, -1.75, 0.4375, 0, -1.75, 0, 0, -1.75, 0.4375, 0, 0, 0, 0, 0, 0.4375, 0, 0, 0, 0, -1.75, 0.4375, 0, -1.75, 0, 1.75, 0, 0, 1.75, 0, 0, 0, 0, 0, 0, -1.75, 0, 0, -1.75, 0, 1.75, 0, 0, 1.75, -1.75, 0, 1.75, 0, 0, 0, -1.75, 0, 0, 0, 0, 0, -1.75, 0, 1.75, -1.75, 0, 1.75, -1.75, 0, 0, -1.75, 0.4375, 0, -1.75, 0.4375, 0, -1.75, 0.4375, 1.75, -1.75, 0, 1.75, -1.75, 0, 0, -1.75, 0, 1.75, -1.75, 0.4375, 0, -1.75, 0.4375, 1.75, -1.75, 0.4375, 0, -1.75, 0, 1.75, 0, 0.4375, 1.75, 0, 0.4375, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1.75, 0, 0.4375, 1.75, 0, 0.4375, 0, 0, 0.4375, 1.75, 0, 0, 0, 0, 0, 1.75, 0, 0, 0, 0, 0.4375, 1.75)
+backface_collision = true
+
+[node name="wood_floor_quarter" type="Node3D" unique_id=1539043415]
+metadata/kind = "floor"
+metadata/size_m = Vector3(1.7499998, 0.43750006, 1.75)
+metadata/min_m = Vector3(-1.7499998, 0, 0)
+metadata/source = "res://assets/ps1/kenney-retro-fantasy/models/wood-floor-quarter.glb"
+metadata/scale = 3.5
+metadata/collision = "trimesh"
+
+[node name="Model" type="Node3D" parent="." unique_id=1469950764 instance=ExtResource("1_0j32e")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=50008577]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1672680090]
+shape = SubResource("ConcavePolygonShape3D_5ii2f")

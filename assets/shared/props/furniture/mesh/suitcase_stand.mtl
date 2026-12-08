@@ -1,0 +1,15 @@
+newmtl wooddark
+Kd 0.7 0.7 0.7
+
+newmtl strap
+Kd 0.7 0.7 0.7
+
+newmtl case
+Kd 0.7 0.7 0.7
+
+newmtl case_trim
+Kd 0.7 0.7 0.7
+
+newmtl brass
+Kd 0.7 0.7 0.7
+

@@ -1,0 +1,110 @@
+# The Lantern Wood (adv-forest): brief.md. Land: terrain/landform.py. Hand-placed pieces (giants, stairs,
+# doors, lanterns, the stag, relics, events, air, sound) are in extras.tscn and events.tscn.
+title = "The Lantern Wood"
+environment = "res://places/adv-forest/environment.tscn"
+
+spawn = { at = [4, 122], look = [-2, 24, 80] }
+
+# route: in at the edge, up the stair tree, over the rope bridge, down the bridge tree, to the ravine lip,
+# over the stag, through the keepers' clearing to the bell, out onto the lookout
+waypoint = [
+  { at = [3, 108] }, { at = [-1, 94], name = "WpEdge" }, { at = [-3, 82] }, { at = [-6, 72] }, { at = [-7.6, 68.2], name = "WpStairFoot" },
+  { at = [-7.2, 30.0, 61.7], name = "WpDeckA" }, { at = [1.0, 29.4, 55.0], name = "WpRopeMid" },
+  { at = [9.2, 30.0, 48.3], name = "WpDeckB" }, { at = [10.4, 41.8], name = "WpStairFootB" },
+  { at = [5, 32] }, { at = [0, 22], name = "WpLipS" }, { at = [0, 22.1, 0], name = "WpStagMid" },
+  { at = [0, -20], name = "WpLipN" }, { at = [5, -38] }, { at = [6, -48], name = "WpBell" },
+  { at = [4, -62] }, { at = [1, -76] }, { at = [0, -86], name = "WpCrest" },
+  { at = [0, 21.0, -97.5], name = "WpLookBridge" }, { at = [0, 21.0, -108.2] }, { at = [-4.2, 21.0, -112] }, { at = [0, 21.0, -116.0], name = "WpLookout" },
+]
+
+shot = [
+  { name = "ShotStart", at = [4, 122], look = [-2, 24, 80], note = "spawn at the edge: the wall of giants, the worn path, the first lantern" },
+  { name = "ShotEdge", at = [0, 98], look = [-8, 26, 60], note = "under the first giants: the door grove opening" },
+  { name = "ShotGrove", at = [-4, 78], look = [-10, 26, 60], note = "the stair tree and its door, the rope bridge above" },
+  { name = "ShotDeckA", at = [-7.4, 31.62, 61.4], look = [12, 26, 44], note = "on the stair tree's deck: the rope bridge to the next trunk" },
+  { name = "ShotRope", at = [3.5, 31.0, 53.0], look = [14, 26, 42], note = "mid rope bridge: the bridge tree deck ahead, the grove below" },
+  { name = "ShotLip", at = [6, 42], look = [-3, 25, 16], note = "the sleeping head beside the path, its back running out over the ravine" },
+  { name = "ShotStag", at = [-17, 13.5], look = [0, 14, -2], note = "the stag from the side across the ravine" },
+  { name = "ShotHead", at = [1.8, 22], look = [-6, 22.5, 26], note = "close by the sleeping face" }, { name = "ShotOnStag", at = [0, 23.75, -4], look = [-4, 25, 22], note = "on the stag's back, looking back to its antlers" },
+  { name = "ShotClearing", at = [4, -30], look = [8, 22, -54], note = "into the keepers' clearing: the bell in its ring" },
+  { name = "ShotLookout", at = [0, 22.62, -116.4], look = [0, 0, -175], note = "the lookout: the lower wood in mist below" },
+  { name = "ShotBack", at = [2, -40], look = [0, 20, 10], note = "look back south toward the stag" },
+]
+
+[terrain]
+shape = "map"
+material = "res://assets/shared/prefabs/forest/materials/ground_forest.tres"
+height_map = "res://places/adv-forest/terrain/height.r16"
+size = 256
+cell = 2.0
+chunk = 64
+horizon = 1500
+relief = 0.1
+swell = 0.0
+far_relief = 0.0
+water = false
+rocks = 0
+skirt_fine_cell = 6.0
+grass = 45000
+grass_textures = ["res://assets/shared/prefabs/forest/textures/forest_tuft_sword.dds", "res://assets/shared/prefabs/forest/textures/forest_tuft_sword.dds", "res://assets/shared/prefabs/forest/textures/forest_tuft_lady.dds", "res://assets/shared/prefabs/forest/textures/forest_tuft_sorrel.dds"]
+grass_height = [0.3, 1.0]
+grass_width = 1.0
+grass_tint = [0.72, 0.8, 0.66, 1.0]
+grass_fade = [12.0, 22.0]
+grass_thin = 0.6
+grass_margin = 0.6
+
+[[river]]
+name = "upper"
+
+[[fall]]
+river = "upper"
+
+[[river]]
+name = "stream"
+
+[[fall]]          # a spring pouring off the north wall just upstream of the stag
+at = [-14, -9.5]
+y = 18.3
+yaw = 180
+width = 1.6
+snap_to_river = false
+
+[[fall]]          # and one off the south wall downstream
+at = [18, 9.2]
+y = 19.4
+yaw = 0
+width = 1.2
+snap_to_river = false
+
+[[lake]]
+name = "pool"
+clarity = 0.6
+
+[[prop]]
+name = "extras"
+scene = "res://places/adv-forest/extras.tscn"
+pos = [0, 0, 0]
+
+[[prop]]
+name = "Stag"     # the stone stag asleep across the ravine: head on the south bank (you meet its face first)
+scene = "res://assets/shared/prefabs/forest/stone_stag.tscn"
+at = [0, 0]
+yaw = 180
+level = 19.5
+
+
+[[scatter]]
+name = "Understory"
+items = ["res://assets/shared/prefabs/forest/fern_sword.tscn", "res://assets/shared/prefabs/forest/fern_small.tscn", "res://assets/shared/prefabs/forest/fern_bank.tscn", "res://assets/shared/prefabs/forest/moss_mound.tscn", "res://assets/shared/prefabs/forest/stump_mossy_a.tscn", "res://assets/shared/prefabs/forest/log_mossy_a.tscn", "res://assets/shared/prefabs/forest/fungi_caps.tscn", "res://assets/shared/prefabs/forest/moss_boulder.tscn"]
+weights = [3, 4, 1.2, 0.8, 0.25, 0.3, 0.8, 0.4]
+count = 420
+extent = [200, 230]
+center = [0, 10]
+clumping = 0.5
+spacing = 1.2
+max_slope = 0.7
+height_band = [15, 40]
+draw_distance = 32.0
+avoid = [[-14, 60, 10, 10], [8, 42, 10, 10]]
+seed = 5

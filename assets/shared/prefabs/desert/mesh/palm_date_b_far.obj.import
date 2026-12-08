@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://iegqodfh3vkf"
+path="res://.godot/imported/palm_date_b_far.obj-3b59359a885864dc5516ec0663710c21.mesh"
+
+[deps]
+
+files=["res://.godot/imported/palm_date_b_far.obj-3b59359a885864dc5516ec0663710c21.mesh"]
+
+source_file="res://assets/shared/prefabs/desert/mesh/palm_date_b_far.obj"
+dest_files=["res://.godot/imported/palm_date_b_far.obj-3b59359a885864dc5516ec0663710c21.mesh", "res://.godot/imported/palm_date_b_far.obj-3b59359a885864dc5516ec0663710c21.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=false
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

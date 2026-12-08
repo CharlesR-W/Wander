@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/furniture/mesh/bed_motel.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_wood_dark.tres" id="wooddark"]
+[ext_resource type="Material" path="res://assets/shared/props/furniture/materials/motel_headboard_vinyl.tres" id="vinyl"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_bedding.tres" id="pillow"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_bedspread.tres" id="spread"]
+[ext_resource type="Material" path="res://assets/shared/props/furniture/materials/motel_runner.tres" id="runner"]
+
+[sub_resource type="BoxShape3D" id="shape_1p58_0p62_2p04"]
+size = Vector3(1.58, 0.62, 2.04)
+
+[node name="BedMotel" type="StaticBody3D"]
+metadata/summary = "Motel queen bed: divan on a plinth, wall-hung padded vinyl headboard (back on the wall plane z=+1.035), simulated teal bedspread hanging to 0.2 m, mustard runner, two soft pillows; foot toward -Z, 1.87x2.26x1.28 m, gen_room_furniture.py, box collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("wooddark")
+surface_material_override/1 = ExtResource("vinyl")
+surface_material_override/2 = ExtResource("pillow")
+surface_material_override/3 = ExtResource("spread")
+surface_material_override/4 = ExtResource("runner")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.31, -0.035)
+shape = SubResource("shape_1p58_0p62_2p04")

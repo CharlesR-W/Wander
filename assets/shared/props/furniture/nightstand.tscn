@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/painted_wooden_nightstand/painted_wooden_nightstand.gltf" id="nightstand"]
+
+[sub_resource type="BoxShape3D" id="colNight"]
+size = Vector3(0.505, 0.616, 0.509)
+
+[node name="Nightstand" type="Node3D"]
+metadata/summary = "Painted wooden nightstand with drawer, 0.5x0.51x0.62 m, from home_bedroom Nightstand, collider: box"
+
+[node name="Pivot" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Nightstand" type="Node3D" parent="Pivot"]
+position = Vector3(0, 0, 0)
+
+[node name="Model" parent="Pivot/Nightstand" instance=ExtResource("nightstand")]
+
+[node name="Body" type="StaticBody3D" parent="Pivot/Nightstand"]
+
+[node name="Shape" type="CollisionShape3D" parent="Pivot/Nightstand/Body"]
+position = Vector3(0, 0.31, 0)
+shape = SubResource("colNight")

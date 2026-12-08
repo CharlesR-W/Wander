@@ -1,0 +1,336 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/module_lights.gd" id="module_lights"]
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/doorway.gd" id="doorway"]
+[ext_resource type="PackedScene" path="res://assets/shared/environments/blizzard.tscn" id="environment"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/trim_paint.tres" id="trim"]
+[ext_resource type="Material" path="res://assets/shared/materials/door_wood.tres" id="leafmat"]
+[ext_resource type="Material" path="res://assets/shared/materials/knob.tres" id="knob"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/stn_airlock.tscn" id="m_stn_airlock"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/stn_corridor.tscn" id="m_stn_corridor"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/stn_bunkroom.tscn" id="m_stn_bunkroom"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/stn_radioroom.tscn" id="m_stn_radioroom"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/stn_mess.tscn" id="m_stn_mess"]
+
+[node name="ModulesStation" type="Node3D"]
+script = ExtResource("place")
+title = "Modules: Station"
+vfog_grid = Vector2i(64, 64)
+shadow_filter = 1
+
+
+[node name="ModuleLights" type="Node" parent="."]
+script = ExtResource("module_lights")
+
+[node name="Environment" parent="." instance=ExtResource("environment")]
+
+[node name="lock" parent="." instance=ExtResource("m_stn_airlock")]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="CapE" type="Node3D" parent="lock"]
+position = Vector3(2.35, 0, 0.6)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="corr" parent="." instance=ExtResource("m_stn_corridor")]
+position = Vector3(1.2, 0, 5.2)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="bunk" parent="." instance=ExtResource("m_stn_bunkroom")]
+position = Vector3(1.2, 0, 10.8)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="CapE" type="Node3D" parent="bunk"]
+position = Vector3(2.05, 0, 1.4)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="radio" parent="." instance=ExtResource("m_stn_radioroom")]
+position = Vector3(-2, 0, 5.2)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CapW" type="Node3D" parent="radio"]
+position = Vector3(-2.45, 0, 1)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="mess" parent="." instance=ExtResource("m_stn_mess")]
+position = Vector3(4.8, 0, 5.3)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="CapS" type="Node3D" parent="mess"]
+position = Vector3(1.2, 0, 2.45)
+rotation_degrees = Vector3(0, -180, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="Joins" type="Node3D" parent="."]
+
+[node name="Join_lock-S_corr-N" type="Node3D" parent="Joins"]
+position = Vector3(1.2, 0, 1.85)
+rotation_degrees = Vector3(0, -180, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0.15
+leaf = "none"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="Join_corr-S_bunk-N" type="Node3D" parent="Joins"]
+position = Vector3(1.2, 0, 8.55)
+rotation_degrees = Vector3(0, -180, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0.15
+leaf = "none"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="Join_corr-W_radio-S" type="Node3D" parent="Joins"]
+position = Vector3(0.05, 0, 4)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0.15
+leaf = "none"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="Join_corr-E_mess-W" type="Node3D" parent="Joins"]
+position = Vector3(2.35, 0, 6.4)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0.15
+leaf = "none"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="Spawn" type="Marker3D" parent="Markers"]
+position = Vector3(0.4, 0, 0.2)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(1.2, 0, 1.85)
+
+[node name="Waypoint_corr" type="Marker3D" parent="Markers"]
+position = Vector3(1.2, 0, 3.2)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 1
+
+[node name="Waypoint2_corr" type="Marker3D" parent="Markers"]
+position = Vector3(1.2, 0, 7.2)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 2
+
+[node name="Waypoint_radio" type="Marker3D" parent="Markers"]
+position = Vector3(-1.5, 0, 4.9)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 3
+
+[node name="Waypoint_mess" type="Marker3D" parent="Markers"]
+position = Vector3(5.4, 0, 7)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 4
+
+[node name="Waypoint_bunk" type="Marker3D" parent="Markers"]
+position = Vector3(1.2, 0, 11.2)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 5
+
+[node name="Shot_lock_Hatch" type="Marker3D" parent="Markers"]
+position = Vector3(1.7, 1.62, 1.2)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.8, 1.2, -1.7)
+note = "lock: module view ViewHatch"
+
+[node name="Shot_lock_Bench" type="Marker3D" parent="Markers"]
+position = Vector3(1.3, 1.62, -1.1)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-2.2, 1.3, 0.4)
+note = "lock: module view ViewBench"
+
+[node name="Shot_corr_Length" type="Marker3D" parent="Markers"]
+position = Vector3(1.5, 1.62, 8.1)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(1, 1.4, 2)
+note = "corr: module view ViewLength"
+
+[node name="Shot_corr_Pipes" type="Marker3D" parent="Markers"]
+position = Vector3(1.6, 1.62, 2.3)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0.4, 2, 7.7)
+note = "corr: module view ViewPipes"
+
+[node name="Shot_bunk_Bunks" type="Marker3D" parent="Markers"]
+position = Vector3(1.9, 1.62, 12.4)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.3, 1.4, 9.9)
+note = "bunk: module view ViewBunks"
+
+[node name="Shot_bunk_Desk" type="Marker3D" parent="Markers"]
+position = Vector3(1.5, 1.62, 9.2)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 1, 12.7)
+note = "bunk: module view ViewDesk"
+
+[node name="Shot_radio_Console" type="Marker3D" parent="Markers"]
+position = Vector3(-0.7, 1.62, 3.8)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-3.8, 1, 5.8)
+note = "radio: module view ViewConsole"
+
+[node name="Shot_radio_Chart" type="Marker3D" parent="Markers"]
+position = Vector3(-1, 1.62, 6.4)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-2.2, 1.4, 2.9)
+note = "radio: module view ViewChart"
+
+[node name="Shot_mess_Galley" type="Marker3D" parent="Markers"]
+position = Vector3(6.4, 1.62, 6.9)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(4.2, 1.1, 3)
+note = "mess: module view ViewGalley"
+
+[node name="Shot_mess_Table" type="Marker3D" parent="Markers"]
+position = Vector3(3, 1.62, 7.1)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(6.3, 1, 4.5)
+note = "mess: module view ViewTable"
+
+[node name="ShotJoin_lock-S_corr" type="Marker3D" parent="Markers"]
+position = Vector3(0.85, 1.62, -0.75)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(1.2, 1.1, 2.45)
+note = "join lock.S - corr.N, seen from lock"
+
+[node name="ShotJoin_corr-N_lock" type="Marker3D" parent="Markers"]
+position = Vector3(1.55, 1.62, 4.45)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(1.2, 1.1, 1.25)
+note = "join lock.S - corr.N, seen from corr"
+
+[node name="ShotJoin_corr-S_bunk" type="Marker3D" parent="Markers"]
+position = Vector3(0.85, 1.62, 5.95)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(1.2, 1.1, 9.15)
+note = "join corr.S - bunk.N, seen from corr"
+
+[node name="ShotJoin_bunk-N_corr" type="Marker3D" parent="Markers"]
+position = Vector3(1.55, 1.62, 11.15)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(1.2, 1.1, 7.95)
+note = "join corr.S - bunk.N, seen from bunk"
+
+[node name="ShotJoin_corr-W_radio" type="Marker3D" parent="Markers"]
+position = Vector3(1.775, 1.62, 3.65)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.55, 1.1, 4)
+note = "join corr.W - radio.S, seen from corr"
+
+[node name="ShotJoin_radio-S_corr" type="Marker3D" parent="Markers"]
+position = Vector3(-2.55, 1.62, 4.35)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0.65, 1.1, 4)
+note = "join corr.W - radio.S, seen from radio"
+
+[node name="ShotJoin_corr-E_mess" type="Marker3D" parent="Markers"]
+position = Vector3(0.625, 1.62, 6.75)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(2.95, 1.1, 6.4)
+note = "join corr.E - mess.W, seen from corr"
+
+[node name="ShotJoin_mess-W_corr" type="Marker3D" parent="Markers"]
+position = Vector3(4.95, 1.62, 6.05)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(1.75, 1.1, 6.4)
+note = "join corr.E - mess.W, seen from mess"

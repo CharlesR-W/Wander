@@ -8,11 +8,30 @@ extends Node3D
 ## Optional music/ambience bed that plays everywhere (AmbientZone/AudioStreamPlayer3D for local sound).
 @export var bed: AudioStream
 @export_range(-40, 6) var bed_volume_db := -14.0
+## Volumetric fog grid (froxels across, depth). (0, 0) keeps the project setting (96, 96). (64, 64) costs
+## about a third as much on the UHD 630 (measured, docs/fast-levels/MODULES.md "Frame time"); the
+## scaffold writes it. When set it wins over a Weather's own `vfog_grid`.
+@export var vfog_grid := Vector2i(0, 0):
+	set(v):
+		vfog_grid = v
+		if is_node_ready() and v.x > 0 and not Engine.is_editor_hint():
+			RenderingServer.environment_set_volumetric_fog_volume_size(v.x, v.y)
+## Soft-shadow filter for positional lights (RenderingServer.ShadowQuality: 0 hard, 1 soft very low,
+## 2 soft low = the project default, ...). -1 keeps the project setting.
+@export_range(-1, 5) var shadow_filter := -1:
+	set(v):
+		shadow_filter = v
+		if is_node_ready() and v >= 0 and not Engine.is_editor_hint():
+			RenderingServer.positional_soft_shadow_filter_set_quality(v)
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	Wander.apply_quality(self)
+	if vfog_grid.x > 0:
+		RenderingServer.environment_set_volumetric_fog_volume_size(vfog_grid.x, vfog_grid.y)
+	if shadow_filter >= 0:
+		RenderingServer.positional_soft_shadow_filter_set_quality(shadow_filter)
 	if bed:
 		var p := AudioStreamPlayer.new()
 		p.stream = Wander.looped(bed)

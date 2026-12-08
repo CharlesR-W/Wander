@@ -1,0 +1,1347 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
+[ext_resource type="Script" path="res://core/kit/stairs.gd" id="stairs"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://core/kit/note.gd" id="note"]
+[ext_resource type="Script" path="res://core/kit/shelf_run.gd" id="shelfrun"]
+[ext_resource type="Script" path="res://core/kit/ambient_zone.gd" id="zone"]
+[ext_resource type="Environment" path="res://places/q-island/look.tres" id="look"]
+[ext_resource type="Material" path="res://assets/library/textures/old_stone_wall/old_stone_wall.tres" id="stone"]
+[ext_resource type="Material" path="res://assets/library/textures/Grass001/Grass001.tres" id="grass"]
+[ext_resource type="Material" path="res://assets/library/textures/oak_wood_planks/oak_wood_planks.tres" id="planks"]
+[ext_resource type="Material" path="res://assets/library/textures/Concrete046/Concrete046.tres" id="gravel"]
+[ext_resource type="Material" path="res://assets/library/textures/plastered_wall/plastered_wall.tres" id="plaster"]
+[ext_resource type="Material" path="res://assets/shared/materials/paper.tres" id="paper"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/reading_table_walnut.tscn" id="table"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/reading_chair_walnut.tscn" id="chair"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/reading_armchair_walnut.tscn" id="armchair"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/book_open.tscn" id="bookopen"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/book_stack.tscn" id="bookstack"]
+[ext_resource type="PackedScene" path="res://assets/library/models/binoculars/binoculars.gltf" id="binoc"]
+[ext_resource type="PackedScene" path="res://assets/library/models/desk_lamp_arm_01/desk_lamp_arm_01.gltf" id="desklamp"]
+[ext_resource type="PackedScene" path="res://assets/library/models/side_table_01/side_table_01.gltf" id="sidetable"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_wind_light.ogg" id="wind"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/room_tone.ogg" id="tone"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_wind_muffled.ogg" id="windhigh"]
+
+[ext_resource type="Material" path="res://assets/library/textures/gravel_ground_01/gravel_ground_01.tres" id="gravel2"]
+[ext_resource type="Material" path="res://assets/library/textures/coast_sand_04/coast_sand_04.tres" id="sand"]
+[ext_resource type="Material" path="res://assets/library/textures/Carpet004/Carpet004.tres" id="carpet"]
+[ext_resource type="PackedScene" path="res://assets/library/models/boulder_01/boulder_01.gltf" id="boulder"]
+[ext_resource type="PackedScene" path="res://assets/library/models/Barrel_02/Barrel_02.gltf" id="barrel"]
+
+[sub_resource type="StandardMaterial3D" id="water"]
+albedo_color = Color(0.13, 0.19, 0.23, 1)
+roughness = 0.08
+metallic = 0.4
+
+[sub_resource type="PlaneMesh" id="waterplane"]
+size = Vector2(600, 600)
+
+[sub_resource type="StandardMaterial3D" id="slate"]
+albedo_color = Color(0.2, 0.22, 0.24, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="brass"]
+albedo_color = Color(0.78, 0.58, 0.22, 1)
+metallic = 0.9
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="rug"]
+albedo_color = Color(0.38, 0.13, 0.11, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="postwood"]
+albedo_color = Color(0.3, 0.24, 0.18, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="colDesk"]
+size = Vector3(1.9, 0.75, 0.88)
+
+[sub_resource type="BoxShape3D" id="colBarrel"]
+size = Vector3(0.49, 0.88, 0.48)
+
+[sub_resource type="BoxShape3D" id="noteshape"]
+size = Vector3(0.3, 0.1, 0.36)
+
+[sub_resource type="QuadMesh" id="notequad"]
+size = Vector2(0.2, 0.28)
+
+[sub_resource type="BoxShape3D" id="zoneCottage"]
+size = Vector3(6, 3, 5)
+
+[sub_resource type="CylinderShape3D" id="zoneTower"]
+radius = 3.0
+height = 3.0
+
+[sub_resource type="BoxShape3D" id="wallNS"]
+size = Vector3(30, 6, 0.4)
+
+[sub_resource type="BoxShape3D" id="wallEW"]
+size = Vector3(0.4, 6, 44)
+
+[sub_resource type="BoxShape3D" id="wallShore"]
+size = Vector3(12.4, 6, 0.4)
+
+[sub_resource type="BoxShape3D" id="wallJetty"]
+size = Vector3(0.3, 6, 9)
+
+[sub_resource type="QuadMesh" id="glassquad_N"]
+size = Vector2(0.98, 1.18)
+
+[sub_resource type="QuadMesh" id="glassquad_S"]
+size = Vector2(0.98, 1.08)
+
+[sub_resource type="StandardMaterial3D" id="glass"]
+transparency = 1
+albedo_color = Color(0.55, 0.65, 0.72, 0.18)
+roughness = 0.05
+metallic = 0.3
+
+[node name="QIsland" type="Node3D"]
+script = ExtResource("place")
+title = "Q Island"
+bed = ExtResource("wind")
+bed_volume_db = -18.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("look")
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(0, 0.05, 24.4)
+script = ExtResource("marker")
+kind = "spawn"
+
+[node name="Water" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.7, 0)
+mesh = SubResource("waterplane")
+surface_material_override/0 = SubResource("water")
+
+[node name="Island" type="CSGBox3D" parent="."]
+position = Vector3(0, -0.7, -1)
+use_collision = true
+size = Vector3(28, 1.4, 34)
+material = ExtResource("grass")
+metadata/footstep = "grass"
+
+[node name="Terrace" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.73, -9.75)
+use_collision = true
+size = Vector3(28, 1.46, 12.5)
+material = ExtResource("stone")
+metadata/footstep = "grass"
+
+[node name="TerraceTop" type="CSGBox3D" parent="."]
+position = Vector3(0, 1.47, -9.95)
+size = Vector3(27.2, 0.04, 11.7)
+material = ExtResource("grass")
+metadata/footstep = "grass"
+
+[node name="Path" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.015, 8)
+size = Vector3(1.8, 0.04, 16)
+material = ExtResource("gravel2")
+metadata/footstep = "gravel"
+
+[node name="Porch" type="CSGBox3D" parent="."]
+position = Vector3(0, 1.515, -5.2)
+size = Vector3(2, 0.04, 3.4)
+material = ExtResource("gravel")
+
+[node name="Jetty" type="CSGBox3D" parent="."]
+position = Vector3(0, -0.075, 20.5)
+use_collision = true
+size = Vector3(2.4, 0.15, 9)
+material = ExtResource("planks")
+metadata/footstep = "wood"
+
+[node name="Post1" type="CSGCylinder3D" parent="."]
+position = Vector3(1.1, -0.2, 17.5)
+radius = 0.09
+height = 1.6
+material = SubResource("postwood")
+
+[node name="Post2" type="CSGCylinder3D" parent="."]
+position = Vector3(-1.1, -0.2, 17.5)
+radius = 0.09
+height = 1.6
+material = SubResource("postwood")
+
+[node name="Post3" type="CSGCylinder3D" parent="."]
+position = Vector3(1.1, 0.4, 21)
+radius = 0.09
+height = 2.8
+material = SubResource("postwood")
+
+[node name="Post4" type="CSGCylinder3D" parent="."]
+position = Vector3(-1.1, -0.2, 21)
+radius = 0.09
+height = 1.6
+material = SubResource("postwood")
+
+[node name="Post5" type="CSGCylinder3D" parent="."]
+position = Vector3(1.1, -0.2, 24.8)
+radius = 0.09
+height = 1.6
+material = SubResource("postwood")
+
+[node name="Post6" type="CSGCylinder3D" parent="."]
+position = Vector3(-1.1, -0.2, 24.8)
+radius = 0.09
+height = 1.6
+material = SubResource("postwood")
+
+[node name="Rock1" type="CSGSphere3D" parent="."]
+position = Vector3(-4.5, -0.2, 15.0)
+radius = 0.9
+material = ExtResource("stone")
+
+[node name="Rock2" type="CSGSphere3D" parent="."]
+position = Vector3(5.5, -0.3, 14.5)
+radius = 1.2
+material = ExtResource("stone")
+
+[node name="Rock3" type="CSGSphere3D" parent="."]
+position = Vector3(-9, -0.2, 6)
+radius = 1.1
+material = ExtResource("stone")
+
+[node name="Rock4" type="CSGSphere3D" parent="."]
+position = Vector3(9.5, -0.2, 2)
+radius = 1.4
+material = ExtResource("stone")
+
+[node name="Boundary" type="StaticBody3D" parent="."]
+
+[node name="N" type="CollisionShape3D" parent="Boundary"]
+position = Vector3(0, 2, -16.2)
+shape = SubResource("wallNS")
+
+[node name="E" type="CollisionShape3D" parent="Boundary"]
+position = Vector3(14.2, 2, -2)
+shape = SubResource("wallEW")
+
+[node name="W" type="CollisionShape3D" parent="Boundary"]
+position = Vector3(-14.2, 2, -2)
+shape = SubResource("wallEW")
+
+[node name="SE" type="CollisionShape3D" parent="Boundary"]
+position = Vector3(7.7, 2, 16.2)
+shape = SubResource("wallShore")
+
+[node name="SW" type="CollisionShape3D" parent="Boundary"]
+position = Vector3(-7.7, 2, 16.2)
+shape = SubResource("wallShore")
+
+[node name="JettyE" type="CollisionShape3D" parent="Boundary"]
+position = Vector3(1.4, 2, 20.5)
+shape = SubResource("wallJetty")
+
+[node name="JettyW" type="CollisionShape3D" parent="Boundary"]
+position = Vector3(-1.4, 2, 20.5)
+shape = SubResource("wallJetty")
+
+[node name="JettyEnd" type="CollisionShape3D" parent="Boundary"]
+position = Vector3(0, 2, 25.2)
+shape = SubResource("wallNS")
+
+[node name="PathStairs" type="Node3D" parent="."]
+script = ExtResource("stairs")
+rise = 1.5
+run = 3.5
+width = 2.0
+material = ExtResource("stone")
+footstep = "gravel"
+
+[node name="Cottage" type="Node3D" parent="."]
+position = Vector3(0, 1.5, -9.5)
+script = ExtResource("room")
+size = Vector3(6, 2.7, 5)
+openings = [{"wall": "s", "at": 0.0, "w": 0.9, "h": 2.1}, {"wall": "s", "at": -2.0, "w": 1.0, "h": 1.1, "sill": 0.9}, {"wall": "n", "at": -1.9, "w": 1.0, "h": 1.2, "sill": 0.9}, {"wall": "n", "at": 1.9, "w": 1.0, "h": 1.2, "sill": 0.9}]
+floor_material = ExtResource("planks")
+wall_material = ExtResource("stone")
+ceiling_material = ExtResource("plaster")
+trim_material = SubResource("postwood")
+baseboard_height = 0.12
+footstep = "wood"
+
+[node name="Roof" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4, -6.65)
+polygon = PackedVector2Array(-3.7, 0, 3.7, 0, 0, 1.7)
+depth = 5.7
+material = SubResource("slate")
+
+[node name="Chimney" type="CSGBox3D" parent="."]
+position = Vector3(-2, 5.4, -11.2)
+size = Vector3(0.7, 2.0, 0.7)
+material = ExtResource("stone")
+
+[node name="Rug" type="CSGBox3D" parent="."]
+position = Vector3(0, 1.515, -9.0)
+size = Vector3(3.2, 0.03, 2.2)
+material = ExtResource("carpet")
+
+[node name="Desk" parent="." instance=ExtResource("table")]
+position = Vector3(0, 1.5, -11.4)
+
+[node name="ColDesk" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.875, -11.4)
+
+[node name="Shape" type="CollisionShape3D" parent="ColDesk"]
+shape = SubResource("colDesk")
+
+[node name="DeskChair" parent="." instance=ExtResource("chair")]
+position = Vector3(0.2, 1.5, -10.4)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Armchair" parent="." instance=ExtResource("armchair")]
+position = Vector3(-1.5, 1.5, -8.3)
+rotation_degrees = Vector3(0, 135, 0)
+
+[node name="SideTable" parent="." instance=ExtResource("sidetable")]
+position = Vector3(-2.3, 1.5, -7.7)
+
+[node name="DeskLamp" parent="." instance=ExtResource("desklamp")]
+position = Vector3(0.75, 2.34, -11.55)
+rotation_degrees = Vector3(0, -30, 0)
+
+[node name="Binoculars" parent="." instance=ExtResource("binoc")]
+position = Vector3(0.45, 2.3, -11.2)
+rotation_degrees = Vector3(0, 25, 0)
+
+[node name="OpenBook" parent="." instance=ExtResource("bookopen")]
+position = Vector3(-0.75, 2.25, -11.2)
+rotation_degrees = Vector3(0, 10, 0)
+
+[node name="BookStack" parent="." instance=ExtResource("bookstack")]
+position = Vector3(-0.8, 2.25, -11.65)
+
+[node name="Instrument" type="Node3D" parent="."]
+position = Vector3(-0.2, 2.25, -11.45)
+
+[node name="Base" type="CSGCylinder3D" parent="Instrument"]
+position = Vector3(0, 0.02, 0)
+radius = 0.14
+height = 0.04
+material = SubResource("brass")
+
+[node name="Stem" type="CSGCylinder3D" parent="Instrument"]
+position = Vector3(0, 0.2, 0)
+radius = 0.02
+height = 0.36
+material = SubResource("brass")
+
+[node name="RingA" type="CSGTorus3D" parent="Instrument"]
+position = Vector3(0, 0.3, 0)
+rotation_degrees = Vector3(23, 0, 0)
+inner_radius = 0.16
+outer_radius = 0.18
+material = SubResource("brass")
+
+[node name="RingB" type="CSGTorus3D" parent="Instrument"]
+position = Vector3(0, 0.3, 0)
+rotation_degrees = Vector3(23, 90, 70)
+inner_radius = 0.12
+outer_radius = 0.14
+material = SubResource("brass")
+
+[node name="Orb" type="CSGSphere3D" parent="Instrument"]
+position = Vector3(0, 0.3, 0)
+radius = 0.05
+material = SubResource("brass")
+
+[node name="Barrel" type="CSGCylinder3D" parent="Instrument"]
+position = Vector3(0.08, 0.2, 0.05)
+rotation_degrees = Vector3(70, 20, 30)
+radius = 0.025
+height = 0.34
+material = SubResource("brass")
+
+[node name="Letter" type="StaticBody3D" parent="."]
+position = Vector3(0.2, 2.27, -11.1)
+script = ExtResource("note")
+prompt = "Read"
+text = "Keeper's log.\n\nThe fog has not lifted in eleven days. I wind the brass instrument at dusk, as instructed, and it turns toward the water.\n\nLast night it pointed at the tower.\nThis morning, at the tower again.\n\nI have stopped asking who left it here."
+
+[node name="Shape" type="CollisionShape3D" parent="Letter"]
+shape = SubResource("noteshape")
+
+[node name="Quad" type="MeshInstance3D" parent="Letter"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.01, 0)
+mesh = SubResource("notequad")
+surface_material_override/0 = ExtResource("paper")
+
+[node name="ShelfW" type="Node3D" parent="."]
+position = Vector3(-2.7, 1.5, -7.4)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("shelfrun")
+length = 4.4
+depth = 0.3
+seed = 3
+
+[node name="ShelfE" type="Node3D" parent="."]
+position = Vector3(2.7, 1.5, -11.8)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("shelfrun")
+length = 4.4
+depth = 0.3
+seed = 8
+
+[node name="Tower" type="CSGCylinder3D" parent="."]
+position = Vector3(8.5, 3.4, -10)
+use_collision = true
+radius = 3.4
+height = 3.8
+sides = 40
+material = ExtResource("stone")
+metadata/footstep = "concrete"
+
+[node name="Core" type="CSGCylinder3D" parent="Tower"]
+operation = 2
+radius = 3.0
+height = 4.2
+sides = 40
+material = ExtResource("stone")
+
+[node name="Door" type="CSGBox3D" parent="Tower"]
+operation = 2
+position = Vector3(-1.2, -0.9, 3.2)
+size = Vector3(0.9, 2.1, 1.4)
+material = ExtResource("stone")
+
+[node name="Slit" type="CSGBox3D" parent="Tower"]
+operation = 2
+position = Vector3(0, 0.2, -3.2)
+size = Vector3(0.3, 1.0, 1.4)
+material = ExtResource("stone")
+
+[node name="Deck" type="CSGCylinder3D" parent="."]
+position = Vector3(8.5, 4.15, -10)
+use_collision = true
+radius = 3.05
+height = 0.3
+sides = 40
+material = ExtResource("planks")
+metadata/footstep = "wood"
+
+[node name="Hole" type="CSGBox3D" parent="Deck"]
+operation = 2
+position = Vector3(-1.2, 0, 0.55)
+size = Vector3(1.5, 1.0, 5.3)
+material = ExtResource("planks")
+
+[node name="TowerStairs" type="Node3D" parent="."]
+position = Vector3(7.3, 1.5, -7.9)
+script = ExtResource("stairs")
+rise = 2.8
+run = 4.2
+width = 1.1
+material = ExtResource("stone")
+footstep = "concrete"
+
+[node name="LightJetty" type="Node3D" parent="."]
+position = Vector3(0.78, 1.55, 21)
+script = ExtResource("fixture")
+kind = "bulb"
+cord = 0.12
+color = Color(1, 0.75, 0.4, 1)
+energy = 5.0
+light_range = 14.0
+shadows = false
+
+[node name="LightPorch" type="Node3D" parent="."]
+position = Vector3(1.2, 3.6, -6.7)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("fixture")
+kind = "sconce"
+color = Color(1, 0.8, 0.5, 1)
+energy = 2.0
+light_range = 7.0
+shadows = false
+
+[node name="WinN1" type="Node3D" parent="."]
+position = Vector3(-1.9, 3.0, -12.6)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("fixture")
+kind = "window"
+color = Color(0.8, 0.88, 1, 1)
+energy = 1.2
+light_range = 6.0
+shadows = false
+
+[node name="WinN2" type="Node3D" parent="."]
+position = Vector3(1.9, 3.0, -12.6)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("fixture")
+kind = "window"
+color = Color(0.8, 0.88, 1, 1)
+energy = 1.2
+light_range = 6.0
+shadows = false
+
+[node name="WinS" type="Node3D" parent="."]
+position = Vector3(-2.0, 3.0, -6.4)
+script = ExtResource("fixture")
+kind = "window"
+color = Color(0.8, 0.88, 1, 1)
+energy = 1.2
+light_range = 6.0
+shadows = false
+
+[node name="LightDesk" type="Node3D" parent="."]
+position = Vector3(0.75, 2.95, -11.5)
+script = ExtResource("fixture")
+kind = "lamp"
+color = Color(1, 0.78, 0.45, 1)
+energy = 2.0
+light_range = 4.5
+shadows = false
+
+[node name="LightSide" type="Node3D" parent="."]
+position = Vector3(-2.3, 2.3, -7.7)
+script = ExtResource("fixture")
+kind = "lamp"
+color = Color(1, 0.78, 0.45, 1)
+energy = 1.5
+light_range = 4.5
+shadows = false
+
+[node name="LightTower" type="Node3D" parent="."]
+position = Vector3(5.6, 3.6, -8.0)
+script = ExtResource("fixture")
+kind = "lamp"
+color = Color(1, 0.8, 0.5, 1)
+energy = 2.0
+light_range = 6.0
+shadows = false
+
+[node name="ZoneCottage" type="Area3D" parent="."]
+position = Vector3(0, 3.0, -9.5)
+script = ExtResource("zone")
+stream = ExtResource("tone")
+volume_db = -14.0
+
+[node name="Shape" type="CollisionShape3D" parent="ZoneCottage"]
+shape = SubResource("zoneCottage")
+
+[node name="ZoneTower" type="Area3D" parent="."]
+position = Vector3(8.5, 5.8, -10)
+script = ExtResource("zone")
+stream = ExtResource("windhigh")
+volume_db = -8.0
+
+[node name="Shape" type="CollisionShape3D" parent="ZoneTower"]
+shape = SubResource("zoneTower")
+
+[node name="ShotEntry" type="Marker3D" parent="."]
+position = Vector3(0, 1.62, 24)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 2.5, -4)
+note = "arrival on the jetty, path and cottage in fog"
+
+[node name="ShotPath" type="Marker3D" parent="."]
+position = Vector3(0, 1.62, 5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 3.0, -10)
+note = "path and steps up to the cottage"
+
+[node name="ShotStudy" type="Marker3D" parent="."]
+position = Vector3(0.6, 3.12, -7.8)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-0.2, 2.4, -11.4)
+note = "the study: desk, brass instrument, shelves"
+
+[node name="ShotTower" type="Marker3D" parent="."]
+position = Vector3(4.0, 3.12, -4.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(8.5, 3.5, -10)
+note = "the tower from the terrace"
+
+[node name="ShotDeck" type="Marker3D" parent="."]
+position = Vector3(8.5, 5.92, -9)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(8.5, 5.2, -30)
+note = "tower deck, looking out over the fog"
+
+[node name="ShotBack" type="Marker3D" parent="."]
+position = Vector3(4.5, 3.12, -5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 0.5, 20)
+note = "look-back from terrace to jetty"
+
+[node name="Wp1" type="Marker3D" parent="."]
+position = Vector3(0, 0, 18)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 1
+
+[node name="Wp2" type="Marker3D" parent="."]
+position = Vector3(0, 0, 4)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 2
+
+[node name="Wp3" type="Marker3D" parent="."]
+position = Vector3(0, 1.5, -5.5)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 3
+
+[node name="Wp4" type="Marker3D" parent="."]
+position = Vector3(0, 1.5, -9.0)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 4
+
+[node name="Wp5" type="Marker3D" parent="."]
+position = Vector3(0, 1.5, -6.0)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 5
+
+[node name="Wp6" type="Marker3D" parent="."]
+position = Vector3(7.3, 1.5, -5.5)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 6
+
+[node name="Wp7" type="Marker3D" parent="."]
+position = Vector3(7.3, 1.5, -8.0)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 7
+
+[node name="Wp8" type="Marker3D" parent="."]
+position = Vector3(7.3, 4.3, -12.5)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 8
+
+[node name="TowerFloor" type="CSGCylinder3D" parent="."]
+position = Vector3(8.5, 1.5, -10)
+radius = 3.05
+height = 0.06
+sides = 40
+material = ExtResource("planks")
+
+[node name="Islet0" type="CSGSphere3D" parent="."]
+position = Vector3(-24, -2.6, -30)
+scale = Vector3(1, 0.45, 1)
+radius = 6
+material = ExtResource("stone")
+
+[node name="Islet1" type="CSGSphere3D" parent="."]
+position = Vector3(21, -2.6, -36)
+scale = Vector3(1, 0.45, 1)
+radius = 7
+material = ExtResource("stone")
+
+[node name="Islet2" type="CSGSphere3D" parent="."]
+position = Vector3(2, -2.6, -50)
+scale = Vector3(1, 0.45, 1)
+radius = 9
+material = ExtResource("stone")
+
+[node name="Islet3" type="CSGSphere3D" parent="."]
+position = Vector3(36, -2.6, -8)
+scale = Vector3(1, 0.45, 1)
+radius = 6
+material = ExtResource("stone")
+
+[node name="Islet4" type="CSGSphere3D" parent="."]
+position = Vector3(-36, -2.6, 12)
+scale = Vector3(1, 0.45, 1)
+radius = 7
+material = ExtResource("stone")
+
+[node name="Islet5" type="CSGSphere3D" parent="."]
+position = Vector3(30, -2.6, 30)
+scale = Vector3(1, 0.45, 1)
+radius = 5
+material = ExtResource("stone")
+
+[node name="Beam1" type="CSGBox3D" parent="."]
+position = Vector3(0, 4.1, -7.6)
+size = Vector3(6, 0.16, 0.2)
+material = SubResource("postwood")
+
+[node name="Beam2" type="CSGBox3D" parent="."]
+position = Vector3(0, 4.1, -9.5)
+size = Vector3(6, 0.16, 0.2)
+material = SubResource("postwood")
+
+[node name="Beam3" type="CSGBox3D" parent="."]
+position = Vector3(0, 4.1, -11.4)
+size = Vector3(6, 0.16, 0.2)
+material = SubResource("postwood")
+
+[node name="TowerDoorLeaf" type="CSGBox3D" parent="."]
+position = Vector3(7.8, 2.55, -6.2)
+rotation_degrees = Vector3(0, 90, 0)
+size = Vector3(0.85, 2.05, 0.06)
+material = ExtResource("planks")
+
+[node name="Tripod" type="Node3D" parent="."]
+position = Vector3(9.6, 4.3, -11.6)
+rotation_degrees = Vector3(0, 40, 0)
+
+[node name="LegA" type="CSGCylinder3D" parent="Tripod"]
+transform = Transform3D(1, 0, 0, 0, 0.97, 0.25, 0, -0.25, 0.97, 0, 0.55, 0.12)
+radius = 0.015
+height = 1.15
+material = SubResource("postwood")
+
+[node name="LegB" type="CSGCylinder3D" parent="Tripod"]
+transform = Transform3D(0.97, -0.21, -0.12, 0.21, 0.97, -0.21, 0.12, 0.21, 0.97, -0.1, 0.55, -0.06)
+radius = 0.015
+height = 1.15
+material = SubResource("postwood")
+
+[node name="LegC" type="CSGCylinder3D" parent="Tripod"]
+transform = Transform3D(0.97, 0.21, 0.12, -0.21, 0.97, -0.21, -0.12, 0.21, 0.97, 0.1, 0.55, -0.06)
+radius = 0.015
+height = 1.15
+material = SubResource("postwood")
+
+[node name="Tube" type="CSGCylinder3D" parent="Tripod"]
+position = Vector3(0, 1.2, 0.2)
+rotation_degrees = Vector3(65, 0, 0)
+radius = 0.05
+height = 0.9
+material = SubResource("brass")
+
+[node name="Lens" type="CSGCylinder3D" parent="Tripod/Tube"]
+position = Vector3(0, 0.47, 0)
+radius = 0.065
+height = 0.06
+material = SubResource("brass")
+
+[node name="TerraceWall" type="CSGBox3D" parent="."]
+position = Vector3(0, 1.5, -3.5)
+size = Vector3(28, 0.06, 0.5)
+material = SubResource("slate")
+
+[node name="PathPost0L" type="CSGBox3D" parent="."]
+position = Vector3(-1.2, 0.35, 12)
+use_collision = true
+size = Vector3(0.12, 0.7, 0.12)
+material = SubResource("postwood")
+
+[node name="PathPost0R" type="CSGBox3D" parent="."]
+position = Vector3(1.2, 0.35, 12)
+use_collision = true
+size = Vector3(0.12, 0.7, 0.12)
+material = SubResource("postwood")
+
+[node name="PathPost1L" type="CSGBox3D" parent="."]
+position = Vector3(-1.2, 0.35, 8)
+use_collision = true
+size = Vector3(0.12, 0.7, 0.12)
+material = SubResource("postwood")
+
+[node name="PathPost1R" type="CSGBox3D" parent="."]
+position = Vector3(1.2, 0.35, 8)
+use_collision = true
+size = Vector3(0.12, 0.7, 0.12)
+material = SubResource("postwood")
+
+[node name="PathPost2L" type="CSGBox3D" parent="."]
+position = Vector3(-1.2, 0.35, 4)
+use_collision = true
+size = Vector3(0.12, 0.7, 0.12)
+material = SubResource("postwood")
+
+[node name="PathPost2R" type="CSGBox3D" parent="."]
+position = Vector3(1.2, 0.35, 4)
+use_collision = true
+size = Vector3(0.12, 0.7, 0.12)
+material = SubResource("postwood")
+
+[node name="PathPost3L" type="CSGBox3D" parent="."]
+position = Vector3(-1.2, 0.35, 0.5)
+use_collision = true
+size = Vector3(0.12, 0.7, 0.12)
+material = SubResource("postwood")
+
+[node name="PathPost3R" type="CSGBox3D" parent="."]
+position = Vector3(1.2, 0.35, 0.5)
+use_collision = true
+size = Vector3(0.12, 0.7, 0.12)
+material = SubResource("postwood")
+
+[node name="SandW" type="CSGBox3D" parent="."]
+position = Vector3(-13.25, 0.02, 6.2)
+size = Vector3(1.5, 0.02, 19.4)
+material = ExtResource("sand")
+metadata/footstep = "sand"
+
+[node name="SandE" type="CSGBox3D" parent="."]
+position = Vector3(13.25, 0.02, 6.2)
+size = Vector3(1.5, 0.02, 19.4)
+material = ExtResource("sand")
+metadata/footstep = "sand"
+
+[node name="SandS1" type="CSGBox3D" parent="."]
+position = Vector3(-7.6, 0.02, 15.25)
+size = Vector3(12.8, 0.02, 1.5)
+material = ExtResource("sand")
+metadata/footstep = "sand"
+
+[node name="SandS2" type="CSGBox3D" parent="."]
+position = Vector3(7.6, 0.02, 15.25)
+size = Vector3(12.8, 0.02, 1.5)
+material = ExtResource("sand")
+metadata/footstep = "sand"
+
+[node name="Shore0" parent="." instance=ExtResource("boulder")]
+position = Vector3(-13.2, -0.05, 12)
+rotation_degrees = Vector3(0, 20, 0)
+scale = Vector3(1.3, 1.3, 1.3)
+
+[node name="Shore1" parent="." instance=ExtResource("boulder")]
+position = Vector3(-12.8, -0.05, 3)
+rotation_degrees = Vector3(0, 70, 0)
+scale = Vector3(1.0, 1.0, 1.0)
+
+[node name="Shore2" parent="." instance=ExtResource("boulder")]
+position = Vector3(13.0, -0.05, 9)
+rotation_degrees = Vector3(0, 110, 0)
+scale = Vector3(1.4, 1.4, 1.4)
+
+[node name="Shore3" parent="." instance=ExtResource("boulder")]
+position = Vector3(13.3, -0.05, -1)
+rotation_degrees = Vector3(0, 30, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="Shore4" parent="." instance=ExtResource("boulder")]
+position = Vector3(-6, -0.05, 15.6)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.0, 1.0, 1.0)
+
+[node name="Shore5" parent="." instance=ExtResource("boulder")]
+position = Vector3(6.5, -0.05, 15.8)
+rotation_degrees = Vector3(0, 50, 0)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="Shore6" parent="." instance=ExtResource("boulder")]
+position = Vector3(-3.8, -0.05, 15.4)
+rotation_degrees = Vector3(0, 100, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="Shore7" parent="." instance=ExtResource("boulder")]
+position = Vector3(12.6, -0.05, 14.8)
+rotation_degrees = Vector3(0, 10, 0)
+scale = Vector3(1.5, 1.5, 1.5)
+
+[node name="Shore8" parent="." instance=ExtResource("boulder")]
+position = Vector3(-13.0, -0.05, -1.5)
+rotation_degrees = Vector3(0, 60, 0)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="Shore9" parent="." instance=ExtResource("boulder")]
+position = Vector3(10.5, 1.4, -15.6)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.4, 1.4, 1.4)
+
+[node name="Shore10" parent="." instance=ExtResource("boulder")]
+position = Vector3(-9, 1.4, -15.8)
+rotation_degrees = Vector3(0, 40, 0)
+scale = Vector3(1.3, 1.3, 1.3)
+
+[node name="Bench" type="CSGBox3D" parent="."]
+position = Vector3(-4, 1.95, -4.4)
+size = Vector3(1.6, 0.08, 0.45)
+material = ExtResource("planks")
+
+[node name="BenchLegL" type="CSGBox3D" parent="."]
+position = Vector3(-4.65, 1.73, -4.4)
+size = Vector3(0.08, 0.4, 0.4)
+material = SubResource("postwood")
+
+[node name="BenchLegR" type="CSGBox3D" parent="."]
+position = Vector3(-3.35, 1.73, -4.4)
+size = Vector3(0.08, 0.4, 0.4)
+material = SubResource("postwood")
+
+[node name="BarrelPorch" parent="." instance=ExtResource("barrel")]
+position = Vector3(-1.2, 1.5, -6.5)
+
+[node name="ColBarrel" type="StaticBody3D" parent="BarrelPorch"]
+position = Vector3(0, 0.44, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="BarrelPorch/ColBarrel"]
+shape = SubResource("colBarrel")
+
+[node name="Rim0" parent="." instance=ExtResource("boulder")]
+position = Vector3(-13.32, -0.1, 16.38)
+rotation_degrees = Vector3(0, 146, 0)
+scale = Vector3(2.0647061128453696, 1.85, 2.0647061128453696)
+
+[node name="Rim1" parent="." instance=ExtResource("boulder")]
+position = Vector3(-10.12, -0.1, 16.42)
+rotation_degrees = Vector3(0, 9, 0)
+scale = Vector3(2.1478278690968367, 1.57, 2.1478278690968367)
+
+[node name="Rim2" parent="." instance=ExtResource("boulder")]
+position = Vector3(-7.52, -0.1, 16.62)
+rotation_degrees = Vector3(0, 78, 0)
+scale = Vector3(1.318178955881363, 1.2, 1.318178955881363)
+
+[node name="Rim3" parent="." instance=ExtResource("boulder")]
+position = Vector3(-3.5, -0.1, 16.94)
+rotation_degrees = Vector3(0, 317, 0)
+scale = Vector3(1.4335559853895383, 1.25, 1.4335559853895383)
+
+[node name="Rim4" parent="." instance=ExtResource("boulder")]
+position = Vector3(4.61, -0.1, 16.38)
+rotation_degrees = Vector3(0, 316, 0)
+scale = Vector3(1.001083174209545, 0.68, 1.001083174209545)
+
+[node name="Rim5" parent="." instance=ExtResource("boulder")]
+position = Vector3(7.66, -0.1, 17.04)
+rotation_degrees = Vector3(0, 69, 0)
+scale = Vector3(1.4773849113255288, 1.03, 1.4773849113255288)
+
+[node name="Rim6" parent="." instance=ExtResource("boulder")]
+position = Vector3(11.39, -0.1, 16.95)
+rotation_degrees = Vector3(0, 81, 0)
+scale = Vector3(1.6784525666412542, 1.23, 1.6784525666412542)
+
+[node name="Rim7" parent="." instance=ExtResource("boulder")]
+position = Vector3(14.94, -0.2, -17.37)
+rotation_degrees = Vector3(0, 22, 0)
+scale = Vector3(0.912215406241434, 0.71, 0.912215406241434)
+
+[node name="Rim8" parent="." instance=ExtResource("boulder")]
+position = Vector3(-14.55, -0.2, -16.85)
+rotation_degrees = Vector3(0, 185, 0)
+scale = Vector3(1.374748072168748, 1.37, 1.374748072168748)
+
+[node name="Rim9" parent="." instance=ExtResource("boulder")]
+position = Vector3(14.89, 0.2, -13.57)
+rotation_degrees = Vector3(0, 224, 0)
+scale = Vector3(1.6428924815821118, 1.63, 1.6428924815821118)
+
+[node name="Rim10" parent="." instance=ExtResource("boulder")]
+position = Vector3(-15.0, 0.2, -14.5)
+rotation_degrees = Vector3(0, 106, 0)
+scale = Vector3(1.4511382750532684, 0.94, 1.4511382750532684)
+
+[node name="Rim11" parent="." instance=ExtResource("boulder")]
+position = Vector3(14.78, 0.2, -10.79)
+rotation_degrees = Vector3(0, 86, 0)
+scale = Vector3(0.9808719461549208, 0.82, 0.9808719461549208)
+
+[node name="Rim12" parent="." instance=ExtResource("boulder")]
+position = Vector3(-14.7, 0.2, -11.39)
+rotation_degrees = Vector3(0, 310, 0)
+scale = Vector3(2.161804450262582, 1.33, 2.161804450262582)
+
+[node name="Rim13" parent="." instance=ExtResource("boulder")]
+position = Vector3(14.68, 0.2, -8.49)
+rotation_degrees = Vector3(0, 127, 0)
+scale = Vector3(1.537867900412266, 1.12, 1.537867900412266)
+
+[node name="Rim14" parent="." instance=ExtResource("boulder")]
+position = Vector3(-15.05, 0.2, -7.56)
+rotation_degrees = Vector3(0, 270, 0)
+scale = Vector3(0.9462461386543157, 0.68, 0.9462461386543157)
+
+[node name="Rim15" parent="." instance=ExtResource("boulder")]
+position = Vector3(14.74, 0.2, -5.24)
+rotation_degrees = Vector3(0, 333, 0)
+scale = Vector3(2.1959774809488475, 2.19, 2.1959774809488475)
+
+[node name="Rim16" parent="." instance=ExtResource("boulder")]
+position = Vector3(-15.03, 0.2, -4.91)
+rotation_degrees = Vector3(0, 123, 0)
+scale = Vector3(1.5210905519299551, 1.18, 1.5210905519299551)
+
+[node name="Rim17" parent="." instance=ExtResource("boulder")]
+position = Vector3(15.01, -0.1, -1.58)
+rotation_degrees = Vector3(0, 112, 0)
+scale = Vector3(1.5395202558333425, 1.18, 1.5395202558333425)
+
+[node name="Rim18" parent="." instance=ExtResource("boulder")]
+position = Vector3(-14.71, -0.1, -2.1)
+rotation_degrees = Vector3(0, 219, 0)
+scale = Vector3(1.2231617662434753, 1.14, 1.2231617662434753)
+
+[node name="Rim19" parent="." instance=ExtResource("boulder")]
+position = Vector3(14.78, -0.1, 0.92)
+rotation_degrees = Vector3(0, 16, 0)
+scale = Vector3(1.5481536354424295, 0.95, 1.5481536354424295)
+
+[node name="Rim20" parent="." instance=ExtResource("boulder")]
+position = Vector3(-14.43, -0.1, 0.77)
+rotation_degrees = Vector3(0, 269, 0)
+scale = Vector3(1.2294035920136113, 0.84, 1.2294035920136113)
+
+[node name="Rim21" parent="." instance=ExtResource("boulder")]
+position = Vector3(14.95, -0.1, 3.45)
+rotation_degrees = Vector3(0, 133, 0)
+scale = Vector3(1.200906650291943, 0.79, 1.200906650291943)
+
+[node name="Rim22" parent="." instance=ExtResource("boulder")]
+position = Vector3(-14.34, -0.1, 4.15)
+rotation_degrees = Vector3(0, 161, 0)
+scale = Vector3(0.9666558426494385, 0.8, 0.9666558426494385)
+
+[node name="Rim23" parent="." instance=ExtResource("boulder")]
+position = Vector3(14.52, -0.1, 7.04)
+rotation_degrees = Vector3(0, 206, 0)
+scale = Vector3(2.18774192736016, 2.16, 2.18774192736016)
+
+[node name="Rim24" parent="." instance=ExtResource("boulder")]
+position = Vector3(-14.68, -0.1, 6.81)
+rotation_degrees = Vector3(0, 20, 0)
+scale = Vector3(1.7488576952380352, 1.4, 1.7488576952380352)
+
+[node name="Rim25" parent="." instance=ExtResource("boulder")]
+position = Vector3(15.1, -0.1, 9.63)
+rotation_degrees = Vector3(0, 107, 0)
+scale = Vector3(1.0207812015648174, 0.99, 1.0207812015648174)
+
+[node name="Rim26" parent="." instance=ExtResource("boulder")]
+position = Vector3(-14.63, -0.1, 9.64)
+rotation_degrees = Vector3(0, 84, 0)
+scale = Vector3(1.6439962973422588, 1.21, 1.6439962973422588)
+
+[node name="Rim27" parent="." instance=ExtResource("boulder")]
+position = Vector3(14.81, -0.1, 12.73)
+rotation_degrees = Vector3(0, 328, 0)
+scale = Vector3(1.7539816998883917, 1.27, 1.7539816998883917)
+
+[node name="Rim28" parent="." instance=ExtResource("boulder")]
+position = Vector3(-14.58, -0.1, 13.3)
+rotation_degrees = Vector3(0, 110, 0)
+scale = Vector3(1.4459859049799373, 1.25, 1.4459859049799373)
+
+[node name="Rim29" parent="." instance=ExtResource("boulder")]
+position = Vector3(-13.22, -0.2, -18.54)
+rotation_degrees = Vector3(0, 137, 0)
+scale = Vector3(1.7917478072750248, 1.32, 1.7917478072750248)
+
+[node name="Rim30" parent="." instance=ExtResource("boulder")]
+position = Vector3(-8.51, -0.2, -18.26)
+rotation_degrees = Vector3(0, 254, 0)
+scale = Vector3(1.4098364155230134, 0.89, 1.4098364155230134)
+
+[node name="Rim31" parent="." instance=ExtResource("boulder")]
+position = Vector3(-5.53, -0.2, -18.34)
+rotation_degrees = Vector3(0, 321, 0)
+scale = Vector3(2.162414760620186, 1.88, 2.162414760620186)
+
+[node name="Rim32" parent="." instance=ExtResource("boulder")]
+position = Vector3(-0.68, -0.2, -18.57)
+rotation_degrees = Vector3(0, 317, 0)
+scale = Vector3(0.9579071604701854, 0.62, 0.9579071604701854)
+
+[node name="Rim33" parent="." instance=ExtResource("boulder")]
+position = Vector3(2.68, -0.2, -18.4)
+rotation_degrees = Vector3(0, 341, 0)
+scale = Vector3(2.1590954523554, 2.04, 2.1590954523554)
+
+[node name="Rim34" parent="." instance=ExtResource("boulder")]
+position = Vector3(6.61, -0.2, -18.48)
+rotation_degrees = Vector3(0, 352, 0)
+scale = Vector3(2.031103877853195, 1.73, 2.031103877853195)
+
+[node name="Rim35" parent="." instance=ExtResource("boulder")]
+position = Vector3(10.45, -0.2, -18.62)
+rotation_degrees = Vector3(0, 206, 0)
+scale = Vector3(1.639967716588365, 1.59, 1.639967716588365)
+
+[node name="Lump0" type="CSGSphere3D" parent="."]
+position = Vector3(-15, -0.5, 14)
+scale = Vector3(1, 0.35, 1)
+radius = 3.2
+material = ExtResource("stone")
+
+[node name="Lump1" type="CSGSphere3D" parent="."]
+position = Vector3(15.5, -0.5, -6)
+scale = Vector3(1, 0.35, 1)
+radius = 3.6
+material = ExtResource("stone")
+
+[node name="Lump2" type="CSGSphere3D" parent="."]
+position = Vector3(-15.5, -0.5, -12)
+scale = Vector3(1, 0.35, 1)
+radius = 3
+material = ExtResource("stone")
+
+[node name="Lump3" type="CSGSphere3D" parent="."]
+position = Vector3(12, -0.6, -19.5)
+scale = Vector3(1, 0.35, 1)
+radius = 3.4
+material = ExtResource("stone")
+
+[node name="Lump4" type="CSGSphere3D" parent="."]
+position = Vector3(-6, -0.6, -19)
+scale = Vector3(1, 0.35, 1)
+radius = 2.6
+material = ExtResource("stone")
+
+[node name="Lump5" type="CSGSphere3D" parent="."]
+position = Vector3(16, -0.5, 12)
+scale = Vector3(1, 0.35, 1)
+radius = 2.4
+material = ExtResource("stone")
+
+[node name="Lump6" type="CSGSphere3D" parent="."]
+position = Vector3(-16, -0.5, 2)
+scale = Vector3(1, 0.35, 1)
+radius = 2.2
+material = ExtResource("stone")
+
+[node name="Stack0" type="CSGCylinder3D" parent="."]
+position = Vector3(6, 2.0, -42)
+radius = 2.2
+height = 7
+sides = 7
+material = SubResource("slate")
+
+[node name="StackTop0" type="CSGSphere3D" parent="."]
+position = Vector3(6.3, 5.5, -42)
+scale = Vector3(1, 0.8, 1)
+radius = 1.7600000000000002
+material = SubResource("slate")
+
+[node name="Stack1" type="CSGCylinder3D" parent="."]
+position = Vector3(17, 4.0, -55)
+radius = 3
+height = 11
+sides = 7
+material = SubResource("slate")
+
+[node name="StackTop1" type="CSGSphere3D" parent="."]
+position = Vector3(17.3, 9.5, -55)
+scale = Vector3(1, 0.8, 1)
+radius = 2.4000000000000004
+material = SubResource("slate")
+
+[node name="Stack2" type="CSGCylinder3D" parent="."]
+position = Vector3(-4, 6.5, -70)
+radius = 4
+height = 16
+sides = 7
+material = SubResource("slate")
+
+[node name="StackTop2" type="CSGSphere3D" parent="."]
+position = Vector3(-3.7, 14.5, -70)
+scale = Vector3(1, 0.8, 1)
+radius = 3.2
+material = SubResource("slate")
+
+[node name="Stack3" type="CSGCylinder3D" parent="."]
+position = Vector3(30, 3.0, -62)
+radius = 2.6
+height = 9
+sides = 7
+material = SubResource("slate")
+
+[node name="StackTop3" type="CSGSphere3D" parent="."]
+position = Vector3(30.3, 7.5, -62)
+scale = Vector3(1, 0.8, 1)
+radius = 2.08
+material = SubResource("slate")
+
+[node name="Stack4" type="CSGCylinder3D" parent="."]
+position = Vector3(10, 8.5, -88)
+radius = 5
+height = 20
+sides = 7
+material = SubResource("slate")
+
+[node name="StackTop4" type="CSGSphere3D" parent="."]
+position = Vector3(10.3, 18.5, -88)
+scale = Vector3(1, 0.8, 1)
+radius = 4.0
+material = SubResource("slate")
+
+[node name="BuoyBody" type="CSGCylinder3D" parent="."]
+position = Vector3(12, -0.4, -48)
+radius = 0.3
+height = 1.2
+material = SubResource("slate")
+
+[node name="BuoyLight" type="Node3D" parent="."]
+position = Vector3(12, 0.5, -48)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(1, 0.55, 0.25, 1)
+energy = 6.0
+light_range = 30.0
+shadows = false
+cord = 0.05
+flicker = 0.5
+source_glow = 3.0
+
+[node name="DeckLantern" type="CSGBox3D" parent="."]
+position = Vector3(11.0, 5.45, -10)
+size = Vector3(0.22, 0.3, 0.22)
+material = SubResource("brass")
+
+[node name="DeckLanternCap" type="CSGBox3D" parent="."]
+position = Vector3(11.0, 5.64, -10)
+size = Vector3(0.3, 0.06, 0.3)
+material = SubResource("postwood")
+
+[node name="LightDeck" type="Node3D" parent="."]
+position = Vector3(10.9, 5.5, -10)
+script = ExtResource("fixture")
+kind = "lamp"
+color = Color(1, 0.75, 0.4, 1)
+energy = 2.5
+light_range = 6.0
+shadows = false
+
+[node name="WN1V" type="CSGBox3D" parent="."]
+position = Vector3(-1.9, 3.0, -12.1)
+size = Vector3(0.05, 1.2, 0.06)
+material = SubResource("postwood")
+
+[node name="WN1H" type="CSGBox3D" parent="."]
+position = Vector3(-1.9, 3.0, -12.1)
+size = Vector3(1.0, 0.05, 0.06)
+material = SubResource("postwood")
+
+[node name="WN1Sill" type="CSGBox3D" parent="."]
+position = Vector3(-1.9, 2.37, -12.219999999999999)
+size = Vector3(1.3, 0.06, 0.4)
+material = ExtResource("stone")
+
+[node name="WN1Glass" type="MeshInstance3D" parent="."]
+position = Vector3(-1.9, 3.0, -12.1)
+mesh = SubResource("glassquad_N")
+surface_material_override/0 = SubResource("glass")
+
+[node name="WN2V" type="CSGBox3D" parent="."]
+position = Vector3(1.9, 3.0, -12.1)
+size = Vector3(0.05, 1.2, 0.06)
+material = SubResource("postwood")
+
+[node name="WN2H" type="CSGBox3D" parent="."]
+position = Vector3(1.9, 3.0, -12.1)
+size = Vector3(1.0, 0.05, 0.06)
+material = SubResource("postwood")
+
+[node name="WN2Sill" type="CSGBox3D" parent="."]
+position = Vector3(1.9, 2.37, -12.219999999999999)
+size = Vector3(1.3, 0.06, 0.4)
+material = ExtResource("stone")
+
+[node name="WN2Glass" type="MeshInstance3D" parent="."]
+position = Vector3(1.9, 3.0, -12.1)
+mesh = SubResource("glassquad_N")
+surface_material_override/0 = SubResource("glass")
+
+[node name="WSV" type="CSGBox3D" parent="."]
+position = Vector3(-2.0, 2.95, -6.9)
+size = Vector3(0.05, 1.1, 0.06)
+material = SubResource("postwood")
+
+[node name="WSH" type="CSGBox3D" parent="."]
+position = Vector3(-2.0, 2.95, -6.9)
+size = Vector3(1.0, 0.05, 0.06)
+material = SubResource("postwood")
+
+[node name="WSSill" type="CSGBox3D" parent="."]
+position = Vector3(-2.0, 2.3700000000000006, -6.78)
+size = Vector3(1.3, 0.06, 0.4)
+material = ExtResource("stone")
+
+[node name="WSGlass" type="MeshInstance3D" parent="."]
+position = Vector3(-2.0, 2.95, -6.9)
+mesh = SubResource("glassquad_S")
+surface_material_override/0 = SubResource("glass")
+
+[node name="OutRock1" parent="." instance=ExtResource("boulder")]
+position = Vector3(-1.9, 1.4, -13.6)
+rotation_degrees = Vector3(0, 30, 0)
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="OutRock2" parent="." instance=ExtResource("boulder")]
+position = Vector3(2.4, 1.4, -13.8)
+rotation_degrees = Vector3(0, 140, 0)
+scale = Vector3(0.7, 0.7, 0.7)
+
+[node name="PathRock0" parent="." instance=ExtResource("boulder")]
+position = Vector3(-2.0, -0.02, 13)
+scale = Vector3(0.35, 0.35, 0.35)
+
+[node name="PathRock1" parent="." instance=ExtResource("boulder")]
+position = Vector3(2.3, -0.02, 10.5)
+rotation_degrees = Vector3(0, 47, 0)
+scale = Vector3(0.3, 0.3, 0.3)
+
+[node name="PathRock2" parent="." instance=ExtResource("boulder")]
+position = Vector3(-2.4, -0.02, 6.5)
+rotation_degrees = Vector3(0, 94, 0)
+scale = Vector3(0.4, 0.4, 0.4)
+
+[node name="PathRock3" parent="." instance=ExtResource("boulder")]
+position = Vector3(2.5, -0.02, 2.5)
+rotation_degrees = Vector3(0, 141, 0)
+scale = Vector3(0.3, 0.3, 0.3)
+
+[node name="PathRock4" parent="." instance=ExtResource("boulder")]
+position = Vector3(-2.2, -0.02, -1.5)
+rotation_degrees = Vector3(0, 188, 0)
+scale = Vector3(0.35, 0.35, 0.35)
+
+[node name="PathRock5" parent="." instance=ExtResource("boulder")]
+position = Vector3(2.6, -0.02, -0.2)
+rotation_degrees = Vector3(0, 235, 0)
+scale = Vector3(0.4, 0.4, 0.4)
+
+[node name="PathRock6" parent="." instance=ExtResource("boulder")]
+position = Vector3(-3, -0.02, 11)
+rotation_degrees = Vector3(0, 282, 0)
+scale = Vector3(0.25, 0.25, 0.25)
+
+[node name="Cairn0" parent="." instance=ExtResource("boulder")]
+position = Vector3(5, -0.05, 7)
+scale = Vector3(0.7, 0.7, 0.7)
+
+[node name="Cairn1" parent="." instance=ExtResource("boulder")]
+position = Vector3(5.7, -0.05, 7.2)
+rotation_degrees = Vector3(0, 40, 0)
+scale = Vector3(0.55, 0.55, 0.55)
+
+[node name="Cairn2" parent="." instance=ExtResource("boulder")]
+position = Vector3(5.3, 0.45, 7.1)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(0.45, 0.45, 0.45)
+
+[node name="MoorPost" type="CSGCylinder3D" parent="."]
+position = Vector3(0, 0.45, 27.3)
+radius = 0.14
+height = 1.0
+material = SubResource("postwood")
+
+[node name="Planter" type="CSGBox3D" parent="."]
+position = Vector3(-8, 1.8, -4.2)
+use_collision = true
+size = Vector3(2.2, 0.6, 0.8)
+material = ExtResource("stone")
+
+[node name="PlanterTop" type="CSGBox3D" parent="."]
+position = Vector3(-8, 2.12, -4.2)
+size = Vector3(1.9, 0.08, 0.5)
+material = ExtResource("grass")
+
+[node name="Planter2" type="CSGBox3D" parent="."]
+position = Vector3(8, 1.65, -3.9)
+use_collision = true
+size = Vector3(1.4, 0.3, 0.7)
+material = ExtResource("stone")

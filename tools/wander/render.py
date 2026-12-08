@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 import math
 import os
 import shutil
@@ -160,8 +161,9 @@ def draw_plan(plan: dict, out: Path, walk: dict | None = None) -> Path:
     dr = ImageDraw.Draw(im)
     f = _font(14)
     # scale bar
-    dr.line([(20, H - 20), (20 + 5 * ppm, H - 20)], fill=(255, 255, 255), width=3)
-    dr.text((20, H - 40), "5 m", fill=(255, 255, 255), font=f)
+    bar = next(b for b in (5, 10, 20, 50, 100, 200, 500) if b * ppm >= W / 12 or b == 500)
+    dr.line([(20, H - 20), (20 + bar * ppm, H - 20)], fill=(255, 255, 255), width=3)
+    dr.text((20, H - 40), f"{bar} m", fill=(255, 255, 255), font=f)
     if walk:
         pts = [to_px(p[0], p[2]) for p in walk.get("route", [])]
         if len(pts) > 1:
@@ -220,8 +222,15 @@ def cmd_walk(args):
         print("route plan:", draw_plan(report["plan"], d / "plan_route.png", walk))
     frames = walk.get("frames", [])
     if frames:
-        print("walkthrough sheet:", contact_sheet([(f"{i:02d} -> {f['leg']}", Path(f["path"])) for i, f in enumerate(frames)],
-                                               d / "walk_sheet.png", cols=4, tile_w=400))
+        # a long route makes hundreds of frames: keep at most 48, evenly spaced along the route (first and
+        # last kept), in a 6-wide grid, so the sheet is one screenful to read; every frame stays on disk
+        keep = list(range(len(frames)))
+        if len(frames) > 48:
+            keep = sorted({round(k * (len(frames) - 1) / 47) for k in range(48)})
+        print("walkthrough sheet:", contact_sheet([(f"{i:03d} -> {frames[i]['leg']}", Path(frames[i]["path"])) for i in keep],
+                                               d / "walk_sheet.png", cols=6 if len(keep) > 24 else 4,
+                                               tile_w=320 if len(keep) > 24 else 400),
+              f"({len(keep)} of {len(frames)} frames; all in walk_NNN.png)" if len(keep) < len(frames) else "")
     _print_problems(report, probs)
     bad = [l for l in walk.get("legs", []) if l["status"] != "ok"]
     return 1 if bad or report.get("errors") else 0
@@ -252,7 +261,7 @@ def cmd_perf(args):
         extra.update(floor_groups=args.floor.split(",") if args.floor else [], floor_mode=args.floor_mode,
                      perf_settle=20, perf_frames=60)
         if args.floor_steps:
-            extra["floor_steps"] = args.floor_steps.split(",")
+            extra["floor_steps"] = re.split(r",(?![^()]*\))", args.floor_steps)   # commas inside (...) stay
     d, report, probs = _execute(args, args.slug, [task], "perf", **extra)
     for dv in report.get("draws", []):
         print(f"[{dv['view']}] draws {dv['draws']} prims {dv['prims'] / 1000:.0f}k")
@@ -278,6 +287,13 @@ def cmd_perf(args):
         for nm, (c, g) in top:
             print(f"  {nm[:60]:<60} cpu {c:6.2f}  gpu {g:6.2f}")
     print(f"GPU: {report.get('gpu')}  resolution {p.get('resolution')}")
+    # the Intel GPU shares power and memory bandwidth with the CPU: other work on the machine slows it
+    busy, cpus = p.get("cpu_busy"), p.get("cpus", 12) or 12
+    noisy = [v["name"] for v in p.get("views", []) if v["gpu_ms_p95"] > 1.6 * v["gpu_ms_median"]]
+    if (busy is not None and busy > 2.5 / cpus) or noisy:
+        print(f"WARNING: the machine was busy while measuring (CPU {busy * 100 if busy is not None else 0:.0f}% "
+              f"busy, load {p.get('load_before')} -> {p.get('load_after')}{'; p95 > 1.6 x median: ' + ', '.join(noisy) if noisy else ''}). "
+              "Other agents' CPU work slows the Intel GPU by up to 2x: these numbers are pessimistic; re-run when it is quiet.")
     for v in p.get("views", []):
         flag = "  <-- over 16.7 ms (60 fps)" if v["gpu_ms_p95"] > 16.7 else ""
         dc = f"  draws {v['draw_calls']} prims {v['primitives'] / 1000:.0f}k  shadow draws {v['shadow_draw_calls']} prims {v['shadow_primitives'] / 1000:.0f}k" if "draw_calls" in v else ""

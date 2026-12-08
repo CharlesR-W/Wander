@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/shared/prefabs/landmarks/landmark.gd" id="lm"]
+[ext_resource type="ArrayMesh" path="res://places/adv-isles/props/skyboat/mesh/skyboat.obj" id="near"]
+[ext_resource type="ArrayMesh" path="res://places/adv-isles/props/skyboat/mesh/skyboat_far.obj" id="far"]
+[ext_resource type="Material" path="res://places/adv-isles/props/skyboat/materials/skyboat_far.tres" id="farmat"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/landmarks/materials/lm_wreck_wood.tres" id="m_wood"]
+[ext_resource type="Material" path="res://assets/library/textures/rough_wood/rough_wood.tres" id="m_deck"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_rope.tres" id="m_rope"]
+
+[sub_resource type="StandardMaterial3D" id="c_canvas"]
+albedo_color = Color(0.86, 0.81, 0.7, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="c_band"]
+albedo_color = Color(0.36, 0.24, 0.15, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="c_iron"]
+albedo_color = Color(0.16, 0.15, 0.14, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="c_sack"]
+albedo_color = Color(0.72, 0.63, 0.47, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="c_paint"]
+albedo_color = Color(0.3, 0.17, 0.12, 1)
+roughness = 0.8
+
+[sub_resource type="BoxShape3D" id="shape0"]
+size = Vector3(20, 0.5, 5.2)
+
+[sub_resource type="BoxShape3D" id="shape1"]
+size = Vector3(18, 2.8, 4)
+
+[sub_resource type="BoxShape3D" id="shape2"]
+size = Vector3(3.2, 2.2, 3.4)
+
+[sub_resource type="BoxShape3D" id="shape3"]
+size = Vector3(3, 0.6, 2.2)
+
+[sub_resource type="BoxShape3D" id="shape4"]
+size = Vector3(19, 1.4, 0.2)
+
+[node name="skyboat" type="Node3D"]
+script = ExtResource("lm")
+near_end = 180
+metadata/summary = "adv-isles sky-boat: the shipwreck hull upright and whole (22 m), deck with rail, hatch, cabin, sacks and crates, stub mast with a furled sail, a 27 m cigar canvas gas envelope 9.6 m above the deck with leather bands, fins and rope rigging; propeller astern. Origin = deck amidships, bow +X. Port rail (-Z) open: board from a gangplank there."
+metadata/landmark = true
+metadata/size = Vector3(27, 13.526, 7.8521)
+metadata/pad = Vector2(24, 8)
+metadata/tris = 5286
+metadata/tris_far = 972
+metadata/draws = "near 8 surfaces (+ shadow pass), far 1"
+metadata/radius = 14
+
+[node name="Near" type="Node3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="Near"]
+mesh = ExtResource("near")
+surface_material_override/0 = ExtResource("m_wood")
+surface_material_override/1 = ExtResource("m_deck")
+surface_material_override/2 = SubResource("c_canvas")
+surface_material_override/3 = SubResource("c_band")
+surface_material_override/4 = ExtResource("m_rope")
+surface_material_override/5 = SubResource("c_iron")
+surface_material_override/6 = SubResource("c_sack")
+surface_material_override/7 = SubResource("c_paint")
+
+[node name="Far" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("far")
+surface_material_override/0 = ExtResource("farmat")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Deck" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, -0.35, 0)
+shape = SubResource("shape0")
+
+[node name="Hull" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, -2, 0)
+shape = SubResource("shape1")
+
+[node name="Cabin" type="CollisionShape3D" parent="Body"]
+position = Vector3(-7.6, 1, 0)
+shape = SubResource("shape2")
+
+[node name="Hatch" type="CollisionShape3D" parent="Body"]
+position = Vector3(2, 0.2, 0)
+shape = SubResource("shape3")
+
+[node name="RailS" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.6, 3)
+shape = SubResource("shape4")

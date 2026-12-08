@@ -1,0 +1,28 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://core/kit/forest/forest_leaves.gdshader" id="sh"]
+[ext_resource type="Texture2D" path="res://assets/shared/prefabs/forest/textures/canopy_leaves.png" id="lv"]
+[ext_resource type="Texture2D" path="res://assets/shared/prefabs/forest/textures/canopy_noise.png" id="nz"]
+[ext_resource type="Texture2D" path="res://assets/shared/prefabs/forest/textures/canopy_crowns.png" id="cr"]
+
+[resource]
+resource_name = "canopy_sheet (forest_leaves.gdshader)"
+shader = ExtResource("sh")
+shader_parameter/leaves = ExtResource("lv")
+shader_parameter/gap_noise = ExtResource("nz")
+shader_parameter/crowns = ExtResource("cr")
+shader_parameter/crown_tile = 84.0
+shader_parameter/edge_rag = 0.5
+shader_parameter/deep_shade = 0.6
+shader_parameter/layer_shade = 0.35
+shader_parameter/underside = 0.35
+shader_parameter/tint = Color(0.62, 0.72, 0.42, 1)
+shader_parameter/tint_b = Color(0.45, 0.5, 0.28, 1)
+shader_parameter/leaf_size = 6.0
+shader_parameter/alpha_cut = 0.5
+shader_parameter/sheet = true
+shader_parameter/gaps = 0.3
+shader_parameter/gap_scale = 60.0
+shader_parameter/clump_round = 0.45
+shader_parameter/transmit = 0.9
+shader_parameter/ambient_boost = 0.0

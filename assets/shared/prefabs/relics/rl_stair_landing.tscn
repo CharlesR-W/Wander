@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/relics/relic_stair.gd" id="s"]
+
+[node name="rl_stair_landing" type="Node3D"]
+script = ExtResource("s")
+metadata/summary = "monumental straight stair, 8 m wide, 6 m rise to a 3 m landing, cheek walls with sloping coping and newels; climbs toward -Z"
+metadata/pad = Vector2(12, 20)

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/orrery/orrery_segment.gd" id="seg"]
+
+[node name="OrrerySegment" type="StaticBody3D"]
+script = ExtResource("seg")
+metadata/summary = "A fallen length of the Orrery's armillary band (ring 0: radius 31, 26 degrees, ~14 m of 2.5 m brass band), weathered green, with collision; origin = the middle of the band, lying flat; tip and sink it to taste. Pair with the Orrery's broken_ring / broken_arc."

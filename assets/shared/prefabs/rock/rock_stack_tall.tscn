@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/rock/rock_stack.gd" id="s"]
+
+[node name="rock_stack_tall" type="Node3D"]
+script = ExtResource("s")
+height = 34.0
+radius = 5.5
+top_radius = 0.6
+flat_top = false
+facets = 6
+notch = 0.9
+seed = 7
+metadata/summary = "Tall jointed sea stack, 34 m, ~11 m across, tapering, low dome top"

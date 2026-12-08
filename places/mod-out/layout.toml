@@ -1,0 +1,144 @@
+# Showroom for outdoor modules, terrain, environment presets and facades (docs/fast-levels/OUTDOORS.md).
+# Top-level keys (title, environment, route) must come before the first [[module]] table.
+title = "Mod: Outdoors"
+environment = "foggy_island"
+route = ["porch", "hall", "office", "yard", "jetty", "slope", "lookout"]
+
+[terrain]
+center = [8, -4]          # the island's middle, so the jetty off the yard's S runs out to sea
+size = 110
+shape = "island"
+island_radius = 14
+shore = 7
+coast_noise = 2.5
+water = true
+water_level = -0.8
+relief = 0.3
+swell = 0.5
+grass = 4000
+rocks = 12
+grass_margin = 1.2        # leave the near field round the modules to real plants (props below)
+props = ["veg_fern_clump", "veg_fern_clump", "veg_fern", "veg_shrub_small", "veg_shrub_tall", "veg_shrub_wide",
+         "veg_grass_tuft", "veg_weeds", "veg_stump", "prop_rock_moss_a", "prop_rock_moss_b", "prop_rock_moss_c", "prop_driftwood"]
+props_count = 140
+props_near = 7.0
+worn = 0.6                # worn ground (layer B) at every outdoor socket (gates, path ends), grown 0.6 m
+
+[[treeline]]              # a far wooded shore across the water: bank, two forest ribbons, scrub, tall cards
+radius = 80
+depth = 22
+arc = 220
+arc_center = -20
+bank = true
+bank_base = -0.8
+bank_height = 1.0
+bank_relief = 1.2
+bands = 2
+band_height = 12.0
+scrub_height = 2.2
+count = 220
+height = [10.0, 15.5]
+
+[[treeline]]              # a wooded islet out to sea
+name = "Islet"
+radius = 64
+depth = 8
+arc = 14
+arc_center = 150
+taper_m = 7.0
+bank = true
+bank_height = 1.6
+bank_relief = 0.8
+bands = 1
+band_height = 8.0
+scrub_height = 1.5
+count = 10
+height = [9.0, 13.0]
+seed = 11
+
+[[module]]
+id = "porch"
+scene = "source/out_porch"
+
+[[module]]
+id = "hall"
+scene = "source/room_square"
+join = "S porch.N"
+
+[[module]]
+id = "office"
+scene = "source/room_square"
+join = "S hall.N"
+
+[[module]]
+id = "yard"
+scene = "source/out_yard"
+join = "N porch.S"
+
+[[module]]
+id = "jetty"
+scene = "source/out_jetty"
+join = "S yard.S"
+
+[[module]]
+id = "slope"
+scene = "source/out_path_slope"
+join = "S yard.E"
+
+[[module]]
+id = "lookout"
+scene = "source/out_lookout"
+join = "S slope.N"
+
+[[facade]]
+modules = ["hall", "office"]
+material = "res://assets/library/textures/WoodSiding009/WoodSiding009.tres"
+roof = "gable"
+chimney = [0, -9.5]
+sign_text = "KEEPER'S HOUSE"
+windows = [
+  { wall = "e", at = -1.6, w = 1.0, h = 1.3, sill = 0.9, lit = 0.6 },
+  { wall = "w", at = 1.6, w = 1.0, h = 1.3, sill = 0.9, lit = 0.6 },
+  { wall = "n", at = 1.6, w = 1.0, h = 1.3, sill = 0.9, lit = 0.0 },
+]
+
+# ---- hand-placed props (assets/shared/prefabs/outdoor/)
+[[prop]]
+scene = "prop_rowing_boat"   # moored by the jetty; afloat at water_level - 0.16
+pos = [2.15, -0.96, 15.2]
+yaw = 4
+[[prop]]
+scene = "prop_bollard"
+pos = [1.0, -0.12, 14.6]
+[[prop]]
+scene = "prop_rope_coil"
+pos = [0.6, -0.12, 13.9]
+[[prop]]
+scene = "prop_buoy"          # channel marker off the jetty
+pos = [-6.0, -0.8, 27.0]
+[[prop]]
+scene = "prop_buoy"          # the far light, blinking in the fog
+pos = [-24.0, -0.8, 55.0]
+[[prop]]
+scene = "prop_signpost"
+pos = [3.3, -0.12, 3.2]
+yaw = -90
+[[prop]]
+scene = "prop_stone_wall"
+pos = [6.4, -0.1, 10.6]
+yaw = 0
+[[prop]]
+scene = "prop_stone_wall"
+pos = [8.4, -0.1, 10.7]
+yaw = 3
+[[prop]]
+scene = "prop_stone_wall"
+pos = [10.35, -0.1, 10.95]
+yaw = 12
+[[prop]]
+scene = "prop_barrel_wood"
+pos = [-4.4, -0.1, 0.4]
+[[prop]]
+scene = "prop_crate_stack"
+pos = [-4.6, -0.1, -1.4]
+yaw = 12

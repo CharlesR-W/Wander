@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-fantasy/models/barrels.glb" id="1_3jfrw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oaowa"]
+size = Vector3(2.072, 1.7220001, 1.0500002)
+
+[node name="barrels" type="Node3D" unique_id=1983850689]
+metadata/kind = "prop"
+metadata/size_m = Vector3(2.072, 1.7220001, 1.0500002)
+metadata/min_m = Vector3(-1.036, -1.3038516e-07, -0.5250001)
+metadata/source = "res://assets/ps1/kenney-retro-fantasy/models/barrels.glb"
+metadata/scale = 3.5
+metadata/collision = "box"
+
+[node name="Model" type="Node3D" parent="." unique_id=1413573364 instance=ExtResource("1_3jfrw")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=804232475]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=578155818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86099994, 0)
+shape = SubResource("BoxShape3D_oaowa")

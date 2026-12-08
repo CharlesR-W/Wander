@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-fantasy/models/stairs-wood.glb" id="1_hmqab"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_kpx3x"]
+points = PackedVector3Array(0.875, 0.4375, -1.3125, 0.875, 0.4375, -1.75, 0.875, 0, -1.75, 0.875, 0, -1.3125, -0.875, 0.4375, -1.75, -0.875, 0, -1.75, -0.875, 0.4375, -1.3125, -0.875, 0, -1.3125, -0.875, 0.4375, -0.875, -0.875, 0.875, -1.3125, -0.875, 0.875, -0.875, 0.875, 0.875, -1.3125, 0.875, 0.875, -0.875, 0.875, 0.4375, -0.875, 0.875, 1.3125, -0.4375, 0.875, 1.3125, -0.875, 0.875, 0.875, -0.4375, -0.875, 1.3125, -0.875, -0.875, 1.3125, -0.4375, -0.875, 0.875, -0.4375, -0.875, 1.3125, 0, -0.875, 1.75, -0.4375, -0.875, 1.75, 0, 0.875, 1.75, 0, 0.875, 1.75, -0.4375, 0.875, 1.3125, 0, -0.875, 1.75, 0.4375, -0.875, 2.1875, 0, -0.875, 2.1875, 0.4375, 0.875, 2.1875, 0.4375, 0.875, 2.1875, 0, 0.875, 1.75, 0.4375, -0.875, 2.1875, 0.875, -0.875, 2.625, 0.4375, -0.875, 2.625, 0.875, 0.875, 2.625, 0.875, 0.875, 2.625, 0.4375, 0.875, 2.1875, 0.875, -0.875, 2.625, 1.3125, -0.875, 3.0625, 0.875, -0.875, 3.0625, 1.3125, 0.875, 3.0625, 1.3125, 0.875, 3.0625, 0.875, 0.875, 2.625, 1.3125, -0.875, 3.0625, 1.75, -0.875, 3.5, 1.3125, -0.875, 3.5, 1.75, 0.875, 3.5, 1.75, 0.875, 3.5, 1.3125, 0.875, 3.0625, 1.75)
+
+[node name="stairs_wood" type="Node3D" unique_id=129227086]
+metadata/kind = "stairs"
+metadata/size_m = Vector3(1.75, 3.5, 3.5)
+metadata/min_m = Vector3(-0.875, 0, -1.75)
+metadata/source = "res://assets/ps1/kenney-retro-fantasy/models/stairs-wood.glb"
+metadata/scale = 3.5
+metadata/collision = "convex"
+
+[node name="Model" type="Node3D" parent="." unique_id=1658904239 instance=ExtResource("1_hmqab")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1435533301]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=863560985]
+shape = SubResource("ConvexPolygonShape3D_kpx3x")

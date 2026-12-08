@@ -1,0 +1,11 @@
+You are fixing the walk of an existing quick Wander level. Slug: {SLUG}. Its idea: {IDEA}
+The level is finished except that `./wander walk {SLUG}` fails. This is the walk's output:
+
+{WALK}
+
+Read the walk sheet {SHEET} and the route plan {PLAN}, and docs/fast-levels/QUICK.md "Things that bite"
+(grep the guide; don't read it all). Find why each failing leg fails (stuck on a ledge, a prop or leaf
+in a doorway, a missing or wrong waypoint, a gap) and fix it in places/{SLUG}/ only, changing as little
+of the look as you can. At most 6 render runs. Finish with `./wander walk {SLUG}` all ok (600000 ms
+timeout), and if you changed anything visible, a full `./wander shots {SLUG}` too. Append the cause to places/{SLUG}/GAPS.md, marked "walk gate".
+Reply with: the cause of each failing leg, what you changed, render runs used.

@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/volcanic/steam_vent.tscn" id="vent"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/volcanic/fumarole.tscn" id="fumarole"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/volcanic/hot_spring.tscn" id="spring"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/volcanic/mud_pot.tscn" id="mud"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/volcanic/geo_lake_steam.tscn" id="lake_steam"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/volcanic/geo_crust_sulphur.tscn" id="c_sulphur"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/volcanic/geo_crust_sinter.tscn" id="c_sinter"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/volcanic/geo_crust_ochre.tscn" id="c_ochre"]
+
+; The geothermal pieces of the volcanic kit in the showroom (layout.toml [[prop]] "geothermal"): root at
+; the origin, every node at its world position. Vents snap to the ground, so their y is 0.
+[node name="Geothermal" type="Node3D"]
+
+[node name="Field" type="Node3D" parent="."]
+
+[node name="Vent1" parent="Field" instance=ExtResource("vent")]
+position = Vector3(58, 0, -60)
+seed = 1
+
+[node name="Vent2" parent="Field" instance=ExtResource("vent")]
+position = Vector3(63, 0, -71)
+height = 7.0
+seed = 2
+
+[node name="Vent3" parent="Field" instance=ExtResource("vent")]
+position = Vector3(42, 0, -63)
+height = 5.0
+stain = "ochre"
+seed = 3
+
+[node name="Vent4" parent="Field" instance=ExtResource("vent")]
+position = Vector3(55, 0, -83)
+height = 11.0
+seed = 4
+
+[node name="Fumarole1" parent="Field" instance=ExtResource("fumarole")]
+position = Vector3(70, 0, -56)
+seed = 5
+
+[node name="HotSpring" parent="Field" instance=ExtResource("spring")]
+position = Vector3(36, 24.65, -80)
+fill_basin = false
+
+[node name="MudPot" parent="Field" instance=ExtResource("mud")]
+position = Vector3(29, 0, -70)
+
+[node name="CrustSulphur1" parent="Field" instance=ExtResource("c_sulphur")]
+position = Vector3(48, 25.3, -66)
+rotation_degrees = Vector3(0, 40, 0)
+size = Vector3(6, 6, 6)
+
+[node name="CrustSinter1" parent="Field" instance=ExtResource("c_sinter")]
+position = Vector3(31, 24.5, -86)
+rotation_degrees = Vector3(0, 110, 0)
+
+[node name="CrustOchre1" parent="Field" instance=ExtResource("c_ochre")]
+position = Vector3(41, 25, -73)
+rotation_degrees = Vector3(0, -30, 0)
+
+[node name="CrustSulphur2" parent="Field" instance=ExtResource("c_sulphur")]
+position = Vector3(62, 25.2, -64)
+rotation_degrees = Vector3(0, 200, 0)
+size = Vector3(5, 6, 5)
+
+[node name="CrustOchre2" parent="Field" instance=ExtResource("c_ochre")]
+position = Vector3(66, 25.1, -78)
+rotation_degrees = Vector3(0, 75, 0)
+
+[node name="Far" type="Node3D" parent="."]
+
+[node name="WallFumarole" parent="Far" instance=ExtResource("fumarole")]
+position = Vector3(-62, 0, -268)
+height = 35.0
+seed = 6
+
+[node name="WallVent" parent="Far" instance=ExtResource("vent")]
+position = Vector3(136, 0, -152)
+height = 12.0
+seed = 7
+
+[node name="LavaVent" parent="Far" instance=ExtResource("vent")]
+position = Vector3(-170, 0, 50)
+stain = "ochre"
+seed = 8
+
+[node name="LakeSteam" parent="Far" instance=ExtResource("lake_steam")]
+position = Vector3(18, 23.3, -158)

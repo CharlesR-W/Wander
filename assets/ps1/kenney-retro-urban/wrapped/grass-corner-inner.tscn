@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-urban/models/grass-corner-inner.glb" id="1_nh81q"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_3fp4g"]
+data = PackedVector3Array(-1.75, 1.75, 1.75, 1.75, 1.75, -1.75, 1.75, 1.75, 1.75, -1.75, 1.75, 1.75, -1.75, 0, -1.75, 1.75, 1.75, -1.75)
+backface_collision = true
+
+[node name="grass_corner_inner" type="Node3D" unique_id=1279017890]
+metadata/kind = "floor"
+metadata/size_m = Vector3(3.5, 1.75, 3.5)
+metadata/min_m = Vector3(-1.75, 0, -1.75)
+metadata/source = "res://assets/ps1/kenney-retro-urban/models/grass-corner-inner.glb"
+metadata/scale = 3.5
+metadata/collision = "trimesh"
+
+[node name="Model" type="Node3D" parent="." unique_id=1970248433 instance=ExtResource("1_nh81q")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1204196596]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=455435477]
+shape = SubResource("ConcavePolygonShape3D_3fp4g")

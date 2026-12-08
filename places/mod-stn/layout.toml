@@ -1,0 +1,29 @@
+# Showroom for the station modules: `wander scaffold mod-stn` wrote place.tscn from this.
+title = "Modules: Station"
+look = "interior_night"
+environment = "blizzard"
+route = ["lock", "corr", "radio", "mess", "bunk"]
+
+[[module]]
+id = "lock"
+scene = "source/stn_airlock"
+
+[[module]]
+id = "corr"
+scene = "source/stn_corridor"
+join = "N lock.S"
+
+[[module]]
+id = "bunk"
+scene = "source/stn_bunkroom"
+join = "N corr.S"
+
+[[module]]
+id = "radio"
+scene = "source/stn_radioroom"
+join = "S corr.W"
+
+[[module]]
+id = "mess"
+scene = "source/stn_mess"
+join = "W corr.E"

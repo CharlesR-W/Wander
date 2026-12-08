@@ -1,0 +1,55 @@
+{
+ "name": "Kenney Retro Urban Kit 2.0",
+ "author": "Kenney (www.kenney.nl)",
+ "license": "CC0 1.0 (License.txt in the zip)",
+ "url": "https://kenney.nl/assets/retro-urban-kit",
+ "scale": 3.5,
+ "scale_note": "x3.5, the same 1-unit grid as Retro Fantasy, checked from vertices: wall-a-door's opening is 0.40 x 0.575 units, so 1.39 x 2.01 m; storey 3.5 m; truck-grey 5.75 m long. Props are chunky: detail-bench is 2.1 m long and 1.43 m to the top of its back.",
+ "rules": [
+  [
+   "^tree",
+   "tree",
+   "trunk"
+  ],
+  [
+   "steps",
+   "stairs",
+   "convex"
+  ],
+  [
+   "ladder",
+   "ladder",
+   "box"
+  ],
+  [
+   "^(wall|balcony|scaffolding|cliff)",
+   "wall",
+   "trimesh"
+  ],
+  [
+   "^(road|grass)",
+   "floor",
+   "trimesh"
+  ],
+  [
+   "^roof",
+   "roof",
+   "trimesh"
+  ],
+  [
+   "^(door|window)",
+   "opening",
+   "box"
+  ],
+  [
+   "^truck",
+   "vehicle",
+   "convex"
+  ],
+  [
+   "^(detail|pallet|planks)",
+   "prop",
+   "convex"
+  ]
+ ]
+}

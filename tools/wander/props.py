@@ -21,6 +21,9 @@ def cmd_info(args):
         print(info["error"]); return 1
     sx, sy, sz = info["size_m"]
     print(f"{info['path']}\n  size  {sx} x {sy} x {sz} m (x, y, z)   min {info['min']}   center {info['center']}")
+    cx, cz = info["center"][0], info["center"][2]
+    if (cx * cx + cz * cz) ** 0.5 > 0.3:
+        print(f"  note: the model sits {cx}, {cz} m (x, z) away from its origin; place the instance at (target - that offset × scale)")
     if abs(info["min"][1]) > 0.02:
         print(f"  note: base is at y={info['min'][1]} (not on the origin) — offset the instance by {-info['min'][1]} m")
     print(f"  {len(info['meshes'])} mesh(es):")

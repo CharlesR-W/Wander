@@ -1,0 +1,189 @@
+# Landscape pilot (docs/fast-levels/LANDSCAPES.md): a coastal headland at dusk.
+# The land is places/vista-pilot/terrain/landform.py (`wander landform vista-pilot`); this file places the
+# landmarks, the route and the views on it. Positions [x, z] stand on the height map; [x, y, z] are given.
+title = "Vista Pilot"
+environment = "vista_golden_hour"
+
+spawn = { at = [124, -128], look = [-200, 30, 120] }   # the lighthouse on the headland, 440 m away
+
+# route: down the valley to the cove, along the coast path to the headland and the lighthouse,
+# home over the ridge, then the cliff spur out to the chapel (a branch and a return)
+waypoint = [
+  { at = [112, -118] }, { at = [100, -112] }, { at = [78, -84] }, { at = [70, -52] }, { at = [46, -26] },
+  { at = [30, 6] }, { at = [22, 40] }, { at = [14, 70] }, { at = [6, 96], name = "WpBeach" },
+  { at = [22, 40], name = "WpFork" }, { at = [-10, 30] }, { at = [-50, 20] }, { at = [-90, 10], name = "WpNeck" },
+  { at = [-130, 20] }, { at = [-160, 50] }, { at = [-180, 82] }, { at = [-194, 110], name = "WpLighthouse" },
+  { at = [-90, 10], name = "WpNeckBack" }, { at = [-80, -40] }, { at = [-50, -100] }, { at = [0, -150] },
+  { at = [60, -175] }, { at = [110, -165] }, { at = [122, -130], name = "WpHome" },
+  { at = [78, -84], name = "WpDown" }, { at = [46, -26], name = "WpSpur" }, { at = [90, 20] }, { at = [125, 70] },
+  { at = [146, 104], name = "WpChapel" },
+]
+
+shot = [
+  { name = "ShotVista", at = [124, -128], look = [-60, 0, 90], note = "start: the lighthouse across the valley and the cove" },
+  { name = "ShotValley", at = [78, -84], look = [10, 2, 110], note = "half way down: the cove opens" },
+  { name = "ShotCove", at = [8, 92], look = [-200, 30, 125], note = "the beach: headland cliffs and the lighthouse" },
+  { name = "ShotNeck", at = [-90, 10], look = [150, 26, 118], note = "the neck: back across the cove to the chapel" },
+  { name = "ShotHeadland", at = [-170, 70], look = [-205, 40, 122], note = "approach to the lighthouse on the cliff top" },
+  { name = "ShotSea", at = [-196, 108], look = [60, 20, 560], note = "from the lighthouse: the bay and the island" },
+  { name = "ShotRidge", at = [0, -150], look = [-200, 30, 120], note = "the ridge path home: the whole headland" },
+  { name = "ShotStream", at = [42, -96], look = [6, 1, 40], note = "the stream down the valley to the cove" },
+  { name = "ShotChapel", at = [125, 70], look = [152, 26, 122], note = "the chapel on the east cliffs" },
+]
+
+[terrain]
+shape = "map"
+nav_cell = 0.2
+material = "res://places/vista-pilot/materials/ground_moor.tres"
+height_map = "res://places/vista-pilot/terrain/height.r16"
+size = 480
+cell = 2.0
+chunk = 64
+horizon = 3000
+relief = 0.12
+swell = 0.0
+far_relief = 0.0
+water = true
+water_level = 0.0
+rocks = 0
+skirt_fine_cell = 6.0   # far cliffs (island, headland from the sea) keep several cells across their faces
+# ground cover: small low tufts, kept where the landform's cover paint (A) says (thick along the path
+# edges, none on the track, rock or peat), drawn out to 30-45 m and thinning before that
+grass = 300000
+grass_textures = ["moor_tufts_grass", "moor_tufts_grass", "moor_tufts_heath"]   # 2:1 (make_moor_tufts.py)
+grass_height = [0.15, 0.36]
+grass_width = 1.2
+grass_tint = [0.56, 0.62, 0.52, 1.0]
+grass_fade = [18.0, 32.0]
+grass_thin = 0.6
+grass_margin = 0.6
+grass_far = 0.9
+
+# far land beyond the height map (core/kit/farland.gd): mountains behind the hills, isles out to sea
+[[farland]]
+name = "Ranges"
+radius = 1000
+far_radius = 3200
+layers = 3
+height = [120, 600]
+arc = 200
+arc_center = 0
+coverage = [0.7, 1]
+ridged = 0.6
+
+[[farland]]
+name = "Isles"
+radius = 1100
+far_radius = 2300
+layers = 2
+height = [50, 110]
+arc = 170
+arc_center = 200
+coverage = [0.35, 0.45]
+ridged = 0.3
+cliff = 0.7
+seed = 9
+
+[[prop]]
+name = "Lighthouse"
+scene = "lm_lighthouse"
+at = [-204, 124]
+yaw = 20
+
+[[prop]]
+name = "Chapel"
+scene = "lm_chapel_spire"
+at = [152, 116]
+yaw = 0
+
+[[prop]]
+name = "Wreck"
+scene = "lm_shipwreck"
+at = [-30, 100]
+yaw = 172
+
+[[module]]
+id = "jetty"
+scene = "source/out_jetty"
+at = [2, 1.0, 111]
+yaw = 180
+
+[[river]]
+name = "stream"
+
+# soundscape, wind, cloud shadows, birds, motes, cove surf and spray (extras.tscn)
+[[prop]]
+name = "Extras"
+scene = "./extras.tscn"
+
+# nature (assets/shared/prefabs/nature, NatureScatter): gorse in clumps, one wood in the shelter of the
+# valley's west side (pines inside, wind-bent oaks round the edge; the paths pass outside it), a pine
+# stand in a hollow of the hills to the north, rocks on the moor. The Terrain's scatter_ok keeps all of
+# them off the paths, the peat and the landmarks.
+[[scatter]]
+name = "Gorse"
+items = ["shrub_gorse"]
+count = 260
+extent = [480, 480]
+clumping = 0.75
+seed = 3
+
+[[scatter]]
+name = "WoodCore"
+center = [-12, -78]
+items = ["tree_pine_a", "tree_pine_b", "tree_dead"]
+weights = [1, 1, 0.08]
+count = 260
+extent = [56, 70]
+disc = true
+core = 0.5
+edge_density = 0.3
+spacing = 1.2
+seed = 4
+
+[[scatter]]
+name = "WoodEdge"
+center = [-8, -74]
+items = ["tree_oak_wind", "tree_oak_wind_b", "shrub_gorse"]
+weights = [1, 1, 1.5]
+count = 120
+extent = [96, 104]
+disc = true
+core = 0.0
+edge_density = 1.0
+spacing = 1.4
+clumping = 0.3
+seed = 7
+
+[[scatter]]
+name = "Pines"
+center = [-150, -290]
+items = ["tree_pine_a", "tree_pine_b", "tree_dead"]
+weights = [1, 1, 0.1]
+count = 360
+extent = [220, 110]
+disc = true
+core = 0.45
+edge_density = 0.15
+clumping = 0.4
+colliders = false
+seed = 5
+
+[[scatter]]
+name = "Rocks"
+items = ["rock_boulder_small", "rock_boulder_medium", "rock_outcrop", "rock_outcrop_b"]
+count = 90
+extent = [480, 480]
+clumping = 0.6
+seed = 6
+
+# shingle-beach boulders and a few on the cove's cliff foot
+[[scatter]]
+name = "ShoreRocks"
+items = ["rock_boulder_small", "rock_boulder_medium"]
+count = 34
+center = [-5, 100]
+extent = [110, 46]
+height_band = [0.1, 2.8]
+clumping = 0.6
+seed = 11

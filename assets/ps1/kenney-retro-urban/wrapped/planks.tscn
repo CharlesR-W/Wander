@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-urban/models/planks.glb" id="1_747vy"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1f41g"]
+points = PackedVector3Array(1.5025499, 0.17499998, 0.02135, 1.55925, 0.17499998, -0.50049996, 1.55925, 0, -0.50049996, 1.5025499, 0, 0.02135, -1.97715, 0, -0.35665, -1.97715, 0.17499998, -0.35665, -1.92045, 0, -0.8785, -1.92045, 0.17499998, -0.8785, -1.442, 0.34999996, -0.99784994, -1.67055, 0.34999996, -0.52535, -1.67055, 0.17499998, -0.52535, -1.442, 0.17499998, -0.99784994, 1.7090499, 0.17499998, 0.52535, 1.7090499, 0.34999996, 0.52535, 1.4805, 0.17499998, 0.99784994, 1.4805, 0.34999996, 0.99784994, -1.5526, 0.17499998, 0.3374, -1.51305, 0.17499998, 0.86064994, -1.51305, 0, 0.86064994, -1.5526, 0, 0.3374, 1.9376, 0, 0.074899994, 1.9376, 0.17499998, 0.074899994, 1.97715, 0, 0.59849995, 1.97715, 0.17499998, 0.59849995)
+
+[node name="planks" type="Node3D" unique_id=1324614547]
+metadata/kind = "prop"
+metadata/size_m = Vector3(3.9539914, 0.35, 1.9959761)
+metadata/min_m = Vector3(-1.9769957, 0, -0.99798805)
+metadata/source = "res://assets/ps1/kenney-retro-urban/models/planks.glb"
+metadata/scale = 3.5
+metadata/collision = "convex"
+
+[node name="Model" type="Node3D" parent="." unique_id=518066826 instance=ExtResource("1_747vy")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1494048740]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1224688680]
+shape = SubResource("ConvexPolygonShape3D_1f41g")

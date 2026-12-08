@@ -1,0 +1,153 @@
+{
+ "duration_api_ms": 106528,
+ "stop_reason": "end_turn",
+ "session_id": "1db56f6c-56e0-491e-8b7c-ba2470838edf",
+ "total_cost_usd": 0.4331689,
+ "usage": {
+  "input_tokens": 34,
+  "cache_creation_input_tokens": 53437,
+  "cache_read_input_tokens": 801933,
+  "output_tokens": 13900,
+  "output_tokens_details": {
+   "thinking_tokens": 3799
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 53437,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 926,
+    "cache_read_input_tokens": 73866,
+    "cache_creation_input_tokens": 737,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 737
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1496,
+   "outputTokens": 20,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001596,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 34,
+   "outputTokens": 13900,
+   "cacheReadInputTokens": 801933,
+   "cacheCreationInputTokens": 53437,
+   "webSearchRequests": 0,
+   "costUSD": 0.43300930000000004,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3799,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 53437,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 20,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I made fixes 1 to 5 and part of 6. The final full `shots` run and the `walk` (all ok) are done. I opened three full-size frames: `Shot_lot_Car`, `Shot_room_TV` and `Shot_walk_Length`. I did not check the final sheet against every item of the quality bar.\n\n**Fixes made**\n1. **Car:** I rebuilt it from CSG with four cylinder wheels, a lowered body, a separate roof, a sloped windscreen, a hood and a bumper. The library has no car model. It is still blocky and looks slightly raised off the ground in `Shot_lot_Car`.\n2. **Void past the lot:** I enlarged the ground to 160 m. I added about 40 dark cone trees as a treeline on all four sides and four distant sodium streetlights on real poles. A car with headlights now passes along the road every 22 seconds. Its sound is the rain loop, which is only a placeholder.\n3. **Guest room colour:**\n   - Curtains are mustard fabric with a gap showing the night window.\n   - The wardrobe is now green cabinet paint.\n   - The bed has a thicker folded sheet edge and a mustard throw.\n4. **TV:** The glow light now flickers on an animation. I raised its base energy and lowered the bedside lamp. The static hiss loop was not done because no static or hiss audio exists in the shared audio.\n5. **Ceilings and placard:**\n   - Room and office ceilings use the acoustic-tile texture.\n   - The walkway soffit uses wood siding.\n   - CHECK-OUT 11 A.M. sits on a small framed placard.\n   - I didn't see the placard text at full size, so I can't say it reads well.\n6. **Walkway (partial):** I added a warm light strip under door 3 and two wet puddles at the roof edge.\n\n**Skipped**\n- Gutter drip sound.\n- The second picture or mirror above the dresser (a mirror is already there).\n- The \"red planter\": it was actually the car body seen from the walkway.\n- Water stain on the soffit.\n- Swapping the ice machine or stairwell at the walkway end: the walkway already has an ice machine and numbered doors.\n\n**Render runs used:** 4 (draft `shots`, full `shots`, `walk`, `perf`).\n\n**Perf:** `00_spawn` has a median of 28.3 ms and `Shot_room_Bed` 31.8 ms, both under the 40 ms target. `perf` returned both rows.\n\n**Wished-for parts:** I appended the missing parts to `places/q2-motel/GAPS.md`: a car model, a road/verge module, a tree prop, a static-hiss loop and a car-pass sound. I did not add the \"what I would do with another hour\" note to `brief.md`.",
+ "ttft_ms": 2399,
+ "type": "result",
+ "duration_ms": 240864,
+ "uuid": "7735dd85-6029-4a91-bc46-a351eedb5c8d",
+ "ttft_stream_ms": 1858,
+ "time_to_request_ms": 160,
+ "first_content_frame_ms": 1859,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1496,
+   "outputTokens": 20,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001596,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 34,
+   "outputTokens": 13900,
+   "cacheReadInputTokens": 801933,
+   "cacheCreationInputTokens": 53437,
+   "webSearchRequests": 0,
+   "costUSD": 0.43300930000000004,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3799,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 53437,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2026-12-22T01:53:32.688Z",
+ "written_at": "2026-12-07T19:51:47.739Z"
+}

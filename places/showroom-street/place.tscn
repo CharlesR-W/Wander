@@ -1,0 +1,202 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/treeline.gd" id="treeline"]
+[ext_resource type="PackedScene" path="res://assets/shared/environments/night_rain.tscn" id="environment"]
+[ext_resource type="Material" path="res://assets/library/textures/Asphalt025C/Asphalt025C.tres" id="asphalt"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/lot_bays_4.tscn" id="lot_bays_4"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/lot_bay.tscn" id="lot_bay"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/road_verge.tscn" id="road_verge"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/street_light_cobra.tscn" id="cobra"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/street_lamp_victorian.tscn" id="victorian"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/lot_edge_conifers.tscn" id="lot_edge"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/horizon_glow.tscn" id="glow"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/puddle_a.tscn" id="puddle_a"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/puddle_b.tscn" id="puddle_b"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/puddle_c.tscn" id="puddle_c"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/car_covered.tscn" id="car_covered"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/payphone_post.tscn" id="payphone"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/fire_hydrant.tscn" id="hydrant"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/fence_chainlink_6m.tscn" id="fence"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/furniture/ice_machine.tscn" id="ice"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/car_sedan.tscn" id="sedan"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/car_pickup.tscn" id="pickup"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/utility_pole.tscn" id="pole"]
+
+[node name="ShowroomStreet" type="Node3D"]
+script = ExtResource("place")
+title = "Showroom: street and lot at night"
+
+[node name="Environment" parent="." instance=ExtResource("environment")]
+
+[node name="Ground" type="CSGBox3D" parent="."]
+position = Vector3(0, -0.1, 0)
+use_collision = true
+size = Vector3(120, 0.2, 120)
+material = ExtResource("asphalt")
+metadata/footstep = "concrete"
+
+[node name="Lot" parent="." instance=ExtResource("lot_bays_4")]
+position = Vector3(0, 0, -6)
+
+[node name="LotBay" parent="." instance=ExtResource("lot_bay")]
+position = Vector3(8.5, 0, -6)
+
+[node name="CarCovered" parent="." instance=ExtResource("car_covered")]
+position = Vector3(-1.35, 0, -6.5)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Sedan" parent="." instance=ExtResource("sedan")]
+position = Vector3(-4.05, 0, -6.8)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Pickup" parent="." instance=ExtResource("pickup")]
+position = Vector3(1.35, 0, -6.9)
+rotation_degrees = Vector3(0, 177, 0)
+
+[node name="Pole1" parent="." instance=ExtResource("pole")]
+position = Vector3(-15, 0, -12)
+
+[node name="Pole2" parent="." instance=ExtResource("pole")]
+position = Vector3(15, 0, -12)
+
+[node name="Span" parent="Pole2"]
+visible = false
+
+[node name="Verge1" parent="." instance=ExtResource("road_verge")]
+position = Vector3(-6, 0, -10.5)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Verge2" parent="." instance=ExtResource("road_verge")]
+position = Vector3(-2, 0, -10.5)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Verge3" parent="." instance=ExtResource("road_verge")]
+position = Vector3(2, 0, -10.5)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Verge4" parent="." instance=ExtResource("road_verge")]
+position = Vector3(6, 0, -10.5)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Cobra" parent="." instance=ExtResource("cobra")]
+position = Vector3(-6.5, 0, -1.5)
+
+[node name="Victorian" parent="." instance=ExtResource("victorian")]
+position = Vector3(9, 0, -1)
+
+[node name="LotEdge" parent="." instance=ExtResource("lot_edge")]
+position = Vector3(0, 0, -16)
+
+[node name="Glow" parent="." instance=ExtResource("glow")]
+
+[node name="PuddleA" parent="." instance=ExtResource("puddle_a")]
+position = Vector3(-4.5, 0, -2.5)
+
+[node name="PuddleB" parent="." instance=ExtResource("puddle_b")]
+position = Vector3(-1, 0, 0.5)
+rotation_degrees = Vector3(0, 30, 0)
+
+[node name="PuddleC" parent="." instance=ExtResource("puddle_c")]
+position = Vector3(3.5, 0, 1.5)
+
+[node name="Payphone" parent="." instance=ExtResource("payphone")]
+position = Vector3(-8.2, 0, -1.2)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Ice" parent="." instance=ExtResource("ice")]
+position = Vector3(-9.4, 0, -1.5)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Hydrant" parent="." instance=ExtResource("hydrant")]
+position = Vector3(4.5, 0.13, -11.2)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Fence" parent="." instance=ExtResource("fence")]
+position = Vector3(14, 0, -7)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Treeline" type="Node3D" parent="."]
+script = ExtResource("treeline")
+radius = 55.0
+arc = 80.0
+arc_center = 90.0
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(0, 0, 7)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(0, 1.2, -8)
+
+[node name="ShotLot" type="Marker3D" parent="."]
+position = Vector3(-2.5, 1.62, 1.5)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.5, 0.7, -6)
+note = "lot bays, covered car, cobra light pool, puddles"
+
+[node name="ShotEdge" type="Marker3D" parent="."]
+position = Vector3(0, 1.62, -7)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(2, 5, -28)
+note = "kerb verge, hydrant, conifers against the glow"
+
+[node name="ShotPayphone" type="Marker3D" parent="."]
+position = Vector3(-7.4, 1.62, 1.2)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-8.2, 1.25, -1.2)
+note = "payphone close"
+
+[node name="ShotPuddle" type="Marker3D" parent="."]
+position = Vector3(1.5, 1.62, 3)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-4, 0, -3)
+note = "puddles catching the cobra light"
+
+[node name="ShotTreeline" type="Marker3D" parent="."]
+position = Vector3(10, 1.62, -3)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(50, 6, -3)
+note = "core Treeline at night (kit check) past the chain-link fence"
+
+[node name="ShotLamp" type="Marker3D" parent="."]
+position = Vector3(6, 1.62, 2.5)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(9, 2.2, -1)
+note = "victorian lamp"
+
+[node name="ShotCars" type="Marker3D" parent="."]
+position = Vector3(-0.6, 1.62, -2.2)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-2.5, 0.7, -6.5)
+note = "sedan, covered car, pickup nosed into the bays"
+
+[node name="ShotPoles" type="Marker3D" parent="."]
+position = Vector3(0, 1.62, 0)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-8, 7.5, -12)
+note = "utility poles and wires against the glow"
+
+[node name="WpLot" type="Marker3D" parent="."]
+position = Vector3(0, 0, -1)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[editable path="Pole2"]

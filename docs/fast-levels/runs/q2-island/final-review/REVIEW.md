@@ -1,0 +1,22 @@
+Verdict: It mostly delivers. The jetty, the path up, the stone cottage and the warm, book-lined study all read clearly in the overcast fog, but the tower climb (the payoff) ends in a cramped, smeared interior and a lookout where you mostly see the top of the parapet, not the fog-bound island.
+
+Score: 6/10
+
+## The 6 changes that would help most, ranked
+
+1. **Tower top: you look at the parapet, not out over the fog (Shot_tower_Sea, Shot_tower_Lamp, walk 32–34).** The parapet's top is very wide and sits at about eye height. Its huge-scale stone texture fills the bottom half of every frame. The cottage peeks over it as if it were floating on the sea, and the island itself can't be seen. Lower the parapet to waist height (~1.0 m above the deck) and thin its top to ~0.3 m. Halve the texture scale (or use a smaller-stoned material) on the cap and walls. Raise the deck a step if needed so the view drops down onto the jetty, yard and roofs. This is the climax of the idea and is currently the weakest view.
+
+2. **Tower interior: blotchy brown smears and claustrophobic framing (walk 24–31).** Vertical dark-orange streaks run down the walls: light leaks, or a stretched decal/AO artefact around the arrow-slit windows. The spiral stair hugs the wall so tightly that most frames are just stone filling the screen. Remove or fix whatever makes the streaks: check for a coloured OmniLight clipping the wall, or bake/disable SSAO/SSIL in here. Add a cool fill light at the top so the stair reads as climbing toward daylight. Put one or two things on the landings (a coil of rope, a lantern on a hook, a chart pinned to the wall) so the climb has beats.
+
+3. **Distant rock islets look like floating clouds (Shot_slope_Top, walk 14–21, Shot_tower_Outside).** The fog eats their bases, so the dark rock masses hang in mid-sky to the right of the tower. Either sink them so their waterlines sit lower and closer (~60–80 m), or give their bases a lighter, foam/surf rim so they meet the water. Alternatively, raise the fog density near sea level (height fog) so the whole silhouette fades evenly instead of from the bottom up.
+
+4. **The brass instrument is too small and too quiet for "one odd thing on the desk" (Shot_study_Desk).** It is a little gold armillary sitting next to the lamp, smaller than the lamp shade, and the faint teal ghost shape on the wall behind it looks like a broken decal or shadow artefact. Scale it up 1.5–2×, move it to the centre of the desk, and give it a small dedicated warm spot or a soft emissive glint so the eye lands on it from the doorway. Either remove the teal smudge on the wall or turn it into something deliberate: a projected pattern from the instrument would be a nice Myst-ish touch.
+
+5. **The study window shows a flat grey card (Shot_study_Desk, walk 12).** Nothing is visible through it: no sea, no tower, no fog depth. Aim the window at the tower or the sea and make sure the glass isn't an opaque/unshaded plane, or put a simple fog-tinted backdrop with the tower silhouette outside it. The same applies to the open study door on the right of the Desk view: the big angled white-framed panel reads as a slab intersecting the wainscot. Swing it fully open against the wall, or hang it the other way.
+
+6. **The yard is a big bare gravel plaza, and the tower's porch looks stuck-on (Shot_yard_Gate, walk 03–05, 16–22, Shot_tower_Outside).** Between the gate and the cottage steps there is a wide flat expanse of gravel with one bench. Narrow the path to ~2 m with grass or low heather on both sides. Add a few cheap beats where the eye lands: a stack of lobster pots or nets by the barrels, a washing line, a path-side stone marker or the signpost moved to the fork. The white flat-roofed porch on the round tower is a square box glued to a cylinder. Replace it with a small stone arch or lintel and a plain wooden door, which also suits the keeper's-island mood better than the clean white trim.
+
+### Minor (if time allows)
+- A faint diagonal light streak/beam sits in the sky above the tower (00_spawn, Shot_tower_Outside). If it is meant to be the lamp's beam, it's barely readable in daylight, so make it intentional or remove it.
+- The jetty is good, but one bollard at the far end (Shot_jetty_End, lower right) has a thin black rail stub that looks like it clips through the planks. Check it.
+- Low ambient sound of water slapping the jetty and a single distant foghorn would do a lot for "quiet, a little mysterious" at no visual cost.

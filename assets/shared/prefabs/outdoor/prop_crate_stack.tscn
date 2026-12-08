@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/prop_crate_wood.tscn" id="crate"]
+
+[node name="prop_crate_stack" type="Node3D"]
+metadata/radius = 1.0
+metadata/scatter = false
+metadata/summary = "Three long wooden crates, two side by side and one across the top, 1.2 x 1.2 m, 0.92 m tall; colliders from prop_crate_wood"
+metadata/tris = 15528
+
+[node name="Crate0" parent="." instance=ExtResource("crate")]
+position = Vector3(-0.3, 0.01, 0)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Crate1" parent="." instance=ExtResource("crate")]
+position = Vector3(0.3, 0.01, 0.04)
+rotation_degrees = Vector3(0, 3, 0)
+
+[node name="Crate2" parent="." instance=ExtResource("crate")]
+position = Vector3(0.0, 0.46, 0.05)
+rotation_degrees = Vector3(0, 84, 0)
+

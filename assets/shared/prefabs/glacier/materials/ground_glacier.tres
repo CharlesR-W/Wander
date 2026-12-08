@@ -1,0 +1,55 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://core/look/terrain.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/gravel_ground_01/gravel_ground_01_diff_2k.jpg" id="aa"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/gravel_ground_01/gravel_ground_01_nor_gl_2k.jpg" id="an"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/rock_path/rock_path_diff_2k.jpg" id="ba"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/rock_path/rock_path_nor_gl_2k.jpg" id="bn"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Rock013/Rock013_2K-JPG_Color.jpg" id="ca"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Rock013/Rock013_2K-JPG_NormalGL.jpg" id="cn"]
+
+[sub_resource type="FastNoiseLite" id="macro_n"]
+noise_type = 1
+frequency = 0.012
+fractal_octaves = 4
+fractal_lacunarity = 2.3
+
+[sub_resource type="NoiseTexture2D" id="macro_tex"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("macro_n")
+
+[resource]
+resource_name = "glacier valley: grey moraine gravel (A), worn path (B), granite (C), snow by height"
+shader = ExtResource("shader")
+shader_parameter/macro_noise = SubResource("macro_tex")
+shader_parameter/a_albedo = ExtResource("aa")
+shader_parameter/a_normal = ExtResource("an")
+shader_parameter/a_size = 3.0
+shader_parameter/a_far = 5.0
+shader_parameter/a_rough = 0.95
+shader_parameter/a_tint = Color(0.6, 0.66, 0.78, 1)
+shader_parameter/heather_color = Color(0.72, 0.66, 0.48, 1)
+shader_parameter/heather_macro = 0.25
+shader_parameter/heather_scale = 2.0
+shader_parameter/b_albedo = ExtResource("ba")
+shader_parameter/b_normal = ExtResource("bn")
+shader_parameter/b_size = 2.0
+shader_parameter/b_rough = 0.9
+shader_parameter/b_tint = Color(0.78, 0.74, 0.68, 1)
+shader_parameter/c_albedo = ExtResource("ca")
+shader_parameter/c_normal = ExtResource("cn")
+shader_parameter/c_size = 6.0
+shader_parameter/c_rough = 0.85
+shader_parameter/c_tint = Color(1.4, 1.38, 1.36, 1)
+shader_parameter/c_far = 8.0
+shader_parameter/c_strata = 0.25
+shader_parameter/wet = 0.0
+shader_parameter/rock_patches = 0.0
+shader_parameter/macro_strength = 0.3
+shader_parameter/rock_slope = 0.7
+shader_parameter/c_ledges = 0.7
+shader_parameter/c_ledge_size = 4.0
+shader_parameter/snow_line = 118.0
+shader_parameter/snow_fade = 40.0

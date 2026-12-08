@@ -18,6 +18,7 @@ Freesound sources (all CC0) are fetched as HQ Ogg previews into ~/.cache/wander-
   ambience/arctic_ice_creaks[_b].ogg  64 s mono  sparse deep ice creaks (cavern point sources; two variants)
   ambience/arctic_screen_rattle.ogg 60 s mono    loose metal screen rattling in the storm (exterior)
   core/audio/footsteps/linoleum/    10 steps     sneaker on tile/lino (Freesound 170503)
+  core/audio/footsteps/stone/       10 steps     boots on stone flags (Freesound 409610)
   core/audio/footsteps/ice/         10 steps     boots on ice (Freesound 4056xx, 539683)
   core/audio/footsteps/glass/       10 steps     synthesised: Kenney hard step + glass-slab modes
 
@@ -357,6 +358,15 @@ def steps_linoleum():
     write_set("linoleum", clips)
 
 
+def steps_stone():
+    """Boots on stone flags (Freesound 409610 "Pasos piedra", CC0), 10 typical steps."""
+    x = load(source(409610))
+    x = fft_filter(x, 70, 14000)
+    clips = pick_steps(x, min_gap=0.4, rel_db=12, maxlen=0.42)
+    clips = sorted(clips, key=lambda c: -c[0])[:12]
+    write_set("stone", [c for _, c in clips[2:12]])
+
+
 def steps_ice():
     clips = []
     for fid in [405634, 405633, 405631, 405638, 405637, 405636, 405635, 539683]:
@@ -401,7 +411,7 @@ JOBS = {
     "glass_ticks": glass_ticks, "glass_ticks_b": lambda: glass_ticks(8, "arctic_glass_ticks_b.ogg"),
     "ice_creaks": ice_creaks, "ice_creaks_b": lambda: ice_creaks(12, "arctic_ice_creaks_b.ogg"),
     "screen_rattle": screen_rattle,
-    "linoleum": steps_linoleum, "ice": steps_ice, "glass": steps_glass,
+    "linoleum": steps_linoleum, "stone": steps_stone, "ice": steps_ice, "glass": steps_glass,
 }
 
 if __name__ == "__main__":

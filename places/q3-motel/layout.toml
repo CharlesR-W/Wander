@@ -1,0 +1,23 @@
+title = "Vacancy"
+environment = "night_rain"
+route = ["walk", "office", "room"]
+
+[ground]
+material = "res://assets/library/textures/Asphalt025C/Asphalt025C.tres"
+y = -0.1
+size = 60
+footstep = "concrete"
+
+[[module]]
+id = "walk"
+scene = "source/road_walkway"
+
+[[module]]
+id = "office"
+scene = "source/road_office"
+join = "S walk.Door1"
+
+[[module]]
+id = "room"
+scene = "source/road_room"
+join = "S walk.Door2"

@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/understory/mesh/tree_stump_02_lo.gltf" id="m"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/forest/understory/materials/stump02_moss.tres" id="mat"]
+
+[sub_resource type="CylinderShape3D" id="col"]
+radius = 0.4
+height = 0.4
+
+[node name="stump_mossy_b" type="Node3D"]
+metadata/radius = 0.85
+metadata/scatter = true
+metadata/summary = "Low rotted stump, moss-capped, about 1.5 x 1.4 m, 0.3 m high (Poly Haven tree_stump_02, decimated; moss_blend); cylinder collider"
+metadata/tris = 9975
+
+[node name="Model" parent="." instance=ExtResource("m")]
+position = Vector3(-0.04, 0.0, -0.02)
+
+[node name="tree_stump_02" parent="Model"]
+surface_material_override/0 = ExtResource("mat")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.15, 0)
+shape = SubResource("col")
+
+[editable path="Model"]

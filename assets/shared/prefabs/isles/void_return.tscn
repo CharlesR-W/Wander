@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/isles/void_return.gd" id="s"]
+
+[node name="VoidReturn" type="Node"]
+script = ExtResource("s")
+fall_y = -5.0
+metadata/summary = "Catches a fall into the void: below fall_y (world y, default -5: set it a few metres under the cloud top) the screen fades to cloud white and the player is put back at the last solid spot they stood on, facing the same way"

@@ -1,0 +1,708 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/doorway.gd" id="doorway"]
+[ext_resource type="PackedScene" path="res://assets/shared/environments/dusk.tscn" id="environment"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/trim_paint.tres" id="trim"]
+[ext_resource type="Material" path="res://assets/shared/materials/door_wood.tres" id="leafmat"]
+[ext_resource type="Material" path="res://assets/shared/materials/knob.tres" id="knob"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/out_porch.tscn" id="m_out_porch"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/out_yard.tscn" id="m_out_yard"]
+[ext_resource type="PackedScene" path="res://places/q2-house/modules/hall_coats.tscn" id="m_home_hall"]
+[ext_resource type="PackedScene" path="res://places/q2-house/modules/kitchen_one.tscn" id="m_home_kitchen"]
+[ext_resource type="PackedScene" path="res://places/q2-house/modules/living_window.tscn" id="m_home_living"]
+[ext_resource type="PackedScene" path="res://places/q2-house/modules/stair_wood.tscn" id="m_stair_half"]
+[ext_resource type="PackedScene" path="res://places/q2-house/modules/attic_dusk.tscn" id="m_cur_attic"]
+[ext_resource type="Script" path="res://core/kit/terrain.gd" id="terrain"]
+[ext_resource type="Material" path="res://assets/shared/environments/ground/grass_dry.tres" id="t_material"]
+[ext_resource type="Script" path="res://core/kit/facade.gd" id="facade"]
+[ext_resource type="Material" path="res://assets/library/textures/WoodSiding009/WoodSiding009.tres" id="f_material"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/veg_fern_clump.tscn" id="pf_veg_fern_clump"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/veg_shrub_small.tscn" id="pf_veg_shrub_small"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/veg_shrub_tall.tscn" id="pf_veg_shrub_tall"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/veg_shrub_wide.tscn" id="pf_veg_shrub_wide"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/veg_grass_tuft.tscn" id="pf_veg_grass_tuft"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/veg_weeds.tscn" id="pf_veg_weeds"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/veg_stump.tscn" id="pf_veg_stump"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/prop_rock_moss_a.tscn" id="pf_prop_rock_moss_a"]
+[ext_resource type="Script" path="res://core/kit/treeline.gd" id="treeline"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_wood_beam.tres" id="casing_cur_wood_beam"]
+
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/clock_tick.ogg" id="clock"]
+[ext_resource type="Script" path="res://core/kit/note.gd" id="notegd"]
+[ext_resource type="PackedScene" path="res://assets/library/models/cardboard_box_01/cardboard_box_01.gltf" id="cbox"]
+[ext_resource type="PackedScene" path="res://assets/library/models/shrub_03/shrub_03.gltf" id="shrub3"]
+[ext_resource type="Material" path="res://places/q2-house/modules/sheet_bright.tres" id="sheet"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_rug_red.tres" id="rugred"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/cur_wood_dark.tres" id="wooddark"]
+
+
+
+[sub_resource type="StandardMaterial3D" id="paper"]
+albedo_color = Color(0.9, 0.87, 0.75, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="sunpatch"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(0.42, 0.23, 0.08, 1)
+cull_mode = 2
+
+[sub_resource type="QuadMesh" id="patchL"]
+size = Vector2(0.62, 0.55)
+
+[sub_resource type="QuadMesh" id="patchK"]
+size = Vector2(0.34, 0.34)
+
+[sub_resource type="BoxShape3D" id="boxshape"]
+size = Vector3(0.39, 0.34, 0.52)
+
+[sub_resource type="StandardMaterial3D" id="hedge"]
+albedo_color = Color(0.12, 0.2, 0.09, 1)
+roughness = 1.0
+
+[sub_resource type="BoxShape3D" id="notebox"]
+size = Vector3(0.3, 0.1, 0.4)
+
+[sub_resource type="BoxMesh" id="papermesh"]
+size = Vector3(0.2, 0.004, 0.28)
+
+[node name="TheWeekBefore" type="Node3D"]
+script = ExtResource("place")
+title = "The Week Before"
+
+[node name="Environment" parent="." instance=ExtResource("environment")]
+
+[node name="Ground" type="Node3D" parent="."]
+position = Vector3(0, 0, 6)
+script = ExtResource("terrain")
+size = 90
+shape = "field"
+relief = 0.3
+grass = 3000
+rocks = 6
+grass_margin = 1.2
+props = Array[PackedScene]([ExtResource("pf_veg_fern_clump"), ExtResource("pf_veg_shrub_small"), ExtResource("pf_veg_shrub_tall"), ExtResource("pf_veg_shrub_wide"), ExtResource("pf_veg_grass_tuft"), ExtResource("pf_veg_weeds"), ExtResource("pf_veg_stump"), ExtResource("pf_prop_rock_moss_a")])
+props_count = 90
+props_near = 7
+material = ExtResource("t_material")
+footstep = "grass"
+patches_b = Array[Rect2]([Rect2(-1.4, -9, 2.8, 3.6), Rect2(-1.9, -7.2, 3.8, 3.6), Rect2(-1.9, -7.2, 3.8, 3.6), Rect2(2.2, -3.3, 3.6, 3.8), Rect2(-1.9, 0.8, 3.8, 3.6)])
+pads = Array[AABB]([AABB(-1.6, -0.16, -7.25, 3.2, 0, 1.9), AABB(-4.2, -0.16, -5.6, 8.4, 0, 8.4), AABB(-0.75, -0.04, -13.7, 1.5, 0, 6.5), AABB(0.75, -0.04, -15.1, 3.9, 0, 4.5), AABB(-5.65, -0.04, -13.3, 4.9, 0, 5.3), AABB(-11.15, -0.04, -10.2, 5.5, 0, 2.7), AABB(-15.85, 1.36, -12.1, 4.7, 0, 5.3)])
+clear = Array[AABB]([AABB(-2.1, -0.3, -7.7, 4.2, 0, 2.8), AABB(-4.54, -0.62, -5.9, 9.04, 0, 9), AABB(-1.25, -0.15, -14.2, 2.5, 0, 7.5), AABB(0.25, -0.15, -15.6, 4.9, 0, 5.5), AABB(-6.15, -0.15, -13.8, 5.9, 0, 6.3), AABB(-11.65, -0.15, -10.7, 6.5, 0, 3.7), AABB(-16.35, 1.25, -12.6, 5.7, 0, 6.3)])
+
+[node name="Treeline" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+script = ExtResource("treeline")
+radius = 50
+depth = 20
+arc = 300
+arc_center = 0
+bank = false
+bands = 2
+band_height = 12
+scrub_height = 2.5
+count = 200
+height = Vector2(10, 15)
+
+[node name="porch" parent="." instance=ExtResource("m_out_porch")]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="yard" parent="." instance=ExtResource("m_out_yard")]
+position = Vector3(0, -0.12, 4.6)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="hall" parent="." instance=ExtResource("m_home_hall")]
+position = Vector3(0, 0, -4.45)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="CapN" type="Node3D" parent="hall"]
+position = Vector3(0, 0, -3.25)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="kitchen" parent="." instance=ExtResource("m_home_kitchen")]
+position = Vector3(2.7, 0, -6.85)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="CapS" type="Node3D" parent="kitchen"]
+position = Vector3(0.9, 0, 2.25)
+rotation_degrees = Vector3(0, -180, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="CapE" type="Node3D" parent="kitchen"]
+position = Vector3(1.95, 0, -0.4)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="living" parent="." instance=ExtResource("m_home_living")]
+position = Vector3(-3.2, 0, -4.65)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="CapS" type="Node3D" parent="living"]
+position = Vector3(1.4, 0, 2.65)
+rotation_degrees = Vector3(0, -180, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="stair" parent="." instance=ExtResource("m_stair_half")]
+position = Vector3(-8.4, 0, -2.85)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="attic" parent="." instance=ExtResource("m_cur_attic")]
+position = Vector3(-13.5, 1.4, -3.45)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CapN" type="Node3D" parent="attic"]
+position = Vector3(0.6, 0, -2.35)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("casing_cur_wood_beam")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="Joins" type="Node3D" parent="."]
+
+[node name="Join_porch-N_hall-S" type="Node3D" parent="Joins"]
+position = Vector3(0, 0, -1.2)
+rotation_degrees = Vector3(0, -180, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "none"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="SkyPortal" type="VisibleOnScreenNotifier3D" parent="Joins/Join_porch-N_hall-S" groups=["sky_portals"]]
+aabb = AABB(-0.5, 0, -0.6, 1, 2.1, 1.2)
+
+[node name="Join_hall-E_kitchen-W" type="Node3D" parent="Joins"]
+position = Vector3(0.75, 0, -5.95)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0.15
+leaf = "none"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="Join_hall-W_living-E" type="Node3D" parent="Joins"]
+position = Vector3(-0.75, 0, -3.45)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0.15
+leaf = "none"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="Join_living-W_stair-S" type="Node3D" parent="Joins"]
+position = Vector3(-5.65, 0, -2.85)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0.15
+leaf = "none"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="Join_stair-N_attic-S" type="Node3D" parent="Joins"]
+position = Vector3(-11.15, 1.4, -2.85)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0.15
+leaf = "none"
+trim_material = ExtResource("trim")
+trim_material_out = ExtResource("casing_cur_wood_beam")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="Facade" type="Node3D" parent="."]
+position = Vector3(-0.5, 0, -5.15)
+script = ExtResource("facade")
+size = Vector3(10.3, 2.75, 7.9)
+material = ExtResource("f_material")
+roof = "gable"
+windows = [{"wall": "n", "at": 2.05, "w": 0.9, "h": 0.9, "sill": 1.1, "lit": 0}, {"wall": "n", "at": -1.9, "w": 1.5, "h": 1.3, "sill": 0.85, "lit": 0}]
+door_openings = [{"wall": "s", "at": 0.5, "w": 1, "h": 2.1, "sill": 0}, {"wall": "e", "at": -2.1, "w": 1, "h": 2.1, "sill": 0}, {"wall": "w", "at": 2.3, "w": 1, "h": 2.1, "sill": 0}]
+metadata/modules = "hall,kitchen,living"
+
+[node name="FacadeStair" type="Node3D" parent="."]
+position = Vector3(-8.45, 0, -2.85)
+script = ExtResource("facade")
+size = Vector3(5.3, 4.6, 2.7)
+door_openings = [{"wall": "e", "at": 0.0, "w": 1, "h": 2.1, "sill": 0}, {"wall": "w", "at": 0.0, "w": 1, "h": 2.1, "sill": 1.4}]
+material = ExtResource("f_material")
+roof = "gable"
+ridge = "x"
+metadata/modules = "stair"
+
+[node name="FacadeAttic" type="Node3D" parent="."]
+position = Vector3(-13.55, 1.4, -3.45)
+script = ExtResource("facade")
+size = Vector3(4.6, 3.7, 5.3)
+door_openings = [{"wall": "e", "at": 0.6, "w": 1, "h": 2.1, "sill": 0}]
+material = ExtResource("f_material")
+roof = "gable"
+ridge = "x"
+windows = [{"wall": "n", "at": 0.0, "w": 0.8, "h": 0.8, "sill": 1.0, "lit": 0}]
+metadata/modules = "attic"
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="Spawn" type="Marker3D" parent="Markers"]
+position = Vector3(0, -0.105, 5)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(0, -0.12, 0.6)
+
+[node name="Waypoint_porch" type="Marker3D" parent="Markers"]
+position = Vector3(0, 0, -0.4)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 1
+
+[node name="Waypoint_hall" type="Marker3D" parent="Markers"]
+position = Vector3(0, 0, -4.15)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 2
+
+[node name="Waypoint_kitchen" type="Marker3D" parent="Markers"]
+position = Vector3(3.9, 0, -5.25)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 3
+
+[node name="Waypoint_living" type="Marker3D" parent="Markers"]
+position = Vector3(-2.8, 0, -3.65)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 4
+
+[node name="Waypoint_stair" type="Marker3D" parent="Markers"]
+position = Vector3(-10.3, 1.4, -2.85)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 5
+
+[node name="Waypoint_attic" type="Marker3D" parent="Markers"]
+position = Vector3(-13.5, 1.4, -3.45)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 6
+
+[node name="Shot_porch_Approach" type="Marker3D" parent="Markers"]
+position = Vector3(1.3, 1.5, 0.6)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.4, 1.4, -1.6)
+note = "porch: module view ViewApproach"
+
+[node name="Shot_yard_Gate" type="Marker3D" parent="Markers"]
+position = Vector3(1.4, 1.5, 8)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-1.6, 0.58, 2.4)
+note = "yard: module view ViewGate"
+
+[node name="Shot_hall_Length" type="Marker3D" parent="Markers"]
+position = Vector3(0.2, 1.62, -1.55)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.2, 1.1, -7.45)
+note = "hall: module view ViewLength"
+
+[node name="Shot_kitchen_Table" type="Marker3D" parent="Markers"]
+position = Vector3(4.15, 1.62, -5.05)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(1.7, 0.9, -8.25)
+note = "kitchen: module view ViewTable"
+
+[node name="Shot_living_Window" type="Marker3D" parent="Markers"]
+position = Vector3(-4.4, 1.62, -2.75)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-2.4, 1.3, -7.05)
+note = "living: module view ViewWindow"
+
+[node name="Shot_stair_Climb" type="Marker3D" parent="Markers"]
+position = Vector3(-6.1, 1.62, -2.35)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-11, 2.6, -3.05)
+note = "stair: module view ViewClimb"
+
+[node name="Shot_attic_Shaft" type="Marker3D" parent="Markers"]
+position = Vector3(-11.7, 3.02, -3.95)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-14.5, 2.6, -1.95)
+note = "attic: module view ViewShaft"
+
+[node name="Shot_attic_Roof" type="Marker3D" parent="Markers"]
+position = Vector3(-15.2, 3.02, -3.15)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-12.1, 2.9, -4.75)
+note = "attic: module view ViewRoof"
+
+[node name="ShotJoin_hall-S_porch" type="Marker3D" parent="Markers"]
+position = Vector3(-0.35, 1.62, -3.8)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 1.1, -0.6)
+note = "join porch.N - hall.S, seen from hall"
+
+
+[node name="SunPatches" type="Node3D" parent="."]
+
+[node name="P1" type="MeshInstance3D" parent="SunPatches"]
+position = Vector3(-2.57, 0.014, -5.23)
+rotation_degrees = Vector3(-90, 0, 0)
+mesh = SubResource("patchL")
+surface_material_override/0 = SubResource("sunpatch")
+cast_shadow = 0
+
+[node name="P2" type="MeshInstance3D" parent="SunPatches"]
+position = Vector3(-2.57, 0.014, -4.57)
+rotation_degrees = Vector3(-90, 0, 0)
+mesh = SubResource("patchL")
+surface_material_override/0 = SubResource("sunpatch")
+cast_shadow = 0
+
+[node name="P3" type="MeshInstance3D" parent="SunPatches"]
+position = Vector3(-1.83, 0.014, -5.23)
+rotation_degrees = Vector3(-90, 0, 0)
+mesh = SubResource("patchL")
+surface_material_override/0 = SubResource("sunpatch")
+cast_shadow = 0
+
+[node name="P4" type="MeshInstance3D" parent="SunPatches"]
+position = Vector3(-1.83, 0.014, -4.57)
+rotation_degrees = Vector3(-90, 0, 0)
+mesh = SubResource("patchL")
+surface_material_override/0 = SubResource("sunpatch")
+cast_shadow = 0
+
+[node name="P5" type="MeshInstance3D" parent="SunPatches"]
+position = Vector3(1.55, 0.014, -7.80)
+rotation_degrees = Vector3(-90, 0, 0)
+mesh = SubResource("patchK")
+surface_material_override/0 = SubResource("sunpatch")
+cast_shadow = 0
+
+[node name="P6" type="MeshInstance3D" parent="SunPatches"]
+position = Vector3(1.55, 0.014, -7.40)
+rotation_degrees = Vector3(-90, 0, 0)
+mesh = SubResource("patchK")
+surface_material_override/0 = SubResource("sunpatch")
+cast_shadow = 0
+
+[node name="P7" type="MeshInstance3D" parent="SunPatches"]
+position = Vector3(1.95, 0.014, -7.80)
+rotation_degrees = Vector3(-90, 0, 0)
+mesh = SubResource("patchK")
+surface_material_override/0 = SubResource("sunpatch")
+cast_shadow = 0
+
+[node name="P8" type="MeshInstance3D" parent="SunPatches"]
+position = Vector3(1.95, 0.014, -7.40)
+rotation_degrees = Vector3(-90, 0, 0)
+mesh = SubResource("patchK")
+surface_material_override/0 = SubResource("sunpatch")
+cast_shadow = 0
+
+[node name="Touches" type="Node3D" parent="."]
+
+
+[node name="MoveBox0" type="Node3D" parent="Touches"]
+position = Vector3(-5.15, 0, -5.3)
+rotation_degrees = Vector3(0, 20, 0)
+
+[node name="Model" parent="Touches/MoveBox0" instance=ExtResource("cbox")]
+
+[node name="Body" type="StaticBody3D" parent="Touches/MoveBox0"]
+
+[node name="Shape" type="CollisionShape3D" parent="Touches/MoveBox0/Body"]
+position = Vector3(0, 0.16, 0.03)
+shape = SubResource("boxshape")
+
+[node name="MoveBox1" type="Node3D" parent="Touches"]
+position = Vector3(-5.1, 0, -4.8)
+rotation_degrees = Vector3(0, -10, 0)
+
+[node name="Model" parent="Touches/MoveBox1" instance=ExtResource("cbox")]
+
+[node name="Body" type="StaticBody3D" parent="Touches/MoveBox1"]
+
+[node name="Shape" type="CollisionShape3D" parent="Touches/MoveBox1/Body"]
+position = Vector3(0, 0.16, 0.03)
+shape = SubResource("boxshape")
+
+[node name="MoveBox2" type="Node3D" parent="Touches"]
+position = Vector3(-5.12, 0.34, -5.1)
+rotation_degrees = Vector3(0, 35, 0)
+
+[node name="Model" parent="Touches/MoveBox2" instance=ExtResource("cbox")]
+
+[node name="Body" type="StaticBody3D" parent="Touches/MoveBox2"]
+
+[node name="Shape" type="CollisionShape3D" parent="Touches/MoveBox2/Body"]
+position = Vector3(0, 0.16, 0.03)
+shape = SubResource("boxshape")
+
+[node name="MoveBox3" type="Node3D" parent="Touches"]
+position = Vector3(-4.7, 0, -5.6)
+rotation_degrees = Vector3(0, 5, 0)
+
+[node name="Model" parent="Touches/MoveBox3" instance=ExtResource("cbox")]
+
+[node name="Body" type="StaticBody3D" parent="Touches/MoveBox3"]
+
+[node name="Shape" type="CollisionShape3D" parent="Touches/MoveBox3/Body"]
+position = Vector3(0, 0.16, 0.03)
+shape = SubResource("boxshape")
+
+[node name="YardBox0" parent="Touches" instance=ExtResource("cbox")]
+position = Vector3(3.3, -0.12, 3.6)
+rotation_degrees = Vector3(0, 10, 0)
+
+[node name="YardBox1" parent="Touches" instance=ExtResource("cbox")]
+position = Vector3(3.9, -0.12, 3.9)
+rotation_degrees = Vector3(0, 40, 0)
+
+[node name="SoldPost" type="CSGBox3D" parent="Touches"]
+position = Vector3(-2.4, 0.45, 2.2)
+size = Vector3(0.07, 1.2, 0.07)
+material = ExtResource("wooddark")
+
+[node name="SoldBoard" type="CSGBox3D" parent="Touches"]
+position = Vector3(-2.4, 1.0, 2.23)
+size = Vector3(0.8, 0.5, 0.03)
+material = SubResource("paper")
+
+[node name="SoldText" type="Label3D" parent="Touches"]
+position = Vector3(-2.4, 1.0, 2.25)
+text = "SOLD"
+font_size = 100
+pixel_size = 0.0025
+modulate = Color(0.7, 0.08, 0.06, 1)
+outline_size = 0
+
+[node name="Clock" type="AudioStreamPlayer3D" parent="Touches"]
+position = Vector3(0, 1.8, -4.45)
+stream = ExtResource("clock")
+volume_db = -8.0
+autoplay = true
+max_distance = 9.0
+
+[node name="KitchenNote" type="StaticBody3D" parent="Touches"]
+position = Vector3(2.75, 0.84, -6.3)
+rotation_degrees = Vector3(0, 12, 0)
+script = ExtResource("notegd")
+prompt = "Read the note"
+text = "Kettle is on the left ring. The blue cup is yours.\n\nThe tomatoes by the back step want picking before the frost. Take them.\n\nDon't let them hurry you with the house. -- G."
+
+[node name="Shape" type="CollisionShape3D" parent="Touches/KitchenNote"]
+shape = SubResource("notebox")
+
+[node name="Paper" type="MeshInstance3D" parent="Touches/KitchenNote"]
+mesh = SubResource("papermesh")
+surface_material_override/0 = SubResource("paper")
+
+[node name="SheetWardrobe" type="Node3D" parent="Touches"]
+position = Vector3(-14.9, 1.4, -1.65)
+rotation_degrees = Vector3(0, 8, 0)
+
+[node name="Body" type="CSGCylinder3D" parent="Touches/SheetWardrobe"]
+position = Vector3(0, 0.85, 0)
+rotation_degrees = Vector3(0, 0, 0)
+use_collision = true
+scale = Vector3(0.75, 1, 1.0)
+radius = 0.62
+height = 1.7
+sides = 12
+material = ExtResource("sheet")
+
+[node name="Top" type="CSGSphere3D" parent="Touches/SheetWardrobe"]
+position = Vector3(0, 1.7, 0)
+scale = Vector3(0.8, 0.35, 0.6)
+radius = 0.75
+radial_segments = 14
+rings = 8
+material = ExtResource("sheet")
+
+[node name="Skirt" type="CSGCylinder3D" parent="Touches/SheetWardrobe"]
+position = Vector3(0, 0.12, 0)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(0.78, 1, 1.0)
+radius = 0.74
+height = 0.24
+sides = 12
+material = ExtResource("sheet")
+
+[node name="SheetArmchair" type="Node3D" parent="Touches"]
+position = Vector3(-14.6, 1.4, -5.2)
+rotation_degrees = Vector3(0, -10, 0)
+
+[node name="Body" type="CSGCylinder3D" parent="Touches/SheetArmchair"]
+position = Vector3(0, 0.3, 0)
+rotation_degrees = Vector3(0, 0, 0)
+use_collision = true
+radius = 0.5
+height = 0.6
+sides = 10
+material = ExtResource("sheet")
+
+[node name="Back" type="CSGSphere3D" parent="Touches/SheetArmchair"]
+position = Vector3(0, 0.65, 0.3)
+scale = Vector3(1.0, 1.3, 0.5)
+radius = 0.4
+radial_segments = 14
+rings = 8
+material = ExtResource("sheet")
+
+[node name="Arm" type="CSGSphere3D" parent="Touches/SheetArmchair"]
+position = Vector3(0.38, 0.5, 0)
+scale = Vector3(0.4, 0.7, 1.0)
+radius = 0.3
+radial_segments = 14
+rings = 8
+material = ExtResource("sheet")
+
+[node name="SheetMirror" type="Node3D" parent="Touches"]
+position = Vector3(-12.4, 1.4, -5.4)
+rotation_degrees = Vector3(0, 20, 0)
+
+[node name="Board" type="CSGBox3D" parent="Touches/SheetMirror"]
+position = Vector3(0, 0.9, 0)
+rotation_degrees = Vector3(-8, 0, 0)
+use_collision = true
+size = Vector3(0.8, 1.8, 0.1)
+material = ExtResource("sheet")
+
+[node name="Fold" type="CSGSphere3D" parent="Touches/SheetMirror"]
+position = Vector3(0.1, 1.8, 0.05)
+scale = Vector3(1.0, 0.4, 0.35)
+radius = 0.4
+radial_segments = 14
+rings = 8
+material = ExtResource("sheet")
+
+[node name="SheetDresser" type="Node3D" parent="Touches"]
+position = Vector3(-13.0, 1.4, -1.55)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Body" type="CSGCylinder3D" parent="Touches/SheetDresser"]
+position = Vector3(0, 0.4, 0)
+rotation_degrees = Vector3(0, 0, 0)
+use_collision = true
+scale = Vector3(1.0, 1, 1.1)
+radius = 0.7
+height = 0.8
+sides = 10
+material = ExtResource("sheet")
+
+[node name="Top" type="CSGSphere3D" parent="Touches/SheetDresser"]
+position = Vector3(0, 0.8, 0)
+scale = Vector3(1.1, 0.25, 1.2)
+radius = 0.7
+radial_segments = 14
+rings = 8
+material = ExtResource("sheet")
+
+[node name="RolledRug" type="CSGCylinder3D" parent="Touches"]
+position = Vector3(-12.2, 1.56, -1.7)
+rotation_degrees = Vector3(0, 0, 90)
+radius = 0.16
+height = 1.3
+sides = 12
+material = ExtResource("rugred")
+
+[node name="BoxStackA" type="CSGBox3D" parent="Touches"]
+position = Vector3(-15.1, 1.62, -3.4)
+rotation_degrees = Vector3(0, 14, 0)
+use_collision = true
+size = Vector3(0.5, 0.44, 0.4)
+material = ExtResource("wooddark")
+
+[node name="BoxStackB" type="CSGBox3D" parent="Touches"]
+position = Vector3(-15.05, 2.03, -3.4)
+rotation_degrees = Vector3(0, -8, 0)
+size = Vector3(0.4, 0.38, 0.34)
+material = ExtResource("wooddark")
+
+[node name="LampPole" type="CSGCylinder3D" parent="Touches"]
+position = Vector3(-12.0, 1.95, -3.9)
+rotation_degrees = Vector3(0, 0, 0)
+radius = 0.02
+height = 1.1
+sides = 8
+material = ExtResource("wooddark")
+

@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/forest/understory/mesh/root_cluster_01_lo.gltf" id="m"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/forest/understory/materials/roots_01_moss.tres" id="mat"]
+
+[sub_resource type="BoxShape3D" id="col"]
+size = Vector3(2.6, 1.0, 1.4)
+
+[node name="roots_bank" type="Node3D"]
+metadata/radius = 1.9
+metadata/summary = "Exposed roots spilling down an earth bank, 4.1 x 2.7 m, 1.5 m high at the back (+Z low lip toward -Z) (Poly Haven root_cluster_01, decimated; moss_blend on tops): set against a slope at a path edge; box collider on the bank"
+metadata/tris = 13503
+
+[node name="Model" parent="." instance=ExtResource("m")]
+position = Vector3(0, 0.0, -0.35)
+
+[node name="root_cluster_01" parent="Model"]
+surface_material_override/0 = ExtResource("mat")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.5, 0.3)
+shape = SubResource("col")
+
+[editable path="Model"]

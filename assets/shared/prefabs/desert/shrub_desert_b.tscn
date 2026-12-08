@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/desert/mesh/shrub_desert_b.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/desert/materials/shrub_desert_b.tres" id="mat"]
+
+[node name="shrub_desert_b" type="Node3D"]
+metadata/summary = "Desert saltbush mound: dense small grey-olive leaves on fine grey twigs, wider than tall. 1.5 m across, 0.95 m tall: 3 crossed alpha cards (GPT-image art, key_desert_art.py), 6 tris, fades out by 118 m; no collider, no shadow"
+metadata/radius = 0.6
+metadata/scatter = true
+metadata/tris = 6
+
+[node name="Near" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("mat")
+visibility_range_end = 110.0
+visibility_range_end_margin = 8.0
+visibility_range_fade_mode = 1

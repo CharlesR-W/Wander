@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/soundscape.gd" id="soundscape"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/wind.tscn" id="a_wind"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/cloud_shadows.tscn" id="a_clouds"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/bird_raptor.tscn" id="a_raptor"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/air_motes.tscn" id="a_motes"]
+
+; Hand-made parts of land-alpine, instanced by layout.toml [[prop]] "Extras" so `scaffold --force` keeps them.
+[node name="Extras" type="Node3D"]
+
+[node name="Soundscape" type="Node3D" parent="."]
+script = ExtResource("soundscape")
+
+[node name="Ambient" type="Node3D" parent="."]
+
+[node name="Wind" parent="Ambient" instance=ExtResource("a_wind")]
+toward_deg = 0.0
+speed = 5.0
+strength = 1.0
+
+[node name="Clouds" parent="Ambient" instance=ExtResource("a_clouds")]
+
+[node name="Raptor" parent="Ambient" instance=ExtResource("a_raptor")]
+position = Vector3(30, 70, -60)
+
+[node name="Motes" parent="Ambient" instance=ExtResource("a_motes")]

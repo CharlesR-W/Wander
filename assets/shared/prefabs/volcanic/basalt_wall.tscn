@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/volcanic/basalt_columns.gd" id="s"]
+
+[node name="BasaltWall" type="Node3D"]
+script = ExtResource("s")
+metadata/summary = "BasaltColumns wall: an organ-pipe cliff of hexagonal columns along `points` (the foot line), rows deep, hanging columns, fallen blocks; one draw + trimesh collision"
+mode = "wall"
+points = PackedVector3Array(-12, 0, 2, -4, 0, -1, 4, 0, -1, 12, 0, 2)
+radius = 0.6
+rows = 3
+height = Vector2(9, 16)
+rubble = 30

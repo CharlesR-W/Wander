@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/forest/understory/mesh/fungi_bracket.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/forest/understory/materials/bracket_top.tres" id="top"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/forest/understory/materials/bracket_rim.tres" id="rim"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/forest/understory/materials/bracket_under.tres" id="under"]
+
+[node name="fungi_bracket" type="Node3D"]
+metadata/radius = 0.2
+metadata/summary = "Five bracket (shelf) fungi stacked over 0.5 m of height, 8-18 cm wide, brown tops with pale rims and cream undersides (procedural). Place by hand: origin on the bark surface, shelves stick out along +Z (yaw so +Z points away from the trunk), sink 2 cm in; no collider, gone by 25 m"
+metadata/tris = 770
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("top")
+surface_material_override/1 = ExtResource("rim")
+surface_material_override/2 = ExtResource("under")
+visibility_range_end = 22.0
+visibility_range_end_margin = 3.0
+visibility_range_fade_mode = 1

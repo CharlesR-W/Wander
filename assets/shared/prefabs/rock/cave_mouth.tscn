@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/rock/rock_tunnel.gd" id="s"]
+
+[node name="cave_mouth" type="Node3D"]
+script = ExtResource("s")
+points = PackedVector3Array(0, 0, 0, 0, 0, -14)
+mouth_end = false
+daylight_start = 0.0
+metadata/summary = "Cave mouth + 14 m of passage along -Z: opening and rock face at the origin, open end at (0, 0, -14) to join cave_straight / cave_bend / cave_chamber. Needs a landform trench (rock-forms.md)"

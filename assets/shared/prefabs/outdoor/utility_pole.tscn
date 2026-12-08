@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/outdoor/mesh/utility_pole.obj" id="mesh"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/outdoor/mesh/utility_wire_span.obj" id="span"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/pole_wood.tres" id="wood"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/pole_galv.tres" id="galv"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/pole_insulator.tres" id="insulator"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/car_rubber.tres" id="rubber"]
+
+[sub_resource type="CylinderShape3D" id="pole_shape"]
+radius = 0.15
+height = 9.0
+
+[node name="UtilityPole" type="StaticBody3D"]
+metadata/summary = "Wooden utility pole 9 m, crossarm, 3 insulators, transformer; child Span = wires 30 m to +X (meets next pole at +30 X); generated; cylinder collider"
+metadata/tris = 3708
+metadata/span = 30
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("wood")
+surface_material_override/1 = ExtResource("galv")
+surface_material_override/2 = ExtResource("insulator")
+surface_material_override/3 = ExtResource("rubber")
+
+[node name="Span" type="MeshInstance3D" parent="."]
+mesh = ExtResource("span")
+surface_material_override/0 = ExtResource("rubber")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 4.5, 0)
+shape = SubResource("pole_shape")

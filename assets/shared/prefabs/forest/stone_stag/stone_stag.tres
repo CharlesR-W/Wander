@@ -1,0 +1,35 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://core/kit/relics/relic_statue.gdshader" id="sh"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Rock013/Rock013_2K-JPG_Color.jpg" id="da"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Rock013/Rock013_2K-JPG_NormalGL.jpg" id="dn"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Rock013/Rock013_2K-JPG_Roughness.jpg" id="dr"]
+[ext_resource type="Texture2D" path="res://assets/shared/prefabs/relics/textures/relic_noise.png" id="nz"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("sh")
+shader_parameter/detail_albedo = ExtResource("da")
+shader_parameter/detail_normal_tex = ExtResource("dn")
+shader_parameter/detail_rough = ExtResource("dr")
+shader_parameter/noise_tex = ExtResource("nz")
+shader_parameter/stone_color = Color(0.36, 0.37, 0.33, 1)
+shader_parameter/own_color = 0.0
+shader_parameter/cavity = 0.0
+shader_parameter/cavity_mean = 1.0
+shader_parameter/model_normal_depth = 0.0
+shader_parameter/detail_mean = 0.256
+shader_parameter/detail_size = 3.0
+shader_parameter/detail = 0.95
+shader_parameter/detail_normal = 1.6
+shader_parameter/ground_drop = 12.0
+shader_parameter/grime = 0.75
+shader_parameter/grime_height = 9.0
+shader_parameter/streaks = 0.35
+shader_parameter/streak_color = Color(0.14, 0.14, 0.11, 1)
+shader_parameter/lichen = 0.12
+shader_parameter/lichen_color = Color(0.42, 0.45, 0.32, 1)
+shader_parameter/moss = 0.95
+shader_parameter/moss_color = Color(0.19, 0.29, 0.08, 1)
+shader_parameter/noise_scale = 0.08
+shader_parameter/roughness_add = 0.3

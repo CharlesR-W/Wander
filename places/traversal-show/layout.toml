@@ -1,0 +1,140 @@
+# Traversal showroom (docs/recipes/traversal.md): one short walk over every piece of the traversal kit.
+# The land is terrain/landform.py (`wander landform traversal-show`); the kit pieces are hand-placed in
+# extras.tscn (they need from/to points or polylines, which a [[prop]] line can't carry).
+title = "Traversal Show"
+environment = "vista_overcast_far"
+
+spawn = { at = [6, 104], look = [-12, 20, 62] }
+
+# route: the meadow, the boardwalk round the mere's marshy shore, the plank footbridge over the brook, the gate
+# in the field wall, the rope bridge over the gorge, up to the cliff, the ladder, east over the drawbridge to
+# the knoll cairn and back, west along the chain-railed lip past marker poles, down the stone switchback
+waypoint = [
+  { at = [5, 90] }, { at = [-5, 20.1, 73] }, { at = [-12, 20.0, 64], name = "WpMarsh" }, { at = [-13.8, 20.0, 46] }, { at = [-4, 34] },
+  { at = [0, 20.35, 24.5], name = "WpFootbridge" }, { at = [0, 16] }, { at = [0, 8], name = "WpGate" },
+  { at = [0, -5] }, { at = [0, 19.7, -19.5], name = "WpRopeBridge" }, { at = [0, -34] },
+  { at = [5, -46] }, { at = [10, -58.9], name = "WpLadderFoot" }, { at = [10, -65.5], name = "WpLadderTop" },
+  { at = [17, -73] }, { at = [23.5, -79.5] }, { at = [28, 28.8, -80], name = "WpDrawbridge" }, { at = [33, -81] },
+  { at = [46, -86], name = "WpKnoll" }, { at = [33, -81] }, { at = [23.5, -79.5] }, { at = [16, -72] },
+  { at = [0, -66.3] }, { at = [-20, -66.3], name = "WpLip" }, { at = [-34, -68] }, { at = [-40, -71] },
+  { at = [-40, -54], name = "WpStepsFoot" }, { at = [-26, -48] }, { at = [-4, -37], name = "WpHome" },
+]
+
+shot = [
+  { name = "ShotStart", at = [6, 104], look = [-12, 20, 62], note = "start: the meadow, the boardwalk setting off round the mere" },
+  { name = "ShotBoardwalk", at = [-3.5, 77], look = [-14, 19.8, 54], note = "on the boardwalk over the marsh, the mere on the left" },
+  { name = "ShotFootbridge", at = [-7, 33], look = [0, 19.8, 24.5], note = "the plank footbridge over the brook, the field wall and gate beyond" },
+  { name = "ShotGate", at = [2, 17], look = [0, 20.5, 10], note = "the field gate in the dry-stone wall" },
+  { name = "ShotRopeBridge", at = [9, -3], look = [0, 19, -20], note = "the rope bridge over the gorge, the cliff band beyond" },
+  { name = "ShotOnBridge", at = [0, 21.2, -14], look = [0, 21, -40], note = "on the rope bridge, mid-span, looking on" },
+  { name = "ShotLadder", at = [6, -53], look = [10, 25.5, -61], note = "the pole ladder up the sheer band to its timber landing" },
+  { name = "ShotDrawbridge", at = [20, -76], look = [28, 29, -80.5], note = "the cleft, the raised drawbridge and its lever" },
+  { name = "ShotLip", at = [4, -66.5], look = [-30, 28.5, -66], note = "the lip path west: chain rail, marker poles" },
+  { name = "ShotLongBridge", at = [-46, -4], look = [-67, 18, -21], note = "the long (36 m) worn rope bridge further west" },
+  { name = "ShotSteps", at = [-32, -50], look = [-40, 26, -63], note = "the stone switchback up the slope" },
+]
+
+[terrain]
+shape = "map"
+material = "res://places/traversal-show/materials/ground.tres"
+height_map = "res://places/traversal-show/terrain/height.r16"
+size = 240
+cell = 1.0
+chunk = 48
+horizon = 3000
+relief = 0.08
+swell = 0.0
+far_relief = 0.0
+water = false
+rocks = 0
+skirt_fine_cell = 6.0
+grass = 100000
+grass_textures = ["moor_tufts_grass"]
+grass_height = [0.15, 0.34]
+grass_width = 1.2
+grass_tint = [0.8, 0.86, 0.72, 1.0]
+grass_fade = [18.0, 30.0]
+grass_thin = 0.6
+grass_margin = 0.6
+
+[[farland]]
+name = "Ranges"
+radius = 900
+far_radius = 2600
+layers = 3
+height = [120, 380]
+arc = 360
+arc_center = 0
+coverage = [0.7, 1]
+ridged = 0.5
+
+[[lake]]
+name = "mere"
+
+[[river]]
+name = "brook"
+
+[[river]]
+name = "gorge stream"
+
+[[fall]]
+river = "brook"
+
+[[prop]]
+name = "extras"   # the traversal kit pieces, soundscape, wind, birds
+scene = "./extras.tscn"
+pos = [0, 0, 0]
+
+# cliff faces along the band foot east of the ladder (the heightfield face shows behind it)
+[[scatter]]
+name = "BandFacesE"
+items = ["cliff_face_a", "cliff_face_b"]
+line = [[18, -61.2], [40, -60.6], [70, -61.5], [110, -61]]
+scale_range = [0.45, 0.55]   # under the 6 m band, or their backs poke up through the plateau
+line_offset = 0.4
+line_jitter = 0.4
+seed = 5
+
+[[scatter]]
+name = "Gorse"
+items = ["shrub_gorse"]
+count = 120
+extent = [240, 240]
+clumping = 0.7
+avoid = [[-60, 30, 80, 70], [-20, -100, 90, 45]]
+max_slope = 0.5
+seed = 3
+
+[[scatter]]
+name = "Rocks"
+items = ["rock_boulder_small", "rock_boulder_medium", "rock_outcrop"]
+weights = [3, 2, 0.5]
+count = 70
+extent = [240, 240]
+clumping = 0.6
+avoid = [[-60, 30, 80, 70]]
+seed = 6
+
+[[scatter]]
+name = "GorgeRocks"
+center = [0, -20]
+items = ["rock_boulder_small", "rock_boulder_medium", "rock_boulder_large"]
+weights = [3, 2, 0.5]
+count = 60
+extent = [240, 10]
+clumping = 0.4
+avoid = [[-4, -10, 8, 20]]
+seed = 12
+
+[[scatter]]
+name = "Pines"
+center = [-60, -95]
+items = ["tree_pine_a", "tree_pine_b", "tree_dead"]
+weights = [1, 1, 0.1]
+count = 60
+extent = [70, 40]
+disc = true
+core = 0.4
+edge_density = 0.3
+spacing = 1.4
+seed = 4

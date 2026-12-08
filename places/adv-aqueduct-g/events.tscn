@@ -1,0 +1,111 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://core/kit/events/sequence.gd" id="seq"]
+[ext_resource type="Script" path="res://core/kit/events/seq_step.gd" id="step"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/events/ev_bell.tscn" id="bell"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/events/ev_trigger_zone.tscn" id="zone"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/events/ev_lantern_line.tscn" id="lanterns"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/traversal/crank_post.tscn" id="crank"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Environment" path="res://places/adv-aqueduct-g/materials/look_evening.tres" id="evening"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/sfx/ev_chime.ogg" id="chime"]
+[sub_resource type="Resource" id="wake"]
+script=ExtResource("step")
+kind="tween"
+target=NodePath("../../SourceTower")
+property="lit"
+from=0.0
+to=1.0
+duration=8.0
+[sub_resource type="Resource" id="sky"]
+script=ExtResource("step")
+kind="weather"
+at=8.0
+duration=25.0
+state="aqueduct_evening"
+look=ExtResource("evening")
+[sub_resource type="Resource" id="chime"]
+script=ExtResource("step")
+kind="sound"
+at=5.0
+stream=ExtResource("chime")
+volume_db=-8.0
+unit_size=25.0
+[node name="Events" type="Node3D"]
+
+[node name="PoolBell" parent="." instance=ExtResource("bell")]
+position=Vector3(-82,21.0,128)
+bell_size=1.25
+frame_height=3.4
+answers=PackedVector3Array(182,66,-333)
+answer_delay=4.2
+answer_volume_db=8.0
+prompt="Ring the pool bell"
+[node name="Lanterns" parent="." instance=ExtResource("lanterns")]
+points=PackedVector3Array(60,0,-85,77,0,-120,96,0,-165,110,0,-198)
+spacing=12.0
+side=2.7
+interval=0.8
+lights=1
+post_height=2.7
+[node name="CutArrival" parent="." instance=ExtResource("zone")]
+position=Vector3(60,19.695,-85)
+size=Vector3(16,5,12)
+targets=[NodePath("../Lanterns")]
+[node name="SourceCrank" parent="." instance=ExtResource("crank")]
+position=Vector3(110,49.129,-198)
+target=NodePath("../BeaconWake")
+method=&"trigger"
+one_shot=true
+prompt="Wind the beacon"
+[node name="BeaconWake" type="Node3D" parent="."]
+script=ExtResource("seq")
+steps=Array[ExtResource("step")]([SubResource("wake"),SubResource("sky"),SubResource("chime")])
+
+[node name="ShotBellBefore" type="Marker3D" parent="."]
+position=Vector3(-78,22.798,135)
+script=ExtResource("marker")
+aim=true
+aim_at=Vector3(-85,23.5,125)
+metadata/events="start"
+
+[node name="ShotBellAnswer" type="Marker3D" parent="."]
+position=Vector3(-77.99,22.798,135)
+script=ExtResource("marker")
+aim=true
+aim_at=Vector3(-85,23.5,125)
+metadata/events={"PoolBell": 0.7, "*": "start"}
+
+[node name="ShotLanternsBefore" type="Marker3D" parent="."]
+position=Vector3(62,21.512,-89)
+script=ExtResource("marker")
+aim=true
+aim_at=Vector3(96,44,-161)
+metadata/events="start"
+
+[node name="ShotLanternsAfter" type="Marker3D" parent="."]
+position=Vector3(62.01,21.512,-89)
+script=ExtResource("marker")
+aim=true
+aim_at=Vector3(96,44,-161)
+metadata/events={"Lanterns": "done", "*": "start"}
+
+[node name="ShotBeaconBefore" type="Marker3D" parent="."]
+position=Vector3(121,47.500,-179)
+script=ExtResource("marker")
+aim=true
+aim_at=Vector3(101,68,-203)
+metadata/events="start"
+
+[node name="ShotBeaconAfter" type="Marker3D" parent="."]
+position=Vector3(121.01,47.504,-179)
+script=ExtResource("marker")
+aim=true
+aim_at=Vector3(101,68,-203)
+metadata/events={"BeaconWake": "done", "Lanterns": "done", "*": "start"}
+
+[node name="ShotEvening" type="Marker3D" parent="."]
+position=Vector3(120,49.151,-191)
+script=ExtResource("marker")
+aim=true
+aim_at=Vector3(-91,30,108)
+metadata/events="done"

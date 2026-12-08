@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/outdoor/mesh/car_sedan.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/car_paint_burgundy.tres" id="paint"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/car_glass.tres" id="glass"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/car_chrome.tres" id="chrome"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/car_rubber.tres" id="rubber"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/car_vinyl_cream.tres" id="vinyl"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/car_vinyl_cream.tres" id="white"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/car_lens.tres" id="lens"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/car_taillight.tres" id="red"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/car_plate.tres" id="plate"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/car_contact_shadow.tres" id="shadow"]
+
+[sub_resource type="QuadMesh" id="quad_2p75_5p7"]
+size = Vector2(2.75, 5.7)
+
+[sub_resource type="BoxShape3D" id="shape_1p84_0p8_4p96"]
+size = Vector3(1.84, 0.8, 4.96)
+
+[sub_resource type="BoxShape3D" id="shape_1p62_0p42_2p3"]
+size = Vector3(1.62, 0.42, 2.3)
+
+[node name="CarSedan" type="StaticBody3D"]
+metadata/summary = "Parked late-70s US four-door sedan, burgundy with cream vinyl roof, whitewalls; 5.0 x 1.85 x 1.38 m, nose -Z; generated (gen_car.py); 2-box collider"
+metadata/tris = 21110
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("paint")
+surface_material_override/1 = ExtResource("glass")
+surface_material_override/2 = ExtResource("chrome")
+surface_material_override/3 = ExtResource("rubber")
+surface_material_override/4 = ExtResource("vinyl")
+surface_material_override/5 = ExtResource("white")
+surface_material_override/6 = ExtResource("lens")
+surface_material_override/7 = ExtResource("red")
+surface_material_override/8 = ExtResource("plate")
+
+[node name="ContactShadow" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.02, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+cast_shadow = 0
+mesh = SubResource("quad_2p75_5p7")
+surface_material_override/0 = ExtResource("shadow")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.6, 0)
+shape = SubResource("shape_1p84_0p8_4p96")
+
+[node name="Collision1" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.17, 0.47)
+shape = SubResource("shape_1p62_0p42_2p3")

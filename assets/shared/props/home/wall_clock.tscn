@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/wall_clock/wall_clock.gltf" id="wall_clock"]
+
+
+[node name="WallClock" type="Node3D"]
+metadata/summary = "Round wall clock, white face, 0.32 m across, 5 cm deep (Poly Haven wall_clock). Origin on the wall plane; hang at y 1.9-2.1. Pair with clock_tick.ogg on an AudioStreamPlayer3D"
+
+[node name="Model" parent="." instance=ExtResource("wall_clock")]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 180, 0)

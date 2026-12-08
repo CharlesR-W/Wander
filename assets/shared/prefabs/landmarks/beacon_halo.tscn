@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shared/prefabs/landmarks/beacon_halo.gdshader" id="sh"]
+[ext_resource type="Script" path="res://assets/shared/prefabs/landmarks/beacon_halo.gd" id="scr"]
+
+[sub_resource type="ShaderMaterial" id="mat"]
+render_priority = 1
+shader = ExtResource("sh")
+shader_parameter/tint = Color(1, 0.12, 0.05, 1)
+shader_parameter/energy = 14.0
+shader_parameter/near_size = 1.0
+shader_parameter/min_angle = 0.015
+shader_parameter/max_size = 14.0
+shader_parameter/fade_dist = 1500.0
+
+[sub_resource type="QuadMesh" id="quad"]
+size = Vector2(1, 1)
+
+[node name="Halo" type="MeshInstance3D"]
+cast_shadow = 0
+extra_cull_margin = 16.0
+mesh = SubResource("quad")
+surface_material_override/0 = SubResource("mat")
+script = ExtResource("scr")
+metadata/summary = "Camera-facing glow for a small lamp: stays ~3-6 px wide far away, ~1 m close up; pulses with a blink.gd parent's lamp. Unshaded additive quad, no light. Override shader_parameter tint/energy per use (instance with editable children or a local material copy)."

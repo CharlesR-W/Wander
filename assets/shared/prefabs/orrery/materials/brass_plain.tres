@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Thin brass parts (rails, posts, teeth) of the Orrery: no texture, no triplanar, one cheap lit
+; material, so a railing seen edge-on at 30 m costs nearly nothing (orrery.gd "rail" slot).
+[resource]
+resource_name = "orrery brass, plain (rails)"
+diffuse_mode = 1
+albedo_color = Color(0.5, 0.39, 0.23, 1)
+metallic = 0.85
+roughness = 0.4

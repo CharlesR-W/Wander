@@ -1,0 +1,337 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/events/ev_trigger_zone.tscn" id="zone"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/events/ev_water_drain.tscn" id="drain"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/events/ev_beacon.tscn" id="beacon"]
+[ext_resource type="Environment" path="res://places/adv-caldera/materials/look_evening.tres" id="evening"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/sfx/ev_chime.ogg" id="chime"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/traversal/crank_post.tscn" id="crank"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/volcanic/steam_vent.tscn" id="vent"]
+[ext_resource type="Script" path="res://core/kit/events/sequence.gd" id="seq"]
+[ext_resource type="Script" path="res://core/kit/events/seq_step.gd" id="step"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/volc_fumarole_roar.ogg" id="roar"]
+
+; The events of adv-caldera (docs/recipes/events.md), instanced by layout.toml [[prop]] "events" at the origin.
+; 1. The crank at the stair head drains the crater lake 3.6 m: the drowned stair and causeway come out, wet.
+; 2. Halfway down the causeway, vents in the water either side burst into steam one after another, ahead of you.
+; 3. On the island plaza the smouldering beacon flares (fire, light, sweeping beams), then the sky turns to evening.
+
+[sub_resource type="Resource" id="a1"]
+script = ExtResource("step")
+kind = "set"
+target = NodePath("../AnswerVents/A1")
+property = "visible"
+to = true
+
+[sub_resource type="Resource" id="a1p"]
+script = ExtResource("step")
+kind = "set"
+target = NodePath("../AnswerVents/A1")
+property = "process_mode"
+to = 0
+
+[sub_resource type="Resource" id="a1s"]
+script = ExtResource("step")
+kind = "sound"
+target = NodePath("../AnswerVents/A1")
+stream = ExtResource("roar")
+volume_db = -2.0
+unit_size = 12.0
+
+[sub_resource type="Resource" id="a2"]
+script = ExtResource("step")
+kind = "set"
+at = 0.9
+target = NodePath("../AnswerVents/A2")
+property = "visible"
+to = true
+
+[sub_resource type="Resource" id="a2p"]
+script = ExtResource("step")
+kind = "set"
+at = 0.9
+target = NodePath("../AnswerVents/A2")
+property = "process_mode"
+to = 0
+
+[sub_resource type="Resource" id="a3"]
+script = ExtResource("step")
+kind = "set"
+at = 1.8
+target = NodePath("../AnswerVents/A3")
+property = "visible"
+to = true
+
+[sub_resource type="Resource" id="a3p"]
+script = ExtResource("step")
+kind = "set"
+at = 1.8
+target = NodePath("../AnswerVents/A3")
+property = "process_mode"
+to = 0
+
+[sub_resource type="Resource" id="a4"]
+script = ExtResource("step")
+kind = "set"
+at = 2.7
+target = NodePath("../AnswerVents/A4")
+property = "visible"
+to = true
+
+[sub_resource type="Resource" id="a4p"]
+script = ExtResource("step")
+kind = "set"
+at = 2.7
+target = NodePath("../AnswerVents/A4")
+property = "process_mode"
+to = 0
+
+[sub_resource type="Resource" id="a5"]
+script = ExtResource("step")
+kind = "set"
+at = 3.8
+target = NodePath("../AnswerVents/A5")
+property = "visible"
+to = true
+
+[sub_resource type="Resource" id="a5p"]
+script = ExtResource("step")
+kind = "set"
+at = 3.8
+target = NodePath("../AnswerVents/A5")
+property = "process_mode"
+to = 0
+
+[sub_resource type="Resource" id="a6"]
+script = ExtResource("step")
+kind = "set"
+at = 4.6
+target = NodePath("../AnswerVents/A6")
+property = "visible"
+to = true
+
+[sub_resource type="Resource" id="a6p"]
+script = ExtResource("step")
+kind = "set"
+at = 4.6
+target = NodePath("../AnswerVents/A6")
+property = "process_mode"
+to = 0
+
+[sub_resource type="Resource" id="a6s"]
+script = ExtResource("step")
+kind = "sound"
+at = 4.6
+target = NodePath("../AnswerVents/A6")
+stream = ExtResource("roar")
+volume_db = 0.0
+unit_size = 14.0
+
+[sub_resource type="Resource" id="flare_lit"]
+script = ExtResource("step")
+kind = "tween"
+target = NodePath("../../extras/Island/Tower")
+property = "lit"
+to = 1.0
+duration = 6.0
+trans = 5
+easing = 1
+
+[sub_resource type="Resource" id="flare_fire"]
+script = ExtResource("step")
+kind = "fire"
+at = 0.6
+target = NodePath("../EvBeacon")
+
+[sub_resource type="Resource" id="eve_chime"]
+script = ExtResource("step")
+kind = "sound"
+stream = ExtResource("chime")
+volume_db = -4.0
+unit_size = 30.0
+
+[sub_resource type="Resource" id="eve_sky"]
+script = ExtResource("step")
+kind = "weather"
+at = 0.5
+duration = 30.0
+state = "caldera_evening"
+look = ExtResource("evening")
+
+[node name="Events" type="Node3D"]
+
+; ---- 1. the stair head: a crank lets the lake down
+[node name="Drain" parent="." instance=ExtResource("drain")]
+position = Vector3(0, 23.2, -100)
+drop = 4.6
+duration = 16.0
+
+[node name="Crank" parent="." instance=ExtResource("crank")]
+position = Vector3(5.6, 25.0, -51.2)
+rotation_degrees = Vector3(0, -20, 0)
+target = NodePath("../Drain")
+method = &"trigger"
+one_shot = true
+prompt = "Turn the crank"
+
+; ---- 2. the causeway: vents in the water answer, running ahead toward the island
+[node name="AnswerVents" type="Node3D" parent="."]
+
+[node name="A1" parent="AnswerVents" instance=ExtResource("vent")]
+visible = false
+process_mode = 4
+position = Vector3(-8.5, 18.65, -73)
+height = 10.0
+snap_to_ground = false
+stain = "none"
+seed = 21
+
+[node name="A2" parent="AnswerVents" instance=ExtResource("vent")]
+visible = false
+process_mode = 4
+position = Vector3(9, 18.65, -77)
+height = 11.0
+snap_to_ground = false
+stain = "none"
+seed = 22
+
+[node name="A3" parent="AnswerVents" instance=ExtResource("vent")]
+visible = false
+process_mode = 4
+position = Vector3(-9.5, 18.65, -82)
+height = 12.0
+snap_to_ground = false
+stain = "none"
+seed = 23
+
+[node name="A4" parent="AnswerVents" instance=ExtResource("vent")]
+visible = false
+process_mode = 4
+position = Vector3(9.5, 18.65, -87)
+height = 13.0
+snap_to_ground = false
+stain = "none"
+seed = 24
+
+[node name="A5" parent="AnswerVents" instance=ExtResource("vent")]
+visible = false
+process_mode = 4
+position = Vector3(-12, 18.65, -97)
+height = 16.0
+snap_to_ground = false
+stain = "none"
+seed = 25
+
+[node name="A6" parent="AnswerVents" instance=ExtResource("vent")]
+visible = false
+process_mode = 4
+position = Vector3(12.5, 18.65, -102)
+height = 18.0
+snap_to_ground = false
+stain = "none"
+seed = 26
+
+[node name="Answer" type="Node3D" parent="."]
+script = ExtResource("seq")
+steps = Array[ExtResource("step")]([SubResource("a1"), SubResource("a1p"), SubResource("a1s"), SubResource("a2"), SubResource("a2p"), SubResource("a3"), SubResource("a3p"), SubResource("a4"), SubResource("a4p"), SubResource("a5"), SubResource("a5p"), SubResource("a6"), SubResource("a6p"), SubResource("a6s")])
+
+[node name="AnswerZone" parent="." instance=ExtResource("zone")]
+position = Vector3(0, 19.4, -72)
+size = Vector3(7, 4, 3)
+targets = [NodePath("../Answer")]
+
+; ---- 3. the island plaza: the beacon flares, its beams sweep the caldera, the sky turns
+[node name="EvBeacon" parent="." instance=ExtResource("beacon")]
+position = Vector3(0, 63.7, -136)
+plinth_height = 0.05
+plinth_size = 0.3
+bowl_radius = 0.7
+light_energy = 10.0
+light_range = 70.0
+beam_length = 240.0
+beam_strength = 0.3
+beam_tilt_deg = 7.0
+sweep_s = 20.0
+
+[node name="Flare" type="Node3D" parent="."]
+script = ExtResource("seq")
+steps = Array[ExtResource("step")]([SubResource("flare_lit"), SubResource("flare_fire")])
+then = [NodePath("../TimeShift")]
+then_delay = 4.0
+
+[node name="FlareZone" parent="." instance=ExtResource("zone")]
+position = Vector3(0, 29.3, -122.5)
+size = Vector3(9, 4, 5)
+targets = [NodePath("../Flare")]
+
+[node name="TimeShift" type="Node3D" parent="."]
+script = ExtResource("seq")
+steps = Array[ExtResource("step")]([SubResource("eve_chime"), SubResource("eve_sky")])
+
+; ---- event views (before / after pairs 1 cm apart)
+[node name="Views" type="Node3D" parent="."]
+
+[node name="EvHeadBefore" type="Marker3D" parent="Views"]
+position = Vector3(0, 26.62, -53.4)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 19, -136)
+note = "the stair head (concept 1): the stair goes down into the lake, the island stair rises beyond"
+metadata/events = "start"
+
+[node name="EvHeadDraining" type="Marker3D" parent="Views"]
+position = Vector3(0, 26.62, -53.41)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 19, -136)
+note = "the lake going down, 8 s after the crank"
+metadata/events = {"Drain": 8.0, "*": "start"}
+
+[node name="EvHeadAfter" type="Marker3D" parent="Views"]
+position = Vector3(0, 26.62, -53.42)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 19, -136)
+note = "drained: the wet stair and causeway across to the island"
+metadata/events = {"Drain": "done", "*": "start"}
+
+[node name="EvAnswer" type="Marker3D" parent="Views"]
+position = Vector3(0, 21.52, -70)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 27, -110)
+note = "on the causeway: the vents answering ahead (3 s in)"
+metadata/events = {"Drain": "done", "Answer": 3.0, "*": "start"}
+
+[node name="EvFlareBefore" type="Marker3D" parent="Views"]
+position = Vector3(2.5, 31.17, -120.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 50, -136)
+note = "arriving on the plaza: the tower and its smouldering fire"
+metadata/events = {"Drain": "done", "Answer": "done", "*": "start"}
+
+[node name="EvFlareAfter" type="Marker3D" parent="Views"]
+position = Vector3(2.5, 31.17, -120.51)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 50, -136)
+note = "the beacon flared, the sky turning"
+metadata/events = "done"
+
+[node name="EvEvening" type="Marker3D" parent="Views"]
+position = Vector3(-31, 25.75, -45)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-2, 36, -136)
+note = "everything done: from the west end of the stair head, the beacon lit, evening (concept 2)"
+metadata/events = "done"
+
+[node name="EvEveningGate" type="Marker3D" parent="Views"]
+position = Vector3(0, 40.8, 47)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 32, -136)
+note = "everything done, seen back from the Ring Gate: the beams sweeping the caldera"
+metadata/events = "done"

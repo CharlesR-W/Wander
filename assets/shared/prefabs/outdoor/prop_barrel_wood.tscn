@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/wine_barrel_01/wine_barrel_01.gltf" id="m"]
+
+[sub_resource type="CylinderShape3D" id="col"]
+radius = 0.37
+height = 0.87
+
+[node name="prop_barrel_wood" type="Node3D"]
+metadata/radius = 0.5
+metadata/scatter = false
+metadata/summary = "Old oak barrel standing upright, 0.74 m wide, 0.87 m tall (Poly Haven wine_barrel_01); cylinder collider"
+metadata/tris = 10820
+
+[node name="Model" parent="." instance=ExtResource("m")]
+position = Vector3(0.000, -0.020, 0.000)
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.435, 0)
+shape = SubResource("col")
+
+[editable path="Model"]

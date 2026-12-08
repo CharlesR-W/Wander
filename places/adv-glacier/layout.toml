@@ -1,0 +1,165 @@
+# adv-glacier: a glacier valley at blue hour with a whole sailing ship frozen in the ice step at its head.
+# Land: terrain/landform.py (the glacier kit's recipe made into a journey). Ice: GlacierSurface; the ice
+# step, crevasse, cave and the hall against the hull: props/glacier_cave.tscn (a place copy of the kit's
+# glacier_cave with a taller region). Markers on the ice need [x, y, z] (the terrain is 4 m under it).
+title = "The Ship in the Ice"
+environment = "vista_blue_hour"
+
+spawn = { at = [-20, 285], look = [34, 58, -66] }
+
+waypoint = [
+  { at = [-26, 250] }, { at = [-38, 205] }, { at = [-44, 160], name = "WpMoraineFoot" }, { at = [-35, 110] },
+  { at = [-35, 70], name = "WpMoraine" }, { at = [-38, 36], name = "WpHutPath" }, { at = [-45, 33], name = "WpHut" },
+  { at = [-36, 22] }, { at = [-23, 5], name = "WpCamp" },
+  { at = [-9, 32.2, -2], name = "WpIceIn" }, { at = [4, 36.0, -14] }, { at = [16, 39.2, -26] }, { at = [26, 40.5, -36] },
+  { at = [34, 41.0, -39.5], name = "WpBridgeNear" }, { at = [34, 41.7, -48], name = "WpBridgeFar" },
+  { at = [34, 41.9, -55], name = "WpForecourt" }, { at = [34, 41.9, -66], name = "WpPassage" }, { at = [34.1, 42.4, -74.2], name = "WpHall" },
+  { at = [50.3, 42.5, -78.4], name = "WpGangwayFoot" }, { at = [37.2, 46.3, -82.7] }, { at = [22.3, 49.9, -85.3], name = "WpLanding" },
+  { at = [30.4, 54.4, -80.2] }, { at = [37.3, 58.9, -72.6], name = "WpEntryPort" },
+  { at = [34.8, 58.9, -69.7], name = "WpDeck" }, { at = [47.3, 61.4, -64.7], name = "WpBow" },
+]
+
+shot = [
+  { name = "ShotStart", at = [-20, 285], look = [34, 58, -66], note = "the first view: the valley, the tongue, the ice step far above with the ship's lights" },
+  { name = "ShotMoraine", at = [-37.5, 110], look = [34, 62, -66], note = "on the moraine crest, the lantern poles climbing ahead" },
+  { name = "ShotHut", at = [-36, 50], look = [-52, 42, 30], note = "the refuge hut on its shoulder" },
+  { name = "ShotCamp", at = [-30, 16], look = [30, 60, -64], note = "the diggers' camp: the ice step and the ship close" },
+  { name = "ShotIce", at = [4, 36.0, -14], look = [34, 60, -64], note = "on the marked line: the ship over the cave mouth" },
+  { name = "ShotBridge", at = [34, 42.6, -34], look = [34, 50, -64], note = "the bridge over the crevasse, the mouth beyond" },
+  { name = "ShotFace", at = [30, 43.6, -26], look = [34, 64, -66], note = "the ice cliff, the ship in it, the mouth" },
+  { name = "ShotMouth", at = [34, 43.4, -52], look = [34, 47, -70], note = "at the mouth" },
+  { name = "ShotPassage", at = [34, 43.4, -63], look = [34, 50, -72], note = "in the passage under the hull" },
+  { name = "ShotBack", at = [-30, 16], look = [-10, 10, 250], note = "look back down the valley from the camp" },
+]
+
+[terrain]
+shape = "map"
+material = "res://places/adv-glacier/materials/ground_glacier.tres"
+height_map = "res://places/adv-glacier/terrain/height.r16"
+size = 600
+cell = 2.0
+chunk = 64
+horizon = 3000
+relief = 0.1
+swell = 0.0
+far_relief = 0.0
+water = false
+rocks = 0
+skirt_fine_cell = 6.0
+footstep = "gravel"
+grass = 150000
+grass_textures = ["moor_tufts_grass"]
+grass_height = [0.08, 0.2]
+grass_width = 1.1
+grass_tint = [0.62, 0.66, 0.42, 1.0]
+grass_fade = [16.0, 28.0]
+grass_thin = 0.6
+grass_margin = 0.6
+
+[[farland]]
+name = "Peaks"
+radius = 1300
+far_radius = 3300
+layers = 3
+height = [900, 1700]
+coverage = [0.85, 1]
+ridged = 0.5
+snow_line = 450
+color = [0.34, 0.35, 0.36]
+far_color = [0.5, 0.55, 0.62]
+rock_color = [0.4, 0.39, 0.38]
+
+[[prop]]
+name = "Glacier"
+scene = "res://assets/shared/prefabs/glacier/glacier_surface.tscn"
+pos = [0, 0, 0]
+set = { walk_half = 300.0 }
+
+[[river]]
+name = "meltwater"
+
+[[scatter]]
+name = "Erratics"
+items = ["rock_boulder_medium", "rock_boulder_large", "rock_outcrop", "rock_outcrop_b"]
+count = 90
+extent = [400, 600]
+clumping = 0.5
+max_slope = 0.7
+seed = 6
+
+[[scatter]]
+name = "Scree"
+items = ["rock_boulder_small", "rock_boulder_small", "rock_boulder_medium"]
+count = 200
+extent = [500, 600]
+min_slope = 0.3
+max_slope = 1.0
+clumping = 0.8
+colliders = false
+seed = 31
+
+# the ice step: cliff, crevasse, cave, the ship in the ice (pos printed by `wander landform`)
+[[prop]]
+name = "Cave"
+scene = "./props/glacier_cave.tscn"
+pos = [34.0, 41.71, -62.0]
+
+[[prop]]
+name = "Hut"
+scene = "res://assets/shared/prefabs/glacier/lm_refuge_hut.tscn"
+at = [-52, 34]
+yaw = -90
+
+# the diggers' camp on the moraine where the path steps onto the ice, facing the ice step
+[[prop]]
+name = "Camp"
+scene = "rl_camp"
+at = [-28, 7]
+yaw = -42
+
+[[prop]]
+name = "Extras"
+scene = "./extras.tscn"
+
+[[prop]]
+name = "Events"
+scene = "./events.tscn"
+
+# cliff faces along the foot of the rock gate either side of the forecourt (the heightfield gate walls read
+# as smooth slabs from the ice)
+# boulders along the moraine path, so the dark ground between the lantern poles is broken up
+[[scatter]]
+name = "PathBoulders"
+items = ["rock_boulder_medium", "rock_boulder_large", "rock_boulder_small", "rock_boulder_small"]
+center = [-30, 170]
+count = 70
+extent = [60, 240]
+clumping = 0.45
+max_slope = 0.6
+seed = 17
+
+[[scatter]]
+name = "GateCliffsW"
+items = ["cliff_face_a", "cliff_face_b"]
+count = 12
+line = [[-1.2, -60], [-1.4, -50], [-1.8, -40], [-2.3, -30], [-3.0, -20]]
+line_jitter = 0.4
+line_step = 6.5
+line_offset = 0.8
+lean = 8
+yaw_jitter = 10
+scale_range = [1.3, 1.6]
+seed = 41
+
+[[scatter]]
+name = "GateCliffsE"
+items = ["cliff_face_a", "cliff_face_b"]
+count = 12
+line = [[69.2, -60], [68.9, -50], [68.2, -40], [67.6, -30], [67.0, -20]]
+line_jitter = 0.4
+line_step = 6.5
+line_offset = 0.8
+lean = 8
+yaw_jitter = 10
+scale_range = [1.3, 1.6]
+seed = 42

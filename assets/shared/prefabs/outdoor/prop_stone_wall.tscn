@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/library/textures/old_stone_wall/old_stone_wall.tres" id="stone"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/outdoor/materials/cope_stone.tres" id="rock"]
+
+[sub_resource type="BoxShape3D" id="col"]
+size = Vector3(2.0, 0.8, 0.6)
+
+[node name="prop_stone_wall" type="Node3D"]
+metadata/radius = 1.1
+metadata/scatter = false
+metadata/summary = "Dry-stone field wall segment (CSG): 2.0 m long on X, battered from 0.62 m at the foot to 0.42 m, 0.56 m of coursed rubble under a row of upright coping stones to about 0.72 m; flat ends tile at 2.0 m spacing. Box collider"
+metadata/tris = 400
+
+[node name="Wall" type="CSGPolygon3D" parent="."]
+position = Vector3(1, 0, 0)
+rotation_degrees = Vector3(0, 90, 0)
+polygon = PackedVector2Array(-0.31, -0.08, 0.31, -0.08, 0.21, 0.56, -0.21, 0.56)
+depth = 2.0
+material = ExtResource("stone")
+
+[node name="Copes" type="CSGCombiner3D" parent="."]
+material_override = ExtResource("rock")
+
+[node name="C0" type="CSGBox3D" parent="Copes"]
+position = Vector3(-0.911, 0.619, -0.001)
+rotation_degrees = Vector3(0.0, 0.7, 0.0)
+size = Vector3(0.165, 0.178, 0.445)
+
+[node name="C1" type="CSGBox3D" parent="Copes"]
+position = Vector3(-0.742, 0.618, 0.012)
+rotation_degrees = Vector3(-2.4, -1.6, -4.1)
+size = Vector3(0.149, 0.176, 0.424)
+
+[node name="C2" type="CSGBox3D" parent="Copes"]
+position = Vector3(-0.562, 0.622, 0.019)
+rotation_degrees = Vector3(2.8, 1.2, 1.2)
+size = Vector3(0.187, 0.185, 0.383)
+
+[node name="C3" type="CSGBox3D" parent="Copes"]
+position = Vector3(-0.383, 0.605, -0.018)
+rotation_degrees = Vector3(-1.9, -2.1, -4.7)
+size = Vector3(0.147, 0.151, 0.417)
+
+[node name="C4" type="CSGBox3D" parent="Copes"]
+position = Vector3(-0.215, 0.616, 0.001)
+rotation_degrees = Vector3(0.8, -0.0, 1.6)
+size = Vector3(0.166, 0.172, 0.439)
+
+[node name="C5" type="CSGBox3D" parent="Copes"]
+position = Vector3(-0.037, 0.612, 0.020)
+rotation_degrees = Vector3(2.0, 1.7, -1.8)
+size = Vector3(0.165, 0.164, 0.450)
+
+[node name="C6" type="CSGBox3D" parent="Copes"]
+position = Vector3(0.133, 0.612, 0.011)
+rotation_degrees = Vector3(-0.6, 2.8, -1.1)
+size = Vector3(0.152, 0.164, 0.385)
+
+[node name="C7" type="CSGBox3D" parent="Copes"]
+position = Vector3(0.319, 0.626, -0.012)
+rotation_degrees = Vector3(2.5, -0.2, 4.8)
+size = Vector3(0.195, 0.192, 0.380)
+
+[node name="C8" type="CSGBox3D" parent="Copes"]
+position = Vector3(0.510, 0.607, 0.011)
+rotation_degrees = Vector3(-1.4, -3.3, -1.7)
+size = Vector3(0.162, 0.154, 0.424)
+
+[node name="C9" type="CSGBox3D" parent="Copes"]
+position = Vector3(0.701, 0.624, -0.010)
+rotation_degrees = Vector3(-2.4, -3.5, 3.0)
+size = Vector3(0.196, 0.188, 0.388)
+
+[node name="C10" type="CSGBox3D" parent="Copes"]
+position = Vector3(0.885, 0.619, -0.012)
+rotation_degrees = Vector3(1.4, -3.0, 1.4)
+size = Vector3(0.149, 0.178, 0.411)
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.36, 0)
+shape = SubResource("col")

@@ -1,0 +1,321 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://core/kit/stairs.gd" id="stairs"]
+[ext_resource type="Script" path="res://core/kit/railing.gd" id="railing"]
+[ext_resource type="Material" path="res://assets/library/textures/gravel_ground_01/gravel_ground_01.tres" id="gravel"]
+[ext_resource type="Material" path="res://assets/library/textures/Concrete048/Concrete048.tres" id="flag"]
+[ext_resource type="Material" path="res://assets/library/textures/old_stone_wall/old_stone_wall.tres" id="stone"]
+[ext_resource type="Material" path="res://assets/library/textures/Rock013/Rock013.tres" id="rock"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/out_jetty_pile.tres" id="timber"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/metal_dark.tres" id="metal"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/veg_weeds.tscn" id="plant"]
+
+[sub_resource type="StandardMaterial3D" id="lanternGlass"]
+albedo_color = Color(1, 0.9, 0.75, 1)
+emission_enabled = true
+emission = Color(1, 0.72, 0.4, 1)
+emission_energy_multiplier = 2.5
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="signPaint"]
+albedo_color = Color(0.9, 0.88, 0.8, 1)
+roughness = 0.8
+
+[sub_resource type="BoxShape3D" id="colPost"]
+size = Vector3(0.26, 3.4, 0.26)
+
+[node name="OutPathSlope" type="Node3D"]
+metadata/module_kind = "outdoor"
+metadata/style = "source"
+metadata/indoor = false
+metadata/bounds_min = Vector3(-1.45, -0.6, -6.0)
+metadata/bounds_max = Vector3(1.45, 4.75, 2.0)
+metadata/lights = 1
+metadata/summary = "Hillside path climbing 1.5 m over 8 m: gravel landings and two flights of board-marked concrete steps (5 x 0.15 m risers each) between stepped rubble-stone retaining walls, iron handrail, fingerpost, lantern on the wall at the mid landing; open sockets S (y 0) and N (y 1.5), 2 m"
+
+[node name="LandingBottom" type="CSGBox3D" parent="."]
+position = Vector3(0, -0.3, 1.25)
+use_collision = true
+size = Vector3(2, 0.6, 1.5)
+material = ExtResource("gravel")
+metadata/footstep = "gravel"
+
+[node name="Flight1" type="Node3D" parent="."]
+position = Vector3(0, 0, 0.5)
+script = ExtResource("stairs")
+rise = 0.75
+run = 1.6
+width = 2.0
+step_height = 0.15
+material = ExtResource("flag")
+
+[node name="LandingMid" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.075, -1.85)
+use_collision = true
+size = Vector3(2, 1.35, 1.5)
+material = ExtResource("gravel")
+metadata/footstep = "gravel"
+
+[node name="Fill2" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.075, -3.4)
+size = Vector3(2, 1.35, 1.6)
+material = ExtResource("stone")
+
+[node name="Flight2" type="Node3D" parent="."]
+position = Vector3(0, 0.75, -2.6)
+script = ExtResource("stairs")
+rise = 0.75
+run = 1.6
+width = 2.0
+step_height = 0.15
+material = ExtResource("flag")
+
+[node name="LandingTop" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.45, -5.1)
+use_collision = true
+size = Vector3(2, 2.1, 1.8)
+material = ExtResource("gravel")
+metadata/footstep = "gravel"
+
+[node name="Walls" type="CSGCombiner3D" parent="."]
+use_collision = true
+material_override = ExtResource("stone")
+
+[node name="WA" type="CSGBox3D" parent="Walls"]
+position = Vector3(-1.2, -0.075, 1.25)
+size = Vector3(0.4, 1.05, 1.5)
+
+[node name="WB" type="CSGBox3D" parent="Walls"]
+position = Vector3(-1.2, 0.3, -1.05)
+size = Vector3(0.4, 1.8, 3.1)
+
+[node name="WC" type="CSGBox3D" parent="Walls"]
+position = Vector3(-1.2, 0.675, -4.3)
+size = Vector3(0.4, 2.55, 3.4)
+
+[node name="EA" type="CSGBox3D" parent="Walls"]
+position = Vector3(1.2, -0.075, 1.25)
+size = Vector3(0.4, 1.05, 1.5)
+
+[node name="EB" type="CSGBox3D" parent="Walls"]
+position = Vector3(1.2, 0.3, -1.05)
+size = Vector3(0.4, 1.8, 3.1)
+
+[node name="EC" type="CSGBox3D" parent="Walls"]
+position = Vector3(1.2, 0.675, -4.3)
+size = Vector3(0.4, 2.55, 3.4)
+
+[node name="Copings" type="CSGCombiner3D" parent="."]
+use_collision = true
+material_override = ExtResource("flag")
+
+[node name="WA" type="CSGBox3D" parent="Copings"]
+position = Vector3(-1.2, 0.48, 1.27)
+size = Vector3(0.5, 0.06, 1.46)
+
+[node name="WB" type="CSGBox3D" parent="Copings"]
+position = Vector3(-1.2, 1.23, -1.05)
+size = Vector3(0.5, 0.06, 3.14)
+
+[node name="WC" type="CSGBox3D" parent="Copings"]
+position = Vector3(-1.2, 1.98, -4.29)
+size = Vector3(0.5, 0.06, 3.42)
+
+[node name="EA" type="CSGBox3D" parent="Copings"]
+position = Vector3(1.2, 0.48, 1.27)
+size = Vector3(0.5, 0.06, 1.46)
+
+[node name="EB" type="CSGBox3D" parent="Copings"]
+position = Vector3(1.2, 1.23, -1.05)
+size = Vector3(0.5, 0.06, 3.14)
+
+[node name="EC" type="CSGBox3D" parent="Copings"]
+position = Vector3(1.2, 1.98, -4.29)
+size = Vector3(0.5, 0.06, 3.42)
+
+[node name="Handrail" type="Node3D" parent="."]
+position = Vector3(-0.9, 0, 0)
+script = ExtResource("railing")
+points = PackedVector3Array(0, 0, 0.9, 0, 0, 0.5, 0, 0.75, -1.1, 0, 0.75, -2.6, 0, 1.5, -4.2, 0, 1.5, -4.7)
+height = 0.9
+mid_rails = 0
+post_spacing = 1.2
+toe_board = false
+material = ExtResource("metal")
+
+[node name="Grate" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.004, 0.62)
+size = Vector3(1.9, 0.008, 0.18)
+material = ExtResource("metal")
+
+[node name="Fingerpost" type="Node3D" parent="."]
+position = Vector3(0.78, 0, 1.55)
+
+[node name="Post" type="CSGBox3D" parent="Fingerpost"]
+position = Vector3(0, 0.95, 0)
+use_collision = true
+size = Vector3(0.09, 1.9, 0.09)
+material = ExtResource("timber")
+
+[node name="Finger" type="CSGPolygon3D" parent="Fingerpost"]
+position = Vector3(-0.015, 1.62, 0.05)
+rotation_degrees = Vector3(0, 90, 0)
+polygon = PackedVector2Array(0, 0, 0.62, 0, 0.7, 0.075, 0.62, 0.15, 0, 0.15)
+depth = 0.03
+material = SubResource("signPaint")
+
+[node name="Text" type="Label3D" parent="Fingerpost"]
+position = Vector3(-0.047, 1.695, -0.29)
+rotation_degrees = Vector3(0, -90, 0)
+pixel_size = 0.0016
+modulate = Color(0.12, 0.12, 0.12, 1)
+outline_size = 0
+text = "< LOOKOUT"
+font_size = 64
+
+[node name="LampPost" type="Node3D" parent="."]
+position = Vector3(1.2, 1.26, -1.85)
+
+[node name="Iron" type="CSGCombiner3D" parent="LampPost"]
+material_override = ExtResource("metal")
+
+[node name="Base" type="CSGCylinder3D" parent="LampPost/Iron"]
+position = Vector3(0, 0.2, 0)
+radius = 0.12
+height = 0.5
+sides = 12
+
+[node name="Collar" type="CSGCylinder3D" parent="LampPost/Iron"]
+position = Vector3(0, 0.5, 0)
+radius = 0.075
+height = 0.12
+sides = 12
+
+[node name="Pole" type="CSGCylinder3D" parent="LampPost/Iron"]
+position = Vector3(0, 1.72, 0)
+radius = 0.045
+height = 2.4
+sides = 10
+
+[node name="Cup" type="CSGCylinder3D" parent="LampPost/Iron"]
+position = Vector3(0, 2.96, 0)
+radius = 0.07
+height = 0.08
+sides = 10
+
+[node name="Floor" type="CSGBox3D" parent="LampPost/Iron"]
+position = Vector3(0, 3.01, 0)
+size = Vector3(0.24, 0.03, 0.24)
+
+[node name="Bar1" type="CSGBox3D" parent="LampPost/Iron"]
+position = Vector3(0.105, 3.17, 0.105)
+size = Vector3(0.02, 0.3, 0.02)
+
+[node name="Bar2" type="CSGBox3D" parent="LampPost/Iron"]
+position = Vector3(-0.105, 3.17, 0.105)
+size = Vector3(0.02, 0.3, 0.02)
+
+[node name="Bar3" type="CSGBox3D" parent="LampPost/Iron"]
+position = Vector3(0.105, 3.17, -0.105)
+size = Vector3(0.02, 0.3, 0.02)
+
+[node name="Bar4" type="CSGBox3D" parent="LampPost/Iron"]
+position = Vector3(-0.105, 3.17, -0.105)
+size = Vector3(0.02, 0.3, 0.02)
+
+[node name="Roof" type="CSGCylinder3D" parent="LampPost/Iron"]
+position = Vector3(0, 3.4, 0)
+rotation_degrees = Vector3(0, 45, 0)
+radius = 0.22
+height = 0.16
+sides = 4
+cone = true
+
+[node name="Finial" type="CSGSphere3D" parent="LampPost/Iron"]
+position = Vector3(0, 3.5, 0)
+radius = 0.03
+radial_segments = 8
+rings = 4
+
+[node name="Glass" type="CSGBox3D" parent="LampPost"]
+position = Vector3(0, 3.17, 0)
+size = Vector3(0.19, 0.29, 0.19)
+material = SubResource("lanternGlass")
+
+[node name="Light" type="Node3D" parent="LampPost"]
+position = Vector3(0, 3.15, 0)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(1, 0.74, 0.45, 1)
+energy = 2.2
+light_range = 10.0
+shadows = false
+cord = 0.02
+
+[node name="Col" type="StaticBody3D" parent="LampPost"]
+position = Vector3(0, 1.7, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LampPost/Col"]
+shape = SubResource("colPost")
+
+
+[node name="WeedA" parent="." instance=ExtResource("plant")]
+position = Vector3(-1.25, 1.26, -2.3)
+rotation_degrees = Vector3(0, 40, 0)
+scale = Vector3(1.4, 1.4, 1.4)
+
+[node name="WeedB" parent="." instance=ExtResource("plant")]
+position = Vector3(1.22, 2.01, -5.4)
+rotation_degrees = Vector3(0, -110, 0)
+scale = Vector3(1.5, 1.5, 1.5)
+
+[node name="Boulders" type="CSGCombiner3D" parent="."]
+use_collision = true
+material_override = ExtResource("rock")
+
+[node name="RockA" type="CSGSphere3D" parent="Boulders"]
+position = Vector3(-0.72, 0.02, 1.7)
+rotation_degrees = Vector3(8, 30, -5)
+scale = Vector3(0.45, 0.3, 0.4)
+radius = 0.5
+radial_segments = 7
+rings = 4
+
+[node name="SocketS" type="Marker3D" parent="."]
+position = Vector3(0, 0, 2)
+rotation_degrees = Vector3(0, 180, 0)
+metadata/socket_kind = "open"
+metadata/socket_width = 2.0
+metadata/socket_height = 0.0
+metadata/wall_depth = 0.0
+
+[node name="SocketN" type="Marker3D" parent="."]
+position = Vector3(0, 1.5, -6)
+metadata/socket_kind = "open"
+metadata/socket_width = 2.0
+metadata/socket_height = 0.0
+metadata/wall_depth = 0.0
+
+[node name="GroundBottom" type="Marker3D" parent="."]
+position = Vector3(0, -0.04, 0.45)
+metadata/ground_size = Vector3(3.0, 0, 3.1)
+
+[node name="GroundMid" type="Marker3D" parent="."]
+position = Vector3(0, 0.71, -2.65)
+metadata/ground_size = Vector3(3.0, 0, 3.1)
+
+[node name="GroundTop" type="Marker3D" parent="."]
+position = Vector3(0, 1.46, -5.1)
+metadata/ground_size = Vector3(3.0, 0, 1.8)
+
+[node name="AnchorWaypoint" type="Marker3D" parent="."]
+position = Vector3(0.2, 1.5, -5.2)
+
+[node name="AnchorViewFoot" type="Marker3D" parent="."]
+position = Vector3(0.45, 1.62, 1.9)
+metadata/aim_at = Vector3(-0.2, 1.5, -5.0)
+
+[node name="AnchorViewTop" type="Marker3D" parent="."]
+position = Vector3(-0.4, 3.12, -5.6)
+metadata/aim_at = Vector3(0.3, 0.4, 1.5)

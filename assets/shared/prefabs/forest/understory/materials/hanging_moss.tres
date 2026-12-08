@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://assets/shared/prefabs/forest/understory/hanging_moss.gdshader" id="sh"]
+[ext_resource type="Texture2D" path="res://assets/shared/prefabs/forest/understory/textures/hanging_moss.png" id="t"]
+
+[resource]
+shader = ExtResource("sh")
+shader_parameter/tex = ExtResource("t")
+shader_parameter/alpha_cut = 0.45
+shader_parameter/tint = Color(0.78, 0.8, 0.72, 1)
+shader_parameter/normal_up = 0.35
+shader_parameter/sway = 0.05
+shader_parameter/translucency = 0.4

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/water/water_lake.gd" id="s"]
+
+[node name="WaterLake" type="Node3D"]
+script = ExtResource("s")
+metadata/summary = "Lake, tarn or pool at any height: put the node over the deepest part of a terrain hollow, its y = the water level; it fills the basin (or give `polygon`). Soft shore (depth fade, no line), drifting ripples, gusts as dark patches, land reflected under the skyline. Wade walls where deeper than wade_depth 0.8; adds sound_lake. Works as a [[prop]] (pos = [x, level, z]). docs/recipes/water.md"

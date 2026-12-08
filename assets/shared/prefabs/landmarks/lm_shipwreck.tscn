@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/shared/prefabs/landmarks/landmark.gd" id="lm"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/landmarks/mesh/lm_shipwreck.obj" id="near"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/landmarks/mesh/lm_shipwreck_far.obj" id="far"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/landmarks/materials/lm_shipwreck_far.tres" id="farmat"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/landmarks/materials/lm_wreck_wood.tres" id="m_wood"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/landmarks/materials/lm_wreck_wet.tres" id="m_wet"]
+
+[sub_resource type="BoxShape3D" id="shape0"]
+size = Vector3(11, 2.6, 5.2)
+
+[sub_resource type="BoxShape3D" id="shape1"]
+size = Vector3(11, 0.6, 0.6)
+
+[sub_resource type="BoxShape3D" id="shape2"]
+size = Vector3(11, 3.2, 0.35)
+
+[sub_resource type="BoxShape3D" id="shape3"]
+size = Vector3(11, 3.2, 0.35)
+
+[node name="lm_shipwreck" type="Node3D"]
+script = ExtResource("lm")
+near_end = 150
+metadata/summary = "Shipwreck on a beach, 23 x 8 x 4.5 m: a wooden fishing schooner's hull heeled 22 deg and sunk ~1 m in the sand, bow up; bare frames aft (floors, keelson, bent tapering futtocks snapped at different heights, a few surviving stringers), broken mast stump, scrap of foredeck; generated (Wood090A, UV-mapped along the strakes); colliders on the fore hull, keel and rib walls (walk in among the ribs); no light. Origin = sand at mid-hull; bow +X, heeled toward +Z"
+metadata/landmark = true
+metadata/size = Vector3(22.1871, 7.8932, 5.8972)
+metadata/pad = Vector2(26, 12)
+metadata/tris = 7290
+metadata/tris_far = 814
+metadata/draws = "near 2 surfaces (+ shadow pass), far 1"
+metadata/radius = 12
+
+[node name="Near" type="Node3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="Near"]
+mesh = ExtResource("near")
+surface_material_override/0 = ExtResource("m_wood")
+surface_material_override/1 = ExtResource("m_wet")
+
+[node name="Far" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("far")
+surface_material_override/0 = ExtResource("farmat")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="ForeHull" type="CollisionShape3D" parent="Body"]
+position = Vector3(5.4, 1.167, 0.4)
+rotation_degrees = Vector3(0, 0, 22)
+shape = SubResource("shape0")
+
+[node name="Keel" type="CollisionShape3D" parent="Body"]
+position = Vector3(-5.5, 0.15, 0)
+rotation_degrees = Vector3(0, 0, 22)
+shape = SubResource("shape1")
+
+[node name="RibsLow" type="CollisionShape3D" parent="Body"]
+position = Vector3(-5.3769, 0.386, 1.9063)
+rotation_degrees = Vector3(0, 0, 10)
+shape = SubResource("shape2")
+
+[node name="RibsHigh" type="CollisionShape3D" parent="Body"]
+position = Vector3(-5.4894, 2.2256, -2.6555)
+rotation_degrees = Vector3(0, 0, 34)
+shape = SubResource("shape3")

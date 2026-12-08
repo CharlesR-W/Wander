@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/glacier/glacier_surface.gd" id="1"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/glacier/materials/glacier_surface.tres" id="2"]
+
+[node name="GlacierSurface" type="Node3D"]
+script = ExtResource("1")
+material = ExtResource("2")
+metadata/summary = "Glacier ice over a map Terrain: crevasses, seracs, dirt bands and a walkable marked line, from the glacier landform recipe's glacier.r16 (docs/recipes/glacier.md); place at [0, 0, 0]"

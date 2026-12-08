@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/shared/modules/source/art/night_window_garden.jpg" id="1"]
+
+[resource]
+shading_mode = 0
+albedo_color = Color(0.9, 0.9, 0.9, 1)
+albedo_texture = ExtResource("1")
+texture_filter = 5

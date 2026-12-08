@@ -1,0 +1,12 @@
+newmtl wood
+Kd 0.6 0.45 0.3
+
+newmtl galv
+Kd 0.6 0.45 0.3
+
+newmtl insulator
+Kd 0.6 0.45 0.3
+
+newmtl rubber
+Kd 0.6 0.45 0.3
+

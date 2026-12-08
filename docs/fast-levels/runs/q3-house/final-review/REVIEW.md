@@ -1,0 +1,17 @@
+Verdict: It mostly delivers the idea: the coats on the hook, the one-place kitchen table, the chair facing the window and the dust-sheeted attic all come through, but the exterior has almost no windows, the living-room window looks onto a wall, and an even peach light over everything flattens the "low sun at dusk" mood it depends on.
+
+Score: 6/10. Pleasant and recognisable for a few minutes, but it isn't yet memorable.
+
+## Changes, ranked
+
+1. **Put windows on the outside of the house (00_spawn, Shot_yard_Gate, Shot_porch_Approach).** The clapboard wings have doors and blank walls but no windows, so from the garden the house looks like a shed and you can't see the warm interior glow. Add two or three framed windows on each street-facing wing, with an emissive warm pane or an interior light behind each. This is the cheapest way to sell "dusk, someone's home" before you go inside.
+
+2. **Fix what the living-room window looks at (Shot_living_Window).** The scene's centrepiece, the chair facing the window, looks at a clapboard wall about a metre away (another wing of the house). Either move the window to an outside wall that faces the garden and treeline, or turn the room so the chair faces the existing west light. Then point the low sun through the window so its patch falls across the chair and rug. Right now the only sun patch is on the side wall above the sideboard.
+
+3. **Separate warm sun from cool shadow indoors (every interior view, especially walk frames 07–13).** Every wall, ceiling and floor is the same peach-orange at the same brightness, so the rooms blur together and the stairwell reads as one flat pink tube. Lower the ambient/fill light and cool it slightly (towards grey-blue). Keep the warm colour only for the sun shafts through windows and the few practical lamps: the hall table lamp, the living-room floor lamp (switch it on), and the kitchen pendant, which is currently unlit. The attic bulb is blown out to white; reduce its energy or add a shade.
+
+4. **Rescale the attic roof texture (Shot_attic_Shaft, walk 14–15).** The sloped ceiling planks are tiled so small and criss-crossed that they read as plaid fabric. Set the UVs so the boards run down the slope at about 15 cm width, or swap in a plain plank material. The floor here is also nearly black under the sheets; lift it a little with the window shaft. While you're there, either remove the full-height door on the attic gable wall (it leads nowhere and looks odd under a roof), or make it a low cupboard hatch.
+
+5. **Dress the bare stairwell and the stair-foot landing (Shot_stair_Climb, walk 08–10).** You walk straight at a blank wall (walk 09) and then up a long plain corridor. Hang two or three picture frames up the stair wall, add a small window or a wall sconce halfway up, and put a runner on the treads. On the landing, a pair of shoes or a boxed-up stack ("ATTIC" written on it) would tie in the moving-out story.
+
+6. **Tidy the kitchen's "table for one" and its flat surfaces (Shot_kitchen_Table).** There are two plates on the table but only one chair. Keep one place setting (plate, cup, folded napkin) facing the single chair. The fridge is a plain white box with orange stripes; give it real handles and a few magnets or notes. The window blind above the sink is a flat, glowing orange slab, so dim it or use a fabric material. Put something on the bare floating shelf and on the dresser (a radio, jars). Also check the porch wall lamp in Shot_porch_Approach, which is a blown-out white block; tone it down to match.

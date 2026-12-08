@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-urban/models/detail-barrier-strong-damaged.glb" id="1_bpohx"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_76fhl"]
+points = PackedVector3Array(1.162, 0.581, -0.33565, -0.5775, 0.581, -0.33565, -1.162, 0.581, -0.33565, -1.162, 0.2905, -0.43575, 1.162, 0.2905, -0.43575, -1.162, 0, -0.43575, 1.162, 0, -0.43575, 0.6125, 1.162, -0.25515, 1.162, 1.162, -0.25515, 1.162, 1.162, 0.25515, 0.6125, 1.162, 0.25515, 0.34195, 0.9422, -0.28559998, 0.34195, 0.9422, 0.28559998, -1.162, 0, 0.43575, 1.162, 0, 0.43575, 1.162, 0.581, 0.33565, 1.162, 0.2905, 0.43575, -1.162, 0.2905, 0.43575, -1.162, 0.581, 0.33565, -0.5775, 0.581, 0.33565, -0.00805, 0.9422, -0.28559998, -0.00805, 0.9422, 0.28559998)
+
+[node name="detail_barrier_strong_damaged" type="Node3D" unique_id=2032141903]
+metadata/kind = "prop"
+metadata/size_m = Vector3(2.3240001, 1.1620001, 0.87149996)
+metadata/min_m = Vector3(-1.1620001, 0, -0.43574998)
+metadata/source = "res://assets/ps1/kenney-retro-urban/models/detail-barrier-strong-damaged.glb"
+metadata/scale = 3.5
+metadata/collision = "convex"
+
+[node name="Model" type="Node3D" parent="." unique_id=713678784 instance=ExtResource("1_bpohx")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1777069117]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1559208145]
+shape = SubResource("ConvexPolygonShape3D_76fhl")

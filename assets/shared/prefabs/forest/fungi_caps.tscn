@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/forest/understory/mesh/fungi_caps.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/forest/understory/materials/fungi_cap.tres" id="cap"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/forest/understory/materials/fungi_gill.tres" id="gill"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/forest/understory/materials/fungi_stem.tres" id="stem"]
+
+[node name="fungi_caps" type="Node3D"]
+metadata/radius = 0.15
+metadata/scatter = true
+metadata/summary = "Cluster of ten small tan-capped mushrooms (honey-fungus style), about 0.28 x 0.24 m, 3-10 cm tall (procedural, gen_understory.py); for log tops, stump bases and moss; no collider, no shadow, gone by 18 m"
+metadata/tris = 2880
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("cap")
+surface_material_override/1 = ExtResource("gill")
+surface_material_override/2 = ExtResource("stem")
+visibility_range_end = 16.0
+visibility_range_end_margin = 2.0
+visibility_range_fade_mode = 1

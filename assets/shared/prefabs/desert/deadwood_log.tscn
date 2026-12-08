@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/mesh/dead_trunk_lo.gltf" id="m"]
+
+[sub_resource type="BoxShape3D" id="col"]
+size = Vector3(3.0488, 0.2874, 0.2767)
+
+[node name="deadwood_log" type="Node3D"]
+metadata/summary = "Thin dead log lying on the ground, grey weathered wood (Poly Haven dead_tree_trunk). 3.05 x 0.28 m, 0.29 m tall; 4072 tris (decimated scan, auto-LOD); visible to 90 m; box collider"
+metadata/radius = 1.37
+metadata/scatter = true
+metadata/tris = 4072
+metadata/height = 0.29
+
+[node name="Model" parent="." instance=ExtResource("m")]
+position = Vector3(0.0147, -0.0229, 0.0324)
+scale = Vector3(1.0, 1.0, 1.0)
+
+[node name="dead_tree_trunk" parent="Model"]
+visibility_range_end = 90
+visibility_range_end_margin = 9.0
+visibility_range_fade_mode = 1
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0.0000, 0.0937, 0.0000)
+shape = SubResource("col")
+
+[editable path="Model"]

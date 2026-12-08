@@ -136,7 +136,7 @@ terracing, no holes or slivers, no faceted low-poly look.
   skip them.
 - Run `./wander check kit-ice-cavern` after every edit, and `walk` must pass in the test place.
 - Write the full contract in the script's header comment (like ice_cave.gd), and append 2-4 lines
-  about `IceCavern` to `docs/RECIPES.md` (re-read it just before editing; add only your lines).
+  about `IceCavern` to `docs/recipes/ice.md` (re-read it just before editing; add only your lines).
 
 ## Reply
 

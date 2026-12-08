@@ -1,0 +1,111 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://core/kit/indoors.gd" id="indoors"]
+[ext_resource type="Script" path="res://core/kit/ambient_zone.gd" id="zone"]
+[ext_resource type="Material" path="res://assets/library/textures/PaintedPlaster017/PaintedPlaster017.tres" id="wall"]
+[ext_resource type="Material" path="res://assets/library/textures/Terrazzo005/Terrazzo005.tres" id="floor"]
+[ext_resource type="Material" path="res://assets/library/textures/OfficeCeiling001/OfficeCeiling001.tres" id="ceil"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/trim_dark.tres" id="trim"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/fluoro_hum.ogg" id="hum"]
+[ext_resource type="PackedScene" path="res://assets/library/models/korean_fire_extinguisher_01/korean_fire_extinguisher_01.gltf" id="exting"]
+[ext_resource type="PackedScene" path="res://assets/library/models/cardboard_box_01/cardboard_box_01.gltf" id="box"]
+[ext_resource type="PackedScene" path="res://assets/library/models/WetFloorSign_01/WetFloorSign_01.gltf" id="wetsign"]
+
+[sub_resource type="BoxShape3D" id="zoneShape"]
+size = Vector3(2, 2.7, 7)
+
+[node name="Corridor" type="Node3D"]
+metadata/module_kind = "corridor"
+metadata/style = "source"
+metadata/indoor = true
+metadata/bounds_min = Vector3(-1.15, -0.15, -3.65)
+metadata/bounds_max = Vector3(1.15, 2.85, 3.65)
+metadata/lights = 2
+metadata/summary = "2 x 7 m terrazzo corridor, 2.7 m ceiling, end sockets N S and a side socket E (1.5 m north of centre)"
+
+[node name="Room" type="Node3D" parent="."]
+script = ExtResource("room")
+size = Vector3(2, 2.7, 7)
+thickness = 0.15
+openings = [{"wall": "n", "at": 0.0, "w": 1.0, "h": 2.1, "frame": false}, {"wall": "s", "at": 0.0, "w": 1.0, "h": 2.1, "frame": false}, {"wall": "e", "at": -1.5, "w": 1.0, "h": 2.1, "frame": false}]
+floor_material = ExtResource("floor")
+wall_material = ExtResource("wall")
+ceiling_material = ExtResource("ceil")
+trim_material = ExtResource("trim")
+footstep = "tile"
+
+[node name="SocketN" type="Marker3D" parent="."]
+position = Vector3(0, 0, -3.65)
+rotation_degrees = Vector3(0, 0, 0)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.15
+
+[node name="SocketS" type="Marker3D" parent="."]
+position = Vector3(0, 0, 3.65)
+rotation_degrees = Vector3(0, 180, 0)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.15
+
+[node name="SocketE" type="Marker3D" parent="."]
+position = Vector3(1.15, 0, -1.5)
+rotation_degrees = Vector3(0, -90, 0)
+metadata/socket_kind = "door"
+metadata/socket_width = 1.0
+metadata/socket_height = 2.1
+metadata/wall_depth = 0.15
+
+[node name="AnchorWaypoint" type="Marker3D" parent="."]
+position = Vector3(0, 0, 0.4)
+
+[node name="AnchorViewLength" type="Marker3D" parent="."]
+position = Vector3(-0.3, 1.62, 3.1)
+metadata/aim_at = Vector3(0.2, 1.2, -3.5)
+
+[node name="Indoors" type="Node3D" parent="."]
+script = ExtResource("indoors")
+size = Vector3(2, 2.7, 7)
+sky_visible = false
+daylight = 0.0
+
+[node name="Hum" type="Area3D" parent="."]
+position = Vector3(0, 1.35, 0)
+script = ExtResource("zone")
+stream = ExtResource("hum")
+volume_db = -20.0
+
+[node name="Shape" type="CollisionShape3D" parent="Hum"]
+shape = SubResource("zoneShape")
+
+[node name="PanelN" type="Node3D" parent="."]
+position = Vector3(0, 2.7, -1.9)
+script = ExtResource("fixture")
+color = Color(0.92, 0.97, 1, 1)
+energy = 1.1
+light_range = 6.0
+ceiling_fill = false
+
+[node name="PanelS" type="Node3D" parent="."]
+position = Vector3(0, 2.7, 1.9)
+script = ExtResource("fixture")
+color = Color(0.92, 0.97, 1, 1)
+energy = 1.1
+light_range = 6.0
+shadows = false
+ceiling_fill = false
+
+[node name="Extinguisher" parent="." instance=ExtResource("exting")]
+position = Vector3(-0.85, 0, 0.9)
+
+[node name="Box" parent="." instance=ExtResource("box")]
+position = Vector3(-0.72, 0, -2.6)
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="WetSign" parent="." instance=ExtResource("wetsign")]
+position = Vector3(0.45, 0, 2.2)
+rotation_degrees = Vector3(0, 35, 0)

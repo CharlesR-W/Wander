@@ -1,0 +1,153 @@
+{
+ "duration_api_ms": 153962,
+ "stop_reason": "end_turn",
+ "session_id": "5d12eb06-da89-4435-ad65-522b73c957f6",
+ "total_cost_usd": 0.7241215000000002,
+ "usage": {
+  "input_tokens": 66,
+  "cache_creation_input_tokens": 78427,
+  "cache_read_input_tokens": 2204389,
+  "output_tokens": 18968,
+  "output_tokens_details": {
+   "thinking_tokens": 8385
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 78427,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 907,
+    "cache_read_input_tokens": 96385,
+    "cache_creation_input_tokens": 741,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 741
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1521,
+   "outputTokens": 21,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00016260000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 66,
+   "outputTokens": 18968,
+   "cacheReadInputTokens": 2204389,
+   "cacheCreationInputTokens": 78427,
+   "webSearchRequests": 0,
+   "costUSD": 0.7239589000000003,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 8385,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 78427,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 40,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I made most of the review's fixes, but `walk` still isn't all ok: two of its six waypoints fail and one gets stuck. I used 7 render runs: 2 draft shots, 2 full shots, 2 walks and 1 perf.\n\n**Fixes made**\n1. **Living room:** The armchair now faces the window, pulled about 0.25 m into the room, with the floor lamp moved aside. The CRT now shows on the cabinet, switched off. I removed the flat TV that was standing in for it. The bookshelf has book stacks on its shelves. The cardigan is two thin boxes on the chair arm and doesn't read from the shot angle.\n2. **Outside the windows:** Living-room and kitchen panes now show dark silhouettes of a roofline, fence and trees against the sunset. I did not add a real sun cast through the windows. The existing floor sun patches stay.\n3. **Blank beige blocks:** These were the unclad stair and attic. They now have siding, gable roofs and an attic window, with door cuts at the joins. A SOLD sign and cardboard boxes stand in the yard.\n4. **Coats:** They are thicker, raised to the rack, and have a hat. I couldn't see the hat in any frame, so I can't say whether it sits right.\n5. **Attic sheets:** The dust sheets use a brighter, lightly glowing cloth material. They read as pale covered furniture, though the shapes are still blocky.\n6. **Dressing and stair:**\n   - **Done:** A SOLD sign in the yard, moving boxes in the living room and yard, and an empty bookshelf now partly filled. The stair has 10 risers of 0.14 m instead of 8 of 0.175 m, so it reads as a steeper stair.\n   - **Not done:** The kitchen wall already had a plate shelf. I didn't add a clock or turn the waypoint.\n\n**Skipped:** I did no real sun shafts or dust motes. The window silhouettes are flat shapes on the glass, because the pane is opaque and nothing behind it can show.\n\n**Open problems:**\n- **Walk:** `walk` reports porch stuck at the yard step, and `no_nav_path` to the stair and attic waypoints. The stair step change and the new facades made no difference. This was already unresolved from earlier passes, so quality-bar item 7 fails.\n- **Perf:** Spawn median is 39 ms and the hall view is 50 ms, so the hall view is over the 40 ms target.\n- **Quality bar:** I checked the full-size living-room, stair and yard-gate frames and they look right. Items 1\u20136 pass.\n\nI appended the details to `GAPS.md` and `brief.md`. All changes are in `places/q2-house/`.",
+ "ttft_ms": 1586,
+ "type": "result",
+ "duration_ms": 1049460,
+ "uuid": "35bd11e4-e79d-40a2-a2ee-d31dd878f72f",
+ "ttft_stream_ms": 1115,
+ "time_to_request_ms": 172,
+ "first_content_frame_ms": 1115,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1521,
+   "outputTokens": 21,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00016260000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 66,
+   "outputTokens": 18968,
+   "cacheReadInputTokens": 2204389,
+   "cacheCreationInputTokens": 78427,
+   "webSearchRequests": 0,
+   "costUSD": 0.7239589000000003,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 8385,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 78427,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2026-12-22T01:53:32.688Z",
+ "written_at": "2026-12-07T20:41:51.389Z"
+}

@@ -1,0 +1,42 @@
+newmtl wall
+Kd 0.8 0.8 0.8
+
+newmtl block
+Kd 0.8 0.8 0.8
+
+newmtl flag
+Kd 0.8 0.8 0.8
+
+newmtl roof
+Kd 0.8 0.8 0.8
+
+newmtl wood
+Kd 0.8 0.8 0.8
+
+newmtl door
+Kd 0.8 0.8 0.8
+
+newmtl pane
+Kd 0.8 0.8 0.8
+
+newmtl solar
+Kd 0.8 0.8 0.8
+
+newmtl iron
+Kd 0.8 0.8 0.8
+
+newmtl galv
+Kd 0.8 0.8 0.8
+
+newmtl red
+Kd 0.8 0.8 0.8
+
+newmtl white
+Kd 0.8 0.8 0.8
+
+newmtl yellow
+Kd 0.8 0.8 0.8
+
+newmtl glow
+Kd 0.8 0.8 0.8
+

@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-fantasy/models/fence-top.glb" id="1_cio6q"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_r2erd"]
+data = PackedVector3Array(-1.75, 0.57015, 0, -1.75, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.57015, 0, -1.75, 0.57015, 0, -1.75, 0, 0, -1.75, 0.57015, 0, 0, 0, 0, 0, 0.57015, 0, 0, 0, 0, -1.75, 0.57015, 0, 0, 0, 0, 0, 0.57015, 0, 1.75, 0, 0, 1.75, 0.57015, 0, 1.75, 0, 0, 0, 0.57015, 0, 0, 0.57015, 0, 0, 0, 0, 1.75, 0, 0, 1.75, 0, 0, 1.75, 0.57015, 0, 0, 0.57015, 0)
+backface_collision = true
+
+[node name="fence_top" type="Node3D" unique_id=1956191187]
+metadata/kind = "fence"
+metadata/size_m = Vector3(3.5, 0.5702846, 3.4999997e-05)
+metadata/min_m = Vector3(-1.75, 0, -1.8950175e-15)
+metadata/source = "res://assets/ps1/kenney-retro-fantasy/models/fence-top.glb"
+metadata/scale = 3.5
+metadata/collision = "trimesh"
+
+[node name="Model" type="Node3D" parent="." unique_id=1450460100 instance=ExtResource("1_cio6q")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=2075176439]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=946591629]
+shape = SubResource("ConcavePolygonShape3D_r2erd")

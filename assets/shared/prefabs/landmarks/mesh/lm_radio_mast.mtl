@@ -1,0 +1,27 @@
+newmtl red
+Kd 0.8 0.8 0.8
+
+newmtl white
+Kd 0.8 0.8 0.8
+
+newmtl steel
+Kd 0.8 0.8 0.8
+
+newmtl dark
+Kd 0.8 0.8 0.8
+
+newmtl wire
+Kd 0.8 0.8 0.8
+
+newmtl concrete
+Kd 0.8 0.8 0.8
+
+newmtl hut
+Kd 0.8 0.8 0.8
+
+newmtl door
+Kd 0.8 0.8 0.8
+
+newmtl panel
+Kd 0.8 0.8 0.8
+

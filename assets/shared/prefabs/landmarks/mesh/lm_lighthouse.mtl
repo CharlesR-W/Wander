@@ -1,0 +1,27 @@
+newmtl render
+Kd 0.8 0.8 0.8
+
+newmtl stone
+Kd 0.8 0.8 0.8
+
+newmtl ashlar
+Kd 0.8 0.8 0.8
+
+newmtl iron
+Kd 0.8 0.8 0.8
+
+newmtl gallery
+Kd 0.8 0.8 0.8
+
+newmtl door
+Kd 0.8 0.8 0.8
+
+newmtl pane
+Kd 0.8 0.8 0.8
+
+newmtl slate
+Kd 0.8 0.8 0.8
+
+newmtl glass
+Kd 0.8 0.8 0.8
+

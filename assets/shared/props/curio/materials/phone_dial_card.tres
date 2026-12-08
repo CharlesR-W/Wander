@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/shared/props/curio/materials/phone_card.png" id="tex"]
+
+[resource]
+albedo_texture = ExtResource("tex")
+roughness = 0.7
+texture_filter = 5

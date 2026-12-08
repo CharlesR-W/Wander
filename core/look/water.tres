@@ -1,0 +1,34 @@
+[gd_resource type="ShaderMaterial" load_steps=6 format=3]
+
+[ext_resource type="Shader" path="res://core/look/water.gdshader" id="shader"]
+
+[sub_resource type="FastNoiseLite" id="noise1"]
+frequency = 0.02
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="tex1"]
+width = 256
+height = 256
+seamless = true
+as_normal_map = true
+bump_strength = 6.0
+noise = SubResource("noise1")
+
+[sub_resource type="FastNoiseLite" id="noise2"]
+seed = 7
+frequency = 0.04
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="tex2"]
+width = 256
+height = 256
+seamless = true
+as_normal_map = true
+bump_strength = 4.0
+noise = SubResource("noise2")
+
+[resource]
+render_priority = 0
+shader = ExtResource("shader")
+shader_parameter/n1 = SubResource("tex1")
+shader_parameter/n2 = SubResource("tex2")

@@ -2,7 +2,11 @@
 name = "wander"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["pillow>=11", "requests>=2.32"]
+dependencies = [
+    "numpy>=2.4.6",
+    "pillow>=11",
+    "requests>=2.32",
+]
 
 [project.scripts]
 wander = "wander.cli:main"

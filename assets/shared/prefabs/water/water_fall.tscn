@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/water/water_fall.gd" id="s"]
+
+[node name="WaterFall" type="Node3D"]
+script = ExtResource("s")
+metadata/summary = "Waterfall: node = the lip at the water surface, water leaves toward -Z (a WaterRiver ending within 4 m snaps it: position, direction, width). Falls to the pool or ground below (drop 0 = found), keeps clear of the cliff, churn + spray + mist at the foot, sound_waterfall. White thread at 300 m. Works as a [[prop]] (pos = lip, yaw). docs/recipes/water.md"

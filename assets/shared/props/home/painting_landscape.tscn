@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/fancy_picture_frame_01/fancy_picture_frame_01.gltf" id="fancy_picture_frame_01"]
+
+
+[node name="PaintingLandscape" type="Node3D"]
+metadata/summary = "Gilt-framed oil landscape (cottage, river), wall-hung, 0.6 x 0.46 m (Poly Haven fancy_picture_frame_01). Origin on the wall plane; hang at y 1.5-1.6"
+
+[node name="Model" parent="." instance=ExtResource("fancy_picture_frame_01")]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 180, 0)

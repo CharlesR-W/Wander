@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bx5tnrfpqstaw"
+path="res://.godot/imported/kitchen_base_one.obj-7c65d1ed46514f0732ef87be8b747ecc.mesh"
+
+[deps]
+
+files=["res://.godot/imported/kitchen_base_one.obj-7c65d1ed46514f0732ef87be8b747ecc.mesh"]
+
+source_file="res://assets/shared/props/home/mesh/kitchen_base_one.obj"
+dest_files=["res://.godot/imported/kitchen_base_one.obj-7c65d1ed46514f0732ef87be8b747ecc.mesh", "res://.godot/imported/kitchen_base_one.obj-7c65d1ed46514f0732ef87be8b747ecc.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

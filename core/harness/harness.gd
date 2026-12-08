@@ -194,6 +194,16 @@ func _task_plan() -> void:
 	var spawn := _scene.find_child("Spawn", true, false) as Node3D
 	var base_y := spawn.global_position.y if spawn else 0.0
 	var cut: float = job.get("plan_cut", base_y + 2.3)
+	# walkable ground drawn in the plan (Snowfield plan_visible / Terrain shape "map"): contours, and the
+	# cut goes above its highest point so buildings on high ground stay in the plan
+	var grounds := get_tree().get_nodes_in_group("snowfield").filter(func(g): return g.has_method("_show_in_plan") and g._show_in_plan())
+	var ground_meshes := []
+	for g in grounds:
+		for c in g.get_children(true):
+			if c is MeshInstance3D and c.has_meta("_snowfield"): ground_meshes.append(c)
+	if not ground_meshes.is_empty() and not job.has("plan_cut"):
+		for m in ground_meshes:
+			cut = maxf(cut, (m.global_transform * m.get_aabb()).end.y + 3.0)
 	var hidden := []
 	var rooms := []
 	for r in _all(_scene).filter(func(x): return x is Room):
@@ -205,7 +215,7 @@ func _task_plan() -> void:
 	for n in _all(_scene):
 		if n is GeometryInstance3D and n.is_visible_in_tree():
 			var a: AABB = n.global_transform * n.get_aabb()
-			if a.size.length() > 500: continue
+			if a.size.length() > 500 and not ground_meshes.has(n): continue
 			if a.position.y > cut:
 				# ceiling slabs and lights above the cut: hide for the plan
 				hidden.append(n); n.visible = false; continue
@@ -219,6 +229,28 @@ func _task_plan() -> void:
 	for n in _all(_scene):
 		if n is GeometryInstance3D and is_instance_valid(n):
 			overrides.append([n, n.material_override]); n.material_override = mat
+	if not ground_meshes.is_empty():
+		var gb := AABB()
+		for i in ground_meshes.size():
+			var a: AABB = ground_meshes[i].global_transform * ground_meshes[i].get_aabb()
+			gb = a if i == 0 else gb.merge(a)
+		for g in grounds:
+			var gm := ShaderMaterial.new()
+			gm.shader = load("res://core/harness/plan_terrain.gdshader")
+			gm.set_shader_parameter("y_min", gb.position.y)
+			gm.set_shader_parameter("y_max", gb.end.y)
+			gm.set_shader_parameter("contour", 5.0 if gb.size.y > 12.0 else 1.0)
+			if g.get("water") == true:
+				gm.set_shader_parameter("water_level", g.global_position.y + float(g.get("water_level")))
+			var src: Material = null
+			for c in g.get_children(true):
+				if c is MeshInstance3D and c.has_meta("_snowfield") and c.mesh and c.mesh.get_surface_count() > 0:
+					src = c.mesh.surface_get_material(0); break
+			if src is ShaderMaterial and src.get_shader_parameter("use_paint"):
+				for k in ["use_paint", "paint_map", "paint_rect"]:
+					gm.set_shader_parameter(k, src.get_shader_parameter(k))
+			for c in g.get_children(true):
+				if c is MeshInstance3D and c.has_meta("_snowfield"): c.material_override = gm
 	var env := WorldEnvironment.new()
 	env.environment = Environment.new()
 	env.environment.background_mode = Environment.BG_COLOR
@@ -237,8 +269,9 @@ func _task_plan() -> void:
 	var size := maxf(aabb.size.z, aabb.size.x / aspect) * 1.08 + 2.0
 	cam.keep_aspect = Camera3D.KEEP_HEIGHT
 	cam.size = size
-	cam.global_transform = Transform3D(Basis.from_euler(Vector3(-PI / 2, 0, 0)), Vector3(c.x, cut + 50, c.z))
-	cam.far = 200
+	var cam_y := (maxf(cut, aabb.end.y) if not ground_meshes.is_empty() else cut) + 50.0
+	cam.global_transform = Transform3D(Basis.from_euler(Vector3(-PI / 2, 0, 0)), Vector3(c.x, cam_y, c.z))
+	cam.far = maxf(200.0, cam_y - aabb.position.y + 10.0)
 	await _frames(5)
 	var p := await _save("plan")
 	var markers := []
@@ -263,12 +296,16 @@ func _bake_walk_region(region: NavigationRegion3D) -> void:
 	nm.agent_height = 1.75
 	nm.agent_max_climb = 0.15
 	nm.agent_max_slope = 44.0
-	nm.cell_size = 0.1
+	# Landscapes (scaffold writes these for Terrain shape "map"): metadata/nav_cell = 0.25 bakes a
+	# 400 m route in about a minute instead of timing out at 0.1 m (doors need 0.1; open land does not),
+	# and metadata/nav_parse = 1 parses colliders only, so grass and heather cards (no collider, the
+	# player walks through them) are not obstacles and the 1 m collision heightmap is the ground.
+	nm.cell_size = float(_scene.get_meta("nav_cell", 0.1))
 	nm.cell_height = 0.05
 	# Helical stairs overlap themselves in plan; the default watershed regions then break the navmesh
 	# into pieces. A place root can opt into layers (2) or monotone (1): metadata/nav_partition = 2.
 	nm.sample_partition_type = int(_scene.get_meta("nav_partition", NavigationMesh.SAMPLE_PARTITION_WATERSHED))
-	nm.geometry_parsed_geometry_type = NavigationMesh.PARSED_GEOMETRY_BOTH
+	nm.geometry_parsed_geometry_type = int(_scene.get_meta("nav_parse", NavigationMesh.PARSED_GEOMETRY_BOTH))
 	nm.geometry_source_geometry_mode = NavigationMesh.SOURCE_GEOMETRY_ROOT_NODE_CHILDREN
 	var nav_map: RID = _scene.get_world_3d().navigation_map
 	NavigationServer3D.map_set_cell_size(nav_map, nm.cell_size)
@@ -289,7 +326,9 @@ func _bake_walk_region(region: NavigationRegion3D) -> void:
 			poses[door] = [door.transform]
 			door.rotation_degrees.y = door._base_y + door.open_angle
 	var src := NavigationMeshSourceGeometryData3D.new()
+	var unparsed := _nav_parse_exclude()
 	NavigationServer3D.parse_source_geometry_data(nm, src, _scene)
+	_nav_parse_restore(unparsed)
 	var tiles := _walk_bake_tiles(nm, src)
 	for node: Node3D in poses:
 		node.transform = poses[node][0]
@@ -547,6 +586,11 @@ func _task_walk() -> void:
 			var flat := Vector2(p.x - player.global_position.x, p.z - player.global_position.z)
 			var climb: Node3D = ladder_links.get(owners[i - 1])
 			var at_node := flat.length() < 0.35 and absf(p.y - player.global_position.y) <= 0.35
+			# Standing on the floor right over/under the node and within 1 m of its height: the navmesh
+			# sits off the ground there (coarse cells on a steep slope) and no step gets closer.
+			if not at_node and not climb and not player.ladder and player.is_on_floor() \
+					and flat.length() < 0.12 and absf(p.y - player.global_position.y) <= 1.0:
+				at_node = true
 			if at_node and (not climb or (not player.ladder and player.is_on_floor())):
 				i += 1; continue
 			if climb:
@@ -660,6 +704,8 @@ var _perf_warmed := false
 func _measure_views(sv: SubViewport, w: int, h: int) -> void:
 	var cam: Camera3D = sv.get_child(0)
 	var res := []
+	var cpu0 := _cpu_ticks()
+	var load0 := _proc_line("/proc/loadavg").get_slice(" ", 0)
 	# Besides wall time per frame, sample where it goes: script/process time (main thread), the
 	# renderer's CPU time for the perf viewport plus frame setup, and the GPU time it measured.
 	RenderingServer.viewport_set_measure_render_time(sv.get_viewport_rid(), true)
@@ -717,7 +763,27 @@ func _measure_views(sv: SubViewport, w: int, h: int) -> void:
 			res[-1]["process_only_ms"] = procs[procs.size() / 2]
 			res[-1]["physics_ms"] = phys[phys.size() / 2]
 			res[-1]["objects"] = Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)
-	report["perf"] = {"resolution": [w, h], "views": res}
+	# How busy was the rest of the machine? The Intel GPU shares power and memory with the CPU: other
+	# agents' CPU work (numpy, imports, builds) slows it down by up to ~2x (2026-12-07: a steppe view read
+	# 46.8 ms under load, 24.7 ms on a quiet machine). render.py warns when this is high.
+	var cpu1 := _cpu_ticks()
+	var busy := 0.0
+	if cpu1.y > cpu0.y: busy = 1.0 - (cpu1.x - cpu0.x) / (cpu1.y - cpu0.y)
+	report["perf"] = {"resolution": [w, h], "views": res, "cpu_busy": snappedf(busy, 0.01), "load_before": load0,
+		"load_after": _proc_line("/proc/loadavg").get_slice(" ", 0), "cpus": OS.get_processor_count()}
+
+## (idle ticks, total ticks) of all CPUs, from /proc/stat (0, 0 where there is none).
+## First line of a /proc file (they report length 0, so get_file_as_string reads nothing).
+func _proc_line(path: String) -> String:
+	var fa := FileAccess.open(path, FileAccess.READ)
+	return fa.get_line() if fa else ""
+
+func _cpu_ticks() -> Vector2:
+	var f := _proc_line("/proc/stat").split(" ", false)
+	if f.size() < 5 or f[0] != "cpu": return Vector2.ZERO
+	var total := 0.0
+	for i in range(1, f.size()): total += float(f[i])
+	return Vector2(float(f[4]) + (float(f[5]) if f.size() > 5 else 0.0), total)
 
 func _env() -> Environment:
 	for n in _all(_scene):
@@ -728,6 +794,9 @@ func _task_sweep() -> void:
 	## What does each effect cost? Measures the first view with each feature turned off.
 	var env := _env()
 	var base_job_views: Array = job.get("only", [])
+	await _task_perf()
+	var shadowed := _all(_scene).filter(func(n): return n is Light3D and n.shadow_enabled)
+	var scale0 := _perf_sv.scaling_3d_scale
 	var toggles := {
 		"volumetric_fog": func(on): env.volumetric_fog_enabled = on,
 		"ssil": func(on): env.ssil_enabled = on,
@@ -735,16 +804,20 @@ func _task_sweep() -> void:
 		"glow": func(on): env.glow_enabled = on,
 		"sdfgi": func(on): env.sdfgi_enabled = on,
 		"msaa": func(on): _perf_sv.msaa_3d = Viewport.MSAA_2X if on else Viewport.MSAA_DISABLED,
+		# Lights go back to their own shadow setting and the render scale to its own value (fill lights
+		# and core/style/ps1 places start with shadows off and a scale below 1).
 		"shadows": func(on):
-			for n in _all(_scene):
-				if n is Light3D: n.shadow_enabled = on,
+			for n in shadowed: n.shadow_enabled = on,
 		"half_res_3d": func(on):
-			_perf_sv.scaling_3d_scale = 1.0 if on else 0.5,
+			_perf_sv.scaling_3d_scale = scale0 if on else scale0 * 0.5,
+		# full-screen canvas passes a style put into the perf viewport (core/style/ps1 dither)
+		"canvas_post": func(on):
+			for n in _perf_sv.find_children("*", "CanvasLayer", true, false): n.visible = on,
 	}
 	var state := {"volumetric_fog": env.volumetric_fog_enabled, "ssil": env.ssil_enabled, "ssao": env.ssao_enabled,
-		"glow": env.glow_enabled, "sdfgi": env.sdfgi_enabled, "msaa": get_viewport().msaa_3d != Viewport.MSAA_DISABLED,
-		"shadows": true, "half_res_3d": true}
-	await _task_perf()
+		"glow": env.glow_enabled, "sdfgi": env.sdfgi_enabled, "msaa": _perf_sv.msaa_3d != Viewport.MSAA_DISABLED,
+		"shadows": not shadowed.is_empty(), "half_res_3d": true,
+		"canvas_post": not _perf_sv.find_children("*", "CanvasLayer", true, false).is_empty()}
 	var base: float = report["perf"]["views"][0]["gpu_ms_median"]
 	var out := {"baseline_ms": base, "view": report["perf"]["views"][0]["name"], "without": {}}
 	if job.get("only", []).is_empty():
@@ -869,6 +942,45 @@ func _task_bake() -> void:
 	report["bake"] = baked
 
 # ---------------------------------------------------------------- util
+# The navmesh parser reads what is in the tree, not what the player meets. Two things it would get
+# wrong are taken out of the snapshot and put back right after:
+#  - hidden meshes: Godot parses a MeshInstance3D whatever its `visible`, so a model set's unused
+#    variants (hidden with `visible = false`, often metres from the prop's origin) became phantom
+#    obstacles: a hidden rock of a scattered Terrain prop lay across a doorway (GAPS.md R2);
+#  - nodes in the group "nav_skip": visual geometry the player never stands on, e.g. the steps of
+#    `Stairs`, whose player walks the invisible ramp (GAPS.md trap 31). Detached for the parse and
+#    re-added last among their siblings, so use it on root CSG shapes or meshes, not CSG operands.
+# Hidden CSG with use_collision stays: that is an invisible wall the player does meet.
+func _nav_parse_exclude() -> Array:
+	var out := []
+	for n in _all(_scene):
+		if n.is_in_group("nav_skip"):
+			if n is CSGShape3D and not n.is_root_shape():
+				push_warning("nav_skip ignored on %s: only a root CSG shape can leave the navmesh" % n.get_path())
+				continue
+			var parent: Node = n.get_parent()
+			out.append(["node", n, parent, not parent.get_children(false).has(n)])
+		elif n is GeometryInstance3D and not n.is_visible_in_tree():
+			if n is MeshInstance3D and n.mesh:
+				out.append(["mesh", n, n.mesh]); n.mesh = null
+			elif n is MultiMeshInstance3D and n.multimesh:
+				out.append(["multimesh", n, n.multimesh]); n.multimesh = null
+			elif n is CSGShape3D and n.is_root_shape() and not n.use_collision:
+				out.append(["node", n, n.get_parent(), not n.get_parent().get_children(false).has(n)])
+	for e in out:
+		if e[0] == "node":
+			e[2].remove_child(e[1])
+	return out
+
+
+func _nav_parse_restore(out: Array) -> void:
+	for e in out:
+		match e[0]:
+			"mesh": e[1].mesh = e[2]
+			"multimesh": e[1].multimesh = e[2]
+			"node": e[2].add_child(e[1], false, Node.INTERNAL_MODE_FRONT if e[3] else Node.INTERNAL_MODE_DISABLED)
+
+
 func _all(root: Node) -> Array:
 	var out := [root]
 	var i := 0

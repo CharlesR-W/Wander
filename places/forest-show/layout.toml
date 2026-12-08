@@ -1,0 +1,89 @@
+# Forest showroom (docs/recipes/deep-forest.md): a temperate rainforest ravine of ancient broadleaf giants.
+# The land is terrain/landform.py (`wander landform forest-show`); the forest kit's pieces stand in extras.tscn
+# (giants, canopy, far trunks, sun patches, sound, mist); the fallen-trunk bridge is a [[prop]] here.
+title = "Forest Show"
+environment = "res://assets/shared/prefabs/forest/env/forest_mist.tscn"
+
+spawn = { at = [6, 70], look = [0, 22, 0] }
+
+# route: north past the giant with the stair, over the fallen trunk, through the wood to the sunlit clearing,
+# east along the north rim, down into the ravine, across the ford, under the trunk's line, up the south wall
+waypoint = [
+  { at = [2, 52] }, { at = [-6, 40] }, { at = [-10, 30], name = "WpDwelling" }, { at = [-14.35, 31.1], name = "WpStairFoot" },
+  { at = [-17.78, 29.45, 37.07], name = "WpDeck" }, { at = [-14.35, 31.1], name = "WpStairDown" }, { at = [-6, 22] },
+  { at = [0, 18], name = "WpBridgeS" }, { at = [0, 19.6, 0], name = "WpBridgeMid" }, { at = [0, -16], name = "WpBridgeN" },
+  { at = [4, -28] }, { at = [12, -42] }, { at = [18, -58], name = "WpClearing" },
+  { at = [34, -48] }, { at = [42, -34] }, { at = [46, -24] }, { at = [56, -16] }, { at = [70, -13.2] }, { at = [85, -11] },
+  { at = [100, -8.4], name = "WpFordN" }, { at = [102, 0.5], name = "WpFordS" }, { at = [84, 4] }, { at = [66, 9] },
+  { at = [50, 16] }, { at = [36, 22] }, { at = [22, 28] }, { at = [12, 38] }, { at = [6, 52], name = "WpHome" },
+]
+
+shot = [
+  { name = "ShotStart", at = [6, 70], look = [0, 24, 0], note = "spawn: the wood, the giant with the stair on the left, the trunk bridge ahead" },
+  { name = "ShotDwelling", at = [-4, 38], look = [-16, 23, 33], note = "the giant at the path: buttresses, door, stair" },
+  { name = "ShotBridge", at = [2.6, 22.5], look = [-1.5, 19.0, -10], note = "at the south lip: along the fallen trunk across the ravine" },
+  { name = "ShotDeck", at = [0, 21.3, -3], look = [-40, 11, 4], note = "on the trunk: upstream down the ravine to the step-fall" },
+  { name = "ShotClearing", at = [6, -36], look = [18, 22, -60], note = "from the dark wood into the sunlit clearing" },
+  { name = "ShotInClearing", at = [22, -62], look = [-10, 30, -20], note = "in the clearing, looking back at the wall of the wood" },
+  { name = "ShotRavine", at = [30, -2.5], look = [0, 19, 0], note = "on the ravine floor: up the stream to the trunk bridge overhead" },
+  { name = "ShotLanterns", at = [-3, 24], look = [8, 27, 52], note = "under the lantern wood, looking back to the spawn (lit: run with WANDER_EVENTS=done)" },
+  { name = "ShotUp", at = [-8, 46], look = [-14, 40, 32], note = "looking up into the canopy beside the giant" },
+]
+
+[terrain]
+shape = "map"
+material = "res://assets/shared/prefabs/forest/materials/ground_forest.tres"
+height_map = "res://places/forest-show/terrain/height.r16"
+size = 256
+cell = 2.0
+chunk = 64
+horizon = 1500
+relief = 0.1
+swell = 0.0
+far_relief = 0.0
+water = false
+rocks = 0
+skirt_fine_cell = 6.0
+grass = 70000
+grass_textures = ["res://assets/shared/prefabs/forest/textures/forest_tuft_sword.dds", "res://assets/shared/prefabs/forest/textures/forest_tuft_sword.dds", "res://assets/shared/prefabs/forest/textures/forest_tuft_lady.dds", "res://assets/shared/prefabs/forest/textures/forest_tuft_sorrel.dds"]
+grass_height = [0.3, 1.0]
+grass_width = 1.0
+grass_tint = [0.78, 0.84, 0.66, 1.0]
+grass_fade = [14.0, 26.0]
+grass_thin = 0.6
+grass_margin = 0.6
+
+[[river]]
+name = "upper"
+
+[[fall]]
+river = "upper"
+
+[[river]]
+name = "stream"
+
+[[prop]]
+name = "extras"   # the forest kit: giants, canopy, far trunks, sun patches, mist, sound
+scene = "res://places/forest-show/extras.tscn"
+pos = [0, 0, 0]
+
+[[prop]]
+name = "bridge"
+scene = "res://assets/shared/prefabs/forest/trunk_bridge_26.tscn"
+at = [0, 0]
+yaw = 90
+level = 19.4
+
+# understory: ferns, moss, stumps and logs off the paths (NatureScatter keeps them off the tracks)
+[[scatter]]
+name = "Understory"
+items = ["res://assets/shared/prefabs/forest/fern_sword.tscn", "res://assets/shared/prefabs/forest/fern_small.tscn", "res://assets/shared/prefabs/forest/fern_bank.tscn", "res://assets/shared/prefabs/forest/moss_mound.tscn", "res://assets/shared/prefabs/forest/stump_mossy_a.tscn", "res://assets/shared/prefabs/forest/log_mossy_a.tscn", "res://assets/shared/prefabs/forest/fungi_caps.tscn"]
+weights = [3, 4, 1.2, 0.8, 0.25, 0.3, 0.8]
+count = 900
+extent = [220, 220]
+clumping = 0.5
+spacing = 1.2
+max_slope = 0.7
+draw_distance = 40.0
+avoid = [[-24, 26, 16, 16]]
+seed = 5

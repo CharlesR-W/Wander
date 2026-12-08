@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/ambient/air.gd" id="s"]
+
+[node name="air_motes" type="Node3D"]
+script = ExtResource("s")
+kind = "motes"
+metadata/summary = "Dust and pollen motes glinting around the camera (120 tiny additive dots, slow drift). Best in warm low sun or a shaft of light. Follows the camera."

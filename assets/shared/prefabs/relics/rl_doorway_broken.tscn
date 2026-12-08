@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/relics/relic_doorway.gd" id="s"]
+
+[node name="rl_doorway_broken" type="Node3D"]
+script = ExtResource("s")
+state = 1
+leaves = 0
+age = 2
+metadata/summary = "colossal doorway, ancient and broken: lintel down in two pieces in front, one post snapped; 20 x 10 m"
+metadata/pad = Vector2(24, 18)

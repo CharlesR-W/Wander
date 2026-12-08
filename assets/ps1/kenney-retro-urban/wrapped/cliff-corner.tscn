@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-urban/models/cliff-corner.glb" id="1_2d46t"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_p8dy7"]
+data = PackedVector3Array(-1.75, 0, 1.75, 1.75, 0, 1.75, 1.75, 0, -1.75, 1.75, 0, -1.75, -0.875, 0, -0.875, -1.75, 0, 1.75, 1.75, 3.5, 1.75, 1.75, 3.5, -1.75, 1.75, 0, -1.75, 1.75, 0, -1.75, 1.75, 0, 1.75, 1.75, 3.5, 1.75, 1.75, 3.5, 1.75, 1.75, 0, 1.75, -1.75, 0, 1.75, -1.75, 0, 1.75, -1.75, 3.5, 1.75, 1.75, 3.5, 1.75, -0.875, 3.5, -0.875, -0.875, 0, -0.875, 1.75, 0, -1.75, 1.75, 0, -1.75, 1.75, 3.5, -1.75, -0.875, 3.5, -0.875, -1.75, 0, 1.75, -0.875, 0, -0.875, -0.875, 3.5, -0.875, -0.875, 3.5, -0.875, -1.75, 3.5, 1.75, -1.75, 0, 1.75, -0.875, 3.5, -0.875, 1.75, 3.5, -1.75, 1.75, 3.5, 1.75, 1.75, 3.5, 1.75, -1.75, 3.5, 1.75, -0.875, 3.5, -0.875)
+backface_collision = true
+
+[node name="cliff_corner" type="Node3D" unique_id=1448454191]
+metadata/kind = "wall"
+metadata/size_m = Vector3(3.5, 3.500035, 3.5)
+metadata/min_m = Vector3(-1.75, 0, -1.75)
+metadata/source = "res://assets/ps1/kenney-retro-urban/models/cliff-corner.glb"
+metadata/scale = 3.5
+metadata/collision = "trimesh"
+
+[node name="Model" type="Node3D" parent="." unique_id=250978495 instance=ExtResource("1_2d46t")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1060268238]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=136204450]
+shape = SubResource("ConcavePolygonShape3D_p8dy7")

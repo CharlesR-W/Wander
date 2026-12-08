@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-urban/models/pallet-small.glb" id="1_muycy"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3k86p"]
+points = PackedVector3Array(0.875, 0.34999996, 1.00625, 0.875, 0.34999996, -1.00625, 0.875, 0, -1.00625, 0.875, 0, 1.00625, 0.525, 0.34999996, -1.00625, 0.525, 0, -1.00625, 0.525, 0.34999996, 1.00625, 0.525, 0, 1.00625, 0.875, 0.525, 1.00625, 0.875, 0.525, 0.48125002, 0.875, 0.34999996, 0.48125002, -0.875, 0.34999996, 1.00625, -0.875, 0.525, 1.00625, -0.875, 0.34999996, 0.48125002, -0.875, 0.525, 0.48125002, 0.875, 0.525, -0.48125002, 0.875, 0.525, -1.00625, 0.875, 0.34999996, -0.48125002, -0.875, 0.34999996, -0.48125002, -0.875, 0.525, -0.48125002, -0.875, 0.34999996, -1.00625, -0.875, 0.525, -1.00625, -0.875, 0.525, -0.2625, -0.875, 0.525, 0.2625, -0.875, 0.34999996, 0.2625, -0.875, 0.34999996, -0.2625, 0.875, 0.34999996, -0.2625, 0.875, 0.525, -0.2625, 0.875, 0.34999996, 0.2625, 0.875, 0.525, 0.2625, -0.525, 0.34999996, -1.00625, -0.525, 0.34999996, 1.00625, -0.875, 0, -1.00625, -0.525, 0, -1.00625, -0.525, 0, 1.00625, -0.875, 0, 1.00625)
+
+[node name="pallet_small" type="Node3D" unique_id=1626399792]
+metadata/kind = "prop"
+metadata/size_m = Vector3(1.75, 0.52500004, 2.0125003)
+metadata/min_m = Vector3(-0.875, 0, -1.0062501)
+metadata/source = "res://assets/ps1/kenney-retro-urban/models/pallet-small.glb"
+metadata/scale = 3.5
+metadata/collision = "convex"
+
+[node name="Model" type="Node3D" parent="." unique_id=660181917 instance=ExtResource("1_muycy")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1771793283]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=789401453]
+shape = SubResource("ConvexPolygonShape3D_3k86p")

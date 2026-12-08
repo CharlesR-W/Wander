@@ -1,0 +1,237 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/events/ev_trigger_zone.tscn" id="zone"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/events/ev_gaze.tscn" id="gaze"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/events/ev_rising_stones.tscn" id="stones"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/events/ev_lantern_line.tscn" id="lanterns"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/events/ev_bell.tscn" id="bell"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/events/ev_beacon.tscn" id="beacon"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/events/ev_water_drain.tscn" id="drain"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/events/ev_stone_door.tscn" id="door"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/events/ev_startled_flock.tscn" id="flock"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/events/ev_time_shift.tscn" id="shift"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/traversal/lever_post.tscn" id="lever"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+
+; The events of events-show (docs/recipes/events.md), instanced by layout.toml [[prop]] "events" at the
+; origin. The story: rooks feeding on the meadow fly up as you pass; at the mere's shore stepping stones
+; rise and, once they are up, lanterns light up the hill path; a bell on the bench is answered by distant
+; bells; a lever on the summit lights the beacon and the sky turns to evening; looking down from the summit
+; at the pool drains it, uncovering a causeway; on the apron the great door in the notch grinds open.
+[node name="Events" type="Node3D"]
+
+; ---- the meadow: a flock startled as you pass
+[node name="Flock" parent="." instance=ExtResource("flock")]
+position = Vector3(10, 12.19, 80)
+
+[node name="FlockZone" parent="." instance=ExtResource("zone")]
+position = Vector3(0, 11.5, 81)
+size = Vector3(12, 4, 6)
+targets = [NodePath("../Flock")]
+
+; ---- the mere: stepping stones, then the lanterns up the hill
+[node name="Stones" parent="." instance=ExtResource("stones")]
+position = Vector3(0, 10, 59.6)
+count = 13
+spacing = 1.45
+top = 0.3
+sunk = 1.7
+depth = 3.2
+then = [NodePath("../Lanterns")]
+then_delay = 0.5
+
+[node name="StonesZone" parent="." instance=ExtResource("zone")]
+position = Vector3(0, 10.4, 63.5)
+size = Vector3(8, 3, 4)
+targets = [NodePath("../Stones")]
+
+[node name="Lanterns" parent="." instance=ExtResource("lanterns")]
+points = PackedVector3Array(0, 0, 41, 0, 0, 39, -6, 0, 22, -22, 0, 8, -26, 0, -10, -14, 0, -26, -4, 0, -36, 0, 0, -40)
+spacing = 8.5
+side = 1.5
+interval = 0.55
+
+; ---- the bench: a bell answered from far off
+[node name="Bell" parent="." instance=ExtResource("bell")]
+position = Vector3(-30.5, 28.94, -9)
+rotation_degrees = Vector3(0, 90, 0)
+
+; ---- the summit: a lever lights the beacon; the sky turns
+[node name="Beacon" parent="." instance=ExtResource("beacon")]
+position = Vector3(4.5, 39.6, -39)
+then = [NodePath("../TimeShift")]
+then_delay = 2.0
+
+[node name="BeaconLever" parent="." instance=ExtResource("lever")]
+position = Vector3(1.6, 39.75, -37.2)
+target = NodePath("../Beacon")
+method = &"trigger"
+one_shot = true
+
+[node name="TimeShift" parent="." instance=ExtResource("shift")]
+
+[node name="SummitZone" parent="." instance=ExtResource("zone")]
+position = Vector3(0, 38.5, -41)
+size = Vector3(18, 5, 14)
+
+; ---- look down at the pool from the summit: it drains, uncovering the causeway
+[node name="PoolGaze" parent="." instance=ExtResource("gaze")]
+position = Vector3(0, 21.5, -88)
+targets = [NodePath("../Drain")]
+zone = NodePath("../SummitZone")
+radius = 14.0
+hold = 1.5
+max_distance = 160.0
+
+[node name="Drain" parent="." instance=ExtResource("drain")]
+position = Vector3(0, 22, -88)
+drop = 1.25
+duration = 14.0
+
+; ---- the apron: the great door in the notch grinds open
+[node name="Door" parent="." instance=ExtResource("door")]
+position = Vector3(0, 22.6, -110.5)
+
+[node name="DoorZone" parent="." instance=ExtResource("zone")]
+position = Vector3(0, 22, -103.5)
+size = Vector3(8, 4, 5)
+targets = [NodePath("../Door")]
+
+; ---- event views (before / after pairs 1 cm apart; docs/recipes/events.md "The harness")
+[node name="Views" type="Node3D" parent="."]
+
+[node name="EvFlockBefore" type="Marker3D" parent="Views"]
+position = Vector3(-2, 13.6, 88)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(10, 13, 78)
+note = "rooks feeding on the meadow"
+metadata/events = "start"
+
+[node name="EvFlockAfter" type="Marker3D" parent="Views"]
+position = Vector3(-2, 13.6, 88.01)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(10, 18, 78)
+note = "the rooks 3 s after you pass"
+metadata/events = {"Flock": 3.0, "*": "start"}
+
+[node name="EvStonesBefore" type="Marker3D" parent="Views"]
+position = Vector3(3, 12.5, 64)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 10, 44)
+note = "the mere's south shore: deep water"
+metadata/events = "start"
+
+[node name="EvStonesRising" type="Marker3D" parent="Views"]
+position = Vector3(3, 12.5, 64.01)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 10, 44)
+note = "stones rising one after another (4.5 s in)"
+metadata/events = {"Stones": 4.5, "*": "start"}
+
+[node name="EvStonesAfter" type="Marker3D" parent="Views"]
+position = Vector3(3, 12.5, 64.02)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 10, 44)
+note = "the crossing, and the lanterns lit up the hill"
+metadata/events = {"Stones": "done", "*": "start"}
+
+[node name="EvOnStones" type="Marker3D" parent="Views"]
+position = Vector3(0.1, 11.92, 50)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 10.3, 40)
+note = "on the stones, mid-mere"
+metadata/events = {"Stones": "done", "*": "start"}
+
+[node name="EvLanterns" type="Marker3D" parent="Views"]
+position = Vector3(1, 13.3, 37)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-16, 22, 10)
+note = "the north shore: the lantern path up the hill"
+metadata/events = {"Stones": "done", "*": "start"}
+
+[node name="EvBell" type="Marker3D" parent="Views"]
+position = Vector3(-24, 30.6, -6)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-30.5, 30.3, -9)
+note = "the bell on the bench"
+metadata/events = {"Stones": "done", "*": "start"}
+
+[node name="EvBeaconBefore" type="Marker3D" parent="Views"]
+position = Vector3(-4, 40.7, -33)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(4, 41, -40)
+note = "arriving on the summit: the beacon and its lever"
+metadata/events = {"Stones": "done", "*": "start"}
+
+[node name="EvBeaconAfter" type="Marker3D" parent="Views"]
+position = Vector3(-4, 40.7, -33.01)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(4, 41, -40)
+note = "the beacon lit, the sky turned"
+metadata/events = {"Drain": "start", "Door": "start", "*": "done"}
+
+[node name="EvPoolBefore" type="Marker3D" parent="Views"]
+position = Vector3(0, 40.3, -46)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 22, -96)
+note = "from the summit: the pool, full"
+metadata/events = {"Stones": "done", "*": "start"}
+
+[node name="EvPoolAfter" type="Marker3D" parent="Views"]
+position = Vector3(0, 40.3, -46.01)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 22, -96)
+note = "from the summit: the pool drained, the causeway uncovered"
+metadata/events = {"Beacon": "start", "TimeShift": "start", "Door": "start", "*": "done"}
+
+[node name="EvCauseway" type="Marker3D" parent="Views"]
+position = Vector3(0.3, 22.65, -80)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 24, -110)
+note = "on the causeway, the door ahead"
+metadata/events = {"Beacon": "start", "TimeShift": "start", "Door": "start", "*": "done"}
+
+[node name="EvDoorBefore" type="Marker3D" parent="Views"]
+position = Vector3(1.5, 22.65, -100)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 25.5, -111)
+note = "the great door, shut"
+metadata/events = {"Beacon": "start", "TimeShift": "start", "Door": "start", "*": "done"}
+
+[node name="EvDoorOpening" type="Marker3D" parent="Views"]
+position = Vector3(1.5, 22.65, -100.01)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 25.5, -111)
+note = "the door grinding down (5 s in)"
+metadata/events = {"Beacon": "start", "TimeShift": "start", "Door": 5.5, "*": "done"}
+
+[node name="EvDoorAfter" type="Marker3D" parent="Views"]
+position = Vector3(1.5, 22.65, -100.02)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 25.5, -111)
+note = "the door open, the notch beyond"
+metadata/events = {"Beacon": "start", "TimeShift": "start", "*": "done"}
+
+[node name="EvEvening" type="Marker3D" parent="Views"]
+position = Vector3(19, 38.6, -121)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 31, -45)
+note = "everything done: from the plateau back over the drained pool to the beacon, in the evening light"
+metadata/events = "done"

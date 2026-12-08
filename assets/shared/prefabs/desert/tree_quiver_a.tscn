@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/desert/mesh/quiver_01_lo.gltf" id="m"]
+
+[sub_resource type="CylinderShape3D" id="col"]
+radius = 0.185
+height = 2.00
+
+[node name="tree_quiver_a" type="Node3D"]
+metadata/summary = "Quiver tree (aloe dichotoma): pale smooth trunk forking into a few branches, each topped by a rosette of grey-green succulent leaves (Poly Haven quiver_tree_01, scaled 1.9x). 2.24 x 1.83 m, 5.16 m tall; 9007 tris (decimated scan, auto-LOD); visible to 260 m; trunk collider"
+metadata/radius = 1.01
+metadata/scatter = true
+metadata/tris = 9007
+metadata/height = 5.16
+
+[node name="Model" parent="." instance=ExtResource("m")]
+position = Vector3(-0.0815, 0.0794, -0.0368)
+scale = Vector3(1.9, 1.9, 1.9)
+
+[node name="quiver_tree_01" parent="Model"]
+visibility_range_end = 260
+visibility_range_end_margin = 26.0
+visibility_range_fade_mode = 1
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(-0.0591, 1.0000, -0.0538)
+shape = SubResource("col")
+
+[editable path="Model"]

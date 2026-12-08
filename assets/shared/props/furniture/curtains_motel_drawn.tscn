@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/furniture/mesh/curtains_motel_drawn.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_curtain.tres" id="curtain_motel"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_brass.tres" id="rail_brass"]
+
+[sub_resource type="BoxShape3D" id="shape_1p77_1p652_0p142"]
+size = Vector3(1.77, 1.652, 0.142)
+
+[node name="CurtainsMotelDrawn" type="StaticBody3D"]
+metadata/summary = "Motel drapes drawn on a brass rail (1.6 m), heavy rust fabric with deep pleats and a weighted hem, a 0.11 m gap just right of centre; origin = wall plane under the rail centre, rail at 2.2 m, hem at 0.6 m, 1.77x0.14x1.65 m, gen_room_furniture.py, box collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("curtain_motel")
+surface_material_override/1 = ExtResource("rail_brass")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.414, -0.071)
+shape = SubResource("shape_1p77_1p652_0p142")

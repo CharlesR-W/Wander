@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/curio/mesh/rotary_phone.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/props/curio/materials/phone_plastic_black.tres" id="m_body"]
+[ext_resource type="Material" path="res://assets/shared/props/curio/materials/phone_dial_card.tres" id="m_dial_card"]
+[ext_resource type="Material" path="res://assets/shared/props/curio/materials/curio_steel.tres" id="m_steel"]
+[ext_resource type="Material" path="res://assets/shared/props/curio/materials/curio_ink.tres" id="m_ink"]
+[ext_resource type="Material" path="res://assets/shared/props/curio/materials/phone_plastic_black.tres" id="m_cord"]
+
+
+[node name="RotaryPhone" type="Node3D"]
+metadata/summary = "1960s-70s rotary desk telephone (black plastic) with handset on the cradle and coiled cord. 0.23 x 0.2 x 0.12 m (cord loop extends to x -0.2, z 0.19), generated, no collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_body")
+surface_material_override/1 = ExtResource("m_dial_card")
+surface_material_override/2 = ExtResource("m_steel")
+surface_material_override/3 = ExtResource("m_ink")
+surface_material_override/4 = ExtResource("m_cord")

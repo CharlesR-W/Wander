@@ -1,0 +1,259 @@
+# Land gorge (docs/fast-levels/LANDSCAPES.md): a river gorge through high moor opening to a sea loch, overcast.
+# The land is terrain/landform.py (`wander landform land-gorge`); this file places the landmarks, the route
+# and the views on it. Positions [x, z] stand on the height map; [x, y, z] are given.
+title = "Land Gorge"
+environment = "vista_overcast_far"
+
+spawn = { at = [28, -88], look = [-40, 11, -20] }   # on the east rim NE of the bridge: the bridge below (36 m) and, down the gorge beyond it, the fort (160 m)
+
+# route: south along the east rim to the bridge, across it, up to the fort, round it, the switchback down to the
+# shingle and the wreck, back up the river under the bridge's centre arch to the ford (the fall in view up the
+# gorge), across it and up the side valley beside the burn, past the pines to the tarn, over the burn's outlet
+# and the moor to the headland above the mouth, and back north along the east rim
+waypoint = [
+  { at = [34, -100] }, { at = [34, -92] }, { at = [30, -76] }, { at = [26, -60], name = "WpBridgeE" },
+  { at = [0, 15.2, -60], name = "WpBridgeMid" }, { at = [-26, -60], name = "WpBridgeW" },
+  { at = [-38, -42] }, { at = [-50, -18] }, { at = [-60, 4] }, { at = [-66, 18] },
+  { at = [-70, 40], name = "WpFort" }, { at = [-88, 50] }, { at = [-108, 44] },
+  { at = [-112, 54] }, { at = [-84, 62] }, { at = [-58, 70] }, { at = [-70, 80] }, { at = [-100, 88] },
+  { at = [-114, 98] }, { at = [-100, 106] }, { at = [-80, 106] }, { at = [-60, 104], name = "WpWreck" },
+  { at = [-36, 110] }, { at = [-22, 96] }, { at = [-18.5, 60] }, { at = [-14, 30] }, { at = [-10.5, 10] },
+  { at = [-6, -16] }, { at = [-4.5, -40] }, { at = [-4.5, -60], name = "WpUnderBridge" }, { at = [-4.5, -84] },
+  { at = [3.5, -112] }, { at = [12, -135] }, { at = [18, -150], name = "WpFord" }, { at = [30, -150] },
+  { at = [44, -153] }, { at = [64, -151] }, { at = [100, -139] }, { at = [140, -119] }, { at = [172, -102], name = "WpTarn" },
+  { at = [160, -62] }, { at = [135, -20] }, { at = [105, 18] }, { at = [80, 50] }, { at = [58, 56], name = "WpHeadland" },
+  { at = [44, 40] }, { at = [40, 24] }, { at = [37, 0] }, { at = [33, -24] }, { at = [30, -44] }, { at = [28, -60] },
+  { at = [30, -76] }, { at = [34, -100] }, { at = [28, -88], name = "WpHome" },
+]
+
+shot = [
+  { name = "ShotStart", at = [28, -88], look = [-40, 11, -20], note = "start: the bridge below and, down the gorge beyond it, the fort on the far lip" },
+  { name = "ShotLip", at = [31, -28], look = [0, 8, -60], note = "the east lip: the bridge's arches down in the gorge" },
+  { name = "ShotDeck", at = [12, 16.62, -60], look = [-12, 9, 60], note = "on the deck: down the gorge to the loch, the fort on the right" },
+  { name = "ShotFort", at = [-60, 4], look = [-88, 31, 28], note = "approaching the fort on the west lip" },
+  { name = "ShotLoch", at = [-108, 44], look = [20, 0, 500], note = "from the fort: the loch between the headlands, open sea in the gap" },
+  { name = "ShotWreck", at = [-82, 104], look = [-44, 2, 104], note = "the shingle: the wreck and the gorge mouth" },
+  { name = "ShotGorge", at = [-16, 40], look = [0, 10, -60], note = "the gorge floor: back up the water to the bridge" },
+  { name = "ShotUnder", at = [-4.5, -40], look = [0, 12, -62], note = "under the bridge: the centre arch overhead" },
+  { name = "ShotFall", at = [12, -136], look = [34, 9, -217], note = "below the ford: up the river to the fall at the head of the gorge" },
+  { name = "ShotLinn", at = [28, -188], look = [34, 8, -218], note = "the linn: the fall close, off the route" },
+  { name = "ShotFord", at = [30, -150], look = [90, 12, -180], note = "the ford: the side valley, its burn and pines" },
+  { name = "ShotTarn", at = [166, -108], look = [215, 21, -86], note = "the tarn at the head of the side valley, the burn's outlet" },
+  { name = "ShotHeadland", at = [58, 56], look = [-90, 20, 40], note = "the headland above the mouth: across to the fort, the shingle and the wreck" },
+  { name = "ShotHome", at = [37, 0], look = [0, 10, -60], note = "back north along the east rim: the bridge again" },
+]
+
+[terrain]
+shape = "map"
+material = "res://places/land-gorge/materials/ground_moor.tres"
+height_map = "res://places/land-gorge/terrain/height.r16"
+size = 480
+cell = 2.0
+chunk = 64
+horizon = 3000
+relief = 0.05   # small: the lakes' outlet sills (docs/recipes/water.md)
+swell = 0.0
+far_relief = 0.0
+water = true
+water_level = 0.0
+rocks = 0
+skirt_fine_cell = 6.0
+grass = 300000
+grass_textures = ["moor_tufts_grass", "moor_tufts_grass", "moor_tufts_heath"]
+grass_height = [0.15, 0.36]
+grass_width = 1.2
+grass_tint = [0.6, 0.66, 0.54, 1.0]   # 0.95 was a workaround for back-lit cards (fixed in the kit) and read pale yellow
+grass_fade = [18.0, 32.0]
+grass_thin = 0.6
+grass_margin = 0.6
+
+# far land: ranges all round the north, and two headland groups either side of a gap due south (open sea)
+[[farland]]
+name = "Ranges"
+radius = 1000
+far_radius = 3200
+layers = 3
+height = [140, 520]
+arc = 290
+arc_center = 0
+coverage = [0.75, 1]
+ridged = 0.55
+
+[[farland]]
+name = "HeadlandsW"
+radius = 950
+far_radius = 1700
+layers = 2
+height = [90, 170]
+arc = 55
+arc_center = 213
+coverage = [0.85, 0.9]
+ridged = 0.35
+cliff = 0.7
+seed = 9
+
+[[farland]]
+name = "HeadlandsE"
+radius = 950
+far_radius = 1700
+layers = 2
+height = [80, 150]
+arc = 55
+arc_center = 147
+coverage = [0.85, 0.9]
+ridged = 0.35
+cliff = 0.7
+seed = 11
+
+[[prop]]
+name = "extras"   # hand-made: soundscape, wind, gulls, raptor, mist in the gorge, a creak at the wreck
+scene = "res://places/land-gorge/extras.tscn"
+pos = [0, 0, 0]
+
+# water (terrain/landform.py cuts the beds and records the courses by these names)
+[[lake]]
+name = "linn"     # the fall's plunge pool under the gorge headwall
+
+[[lake]]
+name = "tarn"     # on the east moor, the burn's source
+
+[[river]]
+name = "upper"    # off the northern moor to the lip of the headwall
+
+[[fall]]
+river = "upper"   # 12 m into the linn
+
+[[river]]
+name = "gorge"    # out of the linn, down the gorge, under the bridge, to the loch
+land_reflect = 0.35   # full land reflection between the gorge walls read as black asphalt; 0.8 as a dull road
+foam_amount = 0.5   # the streaks lined up like road markings on the slow reach
+
+[[river]]
+name = "burn"     # out of the tarn, down the side valley to the ford
+
+[[prop]]
+name = "bridge"
+scene = "res://assets/shared/prefabs/landmarks/lm_stone_bridge.tscn"
+pos = [0, 15.0, -60]
+yaw = 0
+
+[[prop]]
+name = "fort"
+scene = "res://assets/shared/prefabs/landmarks/lm_fort.tscn"
+pos = [-88, 27.2, 28]
+yaw = 90
+
+[[prop]]
+name = "wreck"
+scene = "res://assets/shared/prefabs/landmarks/lm_shipwreck.tscn"
+pos = [-48, 0.35, 106]
+yaw = -12
+
+# nature: gorse in clumps on the moor, a pine wood on the side valley's sheltered north slope with
+# wind-bent oaks round its edge, boulders on the moor and along the gorge floor
+[[scatter]]
+name = "Gorse"
+items = ["shrub_gorse"]
+count = 240
+extent = [480, 480]
+clumping = 0.75
+avoid = [[-110, 6, 44, 44], [-64, 98, 32, 18], [-32, -66, 64, 12]]
+seed = 3
+
+[[scatter]]
+name = "WoodCore"
+center = [96, -184]
+items = ["tree_pine_a", "tree_pine_b", "tree_spruce_a", "tree_spruce_b", "tree_dead"]
+weights = [1, 1, 0.5, 0.6, 0.08]
+count = 220
+extent = [110, 46]
+disc = true
+core = 0.5
+edge_density = 0.3
+spacing = 1.2
+seed = 4
+
+[[scatter]]
+name = "WoodEdge"
+center = [96, -180]
+items = ["tree_oak_wind", "tree_oak_wind_b", "shrub_gorse"]
+weights = [1, 1, 1.5]
+count = 90
+extent = [150, 72]
+disc = true
+core = 0.0
+edge_density = 1.0
+spacing = 1.4
+clumping = 0.3
+seed = 7
+
+[[scatter]]
+name = "Rocks"
+items = ["rock_boulder_small", "rock_boulder_medium", "rock_outcrop", "rock_outcrop_b"]
+count = 80
+extent = [480, 480]
+clumping = 0.6
+avoid = [[-110, 6, 44, 44], [-64, 98, 32, 18], [-32, -66, 64, 12]]
+seed = 6
+
+[[scatter]]
+name = "ShoreStones"   # boulders and driftwood on the shingle round the wreck
+center = [-70, 106]
+items = ["rock_boulder_small", "rock_boulder_medium", "prop_driftwood", "prop_driftwood_pile", "prop_rock_moss_d"]
+weights = [3, 1, 1.5, 0.8, 1.5]
+count = 190
+extent = [96, 24]
+clumping = 0.35
+avoid = [[10, -7, 26, 14]]   # local to center: the wreck
+seed = 14
+
+[[scatter]]
+name = "GorgeRocks"
+center = [2, -30]
+items = ["rock_boulder_small", "rock_boulder_medium", "rock_boulder_large"]
+weights = [3, 2, 0.6]
+count = 70
+extent = [40, 260]
+clumping = 0.4
+avoid = [[-34, -36, 68, 12]]   # local to center (bridge piers)
+seed = 12
+
+# cliff faces along the wall feet the floor path walks past (terrain/landform.py prints the FOOT lines)
+[[scatter]]
+name = "CliffsW"
+items = ["cliff_face_a", "cliff_face_b"]
+count = 40
+line = [[-10.4, -42.0], [-11.7, -36.0], [-12.7, -30.0], [-14.0, -24.0], [-15.0, -18.0], [-15.8, -12.0], [-16.6, -6.0], [-17.4, 0.0], [-18.2, 6.0], [-18.9, 12.0], [-19.7, 18.0], [-20.1, 24.0], [-20.8, 30.0], [-21.3, 36.0], [-21.8, 42.0], [-22.5, 48.0], [-23.0, 54.0], [-23.7, 60.0], [-23.7, 66.0], [-23.9, 72.0]]
+line_jitter = 0.4
+line_step = 6.5     # overlapping, so no piece's end shows as a fin
+line_offset = 0.8   # front edge just out from the wall foot
+lean = 10           # the face stands ~60 deg, hugging the ~56 deg terrain wall behind it
+yaw_jitter = 10
+scale_range = [1.0, 1.35]
+seed = 21
+
+[[scatter]]
+name = "CliffsE"
+items = ["cliff_face_a", "cliff_face_b"]
+count = 40
+line = [[11.4, -30.0], [10.9, -24.0], [10.1, -18.0], [9.1, -12.0], [8.3, -6.0], [7.5, 0.0], [7.0, 6.0], [6.5, 12.0], [5.7, 18.0], [5.0, 24.0], [4.8, 30.0], [3.8, 36.0], [3.1, 42.0], [2.6, 48.0], [1.9, 54.0], [0.7, 60.0], [0.7, 66.0], [-0.0, 72.0], [-0.5, 78.0], [-1.3, 84.0], [-1.2, 90.0], [-1.2, 96.0]]
+line_jitter = 0.4
+line_step = 6.5     # overlapping, so no piece's end shows as a fin
+line_offset = 0.8   # front edge just out from the wall foot
+lean = 10           # the face stands ~60 deg, hugging the ~56 deg terrain wall behind it
+yaw_jitter = 10
+scale_range = [1.0, 1.35]
+seed = 22
+
+[[scatter]]
+name = "RiverStones"   # boulders in and along the river (the floor's gravel paint keeps ordinary scatter off the banks)
+items = ["rock_boulder_small", "rock_boulder_small", "rock_boulder_medium"]
+count = 70
+line = [[30.3, -199], [25.8, -178], [21.6, -150], [18.1, -138], [14, -124], [10.5, -112], [5.9, -96], [2.5, -84], [2.5, -36], [0.2, -18], [-2.2, 0], [-4.0, 14], [-5.9, 30], [-7.8, 46], [-9.6, 62], [-10.2, 78]]
+line_step = 4.5
+line_jitter = 3.2
+scale_range = [0.55, 1.0]
+yaw_jitter = 180
+avoid = [[8, -158, 24, 16], [-8, -66, 16, 12]]   # the ford, the bridge piers
+seed = 31
+

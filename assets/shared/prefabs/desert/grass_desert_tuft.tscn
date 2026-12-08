@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/desert/mesh/grass_desert_tuft.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/desert/materials/grass_desert_tuft.tres" id="mat"]
+
+[node name="grass_desert_tuft" type="Node3D"]
+metadata/summary = "Sparse wiry desert grass tuft, straw tips over green bases. 1.1 m across, 0.42 m tall: 2 crossed alpha cards (GPT-image art, key_desert_art.py), 4 tris, fades out by 43 m; no collider, no shadow"
+metadata/radius = 0.44
+metadata/scatter = true
+metadata/tris = 4
+
+[node name="Near" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("mat")
+visibility_range_end = 35.0
+visibility_range_end_margin = 8.0
+visibility_range_fade_mode = 1

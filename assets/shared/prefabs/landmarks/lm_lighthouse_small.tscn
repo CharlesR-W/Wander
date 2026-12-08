@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/shared/prefabs/landmarks/landmark.gd" id="lm"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/landmarks/mesh/lm_lighthouse_small.obj" id="near"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/prefabs/landmarks/mesh/lm_lighthouse_small_far.obj" id="far"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/landmarks/materials/lm_lighthouse_small_far.tres" id="farmat"]
+[ext_resource type="Material" path="res://assets/library/textures/Concrete046/Concrete046.tres" id="m_coping"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/stone_door_planks.tres" id="m_door"]
+[ext_resource type="PackedScene" path="res://assets/shared/modules/source/out_tower.tscn" id="tower"]
+
+[sub_resource type="CylinderShape3D" id="shape0"]
+radius = 3.3
+height = 8
+
+[sub_resource type="BoxShape3D" id="shape1"]
+size = Vector3(1.5, 0.18, 0.55)
+
+[sub_resource type="BoxShape3D" id="shape2"]
+size = Vector3(1.5, 0.18, 0.55)
+
+[node name="lm_lighthouse_small" type="Node3D"]
+script = ExtResource("lm")
+near_end = 150
+metadata/summary = "Octagonal rubble-stone lighthouse, 6.9 x 6.9 x 10.3 m (out_tower module, exterior only): doors shut, lantern with two slowly sweeping beams (seen from any distance) and one unshadowed glow light (6.5 m); far octagon mesh from 150 m. Origin = ground at the centre; doors face +Z and -Z"
+metadata/landmark = true
+metadata/size = Vector3(6.9, 10.25, 6.9)
+metadata/pad = Vector2(12, 12)
+metadata/tris = 120
+metadata/tris_far = 184
+metadata/draws = "near 2 surfaces (+ shadow pass), far 1"
+metadata/radius = 3.5
+metadata/lights = 1
+metadata/reuses = "assets/shared/modules/source/out_tower.tscn"
+metadata/tris_note = "tris counts only the doors and steps; the out_tower module (CSG shell, stair, interior props) comes on top"
+
+[node name="Near" type="Node3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="Near"]
+mesh = ExtResource("near")
+surface_material_override/0 = ExtResource("m_coping")
+surface_material_override/1 = ExtResource("m_door")
+
+[node name="Far" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("far")
+surface_material_override/0 = ExtResource("farmat")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Tower" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 3.6, 0)
+shape = SubResource("shape0")
+
+[node name="StepS" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.06, 3.45)
+shape = SubResource("shape1")
+
+[node name="StepN" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.06, -3.45)
+shape = SubResource("shape2")
+
+[node name="Tower" parent="Near" instance=ExtResource("tower")]
+
+[node name="Sconce" parent="Near/Tower"]
+visible = false
+
+[node name="Lamp" parent="Near/Tower"]
+visible = false
+
+[editable path="Near/Tower"]

@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/relics/relic_aqueduct.gd" id="scr"]
+
+[node name="Aqueduct" type="Node3D"]
+script = ExtResource("scr")
+points = PackedVector3Array(0, 14, 0, 72, 13.6, 0)
+span = 9.0
+width = 3.4
+tier_below = 9.0
+water = true
+spout = true
+metadata/summary = "Stone aqueduct on round arches along a polyline (points = channel top, source first), piers to the Terrain, a lower tier where tall, fallen_spans with rubble, water in the channel pouring out at the break or the spout. Default 72 m x 14 m; ~3.5k tris / 100 m."

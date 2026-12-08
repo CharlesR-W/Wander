@@ -1,0 +1,114 @@
+# Glacier kit showroom (docs/recipes/glacier.md): a glacier valley on a cold clear morning. The land is
+# terrain/landform.py (a copy of tools/wander/landforms/glacier.py); the ice is GlacierSurface, the ice step
+# with the cave mouth is the glacier_cave prefab. Glacier markers need [x, y, z] (the terrain is 4 m under
+# the ice); landform prints the ice heights along its ROUTE.
+title = "Glacier Show"
+environment = "vista_blue_hour"
+
+spawn = { at = [-18, 214], look = [34, 40, -62] }
+
+waypoint = [
+  { at = [-30, 186] }, { at = [-44, 150] }, { at = [-36, 100], name = "WpMoraine" }, { at = [-38, 40] },
+  { at = [-37, 12], name = "WpFork" }, { at = [-37, -9], name = "WpHut" }, { at = [-22, -24] }, { at = [-12, -38], name = "WpIceEdge" },
+  { at = [2, 39.5, -44] }, { at = [18, 41.0, -50] }, { at = [30, 41.7, -55], name = "WpForecourt" }, { at = [34, 41.8, -75], name = "WpPassage" }, { at = [35, 42.45, -96], name = "WpChamber" },
+]
+
+shot = [
+  { name = "ShotStart", at = [-18, 214], look = [34, 45, -62], note = "start on the outwash: the snout, the tongue, the ice step at the head" },
+  { name = "ShotMoraine", at = [-36, 100], look = [40, 30, -40], note = "on the moraine crest: the crevassed tongue beside the path" },
+  { name = "ShotEdge", at = [-30, 40], look = [10, 30, 30], note = "the ice edge from the moraine: crevasses close up" },
+  { name = "ShotIce", at = [2, 41.2, -44], look = [34, 44, -64], note = "on the marked line: the ice wall and the cave mouth" },
+  { name = "ShotSnout", at = [-6, 222], look = [26, 8, 170], note = "the broken snout from the outwash" },
+  { name = "ShotFace", at = [26, 43.2, -28], look = [34, 51, -64], note = "the ice cliff, the ship in the ice, the mouth" },
+  { name = "ShotFaceFar", at = [-60, 52, 60], look = [34, 50, -64], note = "the ice step from 150 m" },
+  { name = "ShotMouth", at = [34, 43.2, -52], look = [34, 45, -70], note = "at the mouth" },
+  { name = "ShotPassage", at = [33.5, 43.2, -74], look = [34, 48.5, -68], note = "in the passage: the hull through the ceiling" },
+  { name = "ShotChamber", at = [35, 44.2, -90], look = [34, 46, -104], note = "the blue chamber" },
+  { name = "ShotHut", at = [-33, 22], look = [-42, 44, -12], note = "the refuge hut beside the path, the ice step beyond" },
+  { name = "ShotBack", at = [-22, -24], look = [30, 10, 200], note = "look back down the tongue from the top of the moraine" },
+]
+
+[terrain]
+shape = "map"
+material = "res://assets/shared/prefabs/glacier/materials/ground_glacier.tres"
+height_map = "res://places/glacier-show/terrain/height.r16"
+size = 480
+cell = 2.0
+chunk = 64
+horizon = 3000
+relief = 0.1
+swell = 0.0
+far_relief = 0.0
+water = false
+rocks = 0
+skirt_fine_cell = 6.0
+footstep = "gravel"
+grass = 120000
+grass_textures = ["moor_tufts_grass"]
+grass_height = [0.08, 0.2]
+grass_width = 1.1
+grass_tint = [0.62, 0.66, 0.42, 1.0]
+grass_fade = [16.0, 28.0]
+grass_thin = 0.6
+grass_margin = 0.6
+
+[[farland]]
+name = "Peaks"
+radius = 1300
+far_radius = 3300
+layers = 3
+height = [900, 1700]
+coverage = [0.85, 1]
+ridged = 0.5
+snow_line = 450
+color = [0.34, 0.35, 0.36]
+far_color = [0.5, 0.55, 0.62]
+rock_color = [0.4, 0.39, 0.38]
+
+[[prop]]
+name = "Glacier"
+scene = "res://assets/shared/prefabs/glacier/glacier_surface.tscn"
+pos = [0, 0, 0]
+
+[[river]]
+name = "meltwater"
+
+# scree and erratics: big blocks on the moraines and the outwash, scree under the steep walls
+[[scatter]]
+name = "Erratics"
+items = ["rock_boulder_medium", "rock_boulder_large", "rock_outcrop", "rock_outcrop_b"]
+count = 70
+extent = [330, 480]
+clumping = 0.5
+max_slope = 0.7
+seed = 6
+
+[[scatter]]
+name = "Scree"
+items = ["rock_boulder_small", "rock_boulder_small", "rock_boulder_medium"]
+count = 160
+extent = [400, 480]
+min_slope = 0.3
+max_slope = 1.0
+clumping = 0.8
+colliders = false
+seed = 31
+
+# the ice step: cliff, cave, the ship in the ice (pos printed by `wander landform`)
+[[prop]]
+name = "Cave"
+scene = "res://assets/shared/prefabs/glacier/glacier_cave.tscn"
+pos = [34.0, 41.54, -62.0]
+
+# the refuge hut on its shelf beside the path, where the path steps onto the ice; terrace to the ice
+[[prop]]
+name = "Hut"
+scene = "res://assets/shared/prefabs/glacier/lm_refuge_hut.tscn"
+at = [-45, -10]
+yaw = -90
+
+# sound: wind over the ice, no birds, stones now and then (the cave prefab brings its own tone and creaks)
+[[prop]]
+name = "Extras"
+scene = "./extras.tscn"
+pos = [0, 0, 0]

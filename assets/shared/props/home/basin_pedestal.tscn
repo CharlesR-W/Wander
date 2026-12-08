@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/home/mesh/basin_pedestal.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_ceramic.tres" id="ceramic"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/seam_dark.tres" id="dark"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/home_chrome.tres" id="chrome"]
+[ext_resource type="Material" path="res://assets/shared/materials/glass_clear.tres" id="glass"]
+
+[sub_resource type="BoxShape3D" id="shape_0p54_0p9_0p5"]
+size = Vector3(0.54, 0.9, 0.5)
+
+[node name="BasinPedestal" type="StaticBody3D"]
+metadata/summary = "Pedestal basin: lathe bowl with rolled rim, splashback, swan tap and cross-head handles, glass shelf (front -Z; origin at the floor under the bowl, wall at z +0.22). 0.52x0.45x1.00 m (w x d x h), gen_homefit.py, box collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("ceramic")
+surface_material_override/1 = ExtResource("dark")
+surface_material_override/2 = ExtResource("chrome")
+surface_material_override/3 = ExtResource("glass")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.45, 0.04)
+shape = SubResource("shape_0p54_0p9_0p5")

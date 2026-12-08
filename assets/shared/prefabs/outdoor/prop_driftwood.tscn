@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/dry_branches_medium_01/dry_branches_medium_01.gltf" id="m"]
+
+[node name="prop_driftwood" type="Node3D"]
+metadata/radius = 0.7
+metadata/scatter = true
+metadata/summary = "Bleached driftwood branch lying on the ground, 1.3 m long, 0.3 m high (Poly Haven dry_branches_medium_01 a); no collider, no shadow"
+metadata/tris = 5933
+
+[node name="Model" parent="." instance=ExtResource("m")]
+position = Vector3(0.400, -0.020, -0.270)
+
+[node name="dry_branches_medium_01_c" parent="Model"]
+visible = false
+
+[node name="dry_branches_medium_01_b" parent="Model"]
+visible = false
+
+[node name="dry_branches_medium_01_a" parent="Model"]
+cast_shadow = 0
+
+[editable path="Model"]

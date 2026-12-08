@@ -1,0 +1,153 @@
+{
+ "duration_api_ms": 164572,
+ "stop_reason": "end_turn",
+ "session_id": "f9da461c-9e24-42d6-9028-61046f9bd737",
+ "total_cost_usd": 0.7163539999999998,
+ "usage": {
+  "input_tokens": 66,
+  "cache_creation_input_tokens": 79774,
+  "cache_read_input_tokens": 2024039,
+  "output_tokens": 19456,
+  "output_tokens_details": {
+   "thinking_tokens": 7812
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 79774,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 899,
+    "cache_read_input_tokens": 97681,
+    "cache_creation_input_tokens": 792,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 792
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1521,
+   "outputTokens": 20,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001621,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 66,
+   "outputTokens": 19456,
+   "cacheReadInputTokens": 2024039,
+   "cacheCreationInputTokens": 79774,
+   "webSearchRequests": 0,
+   "costUSD": 0.7161918999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 7812,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 79774,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 36,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I made fixes 1\u20136 from the review, apart from a few parts noted below. The final `walk` is all ok and all six waypoints were reached. Perf is over the 40 ms target (55 ms at spawn, 48 ms in the hall).\n\n**Fixes made, in review order**\n1. **Hall coats:** the box coats, the tan block above them and the hall pendant are gone. A `coat_rail_a` prop now hangs on the east wall, with the boots and umbrella still underneath. The hall is a copy at `modules/hall_coats.tscn`.\n2. **Windows and sun:** the living room, kitchen and attic copies now use dusk exposure, a fainter pane veil and a stronger sun patch and shaft. The sun patch shows in the living room and the attic window shows sky and trees. The living-room window still shows the neighbouring house's siding rather than the garden.\n3. **Lighting:** the hall pendant and the stair dome are removed. Lower exposure plus the lamps that already switch off by day gives darker interiors, with the hall table lamp and attic bulb kept.\n4. **TV and shelves:** the CRT is replaced by the library `Television_01`, with a standing photo, moving boxes and an open box beside the shelf. The TV still reads as a dark box, and the book stacks on the shelves are sparse (one clips the shelf). The stair is a copy at `modules/stair_wood.tscn`.\n5. **Stair:** the treads are oak, the walls match the hall, and three framed pictures hang on the wall. The pictures were not visible in the frames I looked at, so I haven't confirmed them.\n6. **Garden:** the crates, drum and bin are replaced by moving boxes in a copy of the yard module. I added ten hedge shrubs and moved the gate shot's camera off the lamp post. The hedge does not show in any frame I checked.\n\nI also added a dust-sheeted table to the attic.\n\n**Skipped**\n- **Kitchen door slab:** the module's door leaf has no panelled or ajar option, and removing the leaf would open onto void.\n- **Attic dust motes:** not done.\n\n**Render runs: 5 of 10.** That was a full `shots`, a partial `shots` of three views, a second full `shots`, one `walk` and one `perf`.\n\nViews I checked against the quality bar:\n- **Passes:** the hall, attic, stair and walk sheet, which show a light source, dressing and no void. The yard and living views on the first sheet also looked fine.\n- **Fails:** perf, as above.\n- **Not confirmed:** the stair pictures and the hedge.\n\nI appended the missing parts and lost time to `GAPS.md` and added a polish section to `brief.md`.",
+ "ttft_ms": 2522,
+ "type": "result",
+ "duration_ms": 528152,
+ "uuid": "5b75cb2a-a440-42f9-b8cf-92f7ed55d714",
+ "ttft_stream_ms": 2235,
+ "time_to_request_ms": 314,
+ "first_content_frame_ms": 2236,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1521,
+   "outputTokens": 20,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001621,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 66,
+   "outputTokens": 19456,
+   "cacheReadInputTokens": 2024039,
+   "cacheCreationInputTokens": 79774,
+   "webSearchRequests": 0,
+   "costUSD": 0.7161918999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 7812,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 79774,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2026-12-22T01:53:32.688Z",
+ "written_at": "2026-12-07T21:49:07.584Z"
+}

@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_timber_tri.tres" id="tri"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_paint.tres" id="paint"]
+
+[node name="marker_pole" type="Node3D"]
+metadata/summary = "Route marker pole (CSG): a slender 2.1 m timber pole with a red painted top, the kind set every 50-100 m across moor, snow or scree so the next one is always in sight; cylinder collider"
+metadata/radius = 0.15
+metadata/scatter = false
+metadata/tris = 100
+
+[node name="Pole" type="CSGCylinder3D" parent="."]
+position = Vector3(0, 0.9, 0)
+radius = 0.045
+height = 2.4
+sides = 7
+material = ExtResource("tri")
+use_collision = true
+
+[node name="Top" type="CSGCylinder3D" parent="."]
+position = Vector3(0, 1.93, 0)
+radius = 0.048
+height = 0.34
+sides = 7
+material = ExtResource("paint")

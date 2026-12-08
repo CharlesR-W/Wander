@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_wood_panel.tres" id="panel"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_formica.tres" id="formica"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_wood_dark.tres" id="wooddark"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_chrome.tres" id="chrome"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_black.tres" id="black"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_plastic_orange.tres" id="orange"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/road_coin_glow.tres" id="coin"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/furniture/reception_counter_body.obj" id="counter_mesh"]
+
+[sub_resource type="BoxShape3D" id="colCounterBody"]
+size = Vector3(2.5, 0.9, 0.64)
+
+[sub_resource type="BoxShape3D" id="colCounterTop"]
+size = Vector3(2.6, 0.04, 0.72)
+
+[sub_resource type="StandardMaterial3D" id="m_paper"]
+albedo_color = Color(0.9, 0.88, 0.78, 1)
+roughness = 0.9
+
+[node name="ReceptionCounter" type="Node3D"]
+metadata/summary = "Motel reception counter with register, bell, ledger, 2.56x0.7x1.2 m, from road_office Counter, collider: CSG"
+
+[node name="Pivot" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Counter" type="Node3D" parent="Pivot"]
+position = Vector3(0, 0, 0)
+
+[node name="BodyMesh" type="MeshInstance3D" parent="Pivot/Counter"]
+mesh = ExtResource("counter_mesh")
+surface_material_override/0 = ExtResource("black")
+surface_material_override/1 = ExtResource("wooddark")
+surface_material_override/2 = ExtResource("panel")
+surface_material_override/3 = ExtResource("formica")
+surface_material_override/4 = ExtResource("chrome")
+
+[node name="Collision" type="StaticBody3D" parent="Pivot/Counter"]
+
+[node name="Carcass" type="CollisionShape3D" parent="Pivot/Counter/Collision"]
+position = Vector3(0, 0.45, 0.02)
+shape = SubResource("colCounterBody")
+
+[node name="TopShape" type="CollisionShape3D" parent="Pivot/Counter/Collision"]
+position = Vector3(0, 0.93, 0.04)
+shape = SubResource("colCounterTop")
+
+[node name="Bell" type="CSGCylinder3D" parent="Pivot/Counter"]
+position = Vector3(0.7, 0.96, 0.15)
+radius = 0.055
+height = 0.04
+sides = 14
+material = ExtResource("chrome")
+
+[node name="BellButton" type="CSGSphere3D" parent="Pivot/Counter"]
+position = Vector3(0.7, 0.99, 0.15)
+radius = 0.016
+radial_segments = 8
+rings = 4
+material = ExtResource("chrome")
+
+[node name="Register" type="CSGBox3D" parent="Pivot/Counter"]
+position = Vector3(0.1, 1.06, -0.05)
+size = Vector3(0.36, 0.2, 0.34)
+material = ExtResource("black")
+
+[node name="RegScreen" type="CSGBox3D" parent="Pivot/Counter"]
+position = Vector3(0.1, 1.14, 0.125)
+size = Vector3(0.2, 0.06, 0.012)
+material = ExtResource("coin")
+
+[node name="Ledger" type="CSGBox3D" parent="Pivot/Counter"]
+position = Vector3(-0.45, 0.955, 0.2)
+rotation_degrees = Vector3(0, 8, 0)
+size = Vector3(0.3, 0.02, 0.22)
+material = SubResource("m_paper")
+
+[node name="PenCup" type="CSGCylinder3D" parent="Pivot/Counter"]
+position = Vector3(-0.2, 0.99, 0.08)
+radius = 0.03
+height = 0.08
+sides = 10
+material = ExtResource("orange")
+
+[node name="Card" type="Label3D" parent="Pivot/Counter"]
+position = Vector3(0.3, 0.975, 0.28)
+rotation_degrees = Vector3(-55, 0, 0)
+text = "RING FOR SERVICE"
+pixel_size = 0.0014
+font_size = 60
+outline_size = 0
+modulate = Color(0.95, 0.9, 0.8, 1)

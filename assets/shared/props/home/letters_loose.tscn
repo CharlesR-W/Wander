@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/home/mesh/letters_loose.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/envelopes.tres" id="env"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/envelope_edge.tres" id="edge"]
+
+
+[node name="LettersLoose" type="Node3D"]
+metadata/summary = "Three envelopes fanned out on a table or doormat, 0.38 x 0.22 m (generated). No collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("env")
+surface_material_override/1 = ExtResource("edge")

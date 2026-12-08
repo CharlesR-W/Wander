@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/home/mesh/dust_sheet_armchair.obj" id="mesh"]
+[ext_resource type="Material" path="res://assets/shared/props/home/materials/dust_sheet.tres" id="sheet"]
+[ext_resource type="Material" path="res://assets/shared/materials/furniture_walnut.tres" id="walnut"]
+
+[sub_resource type="BoxShape3D" id="shape_0p92_1_0p9"]
+size = Vector3(0.92, 1, 0.9)
+
+[node name="DustSheetArmchair" type="StaticBody3D"]
+metadata/summary = "Wingback armchair under an off-white dust sheet (sim cloth), turned walnut feet; front -Z. 1.71x1.56x1.05 m, gen_cloth.py, box collider"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("sheet")
+surface_material_override/1 = ExtResource("walnut")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.5, 0.02)
+shape = SubResource("shape_0p92_1_0p9")

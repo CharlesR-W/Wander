@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/volcanic/geo_hot_spring.gd" id="s"]
+
+[node name="HotSpring" type="Node3D"]
+script = ExtResource("s")
+metadata/summary = "Hot spring: milky pale-turquoise pool (the water kit's water_pool, basin fill up to 20 m), low drifting steam, a boiling spot, white sinter / sulphur / orange rim decal, bubbling sound. Node over the hollow's middle, y = the water level. Works as a [[prop]] (pos = [x, level, z]). docs/recipes/volcanic.md"

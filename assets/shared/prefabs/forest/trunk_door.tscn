@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/shared/prefabs/forest/dwelling/trunk_door.gd" id="door"]
+
+[node name="TrunkDoor" type="Node3D"]
+script = ExtResource("door")
+metadata/summary = "Round-topped plank door in a thick log surround, iron strap hinges and ring pull, little round window, iron bracket lantern (emissive). Opens inward (open_amount 0..1, tweenable; hinge_side) onto a small dark inner room with a faint warm glow; the doorway stays blocked. Origin = threshold centre on the ground, faces +Z: rotate out of the trunk, push into the bark. docs/recipes/forest-dwelling.md"

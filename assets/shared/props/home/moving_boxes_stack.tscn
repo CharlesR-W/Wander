@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/cardboard_box_01/cardboard_box_01.gltf" id="cardboard_box_01"]
+
+[sub_resource type="BoxShape3D" id="col"]
+size = Vector3(1, 0.66, 0.6)
+
+[node name="MovingBoxesStack" type="Node3D"]
+metadata/summary = "Moving boxes: two taped cardboard boxes stacked plus a bigger one beside, 1.0 x 0.6 x 0.68 m (Poly Haven cardboard_box_01 x3); box collider"
+
+[node name="Box1" parent="." instance=ExtResource("cardboard_box_01")]
+position = Vector3(-0.2, 0, 0)
+rotation_degrees = Vector3(0, 4, 0)
+
+[node name="Box2" parent="." instance=ExtResource("cardboard_box_01")]
+position = Vector3(-0.17, 0.34, 0.02)
+rotation_degrees = Vector3(0, -9, 0)
+scale = Vector3(0.92, 0.92, 0.92)
+
+[node name="Box3" parent="." instance=ExtResource("cardboard_box_01")]
+position = Vector3(0.33, 0, 0.04)
+rotation_degrees = Vector3(0, 86, 0)
+scale = Vector3(1.15, 1.15, 1.15)
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0.05, 0.33, 0.02)
+shape = SubResource("col")

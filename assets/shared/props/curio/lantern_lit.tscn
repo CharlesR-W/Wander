@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/library/models/Lantern_01/Lantern_01.gltf" id="model"]
+[ext_resource type="Material" path="res://assets/shared/props/curio/materials/lantern_glass_lit.tres" id="glassmat"]
+[ext_resource type="ArrayMesh" path="res://assets/shared/props/curio/mesh/lantern_flame.obj" id="flame"]
+[ext_resource type="Material" path="res://assets/shared/props/curio/materials/curio_flame.tres" id="flamemat"]
+[ext_resource type="Material" path="res://assets/shared/props/curio/materials/lantern_halo.tres" id="halomat"]
+
+[sub_resource type="QuadMesh" id="halo_quad"]
+size = Vector2(0.22, 0.22)
+
+[node name="LanternLit" type="Node3D"]
+metadata/summary = "Poly Haven Lantern_01 (CC0), lit: warm flame + glow card, one dim unshadowed OmniLight3D (range 2.5, energy 0.5). 0.12 x 0.29 x 0.1 m, no collider"
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="Lantern_01_glass" parent="Model"]
+material_override = ExtResource("glassmat")
+
+[node name="Flame" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.075, 0)
+mesh = ExtResource("flame")
+surface_material_override/0 = ExtResource("flamemat")
+cast_shadow = 0
+
+[node name="Halo" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.09, 0)
+mesh = SubResource("halo_quad")
+material_override = ExtResource("halomat")
+cast_shadow = 0
+
+[node name="Glow" type="OmniLight3D" parent="."]
+position = Vector3(0, 0.1, 0)
+light_color = Color(1, 0.66, 0.32, 1)
+light_energy = 0.5
+omni_range = 2.5
+shadow_enabled = false
+
+[editable path="Model"]

@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ps1/kenney-retro-urban/models/truck-grey.glb" id="1_eeats"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_5bdue"]
+points = PackedVector3Array(1.4525, 0, 2.1497, -1.4525, 0, 2.1497, -1.4525, 0.2849, 2.1497, 1.4525, 0.2849, 2.1497, 1.4525, 0, -2.2078, -1.4525, 0, -2.2078, -1.4525, 0.2849, -2.2078, -1.4525, 3.5209997, -1.9932499, -1.4525, 3.5209997, -1.21275, -1.4525, 2.8952, -2.2974, -1.4525, 3.5209997, 2.8759499, -1.4525, 0.2849, 2.8759499, -1.4525, 2.8952, -2.42515, -1.4525, 2.72895, -2.6194, -1.4525, 0.2849, -2.8759499, -1.4525, 1.8718, -2.8759499, 1.4525, 0.2849, -2.2078, 1.4525, 2.8952, -2.42515, 1.4525, 2.8952, -2.2974, 1.4525, 0.2849, 2.8759499, 1.4525, 3.5209997, 2.8759499, 1.4525, 3.5209997, -1.21275, 1.4525, 3.5209997, -1.9932499, 1.4525, 2.72895, -2.6194, 1.4525, 0.2849, -2.8759499, 1.4525, 1.8718, -2.8759499)
+
+[node name="truck_grey" type="Node3D" unique_id=943297236]
+metadata/kind = "vehicle"
+metadata/size_m = Vector3(2.905, 3.52086, 5.7519)
+metadata/min_m = Vector3(-1.4525, 0, -2.87595)
+metadata/source = "res://assets/ps1/kenney-retro-urban/models/truck-grey.glb"
+metadata/scale = 3.5
+metadata/collision = "convex"
+
+[node name="Model" type="Node3D" parent="." unique_id=526568652 instance=ExtResource("1_eeats")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1462307423]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1667339739]
+shape = SubResource("ConvexPolygonShape3D_5bdue")

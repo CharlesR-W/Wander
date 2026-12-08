@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/traversal/actuator.gd" id="script"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_iron.tres" id="iron"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_rope.tres" id="rope"]
+[ext_resource type="Material" path="res://assets/shared/prefabs/traversal/materials/trail_timber.tres" id="timber"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/sfx/out_creak_a.ogg" id="creak_a"]
+
+[node name="lever_post" type="StaticBody3D"]
+script = ExtResource("script")
+kind = "lever"
+prompt = "Pull the lever"
+timber_material = ExtResource("timber")
+iron_material = ExtResource("iron")
+rope_material = ExtResource("rope")
+sound = ExtResource("creak_a")
+metadata/summary = "Iron lever on a timber post (Actuator kind lever): [E] throws it and calls `method` (default toggle) on `target`, or plays an AnimationPlayer; operate from +Z. Set `target` in the scene"
+metadata/radius = 0.3
+metadata/scatter = false

@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" load_steps=7 format=3]
+
+[ext_resource type="Shader" path="res://core/kit/orrery/brass.gdshader" id="sh"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Metal047B/Metal047B_2K-JPG_Color.jpg" id="ga"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Metal047B/Metal047B_2K-JPG_Roughness.jpg" id="gr"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Metal047B/Metal047B_2K-JPG_NormalGL.jpg" id="gn"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Metal058C/Metal058C_2K-JPG_Color.jpg" id="pa"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Metal058B/Metal058B_2K-JPG_Color.jpg" id="pm"]
+
+[resource]
+shader = ExtResource("sh")
+shader_parameter/grain_albedo = ExtResource("ga")
+shader_parameter/grain_rough = ExtResource("gr")
+shader_parameter/grain_normal = ExtResource("gn")
+shader_parameter/patina_albedo = ExtResource("pa")
+shader_parameter/patina_mask = ExtResource("pm")
+shader_parameter/tint = Color(0.72, 0.42, 0.26, 1)
+shader_parameter/patina_bias = 0.35

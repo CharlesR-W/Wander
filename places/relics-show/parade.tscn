@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/relics/rl_doorway.tscn" id="p0"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/relics/rl_doorway_broken.tscn" id="p1"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/relics/rl_ring.tscn" id="p2"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/relics/rl_ring_broken.tscn" id="p3"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/relics/rl_ring_inlaid.tscn" id="p4"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/relics/rl_stair_landing.tscn" id="p5"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/relics/rl_obelisk.tscn" id="p6"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/relics/rl_obelisk_stump.tscn" id="p7"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/relics/rl_obelisk_toppled.tscn" id="p8"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/relics/rl_monolith.tscn" id="p9"]
+[ext_resource type="PackedScene" path="res://assets/shared/prefabs/relics/rl_winch.tscn" id="p10"]
+
+[ext_resource type="Script" path="res://core/kit/relics/relic_obelisk.gd" id="ob"]
+
+[node name="Parade" type="Node3D"]
+metadata/summary = "every single-site relic prefab in a row at z 185 (south of the spawn), front -Z"
+
+[node name="rl_doorway" parent="." instance=ExtResource("p0")]
+position = Vector3(-165, 16.07, 185)
+
+[node name="rl_doorway_broken" parent="." instance=ExtResource("p1")]
+position = Vector3(-135, 16.08, 185)
+
+[node name="rl_ring" parent="." instance=ExtResource("p2")]
+position = Vector3(-105, 16.34, 185)
+
+[node name="rl_ring_broken" parent="." instance=ExtResource("p3")]
+position = Vector3(-75, 17.32, 185)
+
+[node name="rl_ring_inlaid" parent="." instance=ExtResource("p4")]
+position = Vector3(-45, 16.95, 185)
+
+[node name="rl_stair_landing" parent="." instance=ExtResource("p5")]
+position = Vector3(-15, 17.30, 185)
+
+[node name="rl_obelisk" parent="." instance=ExtResource("p6")]
+position = Vector3(15, 17.05, 185)
+
+[node name="rl_obelisk_stump" parent="." instance=ExtResource("p7")]
+position = Vector3(45, 17.70, 185)
+
+[node name="rl_obelisk_toppled" parent="." instance=ExtResource("p8")]
+position = Vector3(75, 17.82, 185)
+
+[node name="rl_monolith" parent="." instance=ExtResource("p9")]
+position = Vector3(105, 18.42, 185)
+
+[node name="rl_winch" parent="." instance=ExtResource("p10")]
+position = Vector3(135, 21.83, 185)
+
+[node name="WearKept" type="Node3D" parent="."]
+position = Vector3(-60, 16.9, 165)
+script = ExtResource("ob")
+height = 6.0
+age = 0
+cover = 0
+cover_amount = 0.8
+
+[node name="WearAbandonedSand" type="Node3D" parent="."]
+position = Vector3(-48, 16.9, 165)
+script = ExtResource("ob")
+height = 6.0
+age = 1
+cover = 2
+cover_amount = 0.8
+
+[node name="WearAncientSnow" type="Node3D" parent="."]
+position = Vector3(-36, 16.9, 165)
+script = ExtResource("ob")
+height = 6.0
+age = 2
+cover = 3
+cover_amount = 0.8
+
+[node name="WearAncientAsh" type="Node3D" parent="."]
+position = Vector3(-24, 16.9, 165)
+script = ExtResource("ob")
+height = 6.0
+age = 2
+cover = 4
+cover_amount = 0.8
+
+[node name="WearAncientMoss" type="Node3D" parent="."]
+position = Vector3(-12, 16.9, 165)
+script = ExtResource("ob")
+height = 6.0
+age = 2
+cover = 1
+cover_amount = 0.8

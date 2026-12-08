@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://core/look/foliage.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/shared/environments/art/grass_clump.png" id="tex"]
+
+[sub_resource type="ShaderMaterial" id="mat"]
+shader = ExtResource("shader")
+shader_parameter/tex = ExtResource("tex")
+shader_parameter/tint = Vector3(0.62, 0.74, 0.5)
+shader_parameter/sway = 0.04
+
+[sub_resource type="QuadMesh" id="card"]
+size = Vector2(0.6, 0.62)
+center_offset = Vector3(0, 0.31, 0)
+
+[sub_resource type="MultiMesh" id="mm"]
+transform_format = 1
+instance_count = 7
+mesh = SubResource("card")
+buffer = PackedFloat32Array(0.9270, -0.0158, -0.0661, 0.0044, 0.0000, 0.9040, -0.2161, -0.0300, 0.0680, 0.2155, 0.9016, -0.0598, 0.7308, 0.0932, 0.3668, -0.0276, 0.0000, 0.7976, -0.2027, -0.0300, -0.3784, 0.1800, 0.7083, -0.0533, 0.6447, 0.1733, 0.5898, -0.0414, 0.0000, 0.8546, -0.2511, -0.0300, -0.6147, 0.1817, 0.6185, -0.0434, 0.2838, 0.2842, 0.8770, -0.0573, 0.0000, 0.9176, -0.2974, -0.0300, -0.9219, 0.0875, 0.2699, -0.0177, -0.3204, 0.2148, 0.9482, -0.0570, 0.0000, 0.9984, -0.2262, -0.0300, -0.9722, -0.0708, -0.3125, 0.0188, -0.6009, 0.2295, 0.8971, -0.0503, 0.0000, 1.0694, -0.2735, -0.0300, -0.9259, -0.1489, -0.5821, 0.0327, -0.9354, 0.1177, 0.4271, -0.0257, 0.0000, 0.9978, -0.2751, -0.0300, -0.4430, -0.2486, -0.9017, 0.0542)
+
+[node name="veg_grass_tuft" type="Node3D"]
+metadata/radius = 0.35
+metadata/scatter = true
+metadata/summary = "Tall grass tuft: seven tilted alpha cards in a fan (the terrain grass texture and foliage shader), 0.7 m wide, 0.6 m tall, one draw; no collider, no shadow"
+metadata/tris = 14
+
+[node name="Cards" type="MultiMeshInstance3D" parent="."]
+cast_shadow = 0
+multimesh = SubResource("mm")
+material_override = SubResource("mat")
