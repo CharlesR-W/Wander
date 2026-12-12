@@ -92,6 +92,15 @@ func open_immediately() -> void:
 	set_physics_process(false)
 	_refresh_status()
 
+## A rail car moved to its other dock by a teleport (rail_car.gd) shuts the landing it left at once.
+func close_immediately() -> void:
+	_timer.stop()
+	_open = false
+	_amount = 0.0
+	_leaf.position = _closed_position
+	set_physics_process(false)
+	_refresh_status()
+
 func is_fully_open() -> bool:
 	return _amount == 1.0 and _open
 

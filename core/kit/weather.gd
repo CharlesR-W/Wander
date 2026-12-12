@@ -222,6 +222,8 @@ var _fixtures: Array[Node] = []
 var _fixtures_t := 0.0
 var _cull_t := 0.0
 var _cull_pos := Vector3(INF, INF, INF)
+var _cull_nodes: Array[Node3D] = []
+var _cull_xfs: Array[Transform3D] = []
 var _dn_t := 0.0
 var _in_node: Node = null   # the Indoors holding the camera (its look applies inside)
 var _concealed_applied := false
@@ -917,31 +919,45 @@ func _sync_lamp_ppm(ppm: ParticleProcessMaterial, lead: PrecipLayer) -> void:
 
 
 ## Flakes never draw inside the Indoors boxes near the camera (precip.gdshader `cull_boxes`).
+## The search for the nearest boxes runs every 0.25 s (or after 1 m of camera travel); the boxes
+## themselves are re-sent whenever one moves, so a moving Indoors (the rail car) stays snow-free.
 func _update_cull(pos: Vector3, delta: float) -> void:
 	_cull_t -= delta
-	if _cull_t > 0.0 and pos.distance_to(_cull_pos) < 1.0: return
-	_cull_t = 0.25
-	_cull_pos = pos
-	var near := []
-	for n in get_tree().get_nodes_in_group("weather_indoors"):
-		var sz: Vector3 = n.size
-		var l: Vector3 = n.global_transform.affine_inverse() * pos
-		var d := Vector3(maxf(absf(l.x) - sz.x * 0.5, 0.0), maxf(maxf(-l.y, l.y - sz.y), 0.0), maxf(absf(l.z) - sz.z * 0.5, 0.0)).length()
-		if d < maxf(box_size.x * 1.5, lamp_snow_range if lamp_snow_count > 0 else 0.0): near.append([d, n])
-	near.sort_custom(func(a, b): return a[0] < b[0])
+	if _cull_t <= 0.0 or pos.distance_to(_cull_pos) >= 1.0:
+		_cull_t = 0.25
+		_cull_pos = pos
+		var near := []
+		for n in get_tree().get_nodes_in_group("weather_indoors"):
+			var sz: Vector3 = n.size
+			var l: Vector3 = n.global_transform.affine_inverse() * pos
+			var d := Vector3(maxf(absf(l.x) - sz.x * 0.5, 0.0), maxf(maxf(-l.y, l.y - sz.y), 0.0), maxf(absf(l.z) - sz.z * 0.5, 0.0)).length()
+			if d < maxf(box_size.x * 1.5, lamp_snow_range if lamp_snow_count > 0 else 0.0): near.append([d, n])
+		near.sort_custom(func(a, b): return a[0] < b[0])
+		_cull_nodes.clear()
+		for e in near.slice(0, 8): _cull_nodes.append(e[1])
+		_cull_xfs.clear()
+	var moved := _cull_xfs.size() != _cull_nodes.size()
+	if not moved:
+		for i in _cull_nodes.size():
+			if not is_instance_valid(_cull_nodes[i]) or not _cull_nodes[i].global_transform.is_equal_approx(_cull_xfs[i]):
+				moved = true; break
+	if not moved: return
+	_cull_xfs.clear()
 	var boxes: Array[Projection] = []
-	for e in near.slice(0, 8):
-		var n: Node3D = e[1]
+	for n in _cull_nodes:
+		if not is_instance_valid(n): continue
 		var sz: Vector3 = n.size + Vector3(0.1, 1.0, 0.1)
 		var t := Transform3D(Basis.from_scale(Vector3(2.0 / sz.x, 2.0 / sz.y, 2.0 / sz.z)), Vector3.ZERO) \
 			* Transform3D(Basis(), Vector3(0, -n.size.y * 0.5, 0)) * n.global_transform.affine_inverse()
 		boxes.append(Projection(t))
+		_cull_xfs.append(n.global_transform)
+	var count := boxes.size()
 	while boxes.size() < 8: boxes.append(Projection.IDENTITY)
 	var all: Array[PrecipLayer] = _layers.duplicate()
 	if _drift: all.append(_drift)
 	for L in all:
 		L.mat.set_shader_parameter("cull_boxes", boxes)
-		L.mat.set_shader_parameter("cull_count", mini(near.size(), 8))
+		L.mat.set_shader_parameter("cull_count", count)
 
 
 func _place_precip(pos: Vector3, delta: float) -> void:

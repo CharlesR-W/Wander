@@ -3,6 +3,8 @@ extends Node
 ## Autoloaded as `Wander`.
 
 signal subtitle_shown(text: String)
+## Place.teleport moved the player (VoidReturn and rail_car reset what a jump skips).
+signal player_teleported(player: Node3D)
 
 var _ui: CanvasLayer
 var _subtitle: Label
@@ -27,6 +29,8 @@ func _ready() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load("user://settings.cfg") == OK:
 		quality = cfg.get_value("video", "quality", quality)
+		var mb := AudioServer.get_bus_index(&"Music")
+		if mb >= 0: AudioServer.set_bus_mute(mb, bool(cfg.get_value("audio", "music_muted", false)))
 	_setup_input()
 	_build_ui()
 
@@ -71,6 +75,7 @@ func _setup_input() -> void:
 		"sprint": [KEY_SHIFT], "crouch": [KEY_CTRL, KEY_C], "jump": [KEY_SPACE],
 		"interact": [KEY_E], "pause": [KEY_ESCAPE], "screenshot": [KEY_F12],
 		"toggle_fullscreen": [KEY_F11], "quality": [KEY_F2], "fps": [KEY_F3],
+		"mute_music": [KEY_M],
 	}
 	for action in keys:
 		if not InputMap.has_action(action):
@@ -176,8 +181,22 @@ func _unhandled_input(event: InputEvent) -> void:
 		cycle_quality()
 	elif event.is_action_pressed("fps"):
 		_fps.visible = not _fps.visible
+	elif event.is_action_pressed("mute_music"):
+		toggle_music()
 	elif event.is_action_pressed("screenshot"):
 		_user_screenshot()
+
+## M: mute/unmute the "Music" bus (for listening to an audiobook while walking). Saved to settings.cfg.
+func toggle_music() -> void:
+	var bus := AudioServer.get_bus_index(&"Music")
+	if bus < 0: return
+	var muted := not AudioServer.is_bus_mute(bus)
+	AudioServer.set_bus_mute(bus, muted)
+	var cfg := ConfigFile.new()
+	cfg.load("user://settings.cfg")
+	cfg.set_value("audio", "music_muted", muted)
+	cfg.save("user://settings.cfg")
+	show_subtitle("music off  [M]" if muted else "music on  [M]", 1.5)
 
 func _user_screenshot() -> void:
 	await RenderingServer.frame_post_draw

@@ -48,6 +48,13 @@ extends Node3D
 ## ReflectionProbe (rendered once at load) for glossy interiors and the ambient override.
 @export var reflections := true:
 	set(v): reflections = v; _queue()
+## How far the probe (reflections and the ambient override) fades out inside its box edge. Boxes padded
+## into the walls put that fade inside the wall's thickness, i.e. across door reveals; between rooms
+## of different ambient it then draws a soft, glassy vertical stripe down every reveal. ~0.02 keeps
+## both rooms' probes at full weight across the reveal (an even mix) and moves the edges to the floor
+## just past each casing.
+@export_range(0.0, 1.0) var probe_blend := 0.25:
+	set(v): probe_blend = v; _queue()
 
 var _probe: ReflectionProbe
 var _fog: FogVolume
@@ -79,7 +86,7 @@ func _rebuild() -> void:
 	_probe.origin_offset = Vector3(0, -size.y * 0.5 + 1.6, 0)
 	_probe.box_projection = true
 	_probe.interior = true
-	_probe.blend_distance = 0.25
+	_probe.blend_distance = probe_blend
 	# UPDATE_ONCE: captured once, over ~8 frames, when it first comes into view (one probe at a time;
 	# the ambient override is missing until then). Place starts the probes near Spawn in UPDATE_ALWAYS
 	# behind a short fade from black so the first rooms are right from the start (core/place.gd).

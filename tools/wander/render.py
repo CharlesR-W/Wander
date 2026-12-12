@@ -67,7 +67,9 @@ def _job(args, slug: str, tasks: list[str], out: Path, **extra) -> dict:
 def _execute(args, slug, tasks, label, link=True, **extra):
     probs = godot.import_assets()
     d = _run_dir(slug, label)
-    report, more = godot.run_job(_job(args, slug, tasks, d, **extra))
+    # A whole-station walk takes 8+ minutes alone and longer when other agents are rendering.
+    report, more = godot.run_job(_job(args, slug, tasks, d, **extra),
+                                 timeout=1800 if "walk" in tasks else 600)
     probs += [p for p in more if p not in probs]
     if link:
         _link(slug, label, d)
@@ -236,6 +238,24 @@ def cmd_walk(args):
     return 1 if bad or report.get("errors") else 0
 
 
+def cmd_teleports(args):
+    d, report, probs = _execute(args, args.slug, ["teleports"], "teleports")
+    tps = report.get("teleports", [])
+    print(f"GPU: {report.get('gpu')}  run: {d}")
+    for t in tps:
+        ev = "; ".join(t["events"])
+        print(f"  {'ok ' if t['ok'] else 'BAD'} {t['order']:>2} {t['label'] or t['name']:<22} floor={t['on_floor']!s:<5} "
+              f"across {t['across_m']:.2f} m  dy {t['dy_m']:+.2f} m  lowest {t['lowest_dy_m']:+.2f} m"
+              + (f"  overlaps {t['overlaps']}" if t["overlaps"] else "") + (f"  {ev}" if ev else ""))
+    shots = [(f"{t['order']} {t['label'] or t['name']}" + ("" if t["ok"] else "  BAD"), Path(t["path"])) for t in tps]
+    if report.get("pause_goto"):
+        shots.append(("pause menu: Go to", Path(report["pause_goto"])))
+    if shots:
+        print("sheet:", contact_sheet(shots, d / "sheet.png", cols=3, tile_w=560))
+    _print_problems(report, probs)
+    return 1 if any(not t["ok"] for t in tps) or report.get("errors") else 0
+
+
 # ------------------------------------------------------------------ perf / bake / check
 def _parse_views(args):
     views = []
@@ -364,6 +384,10 @@ def register(sub):
     common(p, "960x540")
     p.add_argument("--every", type=float, default=2.0, help="metres between walkthrough frames")
     p.set_defaults(func=cmd_walk)
+
+    p = sub.add_parser("teleports", help="jump the player to each teleport marker: landing check + view, and the Go to menu")
+    common(p, "960x540")
+    p.set_defaults(func=cmd_teleports)
 
     p = sub.add_parser("perf", help="frame time on the Intel GPU at each shot view (off-screen; takes every lane)")
     common(p, "1600x900")

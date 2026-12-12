@@ -7,6 +7,8 @@ extends Node
 ##   walk  — bake navmesh, drive the REAL player controller spawn -> each waypoint,
 ##           record route, stuck/fall events, and walkthrough frames
 ##   perf  — GPU frame time at each shot view
+##   teleports — jump the real player to each teleport marker (Place.teleport), check the landing,
+##           render the view; a rail car that moved to meet the player must leave with a rider
 ##   bake  — bake VoxelGI nodes and save their data
 
 var active := false
@@ -95,6 +97,7 @@ func _run() -> void:
 			"shots": await _task_shots()
 			"plan": await _task_plan()
 			"walk": await _task_walk()
+			"teleports": await _task_teleports()
 			"perf": await _task_perf()
 			"sweep": await _task_sweep()
 			"floor": await _task_floor()
@@ -380,8 +383,8 @@ func _bake_walk_region(region: NavigationRegion3D) -> void:
 const WALK_BAKE_MARGIN := 25.0
 const WALK_MAX_COLUMNS := 12000000.0
 
-# Returns the bake area as one AABB, or as z strips when it is past WALK_MAX_COLUMNS (arctic-station-v2:
-# 432 x 380 m = 16.4M columns baked without a crash but left the library and tower with no path).
+# Returns the bake area as one AABB, or as z strips when it is past WALK_MAX_COLUMNS (arctic-station with
+# the long rail line: 432 x 380 m = 16.4M columns baked without a crash but left the library and tower with no path).
 func _walk_bake_tiles(nm: NavigationMesh, src: NavigationMeshSourceGeometryData3D) -> Array[AABB]:
 	var pts: Array[Vector3] = []
 	var spawn := _scene.find_child("Spawn", true, false) as Node3D
@@ -672,6 +675,85 @@ func _task_walk() -> void:
 	report["walk"] = {"legs": legs, "route": route, "frames": frames}
 
 # ---------------------------------------------------------------- perf
+## Each destination: Place.teleport (the pause menu's own move), 1 s of physics, then the landing is
+## checked (on the floor, within 0.3 m of the marker across and 0.25 m in height, capsule clear of
+## geometry) and the player's view rendered after `settle_frames`. A rail car the jump moved to its other
+## dock (rail_car.gd) is boarded and sent off: it must depart within 6 s. Last, the pause menu's Go to page.
+func _task_teleports() -> void:
+	var dests: Array = _scene.destinations() if _scene.has_method("destinations") else []
+	if dests.is_empty():
+		report["errors"].append("teleports: no teleport markers (Marker3D kind=teleport)"); return
+	var player: CharacterBody3D = load("res://core/player/player.tscn").instantiate()
+	_scene.add_child(player)
+	var spawn := _scene.find_child("Spawn", true, false) as Node3D
+	if spawn: player.global_position = spawn.global_position
+	player.get_node("Head/Camera3D").current = true
+	await _frames(10)
+	var cars := _all(_scene).filter(func(n): return n.has_method("call_car") and n.has_method("start_crossing"))
+	var settle: int = job.get("settle_frames", 60)
+	var out := []
+	for k in dests.size():
+		var m: Node3D = dests[k]
+		var docks := cars.map(func(c): return c.dock_b)
+		await _scene.teleport(m)
+		var low := player.global_position.y
+		for f in 30:
+			await get_tree().physics_frame
+			low = minf(low, player.global_position.y)
+		var at := player.global_position
+		var d := at - m.global_position
+		var e := {"name": String(m.name), "label": str(m.get("label")), "order": m.get("order"),
+			"marker": _v3(m.global_position), "landed": _v3(at), "on_floor": player.is_on_floor(),
+			"across_m": snappedf(Vector2(d.x, d.z).length(), 0.01), "dy_m": snappedf(d.y, 0.01),
+			"lowest_dy_m": snappedf(low - m.global_position.y, 0.01), "overlaps": _player_overlaps(player), "events": []}
+		e["ok"] = e["on_floor"] and e["across_m"] <= 0.3 and absf(e["dy_m"]) <= 0.25 and e["lowest_dy_m"] > -0.5 and e["overlaps"].is_empty()
+		for ci in cars.size():
+			var car: Node3D = cars[ci]
+			if car.dock_b != docks[ci]:
+				e["events"].append("%s moved to dock %s" % [car.name, "B" if car.dock_b else "A"])
+				e["ok"] = e["ok"] and await _car_departs(car, player, e)
+				await _scene.teleport(m)
+				for f in 10: await get_tree().physics_frame
+		await _frames(settle)
+		e["path"] = await _save("tp_%02d_%s" % [k, String(m.name)])
+		out.append(e)
+	report["teleports"] = out
+	Pause.open()
+	Pause.show_goto()
+	await _frames(6)
+	report["pause_goto"] = await _save("pause_goto")
+	Pause.resume()
+
+## Shapes the player's capsule (raised 5 cm off the floor) overlaps: walls, props, railings.
+func _player_overlaps(player: CharacterBody3D) -> Array:
+	var cs := player.get_node("Collision") as CollisionShape3D
+	var q := PhysicsShapeQueryParameters3D.new()
+	q.shape = cs.shape
+	q.transform = cs.global_transform.translated(Vector3.UP * 0.05)
+	q.exclude = [player.get_rid()]
+	q.collision_mask = player.collision_mask
+	var names := []
+	for hit in player.get_world_3d().direct_space_state.intersect_shape(q, 8):
+		var c: Node = hit["collider"]
+		names.append(String(_scene.get_path_to(c)) if c else "?")
+	return names
+
+## Put the player in the car's cabin and press its button: true if it departs within 6 s.
+func _car_departs(car: Node3D, player: CharacterBody3D, e: Dictionary) -> bool:
+	player.velocity = Vector3.ZERO
+	player.global_position = car.global_position + Vector3.UP * 0.05
+	for f in 10: await get_tree().physics_frame
+	var left := [false]
+	var mark := func(): left[0] = true
+	car.departed.connect(mark, CONNECT_ONE_SHOT)
+	car.start_crossing(player)
+	for f in 180:
+		if left[0]: break
+		await get_tree().physics_frame
+	if car.departed.is_connected(mark): car.departed.disconnect(mark)
+	e["events"].append("%s %s with a rider" % [car.name, "departed" if left[0] else "did NOT depart"])
+	return left[0]
+
 func _task_perf() -> void:
 	## Renders each view into a SubViewport (no presentation/compositor cost) at the job
 	## resolution while the window itself is shrunk, and times frames with vsync off.

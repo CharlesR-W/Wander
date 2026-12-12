@@ -120,6 +120,9 @@ def closure(roots: list[str]) -> tuple[list[str], list[str], list[str]]:
                 missing.append(r)
             continue
         out.add(r)
+        if p.suffix == ".r16":  # Terrain reads the .json sidecar and paint map beside it by name
+            stack.extend("res://" + str(f.relative_to(ROOT)) for f in p.parent.iterdir()
+                         if f.is_file() and f.name.endswith(DATA))
         if p.suffix in TEXT:
             text = p.read_text(errors="replace")
             if class_rx and p.suffix in (".gd", ".tscn", ".tres"):
@@ -145,7 +148,7 @@ def autoload_roots() -> list[str]:
 
 
 # ---------------------------------------------------------------- preset + project.godot
-EXCLUDE = "*/_shots/*, */concept/*, tools/*, build/*, docs/*, */audio/music/*, *.md, *.html, *.py"
+EXCLUDE = "*/_shots/*, */concept/*, tools/*, build/*, docs/*, *.md, *.html, *.py"
 
 
 def write_preset(tag: str, name: str, files: list[str], data: list[str], out_bin: Path, drop: tuple = ()) -> None:
@@ -269,10 +272,10 @@ FATAL = re.compile(r"Cannot open file|Failed loading resource|Failed to load (sc
                    r"SCRIPT ERROR|No loader found|Resource file not found|Failed to instantiate|"
                    r"Can't load|Cannot load|Missing dependenc|Could not find (type|class)|"
                    r"Nonexistent function|Invalid call|Attempt to call|Unable to load|ERROR: Resource|"
-                   r"SHADER ERROR|Shader compilation failed")
+                   r"SHADER ERROR|Shader compilation failed|cannot read height map")
 
 
-def smoke_test(binary: Path, user_dir: str, frames: int, logdir: Path, render: bool) -> dict:
+def smoke_test(binary: Path, user_dir: str, frames: int, logdir: Path, render: bool, user_args: tuple = ()) -> dict:
     """Run the exported binary with a fresh user:// (a first launch) and read its log.
     render=False: --headless (no GPU, no lane; every resource and script still loads).
     render=True: presenting like a real desktop inside headless cage on the Intel GPU (waits for a
@@ -296,6 +299,8 @@ def smoke_test(binary: Path, user_dir: str, frames: int, logdir: Path, render: b
     else:
         cmd = [*game, "--headless"]
         timeout = 180
+    if user_args:
+        cmd += ["--", *user_args]
     log = logdir / "godot.log"
     lane = godot.render_lane(False, False) if render else contextlib.nullcontext()
     with lane, open(log, "w") as f:
@@ -639,6 +644,98 @@ def _release_locked(args, slug, cfg, version, tag, user_dir, lap, times, t0):
           + ", ".join(f"{n} {s:.0f} s" for n, s in times) + ")")
 
 
+# ---------------------------------------------------------------- all levels in one build
+ALL_TAG = "wander_all"          # not wander_place_*, so it can't collide with a place's tag
+ALL_DIR = ROOT / "build" / "wander"
+LEVELS_JSON = "res://core/hub/levels.json"
+
+
+def cmd_release_all(args):
+    """One executable with every level in core/hub/levels.json behind the hub menu. Local use only:
+    no zip, itch or GitHub. Smoke-tests the menu, then each level with `-- --place=<slug>`."""
+    t0 = time.monotonic()
+    levels = json.loads((ROOT / LEVELS_JSON[len("res://"):]).read_text())
+    slugs = [lv["slug"] for g in levels["groups"] for lv in g["levels"]]
+    present = [s for s in slugs if (place_dir(s) / "place.tscn").exists()]
+    absent = [s for s in slugs if s not in present]
+    with open(ROOT / ".godot-release.lock", "a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print("waiting for another `wander release` to finish ...", flush=True)
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        out_bin = ALL_DIR / "out" / "Wander.x86_64"
+        logs = ALL_DIR / "logs"
+        logs.mkdir(parents=True, exist_ok=True)
+        print(f"== closure ({len(present)} levels)", flush=True)
+        roots = ["res://core/hub/hub.tscn", LEVELS_JSON, "res://core/place.gd", "res://core/player/", *autoload_roots()]
+        for s in present:
+            roots.append(f"res://places/{s}/place.tscn")
+            rj = place_dir(s) / "release.json"
+            if rj.exists():
+                roots += [r if r.startswith("res://") else "res://" + r
+                          for r in json.loads(rj.read_text()).get("extra_roots", [])]
+        files, data, _missing = closure(roots)
+        print(f"  {len(files)} resources, {len(data)} data files")
+        (logs / "closure.txt").write_text("\n".join(files + data) + "\n")
+        preset = "Wander, all levels (Linux)"
+        write_preset(ALL_TAG, preset, files, data, out_bin)
+        ensure_overrides(ALL_TAG, {
+            "run/main_scene": '"res://core/hub/hub.tscn"',
+            "config/name": '"Wander"',
+            "config/use_custom_user_dir": "true",
+            "config/custom_user_dir_name": '"wander"',
+        })
+        new_bin = ALL_DIR / f".run-{os.getpid()}" / out_bin.name
+        new_bin.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            if not args.skip_export:
+                print(f"== export (waits for the import lock)", flush=True)
+                with godot._flock(".godot-import.lock"), open(logs / "export.log", "w") as f:
+                    r = subprocess.run([str(GODOT), "--headless", "--path", str(ROOT), "--export-release", preset,
+                                        str(new_bin)], stdout=f, stderr=subprocess.STDOUT, timeout=1500)
+                if r.returncode != 0 or not new_bin.exists():
+                    raise Fail("export", f"Godot exited {r.returncode}; log {logs / 'export.log'}")
+                print(f"  {new_bin.stat().st_size / 1e6:.0f} MB  [{time.monotonic() - t0:.0f} s]", flush=True)
+            elif out_bin.exists():
+                shutil.copy2(out_bin, new_bin)
+            else:
+                raise Fail("export", f"--skip-export but {out_bin} does not exist")
+            gone = missing_from_pack(new_bin, files + data)
+            if gone:
+                raise Fail("pack check", f"{len(gone)} files missing from the pack:\n    " + "\n    ".join(gone[:20]))
+            print(f"== pack check: all {len(files) + len(data)} files present", flush=True)
+
+            # Smoke: the menu (fatal), then every level headless, a few at a time (reported, not fatal).
+            from concurrent.futures import ThreadPoolExecutor
+            runs = [("menu", ())] + ([] if args.skip_levels else [(s, (f"--place={s}",)) for s in present])
+            print(f"== smoke tests, headless: menu + {len(runs) - 1} levels, {args.jobs} at a time", flush=True)
+            with ThreadPoolExecutor(args.jobs) as ex:
+                res = dict(zip([n for n, _ in runs], ex.map(
+                    lambda r: smoke_test(new_bin, "wander", args.smoke_frames, logs / f"smoke-{r[0]}", False, r[1]), runs)))
+            bad = {}
+            for name, s in res.items():
+                why = s["fatal"][:8] + ([f"exit {s['exit']}"] if s["exit"] != 0 else []) + \
+                      ([] if s["own_user_dir"] else ["user data not in ~/.local/share/wander"])
+                print(f"  {name}: " + ("ok" if not why else "FAILED"), flush=True)
+                if why:
+                    bad[name] = why
+                    for w in why:
+                        print(f"      {w}")
+                    print(f"      log: {s['log']}")
+            if "menu" in bad:
+                raise Fail("smoke test (menu)", "the menu itself failed; previous build kept")
+            out_bin.parent.mkdir(parents=True, exist_ok=True)
+            os.replace(new_bin, out_bin)
+        finally:
+            shutil.rmtree(new_bin.parent, ignore_errors=True)
+    print(f"release-all OK in {time.monotonic() - t0:.0f} s: {out_bin}  ({out_bin.stat().st_size / 1e6:.0f} MB)")
+    if absent:
+        print(f"  not in the build (no place.tscn): {', '.join(absent)}")
+    if bad:
+        print(f"  levels that FAILED their smoke test (still listed in the menu): {', '.join(bad)}")
+
+
 def register(sub):
     p = sub.add_parser("release", help="export a place as a standalone Linux game, smoke-test, zip; "
                        "optionally push to itch.io / GitHub (docs/RELEASING.md)")
@@ -652,3 +749,10 @@ def register(sub):
     p.add_argument("--skip-export", action="store_true", help="reuse the last exported binary")
     p.add_argument("--skip-smoke", action="store_true", help="skip the smoke test (not for real releases)")
     p.set_defaults(func=cmd_release)
+    q = sub.add_parser("release-all", help="one local Linux executable with every level behind the hub menu "
+                       "(build/wander/out/Wander.x86_64; docs/RELEASING.md)")
+    q.add_argument("--skip-export", action="store_true", help="re-test the last build")
+    q.add_argument("--skip-levels", action="store_true", help="smoke-test only the menu")
+    q.add_argument("--jobs", type=int, default=4, help="level smoke tests run at once (default 4)")
+    q.add_argument("--smoke-frames", type=int, default=300, help="frames per smoke test (default 300)")
+    q.set_defaults(func=cmd_release_all)

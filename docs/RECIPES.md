@@ -10,7 +10,7 @@ Paths in code spans retain their original repository-root or scene-local meaning
 - [assets-and-examples.md](recipes/assets-and-examples.md): Stock assets, the night-office worked example, and other legal sources. Read before making or downloading assets.
 - [materials.md](recipes/materials.md): Wall grime, screen emission and moving textures. Read when setting up materials.
 - [lighting-and-frame-time.md](recipes/lighting-and-frame-time.md): Light composition, profiling commands and measured GPU costs. Read when lighting or reducing frame time.
-- [sound.md](recipes/sound.md): Loops, levels, Arctic ambience and footsteps. Read when adding sound.
+- [sound.md](recipes/sound.md): Loops, levels, Arctic ambience, footsteps, and per-place music (`Place.music`, Music bus, M mutes; shared CC BY tracks). Read when adding sound or music.
 - [interaction.md](recipes/interaction.md): Switches, airlock doors, rail cars and call boxes, with scene snippets. Read when wiring interactions or boarding waypoints.
 - [structural-steel.md](recipes/structural-steel.md): Walkways, stairs, rails and ladders. Read when building steel circulation routes.
 - [fast-levels/OUTDOORS.md](fast-levels/OUTDOORS.md): Environment presets, Terrain (island/field, water, grass, rocks), Treeline, Facade, outdoor modules. Read when building any outdoor place.
@@ -30,6 +30,7 @@ Paths in code spans retain their original repository-root or scene-local meaning
 - [floating-isles.md](recipes/floating-isles.md): Floating islands of turf and rock (FloatingIsland: lobed top with paths and pads, stratified cliff, ragged underside, roots, stalactites; a rock spire; cheap decor isles), the IsleSet ground that bridges, relics and scatter use, VoidReturn for falls, and the CloudSea deck below. Read when a place floats in the sky.
 - [orrery.md](recipes/orrery.md): The enormous walkable brass orrery prefab (one `[[prop]]` line): exports, route, the lever event, and why spiral stairs need slope < 0.5 and layered nav regions under `walk`. Read when placing it or building big walkable machines.
 - [props-and-furniture.md](recipes/props-and-furniture.md): ShelfRun, books and the shared reading furniture. Read when furnishing rooms or libraries.
+- [readables.md](recipes/readables.md): Quote cards (verified Latin/Greek), handwritten notes and log sheets, station labels, all set in real fonts; legibility sizes; quotes are rare and the resident's notes carry the load. Read before putting any text in a place.
 - [ice.md](recipes/ice.md): Ice materials, caves, caverns, formations, crevasses, floods and environment zones. Read when building with the ice kit.
 - [glacier.md](recipes/glacier.md): Glacier kit: crevassed glacier tongue over a map Terrain, an ice step with a cave, see-through ice with a ship frozen in it, refuge hut, the glacier valley landform, sound. Read when a landscape needs a glacier or something seen inside ice.
 - [deep-forest.md](recipes/deep-forest.md): Deep ancient broadleaf forest: giant trees (buttresses, moss, collision), a leaf-sheet canopy with clearings, far trunks, dappled sun and god rays (SunPatch), a walkable fallen-trunk bridge, understory logs/stumps/ferns/fungi/hanging moss, the misty forest look; a clearing recipe and measured cost. Read when a place is in a wood.
@@ -43,8 +44,8 @@ Paths in code spans retain their original repository-root or scene-local meaning
 - [arctic-tower.md](recipes/arctic-tower.md): Shaft stairs, lookout, beacons, lighting and drifts. Read when changing the tower.
 - [arctic-far-room.md](recipes/arctic-far-room.md): Far-room interface and revisions, panels, storm glass, window light and open-snow placement. Read when changing the far room.
 - [arctic-cavern.md](recipes/arctic-cavern.md): Cavern wing revisions, airlocks, lighting, reverb, passages and elevated rooms. Read when changing the cavern wing.
-- [arctic-crossing.md](recipes/arctic-crossing.md): Crossing and rail-v2 construction, moving-car views, navigation rebakes, crevasses and beacons. Read when changing the rail route.
-- [arctic-assembly.md](recipes/arctic-assembly.md): Station-v2 master generation and large-route navmesh tiling. Read when assembling v2 or diagnosing large walk bakes.
+- [arctic-crossing.md](recipes/arctic-crossing.md): The rail line along the crevasse (and the retired short crossing), moving-car views, navigation rebakes, crevasses and beacons. Read when changing the rail route.
+- [arctic-assembly.md](recipes/arctic-assembly.md): The station's master place (long rail line) and large-route navmesh tiling. Read when editing the master place or diagnosing large walk bakes.
 
 - Don't rip assets from commercial games (Source/HL2 etc.): their licences don't allow it.
 Record every non-CC0 asset's licence and author in `assets/LICENSES.csv`.
@@ -54,3 +55,11 @@ Record every non-CC0 asset's licence and author in `assets/LICENSES.csv`.
   (the player's GPU) that TAA history and glow spread into a white/magenta blob; NVIDIA renders are
   clean, so pin `WANDER_GPU=intel` when checking. It is off in `furniture_oak`, `furniture_walnut` and
   `l1_oak_furn`. Don't enable clearcoat in any material; lower roughness instead.
+- **Pause-menu teleports (2026-12-10).** A marker with `kind = "teleport"`, `label = "Library"`, `order = 5`,
+  `aim = true`, `aim_at` = where to face, placed at floor level, clear of door swings and props. The pause
+  menu shows "Go to…" only when the place has any (in any instanced wing). `Place.teleport()` emits
+  `Wander.player_teleported`: RailCar (idle) snaps to the dock nearest the landing, VoidReturn/FallReturn
+  take the landing as their safe spot; Area3D zones, music polling and Weather need nothing. Verify with
+  `wander teleports <slug>` (all `ok`, then look at `sheet.png`).
+- `assets/shared/props/ice/icicle_fringe.gd` + `materials/icicle.tres`: icicle curtains or spikes along a polyline (one MultiMesh, faintly glowing); see recipes/arctic-cavern.md "cavern v3".
+- `assets/shared/audio/ambience/ride_*_loop.ogg` + `sfx/ride_*`: weight layers for a slow heavy car (RailCar `Rumble`/`Strain`/`Joint`/`Creak`/`Jolt`/`Settle`, `exact_ride_levels`); see recipes/sound.md "A heavy car".

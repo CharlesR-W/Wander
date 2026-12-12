@@ -28,6 +28,7 @@ target_position = Vector3(0, 0, -2.2)
 collide_with_areas = true
 
 [node name="Footsteps" type="AudioStreamPlayer3D" parent="."]
-volume_db = -8.0
+volume_db = -17.0
+panning_strength = 0.0
 max_polyphony = 2
 area_mask = 524289

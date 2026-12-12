@@ -35,6 +35,11 @@ extends Node3D
 	set(v): baseboard_height = v; _queue()
 @export var frame_width := 0.07:
 	set(v): frame_width = v; _queue()
+## Bevel the baseboards' top edge at 45°. The flat 18 mm top is lit by ceiling lights and renders
+## thinner than a pixel at render scale 0.6, so it shows as a dashed white line; a bevel is several
+## pixels tall from eye height and reads as a solid edge.
+@export var baseboard_bevel := false:
+	set(v): baseboard_bevel = v; _queue()
 ## Footstep surface for this room's floor: concrete, wood, carpet, tile, metal, gravel, grass.
 @export var footstep := "concrete":
 	set(v): footstep = v; set_meta("footstep", v)
@@ -119,6 +124,7 @@ func _rebuild() -> void:
 
 func _build_trim(walls: Dictionary) -> void:
 	var bt := 0.018  # baseboard depth
+	var bevels: Array = []   # cut after every baseboard exists, so corners get both cuts (a mitre)
 	for k in walls:
 		if skip_walls.contains(k): continue
 		var wd: Dictionary = walls[k]
@@ -145,6 +151,17 @@ func _build_trim(walls: Dictionary) -> void:
 			pos.y = baseboard_height / 2.0
 			var sz: Vector3 = along.abs() * (s.y - s.x) + Vector3(0, baseboard_height, 0) + (Vector3.ONE - along.abs() - Vector3.UP) * bt
 			_box(_csg, "Baseboard_" + k, pos, sz, trim_material)
+			if baseboard_bevel:
+				# a square bar turned 45° about the wall axis, centred on the top front edge;
+				# legs stop 2 mm short of the wall so the wall face is never cut
+				var leg := bt - 0.002
+				var sq := leg * sqrt(2.0)
+				var cp: Vector3 = face + inward * bt + along * mid
+				cp.y = baseboard_height
+				bevels.append([cp, along.abs() * (s.y - s.x) + (Vector3.ONE - along.abs()) * sq, along.abs() * (PI / 4.0)])
+	for b in bevels:
+		var cut := _box(_csg, "BaseboardBevel", b[0], b[1], trim_material, CSGShape3D.OPERATION_SUBTRACTION)
+		cut.rotation = b[2]
 	# frames
 	for o in openings:
 		if not o.get("frame", true): continue

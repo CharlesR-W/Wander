@@ -10,10 +10,15 @@ run/main_scene.wander_place_arctic_station="res://places/arctic-station/place.ts
 config/name.wander_place_arctic_station="Arctic Station"
 config/use_custom_user_dir.wander_place_arctic_station=true
 config/custom_user_dir_name.wander_place_arctic_station="wander-arctic-station"
+run/main_scene.wander_all="res://core/hub/hub.tscn"
+config/name.wander_all="Wander"
+config/use_custom_user_dir.wander_all=true
+config/custom_user_dir_name.wander_all="wander"
 
 [autoload]
 Wander="*res://core/wander.gd"
 Harness="*res://core/harness/harness.gd"
+Pause="*res://core/hub/pause.gd"
 
 [display]
 window/size/viewport_width=1600
@@ -46,3 +51,7 @@ texture={
 "mipmaps/generate": true,
 "detect_3d/compress_to": 0
 }
+
+[editor]
+
+export/convert_text_resources_to_binary=false

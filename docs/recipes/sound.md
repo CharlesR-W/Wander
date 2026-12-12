@@ -74,3 +74,42 @@ script = ExtResource("soundscape")
   (no render lane; `=night`/`=dawn`/`=dusk` force the time of day). It prints the cues and each
   playing layer's volume_db at every marker. `debug = true` prints the same every second in play.
   Test bed: `places/soundscape-test` (ridge, hollow with a spring, wood, beach, clifftop).
+
+## A heavy car: weight layers and wind heard through the shell (2026-12-10)
+Arctic-station crossing (`core/kit/rail_car.gd`, `places/arctic-station/wings/crossing_ride.gd`). The aim is
+"more massive, not louder": more layers, each one quiet, with the top end taken out.
+- **Gotcha: `AudioStreamPlayer3D` clamps at `max_db` (default +3).** With a large `unit_size` (the car's
+  `_ride_mix` sets 40 aboard) every source reaches the ceiling, so `volume_db` and any modulation of it do
+  nothing. Set RailCar `exact_ride_levels = true` (attenuation off while aboard, restored on leaving) so
+  `volume_db` is the level heard. It is off by default, which leaves old scenes sounding as before.
+- Optional RailCar children, all driven from the ride's sine speed profile: `Rumble` (loop, level and
+  pitch follow speed), `Strain` (motor loop, loudest while pulling away and braking, pitch sags under
+  load), `Joint` (one hit per rail joint, front and rear axle `axle_spacing` apart, so cadence follows
+  speed; set `joint_spacing`), `Creak` (random every `creak_interval` s; `creak(strength)` from script),
+  `Jolt` (departure) and `Settle` (arrival). Give `Joint` and `Creak` an `AudioStreamRandomizer`.
+- Files: `ambience/ride_rumble_loop.ogg`, `ride_strain_loop.ogg`, `sfx/ride_joint_{a,b,c}`, `ride_creak_1..6`,
+  `ride_jolt`, `ride_settle` (Freesound 726352, 742725, 794554, 500008, CC0), built by
+  `assets/shared/audio/make_ride_sound.py` from the cache.
+- Outside the shell: wind goes to a runtime bus with low-pass filters at 750 Hz (24 dB/oct) and 1200 Hz, played from two
+  sources on either side of the car (meta `ride_pan` 0.45 keeps some panning aboard). A centre copy on a
+  150 Hz bus gives pressure buffeting on gusts; hail goes through 4.5 kHz so it reads as taps on the
+  panels. A strong gust calls `car.creak()`.
+- Listening without ears: `core/harness/ride_listen.tscn` (headless, dummy audio) records a whole ride to
+  WAV, logs joint/creak/jolt events, and `--mute=Rumble,Hum` routes named car sources to a muted bus.
+
+## Music (2026-12-08)
+- `Place.music` (+ `music_volume_db`, default -18; `music_fade_in`, 6 s): one looped track for the whole
+  place on the **Music** bus (`default_bus_layout.tres`), fading in from silence after load. Not played
+  under the harness. **M** mutes/unmutes the Music bus in game (saved in `user://settings.cfg`), for
+  players listening to an audiobook. Anything else that is music should also use `bus = &"Music"`.
+- `assets/shared/audio/music/*.ogg`: 12 Kevin MacLeod tracks (incompetech.com, CC BY 4.0; rows in
+  `assets/LICENSES.csv`, then `python3 tools/credits.py`). Each is the original's first ≤ 300 s, 2 s fade
+  in, 3–6 s fade out, -23 LUFS integrated (two-pass `loudnorm`, linear), Vorbis q3 (~70–110 kbps). Set
+  under ambience at -18 to -22 dB. One per place so far: tide_orrery (adv-stacks), ship_in_the_ice
+  (adv-glacier), canyon_of_bells (adv-canyon), caldera, line_to_the_door (adv-railway), lantern_wood
+  (adv-forest), mill_in_the_air (adv-isles), night_office, headland (vista-pilot), steppe_night,
+  alpine_valley, gorge_moor (land-*). Picked by title/genre, not by ear: swap freely.
+- Kevin MacLeod mp3s: `https://incompetech.com/music/royalty-free/mp3-royaltyfree/<Title>.mp3`
+  (URL-encoded title; a 404 means the title is spelt differently on the site).
+
+- **Sound inside a vehicle (2026-12-08).** Near-field emitters in a small cabin pan ear to ear as the rider walks or turns. `core/kit/rail_car.gd` sets every AudioStreamPlayer3D under the car to `panning_strength = 0` and `unit_size = 40` (gain pinned at `max_db`) while a rider is aboard, and restores them on arrival. Do the same for any ride.

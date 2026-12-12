@@ -11,7 +11,9 @@ extends CharacterBody3D
 @export var eye_height := 1.62
 @export var crouch_eye_height := 0.95
 @export var bob_amount := 0.025
-@export var bob_frequency := 1.9
+## Bob cycles per second at walk speed. Each cycle is two footsteps, so 1.15 gives 2.3 steps/s
+## (a 1.04 m stride at 2.4 m/s). It was 1.9 (3.8 steps/s), which sounded like a patter.
+@export var bob_frequency := 1.15
 @export var accel := 9.0
 @export var interact_distance := 2.2
 @export var allow_jump := false
@@ -31,6 +33,7 @@ var _stepping_onto_deck := false
 var _pitch := 0.0
 var _bob_t := 0.0
 var _step_phase := 0.0
+var _step_kind := "default"
 var _crouching := false
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _focus: Node = null
@@ -170,7 +173,8 @@ func _update_head(delta: float, hspeed: float) -> void:
 	var target_eye := crouch_eye_height if _crouching else eye_height
 	var moving := hspeed > 0.3 and is_on_floor()
 	if moving:
-		_bob_t += delta * bob_frequency * (hspeed / walk_speed) * TAU
+		# Cadence rises with the square root of speed: sprinting lengthens the stride too.
+		_bob_t += delta * bob_frequency * sqrt(hspeed / walk_speed) * TAU
 		var prev := _step_phase
 		_step_phase = fmod(_bob_t / PI, 1.0)
 		if _step_phase < prev:
@@ -182,21 +186,20 @@ func _update_head(delta: float, hspeed: float) -> void:
 	head.position.x = sin(_bob_t * 0.5) * bob_amount * 0.4 if moving else lerpf(head.position.x, 0.0, delta * 6.0)
 
 func _play_step() -> void:
-	var col := get_last_slide_collision()
-	var kind := "default"
-	for i in get_slide_collision_count():
-		var c := get_slide_collision(i)
-		if c.get_normal().y > 0.7:
-			var n := c.get_collider() as Node
-			while n and not n.has_meta("footstep"):
-				n = n.get_parent()
-			if n:
-				kind = str(n.get_meta("footstep"))
-			break
-	var stream := FootstepLibrary.get_stream(kind)
+	# The floor kind comes from a ray straight down: slide collisions are missing on some frames,
+	# which made steps flip to "default" at random. With no hit, keep the last kind.
+	var from := global_position + Vector3.UP * 0.3
+	var q := PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * 0.9, collision_mask, [get_rid()])
+	var hit := get_world_3d().direct_space_state.intersect_ray(q)
+	if hit:
+		var n := hit["collider"] as Node
+		while n and not n.has_meta("footstep"):
+			n = n.get_parent()
+		_step_kind = str(n.get_meta("footstep")) if n else "default"
+	var stream := FootstepLibrary.get_stream(_step_kind)
 	if stream:
 		steps.stream = stream
-		steps.pitch_scale = randf_range(0.9, 1.1)
+		steps.pitch_scale = randf_range(0.95, 1.05)
 		steps.play()
 
 func _update_focus() -> void:

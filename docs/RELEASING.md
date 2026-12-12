@@ -102,3 +102,25 @@ version you shipped.
 - `--skip-smoke` skips the smoke test. Don't use it for a real release.
 - `--smoke-render` adds the rendered smoke pass (above).
 - `--smoke-frames N` sets how many frames each smoke pass runs (default 300 headless, 600 rendered).
+
+## All levels in one executable (local play)
+
+```
+./wander release-all          # -> build/wander/out/Wander.x86_64
+```
+
+Builds one binary with every level listed in `core/hub/levels.json`, opening on the level-select
+menu (`core/hub/hub.tscn`). It is for playing on this laptop: no zip, itch.io or GitHub step. To add
+a level, add `{slug, title, line}` to a group in `levels.json`; a slug without a `place.tscn` is
+left out of the build and named at the end. In a level, Esc opens the pause overlay
+(`core/hub/pause.gd`, autoload `Pause`): Resume (recaptures the mouse), Back to menu, Quit. In a
+single-place release the overlay has no "Back to menu".
+
+Steps: closure (union of the levels' closures plus the hub; each place's `release.json`
+`extra_roots` are honoured), preset with feature tag `wander_all` (main scene = hub, window title
+`Wander`, user folder `~/.local/share/wander/`), headless export, pack check, then headless smoke
+tests: the menu, and each level started directly with the user argument `--place=<slug>`
+(`./Wander.x86_64 -- --place=night-office` works for playing too), four at a time (`--jobs`). A
+failing menu fails the build and keeps the previous binary; a failing level is reported with its log
+(`build/wander/logs/smoke-<slug>/godot.log`) but does not stop the build. `--skip-levels` tests the
+menu only; `--skip-export` re-tests the last binary.

@@ -127,3 +127,4 @@ so ride speed does not matter to them.
   decreasing s; its gate R is on the right of increasing s.
 - A shot marker inside the hill sees through the terrain (back faces): check marker heights against
   `terrain/height.r16` or `wander plan` before blaming the geometry.
+- Sound of a heavy car (rumble, joints, creaks, strain, wind outside the shell) and the `max_db` clamp aboard: recipes/sound.md "A heavy car".

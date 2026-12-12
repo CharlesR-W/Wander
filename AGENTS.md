@@ -59,6 +59,7 @@ render budget, batched looking. Everything else here applies to full builds.
 | `landform <slug>` | runs `places/<slug>/terrain/landform.py`: height + paint map for a Terrain `shape = "map"` landscape, and a preview (docs/fast-levels/LANDSCAPES.md) |
 | `plan <slug>` | top-down height-coded plan: walls light, floors dark, 1 m grid, markers |
 | `walk <slug>` | drives the real player controller from Spawn to each waypoint in order; reports stuck/fell/no-path; walkthrough frames + route on the plan |
+| `teleports <slug>` | jumps the player to each `teleport` marker as the pause menu does; reports floor/fall/overlap per destination, shots of each landing and the Go to list |
 | `perf <slug> [--only A,B] [--view …] [--sweep] [--profile] [--draws groups] [--present]` | Intel frame time per view, measured off-screen. `--sweep` costs each effect; `--profile` gives per-pass GPU ms; `--draws Path,Path/*` counts the draws each node group adds (untimed); `--present` uses the presenting loop instead. `--view` adds to the markers: without `--only` every marker is timed too (arctic-station: 10+ min) |
 | `bake <slug>` | bakes `VoxelGI` nodes (optional; see Lighting) |
 | `voice <slug> <id> "<text>" [--voice bm_george]` | Kokoro TTS line → `audio/voice/<id>.ogg` |
@@ -134,7 +135,7 @@ scripts live in `core/kit/`. Read a script's header comment before using it.
 | `Stairs` (`core/kit/stairs.gd`) | solid staircase climbing toward −Z, with a smooth invisible ramp |
 | `CSGBox3D` / `CSGCylinder3D` / `CSGPolygon3D` | any other brushwork: columns, ledges, counters, beams. Set `use_collision = true` for walkable or solid things |
 | `Fixture` (`core/kit/fixture.gd`) | motivated light: `panel` / `bulb` / `lamp` / `window` / `sconce`, with optional `flicker` and `hum` |
-| marker (`core/kit/markers.gd`) | `kind` = `spawn` (node named `Spawn`), `shot`, or `waypoint` |
+| marker (`core/kit/markers.gd`) | `kind` = `spawn` (node named `Spawn`), `shot`, `waypoint`, or `teleport` (a pause-menu "Go to" destination: `label`, listed by `order`, on the floor, aim = facing; check with `wander teleports`) |
 | `narration.gd` (Area3D) | plays a line and subtitle on entering |
 | `note.gd` (StaticBody3D) | readable text on [E] |
 | `door.gd` | hinged door on [E]. The node origin is the hinge. Its solid part should be an `AnimatableBody3D` with `sync_to_physics = false`, or `start_open` is ignored. `walk` opens every unlocked hinged door before walking; sliding airlock doors (`slide_door.gd`) are instead operated during the walk the way the player would, so a stuck interlock fails the leg. A door left ajar must open about 88° or more to count as passable |

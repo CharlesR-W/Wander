@@ -42,6 +42,16 @@ func _ready() -> void:
 	_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(_rect)
 	add_child(layer)
+	Wander.player_teleported.connect(_on_player_teleported)
+
+
+## A teleport destination is safe ground: remember it, so a fall soon after doesn't send the player back
+## to where they jumped from.
+func _on_player_teleported(player: Node3D) -> void:
+	_safe = player.global_position
+	_safe_yaw = player.rotation.y
+	_floor_t = 0.0
+	_air_t = 0.0
 
 
 func _physics_process(delta: float) -> void:
@@ -49,7 +59,7 @@ func _physics_process(delta: float) -> void:
 		_player = get_tree().get_first_node_in_group("player") as CharacterBody3D
 		if _player == null: return
 	if _busy: return
-	if _player.global_position.y < fall_y:
+	if _fallen():
 		_bring_back()
 		return
 	# is_on_floor() flickers on a trimesh while standing still: allow 0.25 s off it
@@ -61,6 +71,11 @@ func _physics_process(delta: float) -> void:
 			_safe_yaw = _player.rotation.y
 	else:
 		_floor_t = 0.0
+
+
+## Override for other catch conditions (core/kit/fall_return.gd: inside a box).
+func _fallen() -> bool:
+	return _player.global_position.y < fall_y
 
 
 ## Floor under four points `margin` m out from the feet?

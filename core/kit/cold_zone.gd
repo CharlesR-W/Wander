@@ -1,13 +1,14 @@
 extends Area3D
-## Cold air: while the player is inside, their breath shows as a faint puff every `breath_period`
-## seconds. Give it a CollisionShape3D covering the cold space (a BoxShape3D for `preview`).
+## Cold air: while the player is inside, their breath shows now and then as a small faint puff
+## low in the view, every `breath_period` to `breath_period_max` seconds (random). Give it a CollisionShape3D covering the cold space (a BoxShape3D for `preview`).
 ## Costs nothing outside: the emitter (a CPUParticles3D of ~6 soft billboards) is created on the
 ## player's camera on entry and freed on exit. Overlapping zones share one emitter. No player.gd hook.
 ## preview: harness only. While a `wander shots` camera is inside the zone, a steady stream of breath
 ## is shown on it, so shots can show the effect. Leave it off in finished places.
 
-@export var breath_period := 4.2
-@export_range(0.0, 1.0) var strength := 0.3   ## puff opacity
+@export var breath_period := 7.0         ## shortest gap between puffs (s)
+@export var breath_period_max := 12.0    ## longest gap
+@export_range(0.0, 1.0) var strength := 0.16   ## puff opacity
 @export var tint := Color(1.0, 1.0, 1.0)   ## lower it in dim places, where unshaded white would glow
 @export var preview := false
 
@@ -34,28 +35,30 @@ func _attach(cam: Camera3D, frozen: bool) -> void:
 	if cam.get_node_or_null(FX): return
 	var p := CPUParticles3D.new()
 	p.name = FX
-	p.position = Vector3(0, -0.15, -0.4)   # just inside the bottom of a 60° view
-	p.amount = 8
-	p.lifetime = breath_period
-	p.explosiveness = 0.85          # all six leave together at the start of each cycle: one exhale
-	p.local_coords = frozen         # in play the breath stays in the air as you move on
+	p.position = Vector3(0, -0.24, -0.55)  # low in a 60° view, below the line of sight
+	p.amount = 5
+	p.lifetime = 2.2
+	p.explosiveness = 0.85          # all leave together: one exhale
+	# Camera-local (2026-12-08): world-space puffs were left hanging 0.4 m ahead and a walking player
+	# (2.4 m/s) walked straight through them, filling the screen. Local, they drift ahead and fade.
+	p.local_coords = true
 	p.direction = Vector3(0, -0.15, -1)
 	p.spread = 22.0
-	p.initial_velocity_min = 0.35; p.initial_velocity_max = 0.55
+	p.initial_velocity_min = 0.25; p.initial_velocity_max = 0.4
 	p.damping_min = 0.35; p.damping_max = 0.5
 	p.gravity = Vector3(0, 0.06, 0)
 	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
 	p.emission_sphere_radius = 0.03
-	p.scale_amount_min = 0.03; p.scale_amount_max = 0.05
+	p.scale_amount_min = 0.018; p.scale_amount_max = 0.03
 	var sc := Curve.new()
 	sc.max_value = 5.0   # default range is 0..1 and would clamp the growth
-	sc.add_point(Vector2(0, 0.6)); sc.add_point(Vector2(0.4, 3.0)); sc.add_point(Vector2(1, 3.4))
+	sc.add_point(Vector2(0, 0.6)); sc.add_point(Vector2(0.5, 2.0)); sc.add_point(Vector2(1, 2.4))
 	p.scale_amount_curve = sc
 	var g := Gradient.new()
 	g.set_color(0, Color(1, 1, 1, 0))
 	g.set_color(1, Color(1, 1, 1, 0))
 	g.add_point(0.05, Color(1, 1, 1, strength))
-	g.add_point(0.38, Color(1, 1, 1, 0))
+	g.add_point(0.5, Color(1, 1, 1, 0))
 	p.color_ramp = g
 	p.angle_min = 0; p.angle_max = 360
 	var q := QuadMesh.new(); q.size = Vector2(1, 1)
@@ -81,7 +84,20 @@ func _attach(cam: Camera3D, frozen: bool) -> void:
 	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if frozen:
 		p.explosiveness = 0.0       # preview: a steady stream, so any frame shows some breath
-		p.preprocess = breath_period
+		p.preprocess = p.lifetime
+		cam.add_child(p)
+		return
+	# play: one puff now and then, not a metronome
+	p.one_shot = true
+	p.emitting = false
+	var t := Timer.new()
+	t.one_shot = true
+	t.wait_time = randf_range(1.5, 4.0)
+	t.timeout.connect(func():
+		p.restart()
+		t.start(randf_range(breath_period, maxf(breath_period, breath_period_max))))
+	p.add_child(t)
+	t.autostart = true
 	cam.add_child(p)
 
 func _detach(cam: Camera3D) -> void:

@@ -1,0 +1,25 @@
+{
+  "groups": [
+    {"heading": "Arctic Station", "levels": [
+      {"slug": "arctic-station", "title": "Arctic Station", "line": "A research station in the snow, comfortable and well kept, with nobody in it."}
+    ]},
+    {"heading": "Night Office", "levels": [
+      {"slug": "night-office", "title": "Night Office", "line": "An office floor after everyone has gone home. Fluorescent hum, one lamp left on."}
+    ]},
+    {"heading": "Adventures", "levels": [
+      {"slug": "adv-stacks", "title": "The Tide Orrery", "line": "A brass orrery on a sea stack, far out where the tide has drawn back. Walk into it."},
+      {"slug": "adv-glacier", "title": "The Ship in the Ice", "line": "Blue hour in a glacier valley; climb toward a ship frozen high in the ice wall."},
+      {"slug": "adv-canyon", "title": "The Canyon of Bells", "line": "A gold canyon where two carved faces look across at each other under hanging bells."},
+      {"slug": "adv-caldera", "title": "The Caldera", "line": "Across a black ash plain and over the rim to a turquoise crater lake."},
+      {"slug": "adv-railway", "title": "The Line to the Door", "line": "Ride a little mountain railway down to a lake and a doorway onto another sky."},
+      {"slug": "adv-forest", "title": "The Lantern Wood", "line": "Enormous trees at nightfall, old homes in the trunks, a few lanterns still lit."},
+      {"slug": "adv-isles", "title": "The Mill in the Air", "line": "Floating islands above the clouds, rope bridges up to a windmill and a moored airship."}
+    ]},
+    {"heading": "Landscapes", "levels": [
+      {"slug": "vista-pilot", "title": "Vista Pilot", "line": "A coastal headland at golden hour. Somewhere to walk for ten minutes and look."},
+      {"slug": "land-steppe", "title": "Land Steppe", "line": "Open steppe under the moon: a barn, a pond, low hills and gorse."},
+      {"slug": "land-alpine", "title": "Land Alpine", "line": "A glacial valley on a clear day: a lake, a chapel on a knoll, a climb to the view."},
+      {"slug": "land-gorge", "title": "Land Gorge", "line": "A river gorge through high moor under overcast: a stone bridge, a ruined fort, the sea."}
+    ]}
+  ]
+}
