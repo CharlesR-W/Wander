@@ -696,6 +696,10 @@ rings = 1''')
     for name, order, p in wps:
         s.node(name, "Marker3D", "Markers", {
             "position": v3(*p), "kind": '"waypoint"', "order": str(order)}, script="marker")
+    # pause menu "Go to" destination (core/kit/markers.gd kind teleport; order = the station's route order)
+    s.node("TpLibrary", "Marker3D", "Markers", {
+        "position": v3(-69.5, 0, 0), "kind": '"teleport"', "aim": "true", "aim_at": v3(0, 0, 0), "order": "5",
+        "label": '"Library"', "note": '"west end by the commons door: 144 m east down the nave"'}, script="marker")
     return s
 
 

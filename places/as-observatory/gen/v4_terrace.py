@@ -7,7 +7,9 @@ box("Body", "Terrace", ((TXW + TX1) / 2, (RING + TER - 0.12) / 2, (TZ0 + TZ1) / 
 box("Deck", "Terrace", ((TXW + TX1 + OV) / 2, TER - 0.06, (TZ0 + TZ1) / 2), (TX1 + OV - TXW, 0.12, TZ1 - TZ0 + 2 * OV), "oak")
 box("StairNotch", "Terrace", (TX1 + 0.2, TER - 0.06, (SZ0 + SZ1) / 2), (0.4 + 0.02, 0.4, SZ1 - SZ0 + 0.04), "oak", op=SUB)
 cyl("DomeClip", "Terrace", (DC[0], (RING + TER) / 2, DC[2]), PL_IN + 0.01, TER - RING + 0.4, "green", op=INT, sides=128)
-cyl("Hatch", "Terrace", (0, (RING + TER) / 2, HZ), 1.45, TER - RING + 0.6, "green", op=SUB, sides=48)
+# the hatch cut is 5 cm wider than the drum bore, hidden inside its concrete: at the same radius the
+# two faces z-fought and the green terrace streaked down the drum wall (task G item 11, 2026-12-08)
+cyl("Hatch", "Terrace", (0, (RING + TER) / 2, HZ), 1.5, TER - RING + 0.6, "green", op=SUB, sides=48)
 # the stair: one straight flight down the maze's axis passage, rails both sides (the shelf walls flank its upper part)
 node("TerraceStair", ".", "Node3D", props=[f"position = {v(TX1 + SRUN, RING, (SZ0 + SZ1) / 2)}", "rotation_degrees = Vector3(0, 90, 0)", 'script = ExtResource("stairs")',
      f"rise = {TER - RING:.4f}", f"run = {SRUN}", f"width = {SZ1 - SZ0:.2f}", "step_height = 0.17647", 'material = ExtResource("tread")', 'footstep = "wood"'])
@@ -68,11 +70,13 @@ for i, (x0, x1, z0, z1, y0, y1) in enumerate([
     box(f"F{i}", "Porch", ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), (x1 - x0, y1 - y0, z1 - z0), "frame")
 dcx, dcz = dir_dc(DOOR_B, PL_IN - 0.1); DTHETA = DOOR_B - 90
 # the skin wall is glass except a narrow steel door panel, kept below terrace eye height (+3.38) so the car shows over it
+# the dome sphere is subtracted before the door panel is added: the other way round it carved the panel away
+# below 2.65 m and left the oak door frame standing free in the porch (task G item 10, 2026-12-08)
+node("Dome", "Porch", "CSGSphere3D", props=[f"position = {v(*DC)}", f"radius = {RG - 0.03}", "radial_segments = 96", "rings = 48", f"operation = {SUB}", 'material = ExtResource("steel")'])
 comb("DoorPanel", "Porch", False)
 cyl("O", "Porch/DoorPanel", (DC[0], RING + 1.15, DC[2]), PL_IN, 2.3, "steel", sides=128)
 cyl("I", "Porch/DoorPanel", (DC[0], RING + 1.15, DC[2]), PL_IN - 0.2, 2.5, "steel", op=SUB, sides=128)
 box("Clip", "Porch/DoorPanel", (dcx, RING + 1.15, dcz), (1.45, 2.3, 1.0), "steel", op=INT, extra=[f"rotation_degrees = Vector3(0, {DTHETA:.2f}, 0)"])
-node("Dome", "Porch", "CSGSphere3D", props=[f"position = {v(*DC)}", f"radius = {RG - 0.03}", "radial_segments = 96", "rings = 48", f"operation = {SUB}", 'material = ExtResource("steel")'])
 box("Door", "Porch", (dcx, RING + 1.05, dcz), (0.95, 2.15, 0.7), "steel", op=SUB, extra=[f"rotation_degrees = Vector3(0, {DTHETA:.2f}, 0)"])
 comb("PorchFloor", ".", True, extra=['metadata/footstep = "metal"'])     # the floor runs in under the door panel to the plinth's inner line
 box("Floor", "PorchFloor", ((PX0 + PX1) / 2, RING - 0.1, (PZ0 + PZ1) / 2), (PX1 - PX0, 0.2, PZ1 - PZ0), "plate")

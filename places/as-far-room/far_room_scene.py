@@ -34,7 +34,7 @@ HEADER = f"""; Far Room wing (v2 line / room v5, 2026-12-06; v1 = wings/_old/far
 ; the north wall is plain plaster and stays blank.
 ; v2 (open snow): clad in white steel on all sides and the roof, on a concrete plinth to the snow at wing
 ; y -0.8824, a drift half-burying the north and west sides, two beacons and a bulkhead lamp on the south.
-; DockStub is a placeholder car vestibule (z 0..+1.5): delete it when the real rail car docks."""
+; (The DockStub placeholder vestibule was deleted 2026-12-08: the real rail car docks here.)"""
 
 ext = []      # (type, path, id)
 subs = []     # text blocks
@@ -641,17 +641,6 @@ for i, (x, ww, n) in enumerate(WINS):
 node("StormFollow", "Node", ".", {"script": 'ExtResource("stormlight")', "glass_material": 'ExtResource("glass")',
                                   "lights": "Array[NodePath]([%s])" % ", ".join(f'NodePath("../{n}")' for n in lights)})
 
-# ---- dock stub (placeholder for the docked car) ----------------------------------------------
-node("DockStub", "Node3D")
-node("Vestibule", "Node3D", "DockStub", {
-    "script": 'ExtResource("room")', "position": "Vector3(0, 0, 0.75)", "size": "Vector3(1.8, 2.2, 1.5)",
-    "thickness": "0.1", "skip_walls": '"n"', "floor_material": 'ExtResource("car_floor")',
-    "wall_material": 'ExtResource("steel")', "ceiling_material": 'ExtResource("steel")', "footstep": '"metal"'})
-node("CarLight", "Node3D", "DockStub", {
-    "script": 'ExtResource("fixture")', "position": "Vector3(0, 2.2, 0.85)", "kind": '"panel"',
-    "color": "Color(0.92, 0.95, 1, 1)", "energy": "0.6", "light_range": "4.0", "shadows": "false",
-    "panel_size": "Vector2(0.3, 1.0)", "source_glow": "1.6"})
-
 # ---- markers ---------------------------------------------------------------------------------
 
 
@@ -682,6 +671,10 @@ wp("FarWpBench", (-1.5, 0, -4.6), 2)
 wp("FarWpNW", (-3.2, 0, -5.9), 3)
 wp("FarWpKitchen", (-2.9, 0, -2.6), 4)
 wp("FarWpReturn", (0.4, 0, -1.0), 5)
+# pause menu "Go to" destination (core/kit/markers.gd kind teleport; order = the station's route order)
+node("TpFarRoom", "Marker3D", ".", {"position": v3((0, 0, -1.2)), "script": 'ExtResource("marker")', "kind": '"teleport"',
+                                    "aim": "true", "aim_at": v3((0, 0, ZN)), "order": "10", "label": '"Far room"',
+                                    "note": '"just off the car, facing the blank north wall; the car waits at the dock behind"'})
 
 # ---- write --------------------------------------------------------------------------------
 out = [HEADER, "[gd_scene format=3]", ""]

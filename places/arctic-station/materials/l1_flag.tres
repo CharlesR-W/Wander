@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" load_steps=1 format=3]
+
+; L-1 day-glo orange flag cloth (rope-line marker flags).
+[resource]
+albedo_color = Color(0.95, 0.36, 0.08, 1)
+roughness = 0.7
+metallic = 0

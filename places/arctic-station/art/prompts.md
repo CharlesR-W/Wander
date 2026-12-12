@@ -38,3 +38,23 @@ A cork notice board photographed flat and straight-on, filling the frame, wooden
 ## arr_signout_board
 A cork notice board photographed flat and straight-on, filling the frame, worn wooden frame. Pinned on it: a printed A4 sheet in a clear plastic sleeve titled 'FIELD SIGN-OUT' with a small header 'FIELD OPERATIONS' only (no station or organisation name anywhere), a ruled table with columns NAME / TO / OUT / BACK, six rows filled in by hand in blue and black pens with short first names, 'met hut', and times, every row with a BACK time filled in; a small laminated card reading 'IN A WHITEOUT: STAY ON THE ROPE'; a faded printed weather forecast with no logo and no place name; a yellow sticky note reading 'pick up extra flags from stores'; a key on a red tag reading 'MET HUT' hanging from a pin. Realistic, slightly worn, soft even light, no people, no real place names or logos.
 - arr_signout_board.png
+
+## obs_jigsaw
+A painting reproduced flat for a jigsaw puzzle, filling the frame edge to edge, no border, no text: a warm Mediterranean harbour in late afternoon sun, ochre and terracotta houses stepping down to a calm turquoise bay, a few small moored boats, pale blue sky, cypress trees on the hill. Soft painterly impressionist style, warm palette, lots of small detail. No people, no text, no signature.
+- obs_jigsaw.png
+
+## obs_whiteboard
+A white dry-erase whiteboard photographed straight-on, flat, filling the frame edge to edge, no frame visible. One person's handwriting in black marker, with a few lines in blue marker. The LEFT two-thirds is covered with a derivation in celestial mechanics: Kepler's equation M = E - e sin E, orbital elements (a, e, i, Ω, ω), a small sketch of an ellipse with a focus, a periapsis and an angle marked, a Newton iteration for E, a short table of numbers, an integral, a boxed intermediate result. The derivation trails off toward the right: the RIGHT third of the board is mostly blank white, with one last line ending in an arrow and a question mark, and a faint smudge where something was erased. Neat but hurried, real mathematics. No people, no names, no signatures, no initials, no dates.
+- obs_whiteboard.png
+
+## l1_star_chart
+An antique hand-coloured celestial chart of the northern winter sky, circular star map centred on the pole star, constellation figures drawn as faint fine line diagrams only (no animals or people), stars as small gold dots of different sizes on deep navy, a thin brass-coloured circular border with degree ticks, aged cream paper margin around it. Absolutely no text, no letters, no numbers, no labels, no title.
+- l1_star_chart.png
+
+## l1_jigsaw
+A jigsaw puzzle about two-thirds assembled, seen exactly from directly above, flat lay filling the whole frame, on a plain dark green felt board. The puzzle picture is a muted old oil painting of a pale winter river valley with bare trees and a low sun. The bottom-right part of the puzzle is not yet assembled: bare felt there, with a few dozen loose pieces scattered, some face up, some face down showing grey cardboard backs. Two edge pieces missing from the top border. No people, no text, no hands, no box.
+- l1_jigsaw.png
+
+## 20261210-180745-d217e5385850
+Straight top-down view of a jigsaw puzzle in progress lying on a plain dark green felt puzzle mat that fills the whole frame. The border is complete and about half of the picture is assembled from the bottom left; the rest of the mat inside the border is empty felt with about forty loose pieces scattered and a few small sorted piles of edge-coloured pieces outside the border. The puzzle picture is a muted watercolour of a grey sea with ice floes and a low snowy headland under an overcast sky. Even soft lighting, no shadows, no hands, no box, no text, no people.
+- 20261210-180745-d217e5385850.png

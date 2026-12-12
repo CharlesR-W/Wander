@@ -4,7 +4,7 @@
 ; (0, 0.8824, -262) (docs/arctic-prep/RAIL_V2.md). Around it, light stand-ins for what it sees: the
 ; blizzard (Weather), the guideway's last 30 m, the docked rail car, and the base 180-300 m south
 ; (observatory dome r 14 at (8.6, -77.8), commons, library, tower) with cool outline lights.
-; The v1 cliff version of this place is kept as place_v1_cliff.tscn.txt. For the look-back with the
+; (The v1 cliff version, for the retired short crossing, is in git ref refs/backup/pre-fold-2026-12-10.) For the look-back with the
 ; real wings use places/as-far-room-v2/.
 
 [ext_resource type="Script" path="res://core/place.gd" id="place"]

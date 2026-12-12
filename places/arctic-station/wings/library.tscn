@@ -5357,3 +5357,13 @@ script = ExtResource("marker")
 position = Vector3(-69, 0, 0.5)
 kind = "waypoint"
 order = 702
+
+[node name="TpLibrary" type="Marker3D" parent="Markers"]
+script = ExtResource("marker")
+position = Vector3(-69.5, 0, 0)
+kind = "teleport"
+aim = true
+aim_at = Vector3(0, 0, 0)
+order = 5
+label = "Library"
+note = "west end by the commons door: 144 m east down the nave"

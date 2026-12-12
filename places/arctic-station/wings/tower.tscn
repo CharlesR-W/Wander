@@ -1671,7 +1671,7 @@ material = ExtResource("galv")
 [node name="Voice" type="AudioStreamPlayer3D" parent="Lookout/Radio"]
 position = Vector3(0, 0.1, 0.1)
 stream = ExtResource("radio")
-volume_db = -8.0
+volume_db = -11.0
 unit_size = 1.5
 max_distance = 14.0
 autoplay = true
@@ -2047,3 +2047,15 @@ position = Vector3(-3.8, 3.4, -2.0)
 script = ExtResource("marker")
 kind = "waypoint"
 order = 612
+
+; ---------------------------------------------------------------- pause menu "Go to" destinations (core/kit/markers.gd kind teleport; order = the station's route order)
+
+[node name="TpTowerTop" type="Marker3D" parent="."]
+position = Vector3(-1.6, 15.3, 1.5)
+script = ExtResource("marker")
+kind = "teleport"
+aim = true
+aim_at = Vector3(-30, 15.3, -0.5)
+order = 7
+label = "Tower top"
+note = "the lookout, facing west down the library roof"

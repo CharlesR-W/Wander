@@ -1,5 +1,8 @@
 # Arctic station: assembly brief (2026-12-06, evening)
 
+> **2026-12-10:** the long line is now the only one. It is `wings/crossing.tscn` in `places/arctic-station/`; the
+> short crossing, `arctic-station-v2` and `make_v2.py` were retired (git ref `refs/backup/pre-fold-2026-12-10`).
+
 Goal: `places/arctic-station/place.tscn` instances every wing at its master origin and is walkable
 end to end, with shots per wing in storm and night storm, a whole-place `walk`, and frame-time
 numbers on the Intel GPU. The wings stay the source of truth: the master place only instances them,

@@ -1,7 +1,7 @@
 """Rail line v2 numbers (master frame), shared by author_place.py and the wing generator.
 See docs/arctic-prep/RAIL_V2.md. Master: +X east, -Z north, y 0 = snow."""
 
-WITH_WING = True               # True once wings/crossing_v2.tscn exists
+WITH_WING = True               # True once wings/crossing.tscn (long line) exists
 
 CAR_Y = 15.0 / 17.0             # car floor = dome floor = far room floor (+0.8824)
 RAIL_TOP = CAR_Y - 0.40         # rail head

@@ -67,3 +67,58 @@
   front as fake bounce, and ice solids (IceCavern shelves) over its roof, ends and foot so it is half swallowed.
   Horizontal lift joints on a big lit slab read as a wooden crate from 20 m.
 
+
+## Arctic Station: cavern v3, one bright chamber (2026-12-10)
+
+The user's notes: the extra rooms didn't build to anything; the cavern should be bright and
+snow-coloured "as if it'd be bright inside by default, the human lights just there for fun"; the
+house should be seen from the entrance with a longer walk to it, round a cascade of icicles.
+
+- **One chamber.** The vestibule, the pillar hall, the slot and the squeeze became one nave
+  (`center (-33, -3.5, 0)`, `size (80, 17.5, 42)`) that opens through a neck at x ≈ -66 onto the old
+  great hall. From the balcony (CavShotReveal) the house sits framed in the neck 150 m away. The
+  route still goes the long way: P2 → C4 → north shelf → terrace → basin → bridge → switchback.
+- **Bright without many lights.** `InCave` `base_ambient (0.78, 0.85, 0.93)` at 0.45, pale fog
+  (`fog_light_color (0.5, 0.58, 0.66)`, density 0.0035), and one shadowless `DirectionalLight3D`
+  (`IceGlow`, energy 0.9, steep) with `light_cull_mask = 524288`. The ice is on render layer 20, so
+  this light shapes only the ice (light carried through it) and never the rooms or the outdoors.
+  This replaced 20-odd floods and uplights; the lamps that are left are small, warm (1, 0.76, 0.5)
+  and decorative.
+- **Find a cliff edge without rendering.** `IceCavern.air_at(p)` evaluates the field directly. A
+  headless script (`godot --headless --path . --script probe.gd`) that copies the Ice node's
+  exports onto a fresh `ice_cavern.gd`, calls `_setup_noise()` and walks x until the floor drops
+  gives the lip line in seconds. The nave lip railings (`LipRailS`, `LipRailN`) were placed this way.
+- **The cascade.** Three thin pillars (`flare` 1.5, not 3: high flare merges neighbours into one
+  wall), two ice ledges (blobs at y 4 and -8) and `assets/shared/props/ice/icicle_fringe.gd`
+  curtains hanging from the crown and both ledges on both faces, plus spikes at the foot. A
+  daylight crack (`CrackSky` unshaded strip + `CrackLight` spot) sits above it. Long thin icicles
+  (`thickness` 0.035, lengths up to 9 m, `spread` ≥ 1) read as a frozen fall; short ones in a
+  tight row read as a fence.
+- **The house.** Clear glass (`cv_glass` alpha 0.08); the bookcase moved off the window. A marble
+  hearth and surround on a plain chimney breast, the opening covered with a galvanised sheet and
+  the bar heater standing on the slab; oak panelling done for three bays of the west wall, then
+  bare grounds and two spare panels leaning. Nothing explains it.
+- **Second pass: snow, not blue plastic.** `cv_ice_wall.tres` now runs `frost` 0.72, `frost_up` 0.8,
+  `roughness` 0.8, `specular` 0.25, `thickness` 0.15, `body_shallow` near-white and
+  `cavity_thickness` 2.6, so blue survives only in baked cavities; `IceGlow` 0.35 (its N·L on the
+  crumpled mesh is what makes the uniform facet pattern) and `InCave` ambient 0.46 near-neutral;
+  Ice `floor_normal_y` 0.45 puts snow on ledges and pillar feet (material split, no geometry).
+  Frost 0.9 with ambient 0.55 went flat white with no blue anywhere: too far.
+- **The house from 150 m.** All-glass walls hide any cladding, so the tall pier carries it:
+  Falu-red siding (`cv_house_siding.tres`, WoodSiding009 tinted) on pier and end walls, white trim
+  (`cv_house_trim.tres`) on fascia, sill, head and corner boards, warm stair and door lamps. Red
+  plus a warm window band is what the eye finds from the entrance. A warm `BalconyLantern` and a
+  brighter `CaveDoorLamp` mark the entrance from the window; pillar (-79.5, 9.5) removed and
+  (-92, 14) moved to (-95, 19) so the window sees the cascade.
+- **Third pass: form from light, grandeur from air.** The flatness came from ambient, not fog or
+  SSAO (SSAO on in `CaveEnv` changed nothing visible). `InCave` ambient 0.24, slightly blue, plus
+  `IceGlow` 1.1 gives the walls shaded form; a weak upward `IceBounce` directional (0.35, ice layer
+  only) keeps the ceiling from going murky. The nave grew tall by adding two upper-air chambers
+  (bottoms at y 4, tops ~22) over the entrance and nave and raising those pillar tops to 26: the
+  floor and every walk leg stay as they were. The Ice mesh and the cascade curtains now cast shadows
+  (`ice_cavern.gd` `cast_shadows`, new `icicle_fringe.gd` `cast_shadows` export), lit by two
+  shadowed floods (`FloodLip`, `FloodHall`, bronze housings, energy 4.5 and 3) whose
+  `distance_fade_shadow` (38 m) drops their shadows before the house window view. `icicle.tres` is
+  now a blue core (emission 0.45) with a white rim, so the blue sits in the cascade, not the walls.
+  A shadowed spot down the new nave crack changed the picture by 0.16% (image MAE) and was removed;
+  the unshaded sky strip is enough. Too far: `wrap` 0.55 with a saturated `scatter_color` = blue plastic.

@@ -81,5 +81,6 @@ node("Lobby", ".", "Node3D", props=[
     'trim_material = ExtResource("galv")', 'footstep = "concrete"'])
 comb("LobbyCeiling", ".", True)
 box("Slab", "LobbyCeiling", (0, -2.85, 2), (6.6, 0.3, 6.6), "steel")
-cyl("Hole", "LobbyCeiling", (0, -2.85, HZ), 1.45, 0.5, "steel", op=SUB, sides=48)
+cyl("Hole", "LobbyCeiling", (0, -2.85, HZ), 1.5,  # wider than the drum bore: no coplanar faces
+    0.5, "steel", op=SUB, sides=48)
 

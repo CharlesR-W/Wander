@@ -78,9 +78,11 @@ def materials():
           "normal": tex("PaintedPlaster017", "PaintedPlaster017_2K-JPG_NormalGL.jpg"),
           "roughness": tex("PaintedPlaster017", "PaintedPlaster017_2K-JPG_Roughness.jpg")}
     for name, col, note in [
-        ("l1_paint_sage.tres", (0.72, 0.8, 0.7), "bedroom walls: matt emulsion, muted grey-green"),
+        ("l1_paint_sage.tres", (1.04, 0.87, 0.78), "bedroom walls: matt emulsion, warm rose-oatmeal (file name kept from the old sage)"),
         ("l1_paint_clay.tres", (1.0, 0.8, 0.66), "lounge walls: matt emulsion, warm clay"),
         ("l1_paint_well.tres", (1.06, 1.06, 1.05), "light-well reveal: white plaster that catches the daylight"),
+        ("l1_paint_hall.tres", (1.04, 1.0, 0.9), "hall and gym walls: matt emulsion, warm cream (the spine is part of the house)"),
+        ("l1_paint_dado.tres", (0.52, 0.6, 0.47), "hall dado (below the rail): eggshell, deep green"),
     ]:
         write_mat(name, "L-1 %s. ambientCG PaintedPlaster017 (CC0), world triplanar, 2 m tile." % note,
                   tri(0.5) + [("albedo_color", C(*col)), ("metallic_specular", "0.2")] + pbr(nscale=0.3), pp)
@@ -90,7 +92,7 @@ def materials():
                "normal": tex("Wood090A", "Wood090A_2K-JPG_NormalGL.jpg"),
                "roughness": tex("Wood090A", "Wood090A_2K-JPG_Roughness.jpg")})
     write_mat("l1_tile_wall.tres", "L-1 bathroom wall tiles: ambientCG Tiles011 (CC0), 0.2 x 0.1 m brick-bond tiles.",
-              tri(1.25, 8.0) + [("albedo_color", C(0.96, 0.97, 0.97))] + pbr(nscale=0.8),
+              tri(1.25, 8.0) + [("albedo_color", C(0.96, 0.97, 0.97)), ("roughness", "0.42")] + pbr(rough=False, nscale=0.45),
               {"albedo": tex("Tiles011", "Tiles011_2K-JPG_Color.jpg"),
                "normal": tex("Tiles011", "Tiles011_2K-JPG_NormalGL.jpg"),
                "roughness": tex("Tiles011", "Tiles011_2K-JPG_Roughness.jpg")})
@@ -137,17 +139,26 @@ def materials():
               {"albedo": tex("Carpet014", "Carpet014_1K-JPG_Color.jpg"),
                "normal": tex("Carpet014", "Carpet014_1K-JPG_NormalGL.jpg"),
                "roughness": tex("Carpet014", "Carpet014_1K-JPG_Roughness.jpg")})
+    write_mat("l1_runner.tres", "L-1 hall runner: ambientCG Carpet014 (CC0) tinted a faded madder red.",
+              tri(1.8) + [("albedo_color", C(0.78, 0.4, 0.3))] + pbr(),
+              {"albedo": tex("Carpet014", "Carpet014_1K-JPG_Color.jpg"),
+               "normal": tex("Carpet014", "Carpet014_1K-JPG_NormalGL.jpg"),
+               "roughness": tex("Carpet014", "Carpet014_1K-JPG_Roughness.jpg")})
     flat = [
         ("l1_trim.tres", (0.86, 0.85, 0.81), 0.45, 0.0, "white satin paint on timber (skirtings, architraves, window casings)"),
         ("l1_door.tres", (0.84, 0.83, 0.79), 0.42, 0.0, "painted door leaves (flat colour: doors move, so no world texture)"),
         ("l1_ceiling.tres", (0.8, 0.8, 0.78), 0.92, 0.0, "flat white painted ceilings"),
         ("l1_ceramic.tres", (0.9, 0.9, 0.88), 0.12, 0.0, "glazed sanitary ceramic"),
         ("l1_chrome.tres", (0.8, 0.81, 0.82), 0.18, 0.85, "chrome taps, rails and handles"),
-        ("l1_mirror.tres", (0.40, 0.44, 0.46), 0.15, 0.0, "mirror: a soft blue-grey pane (the probe reflects little; light highlights off)"),
+        ("l1_mirror.tres", (0.62, 0.66, 0.68), 0.12, 0.0, "mirror: a soft blue-grey pane (the probe reflects little; light highlights off)"),
         ("l1_enamel.tres", (0.88, 0.88, 0.86), 0.35, 0.0, "white enamelled appliance steel (freezer)"),
         ("l1_dark.tres", (0.05, 0.05, 0.055), 0.6, 0.0, "black rubber and plastic (handles, feet, seals)"),
         ("l1_frame.tres", (0.12, 0.12, 0.12), 0.5, 0.0, "thin black picture frame"),
         ("l1_water.tres", (0.75, 0.82, 0.85), 0.05, 0.0, "drinking glass"),
+        ("l1_whiteboard.tres", (0.9, 0.91, 0.9), 0.2, 0.0, "whiteboard surface (gloss melamine)"),
+        ("l1_soil.tres", (0.16, 0.11, 0.08), 0.95, 0.0, "potting compost"),
+        ("l1_leaf.tres", (0.25, 0.5, 0.18), 0.6, 0.0, "seedling leaves"),
+        ("l1_flag.tres", (0.95, 0.36, 0.08), 0.7, 0.0, "day-glo orange flag cloth (rope-line marker flags)"),
     ]
     for name, col, rough, metal, note in flat:
         extra = [("specular_mode", "2")] if name == "l1_mirror.tres" else []   # no light highlights: reflections only
@@ -221,6 +232,7 @@ class Scene:
         self.subs = []
         self.nodes = []
         self.names = set()
+        self.editables = []
 
     def E(self, path, type_=None):
         if path not in self.ext_by_path:
@@ -271,6 +283,8 @@ class Scene:
                 out.append("%s = %s" % (k, v))
             out.append("")
         out.append("\n\n".join(self.nodes))
+        for e in self.editables:
+            out += ["", '[editable path="%s"]' % e]
         return "\n".join(out) + "\n"
 
     def save(self, path):
@@ -304,6 +318,21 @@ def boxc(parent, name, c, s, m, rot=None, coll=False, op=None):
     return S.node(name, "CSGBox3D", parent, props=[
         ("position", V(*c)), ("rotation_degrees", V(*rot) if rot else None), ("operation", op),
         ("use_collision", "true" if coll else None), ("size", V(*s)), ("material", mat(m) if m else None)])
+
+
+def prism(parent, name, axis, a0, a1, pts, m, coll=False):
+    """Profile extruded from a0 to a1 along `axis`. axis "x": pts are (z, y); axis "z": pts are (x, y).
+    CSGPolygon3D extrudes along its local -Z; for "x" it is turned 90 deg about Y (local X -> world -Z)."""
+    if axis == "x":
+        poly = ", ".join("%s, %s" % (f(-z), f(y)) for z, y in pts)
+        pos, rot = (a1, 0, 0), (0, 90, 0)
+    else:
+        poly = ", ".join("%s, %s" % (f(x), f(y)) for x, y in pts)
+        pos, rot = (0, 0, a1), None
+    return S.node(name, "CSGPolygon3D", parent, props=[
+        ("position", V(*pos)), ("rotation_degrees", V(*rot) if rot else None),
+        ("use_collision", "true" if coll else None),
+        ("polygon", "PackedVector2Array(%s)" % poly), ("depth", f(a1 - a0)), ("material", mat(m))])
 
 
 def cyl(parent, name, c, r, h, m, rot=None, sides=12, coll=False, cone=False):
@@ -354,7 +383,8 @@ def room(name, pos, size, walls, floor=None, ceiling=None, trim=None, skip="", o
         ("floor_material", mat(floor) if floor else None), ("wall_material", mat(walls)),
         ("ceiling_material", mat(ceiling) if ceiling else None),
         ("trim_material", mat(trim) if trim else None), ("baseboard_height", f(bb) if trim else None),
-        ("frame_width", f(fw) if trim else None), ("footstep", '"%s"' % footstep)])
+        ("frame_width", f(fw) if trim else None), ("baseboard_bevel", "true" if trim else None),
+        ("footstep", '"%s"' % footstep)])
 
 
 def frame(parent, name, axis, c, w, h, a0, a1, m, fw=0.06, proud=0.02):
@@ -370,8 +400,9 @@ def frame(parent, name, axis, c, w, h, a0, a1, m, fw=0.06, proud=0.02):
 
 
 def threshold(parent, name, axis, c, w, a0, a1, m):
-    if axis == "x": boxr(parent, name, c - w / 2, c + w / 2, 0, 0.008, a0, a1, m, coll=False)
-    else: boxr(parent, name, a0, a1, 0, 0.008, c - w / 2, c + w / 2, m, coll=False)
+    """8 mm plate across a doorway, both long edges bevelled (a square 8 mm edge reads as a dashed line)."""
+    pts = [(a0, 0), (a0 + 0.016, 0.008), (a1 - 0.016, 0.008), (a1, 0)]
+    prism(parent, name, "x" if axis == "x" else "z", c - w / 2, c + w / 2, pts, m)
 
 
 def lining(parent, name, x0, x1, y0, y1, z0, z1, m, holes=()):
@@ -438,6 +469,13 @@ def modelw(parent, name, path, pos, yaw=0.0, scale=None, offset=(0, 0, 0)):
     return model(w, "Model", path, offset, scale=scale)
 
 
+def hide_lamp_shade(wrapper):
+    """arctic_table_lamp under modelw(): hide its shade mesh (Object_6); a lamp Fixture supplies the lit shade."""
+    S.node("Object_6", None, wrapper + "/Model/Sketchfab_model/root/GLTF_SceneRootNode/Circle_007_1",
+           props=[("visible", "false")])
+    S.editables.append(wrapper + "/Model")
+
+
 def solid(parent, name, center, size, yaw=0.0):
     """Invisible collision box for a model (models have no collision)."""
     b = S.node(name, "StaticBody3D", parent, props=[("position", V(*center)),
@@ -446,12 +484,13 @@ def solid(parent, name, center, size, yaw=0.0):
     return b
 
 
-def marker(name, kind, pos, aim_at=None, order=None, note=None):
+def marker(name, kind, pos, aim_at=None, order=None, note=None, label=None):
     return S.node(name, "Marker3D", ".", props=[
         ("position", V(*pos)), ("script", S.E("res://core/kit/markers.gd")),
         ("kind", '"%s"' % kind if kind != "shot" else None),
         ("aim", "true" if aim_at else None), ("aim_at", V(*aim_at) if aim_at else None),
-        ("order", str(order) if order else None), ("note", '"%s"' % note if note else None)])
+        ("order", str(order) if order else None), ("label", '"%s"' % label if label else None),
+        ("note", '"%s"' % note if note else None)])
 
 
 def indoors(name, pos, size, sky, daylight=0.0, amb=0.16, cast=None, portals=(), pad=0.3, pad_y=0.3,
@@ -469,7 +508,9 @@ def indoors(name, pos, size, sky, daylight=0.0, amb=0.16, cast=None, portals=(),
         ("base_ambient", C(0.56, 0.56, 0.58)), ("base_ambient_energy", f(amb)),
         ("portals", pa), ("storm_cast", f(cast) if cast is not None else None),
         ("exposure", f(exposure) if exposure is not None else None),
-        ("saturation", f(saturation) if saturation is not None else None)])
+        ("saturation", f(saturation) if saturation is not None else None),
+        # sharp probe edge: a 0.25 m fade sat inside the 0.3 m walls and drew a glassy stripe down every reveal
+        ("probe_blend", "0.02")])
 
 
 def zone(name, pos, size, stream, db):
@@ -498,6 +539,37 @@ def multimesh(parent, name, mesh_type, mesh_props, items, m):
     return S.node(name, "MultiMeshInstance3D", parent, props=[("multimesh", mm)])
 
 
+RD = {"note": "res://assets/shared/props/readables/hand_note.tscn",
+      "quote": "res://assets/shared/props/readables/quote_card.tscn",
+      "label": "res://assets/shared/props/readables/station_label.tscn"}
+
+
+def q(s):
+    return '"%s"' % s.replace("\\", "\\\\").replace('"', '\\"')
+
+
+def readable(parent, name, rk, pos, rot=None, **kw):
+    """Readables kit instance (origin at the back centre, +Z faces the room). kw: exported props."""
+    props = [("position", V(*pos)), ("rotation_degrees", V(*rot) if rot else None)]
+    for k, v in kw.items():
+        if isinstance(v, str): v = q(v)
+        elif isinstance(v, bool): v = "true" if v else "false"
+        elif isinstance(v, (int, float)): v = f(v)
+        elif isinstance(v, tuple) and len(v) == 2: v = "Vector2(%s, %s)" % (f(v[0]), f(v[1]))
+        elif isinstance(v, list): v = "PackedFloat32Array(%s)" % ", ".join(f(x) for x in v)
+        props.append((k, v))
+    return S.node(name, None, parent, instance=S.E(RD[rk]), props=props)
+
+
+def art(parent, name, path, pos, rot, size, rough=0.7):
+    """Flat 2D art (a print, a puzzle) on a quad; +Z of the quad faces out."""
+    return S.node(name, "MeshInstance3D", parent, props=[
+        ("position", V(*pos)), ("rotation_degrees", V(*rot) if rot else None), ("cast_shadow", "0"),
+        ("mesh", S.sub("QuadMesh", [("size", "Vector2(%s, %s)" % (f(size[0]), f(size[1])))])),
+        ("material_override", S.sub("StandardMaterial3D", [
+            ("albedo_texture", S.E(path)), ("roughness", f(rough))]))])
+
+
 def build_wing():
     global S, M
     S = Scene("L1", header="""
@@ -520,7 +592,8 @@ its `advance` mode.
         "l1_concrete", "l1_panel", "l1_felt", "l1_duvet", "l1_linen", "l1_curtain", "l1_towel", "l1_sack",
         "l1_rug_navy", "l1_rug_oat", "l1_trim", "l1_door", "l1_ceiling", "l1_ceramic", "l1_chrome",
         "l1_mirror", "l1_enamel", "l1_dark", "l1_frame", "l1_water", "l1_tin", "l1_rubber", "l1_lantern_glass", "l1_diffuser", "l1_oak_furn", "l1_steel", "l1_mullion",
-        "l1_window_storm", "l1_window_storm_wide", "l1_glass_snow", "l1_glass_snow_n"]}
+        "l1_window_storm", "l1_window_storm_wide", "l1_glass_snow", "l1_glass_snow_n",
+        "l1_paint_hall", "l1_paint_dado", "l1_runner", "l1_whiteboard", "l1_soil", "l1_leaf", "l1_flag"]}
     M = {k[3:]: v for k, v in M.items()}
     M.update({
         "steel": "res://places/arctic-station/materials/l1_steel.tres",
@@ -534,6 +607,7 @@ its `advance` mode.
         "greyplastic": "res://places/arctic-station/materials/fr_grey_plastic.tres",
         "paper": "res://assets/shared/materials/paper.tres",
         "snowmat": "res://assets/shared/materials/snow_drift.tres",
+        "ribbed": "res://places/arctic-station/materials/obs_ribbed_panel.tres",
     })
     S.node("L1", "Node3D", None)
 
@@ -630,9 +704,14 @@ its `advance` mode.
                                                           ("monitorable", "false"), ("monitoring", "false")])
     S.node("Shape", "CollisionShape3D", wa, props=[("shape", S.sub("BoxShape3D", [("size", V(2.6, 5.0, 6.1))]))])
 
-    # ================================================================== spine (station)
-    room("Spine", (-3.95, 0, -6.2), (16.1, 3.0, 2.4), "panel", floor="lino", ceiling="ceiling",
-         trim="skirting", skip="e", footstep="linoleum", bb=0.1, openings=[
+    # ================================================================== spine (the hall: part of the house)
+    # Item 28 (design review 2026-12-10): the corridor that serves the rooms is a hall, wholly domestic:
+    # cream walls over a deep green dado and a painted rail, oak boards, a runner, white skirting, warm
+    # opal domes, things on the walls. The ways out are utility and start at a steel frame: T7 (tunnel to
+    # the observatory), T9 (stair to L-2 and the cavern) and T6 (the S1 shaft): galvanised plate, a change
+    # of floor (rubber, concrete), the station's own lamps beyond, a printed door plate, a coir mat.
+    room("Spine", (-3.95, 0, -6.2), (16.1, 3.0, 2.4), "paint_hall", floor="oak", ceiling="ceiling",
+         trim="trim", skip="e", footstep="wood", bb=0.12, openings=[
              ("s", 2.95, 0.9, 2.1, 0, False),    # T8a bedroom  x -1.0
              ("s", 7.15, 0.9, 2.1, 0, False),    # T8b bath     x 3.2 (plan 0.8; 0.9 so the navmesh passes)
              ("s", -4.05, 1.2, 2.2, 0, False),   # T8c gym      x -8.0
@@ -648,60 +727,54 @@ its `advance` mode.
         boxr(sp, "Beam%d" % i, x - 0.07, x + 0.07, 2.78, 3.0, -7.31, -4.79, "steel")
         boxr(sp, "Haunch%dN" % i, x - 0.06, x + 0.06, 2.55, 2.78, -7.31, -7.2, "steel")
         boxr(sp, "Haunch%dS" % i, x - 0.06, x + 0.06, 2.55, 2.78, -4.9, -4.79, "steel")
-    # galvanised cable tray along the north side, under the beams
-    ct = group(".", "CableTray")
-    boxr(ct, "Base", -12.0, 4.1, 2.66, 2.672, -7.31, -7.0, "galv")
-    boxr(ct, "SideA", -12.0, 4.1, 2.66, 2.72, -7.012, -7.0, "galv")
-    boxr(ct, "SideB", -12.0, 4.1, 2.66, 2.72, -7.31, -7.298, "galv")
-    for i in range(9):
-        x = -11.0 + i * 1.8
-        boxr(ct, "Hanger%d" % i, x - 0.015, x + 0.015, 2.66, 3.0, -7.06, -7.03, "galv")
-    boxr(ct, "Cables", -12.0, 4.1, 2.672, 2.71, -7.27, -7.1, "dark")
-    # felt acoustic panels on blank stretches
-    fl = group(".", "SpineFelt")
-    for i, (x0, x1, side) in enumerate(((-6.15, -3.65, "s"), (-9.55, -7.05, "n"), (-3.05, -1.25, "n"), (1.85, 2.55, "s"))):
-        z0, z1 = (-4.7 - 0.025, -4.7) if side == "s" else (-7.4, -7.375)
-        boxr(fl, "Felt%d" % i, x0, x1, 1.1, 2.3, z0, z1, "felt")
-    # birch handrails on galvanised brackets along both walls: one warm line down the corridor
-    hrs = group(".", "SpineHandrails")
-    for side, zr, zw in (("S", -4.79, -4.7), ("N", -7.31, -7.4)):
+    # the hall's own skin where neighbours show the spine's walls: the pantry, the tunnel's mouth, the
+    # stair enclosure above T9 and the shaft's west face at the hall's east end
+    lining(".", "PantryLiningS", 1.53, 3.8, 0, 2.6, -7.715, -7.7, "panel", holes=[(2.2, 3.1, -0.1, 2.1, -7.8, -7.6)])
+    lining(".", "TunnelLiningS", -1.2, 1.2, 0, 2.8, -7.715, -7.7, "ribbed", holes=[(-1.0, 1.0, -0.1, 2.4, -7.8, -7.6)])
+    boxr(".", "StairLiningE", -12.315, -12.3, 2.25, 3.0, -6.8, -5.6, "concrete")
+    lining(".", "HallEndE", 4.085, 4.1, 0, 3.0, -7.4, -5.0, "paint_hall", holes=[(4.0, 4.2, -0.1, 2.25, -6.55, -5.35)])
+    for nm, z0, z1 in (("HallEndSkirtN", -7.4, -6.55), ("HallEndSkirtS", -5.35, -5.0)):
+        prism(".", nm, "z", z0, z1, [(4.085, 0), (4.067, 0), (4.067, 0.104), (4.085, 0.12)], "trim")
+    # dado: green below a painted rail at 0.9, broken by door casings and the steel posts
+    dd = group(".", "HallDado")
+    for side in ("S", "N"):
         doors = [(-8.6, -7.4), (-1.45, -0.55), (2.75, 3.65)] if side == "S" else [(-5.8, -4.2), (-1.0, 1.0), (2.2, 3.1)]
-        cols = [-10.0, -6.6, -3.2, 1.6]
-        segs, cur = [], -12.0 + 0.25
-        for a, b in doors + [(c - 0.07, c + 0.07) for c in cols] + [(4.0, 4.2)]:
-            pass
-        cuts = sorted([(a - 0.2, b + 0.2) for a, b in doors] + [(c - 0.1, c + 0.1) for c in cols] + [(3.85, 4.2)])
-        cur = -11.8
+        # the steel posts stand proud only on the north side (the south ones are inside the wall)
+        posts = (-10.0, -6.6, -3.2, 1.6) if side == "N" else ()
+        cuts = sorted([(a - 0.06, b + 0.06) for a, b in doors] + [(c - 0.07, c + 0.07) for c in posts])
+        segs, cur = [], -12.0
         for a, b in cuts:
-            if a - cur > 0.5: segs.append((cur, a))
+            if a - cur > 0.05: segs.append((cur, a))
             cur = max(cur, b)
+        if 4.1 - cur > 0.05: segs.append((cur, 4.1))
+        zf = -5.0 if side == "S" else -7.4
+        sg = -1 if side == "S" else 1
         for i, (a, b) in enumerate(segs):
-            zf = -4.7 if side == "S" else -7.4
-            zd = zf - 0.012 if side == "S" else zf + 0.012
-            boxr(hrs, "Dado%s%d" % (side, i), a - 0.15, b + 0.15, 0.1, 0.86, min(zf, zd), max(zf, zd), "felt")
-            zc = zr + (0.05 if side == "N" else -0.05)
-            boxr(hrs, "Rail%s%d" % (side, i), a, b, 0.88, 0.925, zc - 0.022, zc + 0.022, "birch")
-            for j, x in enumerate((a + 0.12, b - 0.12)):
-                boxr(hrs, "Br%s%d_%d" % (side, i, j), x - 0.012, x + 0.012, 0.86, 0.885,
-                     min(zw, zc), max(zw, zc), "galv")
-    # vent grilles (the faint wind comes from these)
+            boxr(dd, "Paint%s%d" % (side, i), a, b, 0.0, 0.9, min(zf, zf + sg * 0.004), max(zf, zf + sg * 0.004), "paint_dado")
+            zr = zf + sg * 0.022
+            prism(dd, "Rail%s%d" % (side, i), "x", a, b, [(zf, 0.885), (zr, 0.885), (zr, 0.908), (zf, 0.93)], "trim")
+    # a runner down the middle and coir mats at the two ways out
+    boxr(".", "Runner", -11.45, 3.75, 0, 0.008, -6.56, -5.84, "runner")
+    boxr(".", "MatT7", -0.6, 0.6, 0, 0.012, -7.37, -6.66, "sack")
+    boxr(".", "MatT9", -11.97, -11.55, 0, 0.012, -6.75, -5.65, "sack")
+    # vent grilles, painted out with the walls (the faint wind comes from these)
     vg = group(".", "Vents")
-    for i, (x, zf, zs) in enumerate(((-8.3, -7.4, 1), (0.9, -4.7, -1))):
-        boxr(vg, "Grille%d" % i, x - 0.25, x + 0.25, 2.3, 2.5, zf, zf + zs * 0.02, "galv")
-        for j in range(5):
-            yy = 2.33 + j * 0.034
-            boxr(vg, "Slot%d_%d" % (i, j), x - 0.22, x + 0.22, yy, yy + 0.016, zf, zf + zs * 0.021, "dark")
-    for i, (x, zf) in enumerate(((-8.3, -7.38), (0.9, -4.72))):
+    for i, (x, zf, zs) in enumerate(((-8.3, -7.4, 1), (0.9, -5.0, -1))):
+        boxr(vg, "Grille%d" % i, x - 0.2, x + 0.2, 2.35, 2.5, zf, zf + zs * 0.015, "trim")
+        for j in range(4):
+            yy = 2.37 + j * 0.032
+            boxr(vg, "Slot%d_%d" % (i, j), x - 0.17, x + 0.17, yy, yy + 0.014, zf, zf + zs * 0.016, "dark")
+    for i, (x, zf) in enumerate(((-8.3, -7.38), (0.9, -5.02))):
         point_sound(".", "VentWind%d" % i, (x, 2.4, zf), "res://assets/shared/audio/ambience/arctic_wind_muffled.ogg",
                     -20, unit=1.2, maxd=9, cutoff=900)
-    # door casings and threshold plates on the spine walls
+    # door casings: white timber into the rooms, steel at the ways out (T7, T9; T6 is the shaft's)
     frame(".", "BedroomFrame", "x", -1.0, 0.9, 2.1, -5.0, -4.68, "trim")
     frame(".", "BathFrame", "x", 3.2, 0.9, 2.1, -5.0, -4.68, "trim")
-    frame(".", "GymFrame", "x", -8.0, 1.2, 2.2, -5.0, -4.7, "steel", fw=0.05)
-    frame(".", "PantryFrame", "x", 2.65, 0.9, 2.1, -7.7, -7.4, "trim")
+    frame(".", "GymFrame", "x", -8.0, 1.2, 2.2, -5.0, -4.7, "trim")
+    frame(".", "PantryFrame", "x", 2.65, 0.9, 2.1, -7.72, -7.4, "trim")
     frame(".", "LoungeFrame", "x", -5.0, 1.6, 2.4, -7.72, -7.4, "trim", fw=0.07)
-    frame(".", "TunnelFrame", "x", 0.0, 2.0, 2.4, -7.7, -7.4, "steel", fw=0.05)
-    frame(".", "T9Frame", "z", -6.2, 1.2, 2.2, -12.3, -12.0, "steel", fw=0.05)
+    frame(".", "TunnelFrame", "x", 0.0, 2.0, 2.4, -7.72, -7.4, "steel", fw=0.05)
+    frame(".", "T9Frame", "z", -6.2, 1.2, 2.2, -12.32, -12.0, "steel", fw=0.05)
     th = group(".", "Thresholds")
     threshold(th, "Bedroom", "x", -1.0, 0.9, -5.02, -4.66, "oak")
     threshold(th, "Bath", "x", 3.2, 0.9, -5.02, -4.66, "galv")
@@ -711,32 +784,64 @@ its `advance` mode.
     threshold(th, "Tunnel", "x", 0.0, 2.0, -7.72, -7.38, "galv")
     threshold(th, "T9", "z", -6.2, 1.2, -12.32, -11.98, "galv")
     threshold(th, "BedBath", "z", -3.2, 0.9, 1.98, 2.32, "oak")
-    # spine lights: opal domes, pools with darkness between
+    # printed plates over the ways out (the station's voice, not the resident's)
+    readable(".", "PlateT7", "label", (0, 2.6, -7.397), label="TUNNEL — OBSERVATORY", kind="door_plate", em=0.028)
+    readable(".", "PlateT9", "label", (-11.997, 2.55, -6.2), (0, 90, 0), label="STAIR — L-2 · CAVERN",
+             kind="door_plate", em=0.028)
+    # hall lights: warm opal domes, pools with darkness between
+    WARM = (1.0, 0.8, 0.58)
     for i, x in enumerate((-11.0, -8.3, -1.7, 2.9)):
-        fixture(".", "SpineDome%d" % i, (x, 3.0, -6.0), groups=["l1_spine"], kind='"dome"', color=(1, 0.97, 0.92),
-                energy=1.5, light_range=4.0, dome_diameter=0.34, shadows=True)
+        fixture(".", "SpineDome%d" % i, (x, 3.0, -6.0), groups=["l1_spine"], kind='"dome"', color=WARM,
+                energy=1.6, light_range=4.0, dome_diameter=0.34, shadows=True)
     # outside the lounge door (spill into the lounge at night); unshadowed
-    fixture(".", "SpineDome4", (-5.0, 3.0, -6.0), groups=["l1_spine"], kind='"dome"', color=(1, 0.97, 0.92),
-            energy=1.2, light_range=4.0, dome_diameter=0.34, shadows=False)
+    fixture(".", "SpineDome4", (-5.0, 3.0, -6.0), groups=["l1_spine"], kind='"dome"', color=WARM,
+            energy=1.3, light_range=4.0, dome_diameter=0.34, shadows=False)
     switch("SpineSwitchE", (3.85, 1.2, -7.395), 0, "l1_spine")
-    # lived in: a boot tray and a parka on a hook rail by the way up
+    readable(".", "SwitchLblE", "label", (3.85, 1.29, -7.398), label="HALL", kind="dymo", em=0.011)
+    switch("SpineSwitchW", (-11.65, 1.2, -7.395), 0, "l1_spine")
+    readable(".", "SwitchLblW", "label", (-11.65, 1.29, -7.398), label="HALL", kind="dymo", em=0.011)
+    # by the way up: one pair of boots on a tray, the parka, a hat and the head torch on the hooks
     bt_ = group(".", "BootTray")
-    boxr(bt_, "Tray", 3.18, 3.76, 0.0, 0.02, -7.38, -7.02, "galv")
-    for i, (xx, m) in enumerate(((3.27, "dark"), (3.4, "dark"), (3.56, "frame"), (3.68, "frame"))):
-        boxc(bt_, "Sole%d" % i, (xx, 0.04, -7.2), (0.11, 0.04, 0.3), "dark")
-        boxc(bt_, "Shaft%d" % i, (xx, 0.17, -7.3), (0.1, 0.22, 0.13), m)
+    boxr(bt_, "Tray", 3.22, 3.76, 0.0, 0.02, -7.38, -7.02, "galv")
+    S.node("Boots", None, ".", instance=S.E("res://assets/shared/props/home/boots_pair.tscn"),
+           props=[("position", V(3.44, 0.02, -7.2)), ("rotation_degrees", V(0, 180, 0))])
     hk = group(".", "HookRail")
-    boxr(hk, "Rail", 3.12, 3.7, 1.62, 1.7, -7.4, -7.38, "oakf")
-    for i, xx in enumerate((3.25, 3.42, 3.59)):
+    boxr(hk, "Rail", 3.2, 3.78, 1.62, 1.7, -7.4, -7.38, "oakf")
+    for i, xx in enumerate((3.37, 3.58, 3.72)):
         cyl(hk, "Hook%d" % i, (xx, 1.66, -7.33), 0.009, 0.1, "galv", rot=(90, 0, 0), sides=6)
     pk = group(".", "Parka")
-    boxr(pk, "Body", 3.19, 3.65, 0.98, 1.6, -7.36, -7.2, "duvet")
-    boxr(pk, "Hood", 3.29, 3.55, 1.52, 1.72, -7.37, -7.22, "duvet")
-    boxr(pk, "Zip", 3.415, 3.425, 1.0, 1.58, -7.201, -7.198, "dark")
-    switch("SpineSwitchW", (-11.65, 1.2, -7.395), 0, "l1_spine")
+    boxr(pk, "Body", 3.19, 3.55, 0.98, 1.6, -7.36, -7.2, "duvet")
+    boxr(pk, "Hood", 3.25, 3.49, 1.52, 1.72, -7.37, -7.22, "duvet")
+    boxr(pk, "Zip", 3.365, 3.375, 1.0, 1.58, -7.201, -7.198, "dark")
+    ht_ = group(".", "Hat")
+    cyl(ht_, "Crown", (3.58, 1.52, -7.345), 0.085, 0.05, "rug_navy", rot=(90, 0, 0), sides=16)
+    boxr(ht_, "Band", 3.495, 3.665, 1.43, 1.48, -7.375, -7.315, "rug_navy")
+    ht2 = group(".", "HeadTorch")
+    boxr(ht2, "Strap", 3.71, 3.73, 1.36, 1.64, -7.36, -7.35, "dark")
+    boxr(ht2, "Lamp", 3.695, 3.745, 1.35, 1.4, -7.37, -7.33, "dark")
+    cyl(ht2, "Lens", (3.72, 1.375, -7.328), 0.015, 0.006, "chrome", rot=(90, 0, 0), sides=12)
     model(".", "Extinguisher", "res://assets/library/models/korean_fire_extinguisher_01/korean_fire_extinguisher_01.gltf",
-          (-11.55, 0, -4.88), yaw=0)
-    solid(".", "ExtinguisherSolid", (-11.55, 0.33, -4.86), (0.3, 0.66, 0.26))
+          (-11.55, 0, -5.16), yaw=0)
+    solid(".", "ExtinguisherSolid", (-11.55, 0.33, -5.14), (0.3, 0.66, 0.26))
+    # things on the walls: the month on a printed calendar by the door out, a hall mirror opposite the hooks,
+    # a star chart (the observatory is the far end of T7), a clock, a radiator
+    readable(".", "Calendar", "note", (1.9, 1.5, -7.397), paper="log_sheet", pen="biro", mount="pinned",
+             size=(0.3, 0.4), em=0.02, header="DECEMBER", column_titles="MON|TUE|WED|THU|FRI|SAT|SUN",
+             columns=[0.0, 0.143, 0.286, 0.429, 0.571, 0.714, 0.857],
+             writing="|1 x|2 x|3 x|4 x|5 W|6 W\n7 x|8|9|10|11|12|13 *\n14|15|16|17|18|19|20\n21 sol.|22|23|24|25|26|27\n"
+                     "28|29|30|31|||\nW = whiteout, stayed in\n* filters\nx = rope line walked",
+             text="December, filled in by hand. Days 1-4 and 7 crossed off (\"x = rope line walked\"); 5 and 6 marked W "
+                  "(\"whiteout, stayed in\"). The 13th starred: filters. The 21st: sol.")
+    S.node("HallPainting", None, ".", instance=S.E("res://assets/shared/props/home/painting_landscape.tscn"),
+           props=[("position", V(2.18, 1.58, -5.0)), ("rotation_degrees", V(0, 0, 0))])
+    sc_ = group(".", "StarChart")
+    boxr(sc_, "Frame", -5.18, -4.62, 1.25, 1.95, -5.025, -5.0, "frame")
+    art(".", "StarChartPrint", "res://places/arctic-station/art/l1_star_chart.png", (-4.9, 1.6, -5.0265),
+        (0, 180, 0), (0.5, 0.625), 0.8)
+    S.node("HallClock", None, ".", instance=S.E("res://assets/shared/props/home/wall_clock.tscn"),
+           props=[("position", V(-2.1, 2.1, -7.4)), ("rotation_degrees", V(0, 180, 0))])
+    S.node("HallRadiator", None, ".", instance=S.E("res://assets/shared/props/home/radiator_column.tscn"),
+           props=[("position", V(-2.3, 0.15, -5.02)), ("rotation_degrees", V(0, 180, 0))])
 
     # ================================================================== lounge (domestic, the light well)
     room("Lounge", (-5.0, 0, -10.7), (6.0, 3.0, 6.0), "paint_clay", floor="oak", trim="trim", skip="s",
@@ -855,8 +960,6 @@ its `advance` mode.
            props=[("position", V(-3.3, 0, -11.2)), ("rotation_degrees", V(0, 100, 0))])
     model(".", "SideTable", "res://assets/library/models/side_table_01/side_table_01.gltf", (-3.3, 0, -12.2))
     solid(".", "SideTableSolid", (-3.3, 0.27, -12.2), (0.55, 0.55, 0.45))
-    S.node("Mug", None, ".", instance=S.E("res://assets/library/models/arctic_white_mug/arctic_white_mug.gltf"),
-           props=[("position", V(-3.18, 0.553 - 0.282 * 0.006, -12.1)), ("scale", V(0.006, 0.006, 0.006))])
     S.node("ChairBook", None, ".", instance=S.E("res://assets/shared/props/book_face_down.tscn"),
            props=[("position", V(-3.38, 0.553, -12.28)), ("rotation_degrees", V(0, 20, 0))])
     ct = group(".", "CoffeeTable", coll=True)
@@ -866,21 +969,32 @@ its `advance` mode.
     boxc(ct, "Shelf", (-4.95, 0.1, -10.75), (0.5, 0.03, 0.9), "oakf")
     boxc(ct, "ApronN", (-4.95, 0.365, -11.25), (0.45, 0.06, 0.03), "oakf")
     boxc(ct, "ApronS", (-4.95, 0.365, -10.25), (0.45, 0.06, 0.03), "oakf")
-    S.node("TableBook", None, ".", instance=S.E("res://assets/shared/props/book_face_down.tscn"),
-           props=[("position", V(-4.98, 0.44, -10.95)), ("rotation_degrees", V(0, 78, 0))])
-    S.node("TableMug", None, ".", instance=S.E("res://assets/library/models/arctic_white_mug/arctic_white_mug.gltf"),
-           props=[("position", V(-4.84, 0.44 - 0.282 * 0.006, -10.4)), ("scale", V(0.006, 0.006, 0.006))])
-    # lived in: yesterday's paper on the table, magazines and a box game on the shelf below, a throw on
-    # the sofa, slippers kicked off by it, a stack of books by the armchair
-    boxc(".", "Paper", (-5.05, 0.443, -10.48), (0.3, 0.004, 0.42), "paper", rot=(0, 14, 0))
+    # the jigsaw, two-thirds done (a winter valley) and the lid's picture propped on the shelf below
+    art(".", "Jigsaw", "res://places/arctic-station/art/l1_jigsaw.png", (-4.95, 0.4415, -10.75), (-90, -90, 0),
+        (0.6, 0.4), 0.85)
+    # lived in: magazines and the jigsaw box on the shelf below, a throw on the sofa, a stack of books by
+    # the armchair, basil seedlings on a stool in the daylight under the well
     for i, (yy, dz, rr, m) in enumerate(((0.12, -0.2, 6, "rug_navy"), (0.128, -0.17, -9, "paper"), (0.136, 0.25, 3, "curtain"))):
         boxc(".", "UnderShelf%d" % i, (-4.95, yy, -10.75 + dz), (0.24, 0.008, 0.32), m, rot=(0, rr, 0))
     model(".", "Throw", "res://assets/library/models/arctic_folded_textile/arctic_folded_textile.gltf",
           (-6.45, 0.47, -11.5), yaw=12, scale=1.8)
-    for i, (xx, zz, yw) in enumerate(((-5.92, -11.95, 20), (-5.78, -12.08, 38))):
-        sl = group(".", "Slipper%d" % i)
-        boxc(sl, "Sole", (xx, 0.025, zz), (0.1, 0.03, 0.27), "dark", rot=(0, yw, 0))
-        boxc(sl, "Upper", (xx, 0.06, zz), (0.095, 0.05, 0.2), "felt", rot=(0, yw, 0))
+    st_ = group(".", "SeedStool", coll=True)
+    cyl(st_, "Seat", (-6.1, 0.44, -9.35), 0.17, 0.03, "oakf", sides=18)
+    for i, a in enumerate((0, 120, 240)):
+        dx, dz = 0.12 * math.cos(math.radians(a)), 0.12 * math.sin(math.radians(a))
+        cyl(st_, "Leg%d" % i, (-6.1 + dx, 0.212, -9.35 + dz), 0.014, 0.425, "oakf", sides=8)
+    sd = group(".", "SeedTray")
+    boxr(sd, "Tray", -6.28, -5.92, 0.455, 0.515, -9.46, -9.24, "dark")
+    boxr(sd, "Soil", -6.27, -5.93, 0.515, 0.518, -9.45, -9.25, "soil")
+    for i in range(15):
+        cx, cz = -6.23 + (i % 5) * 0.07, -9.42 + (i // 5) * 0.075
+        h_ = 0.03 + 0.012 * ((i * 7) % 3)
+        cyl(sd, "Stem%d" % i, (cx, 0.518 + h_ / 2, cz), 0.0018, h_, "leaf", sides=4)
+        for j, yw in enumerate((i * 37 % 180, i * 37 % 180 + 180)):
+            boxc(sd, "Leaf%d_%d" % (i, j), (cx + 0.012 * math.cos(math.radians(yw)), 0.518 + h_,
+                 cz - 0.012 * math.sin(math.radians(yw))), (0.022, 0.003, 0.013), "leaf", rot=(0, yw, 12))
+    readable(".", "SeedLabel", "note", (-6.1, 0.485, -9.239), paper="tape", pen="black", mount="none",
+             size=(0.16, 0.028), em=0.018, writing="basil · sown 28/11")
     for i, (yy, yw, b) in enumerate(((0.0, 8, "book_closed"), (0.04, -14, "book_closed"), (0.08, 3, "book_closed"))):
         S.node("FloorBook%d" % i, None, ".", instance=S.E("res://assets/shared/props/%s.tscn" % b),
                props=[("position", V(-2.62, 0.013 + yy, -10.55)), ("rotation_degrees", V(0, yw, 0))])
@@ -889,7 +1003,7 @@ its `advance` mode.
     cyl(fl_, "Base", (-6.75, 0.012, -12.4), 0.16, 0.024, "dark", sides=20)
     cyl(fl_, "Pole", (-6.75, 0.7, -12.4), 0.011, 1.36, "galv", sides=8)
     fixture(".", "FloorLampLight", (-6.75, 1.48, -12.4), groups=["l1_lounge"], kind='"lamp"',
-            color=(1.0, 0.82, 0.62), energy=2.4, light_range=4.2, source_glow=0.5, shadows=False)
+            color=(1.0, 0.78, 0.55), energy=2.4, light_range=4.2, source_glow=0.5, shadows=False)
     # tall bookcase on the west wall (books face +X into the room)
     S.node("LoungeBookcase", "Node3D", ".", props=[
         ("position", V(-7.68, 0, -9.25)), ("rotation_degrees", V(0, 90, 0)),
@@ -903,14 +1017,14 @@ its `advance` mode.
         ("height", "0.86"), ("levels", "2"), ("seed", "41"), ("fill", "0.7"), ("extras_chance", "0.3"),
         ("frame_material", mat("oakf")), ("side_edge_material", mat("oakf")), ("shelf_material", mat("oakf")),
         ("edge_material", mat("oakf"))])
-    for nm, xx, art in (("PicCoast", -5.45, "l1_pic_coast.png"), ("PicFern", -4.6, "l1_pic_fern.png")):
+    for nm, xx, pic in (("PicCoast", -5.45, "l1_pic_coast.png"), ("PicFern", -4.6, "l1_pic_fern.png")):
         g_ = group(".", nm)
         boxr(g_, "Frame", xx - 0.21, xx + 0.21, 1.2, 1.72, -13.7, -13.675, "frame")
         S.node(nm + "Picture", "MeshInstance3D", ".", props=[
             ("position", V(xx, 1.46, -13.672)),
             ("mesh", S.sub("QuadMesh", [("size", "Vector2(0.34, 0.44)")])),
             ("material_override", S.sub("StandardMaterial3D", [
-                ("albedo_texture", S.E("res://places/arctic-station/art/" + art)), ("roughness", "0.75")]))])
+                ("albedo_texture", S.E("res://places/arctic-station/art/" + pic)), ("roughness", "0.75")]))])
     model(".", "PlantTall", "res://assets/library/models/potted_plant_01/potted_plant_01.gltf", (-2.5, 0, -13.2))
     cyl(".", "PlantTallSaucer", (-2.5, 0.012, -13.2), 0.27, 0.024, "dark", sides=20)
     solid(".", "PlantTallSolid", (-2.5, 0.4, -13.2), (0.6, 0.8, 0.6))
@@ -924,8 +1038,9 @@ its `advance` mode.
            props=[("position", V(-3.2, 0, -9.0)), ("rotation_degrees", V(0, -95, 0))])
     modelw(".", "DeskLamp", "res://assets/library/models/arctic_table_lamp/arctic_table_lamp.gltf",
            (-2.3, 0.75, -9.75), offset=(-14.46, -2.20, -5.79))
-    fixture(".", "DeskLight", (-2.3, 1.177, -9.75), groups=["l1_lounge"], kind='"lamp"',
-            color=(1.0, 0.82, 0.62), energy=1.5, light_range=2.6, source_glow=0.5, shadows=False)
+    hide_lamp_shade("DeskLamp")
+    fixture(".", "DeskLight", (-2.3, 0.75 + 0.46, -9.75), groups=["l1_lounge"], kind='"lamp"',
+            color=(1.0, 0.78, 0.55), energy=1.5, light_range=2.6, source_glow=0.5, shadows=False)
     S.node("DeskBook", None, ".", instance=S.E("res://assets/shared/props/book_closed.tscn"),
            props=[("position", V(-2.3, 0.75, -8.4)), ("rotation_degrees", V(0, 8, 0))])
     # work in progress: an open notebook, loose sheets, a pen, a mug
@@ -936,14 +1051,29 @@ its `advance` mode.
     boxc(dw, "SheetA", (-2.36, 0.752, -9.25), (0.297, 0.003, 0.21), "paper", rot=(0, 9, 0))
     boxc(dw, "SheetB", (-2.34, 0.755, -9.2), (0.297, 0.003, 0.21), "paper", rot=(0, -4, 0))
     cyl(dw, "Pen", (-2.55, 0.759, -8.86), 0.0045, 0.14, "dark", rot=(90, 30, 0), sides=6)
+    readable(dw, "NotebookPage", "note", (-2.62, 0.766, -8.98), (-90, -96, 0), paper="plain", pen="pencil",
+             mount="none", size=(0.14, 0.19), em=0.017,
+             writing="stake, met hut\n1 Dec  112 cm\n4 Dec  118\n7 Dec  131 (W)\n~2.7 cm a day\nshovel roof by 20th?")
     S.node("DeskMug", None, ".", instance=S.E("res://assets/library/models/arctic_white_mug/arctic_white_mug.gltf"),
            props=[("position", V(-2.25, 0.75 - 0.282 * 0.006, -8.75)), ("scale", V(0.006, 0.006, 0.006))])
     pb = group(".", "Pinboard")
     boxr(pb, "Frame", -2.03, -2.0, 1.15, 1.85, -9.45, -8.4, "birch")
     boxr(pb, "Felt", -2.04, -2.03, 1.18, 1.82, -9.42, -8.43, "felt")
-    for k, (zc, yc, w, h, rr) in enumerate(((-9.2, 1.62, 0.21, 0.28, 3), (-8.85, 1.66, 0.15, 0.21, -4),
-                                             (-8.7, 1.36, 0.21, 0.15, 2), (-9.15, 1.32, 0.18, 0.18, -2))):
-        boxc(pb, "Note%d" % k, (-2.044, yc, zc), (0.002, h, w), "paper", rot=(rr, 0, 0))
+    readable(pb, "Drill", "note", (-2.042, 1.5, -9.19), (0, -90, 0), paper="lined_sheet", pen="biro",
+             size=(0.2, 0.27), em=0.017, tilt=-2,
+             writing="WHITEOUT DRILL\n1. clip on to the rope line\n2. radio the tower\n3. head torch + spare\n"
+                     "4. flags every 10 m\nnever, ever off the rope")
+    readable(pb, "Filters", "note", (-2.042, 1.7, -8.76), (0, -90, 0), paper="index_card", pen="pencil",
+             size=(0.15, 0.09), em=0.017, tilt=3,
+             writing="Sun 13: change air filters\n(plant room + bedroom vent)\nspares: pantry, top shelf")
+    readable(pb, "Jigsaw", "note", (-2.042, 1.47, -8.6), (0, -90, 0), paper="sticky", pen="biro",
+             size=(0.09, 0.09), em=0.017, tilt=-4, writing="jigsaw: 2 edge\nbits missing.\nunder sofa?")
+    readable(pb, "Library", "note", (-2.042, 1.29, -8.82), (0, -90, 0), paper="index_card", pen="biro",
+             size=(0.15, 0.09), em=0.017, tilt=-1,
+             writing="back to the library:\nOvid, Tristia\nHesiod (Loeb), gym shelf")
+    # one quote in the lounge: Seneca on staying put (framed, between the pinboard and the print)
+    readable(".", "QuoteSeneca", "quote", (-2.0, 1.62, -9.84), (0, -90, 0), quote="seneca-ep-2-1",
+             style="framed", size=(0.36, 0.26))
     # a slim convector heater on the south wall, west of the door
     ht = group(".", "Heater")
     boxr(ht, "Body", -7.4, -6.2, 0.15, 0.7, -7.8, -7.72, "steel")
@@ -958,8 +1088,8 @@ its `advance` mode.
             ("albedo_texture", S.E("res://places/arctic-station/art/l1_print_meadow.png")), ("roughness", "0.7")]))])
     # lounge wall lights: two plain uplighters, on the circuit with the floor lamp
     for nm, pos, yaw in (("UplightW", (-7.985, 2.15, -8.55), -90), ("UplightE", (-2.015, 2.15, -12.6), 90)):
-        fixture(".", nm, pos, (0, yaw, 0), groups=["l1_lounge"], kind='"sconce"', color=(1.0, 0.94, 0.88),
-                energy=0.45, light_range=4.0, source_glow=0.5, shadows=False)
+        fixture(".", nm, pos, (0, yaw, 0), groups=["l1_lounge"], kind='"sconce"', color=(1.0, 0.8, 0.6),
+                energy=0.6, light_range=4.0, source_glow=0.5, shadows=False)
     switch("LoungeSwitch", (-3.65, 1.2, -7.725), 180, "l1_lounge")
     point_sound(".", "LanternWind", (-5.0, 5.5, -10.7), "res://assets/shared/audio/ambience/arctic_wind_muffled.ogg",
                 -18, unit=2.0, maxd=12)
@@ -979,35 +1109,56 @@ its `advance` mode.
     boxr(bs, "W", -3.98, -3.962, 0, 0.12, -4.662, 0.3, "trim")
     door("BedroomDoor", (-1.43, -4.73), 0, -90, 0.86, 2.07)
     door("BedBathDoor", (2.15, -3.635), -90, -100, 0.86, 2.07, start_open=False)
-    # bed: birch frame, white sheets, rust duvet; one side slept in
+    # bed: a 1.2 m single-and-a-half, birch frame, white sheets, rust duvet turned back; two pillows
+    # stacked (one person reads in bed), one bedside table
     bed = group(".", "Bed", coll=False)
-    boxr(bed, "Base", -3.95, -1.9, 0.1, 0.32, -2.5, -1.1, "oakf")
-    for i, (xx, zz) in enumerate(((-3.89, -2.44), (-1.96, -2.44), (-3.89, -1.16), (-1.96, -1.16))):
+    boxr(bed, "Base", -3.95, -1.9, 0.1, 0.32, -2.3, -1.1, "oakf")
+    for i, (xx, zz) in enumerate(((-3.89, -2.24), (-1.96, -2.24), (-3.89, -1.16), (-1.96, -1.16))):
         boxc(bed, "Leg%d" % i, (xx, 0.05, zz), (0.1, 0.1, 0.1), "oakf")
-    boxr(bed, "Headboard", -3.98, -3.91, 0.0, 1.05, -2.58, -1.02, "oakf")
-    boxr(bed, "HeadboardCap", -3.99, -3.9, 1.05, 1.09, -2.6, -1.0, "oakf")
-    boxr(bed, "Mattress", -3.9, -1.93, 0.32, 0.54, -2.47, -1.13, "linen")
-    boxr(bed, "Duvet", -3.3, -1.92, 0.54, 0.575, -2.5, -1.1, "duvet")
-    cyl(bed, "DuvetFootRoll", (-1.92, 0.545, -1.8), 0.03, 1.4, "duvet", rot=(90, 0, 0), sides=10)
-    cyl(bed, "DuvetTopRoll", (-3.3, 0.56, -1.8), 0.035, 1.4, "linen", rot=(90, 0, 0), sides=10)
+    boxr(bed, "Headboard", -3.98, -3.91, 0.0, 1.05, -2.38, -1.02, "oakf")
+    boxr(bed, "HeadboardCap", -3.99, -3.9, 1.05, 1.09, -2.4, -1.0, "oakf")
+    boxr(bed, "Mattress", -3.9, -1.93, 0.32, 0.54, -2.27, -1.13, "linen")
+    boxr(bed, "Duvet", -3.3, -1.92, 0.54, 0.575, -2.3, -1.1, "duvet")
+    cyl(bed, "DuvetFootRoll", (-1.92, 0.545, -1.7), 0.03, 1.2, "duvet", rot=(90, 0, 0), sides=10)
+    cyl(bed, "DuvetTopRoll", (-3.3, 0.56, -1.7), 0.035, 1.2, "linen", rot=(90, 0, 0), sides=10)
     boxr(bed, "DuvetTurned", -3.3, -2.75, 0.575, 0.6, -1.72, -1.1, "duvet", rot=(0, 0, -3))
-    boxr(bed, "SideDrop", -3.3, -1.92, 0.3, 0.56, -2.515, -2.495, "duvet")
+    boxr(bed, "SideDrop", -3.3, -1.92, 0.3, 0.56, -2.315, -2.295, "duvet")
     boxr(bed, "SideDropS", -3.3, -1.92, 0.3, 0.56, -1.105, -1.085, "duvet")
-    solid(".", "BedSolid", (-2.93, 0.3, -1.8), (2.06, 0.6, 1.5))
-    model(".", "PillowUsed", "res://assets/library/models/arctic_pillow/arctic_pillow.gltf", (-3.66, 0.54, -1.47),
+    solid(".", "BedSolid", (-2.93, 0.3, -1.7), (2.06, 0.6, 1.3))
+    model(".", "PillowUsed", "res://assets/library/models/arctic_pillow/arctic_pillow.gltf", (-3.66, 0.54, -1.6),
           rot=(0, 97, 0), scale=0.5)
-    model(".", "PillowNeat", "res://assets/library/models/arctic_pillow/arctic_pillow.gltf", (-3.68, 0.54, -2.15),
-          rot=(0, 90, 0), scale=0.5)
-    for nm, zz in (("BedsideN", -2.85), ("BedsideS", -0.75)):
+    model(".", "PillowStacked", "res://assets/library/models/arctic_pillow/arctic_pillow.gltf", (-3.72, 0.6, -1.66),
+          rot=(-12, 84, 0), scale=0.5)
+    for nm, zz in (("BedsideS", -0.75),):
         model(".", nm, "res://assets/library/models/side_table_01/side_table_01.gltf", (-3.68, 0, zz))
         solid(".", nm + "Solid", (-3.68, 0.27, zz), (0.5, 0.55, 0.5))
     modelw(".", "BedsideLamp", "res://assets/library/models/arctic_table_lamp/arctic_table_lamp.gltf",
            (-3.72, 0.553, -0.62), offset=(-14.46, -2.20, -5.79))
-    fixture(".", "BedsideLight", (-3.72, 0.98, -0.62), groups=["l1_bedroom_lamp"], kind='"lamp"',
-            color=(1.0, 0.76, 0.52), energy=0.7, light_range=3.0, source_glow=0.5, shadows=False, clickable=True)
-    S.node("BedsideBook", None, ".", instance=S.E("res://assets/shared/props/book_closed.tscn"),
-           props=[("position", V(-3.6, 0.553, -0.9)), ("rotation_degrees", V(0, 74, 0))])
-    cyl(".", "WaterGlass", (-3.5, 0.6, -0.72), 0.033, 0.095, "water", sides=14)
+    hide_lamp_shade("BedsideLamp")
+    fixture(".", "BedsideLight", (-3.72, 0.553 + 0.46, -0.62), groups=["l1_bedroom_lamp"], kind='"lamp"',
+            color=(1.0, 0.76, 0.52), energy=1.0, light_range=3.0, source_glow=0.5, shadows=False, clickable=True)
+    # tonight's book face down on the duvet; the alarm clock turned to the pillow; a glass of water
+    S.node("BedBook", None, ".", instance=S.E("res://assets/shared/props/book_face_down.tscn"),
+           props=[("position", V(-2.6, 0.575, -1.35)), ("rotation_degrees", V(0, -62, 0))])
+    model(".", "AlarmClock", "res://assets/library/models/alarm_clock_01/alarm_clock_01.gltf", (-3.55, 0.553, -0.86),
+          yaw=150)
+    cyl(".", "WaterGlass", (-3.86, 0.6, -0.92), 0.033, 0.095, "water", sides=14)
+    # one quote, read from the pillow: the midnight poem (the moon down, the Pleiades set, and I sleep alone)
+    readable(".", "QuoteMidnight", "quote", (-3.98, 1.58, -0.72), (0, 90, 0), quote="midnight-poem",
+             style="framed", size=(0.46, 0.36), em=0.03)
+    # Latin and stars on index cards by the window, pinned to the plaster
+    for nm, x_, y_, tl, wr in (
+            ("CardHiems", 1.16, 1.53, -3, "hiems, hiemis (f.)\nwinter; a storm\nHor. 'informis hiemes'"),
+            ("CardMorari", 1.52, 1.56, 2, "morari: to stay, linger\nsecum morari:\nkeep one's own company"),
+            ("CardPleiades", 1.34, 1.38, -1, "Pleiades 'set' at\nmidnight? not in Dec.\nspring? see hall chart")):
+        readable(".", nm, "note", (x_, y_, 0.3), (0, 180, 0), paper="index_card", pen="biro",
+                 size=(0.15, 0.09), em=0.017, tilt=tl, writing=wr)
+    # the dressing gown on a hook by the bath door
+    dg = group(".", "DressingGown")
+    cyl(dg, "Hook", (1.97, 1.72, -4.15), 0.008, 0.07, "chrome", rot=(0, 0, 90), sides=6)
+    boxr(dg, "Shoulders", 1.88, 1.985, 1.42, 1.72, -4.3, -4.0, "towel")
+    boxr(dg, "Body", 1.86, 1.985, 0.62, 1.44, -4.36, -3.94, "towel", rot=(0, 0, 1.5))
+    boxr(dg, "Belt", 1.85, 1.865, 0.9, 1.25, -4.12, -4.08, "towel")
     boxr(".", "BedRug", -3.3, -1.7, 0, 0.012, -0.98, 0.02, "rug_navy")
     # wardrobe: birch carcass, painted doors, on the east wall
     wd = group(".", "Wardrobe", coll=True)
@@ -1044,7 +1195,7 @@ its `advance` mode.
     for i, (yy, yw) in enumerate(((0.0, 4), (0.04, -11), (0.08, 17), (0.12, -3))):
         S.node("BedFloorBook%d" % i, None, ".", instance=S.E("res://assets/shared/props/book_closed.tscn"),
                props=[("position", V(-3.72, yy, -3.4)), ("rotation_degrees", V(0, yw, 0))])
-    fixture(".", "BedroomCeiling", (-1.0, 3.0, -2.2), groups=["l1_bedroom"], kind='"dome"', color=(1.0, 0.92, 0.82),
+    fixture(".", "BedroomCeiling", (-1.0, 3.0, -2.2), groups=["l1_bedroom"], kind='"dome"', color=(1.0, 0.8, 0.58),
             energy=1.3, light_range=6.0, dome_diameter=0.38, shadows=True)
     switch("BedroomSwitch", (-0.25, 1.2, -4.675), 0, "l1_bedroom")
 
@@ -1054,19 +1205,19 @@ its `advance` mode.
     lining(".", "BathLiningN", 2.3, 4.1, 0, 2.6, -4.7, -4.68, "tile_wall", holes=[(2.75, 3.65, -0.1, 2.1, -4.8, -4.6)])
     lining(".", "BathLiningW", 2.3, 2.32, 0, 2.6, -4.68, -0.7, "tile_wall", holes=[(2.2, 2.4, -0.1, 2.1, -3.65, -2.75)])
     door("BathDoor", (2.765, -4.73), 0, -100, 0.86, 2.07)
+    # basin, mirror cabinet and WC on the east wall (shared home fittings), towel rail opposite
+    H = "res://assets/shared/props/home/"
+    for nm, f_, pos, yw in (("Basin", "basin_pedestal", (3.88, 0, -3.3), 90), ("WC", "toilet_home", (3.8, 0, -2.3), 90),
+                            ("MirrorCabinet", "mirror_cabinet", (4.04, 1.55, -3.3), 90),
+                            ("TowelRail", "towel_rail", (2.382, 1.25, -2.3), -90)):
+        S.node(nm, None, ".", instance=S.E(H + f_ + ".tscn"),
+               props=[("position", V(*pos)), ("rotation_degrees", V(0, yw, 0))])
+    readable(".", "MirrorNote", "note", (3.959, 1.8, -3.16), (0, -90, 0), paper="sticky", pen="biro",
+             size=(0.08, 0.08), em=0.017, tilt=4, writing="4 min\nshowers.\ntank 2/3")
+    tb_ = group(".", "Toothbrush")
+    cyl(tb_, "Glass", (4.02, 1.04, -3.5), 0.028, 0.09, "glass", sides=12)
+    cyl(tb_, "Brush", (4.015, 1.1, -3.5), 0.006, 0.18, "flag", rot=(0, 0, 8), sides=6)
     bt = group(".", "BathFittings", coll=True)
-    # basin + mirror cabinet (east wall)
-    boxr(bt, "Basin", 3.66, 4.1, 0.7, 0.86, -3.55, -3.05, "ceramic")
-    boxr(bt, "Bowl", 3.72, 4.02, 0.74, 0.9, -3.48, -3.12, "ceramic", op="2")
-    boxr(bt, "Cabinet", 3.96, 4.1, 1.25, 1.95, -3.6, -3.0, "trim")
-    boxr(bt, "Mirror", 3.955, 3.962, 1.28, 1.92, -3.57, -3.03, "mirror")
-    cyl(bt, "Tap", (4.03, 0.93, -3.3), 0.014, 0.12, "chrome", sides=10)
-    boxr(bt, "Spout", 3.94, 4.04, 0.97, 0.99, -3.31, -3.29, "chrome")
-    # WC
-    boxr(bt, "Cistern", 3.92, 4.1, 0.38, 0.86, -2.56, -2.08, "ceramic")
-    boxr(bt, "Pan", 3.45, 3.95, 0.0, 0.4, -2.5, -2.14, "ceramic")
-    boxr(bt, "Seat", 3.42, 3.95, 0.4, 0.43, -2.52, -2.12, "ceramic")
-    boxr(bt, "Flush", 4.0, 4.06, 0.86, 0.875, -2.36, -2.28, "chrome")
     # shower at the far (south) end
     boxr(bt, "Tray", 2.32, 4.1, 0.0, 0.04, -1.9, -0.7, "ceramic")
     boxr(bt, "Riser", 3.17, 3.2, 1.0, 2.05, -0.73, -0.7, "chrome")
@@ -1079,18 +1230,13 @@ its `advance` mode.
     cyl(".", "ShowerHead", (3.185, 2.06, -0.82), 0.06, 0.02, "chrome", sides=16)
     cyl(".", "BottleA", (2.37, 1.42, -1.25), 0.03, 0.2, "towel", sides=10)
     cyl(".", "BottleB", (2.37, 1.39, -1.05), 0.028, 0.14, "ceramic", sides=10)
-    tw = group(".", "TowelRail")
-    tube(tw, "Bar", (2.38, 1.12, -2.65), (2.38, 1.12, -1.95), 0.011, "chrome")
-    boxr(tw, "BracketA", 2.32, 2.38, 1.11, 1.13, -2.67, -2.63, "chrome")
-    boxr(tw, "BracketB", 2.32, 2.38, 1.11, 1.13, -1.97, -1.93, "chrome")
-    boxr(tw, "Towel", 2.355, 2.405, 0.55, 1.135, -2.6, -2.02, "towel")
     boxr(".", "BathMat", 2.5, 3.3, 0, 0.012, -2.5, -2.0, "linen")
-    fixture(".", "BathCeiling", (3.2, 2.6, -2.8), groups=["l1_bath"], kind='"dome"', color=(1.0, 0.95, 0.9),
+    fixture(".", "BathCeiling", (3.2, 2.6, -2.8), groups=["l1_bath"], kind='"dome"', color=(1.0, 0.84, 0.66),
             energy=1.0, light_range=4.0, dome_diameter=0.3, shadows=True)
     switch("BathSwitch", (3.85, 1.2, -4.675), 0, "l1_bath")
 
     # ================================================================== gym (station)
-    room("Gym", (-8.15, 0, -1.7), (7.7, 3.2, 6.0), "panel", floor="rubber", ceiling="ceiling", trim="skirting",
+    room("Gym", (-8.15, 0, -1.7), (7.7, 3.2, 6.0), "paint_hall", floor="rubber", ceiling="ceiling", trim="trim",
          skip="n", footstep="carpet", openings=[("s", -0.65, 1.6, 1.0, 1.25, False)])   # lightbox x -8.8, y 1.25..2.25
     # birch-ply wall protection to 1.15 m (gym walls take knocks; it also stops the room being all white)
     gp = group(".", "GymPly")
@@ -1099,9 +1245,19 @@ its `advance` mode.
     lining(gp, "N", -12.0, -4.3, 0.0, 1.15, -4.7, -4.682, "birch", holes=[(-8.6, -7.4, -0.1, 1.3, -4.8, -4.6)])
     boxr(gp, "CapS", -12.0, -4.3, 1.15, 1.17, 1.27, 1.3, "trim")
     boxr(gp, "CapW", -12.0, -11.97, 1.15, 1.17, -4.7, 1.3, "trim")
-    gf = group(".", "GymFelt")
-    boxr(gf, "E", -4.325, -4.3, 0.4, 2.6, -3.9, -0.4, "felt")
-    boxr(gf, "W", -12.0, -11.975, 0.4, 2.6, 0.0, 1.1, "felt")
+    # the training board on the east wall: a whiteboard in an aluminium frame, last week in marker
+    wb = group(".", "Whiteboard")
+    boxr(wb, "Frame", -4.32, -4.3, 1.08, 1.92, -3.02, -1.78, "galv")
+    boxr(wb, "Tray", -4.37, -4.3, 1.06, 1.08, -2.7, -2.1, "galv")
+    cyl(wb, "Marker", (-4.34, 1.093, -2.3), 0.008, 0.13, "dark", rot=(90, 0, 0), sides=8)
+    readable(wb, "Board", "note", (-4.321, 1.5, -2.4), (0, -90, 0), paper="plain", pen="marker", mount="none",
+             size=(1.2, 0.8), em=0.075,
+             writing="WK 49  run km: 5  5  6  10*  10*\nbike: 30 min × 2\nKB swings 5 × 20 (16 kg)\n"
+                     "* whiteout: treadmill\nWK 50  Mon: run 6 ...")
+    readable(".", "QuoteHesiod", "quote", (-10.15, 1.62, 1.3), (0, 180, 0), quote="hesiod-sweat", style="taped")
+    # a towel over the bench, a water bottle by the treadmill
+    boxr(".", "BenchTowel", -10.95, -10.62, 0.47, 0.5, -2.35, -2.05, "towel", rot=(0, 8, 0))
+    cyl(".", "WaterBottle", (-9.25, 0.11, -1.15), 0.035, 0.22, "steel", sides=12)
     lb2 = group(".", "GymLightboxFrame")
     boxr(lb2, "Face", -9.66, -7.94, 1.19, 2.31, 1.26, 1.31, "steel")
     boxr(lb2, "FaceHole", -9.6, -8.0, 1.25, 2.25, 1.2, 1.4, "steel", op="2")
@@ -1134,7 +1290,7 @@ its `advance` mode.
     boxr(mi, "Glass", -11.965, -11.958, 0.3, 2.1, -2.98, -1.02, "mirror")
     for i, x in enumerate((-10.3, -6.2)):
         fixture(".", "GymPanel%d" % i, (x, 3.2, -1.7), groups=["l1_gym"], kind='"panel"', panel_size=(0.6, 1.2),
-                color=(1.0, 0.98, 0.95), energy=1.1, light_range=6.0, source_glow=0.3, shadows=(i == 0))
+                color=(1.0, 0.88, 0.74), energy=1.1, light_range=6.0, source_glow=0.3, shadows=(i == 0))
     S.node("GymPoster", "MeshInstance3D", ".", props=[
         ("position", V(-6.1, 1.62, 1.292)), ("rotation_degrees", V(0, 180, 0)),
         ("mesh", S.sub("QuadMesh", [("size", "Vector2(0.42, 0.63)")])),
@@ -1203,9 +1359,35 @@ its `advance` mode.
     boxr(fz, "Plinth", 2.12, 3.18, 0.0, 0.06, -10.66, -10.1, "dark")
     point_sound(".", "FreezerHum", (2.65, 0.4, -10.4), "res://assets/shared/audio/ambience/arctic_fridge_hum.ogg",
                 -20, unit=1.0, maxd=8)
-    fixture(".", "PantryDome", (2.65, 2.6, -9.2), groups=["l1_pantry"], kind='"dome"', color=(1.0, 0.97, 0.93),
+    fixture(".", "PantryDome", (2.65, 2.6, -9.2), groups=["l1_pantry"], kind='"dome"', color=(1.0, 0.84, 0.64),
             energy=1.2, light_range=4.5, dome_diameter=0.3, shadows=True)
-    switch("PantrySwitch", (1.85, 1.2, -7.705), 180, "l1_pantry")
+    switch("PantrySwitch", (1.85, 1.2, -7.72), 180, "l1_pantry")
+    cb = group(".", "Clipboard")
+    boxr(cb, "Board", 2.71, 2.99, 1.25, 1.65, -10.7, -10.69, "oakf")
+    boxr(cb, "Clip", 2.8, 2.9, 1.62, 1.66, -10.69, -10.68, "galv")
+    readable(cb, "Stores", "note", (2.85, 1.44, -10.69), paper="log_sheet", pen="biro", mount="none",
+             size=(0.25, 0.34), em=0.02, header="STORES", column_titles="ITEM|LEFT|NOTE",
+             columns=[0.0, 0.42, 0.66],
+             writing="flour|3 sacks|\noats|2 sacks|\nlentils|1 sack +|\ncoffee|1.6 kg|ration!\n"
+                     "tomatoes|31 tins|\nmilk powder|9 tins|\nflags|12|rope line\nair filters|3|Sun 13")
+    readable(".", "FreezerNote", "note", (2.3, 1.15, -10.7), paper="sticky", pen="biro", size=(0.08, 0.08),
+             em=0.017, tilt=-3, writing="defrost\nafter the\n21st")
+    for nm, x_, by, z_, ry, lbl in (("LblTinned", 1.982, 0.96, -9.48, 90, "TINNED"),
+                                    ("LblDry", 1.982, 0.96, -8.38, 90, "DRY GOODS"),
+                                    ("LblSpares", 3.348, 1.37, -9.48, -90, "SPARES · FILTERS"),
+                                    ("LblLamps", 3.348, 0.96, -8.38, -90, "BATTERIES · LAMPS")):
+        readable(".", nm, "label", (x_, by - 0.01, z_), (0, ry, 0), label=lbl, kind="shelf")
+    # the spare rope-line flags, a bundle of dowels leaning in the corner
+    fb = group(".", "FlagBundle")
+    for i in range(12):
+        a_ = i * 2.39
+        bx, bz = 3.6 + 0.07 * math.cos(a_), -10.45 + 0.07 * math.sin(a_)
+        tx, tz = 3.7 + 0.03 * math.cos(a_ * 1.7), -10.6 + 0.03 * math.sin(a_ * 1.7)
+        ty = 1.45 + 0.04 * ((i * 5) % 3)
+        tube(fb, "Dowel%d" % i, (bx, 0.0, bz), (tx, ty, tz), 0.006, "oakf", sides=5)
+        boxc(fb, "Flag%d" % i, (tx - 0.05, ty - 0.06, tz + 0.01), (0.12, 0.08, 0.003), "flag", rot=(0, 40 + i * 23, 0))
+    readable(".", "FlagLabel", "note", (3.5, 1.75, -10.7), paper="tape", pen="black", mount="none",
+             size=(0.2, 0.028), em=0.018, writing="ROPE-LINE FLAGS · 12")
 
     # ================================================================== L-1 -> L-2 stair (S2, plan §4.3)
     room("StairL2", (-15.1, -3.5, -6.2), (5.6, 6.5, 1.2), "concrete", floor="concrete", ceiling="concrete",
@@ -1240,7 +1422,7 @@ its `advance` mode.
     indoors("InShaftTop", (5.7, 5.0, -9.0), (2.6, 4.2, 7.4), False, cast=0.3,
             portals=[(-1.3, 0.7, 3.4, 1.3, 4.2, 4.0)])
     indoors("InSpine", (-3.95, 0, -6.2), (16.1, 3.0, 2.4), False, amb=0.06, cast=0.25)
-    indoors("InBedroom", (-1.0, 0, -2.2), (6.0, 3.0, 5.0), False, cast=0.45, exposure=1.1, saturation=0.9)
+    indoors("InBedroom", (-1.0, 0, -2.2), (6.0, 3.0, 5.0), False, cast=0.25, exposure=1.1, saturation=0.9)
     indoors("InBath", (3.2, 0, -2.7), (1.8, 2.6, 4.0), False)
     indoors("InGym", (-8.15, 0, -1.7), (7.7, 3.2, 6.0), False, cast=0.3)
     indoors("InPantry", (2.65, 0, -9.2), (2.3, 2.6, 3.0), False)
@@ -1278,6 +1460,10 @@ its `advance` mode.
         ("L1ShotShaftUp", (5.0, 1.62, -5.7), (5.1, 4.4, -12.2), "foot of flight B looking up the shaft"),
         ("L1ShotStairL2", (-11.2, 1.62, -6.2), (-18.0, -2.4, -6.2), "spine west end, down the stair to L-2"),
         ("L1ShotLantern", (-9.6, 7.62, -15.8), (-5.0, 6.7, -10.7), "outside: the lantern in the snow"),
+        ("L1ShotHallChart", (-4.3, 1.62, -7.1), (-3.6, 1.2, -5.0), "hall: star chart, radiator, the runner"),
+        ("L1ShotBedside", (-2.3, 1.55, -0.15), (-3.98, 1.05, -0.95), "bedside: the midnight poem over the lamp"),
+        ("L1ShotDesk", (-3.25, 1.62, -9.3), (-2.0, 1.2, -9.05), "lounge desk: pinboard, notebook, Seneca"),
+        ("L1ShotBasin", (2.65, 1.62, -3.6), (4.1, 1.2, -3.0), "bathroom: basin, mirror cabinet, WC"),
     ]
     for nm, pos, aim, note in shots:
         marker(nm, "shot", pos, aim, note=note)
@@ -1291,6 +1477,9 @@ its `advance` mode.
     ]
     for nm, pos, o in wps:
         marker(nm, "waypoint", pos, order=o)
+    # pause menu "Go to" destination (core/kit/markers.gd kind teleport; the station's list is in route order)
+    marker("TpL1", "teleport", (4.3, 0, -5.95), (-11.0, 0, -6.5), order=8, label="Level -1",
+           note="foot of the S1 stair, facing west along the spine")
     S.save(WING)
 
 

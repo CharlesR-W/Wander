@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Cavern house exterior: white-painted window trim, fascia and corner boards.
+[resource]
+albedo_color = Color(0.88, 0.86, 0.82, 1)
+roughness = 0.6

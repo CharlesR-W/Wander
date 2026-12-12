@@ -4,14 +4,14 @@
 [ext_resource type="Texture2D" path="res://assets/library/textures/PaintedPlaster017/PaintedPlaster017_2K-JPG_NormalGL.jpg" id="normal"]
 [ext_resource type="Texture2D" path="res://assets/library/textures/PaintedPlaster017/PaintedPlaster017_2K-JPG_Roughness.jpg" id="roughness"]
 
-; L-1 bedroom walls: matt emulsion, muted grey-green. ambientCG PaintedPlaster017 (CC0), world triplanar, 2 m tile.
+; L-1 bedroom walls: matt emulsion, warm rose-oatmeal (file name kept from the old sage). ambientCG PaintedPlaster017 (CC0), world triplanar, 2 m tile.
 [resource]
 texture_filter = 5
 uv1_triplanar = true
 uv1_world_triplanar = true
 uv1_triplanar_sharpness = 4
 uv1_scale = Vector3(0.5, 0.5, 0.5)
-albedo_color = Color(0.72, 0.8, 0.7, 1)
+albedo_color = Color(1.04, 0.87, 0.78, 1)
 metallic_specular = 0.2
 albedo_texture = ExtResource("albedo")
 normal_enabled = true

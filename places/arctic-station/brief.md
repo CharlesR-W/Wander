@@ -139,6 +139,28 @@ kettle, own footsteps (birch, linoleum, steel grate, snow). Cavern: big still re
 creaks, own breath. Rail car: motor hum, wheel rhythm, wind. Tower: weather radio. Music: defer
 until the first wing has been walked; 2-3 CC0 tracks if wanted.
 
+Music (2026-12-08, round 2): one generated track per area, crossfading over 8 s, set by
+`station_music.gd` (node `StationMusic` in place.tscn). **To change an area's track, edit its line in
+`TRACKS` at the top of `station_music.gd`**; the candidates are in `audio/music/candidates2.json` and
+`audio/music/audition2.html` (copy with audio: `~/Results/Wander/arctic-music-audition-2/index.html`).
+Round 1 (drones, `candidates/`) is no longer used. The user on round 1, verbatim:
+
+> I think most of these are broadly inappropriate because I would like at least some of them to be actual background music rather than just noise. Also, many of them have their audio very hard to hear. I can't hear most of them other than the baseline drone over the fan of my laptop running, even at full volume.
+
+So round 2 asks for composed music (piano, strings, cello, Rhodes, celesta; slow melody and harmony, all
+in or near D, no drums), two directions per area, with arrival, rail and cavern each keeping one
+drone-leaning direction; files are -18 LUFS with most energy above 200 Hz (round 1: -30 LUFS, mostly
+bass). In game (picked by measurement and prompt fit; nobody has listened): arrival s02 (moving string
+drone), commons s03 (Rhodes and pads), library s04 (piano and cello), observatory s02 (celesta and
+vibraphone), rail s04 (slow piano ostinato), far room s03 (solo cello and organ), cavern s04 (choir-like
+pads), cavern room s01 (piano and distant strings). Level `volume_db` -11, so about -29 LUFS indoors
+(room tones -45); arrival and rail trimmed -3 dB (about -32, under the -31 LUFS wind). The tower is
+silent (its radio). Bus "Music" (M mutes it).
+Lyria (2026-12-08, requested by the user as the better composer): `tools/music/gen_lyria.py` is ready (2 directions x 2
+takes per area), but the Gemini key's project is on the free tier, where Lyria's quota is 0, so nothing was generated
+and the Stable Audio picks above stay. Once billing is enabled, the steps are in `tools/music/README.md`; prefer a
+Lyria take per area where it passes the screen and fits the area.
+
 ## User direction, 2026-12-06 (later): far room and weather
 
 **Far room** (the user's words; this replaces every earlier far-room description, including v1–v3):
@@ -326,3 +348,102 @@ library centre arrangement was not explicitly answered; music waits for their ma
   but bought nothing measurable; a far shell for the library would buy under 3 ms (dropped).
 - Untested in play: all sound, the lull on arrival, region switches, start-up fade, sky advances.
 - Nothing committed.
+
+## Status, 2026-12-08 (sound pass)
+- Sound audit: every space has a room tone or wind zone; airlock hiss/thunk, rail car hum/wheels/start/stop, radio, ticks, creaks, hail, fridge hums in place; levels measured (outdoor wind ~-31 LUFS, room tones ~-45, point sources below wind). Radio -8 -> -11 dB; v2 rail car given v1's ride wind/hail. Area music added (station_music.gd). No kettle sound (nothing to trigger it). Still untested by ear.
+- 2026-12-08 21:40: music round 2 (composed, audible: -18 LUFS files, about -29 LUFS in game) wired in; audition page `~/Results/Wander/arctic-music-audition-2/`. Not yet heard by anyone.
+- 2026-12-08 22:45: task G (play-test defects 10–13), not committed. 12 white mass in the car at the far halt: the far room's placeholder DockStub vestibule, hidden in place.tscn by an instance override that the export's text→binary conversion silently dropped (it also dropped other overrides, e.g. crossing CabinLight, library material overrides); fixed by `export/convert_text_resources_to_binary=false` in project.godot and deleting DockStub from far_room.tscn and its generator. 13 snow in the moving car: v2's car had no Indoors (only the precipitation heightfield, which re-renders every 4 m, protected it) and v1's cull box refreshed only every 0.25 s; added CarIndoors to the crossing_v2 car (scene + author_crossing_v2.py; the generator lacks the hand-added RideSound, so do not re-run it blindly) and weather.gd now re-sends cull boxes whenever one moves. 10 floating door frame at the observatory porch: in the Porch CSG the Dome subtraction came after the DoorPanel union and carved the panel away below 2.65 m; Dome moved before DoorPanel (observatory.tscn + v4_terrace.py). 11 helix stair glitching into the drum wall: the terrace Hatch cut, lobby ceiling hole and hatch ring hole were coplanar with the drum bore (r 1.45) and z-fought, streaking green down the wall; now 1.5 / 1.5 / 1.44. Walks: v2 143/143; v1 142/143 (LibWp309 stuck in the library aisle, unchanged geometry that v2 walks fine: a navmesh flake). release-all OK; release pack checked: DockStub gone, overrides kept.
+- 2026-12-08 23:15: task H (play-test defects 17–22), not committed. 22 fell and stuck: the cavern fissure (local x -116..-110, z ±21, 30 m deep) was open along ~40 m of both banks, bridge B1 the only crossing; kit railings FissureRailN/S + stubs now run ~0.5 m back from the measured lip and close onto B1's rails, TerraceRail extended at its open end; backstop `core/kit/fall_return.gd` (VoidReturn subclass, catches on entering any child Area3D) covers the fissure floor, the shelf-foot slots and a slot by LandingW1. Trap probe (`/tmp/wprobe/traps.gd`): fissure lips 322 → 28, the rest rail-line artefacts or inside FallReturn boxes. 18 breath too big: cold_zone.gd puffs were a near-continuous 0.3-strength stream with world-space particles; now one small puff every 7–12 s (amount 5, scale 0.018–0.03, strength 0.16), local coords so it can't trail across the view. 19 random metal clanks: the four ice-creak loops (Freesound 735401, stick-slip transients 1.5–4 kHz) at -4 dB/unit 6/70 m through the cave reverb; now -16 dB, unit 4, 45 m, distance low-pass, pitches spread. Not physics (only doors move) or footsteps. 21 stair railings: all steel stairs already had both rails; the concrete hall flights F1–F3 into the cavern had one wall handrail, now both walls (default; ask which stairs if not these). 20 maps glitching into the wall: pinboard quad coplanar with the PinFrame face (z-fight); quad moved 2.4 cm proud, frame made thinner. 17 car sound by side: car emitters (Hum, Wheels, RideSound Wind/Hail) sit near-field on the centreline with full panning, so walking or turning in the 2 m cabin swung them ear to ear (side-pan up to 0.97); rail_car.gd `_ride_mix` sets panning 0 and unit_size 40 (gain pinned at max_db) while a rider is aboard, restored on arrival. Probe: in-cabin spread 0.0 dB, side-pan 0. Walks (2026-12-09): v2 143/143; v1 142/143 (LibWp309, the same library navmesh flake as task G).
+
+## User direction, 2026-12-08 (evening, after first play of the menu build): to do later, not started
+
+The user's words, verbatim:
+
+> "todo, not now, for the base: library should be largely underground, not too visible, this matches snow level.  staircase to tower at the end should be more openly visible from the end.  Library should be connected to main room by hallways or something - it should be far more dramatic to see - eg connected by a long underground tunnel, perhaps with some implied reason that it had to be there eg tower on top of a mountain - need more main bulk to the compound ground level, misc rooms.  Note board shouldn't have other people around.  Tower top room should have a bit more, look more lived in or warm or used."
+
+Also that evening, on sound: "the opening music is pretty great actually now that i can hear it. The footsteps/walking noise is totally jank though" (footstep cadence, surface detection, level and panning were changed in `core/player/` the same night; not yet confirmed by the user).
+
+Orchestrator's reading (not the user's words), as separate items:
+1. Library largely underground, low in the snow, not prominent from outside.
+2. The tower staircase at the end should be openly visible from the end of the approach to it.
+3. The library reached from the main room by a long, dramatic connection (e.g. an underground tunnel), with an implied reason for the distance (e.g. the tower stands on a mountain).
+4. More bulk to the compound at ground level: miscellaneous rooms.
+5. The note board should not imply other people are around.
+6. Tower top room: more in it; lived-in, warm, used.
+Open questions to ask before building: which "end" in item 2; whether item 3's "tower on a mountain" means moving the tower or the library; what on the note board reads as other people.
+
+Later the same evening (2026-12-08), also to do later, verbatim:
+
+> "also the makeshift bed and library-center aren't very warm, feels very eh.  The mezzanine should cover the whole T, and the bed should be nestled up to the glass wall surrounded by dark snow"
+
+Orchestrator's reading (not the user's words): 7. the library centre and its makeshift bed need to feel warm (this also answers the library centre arrangement question left open on 2026-12-06: not accepted as it is); 8. the mezzanine extends over the whole T of the library; 9. the bed moves against the glass wall, with dark snow outside around it.
+
+Defects reported by the user while playing (2026-12-08, evening), verbatim; not yet fixed:
+
+> "door to tram car is out of place - like theres a floating door frame.  Also, the spiral staircase nearby is glitching into the enclosing wall"
+
+Orchestrator's reading (not the user's words): 10. at the rail car boarding point a door frame floats detached from the car or the wall (not known whether the user was in v1 or v2; check both, and both stations); 11. the spiral staircase near it intersects its enclosing wall.
+
+More from the user's first play (2026-12-08, evening), verbatim, with a screenshot (`_notes/2026-12-08-car-white-mass.png`: inside the car, a white slab filling the aisle between the two benches, a round spotlight pool on it):
+
+> "snow enters the tram car while you ride.  tram car if its gonna move so slow should be a bit more 'trundly' like feel more massive or dramatic - maybe more noise, but not just louder?.  crevasse set pieces dont make sense, seem unnecessary.  Cant enter far room because some white mass protruded into tram car"
+
+Orchestrator's reading (not the user's words): 12. BLOCKER: at the far halt a white mass sits inside the car and blocks the way out to the far room; 13. snow particles fall inside the car during the ride; 14. the ride should feel heavier and more dramatic for its slow speed: richer sound (rumble, wheel rhythm, creaks, sway), not simply louder; 15. the set pieces in the crevasse do not make sense to the user and seem unnecessary: remove or rethink (ask which, if any, to keep).
+
+Also 2026-12-08 (evening), verbatim, to do with item 14:
+
+> "also for wind noise in car, it should try harder to feel like its not _in_ the car, but outside."
+
+Orchestrator's reading (not the user's words): 16. the wind heard during the ride should sound outside the car: muffled (low-passed, as through glass and panels), with buffeting on the shell and the car's own interior sounds in front of it, rather than the open-air wind played at full bandwidth.
+
+## User's review after the first full play, 2026-12-08 (late evening), verbatim
+
+> "also i think the sound is way different on some sides of the car than others?
+>
+> also It'd be nice to add more little story pieces throughout the place to make it feel more warm and lived in.  More personal to me.  Idk what exactly.  Like the beds are one.  but personal touches.
+>
+> In the ice cavern the breath is way too big and annoying.  And something in the ice cavern makes loud metal clanking noises at random - unclear if walking or some object glitched.  Also the room in the cavern doesnt really deliver the story - doesnt sell itself as having been a beautiful place once.  The boxes are kinda nice.  The maps on the wall glitch into it.   Also the cavern should be more beautiful from the window - lighter.  Also the stairs there dont have railings.  and i just accidentally fell into the crevasse and got stuck.  Lets add a pause screen to exit or restart.
+>
+> I think overall good but needs music (better fade) to deliver more punch.  A thing I noticed is that time to inhabit a place is proportional to the amount of information I get from looking at it.  Eg the dome is an environment set up but I want to have more little tiny visual stories - unique things - each one of these you look at for ten seconds or so and it makes it much more inhabitable.  Also I think id like the winter to feel greyer and harsher, and the lights inside to feel warmer, esp in observatory and library.
+>
+> I think each major location we should add a lot of unique little things to see to make it easier to inhabit.  There's also alpha in making the base much more sprawling (and increasing walking speed) to make it feel larger.
+>
+> One good thing would be to have little latin or greek quotes or poetry hung up that fit the emotional spirit of things.
+>
+> I think just adding variety would be good.  I think the library also is now too cramped.  Also it looks like the staircase design there was facing the wrong side - lets just make it normal up-and-down stairs, maybe a bit modern-looking.
+>
+> Overall I'd like it if we could make the colour-palette more bright / warm?  I know warmth isnt the goal but it feels wooden and lifeless now.
+>
+> Also I want the coatroom to have one coat only or just mine, but not imply there's someone else here.  That partnerless-ness is the core emotional theme.
+>
+> The hallway aesthetics were kinda funky, like the lower level didnt knw if it was trying to act warm or as a utility tunnel.  Also for the ice cavern, I think it's best if it's just the one larger room because the extra rooms dont feel like theyre building up to something.  Would be nice if you saw the house over there and had a longer walk to it, perhaps around a beautiful cascade of icicles.  The ice cavern especially should have a brighter more snow-coloured palette, almost as if it'd be bright inside by default and the human lights are just there for fun.
+>
+> Think of ways we can add tiny details thatd keep it engaging for longer and help drive home the tone?  I think signs or readable things are bang for buck"
+
+Orchestrator's reading (not the user's words). Core theme, in the user's words: "That partnerless-ness is the core emotional theme": nothing may imply a second person (coatroom: one coat; note board, item 5).
+Defects: 17. car sound differs by side of the car; 18. cavern breath effect far too large; 19. random loud metal clanks in the cavern (footstep surface or a glitching object: find out); 20. maps on the cavern-room wall intersect the wall; 21. cavern stairs have no railings; 22. player can fall into the crevasse and get stuck (needs a barrier or a return, plus Restart in the pause screen).
+Design: 23. many small unique "visual stories" in every major location, each worth ten seconds of looking, personal to the user; signs and readable things first; Latin or Greek quotes and poetry hung up, fitting the mood; 24. winter greyer and harsher outside, interior light warmer (observatory and library especially), overall palette brighter and warmer, less "wooden and lifeless"; 25. music with better fades and more punch; 26. base more sprawling, with a higher walking speed; 27. library less cramped; its staircase replaced by plain straight stairs, a little modern; 28. lower-level hallways need one decided character (warm or utility); 29. ice cavern: one larger room only, the house seen across it with a longer walk to it around a cascade of icicles, palette bright and snow-coloured as if lit by default, human lights incidental, more beautiful and lighter from the window; 30. the cavern room must show it was once a beautiful place (the boxes are liked: keep).
+
+## Status, 2026-12-10 (design pass on to-do items 5, 14–16, 23–25, 28–30; orchestrators notes, not the users words)
+
+Nothing committed. Pre-batch state saved as git ref `refs/backup/pre-design-2026-12-10`. Before/after pairs per task in `_notes/review-2026-12-10/<letter>/`; baseline shots in `…/baseline/`.
+- J: readables kit (`assets/shared/props/readables/`, `docs/recipes/readables.md`), pilot in arrival: one parka and one pair of boots, met-hut log over the six-name sign-out sheet, Horace on the outer door.
+- K (two passes): cavern is one nave, ice-only light instead of ~20 floodlights, icicle cascade on the walk round, rails on the drop, house in Falu red seen across from the entrance; room has a chimney breast, panelling that stops after three bays, boxes kept (items 29, 30).
+- Q: station-only skies (`sky/station_*.tres`, blizzard and night storm, greyer) and `station_music.gd` crossfades with a +4 dB swell entering library/dome/cavern/far room (items 24, 25). Open: library centre `LcShotSouth` is ~8/255 darker in storm.
+- M: rail ride sound (rumble, joint knocks, creaks, jolt, settle), wind muffled as outside the shell, v2 set pieces removed (items 14–16). Unheard by the user. `author_crossing_v2.py` updated but not re-run and lacks the ride-sound nodes: do not re-run it blindly.
+- O: commons warm, off-white walls, one chair/mug, stories; notice board plain cork without names; hut tie-in note; built parka (items 5, 23, 24). Also made `quote_card.gd` default type heavier.
+- P: L-1 spine is home (cream, green dado, oak, red runner), exits are utility thresholds; stories in every room (item 28). Edit `places/as-l1/l1_scene.py`, which regenerates `wings/l1.tscn`.
+- R: observatory warm fixtures and stories; removed second-person chairs and mugs.
+- S: drawings only for the site section (items 1–4, 26): `_notes/review-2026-12-10/S/proposal.md`. Options A (library/centre/tower 96 m east and 5.4 m down, 90 m tunnel from L-1) and B (at grade under a drift) await the user.
+- Integration: `make_v2.py` re-run; walks arctic-station 142/143 (only the old `LibWp309`), v2 143/143; perf on ten changed views 23–39 ms (Intel, medium); `release-all` OK. Walk harness timeout raised to 1800 s for `walk` (`tools/wander/render.py`): a whole-station walk takes 8+ minutes.
+- Not started, waiting on the user: library and centre (7, 8, 9, 27), tower (2, 6), structural wave (1, 3, 4, 26), walking speed (left at 2.4 m/s).
+
+## Status, 2026-12-10 evening (follow-ups, teleports, long line, music; orchestrator's notes, not the user's words)
+
+- Follow-ups after a fresh-eyes review: cavern is one tall nave with ice that casts shadows (K3; floating `NaveCrackSky` strip removed); L-1 bevelled rail and thresholds, opt-in `Room.baseboard_bevel` and `Indoors.probe_blend` (P3); observatory one chair per spot, cream dome steel (R3); gust fog range narrowed in `sky/station_blizzard.tres` (Q3).
+- L-1 hall ceiling rendered pale blue-grey in the full station: the cavern's `IceGlow`/`IceBounce` fills light render layer 20, which L-1 also uses. `station_manager.gd` now hides them in the underground-east region too.
+- User asked for teleports: pause menu has a "Go to…" page. A place declares a marker with `kind = "teleport"`, `label`, `order`. 12 stops here; `./wander teleports arctic-station` checks them. After a jump an idle rail car moves to the nearer dock. The `grab_focus` check error was in `core/hub/hub.gd`, fixed.
+- User asked to deprecate one variant: the long rail line is now the only station (`place.tscn` hand-kept, `wings/crossing.tscn` is the long crossing, `places/arctic-station-v2/`, `make_v2.py` and `as-crossing` removed). Pre-fold working tree: git ref `refs/backup/pre-fold-2026-12-10`. Walk 143/143 (`LibWp309` only ever failed in the short-line navmesh bake). `layout.html` still draws the short crossing.
+- User asked for "real tracks ... both punch and arc": round 3 wires composed pieces (Scott Buckley and Kevin MacLeod, CC BY, in `CREDITS.md`; arrival keeps round 2's s02; rail is generated) that play once, then 90 s of room tone; same piece waits 10 min. Candidates in `audio/music/candidates3/`, audition page `~/Results/Wander/arctic-music-audition-3/`. Unheard; the rest after a piece is untested in the engine. Lyria still needs billing.
+- `release-all` OK after all of the above (1779 MB). Nothing committed.
+- Still waiting on the user: library and centre (7, 8, 9, 27), tower (2, 6), structural wave (1, 3, 4, 26), walking speed.

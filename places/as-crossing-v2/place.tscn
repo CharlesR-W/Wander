@@ -19,9 +19,9 @@
 [ext_resource type="PackedScene" path="res://places/arctic-station/wings/far_room.tscn" id="farroom"]
 [ext_resource type="PackedScene" path="res://assets/shared/props/rail_car.tscn" id="car"]
 [ext_resource type="Script" path="res://places/as-crossing-v2/far_cull.gd" id="farcull"]
-[ext_resource type="PackedScene" path="res://places/arctic-station/wings/crossing_v2.tscn" id="crossing"]
-[ext_resource type="Script" path="res://places/as-crossing/nav_sync.gd" id="navsync"]
-[ext_resource type="Script" path="res://places/as-crossing/car_pose.gd" id="pose"]
+[ext_resource type="PackedScene" path="res://places/arctic-station/wings/crossing.tscn" id="crossing"]
+[ext_resource type="Script" path="res://places/as-crossing-v2/nav_sync.gd" id="navsync"]
+[ext_resource type="Script" path="res://places/arctic-station/car_pose.gd" id="pose"]
 [ext_resource type="Shader" path="res://places/arctic-station/materials/cr_far_halo.gdshader" id="farhalo"]
 
 [sub_resource type="ShaderMaterial" id="bs_halo"]

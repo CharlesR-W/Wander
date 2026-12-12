@@ -59,7 +59,9 @@ cracks). World-triplanar (no UVs), one draw call per node, trimesh collision, bu
 - **Haze** `assets/shared/props/ice/cavern_haze.tscn`: a FogVolume (density 0.02, faint emission).
   Only does anything where volumetric fog is on, so it is inert under the EnvZone above.
 - **Breath** `core/kit/cold_zone.gd` (Area3D + CollisionShape3D): on player entry adds a small
-  CPUParticles3D to the player's camera (a puff every `breath_period` s); freed on exit. `preview =
+  CPUParticles3D to the player's camera: a small faint puff low in the view every `breath_period`..
+  `breath_period_max` s at random, in camera space (world-space puffs got walked through and filled the
+  screen; the user found them "way too big", 2026-12-08); freed on exit. `preview =
   true` shows a stream on `wander shots` cameras inside the zone (testing only); several preview
   zones now share the emitter correctly.
 
@@ -131,3 +133,14 @@ Gotchas:
   load differed a little). Roughly: SSAO off ~10 ms, depth fog for volumetric fog ~8 ms, the cheaper
   shader (9 fetches, was 21) ~5 ms. The ice shader's custom `light()` costs about what the built-in did.
 
+
+## Guarding a crevasse or fissure (2026-12-08)
+
+- The user fell into the arctic cavern's fissure and was stuck. A walkable lip anywhere along a pit needs a
+  barrier: `core/kit/railing.gd` polylines ~0.5 m back from the lip, closed onto bridge rails and into the
+  ice at the ends (`FissureRailN/S` in `places/arctic-station/wings/cavern.tscn`).
+- Finding the lips: `/tmp`-style probe (flood fill of standable cells from the waypoints, then cells that
+  can't get back) is quicker than walking; sample ground heights under each rail point, the ice is uneven.
+- Backstop: `core/kit/fall_return.gd` (FallReturn, a VoidReturn that triggers on Area3D boxes instead of a
+  height): one node per place, an Area3D child per pit bottom. It fades and puts the player back on the
+  last solid ground they stood on. Inert under the harness.

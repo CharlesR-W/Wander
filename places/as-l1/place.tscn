@@ -69,6 +69,7 @@ size = Vector3(4.6, 3.5, 5.6)
 daylight = 0.4
 base_ambient = Color(0.56, 0.56, 0.58, 1)
 base_ambient_energy = 0.16
+probe_blend = 0.02
 
 [node name="StubTunnel" type="Node3D" parent="."]
 position = Vector3(0, 0, -13.7)
@@ -107,6 +108,7 @@ sky_visible = false
 daylight = 0
 base_ambient = Color(0.56, 0.56, 0.58, 1)
 base_ambient_energy = 0.16
+probe_blend = 0.02
 
 [node name="StubHallL2" type="Node3D" parent="."]
 position = Vector3(-23.2, -3.5, -6.2)
@@ -136,6 +138,7 @@ sky_visible = false
 daylight = 0
 base_ambient = Color(0.56, 0.56, 0.58, 1)
 base_ambient_energy = 0.16
+probe_blend = 0.02
 
 [node name="StubSnow" type="CSGCombiner3D" parent="."]
 use_collision = true

@@ -87,7 +87,12 @@
 [ext_resource type="Texture2D" path="res://places/arctic-station/art/cm_fjord_photo.png" id="phototex"]
 [ext_resource type="Texture2D" path="res://places/arctic-station/art/cm_ice_map.png" id="maptex"]
 [ext_resource type="Texture2D" path="res://places/arctic-station/art/cm_boathouse_print.png" id="printtex"]
-[ext_resource type="Texture2D" path="res://places/arctic-station/art/cm_calendar.png" id="caltex"]
+
+[ext_resource type="PackedScene" path="res://assets/shared/props/readables/hand_note.tscn" id="rd_note"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/readables/station_label.tscn" id="rd_label"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/readables/quote_card.tscn" id="rd_quote"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/book_face_down.tscn" id="book_fd"]
+[ext_resource type="Texture2D" path="res://places/arctic-station/art/cm_jigsaw.png" id="jigtex"]
 
 [sub_resource type="QuadMesh" id="pane"]
 size = Vector2(1.2, 1.3)
@@ -139,14 +144,6 @@ size = Vector3(1.6, 0.75, 0.76)
 [sub_resource type="BoxShape3D" id="shape_FilingBody_7"]
 size = Vector3(0.46, 1.32, 0.62)
 
-[sub_resource type="StandardMaterial3D" id="cal_mat"]
-albedo_texture = ExtResource("caltex")
-roughness = 0.8
-texture_filter = 5
-
-[sub_resource type="QuadMesh" id="cal_q"]
-size = Vector2(0.3, 0.45)
-
 [sub_resource type="CylinderMesh" id="shade2"]
 top_radius = 0.035
 bottom_radius = 0.09
@@ -186,6 +183,54 @@ size = Vector3(14, 3.2, 10)
 
 [sub_resource type="BoxShape3D" id="zone_laundry"]
 size = Vector3(4, 2.7, 4)
+
+[sub_resource type="StandardMaterial3D" id="cm_jig_mat"]
+albedo_texture = ExtResource("jigtex")
+roughness = 0.92
+texture_filter = 5
+
+[sub_resource type="QuadMesh" id="cm_jig_q"]
+size = Vector2(0.6, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="cm_terracotta"]
+albedo_color = Color(0.62, 0.34, 0.22, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="cm_soil"]
+albedo_color = Color(0.13, 0.1, 0.08, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="cm_leaf"]
+albedo_color = Color(0.3, 0.52, 0.18, 1)
+roughness = 0.7
+backlight_enabled = true
+backlight = Color(0.25, 0.4, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="cm_tray"]
+albedo_color = Color(0.09, 0.09, 0.09, 1)
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="cm_stone_a"]
+albedo_color = Color(0.58, 0.57, 0.54, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="cm_stone_b"]
+albedo_color = Color(0.78, 0.7, 0.6, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="cm_stone_c"]
+albedo_color = Color(0.36, 0.38, 0.4, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="cm_tin"]
+albedo_color = Color(0.55, 0.12, 0.1, 1)
+metallic = 0.6
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="r3_plate_glaze"]
+albedo_color = Color(0.7, 0.69, 0.65, 1)
+roughness = 0.55
+metallic_specular = 0.35
 
 [node name="Commons" type="Node3D"]
 
@@ -1994,38 +2039,6 @@ height = 0.008
 sides = 16
 material = ExtResource("enamel")
 
-[node name="RackPlate1" type="CSGCylinder3D" parent="Counter"]
-position = Vector3(-2.88, 1.06, -4.75)
-rotation_degrees = Vector3(0, 0, 90)
-radius = 0.11
-height = 0.008
-sides = 16
-material = ExtResource("enamel")
-
-[node name="RackPlate2" type="CSGCylinder3D" parent="Counter"]
-position = Vector3(-2.81, 1.06, -4.75)
-rotation_degrees = Vector3(0, 0, 90)
-radius = 0.11
-height = 0.008
-sides = 16
-material = ExtResource("enamel")
-
-[node name="RackPlate3" type="CSGCylinder3D" parent="Counter"]
-position = Vector3(-2.74, 1.06, -4.75)
-rotation_degrees = Vector3(0, 0, 90)
-radius = 0.11
-height = 0.008
-sides = 16
-material = ExtResource("enamel")
-
-[node name="RackPlate4" type="CSGCylinder3D" parent="Counter"]
-position = Vector3(-2.67, 1.06, -4.75)
-rotation_degrees = Vector3(0, 0, 90)
-radius = 0.11
-height = 0.008
-sides = 16
-material = ExtResource("enamel")
-
 [node name="Towel" type="CSGBox3D" parent="Counter"]
 position = Vector3(-4.8, 0.74, -4.405)
 size = Vector3(0.22, 0.32, 0.012)
@@ -2050,26 +2063,6 @@ material = ExtResource("shade_green")
 position = Vector3(-4.2, 0.9, -4.75)
 scale = Vector3(0.9, 0.9, 0.9)
 
-[node name="ShelfMug0" parent="." instance=ExtResource("arctic_white_mug")]
-position = Vector3(-2.25, 1.513, -4.86)
-rotation_degrees = Vector3(0, 30, 0)
-scale = Vector3(0.006, 0.006, 0.006)
-
-[node name="ShelfMug1" parent="." instance=ExtResource("arctic_white_mug")]
-position = Vector3(-2.12, 1.513, -4.86)
-rotation_degrees = Vector3(0, 45, 0)
-scale = Vector3(0.006, 0.006, 0.006)
-
-[node name="ShelfMug2" parent="." instance=ExtResource("arctic_white_mug")]
-position = Vector3(-1.99, 1.513, -4.86)
-rotation_degrees = Vector3(0, 60, 0)
-scale = Vector3(0.006, 0.006, 0.006)
-
-[node name="ShelfMug3" parent="." instance=ExtResource("arctic_white_mug")]
-position = Vector3(-1.86, 1.513, -4.86)
-rotation_degrees = Vector3(0, 75, 0)
-scale = Vector3(0.006, 0.006, 0.006)
-
 [node name="ShelfPlate0" parent="." instance=ExtResource("arctic_white_plate")]
 position = Vector3(-1.45, 1.872, -4.86)
 
@@ -2087,29 +2080,12 @@ scale = Vector3(0.1, 0.1, 0.1)
 [node name="Table" parent="." instance=ExtResource("cmtable")]
 position = Vector3(-2.3, 0, -0.3)
 
-[node name="ChairN1" parent="." instance=ExtResource("chair")]
-position = Vector3(-2.72, 0, -0.96)
-rotation_degrees = Vector3(0, 180, 0)
-
-[node name="ChairN2" parent="." instance=ExtResource("chair")]
-position = Vector3(-1.88, 0, -0.94)
-rotation_degrees = Vector3(0, 176, 0)
-
-[node name="ChairS1" parent="." instance=ExtResource("chair")]
-position = Vector3(-2.7, 0, 0.36)
-rotation_degrees = Vector3(0, 0, 0)
-
 [node name="ChairS2" parent="." instance=ExtResource("chair")]
 position = Vector3(-1.75, 0, 0.68)
 rotation_degrees = Vector3(0, -13, 0)
 
 [node name="Plate" parent="." instance=ExtResource("arctic_white_plate")]
 position = Vector3(-1.8, 0.758, -0.1)
-
-[node name="Mug" parent="." instance=ExtResource("arctic_white_mug")]
-position = Vector3(-1.52, 0.7507, -0.18)
-rotation_degrees = Vector3(0, 200, 0)
-scale = Vector3(0.006, 0.006, 0.006)
 
 [node name="TableBook" parent="." instance=ExtResource("book")]
 position = Vector3(-2.25, 0.75, -0.2)
@@ -2441,9 +2417,6 @@ rotation_degrees = Vector3(0, 14, 0)
 size = Vector3(0.3, 0.01, 0.4)
 material = ExtResource("enamel")
 
-[node name="PenPlant" parent="." instance=ExtResource("potted_plant_02")]
-position = Vector3(-0.4, 0.9, -2.65)
-
 [node name="Dresser" type="CSGCombiner3D" parent="."]
 use_collision = true
 
@@ -2600,175 +2573,6 @@ height = 0.016
 sides = 20
 material = ExtResource("enamel")
 
-[node name="DPlate03" type="CSGCylinder3D" parent="Dresser"]
-position = Vector3(-6.9, 1.72, -0.43)
-rotation_degrees = Vector3(0, 0, 78)
-radius = 0.11
-height = 0.012
-sides = 20
-material = ExtResource("enamel_rim")
-
-[node name="DWell03" type="CSGCylinder3D" parent="Dresser"]
-position = Vector3(-6.9, 1.72, -0.43)
-rotation_degrees = Vector3(0, 0, 78)
-radius = 0.092
-height = 0.016
-sides = 20
-material = ExtResource("enamel")
-
-[node name="DPlate04" type="CSGCylinder3D" parent="Dresser"]
-position = Vector3(-6.9, 1.72, -0.19)
-rotation_degrees = Vector3(0, 0, 78)
-radius = 0.11
-height = 0.012
-sides = 20
-material = ExtResource("enamel_rim")
-
-[node name="DWell04" type="CSGCylinder3D" parent="Dresser"]
-position = Vector3(-6.9, 1.72, -0.19)
-rotation_degrees = Vector3(0, 0, 78)
-radius = 0.092
-height = 0.016
-sides = 20
-material = ExtResource("enamel")
-
-[node name="DPlate05" type="CSGCylinder3D" parent="Dresser"]
-position = Vector3(-6.9, 1.72, 0.05)
-rotation_degrees = Vector3(0, 0, 78)
-radius = 0.11
-height = 0.012
-sides = 20
-material = ExtResource("enamel_rim")
-
-[node name="DWell05" type="CSGCylinder3D" parent="Dresser"]
-position = Vector3(-6.9, 1.72, 0.05)
-rotation_degrees = Vector3(0, 0, 78)
-radius = 0.092
-height = 0.016
-sides = 20
-material = ExtResource("enamel")
-
-[node name="DPlate10" type="CSGCylinder3D" parent="Dresser"]
-position = Vector3(-6.9, 2.07, -1.15)
-rotation_degrees = Vector3(0, 0, 78)
-radius = 0.09
-height = 0.012
-sides = 20
-material = ExtResource("enamel_rim")
-
-[node name="DWell10" type="CSGCylinder3D" parent="Dresser"]
-position = Vector3(-6.9, 2.07, -1.15)
-rotation_degrees = Vector3(0, 0, 78)
-radius = 0.072
-height = 0.016
-sides = 20
-material = ExtResource("enamel")
-
-[node name="DPlate11" type="CSGCylinder3D" parent="Dresser"]
-position = Vector3(-6.9, 2.07, -0.91)
-rotation_degrees = Vector3(0, 0, 78)
-radius = 0.09
-height = 0.012
-sides = 20
-material = ExtResource("enamel_rim")
-
-[node name="DWell11" type="CSGCylinder3D" parent="Dresser"]
-position = Vector3(-6.9, 2.07, -0.91)
-rotation_degrees = Vector3(0, 0, 78)
-radius = 0.072
-height = 0.016
-sides = 20
-material = ExtResource("enamel")
-
-[node name="DPlate12" type="CSGCylinder3D" parent="Dresser"]
-position = Vector3(-6.9, 2.07, -0.67)
-rotation_degrees = Vector3(0, 0, 78)
-radius = 0.09
-height = 0.012
-sides = 20
-material = ExtResource("enamel_rim")
-
-[node name="DWell12" type="CSGCylinder3D" parent="Dresser"]
-position = Vector3(-6.9, 2.07, -0.67)
-rotation_degrees = Vector3(0, 0, 78)
-radius = 0.072
-height = 0.016
-sides = 20
-material = ExtResource("enamel")
-
-[node name="DPlate13" type="CSGCylinder3D" parent="Dresser"]
-position = Vector3(-6.9, 2.07, -0.43)
-rotation_degrees = Vector3(0, 0, 78)
-radius = 0.09
-height = 0.012
-sides = 20
-material = ExtResource("enamel_rim")
-
-[node name="DWell13" type="CSGCylinder3D" parent="Dresser"]
-position = Vector3(-6.9, 2.07, -0.43)
-rotation_degrees = Vector3(0, 0, 78)
-radius = 0.072
-height = 0.016
-sides = 20
-material = ExtResource("enamel")
-
-[node name="DPlate14" type="CSGCylinder3D" parent="Dresser"]
-position = Vector3(-6.9, 2.07, -0.19)
-rotation_degrees = Vector3(0, 0, 78)
-radius = 0.09
-height = 0.012
-sides = 20
-material = ExtResource("enamel_rim")
-
-[node name="DWell14" type="CSGCylinder3D" parent="Dresser"]
-position = Vector3(-6.9, 2.07, -0.19)
-rotation_degrees = Vector3(0, 0, 78)
-radius = 0.072
-height = 0.016
-sides = 20
-material = ExtResource("enamel")
-
-[node name="DPlate15" type="CSGCylinder3D" parent="Dresser"]
-position = Vector3(-6.9, 2.07, 0.05)
-rotation_degrees = Vector3(0, 0, 78)
-radius = 0.09
-height = 0.012
-sides = 20
-material = ExtResource("enamel_rim")
-
-[node name="DWell15" type="CSGCylinder3D" parent="Dresser"]
-position = Vector3(-6.9, 2.07, 0.05)
-rotation_degrees = Vector3(0, 0, 78)
-radius = 0.072
-height = 0.016
-sides = 20
-material = ExtResource("enamel")
-
-[node name="DMug0" parent="." instance=ExtResource("arctic_white_mug")]
-position = Vector3(-6.86, 1.263, -1.1)
-rotation_degrees = Vector3(0, 0, 0)
-scale = Vector3(0.006, 0.006, 0.006)
-
-[node name="DMug1" parent="." instance=ExtResource("arctic_white_mug")]
-position = Vector3(-6.86, 1.263, -0.84)
-rotation_degrees = Vector3(0, 20, 0)
-scale = Vector3(0.006, 0.006, 0.006)
-
-[node name="DMug2" parent="." instance=ExtResource("arctic_white_mug")]
-position = Vector3(-6.86, 1.263, -0.58)
-rotation_degrees = Vector3(0, 40, 0)
-scale = Vector3(0.006, 0.006, 0.006)
-
-[node name="DMug3" parent="." instance=ExtResource("arctic_white_mug")]
-position = Vector3(-6.86, 1.263, -0.32)
-rotation_degrees = Vector3(0, 60, 0)
-scale = Vector3(0.006, 0.006, 0.006)
-
-[node name="DMug4" parent="." instance=ExtResource("arctic_white_mug")]
-position = Vector3(-6.86, 1.263, -0.06)
-rotation_degrees = Vector3(0, 80, 0)
-scale = Vector3(0.006, 0.006, 0.006)
-
 [node name="DTin0" type="CSGCylinder3D" parent="Dresser"]
 position = Vector3(-6.75, 0.95, -1.05)
 radius = 0.07
@@ -2786,6 +2590,15 @@ material = ExtResource("roof")
 [node name="DBooks" parent="." instance=ExtResource("arctic_book_row")]
 position = Vector3(-6.75, 0.865, -0.2)
 rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(0.1, 0.1, 0.1)
+
+[node name="DRackBooks0" parent="." instance=ExtResource("arctic_book_row")]
+position = Vector3(-6.87, 1.261, -0.75)
+scale = Vector3(0.1, 0.1, 0.1)
+
+[node name="DRackBooks1" parent="." instance=ExtResource("arctic_book_row")]
+position = Vector3(-6.87, 1.961, -0.45)
+rotation_degrees = Vector3(0, 180, 0)
 scale = Vector3(0.1, 0.1, 0.1)
 
 [node name="Sofa" parent="." instance=ExtResource("arctic_sofa")]
@@ -2814,11 +2627,6 @@ material = ExtResource("rug")
 [node name="CoffeeTable" parent="." instance=ExtResource("cmtable")]
 position = Vector3(-4.25, 0, 3.6)
 scale = Vector3(0.55, 0.58, 0.68)
-
-[node name="CTMug" parent="." instance=ExtResource("arctic_white_mug")]
-position = Vector3(-4.07, 0.4357, 3.5)
-rotation_degrees = Vector3(0, 70, 0)
-scale = Vector3(0.006, 0.006, 0.006)
 
 [node name="CTBook" parent="." instance=ExtResource("book")]
 position = Vector3(-4.37, 0.435, 3.65)
@@ -2957,10 +2765,6 @@ position = Vector3(0, 0.004, 3.15)
 size = Vector3(3, 0.008, 2.2)
 material = ExtResource("rug")
 
-[node name="ArmchairE" parent="." instance=ExtResource("armchair")]
-position = Vector3(1.05, 0, 3.2)
-rotation_degrees = Vector3(0, 98, 0)
-
 [node name="ArmchairW" parent="." instance=ExtResource("armchair")]
 position = Vector3(-1.05, 0, 3.2)
 rotation_degrees = Vector3(0, -82, 0)
@@ -2969,20 +2773,6 @@ rotation_degrees = Vector3(0, -82, 0)
 position = Vector3(0, 0, 3.25)
 rotation_degrees = Vector3(0, 90, 0)
 scale = Vector3(0.36, 0.58, 0.6)
-
-[node name="RCMug" parent="." instance=ExtResource("arctic_white_mug")]
-position = Vector3(0.08, 0.4357, 3.05)
-rotation_degrees = Vector3(0, 30, 0)
-scale = Vector3(0.006, 0.006, 0.006)
-
-[node name="RCBook" parent="." instance=ExtResource("book")]
-position = Vector3(-0.06, 0.435, 3.4)
-rotation_degrees = Vector3(0, 75, 0)
-
-[node name="RCThrow" parent="." instance=ExtResource("arctic_folded_textile")]
-position = Vector3(1.1, 0.635, 3.58)
-rotation_degrees = Vector3(0, 10, 0)
-scale = Vector3(1.8, 1.8, 1.8)
 
 [node name="PrintFrame" type="CSGCombiner3D" parent="."]
 
@@ -3017,7 +2807,7 @@ rotation_degrees = Vector3(0, 186, 0)
 scale = Vector3(0.24, 0.24, 0.24)
 
 [node name="DeskLamp" parent="." instance=ExtResource("desk_lamp_arm_01")]
-position = Vector3(2.8, 0.837, -4.82)
+position = Vector3(2.8, 0.858, -4.6)
 rotation_degrees = Vector3(0, 150, 0)
 
 [node name="DeskThings" type="CSGCombiner3D" parent="."]
@@ -3057,11 +2847,6 @@ material = ExtResource("dark")
 [node name="Logbook" parent="." instance=ExtResource("book")]
 position = Vector3(1.75, 0.749, -4.45)
 rotation_degrees = Vector3(0, 8, 0)
-
-[node name="DeskMug" parent="." instance=ExtResource("arctic_white_mug")]
-position = Vector3(2.8, 0.7497, -4.45)
-rotation_degrees = Vector3(0, 140, 0)
-scale = Vector3(0.006, 0.006, 0.006)
 
 [node name="Filing" parent="." instance=ExtResource("filing")]
 position = Vector3(3.62, 0, -4.68)
@@ -3139,12 +2924,6 @@ position = Vector3(4.15, 2.07, -4.88)
 rotation_degrees = Vector3(0, 0, -12)
 size = Vector3(0.06, 0.32, 0.24)
 material = ExtResource("dark")
-
-[node name="Calendar" type="MeshInstance3D" parent="."]
-position = Vector3(0.078, 1.55, -4.1)
-rotation_degrees = Vector3(0, 90, 0)
-mesh = SubResource("cal_q")
-surface_material_override/0 = SubResource("cal_mat")
 
 [node name="HallThings" type="CSGCombiner3D" parent="."]
 
@@ -3261,16 +3040,6 @@ position = Vector3(6.78, 0.9, -2.85)
 rotation_degrees = Vector3(0, -80, 0)
 scale = Vector3(0.07, 0.07, 0.07)
 
-[node name="CoffeeMug1" parent="." instance=ExtResource("arctic_white_mug")]
-position = Vector3(6.68, 0.8997, -3.15)
-rotation_degrees = Vector3(0, 40, 0)
-scale = Vector3(0.006, 0.006, 0.006)
-
-[node name="CoffeeMug2" parent="." instance=ExtResource("arctic_white_mug")]
-position = Vector3(6.62, 0.8997, -3.32)
-rotation_degrees = Vector3(0, 160, 0)
-scale = Vector3(0.006, 0.006, 0.006)
-
 [node name="CoffeeThings" type="CSGCombiner3D" parent="."]
 
 [node name="Tin" type="CSGCylinder3D" parent="CoffeeThings"]
@@ -3300,26 +3069,6 @@ radius = 0.03
 height = 0.02
 sides = 12
 material = ExtResource("dark")
-
-[node name="UpMug0" parent="." instance=ExtResource("arctic_white_mug")]
-position = Vector3(6.88, 1.533, -3.3)
-rotation_degrees = Vector3(0, 70, 0)
-scale = Vector3(0.006, 0.006, 0.006)
-
-[node name="UpMug1" parent="." instance=ExtResource("arctic_white_mug")]
-position = Vector3(6.88, 1.533, -3.18)
-rotation_degrees = Vector3(0, 90, 0)
-scale = Vector3(0.006, 0.006, 0.006)
-
-[node name="UpMug2" parent="." instance=ExtResource("arctic_white_mug")]
-position = Vector3(6.88, 1.533, -3.06)
-rotation_degrees = Vector3(0, 110, 0)
-scale = Vector3(0.006, 0.006, 0.006)
-
-[node name="UpMug3" parent="." instance=ExtResource("arctic_white_mug")]
-position = Vector3(6.88, 1.533, -2.94)
-rotation_degrees = Vector3(0, 130, 0)
-scale = Vector3(0.006, 0.006, 0.006)
 
 [node name="CoffeeBooks" parent="." instance=ExtResource("arctic_book_row")]
 position = Vector3(6.8, 0.0925, -3.4)
@@ -4249,7 +3998,7 @@ seed = 15
 position = Vector3(-6, 2.45, -4.3)
 script = ExtResource("fixture")
 kind = "dome"
-color = Color(1, 0.9, 0.78, 1)
+color = Color(1, 0.79, 0.58, 1)
 energy = 0.24
 light_range = 3.2
 shadows = false
@@ -4260,7 +4009,7 @@ source_glow = 0.45
 position = Vector3(-4.45, 2.45, -4.3)
 script = ExtResource("fixture")
 kind = "dome"
-color = Color(1, 0.9, 0.78, 1)
+color = Color(1, 0.79, 0.58, 1)
 energy = 0.24
 light_range = 3.2
 shadows = false
@@ -4271,7 +4020,7 @@ source_glow = 0.45
 position = Vector3(-2.9, 2.45, -4.3)
 script = ExtResource("fixture")
 kind = "dome"
-color = Color(1, 0.9, 0.78, 1)
+color = Color(1, 0.79, 0.58, 1)
 energy = 0.24
 light_range = 3.2
 shadows = false
@@ -4282,7 +4031,7 @@ source_glow = 0.45
 position = Vector3(-1.4, 2.45, -4.3)
 script = ExtResource("fixture")
 kind = "dome"
-color = Color(1, 0.9, 0.78, 1)
+color = Color(1, 0.79, 0.58, 1)
 energy = 0.24
 light_range = 3.2
 shadows = false
@@ -4293,7 +4042,7 @@ source_glow = 0.45
 position = Vector3(-3.5, 2.45, -2.65)
 script = ExtResource("fixture")
 kind = "dome"
-color = Color(1, 0.9, 0.78, 1)
+color = Color(1, 0.79, 0.58, 1)
 energy = 0.14
 light_range = 3.2
 shadows = false
@@ -4304,7 +4053,7 @@ source_glow = 0.45
 position = Vector3(-1.2, 2.45, -2.65)
 script = ExtResource("fixture")
 kind = "dome"
-color = Color(1, 0.9, 0.78, 1)
+color = Color(1, 0.79, 0.58, 1)
 energy = 0.14
 light_range = 3.2
 shadows = false
@@ -4315,8 +4064,8 @@ source_glow = 0.45
 position = Vector3(1.75, 3.2, -1.2)
 script = ExtResource("fixture")
 kind = "dome"
-color = Color(1, 0.94, 0.86, 1)
-energy = 0.2
+color = Color(1, 0.79, 0.58, 1)
+energy = 0.34
 light_range = 6.0
 shadows = false
 dome_diameter = 0.36
@@ -4326,8 +4075,8 @@ source_glow = 0.7
 position = Vector3(5.25, 3.2, 1.8)
 script = ExtResource("fixture")
 kind = "dome"
-color = Color(1, 0.94, 0.86, 1)
-energy = 0.18
+color = Color(1, 0.79, 0.58, 1)
+energy = 0.32
 light_range = 6.0
 shadows = false
 dome_diameter = 0.36
@@ -4337,8 +4086,8 @@ source_glow = 0.7
 position = Vector3(-2.3, 1.735, -0.3)
 script = ExtResource("fixture")
 kind = "dome"
-color = Color(1, 0.86, 0.7, 1)
-energy = 3.0
+color = Color(1, 0.74, 0.5, 1)
+energy = 3.4
 light_range = 5.5
 shadows = true
 dome_diameter = 0.3
@@ -4348,19 +4097,19 @@ source_glow = 0.3
 position = Vector3(-2.75, 1.47, 2.55)
 script = ExtResource("fixture")
 kind = "lamp"
-color = Color(1, 0.86, 0.7, 1)
-energy = 1.3
-light_range = 4.0
+color = Color(1, 0.74, 0.5, 1)
+energy = 1.9
+light_range = 4.5
 shadows = false
 source_glow = 0.4
 scale = Vector3(1.4, 1.4, 1.4)
 
 [node name="DeskLampLight" type="Node3D" parent="." groups=["commons_lights"]]
-position = Vector3(2.65, 1.389, -4.58)
+position = Vector3(2.715, 1.538, -4.4528)
 script = ExtResource("fixture")
 kind = "bulb"
-color = Color(1, 0.86, 0.7, 1)
-energy = 0.75
+color = Color(1, 0.74, 0.5, 1)
+energy = 0.9
 light_range = 2.8
 shadows = false
 cord = 0.01
@@ -4370,8 +4119,8 @@ source_glow = 0.1
 position = Vector3(6.2, 1.25, 4.8)
 script = ExtResource("fixture")
 kind = "bulb"
-color = Color(1, 0.86, 0.7, 1)
-energy = 0.7
+color = Color(1, 0.74, 0.5, 1)
+energy = 0.9
 light_range = 3.5
 shadows = false
 cord = 0.01
@@ -4381,8 +4130,8 @@ source_glow = 0.25
 position = Vector3(6.72, 1.9, -2.5)
 script = ExtResource("fixture")
 kind = "bulb"
-color = Color(1, 0.86, 0.7, 1)
-energy = 0.8
+color = Color(1, 0.74, 0.5, 1)
+energy = 1.0
 light_range = 3.2
 shadows = false
 cord = 0.01
@@ -4392,8 +4141,8 @@ source_glow = 0.25
 position = Vector3(-9.3, 2.7, 2.6)
 script = ExtResource("fixture")
 kind = "panel"
-color = Color(1, 0.94, 0.86, 1)
-energy = 0.45
+color = Color(1, 0.84, 0.66, 1)
+energy = 0.55
 light_range = 4.5
 shadows = true
 panel_size = Vector2(0.12, 1.2)
@@ -4420,8 +4169,8 @@ script = ExtResource("indoors")
 size = Vector3(14.6, 3.8, 10.6)
 daylight = 0.12
 reflections = false
-base_ambient = Color(0.95, 0.9, 0.82, 1)
-base_ambient_energy = 0.08
+base_ambient = Color(1, 0.84, 0.66, 1)
+base_ambient_energy = 0.12
 
 [node name="LaundryIndoors" type="Node3D" parent="."]
 position = Vector3(-9.3, -0.3, 2.5)
@@ -4487,6 +4236,373 @@ volume_db = -22.0
 unit_size = 1.0
 max_distance = 8.0
 autoplay = true
+
+; Task O (2026-12-10): small stories in the resident's one hand. One chair at the table, one armchair in
+; the reading corner, one mug (drying by the sink); the printed March calendar (supply run, check-in)
+; replaced by a hand-ruled December one whose crossed days match the met-hut log in the boot room.
+[node name="Jigsaw" type="MeshInstance3D" parent="."]
+position = Vector3(-2.82, 0.752, -0.38)
+rotation_degrees = Vector3(-90, 8, 0)
+mesh = SubResource("cm_jig_q")
+surface_material_override/0 = SubResource("cm_jig_mat")
+cast_shadow = 0
+
+[node name="RackMug" parent="." instance=ExtResource("arctic_white_mug")]
+position = Vector3(-2.74, 1.014, -4.75)
+rotation_degrees = Vector3(180, 25, 0)
+scale = Vector3(0.006, 0.006, 0.006)
+
+[node name="SeedTray" type="CSGCombiner3D" parent="."]
+
+[node name="Tray" type="CSGBox3D" parent="SeedTray"]
+position = Vector3(-0.5, 0.915, -2.62)
+size = Vector3(0.38, 0.03, 0.24)
+material = SubResource("cm_tray")
+
+[node name="Pot0" type="CSGCylinder3D" parent="SeedTray"]
+position = Vector3(-0.62, 0.96, -2.68)
+radius = 0.045
+height = 0.07
+sides = 12
+material = SubResource("cm_terracotta")
+
+[node name="Pot1" type="CSGCylinder3D" parent="SeedTray"]
+position = Vector3(-0.5, 0.96, -2.68)
+radius = 0.045
+height = 0.07
+sides = 12
+material = SubResource("cm_terracotta")
+
+[node name="Pot2" type="CSGCylinder3D" parent="SeedTray"]
+position = Vector3(-0.38, 0.96, -2.68)
+radius = 0.045
+height = 0.07
+sides = 12
+material = SubResource("cm_terracotta")
+
+[node name="Pot3" type="CSGCylinder3D" parent="SeedTray"]
+position = Vector3(-0.62, 0.96, -2.56)
+radius = 0.045
+height = 0.07
+sides = 12
+material = SubResource("cm_terracotta")
+
+[node name="Pot4" type="CSGCylinder3D" parent="SeedTray"]
+position = Vector3(-0.5, 0.96, -2.56)
+radius = 0.045
+height = 0.07
+sides = 12
+material = SubResource("cm_terracotta")
+
+[node name="Soil" type="CSGBox3D" parent="SeedTray"]
+position = Vector3(-0.53, 0.993, -2.62)
+size = Vector3(0.3, 0.004, 0.2)
+material = SubResource("cm_soil")
+
+[node name="Sprouts" type="Node3D" parent="."]
+
+[node name="S0" type="CSGSphere3D" parent="Sprouts"]
+position = Vector3(-0.62, 1.03, -2.68)
+scale = Vector3(1.4, 0.7, 1)
+radius = 0.03
+radial_segments = 8
+rings = 4
+material = SubResource("cm_leaf")
+
+[node name="S1" type="CSGSphere3D" parent="Sprouts"]
+position = Vector3(-0.5, 1.025, -2.68)
+scale = Vector3(1.2, 0.6, 1.3)
+radius = 0.028
+radial_segments = 8
+rings = 4
+material = SubResource("cm_leaf")
+
+[node name="S2" type="CSGSphere3D" parent="Sprouts"]
+position = Vector3(-0.38, 1.015, -2.68)
+scale = Vector3(1, 0.5, 1)
+radius = 0.018
+radial_segments = 8
+rings = 4
+material = SubResource("cm_leaf")
+
+[node name="S3" type="CSGSphere3D" parent="Sprouts"]
+position = Vector3(-0.62, 1.035, -2.56)
+scale = Vector3(1.3, 0.75, 1.2)
+radius = 0.032
+radial_segments = 8
+rings = 4
+material = SubResource("cm_leaf")
+
+[node name="S4" type="CSGSphere3D" parent="Sprouts"]
+position = Vector3(-0.5, 1.012, -2.56)
+scale = Vector3(1, 0.5, 1)
+radius = 0.014
+radial_segments = 8
+rings = 4
+material = SubResource("cm_leaf")
+
+[node name="GrowLamp" type="CSGCombiner3D" parent="."]
+
+[node name="Base" type="CSGCylinder3D" parent="GrowLamp"]
+position = Vector3(-0.2, 0.91, -2.75)
+radius = 0.05
+height = 0.02
+sides = 12
+material = ExtResource("dark")
+
+[node name="Post" type="CSGCylinder3D" parent="GrowLamp"]
+position = Vector3(-0.2, 1.12, -2.75)
+radius = 0.008
+height = 0.42
+sides = 8
+material = ExtResource("dark")
+
+[node name="Arm" type="CSGBox3D" parent="GrowLamp"]
+position = Vector3(-0.34, 1.33, -2.69)
+rotation_degrees = Vector3(0, 23, 0)
+size = Vector3(0.3, 0.012, 0.012)
+material = ExtResource("dark")
+
+[node name="Shade" type="CSGCylinder3D" parent="GrowLamp"]
+position = Vector3(-0.49, 1.3, -2.63)
+radius = 0.07
+height = 0.08
+sides = 16
+cone = true
+material = ExtResource("shade_green")
+
+[node name="SeedLamp" type="Node3D" parent="." groups=["commons_lights"]]
+position = Vector3(-0.49, 1.25, -2.63)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(1, 0.8, 0.6, 1)
+energy = 0.55
+light_range = 1.5
+shadows = false
+cord = 0.01
+source_glow = 0.3
+
+[node name="SeedCard" parent="." instance=ExtResource("rd_note")]
+position = Vector3(-0.36, 0.91, -2.5)
+rotation_degrees = Vector3(-62, 0, 0)
+writing = "basil — sown 22 Nov
+thyme — 25 Nov
+water every 2nd day"
+paper = "index_card"
+mount = "none"
+em = 0.017
+tilt = 3.0
+
+[node name="SillStones" type="CSGCombiner3D" parent="."]
+
+[node name="St0" type="CSGSphere3D" parent="SillStones"]
+position = Vector3(-5.82, 0.941, 5.12)
+scale = Vector3(1.4, 0.55, 1)
+radius = 0.043
+radial_segments = 10
+rings = 6
+material = SubResource("cm_stone_a")
+
+[node name="St1" type="CSGSphere3D" parent="SillStones"]
+position = Vector3(-5.71, 0.938, 5.15)
+scale = Vector3(1, 0.6, 1.2)
+radius = 0.032
+radial_segments = 10
+rings = 6
+material = SubResource("cm_stone_b")
+
+[node name="St2" type="CSGSphere3D" parent="SillStones"]
+position = Vector3(-5.62, 0.944, 5.1)
+scale = Vector3(1.6, 0.6, 1.1)
+radius = 0.041
+radial_segments = 10
+rings = 6
+material = SubResource("cm_stone_c")
+
+[node name="St3" type="CSGSphere3D" parent="SillStones"]
+position = Vector3(-5.5, 0.936, 5.16)
+scale = Vector3(1.1, 0.5, 0.9)
+radius = 0.027
+radial_segments = 10
+rings = 6
+material = SubResource("cm_stone_a")
+
+[node name="St4" type="CSGSphere3D" parent="SillStones"]
+position = Vector3(-5.4, 0.940, 5.11)
+scale = Vector3(1.3, 0.62, 1)
+radius = 0.035
+radial_segments = 10
+rings = 6
+material = SubResource("cm_stone_b")
+
+[node name="StoneTape" parent="." instance=ExtResource("rd_note")]
+position = Vector3(-5.6, 0.921, 5.03)
+rotation_degrees = Vector3(-90, 180, 0)
+writing = "moraine, Aug."
+paper = "tape"
+pen = "pencil"
+mount = "none"
+size = Vector2(0.1, 0.024)
+
+[node name="CalendarSheet" parent="." instance=ExtResource("rd_note")]
+position = Vector3(0.078, 1.48, -4.05)
+rotation_degrees = Vector3(0, 90, 0)
+writing = "|1 ×|2 ×|3 ×|4 ×|5 ×|6 ×
+7 ×|8 ×|9 ×|10|11|12|13
+14|15|16|17|18|19|20
+21 sol|22|23|24|25|26|27
+28|29|30|31|||"
+paper = "log_sheet"
+pen = "biro"
+size = Vector2(0.44, 0.23)
+em = 0.024
+header = "DECEMBER"
+column_titles = "MON|TUE|WED|THU|FRI|SAT|SUN"
+columns = PackedFloat32Array(0, 0.143, 0.286, 0.429, 0.571, 0.714, 0.857)
+
+[node name="PhoneCard" parent="." instance=ExtResource("rd_note")]
+position = Vector3(0.081, 1.42, -2.68)
+rotation_degrees = Vector3(0, 90, 0)
+writing = "EXTENSIONS
+11  library
+12  observatory
+14  tower top
+15  met hut"
+paper = "index_card"
+pen = "black"
+mount = "taped"
+size = Vector2(0.19, 0.14)
+em = 0.022
+
+[node name="VocabNix" parent="." instance=ExtResource("rd_note")]
+position = Vector3(1.27, 2.000, -4.996)
+writing = "nix, nivis  f.
+snow"
+size = Vector2(0.17, 0.09)
+em = 0.024
+tilt = -2.0
+pen = "biro"
+
+[node name="VocabVentus" parent="." instance=ExtResource("rd_note")]
+position = Vector3(1.29, 1.885, -4.996)
+writing = "ventus, -ī  m.
+wind"
+size = Vector2(0.17, 0.09)
+em = 0.024
+tilt = 1.5
+pen = "biro"
+
+[node name="VocabHiems" parent="." instance=ExtResource("rd_note")]
+position = Vector3(1.27, 1.770, -4.996)
+writing = "hiems, hiemis  f.
+winter (Hor.)"
+size = Vector2(0.17, 0.09)
+em = 0.024
+tilt = -1.0
+pen = "biro"
+
+[node name="VocabLux" parent="." instance=ExtResource("rd_note")]
+position = Vector3(1.29, 1.655, -4.996)
+writing = "lūx, lūcis  f.
+light"
+size = Vector2(0.17, 0.09)
+em = 0.024
+tilt = 2.5
+pen = "biro"
+
+[node name="FridgeQuote" parent="." instance=ExtResource("rd_quote")]
+position = Vector3(-6.66, 1.5, -4.347)
+quote = "horace-epistles-ulubrae"
+style = "taped"
+size = Vector2(0.24, 0.16)
+tilt = -1.5
+
+[node name="StoresList" parent="." instance=ExtResource("rd_note")]
+position = Vector3(-6.7, 1.1, -4.347)
+writing = "STORES  (count Sundays)
+oats — 6 bags
+coffee — 4 tins  go slow
+lentils — 9 kg
+UHT milk — 14
+flour — 2 sacks
+AA batt. — 20
+lamp oil — 3 L"
+paper = "lined_sheet"
+pen = "biro"
+mount = "taped"
+size = Vector2(0.2, 0.24)
+em = 0.023
+tilt = 1.0
+
+[node name="CoffeeTin" type="CSGCylinder3D" parent="."]
+position = Vector3(6.8, 0.96, -3.15)
+radius = 0.055
+height = 0.12
+sides = 16
+material = SubResource("cm_tin")
+
+[node name="CoffeeTinLabel" parent="." instance=ExtResource("rd_label")]
+position = Vector3(6.744, 0.97, -3.15)
+rotation_degrees = Vector3(0, -90, 0)
+label = "COFFEE"
+kind = "dymo"
+em = 0.016
+
+[node name="CoffeeSticky" parent="." instance=ExtResource("rd_note")]
+position = Vector3(6.997, 1.3, -2.95)
+rotation_degrees = Vector3(0, -90, 0)
+writing = "4 tins left.
+one a fortnight."
+paper = "sticky"
+pen = "marker"
+mount = "none"
+size = Vector2(0.1, 0.1)
+tilt = -3.0
+
+[node name="ReadingFaceDown" parent="." instance=ExtResource("book_fd")]
+position = Vector3(-0.08, 0.435, 3.35)
+rotation_degrees = Vector3(0, 70, 0)
+
+[node name="BaroTape" parent="." instance=ExtResource("rd_note")]
+position = Vector3(-4, 1.43, 4.997)
+rotation_degrees = Vector3(0, 180, 0)
+writing = "set 1 Dec · 1004"
+paper = "tape"
+pen = "pencil"
+mount = "none"
+size = Vector2(0.13, 0.026)
+
+[node name="LabelBootSwitch" parent="." instance=ExtResource("rd_label")]
+position = Vector3(2.78, 1.3, 4.997)
+rotation_degrees = Vector3(0, 180, 0)
+label = "COMMONS"
+kind = "dymo"
+em = 0.014
+
+[node name="LabelLibSwitch" parent="." instance=ExtResource("rd_label")]
+position = Vector3(6.997, 1.3, 1.25)
+rotation_degrees = Vector3(0, -90, 0)
+label = "COMMONS"
+kind = "dymo"
+em = 0.014
+
+[node name="LabelLaundrySwitch" parent="." instance=ExtResource("rd_label")]
+position = Vector3(-7.303, 1.3, 3.2)
+rotation_degrees = Vector3(0, -90, 0)
+label = "LAUNDRY"
+kind = "dymo"
+em = 0.014
+
+[node name="WasherNote" parent="." instance=ExtResource("rd_note")]
+position = Vector3(-10.55, 1.3, 0.503)
+writing = "wool: 30°, no spin.
+dryer filter every load."
+paper = "index_card"
+pen = "biro"
+mount = "taped"
+em = 0.023
+tilt = -1.5
+size = Vector2(0.2, 0.09)
 
 [node name="CmShotEntry" type="Marker3D" parent="."]
 position = Vector3(3.75, 1.62, 3.9)
@@ -4593,3 +4709,28 @@ position = Vector3(5.7, 0, -4.3)
 script = ExtResource("marker")
 kind = "waypoint"
 order = 702
+
+; Task R3 (2026-12-10): desk lamp on a weighted base (the model is clamp-mounted, pin at y -0.09); plate glaze not blown out.
+[node name="CmLampBase" type="CSGCylinder3D" parent="."]
+position = Vector3(2.8, 0.759, -4.6)
+radius = 0.075
+height = 0.018
+sides = 20
+material = ExtResource("dark")
+
+[node name="Plate_Plate_0" parent="Plate/Sketchfab_model/61e0c2afdeb54cfa8f71ac7b37710f7e_fbx/RootNode/Plate"]
+surface_material_override/0 = SubResource("r3_plate_glaze")
+
+[editable path="Plate"]
+
+; ---------------------------------------------------------------- pause menu "Go to" destinations (core/kit/markers.gd kind teleport; order = the station's route order)
+
+[node name="TpCommons" type="Marker3D" parent="."]
+position = Vector3(3.5, 0, 3.6)
+script = ExtResource("marker")
+kind = "teleport"
+aim = true
+aim_at = Vector3(-1.5, 0, -5)
+order = 4
+label = "Commons"
+note = "just in from the boot room, facing the hall and kitchen"

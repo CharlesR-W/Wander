@@ -2434,3 +2434,15 @@ surface_material_override/0 = ExtResource("foak")
 [editable path="SleepingCorner/Bag"]
 
 [editable path="Living/Sofa"]
+
+; ---------------------------------------------------------------- pause menu "Go to" destinations (core/kit/markers.gd kind teleport; order = the station's route order)
+
+[node name="TpLibraryCentre" type="Marker3D" parent="."]
+position = Vector3(-9, 0, 0.5)
+script = ExtResource("marker")
+kind = "teleport"
+aim = true
+aim_at = Vector3(0, 0, 0)
+order = 6
+label = "Library centre"
+note = "nave, west of the centre room"

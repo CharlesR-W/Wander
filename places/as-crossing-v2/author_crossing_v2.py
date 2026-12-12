@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Writes places/arctic-station/wings/crossing_v2.tscn (rail line v2: along the crevasse) and
+"""Writes places/arctic-station/wings/crossing.tscn (the rail line along the crevasse; "v2" until the short
+47 m crossing was retired on 2026-12-10) and
 places/as-crossing-v2/rift.json (the rift's rim bands in master XZ, for the place's Snowfield holes).
 
 See docs/arctic-prep/RAIL_V2.md. Wing frame = master - (0, 0, WING_Z), translation only.
@@ -12,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 from v2_numbers import *   # noqa: F401,F403
 
-OUT = os.path.join(ROOT, "places/arctic-station/wings/crossing_v2.tscn")
+OUT = os.path.join(ROOT, "places/arctic-station/wings/crossing.tscn")
 RIFT_JSON = os.path.join(HERE, "rift.json")
 WZ = WING_Z
 
@@ -324,7 +325,7 @@ for i, z in enumerate(lamps):
              light_volumetric_fog_energy="0.0", shadow_enabled="false")
 
 # rift floods: four cool floodlights on lamp posts, aimed down the ice walls at the ride's key stretches, so
-# the chasm reads in storm and at night and the ride has a lit set piece every ~30 s (motivated: a flood head)
+# the chasm reads in storm and at night and the ride passes a lit stretch of ice every ~30 s (motivated: a flood head)
 sub("StandardMaterial3D", "m_flood_lens", albedo_color="Color(0, 0, 0, 1)", emission_enabled="true",
     emission="Color(0.86, 0.93, 1, 1)", emission_energy_multiplier="25.0")
 boxmesh("b_flood", (0.28, 0.2, 0.18), 'SubResource("m_dark")')
@@ -346,112 +347,25 @@ for k, (z, tgt) in enumerate(((-120.0, (14.0, -9.0, -124.0)), (-144.0, (-8.0, -5
          light_color="Color(0.86, 0.93, 1, 1)", light_energy="7.0", spot_range="42.0", spot_angle="24.0",
          spot_attenuation="0.8", light_volumetric_fog_energy="0.15", shadow_enabled="false")
 
-# ---- set pieces for the middle of the ride: one per stretch, lit by the floods at night ---------------
-node("SetPieces", "Node3D", "Dress")
-SP = "Dress/SetPieces"
-
-
-def bar(name, a, b_, t, mat):
-    """A square bar of side t from point a to point b (master coords)."""
-    dx, dy, dz = b_[0] - a[0], b_[1] - a[1], b_[2] - a[2]
-    L = math.sqrt(dx * dx + dy * dy + dz * dz)
-    yaw = math.degrees(math.atan2(-dx, -dz))
-    pitch = math.degrees(math.atan2(dy, math.hypot(dx, dz)))
-    node(name, "MeshInstance3D", SP, position=V((a[0] + b_[0]) / 2, (a[1] + b_[1]) / 2, w((a[2] + b_[2]) / 2)),
-         rotation_degrees=V(pitch, yaw, 0), scale=V(t / 0.09, t / 0.09, L), mesh='SubResource("b_unit")', cast_shadow="0")
-
-
-sub("BoxMesh", "b_unit", size=V(0.09, 0.09, 1.0), material='ExtResource("galv")')
-sub("StandardMaterial3D", "m_rope", albedo_color="Color(0.2, 0.32, 0.5, 1)", roughness="0.8")
-boxmesh("b_rung", (0.42, 0.04, 0.04), 'SubResource("m_dark")')
-
-# 1. crossing 1 (z -150): a survey jib on the west rim, its boom out over the chasm and a rope ladder
-#    hanging free from it into the dark (free-hanging, so it never depends on where the ice wall is)
-JX, JZ = -13.6, -150.0          # jib foot, 2.9 m back from the nominal lip (-10.7)
-TIP = (-7.6, 2.6, JZ)           # boom tip, 3.1 m out over the chasm
-node("JibBase", "MeshInstance3D", SP, position=V(JX, 0.1, w(JZ)), mesh='SubResource("b_flood")', scale=V(4, 1, 6))
-bar("JibMast", (JX, 0.0, JZ), (JX, 3.0, JZ), 0.16, "galv")
-bar("JibBoom", (JX, 2.7, JZ), TIP, 0.13, "galv")
-bar("JibStay", (JX, 3.0, JZ), (JX + 3.2, 2.75, JZ), 0.04, "galv")
-bar("JibBack", (JX, 3.0, JZ), (JX - 2.2, 0.0, JZ + 0.6), 0.04, "galv")
-bar("JibBack2", (JX, 3.0, JZ), (JX - 2.2, 0.0, JZ - 0.6), 0.04, "galv")
-node("JibWinch", "MeshInstance3D", SP, position=V(JX + 0.35, 0.6, w(JZ)), mesh='SubResource("b_flood")', scale=V(1.6, 2.2, 2.4))
-LAD_TOP, LAD_BOT = TIP[1] - 0.1, -8.5
-for s_, dz_ in (("A", -0.21), ("B", 0.21)):
-    node(f"LadRope{s_}", "MeshInstance3D", SP, position=V(TIP[0], (LAD_TOP + LAD_BOT) / 2, w(JZ + dz_)),
-         scale=V(0.025 / 0.09, 0.025 / 0.09, LAD_TOP - LAD_BOT), mesh='SubResource("b_unit")', cast_shadow="0",
-         rotation_degrees=V(90, 0, 0))
-mmesh("LadRungs", "b_rung", [(TIP[0], y, JZ, 90) for y in [LAD_TOP - 0.35 * k for k in range(1, 31)] if y > LAD_BOT + 0.1], parent=SP)
-
-# 2. the west stretch (z -188): a sagging snow bridge across the rift, ends sunk in the rims, an icy core
-#    under a snow crust (CSGPolygon3D extruded along -Z, 3.4 m wide)
-BXA, BXB, BZ, BW = -18.2, -2.9, -186.3, 3.4
-LA, LB = -15.5, -4.9            # nominal lips
-top, bot = [], []
-n = 24
-for k in range(n + 1):
-    x = BXA + (BXB - BXA) * k / n
-    u = min(max((x - LA) / (LB - LA), 0.0), 1.0)
-    sag = math.sin(math.pi * u) ** 1.4
-    out = max(LA - x, x - LB, 0.0)          # beyond a lip: dive under the rim snow
-    yt = 0.12 - 1.25 * sag + 0.08 * math.sin(k * 1.7) * (1.0 if out == 0 else 0.0) - 0.3 * out
-    top.append((x, yt))
-    bot.append((x, yt - 0.35 - (0.9 + 0.7 * sag) * (0.25 + 0.75 * min(1.0, 4 * u * (1 - u) + 0.2))))
-crust = top + [(x, y - 0.35) for x, y in reversed(top)]
-core = [(x, y - 0.34) for x, y in top] + list(reversed(bot))
-for nm, poly, mat in (("BridgeCrust", crust, 'ExtResource("snow")'), ("BridgeCore", core, 'ExtResource("icecrev")')):
-    node(nm, "CSGPolygon3D", SP, position=V(0, 0, w(BZ)), depth=f(BW), material=mat,
-         polygon="PackedVector2Array(" + ", ".join(f"{f(x)}, {f(y)}" for x, y in poly) + ")")
-
-# 3. crossing 2 (z -229): an instrument mast on the east rim: lattice of three legs, cross-arm with sensors,
-#    guy wires, and a small cool marker lamp on top
-MX, MZ, MH = 16.8, -229.5, 9.0
-legs = [(MX + 0.35 * math.cos(a), MZ + 0.35 * math.sin(a)) for a in (0.0, 2.094, 4.189)]
-for i, (lx, lz) in enumerate(legs):
-    bar(f"MastLeg{i}", (lx, -0.3, lz), (MX + 0.08 * math.cos(i * 2.094), MH, MZ + 0.08 * math.sin(i * 2.094)), 0.05, "galv")
-for k in range(1, 7):
-    y = k * 1.4
-    sh = 1.0 - 0.75 * y / MH
-    for i in range(3):
-        a0, a1 = legs[i], legs[(i + 1) % 3]
-        bar(f"MastRing{k}{i}", (MX + (a0[0] - MX) * sh, y, MZ + (a0[1] - MZ) * sh),
-            (MX + (a1[0] - MX) * sh, y, MZ + (a1[1] - MZ) * sh), 0.03, "galv")
-bar("MastArm", (MX - 1.1, MH - 1.2, MZ), (MX + 1.1, MH - 1.2, MZ), 0.05, "galv")
-for i, dx_ in enumerate((-1.05, 1.05)):
-    node(f"MastSensor{i}", "MeshInstance3D", SP, position=V(MX + dx_, MH - 1.05, w(MZ)), mesh='SubResource("b_flood")',
-         scale=V(0.6, 1.2, 0.9))
-for i, (ax, az) in enumerate(((MX + 6.0, MZ - 3.5), (MX + 0.5, MZ + 7.0), (MX + 4.5, MZ - 5.5))):
-    bar(f"MastGuy{i}", (MX, MH * 0.8, MZ), (ax, 0.0, az), 0.015, "galv")
-node("MastLens", "MeshInstance3D", SP, position=V(MX, MH + 0.12, w(MZ)), mesh='SubResource("s_lens")', cast_shadow="0")
-node("MastHalo", "MeshInstance3D", SP, position=V(MX, MH + 0.12, w(MZ)), mesh='SubResource("q_lamp_halo")', cast_shadow="0")
-node("MastLight", "OmniLight3D", SP, position=V(MX, MH - 0.3, w(MZ)), light_color=LAMP_RGB, light_energy="1.5",
-     omni_range="9.0", light_volumetric_fog_energy="0.0", shadow_enabled="false")
-
-# drift fences on the windward (west) side of the open-snow stretches: galvanised slatted panels on posts,
-# the lower 0.35 m buried; they give the open snow a scale and the wind a direction
-boxmesh("b_fpost", (0.08, 2.2, 0.08), 'ExtResource("galv")')
-boxmesh("b_slat", (0.02, 0.11, 2.5), 'ExtResource("galv")')
-fposts, slats = [], []
-for x0, za, zb in ((-13.0, -99.0, -127.0), (-12.0, -242.0, -257.0), (-21.0, -140.0, -160.0)):
-    nz = int((za - zb) / 2.5)
-    for k in range(nz + 1):
-        zz = za - 2.5 * k
-        xx = x0 + 0.6 * math.sin(zz * 0.21)
-        fposts.append((xx, 0.75, zz))
-        if k < nz:
-            xm = x0 + 0.6 * math.sin((zz - 1.25) * 0.21)
-            for r in range(5):
-                slats.append((xm, 0.05 + 0.3 * r, zz - 1.25, math.degrees(math.atan2(0.6 * 0.21 * math.cos((zz - 1.25) * 0.21) * -1, 1)) * 0))
-mmesh("FencePosts", "b_fpost", fposts)
-mmesh("FenceSlats", "b_slat", slats)
+# (2026-12-10, task M) The set pieces once here (a survey jib with a rope ladder at z -150, a sagging snow
+# bridge at z -186, an instrument mast at z -229) and the drift fences on the open snow were removed at the
+# user's request: they read as staged. The floods now light bare ice walls. History: git / refs/backup/pre-design-2026-12-10.
 
 # ---- the car --------------------------------------------------------------------------------------------
 node("RailCar", None, inst="car", position=V(0, CAR_Y, w(CAR_A)), travel=V(0, 0, TRAVEL), duration="130.0",
-     landing_a='NodePath("../../Observatory/ObsLandingA")')
+     landing_a='NodePath("../../Observatory/ObsLandingA")',
+     # ride weight (task M, 2026-12-10): rail_car.gd's joint knocks, exact ride levels, hum/wheels, creaks
+     joint_spacing="7.5", axle_spacing="1.8", exact_ride_levels="true", hum_db="Vector2(-10, -2)",
+     wheels_db="Vector2(-27, -5)", creak_interval="Vector2(7, 16)")
 
 # the ride out settles into a lull as it nears the far room (cr_ride_lull.gd: Weather.gust_range only)
 E("Script", "res://places/arctic-station/wings/cr_ride_lull.gd", "ridelull")
 node("RideLull", "Node", script='ExtResource("ridelull")', car='NodePath("../RailCar")')
+
+# the cabin is an Indoors, as in v1: Weather culls snow inside its box (the precipitation heightfield
+# only re-renders every 4 m, so on the ride it never holds the moving roof), clears the fog and muffles the wind
+E("Script", "res://core/kit/indoors.gd", "indoors")
+node("CarIndoors", "Node3D", "RailCar", script='ExtResource("indoors")', size=V(2.3, 2.45, 3.5), daylight="0.3")
 
 # the cabin light warmer and a little stronger (it was flat cold-white), and four small marker lamps on the
 # roof corners (cr_far_halo) so the car reads from the dome in storm and at night
@@ -459,6 +373,50 @@ E("Script", "res://places/arctic-station/wings/tw_no_fog.gd", "nofog")
 # at night the cabin light lit the storm just outside the glass into a grey wall: no fog scatter for it
 node("CabinNoFog", "Node", "RailCar", script='ExtResource("nofog")', targets='Array[NodePath]([NodePath("../CabinLight")])')
 node("CabinLight", None, parent="RailCar", color="Color(1, 0.88, 0.72, 1)", energy="1.15", light_range="4.5")
+
+# ---- ride sound (added to the wing by hand on 2026-12-10, task M; written from here since the fold) --------
+E("Script", "res://places/arctic-station/wings/crossing_ride.gd", "ride")
+E("AudioStream", "res://assets/shared/audio/ambience/arctic_blizzard_field.ogg", "ridewind")
+E("AudioStream", "res://assets/shared/audio/ambience/arctic_hail_on_glass.ogg", "ridehail")
+E("AudioStream", "res://assets/shared/audio/ambience/ride_rumble_loop.ogg", "rr_rumble")
+E("AudioStream", "res://assets/shared/audio/ambience/ride_strain_loop.ogg", "rr_strain")
+for k in "abc":
+    E("AudioStream", f"res://assets/shared/audio/sfx/ride_joint_{k}.ogg", f"rr_joint_{k}")
+for k in range(1, 7):
+    E("AudioStream", f"res://assets/shared/audio/sfx/ride_creak_{k}.ogg", f"rr_creak_{k}")
+E("AudioStream", "res://assets/shared/audio/sfx/ride_jolt.ogg", "rr_jolt")
+E("AudioStream", "res://assets/shared/audio/sfx/ride_settle.ogg", "rr_settle")
+
+
+def randomizer(id_, pitch, vol, ids):
+    props = {"random_pitch": pitch, "random_volume_offset_db": vol, "streams_count": str(len(ids))}
+    for i, s in enumerate(ids):
+        props[f"stream_{i}/stream"] = f'ExtResource("{s}")'
+        props[f"stream_{i}/weight"] = "1.0"
+    sub("AudioStreamRandomizer", id_, **props)
+
+
+randomizer("rr_joints", "1.04", "2.0", [f"rr_joint_{k}" for k in "abc"])
+randomizer("rr_creaks", "1.0", "3.0", [f"rr_creak_{k}" for k in range(1, 7)])
+lines.append("; Weight (task M, 2026-12-10): body rumble, motor strain, rail-joint knocks, frame creaks, jolt and settle.")
+for name, pos, stream, vol, poly in [
+    ("Rumble", (0, -0.2, 0), 'ExtResource("rr_rumble")', "0.0", None),
+    ("Strain", (0, -0.3, 1.0), 'ExtResource("rr_strain")', "0.0", None),
+    ("Joint", (0, -0.4, 0), 'SubResource("rr_joints")', "1.0", "4"),
+    ("Creak", (0.8, 2.0, -0.5), 'SubResource("rr_creaks")', "-5.0", "2"),
+    ("Jolt", (0, -0.2, 0), 'ExtResource("rr_jolt")', "-3.0", None),
+    ("Settle", (0, -0.2, 0), 'ExtResource("rr_settle")', "-4.0", None),
+]:
+    props = {"position": V(*pos), "stream": stream, "volume_db": vol, "unit_size": "3.0", "max_distance": "40.0"}
+    if poly:
+        props["max_polyphony"] = poly
+    node(name, "AudioStreamPlayer3D", "RailCar", **props)
+lines.append("; The storm heard from inside the car (as v1's crossing): wind and hail rise over the open span.")
+node("RideSound", "Node3D", "RailCar", script='ExtResource("ride")', light='NodePath("../CabinLight")')
+node("Wind", "AudioStreamPlayer3D", "RailCar/RideSound", position=V(0, 1.4, 0), stream='ExtResource("ridewind")',
+     volume_db="-60.0", unit_size="4.0", max_distance="40.0")
+node("Hail", "AudioStreamPlayer3D", "RailCar/RideSound", position=V(0, 2.2, 0), stream='ExtResource("ridehail")',
+     volume_db="-60.0", unit_size="3.0", max_distance="30.0")
 sub("ShaderMaterial", "m_car_halo", shader='ExtResource("farhalo")', **{
     "shader_parameter/color": "Color(0.85, 0.93, 1, 1)", "shader_parameter/energy": "0.7",
     "shader_parameter/sharpness": "7.0", "shader_parameter/fade_distance": "320.0",
@@ -471,11 +429,11 @@ for k, (cx, cz) in enumerate(((-1.05, 1.75), (1.05, 1.75), (-1.05, -1.75), (1.05
 
 E("Script", "res://core/kit/markers.gd", "marker")
 for name, pos, rot, note in [
-    ("V2CarFloor", (0.0, 1.62, 0.7), (-68, 0, 0), "from the car: down through the floor glass"),
-    ("V2CarWest", (-0.5, 1.62, -0.65), (-24, 90, 0), "from the car: standing at the west glass, looking out and down"),
-    ("V2CarEast", (0.5, 1.62, 0.65), (-24, -90, 0), "from the car: standing at the east glass, looking out and down"),
-    ("V2CarFwdW", (0.3, 1.62, 0.6), (-10, 66, 0), "from the car: ahead along the west glass"),
-    ("V2CarFwdE", (-0.3, 1.62, 0.6), (-10, -66, 0), "from the car: ahead along the east glass"),
+    ("CarViewFloor", (0.0, 1.62, 0.7), (-68, 0, 0), "from the car: down through the floor glass"),
+    ("CarViewWest", (-0.5, 1.62, -0.65), (-24, 90, 0), "from the car: standing at the west glass, looking out and down"),
+    ("CarViewEast", (0.5, 1.62, 0.65), (-24, -90, 0), "from the car: standing at the east glass, looking out and down"),
+    ("CarViewFwdW", (0.3, 1.62, 0.6), (-10, 66, 0), "from the car: ahead along the west glass"),
+    ("CarViewFwdE", (-0.3, 1.62, 0.6), (-10, -66, 0), "from the car: ahead along the east glass"),
 ]:
     node(name, "Marker3D", "RailCar", position=V(*pos), rotation_degrees=V(*rot), script='ExtResource("marker")',
          note=f'"{note}"')
@@ -502,7 +460,7 @@ for name, pos, order, ride in [
         props["metadata/ride_car"] = 'NodePath("../RailCar")'
     node(name, "Marker3D", **props)
 
-text = ("; Crossing v2 wing (rail line along the crevasse), BLOCKOUT. Written by\n"
+text = ("; Crossing wing (the rail line along the crevasse). Written by\n"
         "; places/as-crossing-v2/author_crossing_v2.py: edit that and re-run it. Frame: master - (0, 0, %g).\n" % WZ
         + "; Void spans (master z): " + ", ".join(f"{a:.1f}..{b:.1f}" for a, b in spans) + "\n"
         + "[gd_scene format=3]\n\n" + "\n".join(ext) + "\n\n" + "\n".join(subs) + ("\n\n" if subs else "")

@@ -3,6 +3,8 @@
 ; Cavern wing: cavern walls. Copy of assets/shared/materials/ice_white.tres tuned for a dark cavern:
 ; no fine crack network (it read as water caustics up close), sparser and larger fractures, fewer
 ; glassy lenses, deeper blue where the ice is thick, frost kept so raking light whitens it.
+; 2026-12-10 (v3, second pass): mostly matt near-white snow and firn; thin body so blue survives only
+; in baked cavities and recess cores (cavity_thickness, vertex_core), weak wrap so the facets read soft.
 [ext_resource type="Shader" path="res://assets/shared/materials/ice.gdshader" id="1"]
 [ext_resource type="Texture2D" path="res://assets/shared/materials/ice_cracks.png" id="4"]
 [ext_resource type="Texture2D" path="res://assets/library/textures/Ice004/Ice004_2K-JPG_Color.jpg" id="5"]
@@ -20,9 +22,21 @@ shader_parameter/crack_scale = 0.04
 shader_parameter/lens_amount = 0.06
 shader_parameter/clear_roughness = 0.3
 shader_parameter/body_deep = Color(0.03, 0.15, 0.38, 1)
-shader_parameter/cavity_thickness = 1.8
+shader_parameter/cavity_thickness = 2.6
 shader_parameter/core_glow = 0.0
 shader_parameter/vertex_core = 0.6
 shader_parameter/depth_fade = 1.0
 shader_parameter/depth_mid = Color(0.3, 0.58, 1, 1)
 shader_parameter/abyss = Color(0, 0.04, 0.14, 1)
+shader_parameter/frost = 0.72
+shader_parameter/frost_up = 0.8
+shader_parameter/frost_ridge = 0.12
+shader_parameter/frost_color = Color(0.95, 0.955, 0.96, 1)
+shader_parameter/roughness = 0.8
+shader_parameter/specular = 0.25
+shader_parameter/normal_strength = 0.15
+shader_parameter/body_shallow = Color(0.88, 0.92, 0.95, 1)
+shader_parameter/thickness = 0.15
+shader_parameter/band_amount = 0.15
+shader_parameter/wrap = 0.35
+shader_parameter/scatter_color = Color(0.6, 0.75, 0.95, 1)

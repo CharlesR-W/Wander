@@ -239,12 +239,16 @@ const REGION_HIDE := {
 	"S": {
 		"Cavern": "west_of:-92",
 		"Observatory": ["Furniture", "Kitchen", "Plant", "Rug", "TerraceChair*", "TableBook", "NookChair", "MazeFrame", "Stack*"],
-		"Crossing": ["Ledges", "EndPlugs", "Truss", "Rods"],
+		# Crossing: nothing. Its top-level groups (Rift, Spur*, Line, Dress, RailCar) are each either seen from the
+		# base or one merged mesh; the short crossing's small groups (Ledges, Truss, ...) went with it on 2026-12-10.
 		"FarRoom": ["Kitchenette", "Table", "Chair", "Shelf", "Radiators"],
 	},
 	"U": {
 		"Arrival": "all", "Library": "all", "LibraryCentre": "all", "Tower": "all",
 		"Crossing": "all", "FarRoom": "all",
+		# the ice cave's fill suns light render layer 20, which L-1 and the observatory tunnel also use
+		# (to keep the Weather sun out); outside the cave they flat-lit L-1's ceiling and floor pale blue
+		"Cavern": ["IceGlow", "IceBounce"],
 	},
 	"N": {
 		"Library": ["Shelves", "Furniture", "Galleries", "Joinery", "Carpet*", "Border*"],

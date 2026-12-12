@@ -74,7 +74,7 @@ kind = "waypoint"
 order = 1803
 
 [node name="DevBackSlot" type="Marker3D" parent="."]
-position = Vector3(-15, -1.4, 2)
+position = Vector3(-15, -3.5, 2)
 script = ExtResource("marker")
 kind = "waypoint"
 order = 1804

@@ -60,9 +60,9 @@ for id_, scn in (("arrival", "arrival"), ("commons", "commons"), ("library", "li
 E("PackedScene", "res://assets/shared/props/rail_car.tscn", "car")
 E("Script", "res://places/as-crossing-v2/far_cull.gd", "farcull")
 if WITH_WING:
-    E("PackedScene", W + "crossing_v2.tscn", "crossing")
-    E("Script", "res://places/as-crossing/nav_sync.gd", "navsync")
-    E("Script", "res://places/as-crossing/car_pose.gd", "pose")
+    E("PackedScene", W + "crossing.tscn", "crossing")
+    E("Script", "res://places/as-crossing-v2/nav_sync.gd", "navsync")
+    E("Script", "res://places/arctic-station/car_pose.gd", "pose")
 
 node("AsCrossingV2", "Node3D", parent=None, script='ExtResource("place")',
      title='"Arctic Station: Crossing v2 (dev)"', **{"metadata/nav_partition": "2"})

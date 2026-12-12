@@ -100,7 +100,8 @@ sector("TopLanding/Disc", (0, HZ), TL0, TL0 + 60, TER - 0.2, TER + 0.2)
 # hatch ring flush with the terrace + railing with its gap at 305..345 (south-east)
 comb("HatchRing", ".", True, extra=['metadata/footstep = "metal"'])
 cyl("Band", "HatchRing", (0, TER - 0.03, HZ), 1.75, 0.06, "framedark", sides=48)
-cyl("Hole", "HatchRing", (0, TER - 0.03, HZ), 1.45, 0.2, "steel", op=SUB, sides=48)
+cyl("Hole", "HatchRing", (0, TER - 0.03, HZ), 1.44,  # a 1 cm lip over the bore's top edge, not coplanar with it
+    0.2, "steel", op=SUB, sides=48)
 g0, g1 = TL0 + 15, TL0 + 55
 pts = [bearing(1.6, b, 0.0, 0.0) for b in range(int(g1), int(g0) + 361, 10)] + [bearing(1.6, g0 + 360, 0.0, 0.0)]
 node("HatchRail", ".", "Node3D", props=[

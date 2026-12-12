@@ -9,7 +9,7 @@
 ; the north wall is plain plaster and stays blank.
 ; v2 (open snow): clad in white steel on all sides and the roof, on a concrete plinth to the snow at wing
 ; y -0.8824, a drift half-burying the north and west sides, two beacons and a bulkhead lamp on the south.
-; DockStub is a placeholder car vestibule (z 0..+1.5): delete it when the real rail car docks.
+; (The DockStub placeholder vestibule was deleted 2026-12-08: the real rail car docks here.)
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
@@ -1770,30 +1770,6 @@ script = ExtResource("stormlight")
 glass_material = ExtResource("glass")
 lights = Array[NodePath]([NodePath("../StormSun0"), NodePath("../StormBounce0"), NodePath("../StormSun1"), NodePath("../StormBounce1")])
 
-[node name="DockStub" type="Node3D" parent="."]
-
-[node name="Vestibule" type="Node3D" parent="DockStub"]
-script = ExtResource("room")
-position = Vector3(0, 0, 0.75)
-size = Vector3(1.8, 2.2, 1.5)
-thickness = 0.1
-skip_walls = "n"
-floor_material = ExtResource("car_floor")
-wall_material = ExtResource("steel")
-ceiling_material = ExtResource("steel")
-footstep = "metal"
-
-[node name="CarLight" type="Node3D" parent="DockStub"]
-script = ExtResource("fixture")
-position = Vector3(0, 2.2, 0.85)
-kind = "panel"
-color = Color(0.92, 0.95, 1, 1)
-energy = 0.6
-light_range = 4.0
-shadows = false
-panel_size = Vector2(0.3, 1.0)
-source_glow = 1.6
-
 [node name="FarShotArrive" type="Marker3D" parent="."]
 position = Vector3(0, 1.62, 0.6)
 script = ExtResource("marker")
@@ -1911,3 +1887,13 @@ position = Vector3(0.4, 0, -1)
 script = ExtResource("marker")
 kind = "waypoint"
 order = 5
+
+[node name="TpFarRoom" type="Marker3D" parent="."]
+position = Vector3(0, 0, -1.2)
+script = ExtResource("marker")
+kind = "teleport"
+aim = true
+aim_at = Vector3(0, 0, -6.3)
+order = 10
+label = "Far room"
+note = "just off the car, facing the blank north wall; the car waits at the dock behind"

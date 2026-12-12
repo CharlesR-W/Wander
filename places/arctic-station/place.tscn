@@ -2,8 +2,9 @@
 ; their master origins (MASTER_PLAN §1; +X east, -Z north, Y 0 = snow), holds the one global Weather, Snowfield and
 ; Spawn, and wires the cross-wing references by instance overrides. Never copy wing content into this file: wings
 ; keep changing and the instances pick that up.
-; Rail line: v1 (Crossing at z -116, FarRoom at (0, 0.8824, -141)). To swap in v2 (docs/arctic-prep/RAIL_V2.md),
-; change the "crossing" and "farroom" ext_resources / positions in the RAIL LINE block and the far-room snowfield hole.
+; Rail line: the long line along the crevasse (docs/arctic-prep/RAIL_V2.md): Crossing at z -116, FarRoom at
+; (0, 0.8824, -262). The short 47 m crossing (far room at z -141) was retired on 2026-12-10; this file was
+; generated from it until then (arctic-station-v2/make_v2.py; see git ref refs/backup/pre-fold-2026-12-10).
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://core/place.gd" id="place"]
@@ -13,6 +14,10 @@
 [ext_resource type="Script" path="res://core/kit/weather_trigger.gd" id="wtrigger"]
 [ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_blizzard_howl.ogg" id="howl"]
 [ext_resource type="Script" path="res://places/arctic-station/station_manager.gd" id="manager"]
+[ext_resource type="Script" path="res://places/arctic-station/station_music.gd" id="music"]
+[ext_resource type="Environment" path="res://places/arctic-station/sky/station_blizzard.tres" id="sky_blizzard"]
+[ext_resource type="Environment" path="res://places/arctic-station/sky/station_night_storm.tres" id="sky_night_storm"]
+[ext_resource type="Material" path="res://places/arctic-station/sky/station_snowfield.tres" id="sky_snowfield"]
 [ext_resource type="PackedScene" path="res://places/arctic-station/wings/arrival.tscn" id="arrival"]
 [ext_resource type="PackedScene" path="res://places/arctic-station/wings/commons.tscn" id="commons"]
 [ext_resource type="PackedScene" path="res://places/arctic-station/wings/library.tscn" id="library"]
@@ -25,6 +30,7 @@
 [ext_resource type="PackedScene" path="res://places/arctic-station/wings/cavern.tscn" id="cavern"]
 [ext_resource type="Shader" path="res://places/arctic-station/materials/cr_far_halo.gdshader" id="sb_farhalo"]
 
+[ext_resource type="Script" path="res://places/arctic-station/car_pose.gd" id="carpose"]
 [sub_resource type="ShaderMaterial" id="sb_halo"]
 shader = ExtResource("sb_farhalo")
 shader_parameter/color = Color(0.15, 0.8, 1, 1)
@@ -67,9 +73,6 @@ bottom_radius = 0.03
 height = 0.5
 radial_segments = 8
 
-[sub_resource type="BoxShape3D" id="dock_a_gap"]
-size = Vector3(1.4, 0.04, 0.3)
-
 [sub_resource type="BoxShape3D" id="wb_box"]
 size = Vector3(8, 3, 2)
 
@@ -97,7 +100,7 @@ size = Vector3(4, 0.2, 4)
 [node name="ArcticStation" type="Node3D"]
 script = ExtResource("place")
 title = "Arctic Station"
-blurb = "A research station in a blizzard: boot room, commons, a 144 m glass library, a tower, L-1, an observatory, a rail car over a crevasse to a far room, and an ice cavern."
+blurb = "A research station in a blizzard: boot room, commons, a 144 m glass library, a tower, L-1, an observatory, a 170 m rail ride along a crevasse to a far room in the storm, and an ice cavern."
 metadata/nav_partition = 2
 
 [node name="Weather" type="Node3D" parent="."]
@@ -105,30 +108,32 @@ script = ExtResource("weather")
 state = "blizzard"
 change_only_when_unseen = true
 advance_sequence = PackedStringArray("blizzard", "night_storm")
+looks = {"blizzard": ExtResource("sky_blizzard"), "night_storm": ExtResource("sky_night_storm")}
 sound_blizzard = ExtResource("howl")
 volume_db = -8.0
 indoor_volume_db = -12.0
 indoor_cutoff_hz = 600.0
 
-; Holes and flat areas in Snowfield-local XZ (= master - (60, -10)); master ranges in docs/arctic-prep/ASSEMBLY.md.
-; holes: library back-aisle glass strips x2, library centre, observatory, crossing (crevasse rim), far room (v1),
-;        L-1 shaft, L-1 light well.
-; flat_areas: commons+boot room+shaft top (arrival dev), hut, library, library centre north, tower, observatory drum
-;        (arrival dev), arrival patch, commons, L-1 lantern kerb (+2 m), shaft-top enclosure, tower, observatory,
-;        crossing, far room.
+; Snowfield: centre (60, -100), size 400, so it reaches z -300; noise_offset keeps the dunes of the old centre (60, -10).
+; Holes and flat areas in Snowfield-local XZ (= master - (60, -100)). Base rects: library back-aisle glass strips x2,
+; library centre, observatory, L-1 shaft, L-1 light well; flats for commons, hut, library, tower, observatory, arrival,
+; L-1 kerb and shaft top. Rail rects (rift rim bands, from places/as-crossing-v2/rift.json via its place.tscn), then
+; the far room's flat at master x -14..9.5, z -278..-258.
 [node name="Snowfield" type="Node3D" parent="."]
-position = Vector3(60, 0, -10)
+position = Vector3(60, 0, -100)
 script = ExtResource("snowfield")
-size = 220.0
+size = 400.0
 cell = 2.0
-flat_areas = Array[Rect2]([Rect2(-74.6, -6, 24.9, 28.6), Rect2(-94.7, 50.3, 9.4, 9.4), Rect2(-55.7, 2.8, 150.4, 14.4), Rect2(12.5, -11.25, 14, 20.25), Rect2(88.1, 3.5, 13, 13), Rect2(-65, -77, 10, 10), Rect2(-57, 38, 9, 10), Rect2(-71.7, 4.6, 19.1, 10.8), Rect2(-68.7, -4.4, 7.4, 7.4), Rect2(-55.9, -3, 3.2, 8), Rect2(89, 4, 12.5, 12), Rect2(-71, -84, 36, 32), Rect2(-218, -175, 316, 102), Rect2(-66.5, -139.7, 13, 10.7)])
-holes = Array[Rect2]([Rect2(-52.5, 6.5, 144, 1), Rect2(-52.5, 12.5, 144, 1), Rect2(13.3, -5.2, 12.4, 27.4), Rect2(-65.2, -81.6, 27.6, 27.6), Rect2(-215, -172, 310, 96), Rect2(-64.5, -137.7, 9, 6.7), Rect2(-55.75, -2.85, 2.9, 7.7), Rect2(-66.6, -2.3, 3.2, 3.2)])
+flat_areas = Array[Rect2]([Rect2(-74.6, 84, 24.9, 28.6), Rect2(-94.7, 140.3, 9.4, 9.4), Rect2(-55.7, 92.8, 150.4, 14.4), Rect2(12.5, 78.75, 14, 20.25), Rect2(88.1, 93.5, 13, 13), Rect2(-65, 13, 10, 10), Rect2(-57, 128, 9, 10), Rect2(-71.7, 94.6, 19.1, 10.8), Rect2(-68.7, 85.6, 7.4, 7.4), Rect2(-55.9, 87, 3.2, 8), Rect2(89, 94, 12.5, 12), Rect2(-71, 6, 36, 32), Rect2(-63, -162, 6, 172), Rect2(-63, -15.083, 28, 24.083), Rect2(-68.13, -33.167, 30.24, 24.084), Rect2(-78.26, -51.25, 40.48, 24.083), Rect2(-81, -69.333, 42, 24.083), Rect2(-83.13, -87.417, 31.24, 24.084), Rect2(-83.26, -105.5, 33.48, 24.083), Rect2(-83, -123.583, 42, 24.083), Rect2(-78.13, -141.667, 41.24, 24.084), Rect2(-66.26, -159.75, 37.48, 24.083), Rect2(-53, -177.833, 27, 24.083), Rect2(-48.13, -195.917, 22.24, 24.084), Rect2(-46.26, -214, 20.48, 24.083), Rect2(-116, -104, 38, 42), Rect2(-53, -103, 33, 39), Rect2(-74, -178, 23.5, 20)])
+holes = Array[Rect2]([Rect2(-52.5, 96.5, 144, 1), Rect2(-52.5, 102.5, 144, 1), Rect2(13.3, 84.8, 12.4, 27.4), Rect2(-65.2, 8.4, 27.6, 27.6), Rect2(-55.75, 87.15, 2.9, 7.7), Rect2(-66.6, 87.7, 3.2, 3.2), Rect2(-60, -12.083, 22, 18.083), Rect2(-65.13, -30.267, 24.24, 18.184), Rect2(-75.26, -48.25, 34.48, 18.083), Rect2(-78, -66.333, 36, 18.083), Rect2(-80.13, -84.517, 25.24, 18.184), Rect2(-80.26, -102.5, 27.48, 18.083), Rect2(-80, -120.583, 36, 18.083), Rect2(-75.13, -138.667, 35.24, 18.084), Rect2(-63.26, -156.75, 31.48, 18.083), Rect2(-50, -174.833, 21, 18.083), Rect2(-45.13, -192.917, 16.24, 18.084), Rect2(-43.26, -211, 14.48, 18.083), Rect2(-113, -101, 32, 36), Rect2(-50, -100, 27, 33)])
 dunes = 0.8
 hollows = 1.0
 sastrugi = 0.0
 far_relief = 8.0
 relief_margin = 18.0
 wind = Vector2(12, 3.5)
+material = ExtResource("sky_snowfield")
+noise_offset = Vector2(0, -90)
 
 [node name="Spawn" type="Marker3D" parent="."]
 position = Vector3(14, -0.43, 62)
@@ -191,6 +196,10 @@ position = Vector3(0, -0.3, 0)
 mesh = SubResource("sb_post")
 
 ; ---------------------------------------------------------------- frame time (station_manager.gd header)
+; Area music (one track per area, slow crossfades). The area -> track table is TRACKS in station_music.gd.
+[node name="StationMusic" type="Node" parent="."]
+script = ExtResource("music")
+
 [node name="StationManager" type="Node" parent="."]
 script = ExtResource("manager")
 wings = Array[NodePath]([NodePath("../Arrival"), NodePath("../Commons"), NodePath("../Library"), NodePath("../LibraryCentre"), NodePath("../Tower"), NodePath("../L1"), NodePath("../Observatory"), NodePath("../Cavern"), NodePath("../Crossing"), NodePath("../FarRoom")])
@@ -256,49 +265,17 @@ position = Vector3(0, 0, -84)
 [node name="Cavern" parent="." instance=ExtResource("cavern")]
 position = Vector3(-112, -23, -6.2)
 
-; ---------------------------------------------------------------- RAIL LINE (v1)
+; ---------------------------------------------------------------- RAIL LINE (wings/crossing.tscn, 170 m along the crevasse; far room at z -262)
 [node name="Crossing" parent="." instance=ExtResource("crossing")]
 position = Vector3(0, 0, -116)
 
 [node name="FarRoom" parent="." instance=ExtResource("farroom")]
-position = Vector3(0, 0.882353, -141)
+position = Vector3(0, 0.882353, -262)
 
 ; ---------------------------------------------------------------- cross-wing wiring (instance overrides)
 ; Observatory call box A sends the crossing's car (the crossing's landing_a already points at ObsLandingA).
 [node name="CallBoxA" parent="Observatory"]
 car = NodePath("../../Crossing/RailCar")
-
-; Dock A seam: 0.1 m open gap between the observatory porch floor (ends z -90.0) and the docked car's threshold
-; (starts -90.1). The player steps over it, but the walk navmesh joins it or not depending on voxel alignment.
-; A collision-only plate, top flush with both floors (+0.8824). Belongs in the crossing or observatory generator.
-[node name="DockAGapPlate" type="StaticBody3D" parent="."]
-position = Vector3(0, 0.8624, -90.05)
-
-[node name="Shape" type="CollisionShape3D" parent="DockAGapPlate"]
-shape = SubResource("dock_a_gap")
-
-; The walk navmesh doesn't join the porch to the docked car's cabin (the doorway region comes out as an island in
-; the bake; collision is clear and the player walks through). A navigation-only link for `wander walk`.
-[node name="DockALink" type="NavigationLink3D" parent="."]
-start_position = Vector3(0, 0.8824, -89.3)
-end_position = Vector3(0, 0.8824, -91.4)
-
-; Dock B: same seam at the far room. Since the far room's 22:33 rebuild the walk navmesh doesn't join the docked
-; car (floor +0.98) to the far room (+0.88) either (walk 137/143, all six far-room legs no_nav_path).
-; Navigation-only link; the walk still drives the real controller across. Belongs in the crossing/far-room source.
-[node name="DockBLink" type="NavigationLink3D" parent="."]
-start_position = Vector3(0, 0.98, -139.9)
-end_position = Vector3(0, 0.8824, -142.2)
-
-; Crossing call box B: the wing puts it on the far room's west pilaster (master x -1.585..-1.165); move it to the
-; free strip at master x -1.06. Fix belongs in places/as-crossing/author_crossing.py.
-[node name="CallB" parent="Crossing"]
-position = Vector3(-1.06, 2.0324, -25.3)
-
-; The far room's DockStub stands where the real car docks: out of the way and hidden (MASTER_PLAN §1).
-[node name="DockStub" parent="FarRoom"]
-position = Vector3(0, -200, 0)
-visible = false
 
 ; Route orders (MASTER_PLAN §8): far room 1..5 -> 1101..1105.
 [node name="FarWpDock" parent="FarRoom"]
@@ -371,3 +348,30 @@ once = false
 
 [node name="Shape" type="CollisionShape3D" parent="FarRoom/SkyAdvanceWB"]
 shape = SubResource("wb_box")
+
+; ---------------------------------------------------------------- rail line: car pose and shots
+; CROSS_P=0..1 parks the car at that fraction of the ride for shots (inert otherwise).
+[node name="CarPose" type="Node" parent="."]
+script = ExtResource("carpose")
+car = NodePath("../Crossing/RailCar")
+
+[node name="RailDomeSouth" type="Marker3D" parent="."]
+position = Vector3(1.6, 4.3, -78.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(40, 3, 0)
+note = "from the dome, looking south at the base"
+
+[node name="RailFarArrive" type="Marker3D" parent="."]
+position = Vector3(0.3, 2.5, -259.6)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-1, 1.6, -270)
+note = "stepping out of the docked car into the far room"
+
+[node name="RailFarSeatBack" type="Marker3D" parent="."]
+position = Vector3(2.0, 2.0824, -264.75)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(70, 7, -30)
+note = "seated at the far-room table, east window, looking back at the base"

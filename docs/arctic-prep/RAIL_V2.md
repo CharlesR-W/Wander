@@ -1,5 +1,8 @@
 # Rail line v2: along the crevasse (plan, 2026-12-06)
 
+> **2026-12-10:** the long line is now the only one. It is `wings/crossing.tscn` in `places/arctic-station/`; the
+> short crossing, `arctic-station-v2` and `make_v2.py` were retired (git ref `refs/backup/pre-fold-2026-12-10`).
+
 ## What the user asked for (verbatim)
 > oh re far room and crevasse: I actually intended that the car would have a long ride _along_ the crevasse, not over it. The observatory would be overlooking the crevasse, and the cable car would go along it - in a straight line as the crevasse splays underneath it, sometimes the car is safely to the side looking across at it, sometimes directly over it. Now that I see yours though I like it more tbh - the only thing is that I find the slowness of the car hard to justify, and I think I meant for the far room to look back and see the whole base, not just the observatory. idk open to revising here since your vision is pretty good. I just kinda dislike the crevasse feeling like part of the metaphor there when that's not really what I intended. it's more a visual flourish for the whole area and base
 

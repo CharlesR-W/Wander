@@ -60,6 +60,8 @@
 [ext_resource type="Material" path="res://assets/shared/materials/knob.tres" id="hs_knob"]
 [ext_resource type="Material" path="res://places/arctic-station/materials/lc_dark_timber.tres" id="hs_dark_timber"]
 [ext_resource type="Material" path="res://places/arctic-station/materials/cv_base_concrete.tres" id="hs_base"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/cv_house_siding.tres" id="hs_siding"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/cv_house_trim.tres" id="hs_trim"]
 [ext_resource type="Material" path="res://places/arctic-station/materials/fr_concrete.tres" id="hs_concrete"]
 [ext_resource type="Material" path="res://places/arctic-station/materials/lc_stainless.tres" id="hs_stainless"]
 [ext_resource type="Material" path="res://places/arctic-station/materials/l1_felt.tres" id="hs_cushion"]
@@ -83,8 +85,11 @@
 [ext_resource type="PackedScene" path="res://assets/library/models/plastic_crate_02/plastic_crate_02.gltf" id="hs_crate"]
 [ext_resource type="Script" path="res://core/kit/ice_cavern.gd" id="cavern"]
 [ext_resource type="Script" path="res://core/kit/railing.gd" id="railing"]
+[ext_resource type="Script" path="res://core/kit/fall_return.gd" id="fall_return"]
 [ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_ice_creaks.ogg" id="creak_a"]
 [ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_ice_creaks_b.ogg" id="creak_b"]
+[ext_resource type="Material" path="res://assets/library/textures/Marble012/Marble012.tres" id="hs_marble"]
+[ext_resource type="Script" path="res://assets/shared/props/ice/icicle_fringe.gd" id="icicles"]
 
 [sub_resource type="StandardMaterial3D" id="vent_dark"]
 albedo_color = Color(0.06, 0.065, 0.07, 1)
@@ -285,6 +290,27 @@ size = Vector3(19.6, 12.4, 2.6)
 [sub_resource type="BoxShape3D" id="box_flighttone_al"]
 size = Vector3(3, 3.4, 3.8)
 
+[sub_resource type="BoxShape3D" id="box_fall_fissure"]
+size = Vector3(14, 17, 60)
+
+[sub_resource type="BoxShape3D" id="box_fall_shelf"]
+size = Vector3(9, 3, 1.6)
+
+[sub_resource type="BoxShape3D" id="box_fall_slot"]
+size = Vector3(1.4, 2, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="cv_crack_sky"]
+shading_mode = 0
+albedo_color = Color(0.86, 0.93, 1, 1)
+
+[sub_resource type="BoxMesh" id="cv_crack_sky_mesh"]
+material = SubResource("cv_crack_sky")
+size = Vector3(1.6, 0.1, 12)
+
+[sub_resource type="StandardMaterial3D" id="hs_plaster"]
+albedo_color = Color(0.83, 0.81, 0.77, 1)
+roughness = 0.92
+
 [node name="Cavern" type="Node3D"]
 
 [node name="Underground" type="Node3D" parent="."]
@@ -439,6 +465,30 @@ material = ExtResource("galv")
 
 [node name="R3" type="CSGCylinder3D" parent="Handrails"]
 position = Vector3(28.9, 6.9, -0.93)
+rotation_degrees = Vector3(0, 0, -57.78)
+radius = 0.022
+height = 5.627
+sides = 8
+material = ExtResource("galv")
+
+[node name="R4" type="CSGCylinder3D" parent="Handrails"]
+position = Vector3(41.42, 12.9, 0.93)
+rotation_degrees = Vector3(0, 0, -57.78)
+radius = 0.022
+height = 5.627
+sides = 8
+material = ExtResource("galv")
+
+[node name="R5" type="CSGCylinder3D" parent="Handrails"]
+position = Vector3(35.16, 9.9, 0.93)
+rotation_degrees = Vector3(0, 0, -57.78)
+radius = 0.022
+height = 5.627
+sides = 8
+material = ExtResource("galv")
+
+[node name="R6" type="CSGCylinder3D" parent="Handrails"]
+position = Vector3(28.9, 6.9, 0.93)
 rotation_degrees = Vector3(0, 0, -57.78)
 radius = 0.022
 height = 5.627
@@ -1174,6 +1224,51 @@ position = Vector3(30.423, 7.819, -0.965)
 size = Vector3(0.025, 0.08, 0.07)
 material = ExtResource("galv")
 
+[node name="B9" type="CSGBox3D" parent="RailBrackets"]
+position = Vector3(39.897, 11.901, 0.965)
+size = Vector3(0.025, 0.08, 0.07)
+material = ExtResource("galv")
+
+[node name="B10" type="CSGBox3D" parent="RailBrackets"]
+position = Vector3(41.420, 12.860, 0.965)
+size = Vector3(0.025, 0.08, 0.07)
+material = ExtResource("galv")
+
+[node name="B11" type="CSGBox3D" parent="RailBrackets"]
+position = Vector3(42.943, 13.819, 0.965)
+size = Vector3(0.025, 0.08, 0.07)
+material = ExtResource("galv")
+
+[node name="B12" type="CSGBox3D" parent="RailBrackets"]
+position = Vector3(33.637, 8.901, 0.965)
+size = Vector3(0.025, 0.08, 0.07)
+material = ExtResource("galv")
+
+[node name="B13" type="CSGBox3D" parent="RailBrackets"]
+position = Vector3(35.160, 9.860, 0.965)
+size = Vector3(0.025, 0.08, 0.07)
+material = ExtResource("galv")
+
+[node name="B14" type="CSGBox3D" parent="RailBrackets"]
+position = Vector3(36.683, 10.819, 0.965)
+size = Vector3(0.025, 0.08, 0.07)
+material = ExtResource("galv")
+
+[node name="B15" type="CSGBox3D" parent="RailBrackets"]
+position = Vector3(27.377, 5.901, 0.965)
+size = Vector3(0.025, 0.08, 0.07)
+material = ExtResource("galv")
+
+[node name="B16" type="CSGBox3D" parent="RailBrackets"]
+position = Vector3(28.900, 6.860, 0.965)
+size = Vector3(0.025, 0.08, 0.07)
+material = ExtResource("galv")
+
+[node name="B17" type="CSGBox3D" parent="RailBrackets"]
+position = Vector3(30.423, 7.819, 0.965)
+size = Vector3(0.025, 0.08, 0.07)
+material = ExtResource("galv")
+
 ; ---------------------------------------------------------------- lights
 [node name="HallLight1" type="Node3D" parent="."]
 position = Vector3(90.5, 16.3, 0)
@@ -1443,53 +1538,53 @@ use_collision = true
 [node name="North" type="CSGBox3D" parent="House/Clad"]
 position = Vector3(-133.875, -0.3, -6.85)
 size = Vector3(7.45, 4.4, 0.3)
-material = ExtResource("hs_base")
+material = ExtResource("hs_siding")
 
 [node name="South" type="CSGBox3D" parent="House/Clad"]
 position = Vector3(-133.875, -0.3, 6.85)
 size = Vector3(7.45, 4.4, 0.3)
-material = ExtResource("hs_base")
+material = ExtResource("hs_siding")
 
 [node name="DoorCut" type="CSGBox3D" parent="House/Clad"]
 position = Vector3(-132.2, -0.95, 6.85)
 size = Vector3(1, 2.3, 0.5)
-material = ExtResource("hs_base")
+material = ExtResource("hs_siding")
 operation = 2
 
 [node name="JambN" type="CSGBox3D" parent="House/Clad"]
 position = Vector3(-130.055, -0.3, -6.75)
 size = Vector3(0.21, 4.4, 0.5)
-material = ExtResource("hs_base")
+material = ExtResource("hs_trim")
 
 [node name="JambS" type="CSGBox3D" parent="House/Clad"]
 position = Vector3(-130.055, -0.3, 6.75)
 size = Vector3(0.21, 4.4, 0.5)
-material = ExtResource("hs_base")
+material = ExtResource("hs_trim")
 
 [node name="Sill" type="CSGBox3D" parent="House/Clad"]
 position = Vector3(-130.105, -2.05, 0)
 size = Vector3(0.31, 0.9, 13.02)
-material = ExtResource("hs_base")
+material = ExtResource("hs_trim")
 
 [node name="SlabUnder" type="CSGBox3D" parent="House/Clad"]
 position = Vector3(-130.23, -2.35, 0)
 size = Vector3(0.56, 0.3, 14)
-material = ExtResource("hs_base")
+material = ExtResource("hs_trim")
 
 [node name="Head" type="CSGBox3D" parent="House/Clad"]
 position = Vector3(-130.105, 1.6, 0)
 size = Vector3(0.31, 0.6, 13.02)
-material = ExtResource("hs_base")
+material = ExtResource("hs_trim")
 
 [node name="RoofSlab" type="CSGBox3D" parent="House/Clad"]
 position = Vector3(-134.275, 2.01, 0)
 size = Vector3(9.25, 0.22, 14.6)
-material = ExtResource("hs_base")
+material = ExtResource("hs_trim")
 
 [node name="Soffit" type="CSGBox3D" parent="House/Clad"]
 position = Vector3(-134.65, -2.575, 0)
 size = Vector3(8.3, 0.75, 13.5)
-material = ExtResource("hs_base")
+material = ExtResource("hs_siding")
 
 [node name="Roof" type="CSGBox3D" parent="House/Clad"]
 position = Vector3(-134.05, 1.75, 0)
@@ -1501,23 +1596,33 @@ position = Vector3(-134.45, 1.62, 0)
 size = Vector3(8.9, 0.04, 13.8)
 material = SubResource("hs_cap")
 
+[node name="Corner0" type="CSGBox3D" parent="House/Clad"]
+position = Vector3(-130.8, -7.6, -6.72)
+size = Vector3(0.14, 10.8, 0.14)
+material = ExtResource("hs_trim")
+
+[node name="Corner1" type="CSGBox3D" parent="House/Clad"]
+position = Vector3(-130.8, -7.6, 6.72)
+size = Vector3(0.14, 10.8, 0.14)
+material = ExtResource("hs_trim")
+
 [node name="Base" type="CSGCombiner3D" parent="House"]
 use_collision = true
 
 [node name="BaseMid" type="CSGBox3D" parent="House/Base"]
 position = Vector3(-133.5, -7.75, 0)
 size = Vector3(6, 10.5, 9.6)
-material = ExtResource("hs_base")
+material = ExtResource("hs_siding")
 
 [node name="BaseWing0" type="CSGBox3D" parent="House/Base"]
 position = Vector3(-133.675, -7.75, -5.77)
 size = Vector3(5.65, 10.5, 1.96)
-material = ExtResource("hs_base")
+material = ExtResource("hs_siding")
 
 [node name="BaseWing1" type="CSGBox3D" parent="House/Base"]
 position = Vector3(-133.675, -7.75, 5.77)
 size = Vector3(5.65, 10.5, 1.96)
-material = ExtResource("hs_base")
+material = ExtResource("hs_siding")
 
 [node name="Joint0" type="CSGBox3D" parent="House/Base"]
 position = Vector3(-130.515, -7.755, -1.6)
@@ -1687,9 +1792,9 @@ position = Vector3(-131.25, 0.25, 7.02)
 script = ExtResource("fixture")
 kind = "sconce"
 color = Color(1, 0.8, 0.56, 1)
-energy = 0.35
-light_range = 3.0
-source_glow = 1.2
+energy = 0.9
+light_range = 4.5
+source_glow = 2.6
 shadows = false
 
 [node name="StairFootLamp" type="Node3D" parent="House"]
@@ -1697,10 +1802,10 @@ position = Vector3(-122.2, -11.7, 13.55)
 script = ExtResource("fixture")
 kind = "bulb"
 cord = 0.02
-color = Color(0.92, 0.95, 1, 1)
-energy = 0.55
+color = Color(1, 0.8, 0.56, 1)
+energy = 0.7
 light_range = 5.0
-source_glow = 1.6
+source_glow = 2.4
 shadows = false
 
 [node name="StairFootLampPole" type="CSGBox3D" parent="House/Clad"]
@@ -1713,10 +1818,10 @@ position = Vector3(-120.6, -3.7, 12.93)
 script = ExtResource("fixture")
 kind = "bulb"
 cord = 0.02
-color = Color(0.92, 0.95, 1, 1)
-energy = 0.55
+color = Color(1, 0.8, 0.56, 1)
+energy = 0.7
 light_range = 5.0
-source_glow = 1.6
+source_glow = 2.4
 shadows = false
 
 [node name="LandingE1LampPole" type="CSGBox3D" parent="House/Clad"]
@@ -1729,10 +1834,10 @@ position = Vector3(-131.25, -7.7, 12.93)
 script = ExtResource("fixture")
 kind = "bulb"
 cord = 0.02
-color = Color(0.92, 0.95, 1, 1)
-energy = 0.55
+color = Color(1, 0.8, 0.56, 1)
+energy = 0.7
 light_range = 5.0
-source_glow = 1.6
+source_glow = 2.4
 shadows = false
 
 [node name="LandingW1LampPole" type="CSGBox3D" parent="House/Clad"]
@@ -1933,7 +2038,7 @@ script = ExtResource("fixture")
 kind = "panel"
 panel_size = Vector2(0.06, 12.6)
 color = Color(1, 0.8, 0.58, 1)
-energy = 1.1
+energy = 1.8
 light_range = 5.5
 source_glow = 0.9
 shadows = false
@@ -1941,7 +2046,7 @@ shadows = false
 [node name="WindowFill0" type="OmniLight3D" parent="House"]
 position = Vector3(-131.3, 1, -3.2)
 light_color = Color(1, 0.78, 0.55, 1)
-light_energy = 0.45
+light_energy = 0.8
 omni_range = 4.2
 omni_attenuation = 1.4
 shadow_enabled = false
@@ -1949,7 +2054,7 @@ shadow_enabled = false
 [node name="WindowFill1" type="OmniLight3D" parent="House"]
 position = Vector3(-131.3, 1, 3.2)
 light_color = Color(1, 0.78, 0.55, 1)
-light_energy = 0.45
+light_energy = 0.8
 omni_range = 4.2
 omni_attenuation = 1.4
 shadow_enabled = false
@@ -2055,8 +2160,8 @@ position = Vector3(-131.46, -1.14, -5.9)
 rotation_degrees = Vector3(0, -2, 0)
 
 [node name="Bookcase" type="Node3D" parent="House"]
-position = Vector3(-131.43, -2, -0.9)
-rotation_degrees = Vector3(0, -90, 0)
+position = Vector3(-135.2, -2, -6.34)
+rotation_degrees = Vector3(0, 0, 0)
 script = ExtResource("hs_shelfrun")
 length = 3.0
 height = 2.3
@@ -2272,14 +2377,14 @@ size = Vector3(0.78, 0.004, 1.1)
 material = ExtResource("hs_paper")
 
 [node name="Pinboard" type="MeshInstance3D" parent="House"]
-position = Vector3(-138.388, -0.35, -1.4)
+position = Vector3(-138.364, -0.35, -1.4)
 rotation_degrees = Vector3(0, 90, 0)
 mesh = SubResource("hs_pin_quad")
 material_override = SubResource("hs_pin_mat")
 
 [node name="PinFrame" type="CSGBox3D" parent="House/Built"]
-position = Vector3(-138.394, -0.35, -1.4)
-size = Vector3(0.012, 1.08, 1.8)
+position = Vector3(-138.385, -0.35, -1.4)
+size = Vector3(0.03, 1.08, 1.8)
 material = ExtResource("hs_oak_trim")
 
 [node name="Bookcase2" type="Node3D" parent="House"]
@@ -2457,17 +2562,17 @@ size = Vector3(3.2, 0.012, 2.6)
 material = ExtResource("hs_rug")
 
 [node name="HeaterBody" type="CSGBox3D" parent="House/Built"]
-position = Vector3(-135, -1.68, 6.36)
+position = Vector3(-135, -1.62, 5.86)
 size = Vector3(0.62, 0.52, 0.2)
 material = SubResource("hs_heater_body")
 
 [node name="HeaterFoot" type="CSGBox3D" parent="House/Built"]
-position = Vector3(-135, -1.97, 6.335)
+position = Vector3(-135, -1.91, 5.835)
 size = Vector3(0.7, 0.06, 0.25)
 material = SubResource("hs_heater_body")
 
 [node name="HeaterBar0" type="CSGCylinder3D" parent="House/Built"]
-position = Vector3(-135, -1.74, 6.255)
+position = Vector3(-135, -1.68, 5.755)
 rotation_degrees = Vector3(0, 0, 90)
 radius = 0.012
 height = 0.5
@@ -2475,7 +2580,7 @@ sides = 8
 material = SubResource("hs_heat_glow")
 
 [node name="HeaterBar1" type="CSGCylinder3D" parent="House/Built"]
-position = Vector3(-135, -1.6, 6.255)
+position = Vector3(-135, -1.54, 5.755)
 rotation_degrees = Vector3(0, 0, 90)
 radius = 0.012
 height = 0.5
@@ -2483,14 +2588,14 @@ sides = 8
 material = SubResource("hs_heat_glow")
 
 [node name="HeaterGlow" type="OmniLight3D" parent="House"]
-position = Vector3(-135, -1.65, 5.91)
+position = Vector3(-135, -1.59, 5.41)
 light_color = Color(1, 0.45, 0.18, 1)
 light_energy = 0.5
 omni_range = 2.6
 shadow_enabled = false
 
 [node name="HeaterFan" type="AudioStreamPlayer3D" parent="House"]
-position = Vector3(-135, -1.65, 6.24)
+position = Vector3(-135, -1.59, 5.74)
 stream = ExtResource("hs_fan")
 volume_db = -30.0
 unit_size = 1.0
@@ -2533,6 +2638,183 @@ cast_shadow = 0
 multimesh = SubResource("hs_battens")
 cast_shadow = 0
 
+; the hearth: a chimney breast built for a fire that never came; a galv sheet over the opening
+
+[node name="Hearth" type="CSGCombiner3D" parent="House"]
+use_collision = true
+
+[node name="Breast" type="CSGBox3D" parent="House/Hearth"]
+position = Vector3(-135, -0.2, 6.325)
+size = Vector3(2.2, 3.6, 0.35)
+material = SubResource("hs_plaster")
+
+[node name="Opening" type="CSGBox3D" parent="House/Hearth"]
+position = Vector3(-135, -1.55, 6.3)
+operation = 2
+size = Vector3(0.95, 0.8, 0.4)
+material = ExtResource("hs_gap")
+
+[node name="Sheet" type="CSGBox3D" parent="House/Hearth"]
+position = Vector3(-135, -1.55, 6.42)
+size = Vector3(0.97, 0.82, 0.01)
+material = ExtResource("hs_galv")
+
+[node name="Slab" type="CSGBox3D" parent="House/Hearth"]
+position = Vector3(-135, -1.97, 5.925)
+size = Vector3(2.3, 0.06, 1.15)
+material = ExtResource("hs_marble")
+
+[node name="LegW" type="CSGBox3D" parent="House/Hearth"]
+position = Vector3(-135.62, -1.5, 6.13)
+size = Vector3(0.28, 0.9, 0.04)
+material = ExtResource("hs_marble")
+
+[node name="LegE" type="CSGBox3D" parent="House/Hearth"]
+position = Vector3(-134.38, -1.5, 6.13)
+size = Vector3(0.28, 0.9, 0.04)
+material = ExtResource("hs_marble")
+
+[node name="Lintel" type="CSGBox3D" parent="House/Hearth"]
+position = Vector3(-135, -0.95, 6.13)
+size = Vector3(1.52, 0.2, 0.04)
+material = ExtResource("hs_marble")
+
+[node name="Mantel" type="CSGBox3D" parent="House/Hearth"]
+position = Vector3(-135, -0.82, 6.04)
+size = Vector3(1.75, 0.06, 0.24)
+material = ExtResource("hs_marble")
+
+; panelling begun on the west wall and left after three bays
+
+[node name="Panelling" type="CSGCombiner3D" parent="House"]
+
+[node name="Board0" type="CSGBox3D" parent="House/Panelling"]
+position = Vector3(-138.36, -0.85, 5.9)
+size = Vector3(0.02, 2.3, 0.98)
+material = ExtResource("hs_oak_trim")
+
+[node name="StileA0" type="CSGBox3D" parent="House/Panelling"]
+position = Vector3(-138.335, -0.85, 5.470000000000001)
+size = Vector3(0.03, 2.3, 0.12)
+material = ExtResource("hs_oak_trim")
+
+[node name="StileB0" type="CSGBox3D" parent="House/Panelling"]
+position = Vector3(-138.335, -0.85, 6.33)
+size = Vector3(0.03, 2.3, 0.12)
+material = ExtResource("hs_oak_trim")
+
+[node name="RailT0" type="CSGBox3D" parent="House/Panelling"]
+position = Vector3(-138.335, 0.22, 5.9)
+size = Vector3(0.03, 0.16, 0.74)
+material = ExtResource("hs_oak_trim")
+
+[node name="RailM0" type="CSGBox3D" parent="House/Panelling"]
+position = Vector3(-138.335, -1.05, 5.9)
+size = Vector3(0.03, 0.1, 0.74)
+material = ExtResource("hs_oak_trim")
+
+[node name="RailB0" type="CSGBox3D" parent="House/Panelling"]
+position = Vector3(-138.335, -1.78, 5.9)
+size = Vector3(0.03, 0.22, 0.74)
+material = ExtResource("hs_oak_trim")
+
+[node name="Board1" type="CSGBox3D" parent="House/Panelling"]
+position = Vector3(-138.36, -0.85, 4.9)
+size = Vector3(0.02, 2.3, 0.98)
+material = ExtResource("hs_oak_trim")
+
+[node name="StileA1" type="CSGBox3D" parent="House/Panelling"]
+position = Vector3(-138.335, -0.85, 4.470000000000001)
+size = Vector3(0.03, 2.3, 0.12)
+material = ExtResource("hs_oak_trim")
+
+[node name="StileB1" type="CSGBox3D" parent="House/Panelling"]
+position = Vector3(-138.335, -0.85, 5.33)
+size = Vector3(0.03, 2.3, 0.12)
+material = ExtResource("hs_oak_trim")
+
+[node name="RailT1" type="CSGBox3D" parent="House/Panelling"]
+position = Vector3(-138.335, 0.22, 4.9)
+size = Vector3(0.03, 0.16, 0.74)
+material = ExtResource("hs_oak_trim")
+
+[node name="RailM1" type="CSGBox3D" parent="House/Panelling"]
+position = Vector3(-138.335, -1.05, 4.9)
+size = Vector3(0.03, 0.1, 0.74)
+material = ExtResource("hs_oak_trim")
+
+[node name="RailB1" type="CSGBox3D" parent="House/Panelling"]
+position = Vector3(-138.335, -1.78, 4.9)
+size = Vector3(0.03, 0.22, 0.74)
+material = ExtResource("hs_oak_trim")
+
+[node name="Board2" type="CSGBox3D" parent="House/Panelling"]
+position = Vector3(-138.36, -0.85, 3.9)
+size = Vector3(0.02, 2.3, 0.98)
+material = ExtResource("hs_oak_trim")
+
+[node name="StileA2" type="CSGBox3D" parent="House/Panelling"]
+position = Vector3(-138.335, -0.85, 3.4699999999999998)
+size = Vector3(0.03, 2.3, 0.12)
+material = ExtResource("hs_oak_trim")
+
+[node name="StileB2" type="CSGBox3D" parent="House/Panelling"]
+position = Vector3(-138.335, -0.85, 4.33)
+size = Vector3(0.03, 2.3, 0.12)
+material = ExtResource("hs_oak_trim")
+
+[node name="RailT2" type="CSGBox3D" parent="House/Panelling"]
+position = Vector3(-138.335, 0.22, 3.9)
+size = Vector3(0.03, 0.16, 0.74)
+material = ExtResource("hs_oak_trim")
+
+[node name="RailM2" type="CSGBox3D" parent="House/Panelling"]
+position = Vector3(-138.335, -1.05, 3.9)
+size = Vector3(0.03, 0.1, 0.74)
+material = ExtResource("hs_oak_trim")
+
+[node name="RailB2" type="CSGBox3D" parent="House/Panelling"]
+position = Vector3(-138.335, -1.78, 3.9)
+size = Vector3(0.03, 0.22, 0.74)
+material = ExtResource("hs_oak_trim")
+
+[node name="CapRail" type="CSGBox3D" parent="House/Panelling"]
+position = Vector3(-138.33, 0.33, 4.9)
+size = Vector3(0.06, 0.06, 3.0)
+material = ExtResource("hs_oak_trim")
+
+[node name="Ground0" type="CSGBox3D" parent="House/Panelling"]
+position = Vector3(-138.375, -1.8, 2.65)
+size = Vector3(0.025, 0.045, 1.5)
+material = ExtResource("hs_tread")
+
+[node name="Ground1" type="CSGBox3D" parent="House/Panelling"]
+position = Vector3(-138.375, -1.05, 2.65)
+size = Vector3(0.025, 0.045, 1.5)
+material = ExtResource("hs_tread")
+
+[node name="Ground2" type="CSGBox3D" parent="House/Panelling"]
+position = Vector3(-138.375, -0.2, 2.65)
+size = Vector3(0.025, 0.045, 1.5)
+material = ExtResource("hs_tread")
+
+[node name="Ground3" type="CSGBox3D" parent="House/Panelling"]
+position = Vector3(-138.375, 0.25, 2.65)
+size = Vector3(0.025, 0.045, 1.5)
+material = ExtResource("hs_tread")
+
+[node name="Spare0" type="CSGBox3D" parent="House/Panelling"]
+position = Vector3(-138.17, -0.97, 2.85)
+rotation_degrees = Vector3(0, 0, 7)
+size = Vector3(0.03, 2.05, 0.95)
+material = ExtResource("hs_oak_trim")
+
+[node name="Spare1" type="CSGBox3D" parent="House/Panelling"]
+position = Vector3(-138.12, -0.98, 2.55)
+rotation_degrees = Vector3(0, 0, 8.5)
+size = Vector3(0.03, 2.05, 0.95)
+material = ExtResource("hs_oak_trim")
+
 [node name="InUpper" type="Node3D" parent="House"]
 position = Vector3(-134.4, -2, 0)
 script = ExtResource("indoors")
@@ -2556,12 +2838,14 @@ shape = SubResource("hs_house_box")
 
 [node name="Ice" type="Node3D" parent="."]
 script = ExtResource("cavern")
-chambers = [{"center": Vector3(9.5, 0, 2), "size": Vector3(25, 12, 28), "squareness": 6, "relief": 1}, {"center": Vector3(-41, -3, 3), "size": Vector3(24, 7.5, 24), "squareness": 3.5, "relief": 0.8}, {"center": Vector3(-101, -20, 0), "size": Vector3(72, 34, 44), "squareness": 4, "relief": 1.3}]
-passages = [{"points": [Vector3(1, 0, 3), Vector3(-4.5, 0, 5.1), Vector3(-7.5, -0.5, 6), Vector3(-15, -1.4, 2), Vector3(-23, -2.3, 5), Vector3(-29.5, -3, 3)], "w": 3.8, "h": 11, "squareness": 4, "relief": 0.35, "floor_relief": 0}, {"points": [Vector3(-51, -3, -4), Vector3(-57, -3.25, -6), Vector3(-65.6, -3.5, -5)], "w": 3.4, "h": 2.6, "squareness": 2.5, "relief": 0.25, "floor_relief": -1}, {"points": [Vector3(-113, -44, -26), Vector3(-111, -44, -6), Vector3(-114, -44, 8), Vector3(-112, -44, 26)], "w": 4, "h": 24.4, "squareness": 3, "relief": 0.5, "floor_relief": -1}, {"points": [Vector3(-104, -12, -17), Vector3(-104, -11.4, -24), Vector3(-103.5, -10.8, -30), Vector3(-103, -10.5, -34.6)], "w": 3.8, "h": 3.6, "squareness": 3, "relief": 0.3, "floor_relief": 0}]
-solids = [{"kind": "pillar", "base": Vector3(-33, -3, 7), "top": 6.0, "r": 0.8, "flare": 1.2}, {"kind": "pillar", "base": Vector3(-35.5, -3, -1), "top": 6.0, "r": 1.1, "flare": 1.2}, {"kind": "pillar", "base": Vector3(-38, -3, 4.5), "top": 6.0, "r": 1.4, "flare": 1.2}, {"kind": "pillar", "base": Vector3(-41, -3, 10), "top": 6.0, "r": 1, "flare": 1.2}, {"kind": "pillar", "base": Vector3(-42.5, -3, -3.5), "top": 6.0, "r": 1.2, "flare": 1.2}, {"kind": "pillar", "base": Vector3(-44, -3, 2.5), "top": 6.0, "r": 0.9, "flare": 1.2}, {"kind": "pillar", "base": Vector3(-47, -3, 7.5), "top": 6.0, "r": 1.5, "flare": 1.2}, {"kind": "pillar", "base": Vector3(-48.5, -3, -1), "top": 6.0, "r": 0.8, "flare": 1.2}, {"kind": "pillar", "base": Vector3(-36, -3, 12), "top": 6.0, "r": 1.2, "flare": 1.2}, {"kind": "pillar", "base": Vector3(-46, -3, -7), "top": 6.0, "r": 1, "flare": 1.2}, {"kind": "pillar", "base": Vector3(-50, -3, 4), "top": 6.0, "r": 1.1, "flare": 1.2}, {"kind": "pillar", "base": Vector3(-90, -20, 8), "top": 16.0, "r": 2.2, "flare": 3.0}, {"kind": "pillar", "base": Vector3(-127, -20, -17.5), "top": 16.0, "r": 2.4, "flare": 3.0}, {"kind": "pillar", "base": Vector3(-75, -20, 3), "top": 16.0, "r": 1.5, "flare": 3.0}, {"kind": "pillar", "base": Vector3(-79.5, -20, 9.5), "top": 16.0, "r": 1.9, "flare": 3.0}, {"kind": "pillar", "base": Vector3(-76.5, -20, 15.5), "top": 16.0, "r": 1.2, "flare": 3.0}, {"kind": "pillar", "base": Vector3(-82.5, -20, 3.5), "top": 16.0, "r": 1.3, "flare": 3.0}, {"kind": "pillar", "base": Vector3(8.5, 0, -5.5), "top": 13.0, "r": 1.7, "flare": 2.1}, {"kind": "blob", "center": Vector3(15.5, 0.6, 12.5), "size": Vector3(1.6, 1.3, 1.4), "rot": Vector3(8, 20, -6), "sharp": true}, {"kind": "blob", "center": Vector3(17, 0.4, 6.5), "size": Vector3(1.3, 1, 1.6), "rot": Vector3(8, -15, -6), "sharp": true}, {"kind": "blob", "center": Vector3(13.5, 0.5, -8.5), "size": Vector3(1.8, 1.2, 1.3), "rot": Vector3(8, 40, -6), "sharp": true}, {"kind": "blob", "center": Vector3(-70.5, -19, -9), "size": Vector3(2.2, 1.8, 2), "rot": Vector3(8, 25, -6), "sharp": true}, {"kind": "blob", "center": Vector3(-73, -19.2, -4.5), "size": Vector3(1.6, 1.4, 1.5), "rot": Vector3(8, -30, -6), "sharp": true}, {"kind": "blob", "center": Vector3(-69, -19.3, -1), "size": Vector3(1.4, 1.1, 1.2), "rot": Vector3(8, 10, -6), "sharp": true}, {"kind": "blob", "center": Vector3(-86, -19.3, 17), "size": Vector3(2, 1.4, 1.6), "rot": Vector3(8, 50, -6), "sharp": true}, {"kind": "blob", "center": Vector3(-130, -19.2, 17), "size": Vector3(2.4, 1.6, 1.8), "rot": Vector3(8, -20, -6), "sharp": true}, {"kind": "blob", "center": Vector3(-109, -11.4, -19.5), "size": Vector3(1.6, 1.2, 1.4), "rot": Vector3(8, 15, -6), "sharp": true}, {"kind": "blob", "center": Vector3(-124, -19.3, -6), "size": Vector3(2.6, 1.7, 2), "rot": Vector3(8, 35, -6), "sharp": true}, {"kind": "blob", "center": Vector3(-92, -19.4, -14), "size": Vector3(1.8, 1.3, 1.5), "rot": Vector3(8, -10, -6), "sharp": true}, {"kind": "shelf", "points": [Vector3(-76, -8, -15), Vector3(-82, -8, -15.5), Vector3(-100, -12, -15)], "w": 10.0, "bottom": -21.0}, {"kind": "shelf", "points": [Vector3(-98, -12, -16), Vector3(-103, -12, -16)], "w": 12.0, "bottom": -21.0}, {"kind": "shelf", "points": [Vector3(-121.5, -20, -1.5), Vector3(-121.5, -14, 11.5)], "w": 4.4, "bottom": -21.0}, {"kind": "shelf", "points": [Vector3(-121.5, -14, 13.7), Vector3(-121.5, -14, 21.5)], "w": 4.4, "bottom": -21.0}, {"kind": "shelf", "points": [Vector3(-135, -3.4, -5), Vector3(-135, -3.4, 5)], "w": 5.0, "bottom": -21.0, "relief": 0.3}, {"kind": "shelf", "points": [Vector3(-130, -7, -8.6), Vector3(-130, -10, -3.5), Vector3(-130, -11.2, 2.5), Vector3(-130.2, -9, 8)], "w": 3.2, "bottom": -21.0, "relief": 0.5}, {"kind": "shelf", "points": [Vector3(-131.4, 2.6, -8.6), Vector3(-131.2, -3, -8.8), Vector3(-131, -8, -8.8)], "w": 2.8, "bottom": -21.0, "relief": 0.4}, {"kind": "shelf", "points": [Vector3(-131, 3, -9), Vector3(-130.4, 2.7, -2), Vector3(-130.6, 3.1, 4.5), Vector3(-131, 3.4, 9.5)], "w": 2.6, "bottom": 2.05, "relief": 0.5}, {"kind": "shelf", "points": [Vector3(-130.2, 2.6, 8.3), Vector3(-129.8, 1.6, 8.6)], "w": 1.8, "bottom": 0.7, "relief": 0.4}, {"kind": "shelf", "points": [Vector3(-109.6, -19.1, -21), Vector3(-108.7, -19.1, -12), Vector3(-108.1, -19.1, -6), Vector3(-108.786, -19.1, -2.8)], "w": 1.3, "bottom": -21.0}, {"kind": "shelf", "points": [Vector3(-109.986, -19.1, 2.8), Vector3(-110.671, -19.1, 6), Vector3(-111.1, -19.1, 8), Vector3(-110.433, -19.1, 14), Vector3(-109.656, -19.1, 21)], "w": 1.3, "bottom": -21.0}, {"kind": "shelf", "points": [Vector3(-115.4, -19.1, -21), Vector3(-114.5, -19.1, -12), Vector3(-113.9, -19.1, -6), Vector3(-114.586, -19.1, -2.8)], "w": 1.3, "bottom": -21.0}, {"kind": "shelf", "points": [Vector3(-115.786, -19.1, 2.8), Vector3(-116.471, -19.1, 6), Vector3(-116.9, -19.1, 8), Vector3(-116.233, -19.1, 14), Vector3(-115.456, -19.1, 21)], "w": 1.3, "bottom": -21.0}]
+cast_shadows = true
+floor_normal_y = 0.45
+chambers = [{"center": Vector3(9.5, 0, 1), "size": Vector3(25, 14, 34), "squareness": 6, "relief": 1}, {"center": Vector3(1, 12, 0), "size": Vector3(30, 16, 26), "squareness": 4, "relief": 1}, {"center": Vector3(-30, 13, 0), "size": Vector3(68, 18, 36), "squareness": 4, "relief": 1.2}, {"center": Vector3(-33, -3.5, 0), "size": Vector3(80, 17.5, 42), "squareness": 5, "relief": 1.2}, {"center": Vector3(-101, -20, 0), "size": Vector3(72, 34, 44), "squareness": 4, "relief": 1.3}]
+passages = [{"points": [Vector3(-113, -44, -26), Vector3(-111, -44, -6), Vector3(-114, -44, 8), Vector3(-112, -44, 26)], "w": 4, "h": 24.4, "squareness": 3, "relief": 0.5, "floor_relief": -1}, {"points": [Vector3(-104, -12, -17), Vector3(-104, -11.4, -24), Vector3(-103.5, -10.8, -30), Vector3(-103, -10.5, -34.6)], "w": 3.8, "h": 3.6, "squareness": 3, "relief": 0.3, "floor_relief": 0}, {"points": [Vector3(-70.5, 12.5, 3.5), Vector3(-72, 13, 9.5), Vector3(-71, 12.5, 15.5)], "w": 2.6, "h": 7.5, "squareness": 3, "relief": 0.5, "floor_relief": 0}, {"points": [Vector3(-22, 20.5, -5), Vector3(-30, 21, 2), Vector3(-38, 20.5, 9)], "w": 1.8, "h": 6.5, "squareness": 3, "relief": 0.5, "floor_relief": 0}]
+solids = [{"kind": "pillar", "base": Vector3(-95, -20, 19), "top": 16.0, "r": 2.0, "flare": 3.0}, {"kind": "pillar", "base": Vector3(-127, -20, -17.5), "top": 16.0, "r": 2.4, "flare": 3.0}, {"kind": "pillar", "base": Vector3(-76.5, -20, 15.5), "top": 16.0, "r": 1.2, "flare": 3.0}, {"kind": "pillar", "base": Vector3(8.5, 0, -5.5), "top": 26.0, "r": 1.7, "flare": 2.1}, {"kind": "blob", "center": Vector3(15.5, 0.6, 12.5), "size": Vector3(1.6, 1.3, 1.4), "rot": Vector3(8, 20, -6), "sharp": true}, {"kind": "blob", "center": Vector3(17, 0.4, 6.5), "size": Vector3(1.3, 1, 1.6), "rot": Vector3(8, -15, -6), "sharp": true}, {"kind": "blob", "center": Vector3(13.5, 0.5, -8.5), "size": Vector3(1.8, 1.2, 1.3), "rot": Vector3(8, 40, -6), "sharp": true}, {"kind": "blob", "center": Vector3(-70.5, -19, -9), "size": Vector3(2.2, 1.8, 2), "rot": Vector3(8, 25, -6), "sharp": true}, {"kind": "blob", "center": Vector3(-73, -19.2, -4.5), "size": Vector3(1.6, 1.4, 1.5), "rot": Vector3(8, -30, -6), "sharp": true}, {"kind": "blob", "center": Vector3(-69, -19.3, -1), "size": Vector3(1.4, 1.1, 1.2), "rot": Vector3(8, 10, -6), "sharp": true}, {"kind": "blob", "center": Vector3(-86, -19.3, 17), "size": Vector3(2, 1.4, 1.6), "rot": Vector3(8, 50, -6), "sharp": true}, {"kind": "blob", "center": Vector3(-130, -19.2, 17), "size": Vector3(2.4, 1.6, 1.8), "rot": Vector3(8, -20, -6), "sharp": true}, {"kind": "blob", "center": Vector3(-109, -11.4, -19.5), "size": Vector3(1.6, 1.2, 1.4), "rot": Vector3(8, 15, -6), "sharp": true}, {"kind": "blob", "center": Vector3(-124, -19.3, -6), "size": Vector3(2.6, 1.7, 2), "rot": Vector3(8, 35, -6), "sharp": true}, {"kind": "blob", "center": Vector3(-92, -19.4, -14), "size": Vector3(1.8, 1.3, 1.5), "rot": Vector3(8, -10, -6), "sharp": true}, {"kind": "shelf", "points": [Vector3(-76, -8, -15), Vector3(-82, -8, -15.5), Vector3(-100, -12, -15)], "w": 10.0, "bottom": -21.0}, {"kind": "shelf", "points": [Vector3(-98, -12, -16), Vector3(-103, -12, -16)], "w": 12.0, "bottom": -21.0}, {"kind": "shelf", "points": [Vector3(-121.5, -20, -1.5), Vector3(-121.5, -14, 11.5)], "w": 4.4, "bottom": -21.0}, {"kind": "shelf", "points": [Vector3(-121.5, -14, 13.7), Vector3(-121.5, -14, 21.5)], "w": 4.4, "bottom": -21.0}, {"kind": "shelf", "points": [Vector3(-135, -3.4, -5), Vector3(-135, -3.4, 5)], "w": 5.0, "bottom": -21.0, "relief": 0.3}, {"kind": "shelf", "points": [Vector3(-130, -7, -8.6), Vector3(-130, -10, -3.5), Vector3(-130, -11.2, 2.5), Vector3(-130.2, -9, 8)], "w": 3.2, "bottom": -21.0, "relief": 0.5}, {"kind": "shelf", "points": [Vector3(-131.4, 2.6, -8.6), Vector3(-131.2, -3, -8.8), Vector3(-131, -8, -8.8)], "w": 2.8, "bottom": -21.0, "relief": 0.4}, {"kind": "shelf", "points": [Vector3(-131, 3, -9), Vector3(-130.4, 2.7, -2), Vector3(-130.6, 3.1, 4.5), Vector3(-131, 3.4, 9.5)], "w": 2.6, "bottom": 2.05, "relief": 0.5}, {"kind": "shelf", "points": [Vector3(-130.2, 2.6, 8.3), Vector3(-129.8, 1.6, 8.6)], "w": 1.8, "bottom": 0.7, "relief": 0.4}, {"kind": "shelf", "points": [Vector3(-109.6, -19.1, -21), Vector3(-108.7, -19.1, -12), Vector3(-108.1, -19.1, -6), Vector3(-108.786, -19.1, -2.8)], "w": 1.3, "bottom": -21.0}, {"kind": "shelf", "points": [Vector3(-109.986, -19.1, 2.8), Vector3(-110.671, -19.1, 6), Vector3(-111.1, -19.1, 8), Vector3(-110.433, -19.1, 14), Vector3(-109.656, -19.1, 21)], "w": 1.3, "bottom": -21.0}, {"kind": "shelf", "points": [Vector3(-115.4, -19.1, -21), Vector3(-114.5, -19.1, -12), Vector3(-113.9, -19.1, -6), Vector3(-114.586, -19.1, -2.8)], "w": 1.3, "bottom": -21.0}, {"kind": "shelf", "points": [Vector3(-115.786, -19.1, 2.8), Vector3(-116.471, -19.1, 6), Vector3(-116.9, -19.1, 8), Vector3(-116.233, -19.1, 14), Vector3(-115.456, -19.1, 21)], "w": 1.3, "bottom": -21.0}, {"kind": "pillar", "base": Vector3(-18, -3.5, 12.5), "top": 26.0, "r": 1.5, "flare": 2.0}, {"kind": "pillar", "base": Vector3(-27, -3.5, -13.5), "top": 26.0, "r": 2.0, "flare": 2.4}, {"kind": "pillar", "base": Vector3(-41, -3.5, 14.5), "top": 26.0, "r": 1.2, "flare": 2.0}, {"kind": "pillar", "base": Vector3(-47, -3.5, -15), "top": 26.0, "r": 1.7, "flare": 2.2}, {"kind": "pillar", "base": Vector3(-7, -3.5, -14), "top": 26.0, "r": 1.0, "flare": 1.8}, {"kind": "pillar", "base": Vector3(-71.6, -20, 6.2), "top": 14.0, "r": 1.0, "flare": 1.5}, {"kind": "pillar", "base": Vector3(-72.6, -20, 10.4), "top": 14.0, "r": 1.4, "flare": 1.6}, {"kind": "pillar", "base": Vector3(-71.4, -20, 14.4), "top": 14.0, "r": 0.8, "flare": 1.5}, {"kind": "blob", "center": Vector3(-72.5, 4, 10), "size": Vector3(5, 1.2, 10.5), "rot": Vector3(0, 6, 3), "sharp": false}, {"kind": "blob", "center": Vector3(-73, -8, 10.5), "size": Vector3(6, 1.3, 11.5), "rot": Vector3(0, -5, -3), "sharp": false}, {"kind": "blob", "center": Vector3(-74.5, -20.2, 9.5), "size": Vector3(4.5, 1.6, 6.5), "rot": Vector3(0, 15, 0), "sharp": false}, {"kind": "blob", "center": Vector3(-22, -3.2, -8), "size": Vector3(1.8, 1.2, 1.5), "rot": Vector3(8, 30, -6), "sharp": true}, {"kind": "blob", "center": Vector3(-36, -3.3, 9), "size": Vector3(2.2, 1.4, 1.7), "rot": Vector3(8, -20, -6), "sharp": true}, {"kind": "blob", "center": Vector3(-52, -3.3, 10), "size": Vector3(1.6, 1.1, 1.3), "rot": Vector3(8, 60, -6), "sharp": true}, {"kind": "blob", "center": Vector3(-31, -4.6, 6.5), "size": Vector3(7.0, 1.5, 4.0), "rot": Vector3(0, 15, 0), "sharp": false}, {"kind": "blob", "center": Vector3(-50, -4.6, -12), "size": Vector3(6.0, 1.4, 3.5), "rot": Vector3(0, -20, 0), "sharp": false}, {"kind": "shelf", "points": [Vector3(8, 0, 6), Vector3(-10, -3.5, 6)], "w": 9.0, "bottom": -4.5, "relief": 0.3}]
 portals = [{"pos": Vector3(22, 4.5, 0), "normal": Vector3(-1, 0, 0), "w": 2.0, "h": 2.8, "margin": 0.8, "air": 2.5}, {"pos": Vector3(-103, -10.5, -33.5), "normal": Vector3(0, 0, 1), "w": 2.0, "h": 2.8, "margin": 0.8, "air": 2.5}]
 clear = [AABB(18.3, 4.3, -1.8, 3.65, 3.1, 3.6), AABB(19.9, 0.6, 1.5, 2, 5.9, 9.1), AABB(-68.8, -3, -6.8, 5.4, 2.4, 3.6), AABB(-68.4, -3, -13.3, 2.1, 2.1, 6.9), AABB(-77.2, -7.4, -13.3, 9.4, 6.4, 2.1), AABB(-118.2, -19.75, -1.1, 11.8, 2.35, 2.2), AABB(-104.2, -19.5, -9.9, 2.4, 10, 15.1), AABB(-104, -11.95, -11.4, 2, 2.45, 2), AABB(-137, -2.75, -7.4, 7.4, 5.55, 14.8), AABB(-134.2, -13.5, 9, 14.2, 14, 4.6), AABB(-134.2, -1.5, 6.7, 3.8, 2, 2.3)]
-flat_spots = [Vector3(20.9, 10.6, 2.0), Vector3(-106.4, 0, 2.0), Vector3(-118.2, 0, 2.0), Vector3(-103, -10.4, 2.0), Vector3(-103, 5.6, 2.0), Vector3(-103, -2.8, 2.0), Vector3(-121.5, 11.5, 2.6), Vector3(-121.5, 17.5, 3.0), Vector3(-99, 15, 5.5), Vector3(-104, -17.5, 2.0), Vector3(-132.2, 11.3, 2.0), Vector3(-61, 21.5, 2.5), Vector3(-60.5, 2, 3.0)]
+flat_spots = [Vector3(20.9, 10.6, 2.0), Vector3(-106.4, 0, 2.0), Vector3(-118.2, 0, 2.0), Vector3(-103, -10.4, 2.0), Vector3(-103, 5.6, 2.0), Vector3(-103, -2.8, 2.0), Vector3(-121.5, 11.5, 2.6), Vector3(-121.5, 17.5, 3.0), Vector3(-99, 15, 5.5), Vector3(-104, -17.5, 2.0), Vector3(-132.2, 11.3, 2.0), Vector3(-61, 21.5, 2.5), Vector3(-60.5, 2, 3.0), Vector3(-14, 6, 4.0), Vector3(-61, -5, 3.0), Vector3(10, 6, 3.0)]
 exclude = [AABB(22.1, 4.2, -1.4, 3.2, 3.6, 4.0), AABB(-138.5, -3.0, -6.75, 8.2, 5.25, 13.5)]
 dark_below = -20.5
 wall_material = ExtResource("ice")
@@ -2806,7 +3090,7 @@ material = ExtResource("whitesteel")
 
 [node name="TerraceRail" type="Node3D" parent="."]
 script = ExtResource("railing")
-points = PackedVector3Array(-103.85, -12, -10.45, -104.637, -12, -10.645, -106.6, -12, -11.71, -108.075, -12, -13.633, -108.6, -12, -16, -108.075, -12, -18.367)
+points = PackedVector3Array(-103.85, -12, -10.45, -104.637, -12, -10.645, -106.6, -12, -11.71, -108.075, -12, -13.633, -108.6, -12, -16, -108.075, -12, -18.367, -108.4, -11, -20.2, -107.6, -11.22, -21.4, -106.6, -11.35, -22.1, -105.9, -11.5, -22.6)
 material = ExtResource("whitesteel")
 
 [node name="S3a" type="Node3D" parent="."]
@@ -2870,6 +3154,60 @@ script = ExtResource("railing")
 points = PackedVector3Array(-123.45, -17.692, 3.5, -123.45, -16.077, 7, -123.45, -14.162, 11.15)
 material = ExtResource("whitesteel")
 
+; ---------------------------------------------------------------- fissure guard rails (2026-12-08: the user fell in and was stuck)
+; Each run sits ~0.5 m back from the measured lip and closes on bridge B1's side rails (z +-0.9) and the ice
+; walls at the fissure's ends. FallReturn below is the backstop for anything they miss.
+[node name="FissureRailN" type="Node3D" parent="."]
+script = ExtResource("railing")
+points = PackedVector3Array(-109.4, -20, -1, -109.1, -19.52, -2, -108.8, -19.16, -3, -108.8, -18.96, -4, -108.6, -18.9, -5.5, -108.6, -18.83, -7, -108.9, -19.11, -8, -109.5, -19.31, -9, -109.6, -19.14, -10, -110, -19.27, -11, -110.4, -19.4, -12, -110.3, -19.13, -13, -110.3, -19.24, -15, -110.3, -19, -17, -110.7, -19.25, -18, -111, -19.35, -19, -111, -19.37, -20, -110.6, -19, -21, -111, -19.1, -21.6, -112.5, -19.1, -21.6, -114.6, -19, -21.6, -114.5, -19.33, -21, -113.8, -19.57, -20, -113.6, -19.48, -19, -113.6, -19.38, -17, -113.5, -19.29, -15, -113.5, -19.11, -12, -113.4, -19.11, -10, -113.3, -19.24, -9, -112.9, -19.27, -8, -112.9, -19.19, -7, -113.5, -19.11, -6, -113.9, -18.98, -5, -114.2, -19.09, -4, -114.2, -19.27, -3, -114, -19.53, -2, -114.3, -20, -1)
+material = ExtResource("whitesteel")
+
+[node name="FissureRailS" type="Node3D" parent="."]
+script = ExtResource("railing")
+points = PackedVector3Array(-110.1, -20, 1, -110.1, -19.49, 2, -110.8, -19.45, 3, -110.9, -19.27, 4, -111.1, -19.12, 5, -111.2, -19.12, 6, -111.9, -19.06, 7, -111.8, -19.02, 10, -111.8, -19.39, 14, -111.7, -19.37, 15, -111.9, -19.4, 16, -111.9, -19.39, 18, -112.1, -19.48, 19, -111.4, -19.12, 20.6, -113.4, -19.1, 20.6, -114, -19.32, 19, -114.3, -19.33, 18, -114.5, -19.44, 17, -115.1, -19.17, 16, -115.1, -19.2, 14, -115.2, -19.28, 13, -115.5, -19.36, 12, -116, -19.28, 11, -116.4, -18.92, 10, -116.4, -18.84, 8, -115.9, -18.87, 7, -115.4, -19.36, 6, -115.5, -19.29, 5, -115.4, -19.44, 4, -115.1, -19.52, 3, -114.5, -19.98, 2, -114.4, -20, 1)
+material = ExtResource("whitesteel")
+
+[node name="FissureStubSE" type="Node3D" parent="."]
+script = ExtResource("railing")
+points = PackedVector3Array(-111.4, -19.12, 20.6, -110.3, -19, 20.9, -109.4, -19.3, 21.15)
+material = ExtResource("whitesteel")
+
+[node name="FissureStubSW" type="Node3D" parent="."]
+script = ExtResource("railing")
+points = PackedVector3Array(-113.4, -19.1, 20.6, -114.7, -18.9, 20.95)
+material = ExtResource("whitesteel")
+
+; the nave lip: a 16 m drop into the great hall, railed from P2 round to the south wall and north of C4
+
+[node name="LipRailS" type="Node3D" parent="."]
+script = ExtResource("railing")
+points = PackedVector3Array(-65.0, -4.1, -3.45, -65.5, -4.0, -2.5, -65.0, -4.1, 0, -65.0, -4.3, 2.5, -65.5, -3.7, 3.75, -66.5, -2.9, 5, -67.0, -3.4, 7.5, -66.5, -3.5, 10, -66.0, -3.8, 12.5, -66.5, -3.6, 15, -67.5, -3.6, 16.25, -68.8, -3.4, 17.8)
+
+[node name="LipRailN" type="Node3D" parent="."]
+script = ExtResource("railing")
+points = PackedVector3Array(-68.1, -3.5, -13.05, -68.2, -3.4, -14.2, -68.6, -3.2, -15.0, -69.0, -3.3, -16.25, -68.8, -3.3, -17.8)
+
+[node name="FallReturn" type="Node" parent="."]
+script = ExtResource("fall_return")
+
+[node name="Fissure" type="Area3D" parent="FallReturn"]
+position = Vector3(-112.5, -38.5, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="FallReturn/Fissure"]
+shape = SubResource("box_fall_fissure")
+
+[node name="ShelfFoot" type="Area3D" parent="FallReturn"]
+position = Vector3(-90, -18.2, -21.3)
+
+[node name="Shape" type="CollisionShape3D" parent="FallReturn/ShelfFoot"]
+shape = SubResource("box_fall_shelf")
+
+[node name="StairSlot" type="Area3D" parent="FallReturn"]
+position = Vector3(-132.9, -17.8, 7.6)
+
+[node name="Shape" type="CollisionShape3D" parent="FallReturn/StairSlot"]
+shape = SubResource("box_fall_slot")
+
 ; ---------------------------------------------------------------- stub tunnel north off the terrace: a bulkhead and a locked airlock door, for a later link
 
 [node name="SillStub" type="CSGBox3D" parent="."]
@@ -2898,7 +3236,7 @@ position = Vector3(-101.4, -7.75, -33.4)
 rotation_degrees = Vector3(0, 0, 180)
 script = ExtResource("fixture")
 kind = "sconce"
-color = Color(0.88, 0.93, 1, 1)
+color = Color(1, 0.76, 0.5, 1)
 energy = 0.5
 light_range = 5.0
 shadows = false
@@ -2926,8 +3264,8 @@ material = SubResource("marker_glow")
 
 [node name="PostLight0" type="OmniLight3D" parent="."]
 position = Vector3(-99, -9.8, -13)
-light_color = Color(0.95, 0.96, 1, 1)
-light_energy = 0.7
+light_color = Color(1, 0.76, 0.5, 1)
+light_energy = 0.6
 light_volumetric_fog_energy = 0.0
 omni_range = 5.0
 omni_attenuation = 1.3
@@ -2951,8 +3289,8 @@ material = SubResource("marker_glow")
 
 [node name="PostLight1" type="OmniLight3D" parent="."]
 position = Vector3(-106.2, -9.8, -17.6)
-light_color = Color(0.95, 0.96, 1, 1)
-light_energy = 0.7
+light_color = Color(1, 0.76, 0.5, 1)
+light_energy = 0.6
 light_volumetric_fog_energy = 0.0
 omni_range = 5.0
 omni_attenuation = 1.3
@@ -2976,8 +3314,8 @@ material = SubResource("marker_glow")
 
 [node name="PostLight2" type="OmniLight3D" parent="."]
 position = Vector3(-101.3, -17.8, 6.6)
-light_color = Color(0.95, 0.96, 1, 1)
-light_energy = 0.7
+light_color = Color(1, 0.76, 0.5, 1)
+light_energy = 0.6
 light_volumetric_fog_energy = 0.0
 omni_range = 5.0
 omni_attenuation = 1.3
@@ -3001,8 +3339,8 @@ material = SubResource("marker_glow")
 
 [node name="PostLight3" type="OmniLight3D" parent="."]
 position = Vector3(-105.6, -17.8, -2.8)
-light_color = Color(0.95, 0.96, 1, 1)
-light_energy = 0.7
+light_color = Color(1, 0.76, 0.5, 1)
+light_energy = 0.6
 light_volumetric_fog_energy = 0.0
 omni_range = 5.0
 omni_attenuation = 1.3
@@ -3026,8 +3364,8 @@ material = SubResource("marker_glow")
 
 [node name="PostLight4" type="OmniLight3D" parent="."]
 position = Vector3(-119, -17.8, -2.8)
-light_color = Color(0.95, 0.96, 1, 1)
-light_energy = 0.7
+light_color = Color(1, 0.76, 0.5, 1)
+light_energy = 0.6
 light_volumetric_fog_energy = 0.0
 omni_range = 5.0
 omni_attenuation = 1.3
@@ -3051,209 +3389,58 @@ material = SubResource("marker_glow")
 
 [node name="PostLight5" type="OmniLight3D" parent="."]
 position = Vector3(-128.5, -17.8, -9)
-light_color = Color(0.95, 0.96, 1, 1)
-light_energy = 0.7
+light_color = Color(1, 0.76, 0.5, 1)
+light_energy = 0.6
 light_volumetric_fog_energy = 0.0
 omni_range = 5.0
 omni_attenuation = 1.3
 
 ; ---------------------------------------------------------------- column uplights: floor fittings at the foot of the great columns; grazing light on two chosen pillars
 
-[node name="ColUp0" type="CSGBox3D" parent="."]
-position = Vector3(-85.73, -19.94, 12.27)
-size = Vector3(0.25, 0.12, 0.25)
-material = SubResource("marker_glow")
-
-[node name="ColUpBeam0" type="SpotLight3D" parent="."]
-position = Vector3(-85.73, -19.85, 12.27)
-rotation_degrees = Vector3(44.526, 45, 0)
-light_color = Color(0.86, 0.93, 1, 1)
-light_energy = 2.4
-light_volumetric_fog_energy = 0.0
-spot_range = 18
-spot_angle = 22
-spot_attenuation = 0.8
-
-[node name="ColUp1" type="CSGBox3D" parent="."]
-position = Vector3(-122.59, -19.94, -13.09)
-size = Vector3(0.25, 0.12, 0.25)
-material = SubResource("marker_glow")
-
-[node name="ColUpBeam1" type="SpotLight3D" parent="."]
-position = Vector3(-122.59, -19.85, -13.09)
-rotation_degrees = Vector3(43.603, 45, 0)
-light_color = Color(0.86, 0.93, 1, 1)
-light_energy = 2.4
-light_volumetric_fog_energy = 0.0
-spot_range = 18
-spot_angle = 22
-spot_attenuation = 0.8
-
-[node name="ColUp2" type="CSGBox3D" parent="."]
-position = Vector3(-75.44, -19.94, 13.56)
-size = Vector3(0.25, 0.12, 0.25)
-material = SubResource("marker_glow")
-
-[node name="ColUpBeam2" type="SpotLight3D" parent="."]
-position = Vector3(-75.44, -19.85, 13.56)
-rotation_degrees = Vector3(45.971, 45, 0)
-light_color = Color(0.86, 0.93, 1, 1)
-light_energy = 2.4
-light_volumetric_fog_energy = 0.0
-spot_range = 18
-spot_angle = 22
-spot_attenuation = 0.8
-
-[node name="ColUp3" type="CSGBox3D" parent="."]
-position = Vector3(-33.645, -2.94, 0.855)
-size = Vector3(0.25, 0.12, 0.25)
-material = SubResource("marker_glow")
-
-[node name="ColUpBeam3" type="SpotLight3D" parent="."]
-position = Vector3(-33.645, -2.85, 0.855)
-rotation_degrees = Vector3(73.593, 45, 0)
-light_color = Color(0.86, 0.93, 1, 1)
-light_energy = 4.5
-light_volumetric_fog_energy = 0.0
-spot_range = 11
-spot_angle = 18
-spot_attenuation = 0.8
-
-[node name="ColUp4" type="CSGBox3D" parent="."]
-position = Vector3(-44.865, -2.94, 9.635)
-size = Vector3(0.25, 0.12, 0.25)
-material = SubResource("marker_glow")
-
-[node name="ColUpBeam4" type="SpotLight3D" parent="."]
-position = Vector3(-44.865, -2.85, 9.635)
-rotation_degrees = Vector3(71.279, 45, 0)
-light_color = Color(0.86, 0.93, 1, 1)
-light_energy = 3.6
-light_volumetric_fog_energy = 0.0
-spot_range = 11
-spot_angle = 18
-spot_attenuation = 0.8
-
-[node name="ColUp5" type="CSGBox3D" parent="."]
-position = Vector3(11.79, 0.06, -2.21)
-size = Vector3(0.25, 0.12, 0.25)
-material = SubResource("marker_glow")
-
-[node name="ColUpBeam5" type="SpotLight3D" parent="."]
-position = Vector3(11.79, 0.15, -2.21)
-rotation_degrees = Vector3(51.927, 45, 0)
-light_color = Color(0.86, 0.93, 1, 1)
-light_energy = 2.2
-light_volumetric_fog_energy = 0.0
-spot_range = 16
-spot_angle = 26
-spot_attenuation = 0.8
-
-; ---------------------------------------------------------------- cavern lights (all unshadowed except the pillar-hall lamp)
-
 [node name="CaveDoorLamp" type="Node3D" parent="."]
 position = Vector3(21.9, 7.75, -1.4)
 rotation_degrees = Vector3(0, 90, 180)
 script = ExtResource("fixture")
 kind = "sconce"
-color = Color(0.88, 0.93, 1, 1)
-energy = 1.4
-light_range = 8.0
+color = Color(1, 0.76, 0.5, 1)
+energy = 3.0
+light_range = 10.0
 shadows = false
+source_glow = 3.5
+
+[node name="BalconyLantern" type="Node3D" parent="."]
+position = Vector3(18.8, 5.82, -1.32)
+script = ExtResource("fixture")
+kind = "bulb"
+cord = 0.02
+color = Color(1, 0.78, 0.52, 1)
+energy = 1.4
+light_range = 6.0
+source_glow = 4.0
+shadows = false
+
+[node name="BalconyLanternPole" type="CSGBox3D" parent="."]
+position = Vector3(18.8, 5.13, -1.32)
+size = Vector3(0.06, 1.26, 0.06)
+material = ExtResource("whitesteel")
 
 [node name="S1LandingLamp" type="Node3D" parent="."]
 script = ExtResource("fixture")
 kind = "bulb"
 position = Vector3(21.75, 3.5, 5.9)
-color = Color(0.92, 0.95, 1, 1)
+color = Color(1, 0.76, 0.5, 1)
 energy = 0.8
 light_range = 5.5
 shadows = false
 cord = 0.02
 source_glow = 1.6
 
-[node name="FloodVestibule" parent="." instance=ExtResource("flood")]
-position = Vector3(12.5, 0, 9.5)
-rotation_degrees = Vector3(0, 29.578, 0)
-height = 2.1
-tilt = 0
-energy = 3
-light_range = 16
-spot_angle = 46
-
-[node name="FloodVestibule2" parent="." instance=ExtResource("flood")]
-position = Vector3(5.5, 0, 12)
-rotation_degrees = Vector3(0, -11.07, 0)
-height = 2.1
-tilt = 0
-energy = 2.5
-light_range = 24
-spot_angle = 40
-
-[node name="FloodSlotMouth" parent="." instance=ExtResource("flood")]
-position = Vector3(5.5, 0, -3.5)
-rotation_degrees = Vector3(0, 135, 0)
-height = 2.1
-tilt = 0
-energy = 2
-light_range = 10
-spot_angle = 40
-
-[node name="SlotBulb" type="Node3D" parent="."]
-position = Vector3(-11, 2.6, 4)
-script = ExtResource("fixture")
-kind = "bulb"
-color = Color(0.9, 0.94, 1, 1)
-energy = 0.4
-light_range = 6.0
-shadows = false
-cord = 1.2
-
-[node name="SlotBulb2" type="Node3D" parent="."]
-position = Vector3(-24.5, -0.2, 4.6)
-script = ExtResource("fixture")
-kind = "bulb"
-color = Color(0.9, 0.94, 1, 1)
-energy = 0.35
-light_range = 5.0
-shadows = false
-cord = 1.0
-
-[node name="FloodPillars" parent="." instance=ExtResource("flood")]
-position = Vector3(-40.5, -3, 1)
-rotation_degrees = Vector3(0, 127.569, 0)
-height = 2.1
-tilt = 0.699
-energy = 1.5
-light_range = 12
-spot_angle = 50
-shadows = true
-
-[node name="FloodPillarsBack" parent="." instance=ExtResource("flood")]
-position = Vector3(-31.5, -3, 11)
-rotation_degrees = Vector3(0, 76.759, 0)
-height = 2.1
-tilt = 0
-energy = 0.8
-light_range = 10
-spot_angle = 46
-
-[node name="SqueezeBulb" type="Node3D" parent="."]
-position = Vector3(-58, -1.15, -6)
-script = ExtResource("fixture")
-kind = "bulb"
-color = Color(0.9, 0.94, 1, 1)
-energy = 0.6
-light_range = 5.0
-shadows = false
-cord = 0.2
-
 [node name="P2Sconce" type="Node3D" parent="."]
 position = Vector3(-65.25, -0.75, -2.9)
 rotation_degrees = Vector3(0, 90, 180)
 script = ExtResource("fixture")
 kind = "sconce"
-color = Color(0.88, 0.93, 1, 1)
+color = Color(1, 0.76, 0.5, 1)
 energy = 1.6
 light_range = 10.0
 shadows = false
@@ -3262,7 +3449,7 @@ shadows = false
 script = ExtResource("fixture")
 kind = "bulb"
 position = Vector3(-68.2, -2.3, -9)
-color = Color(0.92, 0.95, 1, 1)
+color = Color(1, 0.76, 0.5, 1)
 energy = 0.8
 light_range = 5.5
 shadows = false
@@ -3273,7 +3460,7 @@ source_glow = 1.6
 script = ExtResource("fixture")
 kind = "bulb"
 position = Vector3(-72.5, -4.6, -11.45)
-color = Color(0.92, 0.95, 1, 1)
+color = Color(1, 0.76, 0.5, 1)
 energy = 0.8
 light_range = 5.5
 shadows = false
@@ -3284,7 +3471,7 @@ source_glow = 1.6
 script = ExtResource("fixture")
 kind = "bulb"
 position = Vector3(-82, -6.9, -10.6)
-color = Color(0.92, 0.95, 1, 1)
+color = Color(1, 0.76, 0.5, 1)
 energy = 1
 light_range = 7
 shadows = false
@@ -3295,7 +3482,7 @@ source_glow = 1.6
 script = ExtResource("fixture")
 kind = "bulb"
 position = Vector3(-91, -8.9, -10.4)
-color = Color(0.92, 0.95, 1, 1)
+color = Color(1, 0.76, 0.5, 1)
 energy = 1
 light_range = 7
 shadows = false
@@ -3306,7 +3493,7 @@ source_glow = 1.6
 script = ExtResource("fixture")
 kind = "bulb"
 position = Vector3(-99.5, -10.85, -10.4)
-color = Color(0.92, 0.95, 1, 1)
+color = Color(1, 0.76, 0.5, 1)
 energy = 1
 light_range = 7
 shadows = false
@@ -3317,296 +3504,17 @@ source_glow = 1.6
 script = ExtResource("fixture")
 kind = "bulb"
 position = Vector3(-103.8, -14.8, -2.8)
-color = Color(0.92, 0.95, 1, 1)
+color = Color(1, 0.76, 0.5, 1)
 energy = 0.8
 light_range = 6
 shadows = false
 cord = 0.02
 source_glow = 1.6
 
-[node name="FloodNorthWall" parent="." instance=ExtResource("flood")]
-position = Vector3(-100.5, -12, -12.2)
-rotation_degrees = Vector3(0, -50.034, 0)
-height = 2.1
-tilt = 0
-energy = 2.5
-light_range = 18
-spot_angle = 46
-
-[node name="FloodFissureE" parent="." instance=ExtResource("flood")]
-position = Vector3(-106.6, -20, 2.6)
-rotation_degrees = Vector3(0, 32.125, 0)
-height = 2.1
-tilt = 30.993
-energy = 2.5
-light_range = 14
-spot_angle = 40
-
-[node name="FloodGreatPillar" parent="." instance=ExtResource("flood")]
-position = Vector3(-118.5, -20, -14)
-rotation_degrees = Vector3(0, 67.62, 0)
-height = 2.1
-tilt = 0
-energy = 2.5
-light_range = 13
-spot_angle = 48
-
-[node name="UpFarWall" parent="." instance=ExtResource("flood")]
-position = Vector3(-131, -20, -12.5)
-rotation_degrees = Vector3(0, 85.236, 0)
-height = 0.7
-tilt = 0
-energy = 0.0
-light_range = 1.0
-spot_angle = 20
-face_glow = 3.0
-beam = 0.0
-
-[node name="Beam" type="SpotLight3D" parent="UpFarWall"]
-position = Vector3(0, 0.7, -0.1)
-rotation_degrees = Vector3(72.674, 0, 0)
-light_color = Color(0.92, 0.96, 1, 1)
-light_energy = 3
-light_volumetric_fog_energy = 0.0
-spot_range = 32
-spot_angle = 30
-spot_attenuation = 0.6
-
-[node name="UpSouthWall" parent="." instance=ExtResource("flood")]
-position = Vector3(-80, -20, 17.5)
-rotation_degrees = Vector3(0, 126.87, 0)
-height = 0.7
-tilt = 0
-energy = 0.0
-light_range = 1.0
-spot_angle = 20
-face_glow = 3.0
-beam = 0.0
-
-[node name="Beam" type="SpotLight3D" parent="UpSouthWall"]
-position = Vector3(0, 0.7, -0.1)
-rotation_degrees = Vector3(70.602, 0, 0)
-light_color = Color(0.92, 0.96, 1, 1)
-light_energy = 2.6
-light_volumetric_fog_energy = 0.0
-spot_range = 36
-spot_angle = 32
-spot_attenuation = 0.6
-
-[node name="UpNorthWall" parent="." instance=ExtResource("flood")]
-position = Vector3(-118, -20, -17.5)
-rotation_degrees = Vector3(0, -53.13, 0)
-height = 0.7
-tilt = 0
-energy = 0.0
-light_range = 1.0
-spot_angle = 20
-face_glow = 3.0
-beam = 0.0
-
-[node name="Beam" type="SpotLight3D" parent="UpNorthWall"]
-position = Vector3(0, 0.7, -0.1)
-rotation_degrees = Vector3(70.602, 0, 0)
-light_color = Color(0.92, 0.96, 1, 1)
-light_energy = 2.6
-light_volumetric_fog_energy = 0.0
-spot_range = 36
-spot_angle = 32
-spot_attenuation = 0.6
-
-[node name="UpRoof" parent="." instance=ExtResource("flood")]
-position = Vector3(-107, -20, 15)
-rotation_degrees = Vector3(0, -11.31, 0)
-height = 0.7
-tilt = 0
-energy = 0.0
-light_range = 1.0
-spot_angle = 20
-face_glow = 3.0
-beam = 0.0
-
-[node name="Beam" type="SpotLight3D" parent="UpRoof"]
-position = Vector3(0, 0.7, -0.1)
-rotation_degrees = Vector3(65.327, 0, 0)
-light_color = Color(0.92, 0.96, 1, 1)
-light_energy = 2.4
-light_volumetric_fog_energy = 0.0
-spot_range = 44
-spot_angle = 26
-spot_attenuation = 0.6
-
-[node name="UpVaultW" parent="." instance=ExtResource("flood")]
-position = Vector3(-126, -20, 5)
-rotation_degrees = Vector3(0, -68.199, 0)
-height = 0.7
-tilt = 0
-energy = 0.0
-light_range = 1.0
-spot_angle = 20
-face_glow = 3.0
-beam = 0.0
-
-[node name="Beam" type="SpotLight3D" parent="UpVaultW"]
-position = Vector3(0, 0.7, -0.1)
-rotation_degrees = Vector3(71.559, 0, 0)
-light_color = Color(0.92, 0.96, 1, 1)
-light_energy = 2.8
-light_volumetric_fog_energy = 0.0
-spot_range = 46
-spot_angle = 30
-spot_attenuation = 0.6
-
-[node name="UpVaultE" parent="." instance=ExtResource("flood")]
-position = Vector3(-93, -20, -6.5)
-rotation_degrees = Vector3(0, 151.928, 0)
-height = 0.7
-tilt = 0
-energy = 0.0
-light_range = 1.0
-spot_angle = 20
-face_glow = 3.0
-beam = 0.0
-
-[node name="Beam" type="SpotLight3D" parent="UpVaultE"]
-position = Vector3(0, 0.7, -0.1)
-rotation_degrees = Vector3(75.256, 0, 0)
-light_color = Color(0.92, 0.96, 1, 1)
-light_energy = 2.6
-light_volumetric_fog_energy = 0.0
-spot_range = 46
-spot_angle = 30
-spot_attenuation = 0.6
-
-[node name="UpTerraceWall" parent="." instance=ExtResource("flood")]
-position = Vector3(-108.2, -12, -19.2)
-rotation_degrees = Vector3(0, 40.314, 0)
-height = 0.7
-tilt = 0
-energy = 0.0
-light_range = 1.0
-spot_angle = 20
-face_glow = 3.0
-beam = 0.0
-
-[node name="Beam" type="SpotLight3D" parent="UpTerraceWall"]
-position = Vector3(0, 0.7, -0.1)
-rotation_degrees = Vector3(74.206, 0, 0)
-light_color = Color(0.92, 0.96, 1, 1)
-light_energy = 2.2
-light_volumetric_fog_energy = 0.0
-spot_range = 22
-spot_angle = 24
-spot_attenuation = 0.6
-
-[node name="UpTowerWall" parent="." instance=ExtResource("flood")]
-position = Vector3(-131.5, -20, 16.5)
-rotation_degrees = Vector3(0, 111.801, 0)
-height = 0.7
-tilt = 0
-energy = 0.0
-light_range = 1.0
-spot_angle = 20
-face_glow = 3.0
-beam = 0.0
-
-[node name="Beam" type="SpotLight3D" parent="UpTowerWall"]
-position = Vector3(0, 0.7, -0.1)
-rotation_degrees = Vector3(74.41, 0, 0)
-light_color = Color(0.92, 0.96, 1, 1)
-light_energy = 2
-light_volumetric_fog_energy = 0.0
-spot_range = 24
-spot_angle = 26
-spot_attenuation = 0.6
-
-[node name="UpLedge" parent="." instance=ExtResource("flood")]
-position = Vector3(-118.5, -20, 21)
-rotation_degrees = Vector3(0, 119.745, 0)
-height = 0.7
-tilt = 0
-energy = 0.0
-light_range = 1.0
-spot_angle = 20
-face_glow = 3.0
-beam = 0.0
-
-[node name="Beam" type="SpotLight3D" parent="UpLedge"]
-position = Vector3(0, 0.7, -0.1)
-rotation_degrees = Vector3(66.565, 0, 0)
-light_color = Color(0.92, 0.96, 1, 1)
-light_energy = 1.6
-light_volumetric_fog_energy = 0.0
-spot_range = 14
-spot_angle = 30
-spot_attenuation = 0.6
-
-[node name="UpSlotWall" parent="." instance=ExtResource("flood")]
-position = Vector3(-13.6, -1.25, 3.4)
-rotation_degrees = Vector3(0, 54.324, 0)
-height = 0.7
-tilt = 0
-energy = 0.0
-light_range = 1.0
-spot_angle = 20
-face_glow = 3.0
-beam = 0.0
-
-[node name="Beam" type="SpotLight3D" parent="UpSlotWall"]
-position = Vector3(0, 0.7, -0.1)
-rotation_degrees = Vector3(63.31, 0, 0)
-light_color = Color(0.92, 0.96, 1, 1)
-light_energy = 1.6
-light_volumetric_fog_energy = 0.0
-spot_range = 14
-spot_angle = 20
-spot_attenuation = 0.6
-
-[node name="UpSqueezeExit" parent="." instance=ExtResource("flood")]
-position = Vector3(-61.5, -3.4, -3.6)
-rotation_degrees = Vector3(0, 159.905, 0)
-height = 0.7
-tilt = 0
-energy = 0.0
-light_range = 1.0
-spot_angle = 20
-face_glow = 3.0
-beam = 0.0
-
-[node name="Beam" type="SpotLight3D" parent="UpSqueezeExit"]
-position = Vector3(0, 0.7, -0.1)
-rotation_degrees = Vector3(56.911, 0, 0)
-light_color = Color(0.92, 0.96, 1, 1)
-light_energy = 1.4
-light_volumetric_fog_energy = 0.0
-spot_range = 10
-spot_angle = 24
-spot_attenuation = 0.6
-
-[node name="UpButtress" parent="." instance=ExtResource("flood")]
-position = Vector3(-126.5, -20, 0.5)
-rotation_degrees = Vector3(0, 82.694, 0)
-height = 0.7
-tilt = 0
-energy = 0.0
-light_range = 1.0
-spot_angle = 20
-face_glow = 3.0
-beam = 0.0
-
-[node name="Beam" type="SpotLight3D" parent="UpButtress"]
-position = Vector3(0, 0.7, -0.1)
-rotation_degrees = Vector3(73.531, 0, 0)
-light_color = Color(0.92, 0.96, 1, 1)
-light_energy = 1
-light_volumetric_fog_energy = 0.0
-spot_range = 24
-spot_angle = 40
-spot_attenuation = 0.6
-
 [node name="BridgeDown0" type="SpotLight3D" parent="."]
 position = Vector3(-110.6, -20.25, 0)
 rotation_degrees = Vector3(-90, 0, 0)
-light_color = Color(0.85, 0.92, 1, 1)
+light_color = Color(0.45, 0.7, 1, 1)
 light_energy = 3.0
 light_volumetric_fog_energy = 0.0
 spot_range = 22.0
@@ -3621,7 +3529,7 @@ material = SubResource("marker_glow")
 [node name="BridgeDown1" type="SpotLight3D" parent="."]
 position = Vector3(-113.8, -20.25, 0)
 rotation_degrees = Vector3(-90, 0, 0)
-light_color = Color(0.85, 0.92, 1, 1)
+light_color = Color(0.45, 0.7, 1, 1)
 light_energy = 3.0
 light_volumetric_fog_energy = 0.0
 spot_range = 22.0
@@ -3637,7 +3545,7 @@ material = SubResource("marker_glow")
 script = ExtResource("fixture")
 kind = "bulb"
 position = Vector3(-107.6, -18.75, 0.95)
-color = Color(0.92, 0.95, 1, 1)
+color = Color(1, 0.76, 0.5, 1)
 energy = 0.8
 light_range = 5.5
 shadows = false
@@ -3648,7 +3556,7 @@ source_glow = 1.6
 script = ExtResource("fixture")
 kind = "bulb"
 position = Vector3(-117, -18.75, -0.95)
-color = Color(0.92, 0.95, 1, 1)
+color = Color(1, 0.76, 0.5, 1)
 energy = 0.8
 light_range = 5.5
 shadows = false
@@ -3657,10 +3565,191 @@ source_glow = 1.6
 
 
 ; ---------------------------------------------------------------- zones (cave-wide)
+
+; ---------------------------------------------------------------- the cascade: daylight through a crack in the crown
+
+[node name="CrackSky" type="MeshInstance3D" parent="."]
+position = Vector3(-71.5, 19.6, 9.5)
+rotation_degrees = Vector3(0, 4, 0)
+mesh = SubResource("cv_crack_sky_mesh")
+cast_shadow = 0
+layers = 524288
+
+[node name="CrackLight" type="SpotLight3D" parent="."]
+position = Vector3(-71.5, 18.5, 9.5)
+rotation_degrees = Vector3(-90, 0, 0)
+light_color = Color(0.86, 0.93, 1, 1)
+light_energy = 8.0
+light_volumetric_fog_energy = 0.0
+spot_range = 46.0
+spot_attenuation = 0.6
+spot_angle = 20.0
+
+[node name="IceGlow" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-62, 75, 0)
+light_color = Color(0.95, 0.97, 1, 1)
+light_energy = 1.1
+light_volumetric_fog_energy = 0.0
+light_specular = 0.2
+light_cull_mask = 524288
+sky_mode = 1
+
+; the cascade: a frozen fall where the nave spills into the great hall, lit by the crack above
+
+[node name="IceBounce" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(70, -100, 0)
+light_color = Color(0.88, 0.92, 0.96, 1)
+light_energy = 0.35
+light_volumetric_fog_energy = 0.0
+light_specular = 0.0
+light_cull_mask = 524288
+sky_mode = 1
+
+[node name="Cascade" type="Node3D" parent="."]
+
+[node name="FloodLipHousing" type="CSGBox3D" parent="Cascade"]
+position = Vector3(-64.6, -2.4, -2.6)
+size = Vector3(0.34, 0.26, 0.34)
+material = SubResource("hs_bronze")
+
+[node name="FloodLipLens" type="CSGBox3D" parent="Cascade"]
+position = Vector3(-64.6, -2.2649999999999997, -2.6)
+size = Vector3(0.28, 0.01, 0.28)
+material = SubResource("hs_wash_lens")
+
+[node name="FloodLipPost" type="CSGBox3D" parent="Cascade"]
+position = Vector3(-64.6, -3.115, -2.6)
+size = Vector3(0.07, 1.17, 0.07)
+material = ExtResource("whitesteel")
+
+[node name="FloodLip" type="SpotLight3D" parent="Cascade"]
+position = Vector3(-64.6, -2.2, -2.6)
+light_color = Color(0.94, 0.97, 1, 1)
+light_energy = 4.5
+light_volumetric_fog_energy = 0.0
+light_specular = 0.6
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 1.5
+distance_fade_enabled = true
+distance_fade_begin = 400.0
+distance_fade_shadow = 38.0
+distance_fade_length = 8.0
+spot_range = 30.0
+spot_angle = 24.0
+spot_attenuation = 0.5
+rotation_degrees = Vector3(19.6, 149.6, 0)
+
+[node name="FloodHallHousing" type="CSGBox3D" parent="Cascade"]
+position = Vector3(-80.0, -19.8, 3.0)
+size = Vector3(0.34, 0.26, 0.34)
+material = SubResource("hs_bronze")
+
+[node name="FloodHallLens" type="CSGBox3D" parent="Cascade"]
+position = Vector3(-80.0, -19.665, 3.0)
+size = Vector3(0.28, 0.01, 0.28)
+material = SubResource("hs_wash_lens")
+
+[node name="FloodHall" type="SpotLight3D" parent="Cascade"]
+position = Vector3(-80.0, -19.6, 3.0)
+light_color = Color(0.86, 0.93, 1, 1)
+light_energy = 3.0
+light_volumetric_fog_energy = 0.0
+light_specular = 0.6
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 1.5
+distance_fade_enabled = true
+distance_fade_begin = 400.0
+distance_fade_shadow = 38.0
+distance_fade_length = 8.0
+spot_range = 34.0
+spot_angle = 26.0
+spot_attenuation = 0.5
+rotation_degrees = Vector3(59.8, -133.0, 0)
+
+[node name="CrownCurtain" type="MultiMeshInstance3D" parent="Cascade"]
+layers = 524288
+script = ExtResource("icicles")
+points = PackedVector3Array(-69.5, 12.5, 3.5, -70.5, 12.5, 7, -70, 12.5, 11, -70.3, 12.5, 16)
+count = 160
+length_min = 1.5
+length_max = 8.5
+length_bias = 1.3
+thickness = 0.035
+spread = 1.1
+seed = 5
+cast_shadows = true
+
+[node name="UpperCurtain" type="MultiMeshInstance3D" parent="Cascade"]
+layers = 524288
+script = ExtResource("icicles")
+points = PackedVector3Array(-70.3, 3.4, 5, -70.0, 3.4, 8, -70.2, 3.4, 12, -70.6, 3.4, 15.2)
+count = 170
+length_min = 1.0
+length_max = 9.5
+length_bias = 1.2
+thickness = 0.035
+spread = 1.1
+seed = 9
+cast_shadows = true
+
+[node name="LowerCurtain" type="MultiMeshInstance3D" parent="Cascade"]
+layers = 524288
+script = ExtResource("icicles")
+points = PackedVector3Array(-70.3, -8.6, 4.8, -69.9, -8.6, 8.5, -70.1, -8.6, 12.5, -70.6, -8.6, 16)
+count = 170
+length_min = 0.8
+length_max = 8.0
+length_bias = 1.4
+thickness = 0.035
+spread = 1.1
+seed = 11
+cast_shadows = true
+
+[node name="FootSpikes" type="MultiMeshInstance3D" parent="Cascade"]
+layers = 524288
+script = ExtResource("icicles")
+points = PackedVector3Array(-69, -20, 4, -68.5, -20, 9, -69, -20, 14, -70, -20, 17)
+count = 70
+length_min = 0.3
+length_max = 2.6
+length_bias = 2.2
+thickness = 0.1
+spread = 1.4
+up = true
+seed = 7
+
+[node name="UpperCurtainW" type="MultiMeshInstance3D" parent="Cascade"]
+layers = 524288
+script = ExtResource("icicles")
+points = PackedVector3Array(-75.4, 3.6, 5.5, -75.8, 3.6, 10, -75.2, 3.6, 15)
+count = 110
+length_min = 1.0
+length_max = 8.0
+length_bias = 1.3
+thickness = 0.035
+spread = 1.0
+seed = 13
+cast_shadows = true
+
+[node name="LowerCurtainW" type="MultiMeshInstance3D" parent="Cascade"]
+layers = 524288
+script = ExtResource("icicles")
+points = PackedVector3Array(-76.2, -8.4, 5.5, -76.4, -8.4, 10.5, -75.8, -8.4, 16)
+count = 110
+length_min = 0.8
+length_max = 7.0
+length_bias = 1.4
+thickness = 0.035
+spread = 1.0
+seed = 17
+cast_shadows = true
+
 [node name="CaveEnv" type="Area3D" parent="."]
 collision_layer = 0
 script = ExtResource("envzone")
-overrides = {"ssao_enabled": false, "volumetric_fog_enabled": false, "fog_enabled": true, "fog_mode": 0, "fog_density": 0.008, "fog_light_color": Color(0.012, 0.015, 0.02, 1), "fog_light_energy": 1.0, "fog_sky_affect": 0.0}
+overrides = {"ssao_enabled": false, "volumetric_fog_enabled": false, "fog_enabled": true, "fog_mode": 0, "fog_density": 0.0026, "fog_light_color": Color(0.5, 0.58, 0.66, 1), "fog_light_energy": 1.0, "fog_sky_affect": 0.0}
 
 [node name="Shape" type="CollisionShape3D" parent="CaveEnv"]
 position = Vector3(-59.55, -15.5, 0)
@@ -3714,8 +3803,8 @@ size = Vector3(163.3, 65, 64)
 sky_visible = false
 daylight = 0.0
 storm_cast = 0.05
-base_ambient = Color(0.5, 0.55, 0.62, 1)
-base_ambient_energy = 0.13
+base_ambient = Color(0.74, 0.84, 0.97, 1)
+base_ambient_energy = 0.24
 
 [node name="CaveSound" type="Area3D" parent="."]
 collision_layer = 0
@@ -3798,73 +3887,67 @@ shape = SubResource("box_flighttone")
 position = Vector3(23.4, 5.9, 0.6)
 shape = SubResource("box_flighttone_al")
 
+; Creaks (2026-12-08): were -4 dB, unit 6, 70 m, and their stick-slip clicks (partials 1.5-4 kHz) read as
+; "loud metal clanking at random". Now quieter, pitched down and dulled with distance: deep ice groans.
 [node name="Creak0" type="AudioStreamPlayer3D" parent="."]
 position = Vector3(10, 6, -11)
 stream = ExtResource("creak_a")
-volume_db = -4.0
-unit_size = 6.0
-max_distance = 70.0
+volume_db = -16.0
+unit_size = 4.0
+max_distance = 45.0
 area_mask = 524289
 autoplay = true
+pitch_scale = 0.8
+attenuation_filter_cutoff_hz = 1100.0
+attenuation_filter_db = -18.0
 
 [node name="Creak1" type="AudioStreamPlayer3D" parent="."]
 position = Vector3(-41, 1, -8.5)
 stream = ExtResource("creak_b")
-volume_db = -4.0
-unit_size = 6.0
-max_distance = 70.0
+volume_db = -16.0
+unit_size = 4.0
+max_distance = 45.0
 area_mask = 524289
 autoplay = true
+pitch_scale = 0.72
+attenuation_filter_cutoff_hz = 1100.0
+attenuation_filter_db = -18.0
 
 [node name="Creak2" type="AudioStreamPlayer3D" parent="."]
 position = Vector3(-101, 4, 20.5)
 stream = ExtResource("creak_a")
-volume_db = -4.0
-unit_size = 6.0
-max_distance = 70.0
+volume_db = -16.0
+unit_size = 4.0
+max_distance = 45.0
 area_mask = 524289
 autoplay = true
-pitch_scale = 0.85
+pitch_scale = 0.68
+attenuation_filter_cutoff_hz = 1100.0
+attenuation_filter_db = -18.0
 
 [node name="Creak3" type="AudioStreamPlayer3D" parent="."]
 position = Vector3(-85, -6, -20.5)
 stream = ExtResource("creak_b")
-volume_db = -4.0
-unit_size = 6.0
-max_distance = 70.0
+volume_db = -16.0
+unit_size = 4.0
+max_distance = 45.0
 area_mask = 524289
 autoplay = true
-pitch_scale = 1.12
+pitch_scale = 0.86
+attenuation_filter_cutoff_hz = 1100.0
+attenuation_filter_db = -18.0
 
 [node name="CavShotReveal" type="Marker3D" parent="."]
 position = Vector3(21, 6.12, 0)
 script = ExtResource("marker")
 aim = true
-aim_at = Vector3(-1, 1, 3)
+aim_at = Vector3(-130, 0, 0)
 
 [node name="CavShotStair" type="Marker3D" parent="."]
 position = Vector3(20.9, 1.62, 11.2)
 script = ExtResource("marker")
 aim = true
 aim_at = Vector3(4, 2.5, -6)
-
-[node name="CavShotSlot" type="Marker3D" parent="."]
-position = Vector3(-7, 1.12, 5.6)
-script = ExtResource("marker")
-aim = true
-aim_at = Vector3(-16, 0, 2)
-
-[node name="CavShotPillars" type="Marker3D" parent="."]
-position = Vector3(-30.5, -1.38, 3)
-script = ExtResource("marker")
-aim = true
-aim_at = Vector3(-45, -1.5, 2)
-
-[node name="CavShotSqueeze" type="Marker3D" parent="."]
-position = Vector3(-52.5, -1.38, -4.4)
-script = ExtResource("marker")
-aim = true
-aim_at = Vector3(-64, -2.6, -5.2)
 
 [node name="CavShotHall" type="Marker3D" parent="."]
 position = Vector3(-67.6, -1.88, -5.2)
@@ -3912,10 +3995,10 @@ aim = true
 aim_at = Vector3(-112.5, -30, -9)
 
 [node name="CavShotRoomFar" type="Marker3D" parent="."]
-position = Vector3(-66.8, -1.88, -5.2)
+position = Vector3(-56, -1.88, -1)
 script = ExtResource("marker")
 aim = true
-aim_at = Vector3(-131, -0.5, 2)
+aim_at = Vector3(-71, 1, 9.5)
 
 [node name="CavShotRoomApproach" type="Marker3D" parent="."]
 position = Vector3(-108.5, -18.38, 3.5)
@@ -3950,10 +4033,10 @@ aim = true
 aim_at = Vector3(-135.5, -1.0, -5.5)
 
 [node name="CavShotRoomView" type="Marker3D" parent="."]
-position = Vector3(-134.0, -0.38, -1.6)
+position = Vector3(-131.8, -0.38, 0.8)
 script = ExtResource("marker")
 aim = true
-aim_at = Vector3(-66, -3.5, -5)
+aim_at = Vector3(22, 4, 0)
 
 [node name="CavShotRoomBack" type="Marker3D" parent="."]
 position = Vector3(-131.2, -0.38, -5.7)
@@ -3974,12 +4057,6 @@ aim = true
 aim_at = Vector3(-103, -9.6, -34)
 note = "stub tunnel to the capped bulkhead"
 
-[node name="CavShotSlotEnd" type="Marker3D" parent="."]
-position = Vector3(-24, -0.9, 4.6)
-script = ExtResource("marker")
-aim = true
-aim_at = Vector3(-35.5, -1.5, -1)
-
 [node name="CavWp1601" type="Marker3D" parent="."]
 position = Vector3(20.3, 4.5, 0)
 script = ExtResource("marker")
@@ -3993,37 +4070,37 @@ kind = "waypoint"
 order = 1602
 
 [node name="CavWp1603" type="Marker3D" parent="."]
-position = Vector3(-7.5, -0.5, 5.9)
+position = Vector3(10, 0, 6)
 script = ExtResource("marker")
 kind = "waypoint"
 order = 1603
 
 [node name="CavWp1604" type="Marker3D" parent="."]
-position = Vector3(-15, -1.4, 2)
+position = Vector3(-14, -3.5, 6)
 script = ExtResource("marker")
 kind = "waypoint"
 order = 1604
 
 [node name="CavWp1605" type="Marker3D" parent="."]
-position = Vector3(-28, -2.9, 3)
+position = Vector3(-30, -3.5, -2)
 script = ExtResource("marker")
 kind = "waypoint"
 order = 1605
 
 [node name="CavWp1606" type="Marker3D" parent="."]
-position = Vector3(-39.5, -3, 0.5)
+position = Vector3(-45, -3.5, -4)
 script = ExtResource("marker")
 kind = "waypoint"
 order = 1606
 
 [node name="CavWp1607" type="Marker3D" parent="."]
-position = Vector3(-52, -3, -4.2)
+position = Vector3(-55, -3.5, -4)
 script = ExtResource("marker")
 kind = "waypoint"
 order = 1607
 
 [node name="CavWp1608" type="Marker3D" parent="."]
-position = Vector3(-57, -3.25, -6)
+position = Vector3(-60.5, -3.5, -5)
 script = ExtResource("marker")
 kind = "waypoint"
 order = 1608
@@ -4159,3 +4236,25 @@ position = Vector3(-106.5, -20, 0.3)
 script = ExtResource("marker")
 kind = "waypoint"
 order = 1702
+
+; ---------------------------------------------------------------- pause menu "Go to" destinations (core/kit/markers.gd kind teleport; order = the station's route order)
+
+[node name="TpCavern" type="Marker3D" parent="."]
+position = Vector3(20.3, 4.5, 0)
+script = ExtResource("marker")
+kind = "teleport"
+aim = true
+aim_at = Vector3(-130, 4.5, 0)
+order = 11
+label = "Cavern entrance"
+note = "just through airlock 1: the reveal"
+
+[node name="TpCavernRoom" type="Marker3D" parent="."]
+position = Vector3(-134, -2, 0.5)
+script = ExtResource("marker")
+kind = "teleport"
+aim = true
+aim_at = Vector3(22, -2, 0)
+order = 12
+label = "Cavern room"
+note = "the room across the basin, facing out east"
