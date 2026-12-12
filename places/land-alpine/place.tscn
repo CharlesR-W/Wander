@@ -27,10 +27,13 @@
 [ext_resource type="PackedScene" path="res://assets/shared/prefabs/water/water_lake.tscn" id="water_lake"]
 [ext_resource type="PackedScene" path="res://assets/shared/prefabs/water/water_river.tscn" id="water_river"]
 [ext_resource type="PackedScene" path="res://assets/shared/prefabs/water/water_fall.tscn" id="water_fall"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/music/alpine_valley.ogg" id="music_track"]
 
 [node name="LandAlpine" type="Node3D"]
 script = ExtResource("place")
 title = "Land Alpine"
+music = ExtResource("music_track")
+music_volume_db = -18.0
 vfog_grid = Vector2i(64, 64)
 shadow_filter = 1
 metadata/nav_cell = 0.25

@@ -41,10 +41,13 @@
 [ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/prop_rowing_boat.tscn" id="pf_prop_rowing_boat"]
 [ext_resource type="PackedScene" path="res://assets/shared/prefabs/outdoor/prop_crate_wood.tscn" id="pf_prop_crate_wood"]
 [ext_resource type="PackedScene" path="res://places/adv-railway/extras.tscn" id="pf_extras"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/music/line_to_the_door.ogg" id="music_track"]
 
 [node name="TheLineToTheDoor" type="Node3D"]
 script = ExtResource("place")
 title = "The Line to the Door"
+music = ExtResource("music_track")
+music_volume_db = -18.0
 vfog_grid = Vector2i(64, 64)
 shadow_filter = 1
 metadata/nav_cell = 0.25

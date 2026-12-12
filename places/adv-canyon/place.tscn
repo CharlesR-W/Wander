@@ -38,10 +38,13 @@
 [ext_resource type="PackedScene" path="res://assets/shared/prefabs/relics/rl_camp.tscn" id="pf_rl_camp"]
 [ext_resource type="PackedScene" path="res://places/adv-canyon/events.tscn" id="pf_events"]
 [ext_resource type="PackedScene" path="res://assets/shared/prefabs/water/water_lake.tscn" id="water_lake"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/music/canyon_of_bells.ogg" id="music_track"]
 
 [node name="TheCanyonOfBells" type="Node3D"]
 script = ExtResource("place")
 title = "The Canyon of Bells"
+music = ExtResource("music_track")
+music_volume_db = -18.0
 vfog_grid = Vector2i(64, 64)
 shadow_filter = 1
 metadata/nav_cell = 0.25

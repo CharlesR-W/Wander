@@ -46,6 +46,7 @@
 [ext_resource type="PackedScene" path="res://assets/shared/prefabs/isles/isle_far.tscn" id="isle_far"]
 [ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/bird_raptor.tscn" id="raptor"]
 [ext_resource type="PackedScene" path="res://assets/shared/prefabs/ambient/birds_gulls.tscn" id="gulls"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/music/mill_in_the_air.ogg" id="music_track"]
 
 [sub_resource type="PlaneMesh" id="sail_cloth"]
 size = Vector2(7.4, 2.4)
@@ -81,6 +82,8 @@ duration = 6.0
 [node name="AdvIsles" type="Node3D"]
 script = ExtResource("place")
 title = "The Mill in the Air"
+music = ExtResource("music_track")
+music_volume_db = -18.0
 metadata/nav_cell = 0.2
 metadata/nav_parse = 1
 metadata/nav_partition = 2

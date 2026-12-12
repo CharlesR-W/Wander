@@ -17,10 +17,13 @@
 [ext_resource type="PackedScene" path="res://places/adv-stacks/shore.tscn" id="pf_shore"]
 [ext_resource type="PackedScene" path="res://places/adv-stacks/events.tscn" id="pf_events"]
 [ext_resource type="PackedScene" path="res://places/adv-stacks/machine.tscn" id="pf_machine"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/music/tide_orrery.ogg" id="music_track"]
 
 [node name="TheTideOrrery" type="Node3D"]
 script = ExtResource("place")
 title = "The Tide Orrery"
+music = ExtResource("music_track")
+music_volume_db = -18.0
 vfog_grid = Vector2i(64, 64)
 shadow_filter = 1
 metadata/nav_partition = 2

@@ -27,10 +27,13 @@
 [ext_resource type="PackedScene" path="res://assets/shared/prefabs/landmarks/lm_wind_turbine.tscn" id="pf_lm_wind_turbine"]
 [ext_resource type="PackedScene" path="res://places/land-steppe/extras.tscn" id="pf_extras"]
 [ext_resource type="PackedScene" path="res://assets/shared/prefabs/water/water_lake.tscn" id="water_lake"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/music/steppe_night.ogg" id="music_track"]
 
 [node name="LandSteppe" type="Node3D"]
 script = ExtResource("place")
 title = "Land Steppe"
+music = ExtResource("music_track")
+music_volume_db = -20.0
 vfog_grid = Vector2i(64, 64)
 shadow_filter = 1
 metadata/nav_cell = 0.25

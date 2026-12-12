@@ -1,0 +1,212 @@
+; Demo and test wall for the readables kit (assets/shared/props/readables, docs/recipes/readables.md).
+; Every variant hangs on the back wall (z = -3) at its natural height; the shot markers stand 1.5 m off
+; (player eye height, 60° and the 30° right-mouse zoom). PilCard is a PIL-rendered texture of the same
+; text as LatinPinned, kept for the Label3D-vs-texture comparison.
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Environment" path="res://places/kit-readables/look.tres" id="look"]
+[ext_resource type="Material" path="res://places/arctic-station/materials/arr_wall.tres" id="wall"]
+[ext_resource type="Material" path="res://assets/shared/materials/birch_ply.tres" id="birch"]
+[ext_resource type="Material" path="res://assets/library/textures/Rubber001/Rubber001.tres" id="rubber"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/readables/quote_card.tscn" id="quote"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/readables/hand_note.tscn" id="note"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/readables/station_label.tscn" id="label"]
+[ext_resource type="Texture2D" path="res://places/kit-readables/art/pil_card.png" id="pil"]
+
+[sub_resource type="QuadMesh" id="pil_mesh"]
+size = Vector2(0.15, 0.105)
+
+[sub_resource type="StandardMaterial3D" id="pil_mat"]
+albedo_texture = ExtResource("pil")
+roughness = 0.85
+texture_filter = 5
+
+[node name="KitReadables" type="Node3D"]
+script = ExtResource("place")
+title = "Kit: readables"
+blurb = "Quote cards, notes in one hand, station labels."
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("look")
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(0, 0, 2)
+script = ExtResource("marker")
+kind = "spawn"
+
+[node name="Room1" type="Node3D" parent="."]
+script = ExtResource("room")
+size = Vector3(5, 2.8, 6)
+floor_material = ExtResource("rubber")
+wall_material = ExtResource("wall")
+ceiling_material = ExtResource("wall")
+trim_material = ExtResource("birch")
+
+[node name="Light1" type="Node3D" parent="."]
+position = Vector3(-0.8, 2.8, -1.4)
+script = ExtResource("fixture")
+kind = "dome"
+color = Color(1, 0.78, 0.55, 1)
+energy = 2.0
+light_range = 5.0
+dome_diameter = 0.34
+
+[node name="Light2" type="Node3D" parent="."]
+position = Vector3(1.2, 2.8, -1.4)
+script = ExtResource("fixture")
+kind = "dome"
+color = Color(1, 0.78, 0.55, 1)
+energy = 2.0
+light_range = 5.0
+shadows = false
+dome_diameter = 0.34
+
+[node name="GreekFramed" parent="." instance=ExtResource("quote")]
+position = Vector3(-1.95, 1.5, -3)
+quote = "alcman-mountains-sleep"
+
+[node name="LatinFramedGloss" parent="." instance=ExtResource("quote")]
+position = Vector3(-1.5, 1.5, -3)
+quote = "seneca-ep-2-1"
+gloss_label = true
+
+[node name="LatinPinned" parent="." instance=ExtResource("quote")]
+position = Vector3(-1.05, 1.55, -3)
+quote = "horace-odes-winters"
+style = "pinned"
+tilt = -1.5
+
+[node name="PilCard" type="MeshInstance3D" parent="."]
+position = Vector3(-1.05, 1.35, -2.998)
+mesh = SubResource("pil_mesh")
+surface_material_override/0 = SubResource("pil_mat")
+
+[node name="GreekTaped" parent="." instance=ExtResource("quote")]
+position = Vector3(-0.7, 1.45, -3)
+quote = "marcus-5-1-dawn"
+style = "taped"
+tilt = 1.0
+
+[node name="Plate" parent="." instance=ExtResource("quote")]
+position = Vector3(-1.2, 2.35, -3)
+quote = "horace-epistles-ulubrae"
+style = "plate"
+size = Vector2(0.6, 0.06)
+
+[node name="IndexCard" parent="." instance=ExtResource("note")]
+position = Vector3(-0.3, 1.5, -3)
+writing = "Hut: read at 09 and 21.
+Clip on at the first post.
+Eleven flags. If you can't see
+the next one, wait."
+tilt = -2.0
+
+[node name="Sticky" parent="." instance=ExtResource("note")]
+position = Vector3(-0.3, 1.32, -3)
+writing = "rime on the vane —
+bring the brush"
+paper = "sticky"
+pen = "marker"
+tilt = 3.0
+
+[node name="Lined" parent="." instance=ExtResource("note")]
+position = Vector3(0.1, 1.45, -3)
+writing = "Rope: re-spliced at post 6.
+Spare reel on the wall, 50 m.
+Check the post 9 anchor after
+any wind over 20."
+paper = "lined_sheet"
+pen = "biro"
+mount = "taped"
+
+[node name="Log" parent="." instance=ExtResource("note")]
+position = Vector3(0.55, 1.45, -3)
+writing = "3|08:58|09:31|-31|rime
+4|09:02|09:40|-33|
+5|—|—|—|blizzard, stayed in
+6|09:10|09:44|-29|vane iced
+7|08:55|09:29|-30|"
+paper = "log_sheet"
+header = "MET HUT · DAILY READINGS · DEC"
+column_titles = "DAY|OUT|BACK|°C|NOTES"
+columns = PackedFloat32Array(0, 0.11, 0.27, 0.43, 0.56)
+
+[node name="DoorPlate" parent="." instance=ExtResource("label")]
+position = Vector3(1.3, 1.85, -3)
+label = "INSTRUMENT HUT"
+kind = "door_plate"
+scheme = "white_on_green"
+
+[node name="Engraved" parent="." instance=ExtResource("label")]
+position = Vector3(1.1, 1.45, -3)
+label = "BOOT ROOM"
+
+[node name="Valve" parent="." instance=ExtResource("label")]
+position = Vector3(1.35, 1.45, -3)
+label = "HEATING · ISOLATE"
+scheme = "white_on_red"
+
+[node name="Dymo" parent="." instance=ExtResource("label")]
+position = Vector3(1.6, 1.45, -3)
+label = "SPARE FUSES"
+kind = "dymo"
+
+[node name="Shelf" parent="." instance=ExtResource("label")]
+position = Vector3(1.3, 1.2, -3)
+label = "BATTERIES · AA / D"
+kind = "shelf"
+
+[node name="Tape" parent="." instance=ExtResource("note")]
+position = Vector3(1.75, 1.2, -3)
+writing = "leave on"
+paper = "tape"
+pen = "marker"
+mount = "none"
+tilt = -2.0
+
+[node name="ShotLeft" type="Marker3D" parent="."]
+position = Vector3(-1.2, 1.62, -1.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-1.2, 1.5, -3)
+note = "quotes at 1.5 m"
+
+[node name="ShotRight" type="Marker3D" parent="."]
+position = Vector3(0.75, 1.62, -1.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0.75, 1.5, -3)
+note = "notes and labels at 1.5 m"
+
+[node name="ZoomQuotes" type="Marker3D" parent="."]
+position = Vector3(-1.45, 1.62, -1.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-1.45, 1.5, -3)
+fov = 30.0
+note = "right-mouse zoom"
+
+[node name="ZoomNotes" type="Marker3D" parent="."]
+position = Vector3(0.15, 1.62, -1.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0.15, 1.45, -3)
+fov = 30.0
+note = "right-mouse zoom"
+
+[node name="ZoomLabels" type="Marker3D" parent="."]
+position = Vector3(1.35, 1.62, -1.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(1.35, 1.5, -3)
+fov = 30.0
+note = "right-mouse zoom"
+
+[node name="WpFar" type="Marker3D" parent="."]
+position = Vector3(0, 0, -2)
+script = ExtResource("marker")
+kind = "waypoint"

@@ -40,6 +40,7 @@
 [ext_resource type="Texture2D" path="res://places/night-office/art/noticeboard.png" id="noticetex"]
 [ext_resource type="PackedScene" path="res://assets/library/models/cardboard_box_01/cardboard_box_01.gltf" id="box"]
 [ext_resource type="PackedScene" path="res://assets/library/models/SchoolChair_01/SchoolChair_01.gltf" id="chair"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/music/night_office.ogg" id="music_track"]
 
 [sub_resource type="QuadMesh" id="noticequad"]
 size = Vector2(1.2, 0.8)
@@ -84,6 +85,8 @@ size = Vector3(0.3, 0.1, 0.36)
 [node name="NightOffice" type="Node3D"]
 script = ExtResource("place")
 title = "Night Office"
+music = ExtResource("music_track")
+music_volume_db = -22.0
 bed = ExtResource("tone")
 bed_volume_db = -20.0
 

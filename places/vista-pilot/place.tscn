@@ -30,10 +30,13 @@
 [ext_resource type="PackedScene" path="res://assets/shared/prefabs/landmarks/lm_shipwreck.tscn" id="pf_lm_shipwreck"]
 [ext_resource type="PackedScene" path="res://places/vista-pilot/extras.tscn" id="pf_extras"]
 [ext_resource type="PackedScene" path="res://assets/shared/prefabs/water/water_river.tscn" id="water_river"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/music/headland.ogg" id="music_track"]
 
 [node name="VistaPilot" type="Node3D"]
 script = ExtResource("place")
 title = "Vista Pilot"
+music = ExtResource("music_track")
+music_volume_db = -18.0
 vfog_grid = Vector2i(64, 64)
 shadow_filter = 1
 metadata/nav_cell = 0.2
