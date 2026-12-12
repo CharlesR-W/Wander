@@ -73,6 +73,11 @@ Each run is saved under `places/<slug>/_shots/<timestamp>-<task>/`, with symlink
 10 s on the NVIDIA lane and 20–40 s on the Intel lane; a `--draft` takes about 5 s. Use drafts
 while moving things around, and judge the picture on a full run.
 
+Old runs are deleted automatically: each place keeps, per task, the linked runs, the newest three,
+and anything under two hours old. Before citing a run's path in a brief, note or review page,
+`touch <run>/.keep` so it is never pruned, or copy what you need into a named folder such as
+`_shots/compare/`.
+
 All agents share two render lanes, so a run may wait its turn. `perf` (all its modes except
 `--draws`) and `bake` take every lane for as long as they run (a minute or more) and stop everyone else's renders
 meanwhile: run them at milestones, not after each change.

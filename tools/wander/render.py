@@ -55,6 +55,32 @@ def _link(slug: str, label: str, d: Path) -> Path | None:
         return base / previous if previous else None
 
 
+KEEP_RUNS = 3               # newest runs kept per place and label, besides the linked ones
+KEEP_YOUNGER_S = 2 * 3600   # never prune a run this young: another agent may still be rendering it
+
+
+def _prune(slug: str, label: str) -> None:
+    """Delete old runs of this label so `_shots` stays bounded (it reached 90 GB in a week).
+
+    Kept: the `<label>` and `<label>-prev` targets, the newest KEEP_RUNS, anything younger than
+    KEEP_YOUNGER_S, and any run holding a `.keep` file (touch one in a run that a doc cites)."""
+    base = place_dir(slug) / "_shots"
+    pat = re.compile(rf"\d{{8}}-\d{{6}}-{re.escape(label)}(-\d+)?")
+    try:
+        with godot._flock(base / f".{label}.lock"):
+            linked = {l.readlink().name for l in (base / label, base / f"{label}-prev") if l.is_symlink()}
+            runs = sorted(p.name for p in base.iterdir()
+                          if pat.fullmatch(p.name) and p.is_dir() and not p.is_symlink())
+            now = time.time()
+            for name in runs[:-KEEP_RUNS]:
+                p = base / name
+                if name in linked or (p / ".keep").exists() or now - p.stat().st_mtime < KEEP_YOUNGER_S:
+                    continue
+                shutil.rmtree(p, ignore_errors=True)
+    except OSError:
+        pass  # pruning is housekeeping; it must never fail a render
+
+
 def _job(args, slug: str, tasks: list[str], out: Path, **extra) -> dict:
     w, h = (int(x) for x in getattr(args, "res", "1280x720").split("x"))
     job = {"scene": f"res://places/{slug}/place.tscn", "out": str(out), "tasks": tasks,
@@ -73,6 +99,7 @@ def _execute(args, slug, tasks, label, link=True, **extra):
     probs += [p for p in more if p not in probs]
     if link:
         _link(slug, label, d)
+    _prune(slug, label)
     return d, report, probs
 
 
