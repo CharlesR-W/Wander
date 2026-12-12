@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Icicles (icicle_fringe.gd): clear ice with a blue core and white edges. The blue body and faint
+; blue emission carry the colour; a strong near-white rim keeps the silhouettes crisp so a curtain
+; reads as round cones rather than flat cards. No triplanar: MultiMesh cones have their own UVs.
+[resource]
+albedo_color = Color(0.5, 0.72, 0.95, 1)
+roughness = 0.12
+metallic_specular = 0.9
+rim_enabled = true
+rim = 1.0
+rim_tint = 0.15
+emission_enabled = true
+emission = Color(0.18, 0.46, 1, 1)
+emission_energy_multiplier = 0.45

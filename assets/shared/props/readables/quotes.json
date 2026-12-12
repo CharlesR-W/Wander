@@ -1,0 +1,243 @@
+[
+  {
+    "id": "alcman-mountains-sleep",
+    "lang": "grc",
+    "author": "Alcman",
+    "work": "Partheneion/fragment (PMG 89)",
+    "ref": "fr. 89 Page (159 Calame), lines 1-2",
+    "text": "εὕδουσι δ’ ὀρέων κορυφαί τε καὶ φάραγγες\nπρώονές τε καὶ χαράδραι",
+    "source_line": "Alcman, fragment 89",
+    "translation": "The mountain peaks are asleep, and the ravines, the headlands and the gullies.",
+    "mood": [
+      "solitude",
+      "grandeur"
+    ],
+    "note": "Edition prints elision mark as U+1FBD; normalised here to U+2019. The full fragment continues with animals, bees, sea creatures and birds asleep.",
+    "url": "https://www.greek-language.gr/digitalResources/ancient_greek/anthology/poetry/browse.html?text_id=172",
+    "verified_on": "2026-12-10"
+  },
+  {
+    "id": "ovid-tristia-snow-lies",
+    "lang": "la",
+    "author": "Ovid",
+    "work": "Tristia",
+    "ref": "3.10.13-14",
+    "text": "Nix iacet, et iactam ne sol pluuiaeque resoluant,\nindurat Boreas perpetuamque facit.",
+    "source_line": "Ovid, Tristia III.10",
+    "translation": "The snow lies, and so that neither sun nor rain may loosen it where it has fallen, the north wind hardens it and makes it last.",
+    "mood": [
+      "winter",
+      "endurance"
+    ],
+    "note": "Latin Library prints u for consonantal v ('pluuiaeque', 'resoluant'); text kept as printed.",
+    "url": "https://www.thelatinlibrary.com/ovid/ovid.tristia3.shtml",
+    "verified_on": "2026-12-10"
+  },
+  {
+    "id": "ovid-tristia-three-winters",
+    "lang": "la",
+    "author": "Ovid",
+    "work": "Tristia",
+    "ref": "5.10.1-2",
+    "text": "Vt sumus in Ponto, ter frigore constitit Hister,\nfacta est Euxini dura ter unda maris.",
+    "source_line": "Ovid, Tristia V.10",
+    "translation": "Since I came to Pontus the Danube has stood still with frost three times, and three times the water of the Black Sea has turned hard.",
+    "mood": [
+      "winter",
+      "endurance",
+      "solitude"
+    ],
+    "note": "The edition begins 'Vt sumus in Ponto,' which the recollected text omitted. Both lines are complete as printed.",
+    "url": "https://www.thelatinlibrary.com/ovid/ovid.tristia5.shtml",
+    "verified_on": "2026-12-10"
+  },
+  {
+    "id": "hesiod-lenaion",
+    "lang": "grc",
+    "author": "Hesiod",
+    "work": "Works and Days",
+    "ref": "504-506",
+    "text": "μῆνα δὲ Ληναιῶνα, κάκ’ ἤματα, βουδόρα πάντα,\nτοῦτον ἀλεύασθαι, καὶ πηγάδας, αἵτ’ ἐπὶ γαῖαν\nπνεύσαντος Βορέαο δυσηλεγέες τελέθουσιν,",
+    "source_line": "Hesiod, Works and Days 504",
+    "translation": "As for the month of Lenaion, wretched days, hard on oxen: beware of it, and of the frosts that lie cruel on the earth when Boreas blows.",
+    "mood": [
+      "winter",
+      "work",
+      "endurance"
+    ],
+    "note": "Perseus TEI prints the elision mark as U+02BC; normalised to U+2019. The sentence continues in line 507; the third line ends on a comma.",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0020/tlg002/tlg0020.tlg002.perseus-grc2.xml",
+    "verified_on": "2026-12-10"
+  },
+  {
+    "id": "hesiod-sweat",
+    "lang": "grc",
+    "author": "Hesiod",
+    "work": "Works and Days",
+    "ref": "289",
+    "text": "τῆς δ’ ἀρετῆς ἱδρῶτα θεοὶ προπάροιθεν ἔθηκαν",
+    "source_line": "Hesiod, Works and Days 289",
+    "translation": "Before excellence the gods have set sweat.",
+    "mood": [
+      "work",
+      "endurance"
+    ],
+    "note": "Perseus TEI prints the elision mark as U+02BC; normalised to U+2019. Line is printed without final punctuation.",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0020/tlg002/tlg0020.tlg002.perseus-grc2.xml",
+    "verified_on": "2026-12-10"
+  },
+  {
+    "id": "virgil-georgics-snow-land",
+    "lang": "la",
+    "author": "Virgil",
+    "work": "Georgics",
+    "ref": "3.354-356",
+    "text": "sed iacet aggeribus niueis informis et alto\nterra gelu late septemque adsurgit in ulnas.\nsemper hiems, semper spirantes frigora Cauri;",
+    "source_line": "Virgil, Georgics III.354",
+    "translation": "The land lies shapeless under heaped snow and deep frost, and rises seven ells high. Always winter, always the cold breath of the north-west wind.",
+    "mood": [
+      "winter",
+      "grandeur",
+      "endurance"
+    ],
+    "note": "Edition reads 'spirantes' (not 'spirantis'); final semicolon is the edition's and may be dropped when typeset. Describes Scythia.",
+    "url": "https://www.thelatinlibrary.com/vergil/geo3.shtml",
+    "verified_on": "2026-12-10"
+  },
+  {
+    "id": "virgil-georgics-streams",
+    "lang": "la",
+    "author": "Virgil",
+    "work": "Georgics",
+    "ref": "2.483-486",
+    "text": "sin has ne possim naturae accedere partis\nfrigidus obstiterit circum praecordia sanguis,\nrura mihi et rigui placeant in uallibus amnes,\nflumina amem siluasque inglorius.",
+    "source_line": "Virgil, Georgics II.483",
+    "translation": "But if the cold blood about my heart should keep me from reaching these parts of nature, let the fields and the streams in the valleys be enough for me. Let me love rivers and woods, and not be famous.",
+    "mood": [
+      "solitude",
+      "staying"
+    ],
+    "note": "Latin Library prints u for consonantal v.",
+    "url": "https://www.thelatinlibrary.com/vergil/geo2.shtml",
+    "verified_on": "2026-12-10"
+  },
+  {
+    "id": "horace-odes-winters",
+    "lang": "la",
+    "author": "Horace",
+    "work": "Odes",
+    "ref": "2.10.15-17",
+    "text": "Informis hiemes reducit\nIuppiter, idem\nsummovet.",
+    "source_line": "Horace, Odes II.10",
+    "translation": "Jupiter brings back the shapeless winters, and the same Jupiter takes them away.",
+    "mood": [
+      "winter",
+      "endurance"
+    ],
+    "note": "Capitalised as printed at the start of the sentence.",
+    "url": "https://www.thelatinlibrary.com/horace/carm2.shtml",
+    "verified_on": "2026-12-10"
+  },
+  {
+    "id": "horace-epistles-ulubrae",
+    "lang": "la",
+    "author": "Horace",
+    "work": "Epistles",
+    "ref": "1.11.29-30",
+    "text": "Quod petis, hic est,\nest Vlubris, animus si te non deficit aequus.",
+    "source_line": "Horace, Epistles I.11",
+    "translation": "What you are looking for is here. It is at Ulubrae, if an even mind does not fail you.",
+    "mood": [
+      "staying",
+      "solitude"
+    ],
+    "note": "Edition has a comma after 'petis' and prints 'Vlubris'. Ulubrae was a small, quiet town.",
+    "url": "https://www.thelatinlibrary.com/horace/epist1.shtml",
+    "verified_on": "2026-12-10"
+  },
+  {
+    "id": "seneca-ep-2-1",
+    "lang": "la",
+    "author": "Seneca",
+    "work": "Epistulae Morales",
+    "ref": "2.1",
+    "text": "Primum argumentum compositae mentis existimo posse consistere et secum morari.",
+    "source_line": "Seneca, Letters to Lucilius 2",
+    "translation": "I take it as the first sign of a settled mind that a person can stay in one place and keep company with themselves.",
+    "mood": [
+      "solitude",
+      "staying"
+    ],
+    "note": "Printed mid-sentence in the edition, after 'Aegri animi ista iactatio est:'. 'Primum' capitalised.",
+    "url": "https://www.thelatinlibrary.com/sen/seneca.ep1.shtml",
+    "verified_on": "2026-12-10"
+  },
+  {
+    "id": "seneca-ep-7-8",
+    "lang": "la",
+    "author": "Seneca",
+    "work": "Epistulae Morales",
+    "ref": "7.8",
+    "text": "Recede in te ipse quantum potes.",
+    "source_line": "Seneca, Letters to Lucilius 7",
+    "translation": "Withdraw into yourself as far as you can.",
+    "mood": [
+      "solitude",
+      "staying"
+    ],
+    "note": "Reference is ep. 7, section 8; the page also contains letters 1-10.",
+    "url": "https://www.thelatinlibrary.com/sen/seneca.ep7.shtml",
+    "verified_on": "2026-12-10"
+  },
+  {
+    "id": "marcus-4-3-retreat",
+    "lang": "grc",
+    "author": "Marcus Aurelius",
+    "work": "Meditations",
+    "ref": "4.3",
+    "text": "οὐδαμοῦ γὰρ οὔτε ἡσυχιώτερον οὔτε ἀπραγμονέστερον ἄνθρωπος ἀναχωρεῖ ἢ εἰς τὴν ἑαυτοῦ ψυχήν",
+    "source_line": "Marcus Aurelius, Meditations 4.3",
+    "translation": "Nowhere can a person retreat with more quiet or with less trouble than into their own soul.",
+    "mood": [
+      "solitude",
+      "staying"
+    ],
+    "note": "A clause, quoted from mid-sentence; no final punctuation in the edition.",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0562/tlg001/tlg0562.tlg001.perseus-grc2.xml",
+    "verified_on": "2026-12-10"
+  },
+  {
+    "id": "marcus-5-1-dawn",
+    "lang": "grc",
+    "author": "Marcus Aurelius",
+    "work": "Meditations",
+    "ref": "5.1",
+    "text": "Ὄρθρου, ὅταν δυσόκνως ἐξεγείρῃ, πρόχειρον ἔστω ὅτι ἐπὶ ἀνθρώπου ἔργον ἐγείρομαι.",
+    "source_line": "Marcus Aurelius, Meditations 5.1",
+    "translation": "At dawn, when you are reluctant to get up, keep this ready: I am getting up to do a human being's work.",
+    "mood": [
+      "work",
+      "endurance"
+    ],
+    "note": "Text is the Perseus edition's opening clause of 5.1, which continues with 'τί οὖν δυσκολαίνω...'.",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0562/tlg001/tlg0562.tlg001.perseus-grc2.xml",
+    "verified_on": "2026-12-10"
+  },
+  {
+    "id": "midnight-poem",
+    "lang": "grc",
+    "author": "Sappho (attribution doubtful)",
+    "work": "Hephaestion, Enchiridion (quotation)",
+    "ref": "fr. 168B Voigt = adesp. PMG 976",
+    "text": "Δέδυκε μὲν ἀ σελάννα\nκαὶ Πληΐαδες, μέσαι δέ\nνύκτες, πάρα δ’ ἔρχετ’ ὤρα,\nἔγω δὲ μόνα κατεύδω.",
+    "source_line": "Sappho (?), fragment 168B",
+    "translation": "The moon has set, and the Pleiades. It is the middle of the night, the hour is passing, and I lie alone.",
+    "mood": [
+      "solitude",
+      "staying"
+    ],
+    "note": "Verified only against Wharton's 1898 edition (older text, apostrophes normalised to U+2019); differs from recollection in 'πάρα δ’' for 'παρὰ δ’' and 'μέσαι δέ' for 'μέσαι δὲ'. Speaker is feminine (μόνα); Hephaestion gives no author, so attribution to Sappho is doubtful. Check against Voigt before print if possible.",
+    "url": "https://www.gutenberg.org/files/57390/57390-0.txt",
+    "verified_on": "2026-12-10"
+  }
+]

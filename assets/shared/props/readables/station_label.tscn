@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/shared/props/readables/station_label.gd" id="s"]
+
+[node name="StationLabel" type="StaticBody3D"]
+script = ExtResource("s")

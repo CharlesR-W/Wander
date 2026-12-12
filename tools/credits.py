@@ -15,7 +15,8 @@ LICENSE_URLS = {
 }
 SOURCES = {
     "polyhaven": "Poly Haven", "ambientcg": "ambientCG", "freesound": "Freesound",
-    "kenney": "Kenney", "sketchfab": "Sketchfab",
+    "kenney": "Kenney", "sketchfab": "Sketchfab", "incompetech": "incompetech.com",
+    "scottbuckley": "scottbuckley.com.au",
 }
 
 
@@ -38,8 +39,10 @@ def main() -> None:
     if attrib:
         out += ["## Attribution required (CC BY 4.0)", "",
                 "These works are licensed under [Creative Commons Attribution 4.0]"
-                f"({LICENSE_URLS['CC BY 4.0']}). Changes: converted to glTF, renamed, and in some",
-                "cases rescaled, re-centred or re-materialed for use in Wander.", ""]
+                f"({LICENSE_URLS['CC BY 4.0']}). Changes: models were converted to glTF, renamed, and in some",
+                "cases rescaled, re-centred or re-materialed for use in Wander; music was trimmed, faded, high-passed,",
+                "loudness-normalised (some with a slow gain ride lifting the quietest passages), limited and",
+                "re-encoded as Ogg Vorbis.", ""]
         for r in attrib:
             out.append(f"- \"[{md(r['name'])}]({r['url']})\" by {md(r['authors'] or 'unknown')}, "
                        f"via {SOURCES.get(r['source'], r['source'])}, licensed CC BY 4.0")
