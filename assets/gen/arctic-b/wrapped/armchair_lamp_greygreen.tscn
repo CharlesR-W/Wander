@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/gen/arctic-b/models/armchair_lamp_greygreen.glb" id="1_k0a14"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_thvo7"]
+size = Vector3(1.6, 1.5695689, 1.2973317)
+
+[node name="armchair_lamp_greygreen" type="Node3D" unique_id=1091734470]
+metadata/kind = "setpiece"
+metadata/size_m = Vector3(1.6, 1.5695689, 1.2973317)
+metadata/min_m = Vector3(-0.8, 0, -0.64866585)
+metadata/source = "res://assets/gen/arctic-b/models/armchair_lamp_greygreen.glb"
+metadata/scale = 1.0
+metadata/collision = "box"
+
+[node name="Model" type="Node3D" parent="." unique_id=1361317715 instance=ExtResource("1_k0a14")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=862177782]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1343900253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78478444, 0)
+shape = SubResource("BoxShape3D_thvo7")

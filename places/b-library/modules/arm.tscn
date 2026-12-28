@@ -1,0 +1,1144 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/glass_vault.gd" id="vault"]
+[ext_resource type="Script" path="res://core/kit/walkway.gd" id="walkway"]
+[ext_resource type="Script" path="res://core/kit/shelf_run.gd" id="shelf"]
+[ext_resource type="Script" path="res://core/kit/steel_stairs.gd" id="sstairs"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://core/kit/indoors.gd" id="indoors"]
+[ext_resource type="Script" path="res://core/kit/ambient_zone.gd" id="zone"]
+[ext_resource type="Script" path="res://core/kit/ladder.gd" id="ladder"]
+[ext_resource type="Material" path="res://assets/shared/materials/white_steel.tres" id="steel"]
+[ext_resource type="Material" path="res://assets/shared/materials/glass_clear.tres" id="glass"]
+[ext_resource type="Material" path="res://assets/shared/materials/snow_drift.tres" id="snow"]
+[ext_resource type="Material" path="res://assets/shared/materials/birch_tread.tres" id="tread"]
+[ext_resource type="Texture2D" path="res://assets/shared/materials/door_wood_diff.jpg" id="woodtex"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_hvac_soft.ogg" id="tone"]
+
+[sub_resource type="StandardMaterial3D" id="walnut"]
+albedo_color = Color(0.5, 0.33, 0.22, 1)
+albedo_texture = ExtResource("woodtex")
+roughness = 0.62
+uv1_triplanar = true
+uv1_scale = Vector3(0.8, 0.8, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="carpet"]
+albedo_color = Color(0.25, 0.31, 0.2, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="strip"]
+albedo_color = Color(1, 0.86, 0.66, 1)
+emission_enabled = true
+emission = Color(1, 0.76, 0.5, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="StandardMaterial3D" id="brass_free_shade"]
+albedo_color = Color(0.2, 0.2, 0.2, 1)
+roughness = 0.6
+
+[sub_resource type="BoxShape3D" id="toneShape"]
+size = Vector3(66, 6, 6.8)
+
+[node name="Arm" type="Node3D"]
+
+[node name="Vault" type="Node3D" parent="."]
+position = Vector3(36, 0, 0)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("vault")
+length = 72.0
+width = 6.8
+wall_height = 5.4
+rise = 2.7
+vault_panels = 12
+transoms = PackedFloat32Array(3.4)
+crossings = [{"at": 36.0, "side": "ew", "width": 12.0, "wall_height": 5.4, "rise": 2.7, "panels": 16, "groin": false}]
+sill_size = Vector2(0.12, 0.03)
+end_n = "solid"
+end_s = "open"
+end_doors = [{"end": "n", "at": 0.0, "w": 1.0, "h": 2.1}]
+end_thickness = 0.15
+footstep = "carpet"
+glass_material = ExtResource("glass")
+frame_material = ExtResource("steel")
+floor_material = SubResource("carpet")
+end_wall_material = ExtResource("steel")
+snow_height = 4.0
+snow_sides = "ew"
+snow_spread = 4.0
+snow_drop = 0.6
+snow_relief = 0.05
+snow_material = ExtResource("snow")
+
+[node name="Shelves" type="Node3D" parent="."]
+
+[node name="InnerN0" type="Node3D" parent="Shelves"]
+position = Vector3(0, 0, -1.65)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("shelf")
+length = 3.000
+height = 3.2
+depth = 0.32
+levels = 9
+seed = 11
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="OuterN0" type="Node3D" parent="Shelves"]
+position = Vector3(0, 0, -2.82)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("shelf")
+length = 3.000
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 12
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="InnerN1" type="Node3D" parent="Shelves"]
+position = Vector3(4.5, 0, -1.65)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("shelf")
+length = 7.200
+height = 3.2
+depth = 0.32
+levels = 9
+seed = 13
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="OuterN1" type="Node3D" parent="Shelves"]
+position = Vector3(4.5, 0, -2.82)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("shelf")
+length = 7.200
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 14
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="InnerN2" type="Node3D" parent="Shelves"]
+position = Vector3(13.8, 0, -1.65)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("shelf")
+length = 7.200
+height = 3.2
+depth = 0.32
+levels = 9
+seed = 15
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="OuterN2" type="Node3D" parent="Shelves"]
+position = Vector3(13.8, 0, -2.82)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("shelf")
+length = 7.200
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 16
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="InnerN3" type="Node3D" parent="Shelves"]
+position = Vector3(22.5, 0, -1.65)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("shelf")
+length = 7.500
+height = 3.2
+depth = 0.32
+levels = 9
+seed = 17
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="OuterN3" type="Node3D" parent="Shelves"]
+position = Vector3(22.5, 0, -2.82)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("shelf")
+length = 7.500
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 18
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="InnerN4" type="Node3D" parent="Shelves"]
+position = Vector3(31.5, 0, -1.65)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("shelf")
+length = 7.500
+height = 3.2
+depth = 0.32
+levels = 9
+seed = 19
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="OuterN4" type="Node3D" parent="Shelves"]
+position = Vector3(31.5, 0, -2.82)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("shelf")
+length = 7.500
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 20
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="InnerN5" type="Node3D" parent="Shelves"]
+position = Vector3(40.5, 0, -1.65)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("shelf")
+length = 7.200
+height = 3.2
+depth = 0.32
+levels = 9
+seed = 21
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="OuterN5" type="Node3D" parent="Shelves"]
+position = Vector3(40.5, 0, -2.82)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("shelf")
+length = 7.200
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 22
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="InnerN6" type="Node3D" parent="Shelves"]
+position = Vector3(49.8, 0, -1.65)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("shelf")
+length = 7.200
+height = 3.2
+depth = 0.32
+levels = 9
+seed = 23
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="OuterN6" type="Node3D" parent="Shelves"]
+position = Vector3(49.8, 0, -2.82)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("shelf")
+length = 7.200
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 24
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="InnerN7" type="Node3D" parent="Shelves"]
+position = Vector3(58.5, 0, -1.65)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("shelf")
+length = 7.500
+height = 3.2
+depth = 0.32
+levels = 9
+seed = 25
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="OuterN7" type="Node3D" parent="Shelves"]
+position = Vector3(58.5, 0, -2.82)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("shelf")
+length = 7.500
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 26
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="GalleryN0" type="Node3D" parent="Shelves"]
+position = Vector3(0, 3.4, -2.84)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("shelf")
+length = 3.000
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 27
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="GalleryN1" type="Node3D" parent="Shelves"]
+position = Vector3(4.5, 3.4, -2.84)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("shelf")
+length = 7.200
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 28
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="GalleryN2" type="Node3D" parent="Shelves"]
+position = Vector3(13.8, 3.4, -2.84)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("shelf")
+length = 7.200
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 29
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="GalleryN3" type="Node3D" parent="Shelves"]
+position = Vector3(22.5, 3.4, -2.84)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("shelf")
+length = 6.750
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 30
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="GalleryN4" type="Node3D" parent="Shelves"]
+position = Vector3(32.25, 3.4, -2.84)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("shelf")
+length = 6.750
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 31
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="GalleryN5" type="Node3D" parent="Shelves"]
+position = Vector3(40.5, 3.4, -2.84)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("shelf")
+length = 7.200
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 32
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="GalleryN6" type="Node3D" parent="Shelves"]
+position = Vector3(49.8, 3.4, -2.84)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("shelf")
+length = 7.200
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 33
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="GalleryN7" type="Node3D" parent="Shelves"]
+position = Vector3(58.5, 3.4, -2.84)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("shelf")
+length = 7.500
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 34
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="InnerS0" type="Node3D" parent="Shelves"]
+position = Vector3(7.5, 0, 1.65)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("shelf")
+length = 7.500
+height = 3.2
+depth = 0.32
+levels = 9
+seed = 35
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="OuterS0" type="Node3D" parent="Shelves"]
+position = Vector3(7.5, 0, 2.82)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("shelf")
+length = 7.500
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 36
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="InnerS1" type="Node3D" parent="Shelves"]
+position = Vector3(16.5, 0, 1.65)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("shelf")
+length = 7.500
+height = 3.2
+depth = 0.32
+levels = 9
+seed = 37
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="OuterS1" type="Node3D" parent="Shelves"]
+position = Vector3(16.5, 0, 2.82)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("shelf")
+length = 7.500
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 38
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="InnerS2" type="Node3D" parent="Shelves"]
+position = Vector3(25.5, 0, 1.65)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("shelf")
+length = 7.500
+height = 3.2
+depth = 0.32
+levels = 9
+seed = 39
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="OuterS2" type="Node3D" parent="Shelves"]
+position = Vector3(25.5, 0, 2.82)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("shelf")
+length = 7.500
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 40
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="InnerS3" type="Node3D" parent="Shelves"]
+position = Vector3(34.2, 0, 1.65)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("shelf")
+length = 7.200
+height = 3.2
+depth = 0.32
+levels = 9
+seed = 41
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="OuterS3" type="Node3D" parent="Shelves"]
+position = Vector3(34.2, 0, 2.82)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("shelf")
+length = 7.200
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 42
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="InnerS4" type="Node3D" parent="Shelves"]
+position = Vector3(43.5, 0, 1.65)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("shelf")
+length = 7.200
+height = 3.2
+depth = 0.32
+levels = 9
+seed = 43
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="OuterS4" type="Node3D" parent="Shelves"]
+position = Vector3(43.5, 0, 2.82)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("shelf")
+length = 7.200
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 44
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="InnerS5" type="Node3D" parent="Shelves"]
+position = Vector3(52.5, 0, 1.65)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("shelf")
+length = 7.500
+height = 3.2
+depth = 0.32
+levels = 9
+seed = 45
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="OuterS5" type="Node3D" parent="Shelves"]
+position = Vector3(52.5, 0, 2.82)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("shelf")
+length = 7.500
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 46
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="InnerS6" type="Node3D" parent="Shelves"]
+position = Vector3(61.5, 0, 1.65)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("shelf")
+length = 7.500
+height = 3.2
+depth = 0.32
+levels = 9
+seed = 47
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="OuterS6" type="Node3D" parent="Shelves"]
+position = Vector3(61.5, 0, 2.82)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("shelf")
+length = 7.500
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 48
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="InnerS7" type="Node3D" parent="Shelves"]
+position = Vector3(66, 0, 1.65)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("shelf")
+length = 3.000
+height = 3.2
+depth = 0.32
+levels = 9
+seed = 49
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="OuterS7" type="Node3D" parent="Shelves"]
+position = Vector3(66, 0, 2.82)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("shelf")
+length = 3.000
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 50
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="GalleryS0" type="Node3D" parent="Shelves"]
+position = Vector3(7.5, 3.4, 2.84)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("shelf")
+length = 7.500
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 51
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="GalleryS1" type="Node3D" parent="Shelves"]
+position = Vector3(16.5, 3.4, 2.84)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("shelf")
+length = 7.500
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 52
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="GalleryS2" type="Node3D" parent="Shelves"]
+position = Vector3(25.5, 3.4, 2.84)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("shelf")
+length = 7.500
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 53
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="GalleryS3" type="Node3D" parent="Shelves"]
+position = Vector3(33.75, 3.4, 2.84)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("shelf")
+length = 6.750
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 54
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="GalleryS4" type="Node3D" parent="Shelves"]
+position = Vector3(43.5, 3.4, 2.84)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("shelf")
+length = 6.750
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 55
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="GalleryS5" type="Node3D" parent="Shelves"]
+position = Vector3(52.5, 3.4, 2.84)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("shelf")
+length = 7.500
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 56
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="GalleryS6" type="Node3D" parent="Shelves"]
+position = Vector3(61.5, 3.4, 2.84)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("shelf")
+length = 7.500
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 57
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="GalleryS7" type="Node3D" parent="Shelves"]
+position = Vector3(66, 3.4, 2.84)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("shelf")
+length = 3.000
+height = 1.9
+depth = 0.26
+levels = 6
+seed = 58
+board_jitter = 0.15
+frame_material = SubResource("walnut")
+side_edge_material = SubResource("walnut")
+shelf_material = SubResource("walnut")
+edge_material = SubResource("walnut")
+
+[node name="PanelsN" type="CSGCombiner3D" parent="."]
+
+[node name="Wall" type="CSGBox3D" parent="PanelsN"]
+position = Vector3(33, 1.6, -3.1)
+size = Vector3(66, 3.2, 0.04)
+material = ExtResource("steel")
+
+[node name="Pane1" type="CSGBox3D" parent="PanelsN"]
+operation = 2
+position = Vector3(3.75, 1.7, -3.1)
+size = Vector3(1.5, 2.6, 0.2)
+material = ExtResource("steel")
+
+[node name="Pane2" type="CSGBox3D" parent="PanelsN"]
+operation = 2
+position = Vector3(12.75, 1.7, -3.1)
+size = Vector3(2.1, 2.6, 0.2)
+material = ExtResource("steel")
+
+[node name="Pane3" type="CSGBox3D" parent="PanelsN"]
+operation = 2
+position = Vector3(21.75, 1.7, -3.1)
+size = Vector3(1.5, 2.6, 0.2)
+material = ExtResource("steel")
+
+[node name="Pane4" type="CSGBox3D" parent="PanelsN"]
+operation = 2
+position = Vector3(30.75, 1.7, -3.1)
+size = Vector3(1.5, 2.6, 0.2)
+material = ExtResource("steel")
+
+[node name="Pane5" type="CSGBox3D" parent="PanelsN"]
+operation = 2
+position = Vector3(39.75, 1.7, -3.1)
+size = Vector3(1.5, 2.6, 0.2)
+material = ExtResource("steel")
+
+[node name="Pane6" type="CSGBox3D" parent="PanelsN"]
+operation = 2
+position = Vector3(48.75, 1.7, -3.1)
+size = Vector3(2.1, 2.6, 0.2)
+material = ExtResource("steel")
+
+[node name="Pane7" type="CSGBox3D" parent="PanelsN"]
+operation = 2
+position = Vector3(57.75, 1.7, -3.1)
+size = Vector3(1.5, 2.6, 0.2)
+material = ExtResource("steel")
+
+[node name="PanelsS" type="CSGCombiner3D" parent="."]
+
+[node name="Wall" type="CSGBox3D" parent="PanelsS"]
+position = Vector3(33, 1.6, 3.1)
+size = Vector3(66, 3.2, 0.04)
+material = ExtResource("steel")
+
+[node name="Pane1" type="CSGBox3D" parent="PanelsS"]
+operation = 2
+position = Vector3(8.25, 1.7, 3.1)
+size = Vector3(1.5, 2.6, 0.2)
+material = ExtResource("steel")
+
+[node name="Pane2" type="CSGBox3D" parent="PanelsS"]
+operation = 2
+position = Vector3(17.25, 1.7, 3.1)
+size = Vector3(1.5, 2.6, 0.2)
+material = ExtResource("steel")
+
+[node name="Pane3" type="CSGBox3D" parent="PanelsS"]
+operation = 2
+position = Vector3(26.25, 1.7, 3.1)
+size = Vector3(1.5, 2.6, 0.2)
+material = ExtResource("steel")
+
+[node name="Pane4" type="CSGBox3D" parent="PanelsS"]
+operation = 2
+position = Vector3(35.25, 1.7, 3.1)
+size = Vector3(2.1, 2.6, 0.2)
+material = ExtResource("steel")
+
+[node name="Pane5" type="CSGBox3D" parent="PanelsS"]
+operation = 2
+position = Vector3(44.25, 1.7, 3.1)
+size = Vector3(1.5, 2.6, 0.2)
+material = ExtResource("steel")
+
+[node name="Pane6" type="CSGBox3D" parent="PanelsS"]
+operation = 2
+position = Vector3(53.25, 1.7, 3.1)
+size = Vector3(1.5, 2.6, 0.2)
+material = ExtResource("steel")
+
+[node name="Pane7" type="CSGBox3D" parent="PanelsS"]
+operation = 2
+position = Vector3(62.25, 1.7, 3.1)
+size = Vector3(1.5, 2.6, 0.2)
+material = ExtResource("steel")
+
+[node name="GalleryN" type="Node3D" parent="."]
+position = Vector3(0, 3.4, -2.475)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("walkway")
+width = 1.65
+deck_material = ExtResource("tread")
+steel_material = ExtResource("steel")
+balusters = true
+footstep = "wood"
+length = 66.0
+rail_left = false
+gaps = [{"side": "r", "at": 0.6, "w": 1.2}]
+
+[node name="GalleryS" type="Node3D" parent="."]
+position = Vector3(0, 3.4, 2.475)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("walkway")
+width = 1.65
+deck_material = ExtResource("tread")
+steel_material = ExtResource("steel")
+balusters = true
+footstep = "wood"
+length = 66.0
+rail_right = false
+gaps = [{"side": "l", "at": 0.6, "w": 1.2}, {"side": "l", "at": 24.95, "w": 1.1}]
+
+[node name="Bridge" type="Node3D" parent="."]
+position = Vector3(0.6, 3.4, 1.65)
+script = ExtResource("walkway")
+length = 3.3
+width = 1.2
+deck_material = ExtResource("tread")
+steel_material = ExtResource("steel")
+balusters = true
+footstep = "wood"
+rail_left = false
+
+[node name="GalleryStair" type="Node3D" parent="."]
+position = Vector3(18.8, 0, 1.1)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("sstairs")
+rise = 3.4
+run = 5.6
+width = 1.0
+step_height = 0.17
+tread_material = ExtResource("tread")
+steel_material = ExtResource("steel")
+rail_right = false
+footstep = "wood"
+
+[node name="StairLanding" type="Node3D" parent="."]
+position = Vector3(24.4, 3.4, 1.1)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("walkway")
+length = 1.1
+width = 1.1
+deck_material = ExtResource("tread")
+steel_material = ExtResource("steel")
+balusters = true
+footstep = "wood"
+rail_right = false
+rail_end = true
+legs = "l"
+leg_height = 3.4
+
+[node name="Ladder" type="Node3D" parent="."]
+position = Vector3(44, 0, -1.3)
+rotation_degrees = Vector3(-6, 0, 0)
+script = ExtResource("ladder")
+height = 3.0
+extension = 0.0
+standoff = 0.05
+climbable = false
+material = ExtResource("steel")
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="Strip0" type="CSGBox3D" parent="Lights"]
+position = Vector3(5.5, 3.18, -1.72)
+size = Vector3(1.6, 0.03, 0.08)
+cast_shadow = 0
+material = SubResource("strip")
+
+[node name="Glow0" type="OmniLight3D" parent="Lights"]
+position = Vector3(5.5, 2.95, -1.25)
+light_color = Color(1, 0.78, 0.55, 1)
+light_energy = 1.5
+omni_range = 9.0
+omni_attenuation = 1.2
+distance_fade_enabled = true
+distance_fade_begin = 30.0
+distance_fade_length = 10.0
+
+[node name="Strip1" type="CSGBox3D" parent="Lights"]
+position = Vector3(16.5, 3.18, 1.72)
+size = Vector3(1.6, 0.03, 0.08)
+cast_shadow = 0
+material = SubResource("strip")
+
+[node name="Glow1" type="OmniLight3D" parent="Lights"]
+position = Vector3(16.5, 2.95, 1.25)
+light_color = Color(1, 0.78, 0.55, 1)
+light_energy = 1.5
+omni_range = 9.0
+omni_attenuation = 1.2
+distance_fade_enabled = true
+distance_fade_begin = 30.0
+distance_fade_length = 10.0
+
+[node name="Strip2" type="CSGBox3D" parent="Lights"]
+position = Vector3(27.5, 3.18, -1.72)
+size = Vector3(1.6, 0.03, 0.08)
+cast_shadow = 0
+material = SubResource("strip")
+
+[node name="Glow2" type="OmniLight3D" parent="Lights"]
+position = Vector3(27.5, 2.95, -1.25)
+light_color = Color(1, 0.78, 0.55, 1)
+light_energy = 1.5
+omni_range = 9.0
+omni_attenuation = 1.2
+distance_fade_enabled = true
+distance_fade_begin = 30.0
+distance_fade_length = 10.0
+
+[node name="Strip3" type="CSGBox3D" parent="Lights"]
+position = Vector3(38.5, 3.18, 1.72)
+size = Vector3(1.6, 0.03, 0.08)
+cast_shadow = 0
+material = SubResource("strip")
+
+[node name="Glow3" type="OmniLight3D" parent="Lights"]
+position = Vector3(38.5, 2.95, 1.25)
+light_color = Color(1, 0.78, 0.55, 1)
+light_energy = 1.5
+omni_range = 9.0
+omni_attenuation = 1.2
+distance_fade_enabled = true
+distance_fade_begin = 30.0
+distance_fade_length = 10.0
+
+[node name="Strip4" type="CSGBox3D" parent="Lights"]
+position = Vector3(49.5, 3.18, -1.72)
+size = Vector3(1.6, 0.03, 0.08)
+cast_shadow = 0
+material = SubResource("strip")
+
+[node name="Glow4" type="OmniLight3D" parent="Lights"]
+position = Vector3(49.5, 2.95, -1.25)
+light_color = Color(1, 0.78, 0.55, 1)
+light_energy = 1.5
+omni_range = 9.0
+omni_attenuation = 1.2
+distance_fade_enabled = true
+distance_fade_begin = 30.0
+distance_fade_length = 10.0
+
+[node name="Strip5" type="CSGBox3D" parent="Lights"]
+position = Vector3(60.5, 3.18, 1.72)
+size = Vector3(1.6, 0.03, 0.08)
+cast_shadow = 0
+material = SubResource("strip")
+
+[node name="Glow5" type="OmniLight3D" parent="Lights"]
+position = Vector3(60.5, 2.95, 1.25)
+light_color = Color(1, 0.78, 0.55, 1)
+light_energy = 1.5
+omni_range = 9.0
+omni_attenuation = 1.2
+distance_fade_enabled = true
+distance_fade_begin = 30.0
+distance_fade_length = 10.0
+
+[node name="TablePendant0" type="Node3D" parent="Lights"]
+position = Vector3(27.3, 2.4, -1.2)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(1, 0.8, 0.58, 1)
+energy = 1.4
+light_range = 6.0
+cord = 5.2
+
+[node name="TablePendant1" type="Node3D" parent="Lights"]
+position = Vector3(40, 2.4, 1.2)
+script = ExtResource("fixture")
+kind = "bulb"
+color = Color(1, 0.8, 0.58, 1)
+energy = 1.4
+light_range = 6.0
+cord = 5.2
+
+[node name="SeatLamp0" type="Node3D" parent="Lights"]
+position = Vector3(13.29, 1.42, -0.91)
+script = ExtResource("fixture")
+kind = "lamp"
+color = Color(1, 0.78, 0.52, 1)
+energy = 0.9
+light_range = 3.5
+shadows = false
+
+[node name="SeatLamp1" type="Node3D" parent="Lights"]
+position = Vector3(49.29, 1.42, -0.91)
+script = ExtResource("fixture")
+kind = "lamp"
+color = Color(1, 0.78, 0.52, 1)
+energy = 0.9
+light_range = 3.5
+shadows = false
+
+[node name="SeatLamp2" type="Node3D" parent="Lights"]
+position = Vector3(34.45, 1.35, 2.9)
+script = ExtResource("fixture")
+kind = "lamp"
+color = Color(1, 0.78, 0.52, 1)
+energy = 0.9
+light_range = 3.5
+shadows = false
+
+[node name="Pole" type="CSGCylinder3D" parent="Lights/SeatLamp2"]
+position = Vector3(0, -0.68, 0)
+radius = 0.012
+height = 1.36
+sides = 8
+cast_shadow = 0
+material = SubResource("brass_free_shade")
+
+[node name="Foot" type="CSGCylinder3D" parent="Lights/SeatLamp2"]
+position = Vector3(0, -1.34, 0)
+radius = 0.14
+height = 0.02
+sides = 16
+cast_shadow = 0
+material = SubResource("brass_free_shade")
+
+[node name="Indoors" type="Node3D" parent="."]
+position = Vector3(33.08, 0, 0)
+script = ExtResource("indoors")
+size = Vector3(65.85, 8.0, 6.5)
+daylight = 0.3
+base_ambient = Color(0.92, 0.7, 0.48, 1)
+base_ambient_energy = 0.14
+storm_cast = 0.12
+saturation = 1.1
+reflections = false
+
+[node name="RoomTone" type="Area3D" parent="."]
+position = Vector3(33, 3, 0)
+script = ExtResource("zone")
+stream = ExtResource("tone")
+volume_db = -18.0
+
+[node name="Shape" type="CollisionShape3D" parent="RoomTone"]
+shape = SubResource("toneShape")

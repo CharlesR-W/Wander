@@ -1,0 +1,95 @@
+# tools/quick/place.py b-placetest  ->  furniture.tscn + furniture_plan.png
+# Room: 6 x 6 m interior centred on the origin, doors centred in every wall, wall clock on N at x -1.6.
+packs = ["res://assets/ps1/kenney-retro-fantasy"]
+
+[[zone]]
+name = "office"
+min = [-2.97, -2.97]     # interior +-3.0, less 3 cm for the baseboards
+max = [2.97, 2.97]
+floor = 0
+
+[[clear]]
+name = "door N"
+at = [0, -2.6]
+[[clear]]
+name = "door S"
+at = [0, 2.6]
+[[clear]]
+name = "door E"
+at = [2.6, 0]
+[[clear]]
+name = "door W"
+at = [-2.6, 0]
+[[clear]]
+name = "waypoint"
+at = [0.8, 0.8]
+r = 0.35
+
+[[piece]]                # back to the N wall, under the clock
+name = "table"
+scene = "res://assets/shared/props/reading_table_walnut.tscn"
+size = [1.9, 0.75, 0.88]
+wall = "N"
+along = 0.1
+
+[[piece]]
+name = "lamp"
+scene = "res://assets/shared/props/furniture/lamp_base_jar.tscn"
+size = [0.17, 0.18, 0.17]
+on = "table"
+offset = [-0.65, -0.15]
+
+[[piece]]                # pulled up to the table, facing it
+name = "chair"
+scene = "res://assets/shared/props/reading_chair_walnut.tscn"
+size = [0.484, 0.91, 0.536]
+yaw_fix = 180            # built facing -Z
+beside = "table"
+side = "front"
+gap = 0.05
+yaw = 180
+
+[[piece]]
+name = "cabinet"
+scene = "res://assets/shared/props/filing_cabinet.tscn"
+size = [0.46, 1.32, 0.62]
+corner = "NE"
+
+[[piece]]                # wall cupboard above head height on the E wall
+name = "cupboard"
+scene = "res://assets/shared/props/home/kitchen_upper_wide.tscn"
+size = [0.72, 0.64, 0.36]
+wall = "E"
+along = 0.2
+lift = 1.5
+
+[[piece]]
+name = "sofa"
+scene = "res://assets/shared/props/furniture/sofa_home.tscn"
+size = [2.31, 0.82, 0.89]
+yaw_fix = 180            # built facing -Z
+wall = "S"
+along = 1.0
+
+[[piece]]                # two Kenney crates (wrapped pack) along the W wall, south of the door
+name = "crate"
+model = "detail_crate_small"
+row = true
+wall = "W"
+count = 2
+from = 0.72
+to = 1.0
+
+[[piece]]
+name = "armchair"
+scene = "res://assets/shared/props/reading_armchair_walnut.tscn"
+size = [0.8, 0.91, 0.81]
+yaw_fix = 180
+centre = true
+offset = [-0.5, 0.6]
+yaw = 50                 # turned toward the sofa
+
+[[piece]]                # escape hatch: node position as given
+name = "barrel"
+model = "detail_barrel"
+at = [-2.45, 0, -1.5]

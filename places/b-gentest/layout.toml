@@ -1,0 +1,10 @@
+title = "B: generated set piece test"
+look = "interior_night"
+
+[[module]]
+id = "office"
+scene = "./modules/room_bare.tscn"
+
+[[prop]]
+name = "Furniture"
+scene = "./furniture.tscn"

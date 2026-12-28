@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/gen/arctic-b/models/bookcase_low_birch.glb" id="1_n5oo4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5qr0m"]
+size = Vector3(1.8, 1.0620697, 0.4455672)
+
+[node name="bookcase_low_birch" type="Node3D" unique_id=2073737503]
+metadata/kind = "setpiece"
+metadata/size_m = Vector3(1.8, 1.0620697, 0.4455672)
+metadata/min_m = Vector3(-0.9, 0, -0.2227836)
+metadata/source = "res://assets/gen/arctic-b/models/bookcase_low_birch.glb"
+metadata/scale = 1.0
+metadata/collision = "box"
+
+[node name="Model" type="Node3D" parent="." unique_id=1004644440 instance=ExtResource("1_n5oo4")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=2037884656]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1232153867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5310348, 0)
+shape = SubResource("BoxShape3D_5qr0m")

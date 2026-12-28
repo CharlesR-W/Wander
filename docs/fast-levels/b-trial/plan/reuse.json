@@ -1,0 +1,166 @@
+[
+ {
+  "prop": "radiator_column",
+  "used_in": [
+   "commons/boot",
+   "commons/mess",
+   "commons/living",
+   "library/centre_north_arm"
+  ],
+  "note": "under windows / on a free wall"
+ },
+ {
+  "prop": "kitchen_base_one",
+  "used_in": [
+   "library/centre_south_arm"
+  ],
+  "note": "south arm kitchen run along the S glass"
+ },
+ {
+  "prop": "kitchen_base_sink",
+  "used_in": [
+   "library/centre_south_arm"
+  ],
+  "note": "south arm kitchen run"
+ },
+ {
+  "prop": "kitchen_base_two",
+  "used_in": [
+   "library/centre_south_arm"
+  ],
+  "note": "south arm kitchen run"
+ },
+ {
+  "prop": "washer_front_load",
+  "used_in": [
+   "commons/laundry"
+  ],
+  "note": "two side by side, the second reads as the dryer"
+ },
+ {
+  "prop": "sofa_home",
+  "used_in": [
+   "commons/living"
+  ],
+  "note": "if the home_living copy loses its own sofa; otherwise keep the module's"
+ },
+ {
+  "prop": "wall_clock",
+  "used_in": [
+   "commons/mess"
+  ],
+  "note": "over the dresser; light that wall evenly or it reads as a lamp"
+ },
+ {
+  "prop": "wall_thermostat",
+  "used_in": [
+   "commons/hall"
+  ],
+  "note": "beside the mess door at 1.5 m"
+ },
+ {
+  "prop": "filing_cabinet",
+  "used_in": [
+   "commons/radio"
+  ],
+  "note": "beside the radio desk"
+ },
+ {
+  "prop": "reading_armchair_walnut",
+  "used_in": [
+   "library/centre_north_arm"
+  ],
+  "note": "facing the wood stove"
+ },
+ {
+  "prop": "reading_table_walnut",
+  "used_in": [
+   "library/arm_w",
+   "library/arm_e"
+  ],
+  "note": "one per gallery at mid-arm"
+ },
+ {
+  "prop": "reading_chair_walnut",
+  "used_in": [
+   "library/arm_w",
+   "library/arm_e"
+  ],
+  "note": "one per gallery table"
+ },
+ {
+  "prop": "ladder",
+  "used_in": [
+   "library/arm_w",
+   "library/arm_e"
+  ],
+  "note": "leaning on the inner shelf row, one per arm"
+ },
+ {
+  "prop": "light_switch",
+  "used_in": [
+   "commons/boot",
+   "commons/mess",
+   "commons/living"
+  ],
+  "note": "beside each door at 1.2 m"
+ },
+ {
+  "prop": "curtains_home_living",
+  "used_in": [
+   "commons/living",
+   "commons/mess"
+  ],
+  "note": "each window"
+ },
+ {
+  "prop": "door_slab",
+  "used_in": [
+   "commons/laundry"
+  ],
+  "note": "hinged door of the custom laundry room"
+ },
+ {
+  "prop": "quote_card",
+  "used_in": [
+   "library/arm_w",
+   "library/arm_e",
+   "library/centre_mezzanine",
+   "commons/living",
+   "library/tunnel"
+  ],
+  "note": "flat card: Latin/Greek lines at pauses, canopy posts, tunnel"
+ },
+ {
+  "prop": "station_label",
+  "used_in": [
+   "commons/boot",
+   "commons/radio",
+   "library/tunnel",
+   "library/stair"
+  ],
+  "note": "flat card signs: BOOT ROOM, RADIO, LIBRARY → with distance"
+ },
+ {
+  "prop": "hand_note",
+  "used_in": [
+   "commons/radio",
+   "library/centre_mezzanine"
+  ],
+  "note": "flat card: weather log, desk note"
+ },
+ {
+  "prop": "snow_bank",
+  "used_in": [
+   "commons/boot"
+  ],
+  "note": "outside, banked against the boot-room wall either side of the door"
+ },
+ {
+  "prop": "marker_pole",
+  "used_in": [
+   "commons/boot"
+  ],
+  "note": "outside, a short line of flagged poles leading to the door from the spawn"
+ }
+]

@@ -1,0 +1,388 @@
+# tools/quick/place.py b-library  ->  furniture.tscn + furniture_plan.png  (place coordinates, N = -Z)
+# Zones and clear spots from furnish_notes.md. The east arm is the west arm turned 180 deg about (126.6, 5.65)
+# (modules/arm.tscn is instanced twice), so east pieces mirror west ones: x' = 253.2 - x, z' = 11.3 - z.
+# That keeps the seat lamps in arm.tscn on both arms' armchair shades.
+packs = ["res://assets/gen/arctic-b"]
+
+[scales]
+coffee_table_books_mug = 0.8
+reading_table_open_books = 0.8      # table top ~0.68, leaves 1.8 m of nave
+armchair_footstool_ochre = 0.9
+card_catalogue_cabinet = 0.8        # 1.0 wide: clears the W door
+kitchen_island_block = 0.72         # counter ~0.9 (model counter ~1.25; 1.6 is the kettle top)
+timber_viewing_bench = 0.75         # fits the 0.5 m under the ice window
+
+# ---------------------------------------------------------------- zones
+[[zone]]
+name = "w_nave"
+min = [54.6, 4.0]
+max = [120.6, 7.3]
+floor = 0
+[[zone]]                            # nave plus the pause mouths up to the back aisle (window seats)
+name = "w_seats"
+min = [54.6, 3.67]
+max = [120.6, 7.63]
+floor = 0
+[[zone]]
+name = "e_nave"
+min = [132.6, 4.0]
+max = [198.6, 7.3]
+floor = 0
+[[zone]]
+name = "e_seats"
+min = [132.6, 3.67]
+max = [198.6, 7.63]
+floor = 0
+[[zone]]
+name = "pit"
+min = [122.4, 2.25]
+max = [130.8, 9.05]
+floor = -0.68
+[[zone]]
+name = "north"
+min = [120.9, -9.35]
+max = [132.3, 2.25]
+floor = -0.68
+[[zone]]
+name = "south"
+min = [120.9, 9.05]
+max = [132.3, 17.45]
+floor = -0.68
+[[zone]]                            # mezzanine between the two stair wells
+name = "mezz"
+min = [120.6, -1.35]
+max = [132.6, 12.25]
+floor = 3.4
+[[zone]]
+name = "tunnel"
+min = [1.0, 4.68]
+max = [54.3, 6.62]
+floor = 0
+[[zone]]
+name = "alcove"
+min = [24.53, 2.88]
+max = [26.47, 4.35]
+floor = 0
+
+# ---------------------------------------------------------------- clear spots (waypoints, doors, stair feet)
+[[clear]]
+name = "W door"
+at = [55.6, 5.65]
+[[clear]]
+name = "Wp07"
+at = [64.6, 5.65]
+[[clear]]
+name = "Wp08 seat"
+at = [67.35, 5.75]
+[[clear]]
+name = "Wp09 aisle"
+at = [84.6, 3.25]
+r = 0.35
+[[clear]]
+name = "W stair foot"
+at = [72.9, 6.75]
+[[clear]]
+name = "Wp12"
+at = [72.6, 6.25]
+[[clear]]
+name = "Wp13"
+at = [114.6, 5.65]
+[[clear]]
+name = "E stair foot"
+at = [180.3, 4.55]
+[[clear]]
+name = "Wp20"
+at = [180.6, 5.05]
+[[clear]]
+name = "Wp21"
+at = [164.6, 5.65]
+[[clear]]
+name = "Wp22"
+at = [194.6, 5.65]
+[[clear]]
+name = "E door"
+at = [197.6, 5.65]
+[[clear]]
+name = "Wp14 pit"
+at = [126.6, 5.65]
+[[clear]]
+name = "Wp25 pit"
+at = [129.6, 5.65]
+[[clear]]
+name = "Wp15 north"
+at = [127.6, -4.35]
+[[clear]]
+name = "stair A foot"
+at = [121.6, 1.65]
+[[clear]]
+name = "stair B foot"
+at = [131.6, 9.45]
+[[clear]]
+name = "Wp17 mezz"
+at = [124.6, 3.65]
+[[clear]]
+name = "mouth NW"
+at = [121.0, 3.17]
+[[clear]]
+name = "mouth SW"
+at = [121.0, 8.12]
+[[clear]]
+name = "mouth NE"
+at = [132.2, 3.17]
+[[clear]]
+name = "mouth SE"
+at = [132.2, 8.12]
+[[clear]]
+name = "Wp03"
+at = [10.9, 5.65]
+[[clear]]
+name = "Wp05"
+at = [37.7, 5.65]
+[[clear]]
+name = "Wp04 alcove"
+at = [25.5, 3.7]
+r = 0.25
+
+# ================================================================ WEST ARM
+# Window seats in the three 2.1 m pauses, at the end away from the standing lamp, pulled to the pause
+# mouth (behind the back-aisle line) and facing the snow pane; coffee table beside, in the nave.
+[[piece]]                           # N pauses 2 and 6 (x 67.35, 103.35): greygreen, own lamp
+name = "seatW"
+model = "armchair_lamp_greygreen"
+zone = "w_seats"
+row = true
+wall = "N"
+count = 2
+spacing = 36.0
+along = 0.468634
+yaw = 180
+[[piece]]
+name = "coffeeW_1"
+model = "coffee_table_books_mug"
+beside = "seatW_1"
+side = "right"
+zone = "w_nave"
+[[piece]]
+name = "coffeeW_2"
+model = "coffee_table_books_mug"
+beside = "seatW_2"
+side = "right"
+zone = "w_nave"
+[[piece]]                           # S pause 4 (x 89.85): ochre, the arm's standing lamp stays
+name = "ochreW"
+model = "armchair_footstool_ochre"
+zone = "w_seats"
+wall = "S"
+along = 0.54191
+yaw = 180
+[[piece]]
+name = "coffeeW_3"
+model = "coffee_table_books_mug"
+beside = "ochreW"
+side = "left"
+zone = "w_nave"
+
+[[piece]]                           # under pendant 0 (moved to x 81.9), clear of the gallery stair
+name = "readW_N"
+model = "reading_table_open_books"
+zone = "w_nave"
+wall = "N"
+along = 0.41189
+[[piece]]
+name = "readW_S"
+model = "reading_table_open_books"
+zone = "w_nave"
+wall = "S"
+along = 0.60822
+
+[[piece]]
+name = "trolleyW_N"
+model = "book_trolley_wood"
+zone = "w_nave"
+wall = "N"
+along = 0.48435
+[[piece]]
+name = "trolleyW_S"
+model = "book_trolley_wood"
+zone = "w_nave"
+wall = "S"
+along = 0.82970
+
+[[piece]]                           # right of the tunnel door, facing down the nave
+name = "cardcat"
+model = "card_catalogue_cabinet"
+zone = "w_nave"
+wall = "W"
+along = 1.0
+
+# ================================================================ EAST ARM (mirror)
+[[piece]]
+name = "seatE"
+model = "armchair_lamp_greygreen"
+zone = "e_seats"
+row = true
+wall = "S"
+count = 2
+spacing = 36.0
+along = 0.531366
+yaw = 180
+[[piece]]
+name = "coffeeE_1"
+model = "coffee_table_books_mug"
+beside = "seatE_1"
+side = "right"
+zone = "e_nave"
+[[piece]]
+name = "coffeeE_2"
+model = "coffee_table_books_mug"
+beside = "seatE_2"
+side = "right"
+zone = "e_nave"
+[[piece]]
+name = "ochreE"
+model = "armchair_footstool_ochre"
+zone = "e_seats"
+wall = "N"
+along = 0.45809
+yaw = 180
+[[piece]]
+name = "coffeeE_3"
+model = "coffee_table_books_mug"
+beside = "ochreE"
+side = "left"
+zone = "e_nave"
+
+[[piece]]
+name = "readE_S"
+model = "reading_table_open_books"
+zone = "e_nave"
+wall = "S"
+along = 0.58811
+[[piece]]
+name = "readE_N"
+model = "reading_table_open_books"
+zone = "e_nave"
+wall = "N"
+along = 0.39178
+
+[[piece]]
+name = "trolleyE_N"
+model = "book_trolley_wood"
+zone = "e_nave"
+wall = "N"
+along = 0.17030
+[[piece]]
+name = "trolleyE_S"
+model = "book_trolley_wood"
+zone = "e_nave"
+wall = "S"
+along = 0.51565
+
+# ================================================================ PIT
+[[piece]]                           # back to the south arm, facing N
+name = "sofa"
+model = "living_pit_sofa_set"
+zone = "pit"
+wall = "S"
+along = 0.5
+
+# ================================================================ NORTH ARM
+[[piece]]
+name = "record"
+model = "record_cabinet_turntable"
+zone = "north"
+at = [122.7, -0.68, -0.25]
+yaw = 90
+[[piece]]                           # head on the N glass, foot to the S
+name = "bed"
+model = "makeshift_bed_pillows"
+zone = "north"
+corner = "NE"
+[[piece]]                           # under stair A's top: the only free W-glass spot N of the stair
+name = "stove"
+model = "wood_stove_logs"
+zone = "north"
+wall = "W"
+along = 0.08698
+[[piece]]
+name = "stovechair"
+scene = "res://assets/shared/props/reading_armchair_walnut.tscn"
+size = [0.8, 0.91, 0.81]
+yaw_fix = 180
+zone = "north"
+at = [123.4, -0.68, -7.8]
+yaw = -90
+[[piece]]
+name = "radiator"
+scene = "res://assets/shared/props/home/radiator_column.tscn"
+size = [1.0, 0.56, 0.09]
+zone = "north"
+wall = "N"
+along = 0.55769
+
+# ================================================================ SOUTH ARM
+[[piece]]                           # chair at the N end (model's chair is at +Z)
+name = "dining"
+model = "dining_table_one_chair"
+zone = "south"
+centre = true
+offset = [0.0, -1.05]
+yaw = 180
+[[piece]]
+name = "island"
+model = "kitchen_island_block"
+zone = "south"
+centre = true
+offset = [0.0, 1.65]
+[[piece]]                           # follows the reused kitchen bases (x 122.9..125.04) on the S glass
+name = "coffeestation"
+model = "coffee_station_counter"
+zone = "south"
+wall = "S"
+along = 0.41642
+
+# ================================================================ MEZZANINE
+[[piece]]                           # W rail on the nave axis; the sitter faces W down the west arm
+name = "desk"
+model = "writing_desk_lamp_chair"
+zone = "mezz"
+wall = "W"
+along = 0.51623
+[[piece]]                           # E rail, facing E down the east arm
+name = "ochreM"
+model = "armchair_footstool_ochre"
+zone = "mezz"
+wall = "E"
+along = 0.51616
+yaw = 180
+[[piece]]
+name = "coffeeM"
+model = "coffee_table_books_mug"
+beside = "ochreM"
+side = "right"
+
+# ================================================================ TUNNEL
+[[piece]]
+name = "hose_t2"
+model = "fire_hose_cabinet"
+zone = "tunnel"
+wall = "S"
+along = 0.20076
+[[piece]]
+name = "panel_t4"
+model = "electrical_panel_conduit"
+zone = "tunnel"
+wall = "S"
+along = 0.45529
+[[piece]]
+name = "hose_t7"
+model = "fire_hose_cabinet"
+zone = "tunnel"
+wall = "S"
+along = 0.84130
+[[piece]]                           # under the ice window, facing into the alcove
+name = "bench"
+model = "timber_viewing_bench"
+zone = "alcove"
+wall = "N"
+along = 0.5

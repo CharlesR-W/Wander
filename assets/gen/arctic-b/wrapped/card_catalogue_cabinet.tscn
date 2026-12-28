@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/gen/arctic-b/models/card_catalogue_cabinet.glb" id="1_ngvaf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s300x"]
+size = Vector3(1.2752388, 1.3, 0.58766943)
+
+[node name="card_catalogue_cabinet" type="Node3D" unique_id=1625764928]
+metadata/kind = "setpiece"
+metadata/size_m = Vector3(1.2752388, 1.3, 0.58766943)
+metadata/min_m = Vector3(-0.6376194, 0, -0.29383472)
+metadata/source = "res://assets/gen/arctic-b/models/card_catalogue_cabinet.glb"
+metadata/scale = 1.0
+metadata/collision = "box"
+
+[node name="Model" type="Node3D" parent="." unique_id=1817834933 instance=ExtResource("1_ngvaf")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1888125026]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1391654000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+shape = SubResource("BoxShape3D_s300x")

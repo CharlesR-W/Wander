@@ -1,0 +1,107 @@
+title = "B: commons"
+environment = "blizzard"
+
+[[module]]
+id = "boot"
+scene = "source/stn_airlock"
+
+[[module]]
+id = "hall"
+scene = "source/stn_corridor"
+join = "S boot.E"
+
+[[module]]
+id = "mess"
+scene = "./modules/mess.tscn"
+join = "S hall.E"
+
+[[module]]
+id = "living"
+scene = "./modules/living.tscn"
+join = "S hall.W"
+
+[[module]]
+id = "hall2"
+scene = "source/stn_corridor"
+join = "S hall.N"
+
+[[module]]
+id = "radio"
+scene = "./modules/radio.tscn"
+join = "S hall2.E"
+
+[[facade]]
+modules = ["boot"]
+material = "res://places/b-commons-ctl/materials/facade_slate.tres"
+roof = "flat"
+
+[[facade]]
+modules = ["hall", "mess", "living", "hall2", "radio"]
+material = "res://places/b-commons-ctl/materials/facade_slate.tres"
+roof = "flat"
+
+# Markers (place coordinates; N = -Z, E = +X)
+[spawn]
+at = [1.2, 0.0, 9.85]
+look = [1.2, 1.6, 1.85]
+
+[[waypoint]]
+name = "Waypoint_boot"
+at = [0.4, 0.0, 0.2]
+[[waypoint]]
+name = "Waypoint_hall"
+at = [3.7, 0.0, 0.6]
+[[waypoint]]
+name = "Waypoint_mess"
+at = [4.6, 0.0, 3.6]
+[[waypoint]]
+name = "Waypoint_hall_b"
+at = [5.7, 0.0, 0.6]
+[[waypoint]]
+name = "Waypoint_living"
+at = [5.9, 0.0, -2.2]
+[[waypoint]]
+name = "Waypoint_hall2"
+at = [10.6, 0.0, 0.6]
+[[waypoint]]
+name = "Waypoint_radio"
+at = [12.1, 0.0, 3.3]
+[[waypoint]]
+name = "Waypoint_laundry"
+at = [13.6, 0.0, -2.0]
+[[waypoint]]
+name = "Waypoint_library"
+at = [14.9, 0.0, 0.6]
+
+[[shot]]
+name = "Shot_01_spawn"
+at = [1.2, 1.62, 8.6]
+look = [1.2, 1.5, 1.85]
+[[shot]]
+name = "Shot_02_boot"
+at = [1.2, 1.62, 1.4]
+look = [-0.4, 1.0, -1.7]
+[[shot]]
+name = "Shot_03_mess"
+at = [4.5, 1.62, 2.2]
+look = [5.4, 1.0, 6.3]
+[[shot]]
+name = "Shot_04_living"
+at = [6.9, 1.62, -1.0]
+look = [5.8, 1.2, -5.7]
+[[shot]]
+name = "Shot_05_hall2_library"
+at = [9.6, 1.62, 0.6]
+look = [15.7, 1.4, 0.6]
+[[shot]]
+name = "Shot_06_radio"
+at = [11.2, 1.62, 2.2]
+look = [12.6, 1.0, 5.6]
+[[shot]]
+name = "Shot_07_lookback"
+at = [8.3, 1.62, 0.6]
+look = [1.5, 1.4, 0.6]
+[[shot]]
+name = "Shot_08_laundry"
+at = [13.6, 1.62, -0.9]
+look = [13.6, 1.0, -3.6]

@@ -1,0 +1,11 @@
+{
+ "name": "Arctic station generated set pieces",
+ "author": "generated: GPT-image concept -> TRELLIS.2-4B (MIT)",
+ "license": "project-owned generated output",
+ "url": "",
+ "scale": 1.0,
+ "scale_note": "TRELLIS.2 output is already scaled to metres (Y-up, intended front +Z, base at y = 0); no further scaling.",
+ "rules": [
+  ["^(spike_)?.+", "setpiece", "box"]
+ ]
+}

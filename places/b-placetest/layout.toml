@@ -1,0 +1,12 @@
+# Scratch place for tools/quick/place.py (the worked example in docs/fast-levels/QUICK.md,
+# "Placing set pieces by relation"). The room is room_square with its own furniture removed.
+title = "B: placement test"
+look = "interior_night"
+
+[[module]]
+id = "office"
+scene = "./modules/room_bare.tscn"
+
+[[prop]]
+name = "Furniture"
+scene = "./furniture.tscn"

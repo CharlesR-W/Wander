@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/gen/arctic-b/models/coffee_table_books_mug.glb" id="1_c3y11"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hav7x"]
+size = Vector3(1.2, 0.60755634, 0.9460844)
+
+[node name="coffee_table_books_mug" type="Node3D" unique_id=159431743]
+metadata/kind = "setpiece"
+metadata/size_m = Vector3(1.2, 0.60755634, 0.9460844)
+metadata/min_m = Vector3(-0.6, 0, -0.4730422)
+metadata/source = "res://assets/gen/arctic-b/models/coffee_table_books_mug.glb"
+metadata/scale = 1.0
+metadata/collision = "box"
+
+[node name="Model" type="Node3D" parent="." unique_id=480016520 instance=ExtResource("1_c3y11")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=64314396]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=609312790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30377817, 0)
+shape = SubResource("BoxShape3D_hav7x")

@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/gen/arctic-b/models/record_cabinet_turntable.glb" id="1_ky4dp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pbeqo"]
+size = Vector3(1.6, 1.2252362, 0.73643446)
+
+[node name="record_cabinet_turntable" type="Node3D" unique_id=623190054]
+metadata/kind = "setpiece"
+metadata/size_m = Vector3(1.6, 1.2252362, 0.73643446)
+metadata/min_m = Vector3(-0.8, 0, -0.36821723)
+metadata/source = "res://assets/gen/arctic-b/models/record_cabinet_turntable.glb"
+metadata/scale = 1.0
+metadata/collision = "box"
+
+[node name="Model" type="Node3D" parent="." unique_id=152105235 instance=ExtResource("1_ky4dp")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1440832614]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1863595036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6126181, 0)
+shape = SubResource("BoxShape3D_pbeqo")

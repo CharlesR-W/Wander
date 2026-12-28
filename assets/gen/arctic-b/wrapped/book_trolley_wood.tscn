@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/gen/arctic-b/models/book_trolley_wood.glb" id="1_tq178"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cf77g"]
+size = Vector3(0.848499, 1.1, 0.4716376)
+
+[node name="book_trolley_wood" type="Node3D" unique_id=1768368010]
+metadata/kind = "setpiece"
+metadata/size_m = Vector3(0.848499, 1.1, 0.4716376)
+metadata/min_m = Vector3(-0.4242495, 0, -0.2358188)
+metadata/source = "res://assets/gen/arctic-b/models/book_trolley_wood.glb"
+metadata/scale = 1.0
+metadata/collision = "box"
+
+[node name="Model" type="Node3D" parent="." unique_id=531628185 instance=ExtResource("1_tq178")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1726447597]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1585082625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("BoxShape3D_cf77g")

@@ -1,0 +1,687 @@
+[
+ {
+  "name": "boot_bench_one_parka",
+  "prompt": "A low pale birch bench fixed to a white steel wall panel with a row of steel hooks, one orange down parka on one hook, one pair of snow boots under the bench and a coiled orange rope reel on the bench. Realistic present-day object, matte real materials, sturdy proportions, plain white background, no people, no text.",
+  "size_m": [
+   1.6,
+   0.5,
+   1.9
+  ],
+  "mount": "floor",
+  "priority": 1,
+  "count": 1,
+  "used_in": [
+   "commons/boot"
+  ],
+  "placement": [
+   {
+    "room": "commons/boot",
+    "relation": "against the wall facing the outside door S, centred, parka facing the door",
+    "n": 1
+   }
+  ],
+  "tri_budget": 30000
+ },
+ {
+  "name": "gear_shelf_gloves_goggles",
+  "prompt": "A white painted steel wall shelf unit with folded wool hats, gloves, ski goggles, a head torch and a thermos in neat rows, with a rubber boot tray on the floor below. Realistic present-day object, matte real materials, sturdy proportions, plain white background, no people, no text.",
+  "size_m": [
+   1.0,
+   0.4,
+   1.6
+  ],
+  "mount": "floor",
+  "priority": 2,
+  "count": 1,
+  "used_in": [
+   "commons/boot"
+  ],
+  "placement": [
+   {
+    "room": "commons/boot",
+    "relation": "against the wall opposite the parka bench, beside the inner door to the hall (≥0.6 m clear of it)",
+    "n": 1
+   }
+  ],
+  "tri_budget": 30000
+ },
+ {
+  "name": "dining_table_one_chair",
+  "prompt": "A sturdy solid oak rectangular dining table for four with thick square legs and only one plain solid wooden chair pulled out at the head, with a single place setting of plate, cup and folded napkin and a folded newspaper. Realistic present-day object, matte real materials, sturdy proportions, plain white background, no people, no text.",
+  "size_m": [
+   1.6,
+   0.9,
+   0.95
+  ],
+  "mount": "floor",
+  "priority": 1,
+  "count": 2,
+  "used_in": [
+   "commons/mess",
+   "library/centre_south_arm"
+  ],
+  "placement": [
+   {
+    "room": "commons/mess",
+    "relation": "centre of the free floor (clear of the galley run), long axis parallel to the galley, chair at the end facing the door",
+    "n": 1
+   },
+   {
+    "room": "library/centre_south_arm",
+    "relation": "centre of the south arm, chair at the north end facing the pit",
+    "n": 1
+   }
+  ],
+  "tri_budget": 30000
+ },
+ {
+  "name": "coffee_station_counter",
+  "prompt": "A short kitchen counter section with a pale birch top and white doors holding an espresso machine, a coffee grinder, an electric kettle, a jar of coffee beans and one white mug. Realistic present-day object, matte real materials, sturdy proportions, plain white background, no people, no text.",
+  "size_m": [
+   1.2,
+   0.65,
+   1.35
+  ],
+  "mount": "floor",
+  "priority": 1,
+  "count": 2,
+  "used_in": [
+   "commons/mess",
+   "library/centre_south_arm"
+  ],
+  "placement": [
+   {
+    "room": "commons/mess",
+    "relation": "against the wall beside the door from the hall, end-on to the galley run",
+    "n": 1
+   },
+   {
+    "room": "library/centre_south_arm",
+    "relation": "against the south end glass, right of centre",
+    "n": 1
+   }
+  ],
+  "tri_budget": 30000
+ },
+ {
+  "name": "kitchen_dresser_plates",
+  "prompt": "A painted pale grey solid wooden kitchen dresser with plates and bowls on open shelves above and closed cupboards below. Realistic present-day object, matte real materials, sturdy proportions, plain white background, no people, no text.",
+  "size_m": [
+   1.4,
+   0.45,
+   2.0
+  ],
+  "mount": "floor",
+  "priority": 2,
+  "count": 1,
+  "used_in": [
+   "commons/mess"
+  ],
+  "placement": [
+   {
+    "room": "commons/mess",
+    "relation": "against the wall opposite the galley run, centred",
+    "n": 1
+   }
+  ],
+  "tri_budget": 30000
+ },
+ {
+  "name": "armchair_lamp_greygreen",
+  "prompt": "One sturdy upholstered armchair with thick square arms in grey-green wool, a plain fabric-shade floor lamp on a heavy base beside it, and a small solid oak side table holding a closed book and a mug. Realistic present-day object, matte real materials, sturdy proportions, plain white background, no people, no text.",
+  "size_m": [
+   1.5,
+   1.0,
+   1.6
+  ],
+  "mount": "floor",
+  "priority": 1,
+  "count": 5,
+  "used_in": [
+   "commons/living",
+   "library/arm_e",
+   "library/arm_w"
+  ],
+  "placement": [
+   {
+    "room": "commons/living",
+    "relation": "in front of the window, turned to face it, lamp on the room side",
+    "n": 1
+   },
+   {
+    "room": "library/arm_w",
+    "relation": "in window-seat pauses 2 and 6 (counted from the arm's outer end), facing the snow pane",
+    "n": 2
+   },
+   {
+    "room": "library/arm_e",
+    "relation": "in window-seat pauses 3 and 7, facing the snow pane",
+    "n": 2
+   }
+  ],
+  "tri_budget": 30000
+ },
+ {
+  "name": "bookcase_low_birch",
+  "prompt": "A long low pale birch bookcase full of paperbacks with a small potted plant and a jar of pencils on top. Realistic present-day object, matte real materials, sturdy proportions, plain white background, no people, no text.",
+  "size_m": [
+   1.8,
+   0.35,
+   0.9
+  ],
+  "mount": "floor",
+  "priority": 2,
+  "count": 1,
+  "used_in": [
+   "commons/living"
+  ],
+  "placement": [
+   {
+    "room": "commons/living",
+    "relation": "against the wall behind the sofa, centred",
+    "n": 1
+   }
+  ],
+  "tri_budget": 30000
+ },
+ {
+  "name": "plant_stand_cluster",
+  "prompt": "Three potted broad-leaved houseplants in plain terracotta pots on a low solid plank stand. Realistic present-day object, matte real materials, sturdy proportions, plain white background, no people, no text.",
+  "size_m": [
+   1.0,
+   0.4,
+   1.1
+  ],
+  "mount": "floor",
+  "priority": 2,
+  "count": 2,
+  "used_in": [
+   "commons/living",
+   "commons/mess"
+  ],
+  "placement": [
+   {
+    "room": "commons/living",
+    "relation": "in the corner beside the window, opposite the armchair's lamp",
+    "n": 1
+   },
+   {
+    "room": "commons/mess",
+    "relation": "beside the dresser, window side",
+    "n": 1
+   }
+  ],
+  "tri_budget": 30000
+ },
+ {
+  "name": "laundry_shelf_basket",
+  "prompt": "A painted wooden utility shelf with folded towels and bed linen, and a plastic laundry basket of folded clothes on the floor beside it. Realistic present-day object, matte real materials, sturdy proportions, plain white background, no people, no text.",
+  "size_m": [
+   1.2,
+   0.45,
+   1.8
+  ],
+  "mount": "floor",
+  "priority": 3,
+  "count": 1,
+  "used_in": [
+   "commons/laundry"
+  ],
+  "placement": [
+   {
+    "room": "commons/laundry",
+    "relation": "against the wall opposite the door, centred",
+    "n": 1
+   }
+  ],
+  "tri_budget": 30000
+ },
+ {
+  "name": "fire_hose_cabinet",
+  "prompt": "A wall-mounted red steel fire hose reel cabinet with a red fire extinguisher on a bracket beside it. Realistic present-day object, matte real materials, sturdy proportions, plain white background, no people, no text.",
+  "size_m": [
+   0.9,
+   0.3,
+   1.0
+  ],
+  "mount": "wall",
+  "priority": 2,
+  "count": 3,
+  "used_in": [
+   "commons/hall2",
+   "library/tunnel"
+  ],
+  "placement": [
+   {
+    "room": "commons/hall2",
+    "relation": "on the side wall opposite the radio-room door",
+    "n": 1
+   },
+   {
+    "room": "library/tunnel",
+    "relation": "on the E wall of the 2nd and 7th tunnel segments",
+    "n": 2
+   }
+  ],
+  "tri_budget": 10000
+ },
+ {
+  "name": "electrical_panel_conduit",
+  "prompt": "A grey industrial electrical distribution panel on a wall with steel conduits running up and down from it and a small yellow warning label. Realistic present-day object, matte real materials, sturdy proportions, plain white background, no people, no text.",
+  "size_m": [
+   0.8,
+   0.25,
+   1.8
+  ],
+  "mount": "wall",
+  "priority": 2,
+  "count": 3,
+  "used_in": [
+   "commons/hall",
+   "library/stair",
+   "library/tunnel"
+  ],
+  "placement": [
+   {
+    "room": "commons/hall",
+    "relation": "on the side wall left of the boot-room door",
+    "n": 1
+   },
+   {
+    "room": "library/tunnel",
+    "relation": "on the W wall of the 4th tunnel segment",
+    "n": 1
+   },
+   {
+    "room": "library/stair",
+    "relation": "on the wall at the half landing",
+    "n": 1
+   }
+  ],
+  "tri_budget": 10000
+ },
+ {
+  "name": "shelf_bay_tall_walnut",
+  "prompt": "A tall freestanding solid walnut double-width bookcase bay finished on both faces, every shelf on both sides full of hardback books. Realistic present-day object, matte real materials, sturdy proportions, plain white background, no people, no text.",
+  "size_m": [
+   2.4,
+   0.5,
+   3.2
+  ],
+  "mount": "floor",
+  "priority": 1,
+  "count": 90,
+  "used_in": [
+   "library/arm_e",
+   "library/arm_w",
+   "library/centre_north_arm"
+  ],
+  "placement": [
+   {
+    "room": "library/arm_w",
+    "relation": "inner row under each gallery: fronts on the gallery's nave edge line (|z| 1.65), backs to the back aisle; gaps at the pauses",
+    "n": 44
+   },
+   {
+    "room": "library/arm_e",
+    "relation": "same as arm_w",
+    "n": 44
+   },
+   {
+    "room": "library/centre_north_arm",
+    "relation": "row along the E side, 0.6 m off the glass, 2 bays",
+    "n": 2
+   }
+  ],
+  "tri_budget": 4000,
+  "note": "Repeated ~90 times: keep it low-poly (books may be mostly texture), 1024 px textures, box collision; instance it (MultiMesh or one scene) rather than 180 separate GLB imports."
+ },
+ {
+  "name": "shelf_bay_gallery_walnut",
+  "prompt": "A freestanding solid walnut double-width bookcase bay with a plain back panel, five shelves full of hardback books. Realistic present-day object, matte real materials, sturdy proportions, plain white background, no people, no text.",
+  "size_m": [
+   2.4,
+   0.4,
+   1.9
+  ],
+  "mount": "floor",
+  "priority": 1,
+  "count": 200,
+  "used_in": [
+   "library/arm_e",
+   "library/arm_w"
+  ],
+  "placement": [
+   {
+    "room": "library/arm_w",
+    "relation": "(a) outer row against the white wall under the gallery, behind the back aisle; (b) row along the glass on each gallery; gaps at the pauses in both",
+    "n": 100
+   },
+   {
+    "room": "library/arm_e",
+    "relation": "same as arm_w",
+    "n": 100
+   }
+  ],
+  "tri_budget": 4000,
+  "note": "Repeated ~200 times: same limits as shelf_bay_tall_walnut."
+ },
+ {
+  "name": "armchair_footstool_ochre",
+  "prompt": "One deep upholstered armchair with solid wooden arms in ochre wool, a matching square footstool in front, a grey wool blanket folded over one arm and a short stack of books on the floor beside it. Realistic present-day object, matte real materials, sturdy proportions, plain white background, no people, no text.",
+  "size_m": [
+   1.0,
+   1.5,
+   1.0
+  ],
+  "mount": "floor",
+  "priority": 1,
+  "count": 4,
+  "used_in": [
+   "library/arm_e",
+   "library/arm_w",
+   "library/centre_mezzanine"
+  ],
+  "placement": [
+   {
+    "room": "library/arm_w",
+    "relation": "in window-seat pauses 4, facing the snow pane",
+    "n": 1
+   },
+   {
+    "room": "library/arm_e",
+    "relation": "in window-seat pauses 1 and 5, facing the snow pane",
+    "n": 2
+   },
+   {
+    "room": "library/centre_mezzanine",
+    "relation": "at the E rail, facing E down the east arm",
+    "n": 1
+   }
+  ],
+  "tri_budget": 30000
+ },
+ {
+  "name": "coffee_table_books_mug",
+  "prompt": "A low solid oak coffee table with chunky legs holding a stack of hardback books, one open book face down, a ceramic mug and a folded wool blanket. Realistic present-day object, matte real materials, sturdy proportions, plain white background, no people, no text.",
+  "size_m": [
+   1.2,
+   0.6,
+   0.55
+  ],
+  "mount": "floor",
+  "priority": 1,
+  "count": 9,
+  "used_in": [
+   "commons/living",
+   "library/arm_e",
+   "library/arm_w",
+   "library/centre_mezzanine"
+  ],
+  "placement": [
+   {
+    "room": "commons/living",
+    "relation": "in front of the sofa, centred on it",
+    "n": 1
+   },
+   {
+    "room": "library/arm_w",
+    "relation": "beside each window-seat armchair, on the nave side",
+    "n": 3
+   },
+   {
+    "room": "library/arm_e",
+    "relation": "beside each window-seat armchair, on the nave side",
+    "n": 4
+   },
+   {
+    "room": "library/centre_mezzanine",
+    "relation": "beside the ochre armchair",
+    "n": 1
+   }
+  ],
+  "tri_budget": 30000
+ },
+ {
+  "name": "reading_table_open_books",
+  "prompt": "A heavy solid walnut reading table with thick square legs and one solid walnut armchair, the table covered with open hardback books, a handwritten notebook, a pencil, a green-shaded desk lamp and a coffee mug. Realistic present-day object, matte real materials, sturdy proportions, plain white background, no people, no text.",
+  "size_m": [
+   1.9,
+   1.2,
+   1.3
+  ],
+  "mount": "floor",
+  "priority": 1,
+  "count": 4,
+  "used_in": [
+   "library/arm_e",
+   "library/arm_w"
+  ],
+  "placement": [
+   {
+    "room": "library/arm_w",
+    "relation": "in the nave against the case fronts at 1/3 and 2/3 of the arm, alternating sides, long axis along the nave",
+    "n": 2
+   },
+   {
+    "room": "library/arm_e",
+    "relation": "same as arm_w",
+    "n": 2
+   }
+  ],
+  "tri_budget": 30000
+ },
+ {
+  "name": "book_trolley_wood",
+  "prompt": "A solid wooden library book trolley with three sloped shelves full of hardback books and small rubber castors. Realistic present-day object, matte real materials, sturdy proportions, plain white background, no people, no text.",
+  "size_m": [
+   1.0,
+   0.5,
+   1.1
+  ],
+  "mount": "floor",
+  "priority": 2,
+  "count": 3,
+  "used_in": [
+   "library/arm_e",
+   "library/arm_w"
+  ],
+  "placement": [
+   {
+    "room": "library/arm_w",
+    "relation": "against a case end near the tunnel door, and beside the gallery stair foot",
+    "n": 2
+   },
+   {
+    "room": "library/arm_e",
+    "relation": "against a case end at mid-arm",
+    "n": 1
+   }
+  ],
+  "tri_budget": 30000
+ },
+ {
+  "name": "card_catalogue_cabinet",
+  "prompt": "A solid oak card-catalogue cabinet with many small drawers and plain steel label holders on a plinth base. Realistic present-day object, matte real materials, sturdy proportions, plain white background, no people, no text.",
+  "size_m": [
+   1.0,
+   0.5,
+   1.3
+  ],
+  "mount": "floor",
+  "priority": 2,
+  "count": 1,
+  "used_in": [
+   "library/arm_w"
+  ],
+  "placement": [
+   {
+    "room": "library/arm_w",
+    "relation": "against the case end right of the tunnel door, facing down the nave",
+    "n": 1
+   }
+  ],
+  "tri_budget": 30000
+ },
+ {
+  "name": "living_pit_sofa_set",
+  "prompt": "A rust-red three-seat upholstered sofa with square arms facing a low dark timber coffee table on a plain oatmeal wool rug, one cushion dented at one end, with a plain floor lamp at the sofa's end. Realistic present-day object, matte real materials, sturdy proportions, plain white background, no people, no text.",
+  "size_m": [
+   3.0,
+   2.6,
+   1.6
+  ],
+  "mount": "floor",
+  "priority": 1,
+  "count": 1,
+  "used_in": [
+   "library/centre_pit"
+  ],
+  "placement": [
+   {
+    "room": "library/centre_pit",
+    "relation": "centre of the pit, sofa back to the south arm, facing north",
+    "n": 1
+   }
+  ],
+  "tri_budget": 30000
+ },
+ {
+  "name": "record_cabinet_turntable",
+  "prompt": "A low walnut sideboard with open compartments full of vinyl records, a turntable with its lid open on top and two small wooden bookshelf speakers. Realistic present-day object, matte real materials, sturdy proportions, plain white background, no people, no text.",
+  "size_m": [
+   1.6,
+   0.45,
+   0.95
+  ],
+  "mount": "floor",
+  "priority": 2,
+  "count": 1,
+  "used_in": [
+   "library/centre_pit"
+  ],
+  "placement": [
+   {
+    "room": "library/centre_pit",
+    "relation": "against the side of the W stair's lower flight, facing the sofa",
+    "n": 1
+   }
+  ],
+  "tri_budget": 30000
+ },
+ {
+  "name": "writing_desk_lamp_chair",
+  "prompt": "A plain solid timber writing desk with two drawers and one sturdy wooden desk chair, an adjustable desk lamp, a neat stack of papers, an open notebook and a pen pot. Realistic present-day object, matte real materials, sturdy proportions, plain white background, no people, no text.",
+  "size_m": [
+   1.4,
+   1.2,
+   1.3
+  ],
+  "mount": "floor",
+  "priority": 1,
+  "count": 1,
+  "used_in": [
+   "library/centre_mezzanine"
+  ],
+  "placement": [
+   {
+    "room": "library/centre_mezzanine",
+    "relation": "at the W rail, centred on the nave, facing W down the west arm",
+    "n": 1
+   }
+  ],
+  "tri_budget": 30000
+ },
+ {
+  "name": "makeshift_bed_pillows",
+  "prompt": "A single sleeping bag on a low single futon mattress on the floor, several pillows propped around its head and sides like a nest, two folded wool blankets, a stack of books and a small clip-on reading lamp. Realistic present-day object, matte real materials, sturdy proportions, plain white background, no people, no text.",
+  "size_m": [
+   1.3,
+   2.2,
+   0.6
+  ],
+  "mount": "floor",
+  "priority": 1,
+  "count": 1,
+  "used_in": [
+   "library/centre_north_arm"
+  ],
+  "placement": [
+   {
+    "room": "library/centre_north_arm",
+    "relation": "in corner NE against the north end glass, head in the corner, foot pointing SW",
+    "n": 1
+   }
+  ],
+  "tri_budget": 30000
+ },
+ {
+  "name": "wood_stove_logs",
+  "prompt": "A black cast-iron wood-burning stove on a square slate hearth with a short straight black flue pipe rising from its top and a basket of split birch logs beside it. Realistic present-day object, matte real materials, sturdy proportions, plain white background, no people, no text.",
+  "size_m": [
+   1.1,
+   1.0,
+   1.6
+  ],
+  "mount": "floor",
+  "priority": 1,
+  "count": 1,
+  "used_in": [
+   "library/centre_north_arm"
+  ],
+  "placement": [
+   {
+    "room": "library/centre_north_arm",
+    "relation": "against the W glass, 3 m south of the bed, facing E",
+    "n": 1
+   }
+  ],
+  "tri_budget": 30000
+ },
+ {
+  "name": "kitchen_island_block",
+  "prompt": "A free-standing solid timber kitchen island with a thick butcher-block top and open shelves below holding pots and bowls, with an electric kettle and a bowl of lemons on top. Realistic present-day object, matte real materials, sturdy proportions, plain white background, no people, no text.",
+  "size_m": [
+   1.6,
+   0.8,
+   1.0
+  ],
+  "mount": "floor",
+  "priority": 1,
+  "count": 1,
+  "used_in": [
+   "library/centre_south_arm"
+  ],
+  "placement": [
+   {
+    "room": "library/centre_south_arm",
+    "relation": "between the dining table and the south end, parallel to it",
+    "n": 1
+   }
+  ],
+  "tri_budget": 30000
+ },
+ {
+  "name": "timber_viewing_bench",
+  "prompt": "A heavy solid timber bench with block legs and a folded grey wool blanket at one end. Realistic present-day object, matte real materials, sturdy proportions, plain white background, no people, no text.",
+  "size_m": [
+   1.6,
+   0.45,
+   0.5
+  ],
+  "mount": "floor",
+  "priority": 2,
+  "count": 1,
+  "used_in": [
+   "library/tunnel_alcove"
+  ],
+  "placement": [
+   {
+    "room": "library/tunnel_alcove",
+    "relation": "against the alcove's back wall under the ice window, centred",
+    "n": 1
+   }
+  ],
+  "tri_budget": 30000
+ }
+]

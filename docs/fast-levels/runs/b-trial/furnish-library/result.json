@@ -1,0 +1,121 @@
+{
+ "duration_api_ms": 575151,
+ "stop_reason": "end_turn",
+ "session_id": "cd4b89c7-f331-404a-8172-1fd92e72e878",
+ "total_cost_usd": 3.1022954,
+ "usage": {
+  "input_tokens": 92,
+  "cache_creation_input_tokens": 146107,
+  "cache_read_input_tokens": 4180557,
+  "output_tokens": 54848,
+  "output_tokens_details": {
+   "thinking_tokens": 35751
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 146107,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1641,
+    "cache_read_input_tokens": 152838,
+    "cache_creation_input_tokens": 545,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 545
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 92,
+   "outputTokens": 54848,
+   "cacheReadInputTokens": 4180557,
+   "cacheCreationInputTokens": 146107,
+   "webSearchRequests": 0,
+   "costUSD": 3.1022954,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 35751,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 146107,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 57,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The library is furnished and the walk still passes 25/25. I used 2 of the 4 picture runs and all 3 walk runs. The last picture run was a full `shots`, and I looked at the full-size frames as well as the sheet.\n\n**What's placed, by room** (all from the `assets/gen/arctic-b` pack unless noted):\n- **Each arm:** three window seats, one in each 2.1 m pause. Two are `armchair_lamp_greygreen` and one is `armchair_footstool_ochre`. Each chair faces the snow pane with a `coffee_table_books_mug` beside it in the nave. There are also two `reading_table_open_books` against the case fronts on alternating sides, and two `book_trolley_wood`. The west arm also has the `card_catalogue_cabinet` right of the door. The east arm is laid out as the west arm turned 180\u00b0, because both arms are the same module scene, and so the moved seat lamps line up on both.\n- **Pit:** `living_pit_sofa_set`, back to the south arm and facing north.\n- **North arm:** `record_cabinet_turntable` against stair A, `makeshift_bed_pillows` in the NE corner, `wood_stove_logs` with a `reading_armchair_walnut` (catalogue prop) facing it, and the catalogue `radiator_column`. Added by hand in `place.tscn`: a timber screen at the bed's head, and two walnut shelf bays along the east glass.\n- **South arm:** `dining_table_one_chair` with the chair at the north end, `kitchen_island_block`, and `coffee_station_counter` next to the kitchen bases that were already there.\n- **Mezzanine:** `writing_desk_lamp_chair` on the west rail, and an ochre armchair with a coffee table on the east rail.\n- **Tunnel:** `fire_hose_cabinet` in t2 and t7, `electrical_panel_conduit` in t4, and `timber_viewing_bench` in the alcove.\n\n**Lights:** the two window seats with greygreen chairs, and the sofa, now use the lamp built into the piece: I deleted the standing lamp and moved its light to the piece's shade. The ochre seats keep their standing lamp. I moved the bed lamp beside the bed, put the stove glow inside the stove, and shifted one table pendant to follow its table.\n\n**Changed from the brief:**\n- **Kitchen island scale:** I set it to 0.72, not shrunk to 0.72 m tall. The model's counter is about 1.25 m (the 1.6 m is the top of the kettle), so this gives a 0.9 m counter that matches the kitchen bases. Scaling to 0.72 m overall would put the counter at about 0.55 m.\n- **Scaled down to fit:** reading tables to 0.8 (so the nave keeps 1.8 m clear), coffee tables 0.8, card catalogue 0.8 (so it clears the door), ochre chairs 0.9, alcove bench 0.75.\n- **Window seats:** they sit at the mouth of each pause rather than inside it, so the back aisle stays open behind them.\n- **Waypoints and one camera moved off furniture:** Wp08 (window seat) and Wp25 (pit), in both `place.tscn` and `layout.toml`, and the S7 shot camera, which ended up inside the desk.\n- **Bed screen:** shortened after the first render, because it hid the bed in the bed shot.\n\n**Left out:**\n- Gallery reading tables, as you asked.\n- The two quote cards, the whiteboards and the cards at the pauses. They aren't furniture, and the canopy has no posts to hang them on.\n- The coat rack and plant stand. Those belong to the commons wing, not the library.\n\n**Still open:**\n- **Stair B:** I didn't widen the 0.8 m approach to its foot. That would mean moving the stair, its well and its railings, which wasn't quick. The walker still comes back down by stair A instead.\n- **S4 back aisle:** a large dark slab fills the right side of the frame. It was already there in my first render and looks like the back of the inner shelf row, not furniture, but I haven't confirmed that.\n- **Walk runs:** one command started a second walk by mistake, which is why all 3 are used up. Both of those runs passed 25/25.\n\n**Counts and time:** I ran `place.py` twice: once it caught a 2 cm overlap at the alcove bench, then it wrote cleanly. What took the most time:\n1. Working out each generated model's real facing and where its lamp sits, by reading the mesh files directly (catalog.png alone wasn't clear enough).\n2. Fitting the window seats so they don't block the back aisle that runs through each pause.\n3. Keeping the east arm an exact mirror of the west, so the shared seat lamps land on the chairs in both arms.\n\nI added a dated line to the status log in `brief.md`. Nothing is committed.",
+ "ttft_ms": 448,
+ "type": "result",
+ "duration_ms": 772638,
+ "uuid": "7d5a999c-b161-4843-bd06-c74fe8f2f9e0",
+ "ttft_stream_ms": 406,
+ "time_to_request_ms": 123,
+ "first_content_frame_ms": 406,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-opus-5-5": {
+   "inputTokens": 92,
+   "outputTokens": 54848,
+   "cacheReadInputTokens": 4180557,
+   "cacheCreationInputTokens": 146107,
+   "webSearchRequests": 0,
+   "costUSD": 3.1022954,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 35751,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 146107,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2027-01-20T07:10:41.111Z",
+ "written_at": "2026-12-28T22:01:47.505Z"
+}

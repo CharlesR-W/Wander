@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/gen/arctic-b/models/electrical_panel_conduit.glb" id="1_tdnfm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8vf0q"]
+size = Vector3(0.74404687, 1.8, 0.34741643)
+
+[node name="electrical_panel_conduit" type="Node3D" unique_id=865183888]
+metadata/kind = "setpiece"
+metadata/size_m = Vector3(0.74404687, 1.8, 0.34741643)
+metadata/min_m = Vector3(-0.37202343, 0, -0.17370822)
+metadata/source = "res://assets/gen/arctic-b/models/electrical_panel_conduit.glb"
+metadata/scale = 1.0
+metadata/collision = "box"
+
+[node name="Model" type="Node3D" parent="." unique_id=92727372 instance=ExtResource("1_tdnfm")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=739718542]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=853843947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_8vf0q")

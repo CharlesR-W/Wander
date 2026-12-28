@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/gen/arctic-b/models/spike_armchair.glb" id="1_n25un"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bwcq8"]
+size = Vector3(0.98160833, 1, 0.91100067)
+
+[node name="spike_armchair" type="Node3D" unique_id=1547848932]
+metadata/kind = "setpiece"
+metadata/size_m = Vector3(0.98160833, 1, 0.91100067)
+metadata/min_m = Vector3(-0.49080417, 0, -0.45550033)
+metadata/source = "res://assets/gen/arctic-b/models/spike_armchair.glb"
+metadata/scale = 1.0
+metadata/collision = "box"
+
+[node name="Model" type="Node3D" parent="." unique_id=57155090 instance=ExtResource("1_n25un")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=2009855875]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=254360149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_bwcq8")

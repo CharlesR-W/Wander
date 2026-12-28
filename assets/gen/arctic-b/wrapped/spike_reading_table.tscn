@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/gen/arctic-b/models/spike_reading_table.glb" id="1_5q10s"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6oe2m"]
+size = Vector3(0.7819077, 1.15, 0.70838165)
+
+[node name="spike_reading_table" type="Node3D" unique_id=298898387]
+metadata/kind = "setpiece"
+metadata/size_m = Vector3(0.7819077, 1.15, 0.70838165)
+metadata/min_m = Vector3(-0.39095384, 0, -0.35419083)
+metadata/source = "res://assets/gen/arctic-b/models/spike_reading_table.glb"
+metadata/scale = 1.0
+metadata/collision = "box"
+
+[node name="Model" type="Node3D" parent="." unique_id=2134269880 instance=ExtResource("1_5q10s")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=924299394]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=904304961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.575, 0)
+shape = SubResource("BoxShape3D_6oe2m")

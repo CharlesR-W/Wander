@@ -92,6 +92,51 @@ stuck). `tools/quick/make.sh` runs you. Be kind to any subagent; you rarely need
 **At least 3, at most 10** render runs. Fix in the review's order, batched; finish with full
 `shots` + `walk` and the quality bar. Don't rebuild what works.
 
+## Placing set pieces by relation
+For a room's few big pieces (table, sofa, cabinets, crates): describe them in
+`places/<slug>/placement.toml`, run **`tools/quick/place.py <slug>`** (no render, < 1 s), and read
+`furniture_plan.png` (1 m grid, N = −Z up, arrow = front, red = error). It writes `furniture.tscn`
+(generated: rewritten every run, never edit it) and exits 1 without writing it when a piece leaves its
+zone, two pieces overlap in 3D, a piece covers a `clear` spot, or a name/model is unknown (`--force`
+writes anyway). Reference it once in layout.toml, then `wander scaffold`:
+`[[prop]]` `name = "Furniture"` `scene = "./furniture.tscn"` (no `pos`/`at`: it holds place
+coordinates). Anything you add by hand goes in another `[[prop]]` or scene.
+- `packs = ["res://assets/ps1/kenney-retro-fantasy"]`: `model = "<name>"` from a pack's CATALOG.md
+  (sizes and the real pivot are read for you). Other scenes: `scene = "res://…"` + `size = [x, y, z]`
+  in the scene's own axes (`wander catalog` / the prop's collider give it; origin assumed at the base centre).
+- `[[zone]] name, min = [x, z], max = [x, z], floor`: the free interior rectangle in place coordinates
+  (inset 3 cm for baseboards). With one zone, pieces need no `zone`. `[[clear]] at = [x, z], r = 0.6`:
+  doorways and waypoints.
+- `[[piece]] name` + exactly one relation: `wall = "N|S|E|W"` (`along` 0 → 1 = flush with the W/N end
+  → flush with the E/S end, `gap` 0.03); `corner = "NE"` (back on the N/S wall); `centre = true`
+  (`offset = [dx, dz]`); `beside = "<piece>"`, `side = left|right|front|behind` (the piece's *own*
+  left/right, backs aligned, same facing); `row = true` + `wall` + `count` + `spacing` (centred on
+  `along`) or `from`/`to` (names `<name>_1`, `_2` …); `on = "<piece>"` (stands on its top, `offset`);
+  `at = [x, y, z]` (the raw node position). Any piece: `yaw` (an extra turn of the relation's facing),
+  `lift` (m above the floor, wall cupboards), `yaw_fix`, `allow_overlap = true`.
+- **Scale:** `scale = 0.9` on a piece (uniform, default 1.0) fixes a generated model that came out a bit big or
+  small; the box, wall/floor contact, overlap checks and plan use the scaled size. A top-level `[scales]` table (`model_name = 0.8`) sets it for every piece of that model; a piece's own `scale` wins.
+- **Convention:** a piece's front is its scene's +Z; wall pieces face into the room. Many shared props
+  are built facing −Z (reading chairs and armchairs, sofa_home): give them `yaw_fix = 180`; filing_cabinet
+  and the kitchen units face +Z. Check the arrows on the plan.
+Worked example: `places/b-placetest/placement.toml` (every relation once):
+```toml
+[[piece]]
+name = "table"
+scene = "res://assets/shared/props/reading_table_walnut.tscn"
+size = [1.9, 0.75, 0.88]
+wall = "N"
+along = 0.1
+[[piece]]
+name = "chair"
+scene = "res://assets/shared/props/reading_chair_walnut.tscn"
+size = [0.484, 0.91, 0.536]
+yaw_fix = 180      # built facing -Z
+beside = "table"
+side = "front"
+yaw = 180          # turned to face the table
+```
+
 ## Kit (`core/kit/`; read a script's header comment before first use)
 | node | use |
 |---|---|
@@ -122,3 +167,12 @@ home, 1.8–2.4 public; sill 0.9; desk 0.75, seat 0.45, counter 0.9. No unsuppor
 - Never set `clearcoat_enabled`. Emission textures: `emission_operator = 1`.
 - Every light whose range covers a pixel costs time. Module `lights` counts Fixtures (a panel is
   two lights): count before adding; `shadows = false` on fills.
+
+### Generated set pieces
+
+`assets/gen/arctic-b/` is a pack of 27 AI-generated furniture pieces (table with chair, armchair with
+lamp, stocked shelves); see its `CATALOG.md` and `catalog.png`. They were made with `tools/gen3d/`
+(GPT-image concept, then TRELLIS.2 on Modal, about $0.03 a piece when warm) and wrapped with
+`./wander kit-wrap assets/gen/arctic-b`. Sizes and facing are approximate: check `catalog.png` and use
+`scale` / `yaw_fix` in `placement.toml`. The trial that produced them, with costs and lessons, is in
+`docs/fast-levels/b-trial/README.md`.

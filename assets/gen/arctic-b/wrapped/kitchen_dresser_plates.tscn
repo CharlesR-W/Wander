@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/gen/arctic-b/models/kitchen_dresser_plates.glb" id="1_kl25w"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yv3s6"]
+size = Vector3(1.2536541, 2, 0.5070884)
+
+[node name="kitchen_dresser_plates" type="Node3D" unique_id=407237378]
+metadata/kind = "setpiece"
+metadata/size_m = Vector3(1.2536541, 2, 0.5070884)
+metadata/min_m = Vector3(-0.62682706, 0, -0.2535442)
+metadata/source = "res://assets/gen/arctic-b/models/kitchen_dresser_plates.glb"
+metadata/scale = 1.0
+metadata/collision = "box"
+
+[node name="Model" type="Node3D" parent="." unique_id=83937324 instance=ExtResource("1_kl25w")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=873655042]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=951621537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_yv3s6")

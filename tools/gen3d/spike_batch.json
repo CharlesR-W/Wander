@@ -1,0 +1,51 @@
+[
+  {
+    "name": "reading_table",
+    "height_m": 1.15,
+    "prompt": "A small birch-wood reading table with an open hardback book, a white ceramic mug and a small black metal desk lamp standing on it, all as one grouped arrangement."
+  },
+  {
+    "name": "kitchenette_island",
+    "height_m": 1.15,
+    "prompt": "A free-standing kitchenette island, white cabinet doors with a birch-wood countertop, an electric steel kettle and two mugs standing on the countertop."
+  },
+  {
+    "name": "bookshelf",
+    "height_m": 2.0,
+    "prompt": "A free-standing wooden bookshelf bay, 2 m tall and 1 m wide, five shelves fully packed with assorted hardback and paperback books of muted colours."
+  },
+  {
+    "name": "coat_rack",
+    "height_m": 1.8,
+    "prompt": "A wall-mounted wooden coat rack board with metal hooks, one orange expedition parka hanging from a hook, and a pair of dark winter boots standing on the floor directly beneath it."
+  },
+  {
+    "name": "radio_desk",
+    "height_m": 1.3,
+    "prompt": "A white powder-coated steel desk with two flat computer monitors and a grey shortwave weather-radio receiver set with knobs and a handheld microphone on the desktop."
+  },
+  {
+    "name": "grid_armchair",
+    "height_m": 1.0,
+    "prompt": "A plain modern reading armchair upholstered in charcoal fabric with light wooden legs, a folded grey wool blanket draped over one arm.",
+    "image": "/data/tmp/wander-b-gen3d/out/_concepts/armchair__grid.png"
+  },
+  {
+    "name": "grid_kitchenette_island",
+    "height_m": 1.15,
+    "prompt": "A free-standing kitchenette island, white cabinet doors with a birch-wood countertop, an electric steel kettle and two mugs standing on the countertop.",
+    "image": "/data/tmp/wander-b-gen3d/out/_concepts/kitchenette_island__grid.png"
+  },
+  {
+    "name": "grid_bookshelf",
+    "height_m": 2.0,
+    "prompt": "A free-standing wooden bookshelf bay, 2 m tall and 1 m wide, five shelves fully packed with assorted hardback and paperback books of muted colours.",
+    "image": "/data/tmp/wander-b-gen3d/out/_concepts/bookshelf__grid.png"
+  },
+  {
+    "name": "grid_radio_desk",
+    "height_m": 1.3,
+    "prompt": "A white powder-coated steel desk with two flat computer monitors and a grey shortwave weather-radio receiver set with knobs and a handheld microphone on the desktop.",
+    "image": "/data/tmp/wander-b-gen3d/out/_concepts/radio_desk__grid.png"
+  }
+]

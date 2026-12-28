@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/gen/arctic-b/models/kitchen_island_block.glb" id="1_rnik3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2wxag"]
+size = Vector3(1.494329, 1.6, 1.0070493)
+
+[node name="kitchen_island_block" type="Node3D" unique_id=1977987012]
+metadata/kind = "setpiece"
+metadata/size_m = Vector3(1.494329, 1.6, 1.0070493)
+metadata/min_m = Vector3(-0.7471645, 0, -0.50352466)
+metadata/source = "res://assets/gen/arctic-b/models/kitchen_island_block.glb"
+metadata/scale = 1.0
+metadata/collision = "box"
+
+[node name="Model" type="Node3D" parent="." unique_id=246955278 instance=ExtResource("1_rnik3")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=561494692]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=657579239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_2wxag")

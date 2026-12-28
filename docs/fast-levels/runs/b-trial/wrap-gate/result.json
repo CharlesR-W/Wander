@@ -1,0 +1,121 @@
+{
+ "duration_api_ms": 52911,
+ "stop_reason": "end_turn",
+ "session_id": "d8c1d383-b402-4dc6-8471-a1aaf3492b52",
+ "total_cost_usd": 0.23144130000000002,
+ "usage": {
+  "input_tokens": 24,
+  "cache_creation_input_tokens": 34755,
+  "cache_read_input_tokens": 311533,
+  "output_tokens": 6122,
+  "output_tokens_details": {
+   "thinking_tokens": 2088
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 34755,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1569,
+    "cache_read_input_tokens": 37979,
+    "cache_creation_input_tokens": 3976,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3976
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 24,
+   "outputTokens": 6122,
+   "cacheReadInputTokens": 311533,
+   "cacheCreationInputTokens": 34755,
+   "webSearchRequests": 0,
+   "costUSD": 0.23144130000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2088,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 34755,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 18,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "All six pieces came through kit-wrap, and the five I placed work in the room. I found nothing systematic to fix before the other 23 arrive.\n\n**Wrap.** Everything has a base at y = 0 and full colour textures (none grey, white or black). Sizes look sensible next to the 1.75 m figure:\n\n| piece | size (m) |\n|---|---|\n| armchair | 0.98 \u00d7 1.00 \u00d7 0.91 |\n| bookshelf | 0.94 \u00d7 2.00 \u00d7 0.52 |\n| coat_rack | 0.99 \u00d7 1.80 \u00d7 0.42 |\n| kitchenette_island | 0.92 \u00d7 1.15 \u00d7 0.63 |\n| radio_desk | 1.74 \u00d7 1.30 \u00d7 0.93 |\n| reading_table | 0.78 \u00d7 1.15 \u00d7 0.71 |\n\n**Verdict per piece**\n- **bookshelf:** good. It faces into the room, sits on the floor and has no gloss problem.\n- **coat_rack:** good. The parka and boots read well and face the room. The generator put a parka on the rack, so it's a rack with a coat rather than an empty rack.\n- **radio_desk:** good. The screens face the room and the legs touch the floor.\n- **reading_table:** works, but it's a small side table, not a reading table. It is 0.78 m wide and 0.75 m to the top, with a lamp, book and mug on it. The 1.15 m height includes those. The old shared `reading_table_walnut` is 1.9 m wide, so don't treat these as interchangeable.\n- **armchair:** facing and floor contact are right. The albedo is very dark, nearly black leather, so it reads as a silhouette at night. That comes from the source texture, not the import. A warm lamp nearby would help.\n- **kitchenette_island:** not placed, since you asked for 4\u20135 pieces. Its sheet entry looks fine: a white cabinet with a kettle on top, base on the floor.\n\n**Facing.** +Z is the front for all five, so no `yaw_fix` is needed. `place.py` faced the wall pieces into the room as drawn, and the renders match: the bookshelf, the radio desk (E wall), the coat rack (W wall) and the armchair (SW corner) all face inward.\n\n**Other checks**\n- **Footprints:** the placed footprints match the plan, with no overlaps and no errors.\n- **Colliders:** the box colliders equal the mesh bounds. For the coat rack and armchair they include some empty space, which is fine for walking past them.\n- **Materials:** there is no excess gloss and no blown-out highlights. Edge shadows are a little fuzzy, which is not worth acting on.\n\n**Re-wrapping after new GLBs.** Copy them into `assets/gen/arctic-b/models/`, with or without the `spike_` prefix. The rule `^(spike_)?.+` covers both. Then run:\n```\n./wander kit-wrap assets/gen/arctic-b\n```\nIn `placement.toml`, use `packs = [\"res://assets/gen/arctic-b\"]` and `model = \"<name>\"` from CATALOG.md. Re-run `python3 tools/quick/place.py <slug>`.\n\n**Picture runs:** 2 `shots` runs, 3 `--view`s each, plus kit-wrap's own sheet. I didn't use `play`, `perf` or `bake`, and I didn't commit or push. I wrote only under `assets/gen/arctic-b/` and `places/b-gentest/`.\n\nThe `places/b-gentest/` directory also contains `look.tres`, which I copied from b-placetest.",
+ "ttft_ms": 1328,
+ "type": "result",
+ "duration_ms": 102568,
+ "uuid": "86c1f21d-a6e6-44c0-a393-8b7ee9021569",
+ "ttft_stream_ms": 698,
+ "time_to_request_ms": 192,
+ "first_content_frame_ms": 698,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 24,
+   "outputTokens": 6122,
+   "cacheReadInputTokens": 311533,
+   "cacheCreationInputTokens": 34755,
+   "webSearchRequests": 0,
+   "costUSD": 0.23144130000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2088,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 34755,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2027-01-20T07:10:41.111Z",
+ "written_at": "2026-12-28T21:27:13.332Z"
+}

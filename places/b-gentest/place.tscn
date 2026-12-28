@@ -1,0 +1,102 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/doorway.gd" id="doorway"]
+[ext_resource type="Environment" path="res://places/b-gentest/look.tres" id="look"]
+[ext_resource type="Material" path="res://assets/shared/modules/source/materials/trim_paint.tres" id="trim"]
+[ext_resource type="Material" path="res://assets/shared/materials/door_wood.tres" id="leafmat"]
+[ext_resource type="Material" path="res://assets/shared/materials/knob.tres" id="knob"]
+[ext_resource type="PackedScene" path="res://places/b-gentest/modules/room_bare.tscn" id="m_room_bare"]
+[ext_resource type="Script" path="res://core/kit/module_lights.gd" id="module_lights"]
+[ext_resource type="PackedScene" path="res://places/b-gentest/furniture.tscn" id="pf_furniture"]
+
+[node name="BGeneratedSetPieceTest" type="Node3D"]
+script = ExtResource("place")
+title = "B: generated set piece test"
+vfog_grid = Vector2i(64, 64)
+shadow_filter = 1
+metadata/scaffold_hash = "576a108244cb2dab"
+
+[node name="ModuleLights" type="Node" parent="."]
+script = ExtResource("module_lights")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("look")
+
+[node name="office" parent="." instance=ExtResource("m_room_bare")]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="CapN" type="Node3D" parent="office"]
+position = Vector3(0, 0, -3.15)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="CapS" type="Node3D" parent="office"]
+position = Vector3(0, 0, 3.15)
+rotation_degrees = Vector3(0, -180, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="CapE" type="Node3D" parent="office"]
+position = Vector3(3.15, 0, 0)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="CapW" type="Node3D" parent="office"]
+position = Vector3(-3.15, 0, 0)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("doorway")
+width = 1
+height = 2.1
+depth_in = 0.15
+depth_out = 0
+leaf = "fixed"
+trim_material = ExtResource("trim")
+leaf_material = ExtResource("leafmat")
+knob_material = ExtResource("knob")
+
+[node name="Joins" type="Node3D" parent="."]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Furniture" parent="Props" instance=ExtResource("pf_furniture")]
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="Spawn" type="Marker3D" parent="Markers"]
+position = Vector3(0.8, 0, 0.8)
+script = ExtResource("marker")
+kind = "spawn"
+
+[node name="Shot_office_Corner" type="Marker3D" parent="Markers"]
+position = Vector3(-1.9, 1.62, 2.65)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(2, 1, -2)
+note = "office: module view ViewCorner"

@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/gen/arctic-b/models/living_pit_sofa_set.glb" id="1_71iqt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q6ovp"]
+size = Vector3(3, 1.5144323, 2.5701163)
+
+[node name="living_pit_sofa_set" type="Node3D" unique_id=1841855726]
+metadata/kind = "setpiece"
+metadata/size_m = Vector3(3, 1.5144323, 2.5701163)
+metadata/min_m = Vector3(-1.5, 0, -1.2850581)
+metadata/source = "res://assets/gen/arctic-b/models/living_pit_sofa_set.glb"
+metadata/scale = 1.0
+metadata/collision = "box"
+
+[node name="Model" type="Node3D" parent="." unique_id=360023956 instance=ExtResource("1_71iqt")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=827020826]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1532533781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75721616, 0)
+shape = SubResource("BoxShape3D_q6ovp")

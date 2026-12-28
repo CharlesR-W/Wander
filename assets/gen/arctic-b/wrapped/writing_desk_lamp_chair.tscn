@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/gen/arctic-b/models/writing_desk_lamp_chair.glb" id="1_6c37m"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o3rso"]
+size = Vector3(1.2809772, 1.4, 1.2540337)
+
+[node name="writing_desk_lamp_chair" type="Node3D" unique_id=380096250]
+metadata/kind = "setpiece"
+metadata/size_m = Vector3(1.2809772, 1.4, 1.2540337)
+metadata/min_m = Vector3(-0.6404886, 0, -0.62701684)
+metadata/source = "res://assets/gen/arctic-b/models/writing_desk_lamp_chair.glb"
+metadata/scale = 1.0
+metadata/collision = "box"
+
+[node name="Model" type="Node3D" parent="." unique_id=586414877 instance=ExtResource("1_6c37m")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=834914171]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1543735034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("BoxShape3D_o3rso")

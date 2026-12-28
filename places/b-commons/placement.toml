@@ -1,0 +1,207 @@
+packs = ["res://assets/gen/arctic-b"]
+
+[scales]
+armchair_lamp_greygreen = 0.75
+coffee_table_books_mug = 0.8
+bookcase_low_birch = 0.9
+coffee_station_counter = 0.7
+kitchen_dresser_plates = 0.85
+laundry_shelf_basket = 0.9
+gear_shelf_gloves_goggles = 0.85
+
+[[zone]]
+name = "boot"
+min = [-2.17, -1.67]
+max = [2.17, 1.67]
+[[zone]]
+name = "hall"
+min = [2.53, -0.37]
+max = [8.87, 1.57]
+[[zone]]
+name = "mess"
+min = [3.43, 1.93]
+max = [7.97, 6.47]
+[[zone]]
+name = "living"
+min = [3.23, -5.67]
+max = [7.77, -0.73]
+[[zone]]
+name = "hall2"
+min = [9.23, -0.37]
+max = [15.57, 1.57]
+[[zone]]
+name = "radio"
+min = [10.13, 1.93]
+max = [14.67, 5.67]
+[[zone]]
+name = "laundry"
+min = [12.13, -3.67]
+max = [15.07, -0.73]
+
+[[clear]]
+name = "boot out door"
+at = [1.2, 1.3]
+[[clear]]
+name = "boot hall door"
+at = [2.0, 0.6]
+[[clear]]
+name = "wp boot"
+at = [0.4, 0.2]
+r = 0.4
+[[clear]]
+name = "wp hall"
+at = [3.7, 0.6]
+r = 0.4
+[[clear]]
+name = "wp hall b"
+at = [5.7, 0.6]
+r = 0.4
+[[clear]]
+name = "mess door"
+at = [4.5, 2.3]
+[[clear]]
+name = "wp mess"
+at = [4.6, 3.6]
+r = 0.45
+[[clear]]
+name = "mess E door"
+at = [7.6, 3.1]
+r = 0.5
+[[clear]]
+name = "living door"
+at = [6.9, -1.1]
+[[clear]]
+name = "wp living"
+at = [5.9, -2.2]
+r = 0.45
+[[clear]]
+name = "living E door"
+at = [7.4, -2.0]
+r = 0.5
+[[clear]]
+name = "living W door"
+at = [3.6, -1.4]
+r = 0.5
+[[clear]]
+name = "radio door"
+at = [11.2, 1.2]
+r = 0.5
+[[clear]]
+name = "laundry door"
+at = [13.6, -0.1]
+r = 0.5
+[[clear]]
+name = "wp hall2"
+at = [10.6, 0.6]
+r = 0.4
+[[clear]]
+name = "wp library"
+at = [14.9, 0.6]
+r = 0.4
+[[clear]]
+name = "radio hall door"
+at = [11.2, 2.3]
+[[clear]]
+name = "wp radio"
+at = [12.1, 3.3]
+r = 0.45
+[[clear]]
+name = "laundry door in"
+at = [13.6, -1.1]
+[[clear]]
+name = "laundry leaf"
+at = [13.15, -1.2]
+r = 0.25
+[[clear]]
+name = "wp laundry"
+at = [14.3, -2.0]
+r = 0.45
+
+# boot
+[[piece]]
+name = "parka"
+model = "spike_coat_rack"
+zone = "boot"
+wall = "N"
+along = 0.41
+[[piece]]
+name = "gear_shelf"
+model = "gear_shelf_gloves_goggles"
+zone = "boot"
+wall = "E"
+along = 0.25
+
+# hall
+[[piece]]
+name = "elec_panel"
+model = "electrical_panel_conduit"
+zone = "hall"
+wall = "N"
+along = 0.0
+
+# mess
+[[piece]]
+name = "dining"
+model = "dining_table_one_chair"
+zone = "mess"
+centre = true
+offset = [0.35, 0.0]
+yaw_fix = 90
+[[piece]]
+name = "coffee_station"
+model = "coffee_station_counter"
+zone = "mess"
+wall = "W"
+along = 0.2
+[[piece]]
+name = "dresser"
+model = "kitchen_dresser_plates"
+zone = "mess"
+wall = "N"
+along = 0.52
+
+# living
+[[piece]]
+name = "armchair"
+model = "armchair_lamp_greygreen"
+zone = "living"
+at = [6.2, 0.0, -4.6]
+yaw = 180
+[[piece]]
+name = "coffee_table"
+model = "coffee_table_books_mug"
+zone = "living"
+at = [5.0, 0.0, -3.9]
+[[piece]]
+name = "bookcase"
+model = "bookcase_low_birch"
+zone = "living"
+wall = "N"
+along = 0.0
+
+# hall2
+[[piece]]
+name = "hose_cabinet"
+model = "fire_hose_cabinet"
+zone = "hall2"
+wall = "N"
+along = 0.27
+lift = 0.9
+
+# laundry
+[[piece]]
+name = "laundry_shelf"
+model = "laundry_shelf_basket"
+zone = "laundry"
+wall = "N"
+along = 0.5
+[[piece]]
+name = "washer"
+scene = "res://assets/shared/props/furniture/washer_front_load.tscn"
+size = [0.75, 1.06, 0.7]
+zone = "laundry"
+wall = "W"
+row = true
+count = 2
+spacing = 0.8
+along = 0.58

@@ -1,0 +1,121 @@
+{
+ "duration_api_ms": 511169,
+ "stop_reason": "end_turn",
+ "session_id": "c1ca29ac-78ca-46d5-b8c0-131345bfc1c9",
+ "total_cost_usd": 2.0580415,
+ "usage": {
+  "input_tokens": 116,
+  "cache_creation_input_tokens": 190702,
+  "cache_read_input_tokens": 6483915,
+  "output_tokens": 64661,
+  "output_tokens_details": {
+   "thinking_tokens": 43868
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 190702,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1131,
+    "cache_read_input_tokens": 184383,
+    "cache_creation_input_tokens": 6319,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6319
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 116,
+   "outputTokens": 64661,
+   "cacheReadInputTokens": 6483915,
+   "cacheCreationInputTokens": 190702,
+   "webSearchRequests": 0,
+   "costUSD": 2.0580415,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 43868,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 190702,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 59,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The shell of `places/b-commons/` is built and `./wander check` passes, but the route is not verified. All three `walk` runs are used, and the last change was never walked.\n\n**What exists**\n- **Layout:** the layout tree is as briefed: boot, hall, mess, living, hall2, radio, laundry. The library door at hall2's N end is a capped door with a \"LIBRARY \u2193\" `station_label` above it.\n- **Module edits:**\n  - **Mess:** `mess` has an oak floor, warm plaster walls and a 2700 K pendant. I removed its table, chairs, settings and the second mug.\n  - **Living:** `living` has the sofa only. I removed the CRT-style TV, armchair, coffee table, bookcase, plants and lamps. It has one `lamp` Fixture and a Latin `quote_card`.\n  - **Radio:** `radio` has its one chair and the filing cabinet. I removed the CRT-style monitor, and added a cork board and a one-hand weather log.\n- **Laundry:** a custom `Room` with lino, a `panel` light, room tone and a hinged leaf, standing open.\n- **Boot extras:** the \"BOOT ROOM\" label, a radiator, a light switch, two snow banks and four marker poles outside.\n- **Ground and markers:** a snow CSG ground. The spawn, 9 waypoints and 8 shots are explicit tables in `layout.toml`.\n- **Notes:** `furnish_notes.md` has the interior rects, compass, keep-clear spots and what already stands in each room. `brief.md` has the status line.\n\n**What I left out or changed**\n- There are two `[[facade]]` groups, not one: boot and the rest. One box over everything put the boot door behind a wall. The living and mess windows are cut open in the second group.\n- The mess has no `curtains_home_living`; the galley window is only 0.8 m wide, over the counter.\n- Look-back shot 7 is taken from the hall looking W into the boot room. The living door is perpendicular to the hall, so the brief's view can't exist.\n- Washers and `shelf_run` are not placed. The brief has no bookcase run in the commons.\n- The boot room keeps its own bench, lockers and hatch panel, as it is a shared module.\n- I used a snow CSG slab for the ground because the Terrain node made no difference to the walk result.\n\n**Walk result**\n- **Run 1:** the spawn fell through the world, because there was no ground. Every later leg passed, including the laundry.\n- **Runs 2 and 3:** with ground added, no path existed. The boot's outside door had a closed, fixed leaf.\n- **After run 3:** I made it an open hinged leaf like the laundry's. It's untested, and the passage beside the open leaf is only about 0.7 m wide.\n\n**Runs used:** 2 picture runs (1 `plan`, 1 `shots --draft`) and 3 walk runs. The draft sheet shows no black rooms, holes or floating parts. I did not run a full `shots`.\n\n**For the furnishing stage**\n- The mess has only a narrow gap for the dresser, between the hall door and the heater; the notes give it.\n- The radio room's pieces are already in the module; the notes list them.\n- The `ArmchairLamp` Fixture sits at (7.35, 1.15, -5.2). Align the armchair's shade to it, or move the Fixture.",
+ "ttft_ms": 1468,
+ "type": "result",
+ "duration_ms": 631824,
+ "uuid": "0db72746-6594-486d-82c1-7d20e9a03fe1",
+ "ttft_stream_ms": 799,
+ "time_to_request_ms": 208,
+ "first_content_frame_ms": 799,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 116,
+   "outputTokens": 64661,
+   "cacheReadInputTokens": 6483915,
+   "cacheCreationInputTokens": 190702,
+   "webSearchRequests": 0,
+   "costUSD": 2.0580415,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 43868,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 190702,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2027-01-20T07:10:41.111Z",
+ "written_at": "2026-12-28T21:30:13.975Z"
+}

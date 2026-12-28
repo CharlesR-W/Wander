@@ -1,0 +1,121 @@
+{
+ "duration_api_ms": 151540,
+ "stop_reason": "end_turn",
+ "session_id": "e4f8e84f-124f-4723-b2ce-3da285cec921",
+ "total_cost_usd": 0.6348011,
+ "usage": {
+  "input_tokens": 54,
+  "cache_creation_input_tokens": 75916,
+  "cache_read_input_tokens": 1486691,
+  "output_tokens": 18236,
+  "output_tokens_details": {
+   "thinking_tokens": 10358
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 75916,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1143,
+    "cache_read_input_tokens": 82434,
+    "cache_creation_input_tokens": 682,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 682
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 54,
+   "outputTokens": 18236,
+   "cacheReadInputTokens": 1486691,
+   "cacheCreationInputTokens": 75916,
+   "webSearchRequests": 0,
+   "costUSD": 0.6348011,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 10358,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 75916,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 34,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "`places/b-commons/` is furnished and `./wander walk b-commons` ends all ok. The last tweak, the armchair lamp, hasn't been rendered, and I left the facade alone.\n\n**Placed**, all from `assets/gen/arctic-b` through `placement.toml` unless noted:\n- **boot:** `spike_coat_rack` (the parka) on the N wall, and `gear_shelf_gloves_goggles` on the E wall beside the hall door.\n- **hall:** `electrical_panel_conduit`, plus the catalogue `wall_thermostat` placed by hand beside it.\n- **mess:** `dining_table_one_chair` (turned 90\u00b0 to run parallel to the galley), `coffee_station_counter` on the W wall by the door, and `kitchen_dresser_plates` on the N wall.\n  - I moved the pendant bulb over the table and the wall clock over the dresser, both inside `modules/mess.tscn`.\n- **living:** `armchair_lamp_greygreen` facing the window, `coffee_table_books_mug` on the rug, and `bookcase_low_birch`.\n- **hall2:** `fire_hose_cabinet` on the N wall opposite the radio door.\n- **laundry:** `laundry_shelf_basket` on the N wall and 2\u00d7 catalogue `washer_front_load` on the W wall.\n- **Scales:** I scaled several pieces down: armchair 0.75, coffee table 0.8, bookcase 0.9, coffee station 0.7, dresser 0.85, laundry shelf 0.9, gear shelf 0.85.\n\n**Substituted or left out:**\n- **Bookcase:** it is on the N wall, not \"behind the sofa\", because the sofa already stands against the W wall.\n- **Plants:** I left out `plant_stand_cluster` (failed to generate) and found no suitable catalogue plant.\n- **Radio:** it got nothing new, since the filing cabinet, cork board and weather log are already in the module.\n- **Library:** I didn't add a `quote_card` there (the living room already had one).\n\n**Furniture and lamp placement:**\n- **Furniture instance:** it is one hand-added instance in `place.tscn`. I didn't go through layout.toml and `scaffold`, because the room builder's hand edits (the laundry and others) would have been lost.\n- **Lamp (not re-rendered):** the `ArmchairLamp` Fixture is still off the chair's floor-lamp shade. After the last render I moved it again, to local (1.0, 1.1, -1.0) in `modules/living.tscn`. `check` passes, but I haven't seen the result. If it still floats, move it a little west and down.\n\n**Facade:** I left it. From the spawn view the front reads as thin trim around dark panels, and I couldn't tell a cheap fix from a rebuild. It is a lighting or material question, not missing walls.\n\n**Budget used:**\n- **Picture runs:** 3 of 4 (1 draft, 2 full).\n- **Walk runs:** 1 of 3.\n- **`place.py`:** 3 runs, the first two with errors.\n\n**Where the time went:**\n- Working out the module rotations (mess is turned 180\u00b0) to move the pendant, clock and lamp.\n- Fitting pieces around the module dressing, door clearances and the laundry door leaf.\n- Finding which shade belonged to the Fixture.\n\nThe brief.md status line is added.",
+ "ttft_ms": 1086,
+ "type": "result",
+ "duration_ms": 261535,
+ "uuid": "efa81836-0dfc-43bd-b3a5-a00a449eb31f",
+ "ttft_stream_ms": 805,
+ "time_to_request_ms": 131,
+ "first_content_frame_ms": 805,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 54,
+   "outputTokens": 18236,
+   "cacheReadInputTokens": 1486691,
+   "cacheCreationInputTokens": 75916,
+   "webSearchRequests": 0,
+   "costUSD": 0.6348011,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 10358,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 75916,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2027-01-20T07:10:41.111Z",
+ "written_at": "2026-12-28T21:48:41.034Z"
+}

@@ -1,0 +1,48 @@
+packs = ["res://assets/gen/arctic-b"]
+
+[[zone]]
+name = "office"
+min = [-2.97, -2.97]
+max = [2.97, 2.97]
+floor = 0
+
+[[clear]]
+name = "door N"
+at = [0, -2.6]
+[[clear]]
+name = "door S"
+at = [0, 2.6]
+[[clear]]
+name = "door E"
+at = [2.6, 0]
+[[clear]]
+name = "door W"
+at = [-2.6, 0]
+
+[[piece]]
+name = "table"
+model = "spike_reading_table"
+centre = true
+
+[[piece]]
+name = "shelf"
+model = "spike_bookshelf"
+wall = "N"
+along = 0.15
+
+[[piece]]
+name = "coats"
+model = "spike_coat_rack"
+wall = "W"
+along = 0.15
+
+[[piece]]
+name = "armchair"
+model = "spike_armchair"
+corner = "SW"
+
+[[piece]]
+name = "radio"
+model = "spike_radio_desk"
+wall = "E"
+along = 1.0

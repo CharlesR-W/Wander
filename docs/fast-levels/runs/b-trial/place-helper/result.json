@@ -1,0 +1,121 @@
+{
+ "duration_api_ms": 403713,
+ "stop_reason": "end_turn",
+ "session_id": "f332cc32-2611-4b88-bdb5-a55fb92f265b",
+ "total_cost_usd": 2.236247,
+ "usage": {
+  "input_tokens": 64,
+  "cache_creation_input_tokens": 118875,
+  "cache_read_input_tokens": 2362555,
+  "output_tokens": 40624,
+  "output_tokens_details": {
+   "thinking_tokens": 18506
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 118875,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1310,
+    "cache_read_input_tokens": 118562,
+    "cache_creation_input_tokens": 313,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 313
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 64,
+   "outputTokens": 40624,
+   "cacheReadInputTokens": 2362555,
+   "cacheCreationInputTokens": 118875,
+   "webSearchRequests": 0,
+   "costUSD": 2.236247,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 18506,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 118875,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 35,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I've written `tools/quick/place.py` (about 520 lines, stdlib plus PIL) and tested it on a scratch place, `places/b-placetest/`. It places 10 pieces using every relation, and one draft render showed them all where they should be.\n\n**What it does:** it reads `placement.toml` and works out each piece's position from its relation. It rewrites `furniture.tscn` and `furniture_plan.png` on every run, then prints a table of positions. Error checking works: I tested an unknown model (it suggests close names), a piece covering a clear spot and a 3D overlap. Each failed with exit 1 and left `furniture.tscn` as it was. `--force` writes it anyway. A footprint leaving its zone goes through the same check path but I didn't test it on its own. The plan PNG is drawn even when there are errors, with the problem pieces outlined in red.\n\n**Command:**\n```\ntools/quick/place.py <slug> [--force]\n```\nSystem Python has no PIL, so the script re-runs itself under the `tools/` uv environment. It runs from any directory.\n\n**Line for layout.toml:**\n```toml\n[[prop]]\nname = \"Furniture\"\nscene = \"./furniture.tscn\"\n```\nLeave out `pos` and `at`. The scaffold then puts the instance at the origin under `Props`, and the coordinates inside `furniture.tscn` are place coordinates. Pieces placed by hand go in another `[[prop]]`.\n\n**Things that surprised me:**\n- **kit-wrap pivots:** wrapped scenes keep the pack's own pivot, and CATALOG.md only gives min y. The full min corner is only in each wrapped scene's `metadata/min_m`. The Kenney props happen to be centred, but walls and the pulley pieces are off-centre by up to 3.3 m, so the tool reads `min_m` and places the bounding box, not the pivot.\n- **CATALOG names don't match file names:** CATALOG uses `detail_crate_small` but the file is `detail-crate-small.tscn`. The tool accepts both.\n- **Which way props face:** the catalogue header says shared props face \u2212Z, but they vary. The reading chair, armchair and `sofa_home` face \u2212Z (I checked the backrest vertices); `filing_cabinet` and the kitchen units face +Z. So `yaw_fix` matters, and the plan's front arrows are the check.\n- **`sofa_home` size:** its nested collider reads 0.89 \u00d7 2.31, but the root's real footprint is 2.31 wide in x. Give `size` in the scene's root axes.\n- **Scaffold:** no surprises. A `[[prop]]` with no position is instanced at the origin, which is what this needs.\n\n**Scratch place:** both existing furnished modules already have furniture, so I copied `room_square` without its desk, desk lamp, chair, shelf and plant into `places/b-placetest/modules/room_bare.tscn`. The clock stays. `wander scaffold` and `wander check` both pass. The draft showed everything sitting on the floor, flush against walls and facing into the room:\n- the chair turned to face the table, with the lamp on the table top;\n- the wall cupboard at 1.5 m on the E wall, facing W;\n- the sofa on the S wall, facing into the room;\n- the crates in the SW corner.\n\nThe two Kenney pieces (crates and barrel) show the PS1 pack's look in a Source room. That's fine for a test but not for dressing a real room. I kept the place as the worked example. The QUICK.md section is in, with the toml keys, the command, the convention and an example.\n\n**Notes:**\n- Godot imports `furniture_plan.png` because it sits in the place folder (it's small).\n- On the plan, the table's arrow is hidden under the chair's when the two face each other.\n\n**Renders:** one, `shots b-placetest --draft` with three extra `--view`s. Nothing is committed and no existing place was touched.",
+ "ttft_ms": 1859,
+ "type": "result",
+ "duration_ms": 430943,
+ "uuid": "60d25491-b493-4dca-9642-64e9edd378ad",
+ "ttft_stream_ms": 1665,
+ "time_to_request_ms": 259,
+ "first_content_frame_ms": 1665,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-opus-5-5": {
+   "inputTokens": 64,
+   "outputTokens": 40624,
+   "cacheReadInputTokens": 2362555,
+   "cacheCreationInputTokens": 118875,
+   "webSearchRequests": 0,
+   "costUSD": 2.236247,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 18506,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 118875,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2027-01-20T07:10:41.111Z",
+ "written_at": "2026-12-28T21:21:20.251Z"
+}

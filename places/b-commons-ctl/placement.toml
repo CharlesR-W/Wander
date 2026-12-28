@@ -1,0 +1,230 @@
+# b-commons-ctl furniture: existing catalogue props only (no assets/gen)
+
+[[zone]]
+name = "boot"
+min = [-2.17, -1.67]
+max = [2.17, 1.67]
+floor = 0
+[[zone]]
+name = "hall"
+min = [2.53, -0.37]
+max = [8.87, 1.57]
+floor = 0
+[[zone]]
+name = "mess"
+min = [3.43, 1.93]
+max = [7.57, 5.8]
+floor = 0
+[[zone]]
+name = "living"
+min = [3.23, -5.67]
+max = [7.77, -0.73]
+floor = 0
+[[zone]]
+name = "laundry"
+min = [12.13, -3.67]
+max = [15.07, -0.73]
+floor = 0
+
+# doors and waypoints
+[[clear]]
+at = [1.2, 1.2]
+r = 0.5
+[[clear]]
+at = [2.0, 0.6]
+r = 0.5
+[[clear]]
+at = [0.4, 0.2]
+r = 0.4
+[[clear]]
+at = [4.5, 2.4]
+r = 0.5
+[[clear]]
+at = [4.6, 3.6]
+r = 0.4
+[[clear]]
+at = [6.9, -1.2]
+r = 0.5
+[[clear]]
+at = [5.9, -2.2]
+r = 0.4
+[[clear]]
+at = [3.7, -1.4]
+r = 0.5
+[[clear]]
+at = [13.3, -1.2]
+r = 0.5
+[[clear]]
+at = [14.3, -2.0]
+r = 0.4
+
+# ---- boot: coat rail (one raincoat) over one stool, N wall; gear shelf E wall
+[[piece]]
+name = "coat_rail"
+scene = "res://assets/shared/props/home/coat_rail_b.tscn"
+size = [0.92, 1.13, 0.19]
+zone = "boot"
+wall = "N"
+along = 0.62
+gap = 0.0
+[[piece]]
+name = "stool"
+scene = "res://assets/library/models/wooden_stool_01/wooden_stool_01.gltf"
+size = [0.43, 0.44, 0.44]
+zone = "boot"
+wall = "N"
+along = 0.62
+gap = 0.03
+allow_overlap = true
+[[piece]]
+name = "gear_shelf"
+scene = "res://assets/library/models/steel_frame_shelves_01/steel_frame_shelves_01.gltf"
+size = [10.97, 21.41, 5.02]
+scale = 0.07
+zone = "boot"
+wall = "E"
+along = 0.0
+[[piece]]
+name = "gloves"
+scene = "res://assets/library/models/arctic_folded_textile/arctic_folded_textile.gltf"
+size = [0.2, 0.06, 0.22]
+on = "gear_shelf"
+
+# ---- hall
+[[piece]]
+name = "thermostat"
+scene = "res://assets/shared/props/furniture/wall_thermostat.tscn"
+size = [0.08, 0.08, 0.03]
+zone = "hall"
+wall = "N"
+along = 0.12
+lift = 1.5
+allow_overlap = true
+
+# ---- mess
+[[piece]]
+name = "table"
+scene = "res://assets/shared/props/reading_table_walnut.tscn"
+size = [1.9, 0.75, 0.88]
+zone = "mess"
+centre = true
+offset = [0.55, 0.3]
+[[piece]]
+name = "chair"
+scene = "res://assets/shared/props/reading_chair_walnut.tscn"
+size = [0.484, 0.91, 0.536]
+yaw_fix = 180
+zone = "mess"
+beside = "table"
+side = "front"
+yaw = 180
+[[piece]]
+name = "mug_books"
+scene = "res://assets/shared/props/home/books_and_mug.tscn"
+size = [0.57, 0.1, 0.37]
+on = "table"
+offset = [0.4, 0.0]
+[[piece]]
+name = "dresser"
+scene = "res://assets/shared/props/furniture/dresser_home.tscn"
+size = [1.13, 0.83, 0.59]
+zone = "mess"
+wall = "N"
+along = 0.75
+[[piece]]
+name = "clock_mantel"
+scene = "res://assets/shared/props/home/mantel_clock.tscn"
+size = [0.34, 0.16, 0.13]
+on = "dresser"
+[[piece]]
+name = "coffee_counter"
+scene = "res://assets/shared/props/home/kitchen_base_two.tscn"
+size = [0.62, 0.88, 0.63]
+zone = "mess"
+wall = "W"
+along = 0.3
+[[piece]]
+name = "tea"
+scene = "res://assets/shared/props/home/tea_set.tscn"
+size = [0.8, 0.1, 0.45]
+scale = 0.6
+on = "coffee_counter"
+[[piece]]
+name = "mess_plant"
+scene = "res://assets/library/models/potted_plant_02/potted_plant_02.gltf"
+size = [0.7, 0.84, 0.66]
+zone = "mess"
+wall = "W"
+along = 0.97
+
+# ---- living
+[[piece]]
+name = "armchair"
+scene = "res://assets/shared/props/reading_armchair_walnut.tscn"
+size = [0.8, 0.91, 0.81]
+yaw_fix = 180
+zone = "living"
+wall = "N"
+along = 0.71
+gap = 0.35
+yaw = 180
+[[piece]]
+name = "coffee_table"
+scene = "res://assets/library/models/coffee_table_round_01/coffee_table_round_01.gltf"
+size = [1.3, 0.49, 1.3]
+scale = 0.65
+at = [5.0, 0.0, -3.9]
+[[piece]]
+name = "table_books"
+scene = "res://assets/shared/props/home/books_and_mug.tscn"
+size = [0.57, 0.1, 0.37]
+scale = 0.8
+on = "coffee_table"
+[[piece]]
+name = "bookcase"
+scene = "res://assets/library/models/wooden_bookshelf_worn/wooden_bookshelf_worn.gltf"
+size = [1.37, 2.06, 0.58]
+zone = "living"
+wall = "N"
+along = 0.0
+[[piece]]
+name = "floor_lamp"
+scene = "res://assets/library/models/arctic_floor_lamp/arctic_floor_lamp.gltf"
+size = [0.53, 1.67, 0.55]
+scale = 0.8
+at = [7.4, 0.0, -5.4]
+[[piece]]
+name = "living_plant"
+scene = "res://assets/library/models/potted_plant_02/potted_plant_02.gltf"
+size = [0.7, 0.84, 0.66]
+zone = "living"
+wall = "S"
+along = 0.3
+
+# ---- laundry
+[[piece]]
+name = "shelf"
+scene = "res://assets/library/models/steel_frame_shelves_01/steel_frame_shelves_01.gltf"
+size = [10.97, 21.41, 5.02]
+scale = 0.1
+zone = "laundry"
+wall = "N"
+along = 0.5
+[[piece]]
+name = "basket"
+scene = "res://assets/library/models/arctic_laundry_basket/arctic_laundry_basket.gltf"
+size = [1.2, 0.47, 0.71]
+scale = 0.6
+zone = "laundry"
+wall = "E"
+along = 0.05
+[[piece]]
+name = "washer"
+scene = "res://assets/shared/props/furniture/washer_front_load.tscn"
+size = [0.76, 1.07, 0.74]
+zone = "laundry"
+wall = "W"
+row = true
+count = 2
+spacing = 0.78
+along = 0.26

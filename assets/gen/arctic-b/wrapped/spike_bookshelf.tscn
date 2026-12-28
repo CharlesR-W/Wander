@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/gen/arctic-b/models/spike_bookshelf.glb" id="1_igvwk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_57kun"]
+size = Vector3(0.9354306, 2, 0.5236913)
+
+[node name="spike_bookshelf" type="Node3D" unique_id=675933590]
+metadata/kind = "setpiece"
+metadata/size_m = Vector3(0.9354306, 2, 0.5236913)
+metadata/min_m = Vector3(-0.4677153, 0, -0.26184565)
+metadata/source = "res://assets/gen/arctic-b/models/spike_bookshelf.glb"
+metadata/scale = 1.0
+metadata/collision = "box"
+
+[node name="Model" type="Node3D" parent="." unique_id=1415960520 instance=ExtResource("1_igvwk")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1081697175]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1692744146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_57kun")

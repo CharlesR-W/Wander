@@ -1,0 +1,121 @@
+{
+ "duration_api_ms": 1425035,
+ "stop_reason": "end_turn",
+ "session_id": "9ab4bd85-36da-427a-a6c3-5a670760602d",
+ "total_cost_usd": 7.335609800000001,
+ "usage": {
+  "input_tokens": 142,
+  "cache_creation_input_tokens": 263269,
+  "cache_read_input_tokens": 12205849,
+  "output_tokens": 139386,
+  "output_tokens_details": {
+   "thinking_tokens": 96990
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 263269,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1345,
+    "cache_read_input_tokens": 269216,
+    "cache_creation_input_tokens": 1329,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1329
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 142,
+   "outputTokens": 139386,
+   "cacheReadInputTokens": 12205849,
+   "cacheCreationInputTokens": 263269,
+   "webSearchRequests": 0,
+   "costUSD": 7.335609800000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 96990,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 263269,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 71,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The shell of `places/b-library/` is built and passes `check`. The final walk passes all 25 legs, but stair B's lower flight isn't really usable yet (details below). I used **1 of 4 picture runs** (one full `shots`) and **all 3 walk runs**. Nothing is committed.\n\n**What exists**\n- **Tunnel:** the stub at +3.4, turned 180\u00b0 so the library needs no rotation (its compass matches place coordinates). Its S door stays capped, with a \"COMMONS\" plate over it. Then the stair module, the eight corridor modules (t1\u2013t8) and two \"LIBRARY \u2192 50 m / 25 m\" signs.\n- **Alcove** off t4: a small module with a framed, milky ice window lit cool from behind.\n- **Library module** (`modules/b_library.tscn`):\n  - The two arms are one scene, `modules/arm.tscn`, used twice. The east copy is turned 180\u00b0 and gets the glazed end with a plain capped door.\n  - Each arm has: a glass vault with snow pressed on the glass up to +4.0, white steel panel walls cut at the pauses, and `shelf_run` cases in walnut (inner row, outer row, gallery row).\n  - Also in each arm: back aisles, 7 pauses per side with snow panes (2.1 m where there's a window seat), galleries with a bridge at the outer end, the gallery stair, a ladder, and the fixtures.\n  - The centre is a sunken crossing vault: pit plus north and south arms at \u22120.68, steps down from both arms, the oak mezzanine at +3.4 with railings, stairs A and B with half landings, and the hung timber canopy with its pendants.\n  - Reused props: the three kitchen base units along the south glass.\n- **Markers:** spawn, 25 waypoints and the 8 brief shots, all as tables in `layout.toml`.\n- `furnish_notes.md` has every zone, the pause table, clear spots and the lights already placed, in place coordinates. `brief.md` has the dated status line.\n\n**Left out or changed**\n- **The four gallery reading tables and chairs are not placed.** I placed them, but each left only a 0.73 m lane on a gallery the route uses, and the walker detoured about 100 m round them. The 3 m gallery bays are kept and noted.\n- **Gallery decks are 1.65 m deep, not 1.75,** because they stop at the glass ribs.\n- **Stair B** has 0.23 m treads and a 1.0 m landing, so it fits the 8.4 m south arm with room to step on and off.\n- **No grey directional storm light.** Without shadows it would also light the buried tunnel. The vault's indoor ambient setting stands in for it.\n- **The carpets are flat colours;** walnut and the dark timber are tinted copies of the shared door-wood texture. This keeps to shared materials only.\n- **Two walk settings in `place.tscn`:** the terrain is kept out of the walk's navmesh, and the navmesh builds by layers. The tunnel only walked after these changes. I didn't prove which of the two fixed it.\n- **Modlint errors:** it reports many on the library module. They come from it reading the instanced arm scenes as imported props, not from real geometry.\n\n**For the furnishing stage**\n- **Stair B's lower flight:** walking down from stair B's landing, the walker climbs back up and goes round by stair A instead. The approach to its foot is only about 0.8 m wide, beside the step edge, so it may need widening.\n- **The stove can't go on the west glass 3 m south of the bed:** stair A takes that wall. The only free west-glass spot is under stair A's top (in the notes).\n- **The canopy has no posts at deck level, only hanging rods,** so the two quote cards need another place (on the rods or the rail).\n- **Some lamps are already standing:** the window-seat floor lamps, the sofa lamp, the bed lamp and the stove glow. They sit where I guessed the furniture goes; move or delete them to match the models (positions in the notes).",
+ "ttft_ms": 1684,
+ "type": "result",
+ "duration_ms": 1659853,
+ "uuid": "ef86a41a-ab89-4279-a987-e71212d83e23",
+ "ttft_stream_ms": 1518,
+ "time_to_request_ms": 134,
+ "first_content_frame_ms": 1519,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-opus-5-5": {
+   "inputTokens": 142,
+   "outputTokens": 139386,
+   "cacheReadInputTokens": 12205849,
+   "cacheCreationInputTokens": 263269,
+   "webSearchRequests": 0,
+   "costUSD": 7.335609800000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 96990,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 263269,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2027-01-20T07:10:41.111Z",
+ "written_at": "2026-12-28T21:47:22.013Z"
+}
