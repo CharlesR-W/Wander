@@ -1,0 +1,121 @@
+{
+ "duration_api_ms": 2244024,
+ "stop_reason": "end_turn",
+ "session_id": "50acf99c-fea6-442b-8edc-43230e871386",
+ "total_cost_usd": 11.508925000000003,
+ "usage": {
+  "input_tokens": 190,
+  "cache_creation_input_tokens": 342431,
+  "cache_read_input_tokens": 21156485,
+  "output_tokens": 226871,
+  "output_tokens_details": {
+   "thinking_tokens": 101662
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 342431,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2931,
+    "cache_read_input_tokens": 341378,
+    "cache_creation_input_tokens": 1053,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1053
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 190,
+   "outputTokens": 226871,
+   "cacheReadInputTokens": 21156485,
+   "cacheCreationInputTokens": 342431,
+   "webSearchRequests": 0,
+   "costUSD": 11.508925000000003,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 101662,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 342431,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 129,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "`./wander design <slug> [--frames]` is built and working on both worked examples. I haven't committed anything, run `play`, `perf` or `bake`, or opened anything on the desktop.\n\n**What it does.** It reads `design.toml` plus any `design-*.toml` beside it and writes `places/<slug>/design/index.html`. Each extra file is a tab, and switching keeps the plan zoom and the Walk camera. Next to the page it copies three.js, vendored from a local MIT r170 file into `tools/design/vendor/` (current releases ship as two 2 MB unminified files). The page needs to be served over HTTP; opened as a `file://` page, the browser blocks the script. The page accepts `?alt=`, `?view=` (a space or a named view), `?cam=x,y,z,yaw,pitch`, and `&frame=1&w=&h=` for the bare 3D view. `--frames` uses that with headless Chromium (software GL works here) to write one still per space and per named view, at 1600\u00d7900.\n\n**Where it differs from your brief:**\n- **Stairs, ramps and galleries are spaces, not link types.** I added `kind = \"deck\"` (gallery, mezzanine, landing) and `inside = \"arm N\"` nesting, so a gallery can overlap its room. A U-stair is three spaces.\n- **Alternatives are full copies of the file**, not overrides. That's simpler to hand-edit.\n- **The plan zooms with Ctrl + scroll** (or the buttons), so ordinary scrolling still scrolls the page.\n- **The key-art strip skips spaces with neither art nor a purpose**, such as stair flights and landings.\n- **Frames have no human figures in them**, since they're for paint-overs. The camera stands in the doorway rather than inside the room, which shows more of a small room.\n\n**The schema in ten lines** (full commented example in `docs/DESIGN_FILE.md`):\n```\ntitle, variant, walk_speed=2.4, eye=1.62, ground, wall=0.2 (gap between joined rooms); route = [\"a\", {space=\"b\", via=[[x,z]], stop=[x,z]}, ...]\n[[space]] id label kind=room|corridor|outdoor|stair|ramp|deck  size=[w,d,h]  level\n          at=[x,z] (NW corner) | centre=[x,z] | join=\"hall S\" (+along/align/gap) | inside=\"arm N\"\n          stairs: top, rise=\"N\";  walls=full|rail|none;  purpose art furniture read lights notes stop\n[[link]]  between=[\"a\",\"b\"] | space=\"a\"+side=\"N\";  kind=door|open|window  width  at|along  height | sill head\n[[beat]]  text + space | at=[x,z] | step\n[[landmark]] id label shape=box|cylinder at size|radius+height level\n[[sightline]] from to label     (point, space id or landmark id; checked against walls)\n[[section]] name  z= | x= | from/to   label\n[[view]]  name label at look    \u2192 Walk jump button, frames/<name>.png\n```\nValidation stops with the entry named for: unknown keys or ids, overlapping spaces, a link between spaces that don't touch, a door that doesn't fit its wall or joins different floor heights, and a route step with no link. It also catches the TOML trap where a top-level key written after a `[[table]]` header lands inside that table. Non-fatal warnings cover a route walking through a wall or the side of a stair, a blocked sightline, a steep stair and missing art.\n\n**Checked by looking.** Both pages ran in headless Chromium with no console errors. I took screenshots of every section, several Walk views, the tab switch, the level filter, zoom and the route walk (clock, current space, beat banner, minimap), and fixed what looked wrong:\n- labels pushed into neighbouring rooms;\n- route-diagram labels stacked four rows deep;\n- a landmark painted over a section;\n- door frames flickering against the wall surface;\n- sawtooth stair rails;\n- muddy ceilings;\n- a space's `stop` point dragging every visit through it.\n\nI also stepped the walk physics directly. It goes up the gallery stair to +3.40, the rails and walls stop you at 0.25 m, and the pit steps take you down to \u22120.68. Frames were written for both places (18 for the commons including tab B, 31 for the library) and I looked at contact sheets of them. The commons resolves exactly to the built room coordinates. The library comes out at 28 spaces, a 2:14 walk and no warnings.\n\n**Not checked:**\n- How it feels on a real GPU, mouse capture, and real mouse drag and wheel. The software renderer manages only about 1\u201310 fps, so I clicked buttons and simulated movement instead.\n- Firefox.\n- Feeding a frame into `wander concept --ref`.\n\n**What the page still needs before a real design:**\n- **Solid blocks inside rooms**, such as shelf rows or furniture masses. The library arms read as empty halls, and sightlines can't see shelving.\n- **Spaces that aren't axis-aligned rectangles**: rotated, L-shaped, curved, the barrel vault.\n- **A denser plan at full fit for very long places.** The library's narrow galleries need zooming before their labels read.\n- **A decision from you on `places/*/design/`:** commit it or gitignore it. It's about 1\u20132 MB per place, mostly the three.js copy and the frames.\n\n**Files:**\n- New: `tools/wander/design.py`, `tools/design/page.html`, `tools/design/design.js`, `tools/design/vendor/three.module.min.js` and its `LICENSE`, `docs/DESIGN_FILE.md`.\n- The two worked examples: `places/b-commons/design.toml` and `design-b.toml` (mess and living swapped), and `places/b-library/design.toml`.\n- Key art copied from arctic-station: `places/b-commons/concept/arrival.png`, and `places/b-library/concept/library-long.png`, `centre-stair.png` and `bed-corner.png`.\n- Generated output: `places/b-*/design/` (page and frames).\n- Changed: `tools/wander/cli.py` (adds `\"design\"` to the module list) and `docs/DESIGN_FIRST.md` (two sentences linking the schema and explaining the tabs).\n\nI saved a memory note on headless WebGL testing on this laptop. All scratch files under `/tmp` are deleted.",
+ "ttft_ms": 1015,
+ "type": "result",
+ "duration_ms": 4413827,
+ "uuid": "53da3ebb-1780-42db-9d69-1f2c7cb5f01b",
+ "ttft_stream_ms": 684,
+ "time_to_request_ms": 233,
+ "first_content_frame_ms": 684,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-opus-5-5": {
+   "inputTokens": 190,
+   "outputTokens": 226871,
+   "cacheReadInputTokens": 21156485,
+   "cacheCreationInputTokens": 342431,
+   "webSearchRequests": 0,
+   "costUSD": 11.508925000000003,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 101662,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 342431,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2027-01-20T07:10:41.094Z",
+ "written_at": "2026-12-29T00:28:11.105Z"
+}

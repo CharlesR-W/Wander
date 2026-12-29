@@ -1,0 +1,1100 @@
+// The design page for `wander design` (tools/wander/design.py inlines this file into index.html).
+// All geometry comes resolved from Python (spaces, wall pieces, openings, solids, route points), so the
+// plan, the sections and the walk draw the same walls and doors.
+import * as THREE from './three.module.min.js';
+
+const DATA = JSON.parse(document.getElementById('design-data').textContent);
+const Q = new URLSearchParams(location.search);
+const FRAME = Q.get('frame') === '1';
+const $ = (s) => document.querySelector(s);
+const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif';
+const INK = '#24272c', INK2 = '#3a3e45', MUTED = '#6d717a', FAINT = '#a4a7ad', PAPER = '#fbfaf6';
+const ROUTE = '#c4552b', SIGHT = '#2f7d6d', BLOCK = '#c0392b', GLASS = '#4f93c9', LANDMARK = '#46525e';
+const PALETTE = ['#5f94c4', '#7fae6f', '#d0944f', '#a97cb8', '#d07474', '#4fa9a2', '#b0a04a', '#7d86c9'];
+let ai = Math.max(0, Math.min(DATA.alts.length - 1, +(Q.get('alt') || 0)));
+const M = () => DATA.alts[ai];
+
+// ------------------------------------------------------------------ small helpers
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const f1 = (v) => (Math.round(v * 10) / 10).toString();
+const f2 = (v) => (Math.round(v * 100) / 100).toFixed(2);
+const lvl = (v) => (Math.abs(v) < 0.005 ? '±0.00' : (v > 0 ? '+' : '−') + Math.abs(v).toFixed(2));
+const secs = (t) => { t = Math.round(t); return t < 60 ? `${t} s` : `${Math.floor(t / 60)} min ${String(t % 60).padStart(2, '0')} s`; };
+const clock = (t) => { t = Math.max(0, Math.round(t)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
+const area = (v) => Math.round(v).toLocaleString('en-GB').replace(/,/g, '\u2009');
+const measureCtx = document.createElement('canvas').getContext('2d');
+const tw = (text, size = 12, weight = 400) => { measureCtx.font = `${weight} ${size}px ${FONT}`; return measureCtx.measureText(text).width; };
+const el = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (html) e.innerHTML = html; return e; };
+function hex2rgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function mix(a, b, t) { const A = hex2rgb(a), B = hex2rgb(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); }
+
+const ALL_LEVELS = [...new Set(DATA.alts.flatMap((a) => a.levels.map((l) => +l.toFixed(2))))].sort((a, b) => a - b);
+function levelColor(l) {
+  let best = 0;
+  ALL_LEVELS.forEach((v, i) => { if (Math.abs(v - l) < Math.abs(ALL_LEVELS[best] - l)) best = i; });
+  return PALETTE[best % PALETTE.length];
+}
+const isStair = (s) => s.kind === 'stair' || s.kind === 'ramp';
+const hasCeiling = (s) => s.kind !== 'outdoor' && s.kind !== 'deck';
+const spaceLevel = (s) => (isStair(s) ? Math.max(s.level, s.top) : s.level);
+const spaceLevels = (s) => (isStair(s) ? [s.level, s.top] : [s.level]);
+function fillOf(s) {
+  if (s.kind === 'outdoor') return '#e8edf0';
+  const base = levelColor(spaceLevel(s));
+  return mix(base, '#ffffff', s.kind === 'corridor' ? 0.7 : s.kind === 'deck' ? 0.5 : isStair(s) ? 0.45 : 0.6);
+}
+const strongOf = (s) => (s.kind === 'outdoor' ? '#9aa8b1' : levelColor(spaceLevel(s)));
+function floorAtS(s, x, z) {
+  if (!isStair(s)) return s.level;
+  const t = { E: (x - s.x0) / s.w, W: (s.x1 - x) / s.w, S: (z - s.z0) / s.d, N: (s.z1 - z) / s.d }[s.rise];
+  return s.level + (s.top - s.level) * clamp(t, 0, 1);
+}
+const inRect = (r, x, z, tol = 0.001) => x >= r.x0 - tol && x <= r.x1 + tol && z >= r.z0 - tol && z <= r.z1 + tol;
+const byId = () => Object.fromEntries(M().spaces.map((s) => [s.id, s]));
+function routeOrder(m) {
+  const seen = new Set(), out = [];
+  m.route.steps.forEach((st) => { if (!seen.has(st.space)) { seen.add(st.space); out.push(st); } });
+  return out;
+}
+function kindWord(s) { return { room: 'room', corridor: 'corridor', outdoor: 'outdoor', stair: 'stair', ramp: 'ramp', deck: 'gallery / deck' }[s.kind]; }
+function sizeText(s) { return `${f1(s.w)} × ${f1(s.d)} m`; }
+function levelText(s) { return isStair(s) ? `${lvl(s.level)} → ${lvl(s.top)}, up to the ${s.rise}` : `floor ${lvl(s.level)}`; }
+
+// ------------------------------------------------------------------ header, warnings, key art, rooms
+function renderHeader() {
+  const m = M();
+  $('#title').textContent = m.title;
+  document.title = `${m.title} · design`;
+  const tabs = $('#tabs');
+  tabs.innerHTML = '';
+  if (DATA.alts.length > 1) DATA.alts.forEach((a, i) => {
+    const b = el('button', { class: i === ai ? 'on' : '', title: a.file }, esc(a.variant));
+    b.onclick = () => switchAlt(i);
+    tabs.append(b);
+  });
+  $('#stats').innerHTML = `<span>walk <b>${clock(m.route.time)}</b> along the route</span>` +
+    `<span><b>${Math.round(m.route.length)}</b> m at ${m.speed} m/s</span>` +
+    `<span><b>${m.stats.spaces}</b> spaces</span><span><b>${area(m.stats.area)}</b> m² floor</span>`;
+  $('#warnings').innerHTML = m.warnings.length ? `<div class="panel"><b>${m.warnings.length} thing${m.warnings.length > 1 ? 's' : ''} to check</b><ul>${m.warnings.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></div>` : '';
+  $('#foot').textContent = `${m.file} · places/${DATA.slug}/ · generated by wander design`;
+}
+
+function renderArt() {
+  const m = M(), strip = $('#strip'), sp = byId();
+  strip.innerHTML = '';
+  // spaces with neither art nor a purpose (stair flights, landings) are left out of the strip
+  routeOrder(m).filter((st) => sp[st.space].art || sp[st.space].purpose).forEach((st, i) => {
+    const s = sp[st.space];
+    if (i) strip.append(el('div', { class: 'arrow' }, '→'));
+    const card = el('div', { class: 'art' + (s.art && !s.art_missing ? '' : ' plain') });
+    const sw = `<div class="swatch" style="background:${strongOf(s)}"></div>`;
+    if (s.art && !s.art_missing) {
+      const box = el('div', { class: 'img' }, `<img loading="lazy" src="../${esc(s.art)}" alt="${esc(s.label)}">${sw}`);
+      box.onclick = () => { const lb = $('#lightbox'); lb.querySelector('img').src = `../${s.art}`; lb.querySelector('div').textContent = `${s.label} · ${s.art}`; lb.style.display = 'flex'; };
+      card.append(box);
+    } else {
+      card.append(el('div', { class: 'img plain' }, `${sw}<div class="big">${esc(s.label)}</div><div class="p">${esc(s.purpose || kindWord(s) + ', ' + sizeText(s))}${s.art_missing ? `<br><i>image missing: ${esc(s.art)}</i>` : ''}</div>`));
+    }
+    card.append(el('div', { class: 'cap' }, `<b>${esc(s.label)}</b><span class="t">at ${clock(st.t0)}</span>`));
+    strip.append(card);
+  });
+}
+$('#lightbox').onclick = () => { $('#lightbox').style.display = 'none'; };
+
+function artEmpty() { if (!$('#strip').children.length) $('#strip').innerHTML = '<div class="hint">No space has `art` or a `purpose` yet.</div>'; }
+function renderRooms() {
+  const m = M(), sp = byId(), box = $('#roomCards');
+  box.innerHTML = '';
+  const order = routeOrder(m).map((st) => sp[st.space]);
+  m.spaces.forEach((s) => { if (!order.includes(s)) order.push(s); });
+  const lists = [['furniture', 'Furniture'], ['read', 'Things to read'], ['lights', 'Light'], ['notes', 'Notes']];
+  const empty = order.filter((s) => !s.purpose && !lists.some(([k]) => s[k].length));
+  for (const s of order) {
+    if (empty.includes(s)) continue;
+    let h = `<div class="sw" style="background:${strongOf(s)}"></div><h3>${esc(s.label)} <span class="id">${esc(s.id)}</span></h3>`;
+    h += `<div class="m">${kindWord(s)} · ${sizeText(s)}${hasCeiling(s) ? `, ${f1(s.h)} m high` : ''} · ${levelText(s)} · ${area(s.w * s.d)} m²</div>`;
+    if (s.purpose) h += `<div class="purpose">${esc(s.purpose)}</div>`;
+    for (const [k, title] of lists) if (s[k].length) h += `<h4>${title}</h4><ul>${s[k].map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
+    box.append(el('div', { class: 'panel room' }, h));
+  }
+  if (empty.length) box.append(el('div', { class: 'panel room rest' }, `<h4 style="margin-top:0">Also in the design, nothing listed yet</h4><ul>${empty.map((s) =>
+    `<li><b>${esc(s.label)}</b> <span class="m">${kindWord(s)} · ${sizeText(s)} · ${levelText(s)}</span></li>`).join('')}</ul>`));
+}
+
+// ------------------------------------------------------------------ route diagram
+function lanes() {
+  const L = [];
+  return (x0, x1) => { for (let i = 0; ; i++) { if (L[i] === undefined || L[i] < x0) { L[i] = x1; return i; } } };
+}
+function renderRoute() {
+  const m = M(), sp = byId(), box = $('#routeBox');
+  const W = Math.max(600, box.clientWidth - 28), T = m.route.time, steps = m.route.steps;
+  const padL = 46, padR = 46, k = (W - padL - padR) / Math.max(T, 1), X = (t) => padL + t * k;
+  $('#routeSub').textContent = `${steps.length} stretches · ${secs(T)} at ${m.speed} m/s · beats numbered as on the plan`;
+  // beats above the bar
+  const beatLane = lanes(), beatItems = m.beats.map((b, i) => {
+    const text = `${i + 1}  ${b.text}  ${clock(b.t)}`, w = tw(text, 12.5) + 14, x = X(b.t);
+    const anchorEnd = x + w > W - 4;
+    const x0 = anchorEnd ? x - w : x, lane = beatLane(x0, x0 + w + 8);
+    return { b, i, x, x0, w, lane, anchorEnd, text };
+  });
+  const nB = beatItems.length ? Math.max(...beatItems.map((b) => b.lane)) + 1 : 0;
+  const barY = 14 + nB * 19 + (nB ? 10 : 0), barH = 34;
+  // space labels under the bar
+  const labItems = steps.map((st, i) => {
+    const s = sp[st.space], dur = st.t1 - st.t0, name = s.label, sub = `${secs(dur)} · ${clock(st.t0)}`;
+    const w = Math.max(tw(name, 12.5, 600), tw(sub, 11.5)) + 4, cx = (X(st.t0) + X(st.t1)) / 2;
+    return { st, s, name, sub, w, cx, x0: clamp(cx - w / 2, 2, W - w - 2), lane: -1, dur };
+  });
+  // the longest stretches get labels first; short stairs and landings that do not fit in two rows keep only the bar (hover it)
+  const taken = [[], []];
+  [...labItems].sort((a, b) => b.dur - a.dur).forEach((l) => {
+    for (let lane = 0; lane < 2; lane++) {
+      if (!taken[lane].some(([a, b]) => l.x0 < b + 10 && l.x0 + l.w > a - 10)) { taken[lane].push([l.x0, l.x0 + l.w]); l.lane = lane; break; }
+    }
+  });
+  const nL = Math.max(1, ...labItems.map((l) => l.lane + 1));
+  const labY = barY + barH + 8, axisY = labY + nL * 32 + 8, profY = axisY + 30, profH = 64;
+  const ys = m.route.pts.map((p) => p.y), ymin = Math.min(...ys), ymax = Math.max(...ys), flat = ymax - ymin < 0.05;
+  const lv = m.levels.filter((l) => l >= ymin - 0.01 && l <= ymax + 0.01);
+  const H = flat ? axisY + 26 : profY + profH + 16;
+  let o = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family='${FONT}'>`;
+  // bar
+  labItems.forEach(({ st, s, dur }) => {
+    const x0 = X(st.t0), x1 = X(st.t1), w = Math.max(1, x1 - x0);
+    o += `<rect x="${x0}" y="${barY}" width="${w}" height="${barH}" fill="${fillOf(s)}" stroke="#fff" stroke-width="1.5"><title>${esc(s.label)}: ${secs(dur)}, ${f1(st.d)} m, enter at ${clock(st.t0)}</title></rect>`;
+    o += `<rect x="${x0}" y="${barY + barH - 4}" width="${w}" height="4" fill="${strongOf(s)}" pointer-events="none"/>`;
+    if (isStair(s) && w > 14) o += `<path d="M${x0 + 4} ${barY + barH - 9} L${x1 - 4} ${barY + 8}" stroke="${INK2}" stroke-width="1" fill="none" stroke-dasharray="2 2"/>`;
+    if (w > tw(Math.round(dur) + ' s', 11.5) + 8) o += `<text x="${(x0 + x1) / 2}" y="${barY + barH / 2 + 3}" font-size="11.5" text-anchor="middle" fill="${INK2}">${Math.round(dur)} s</text>`;
+  });
+  // labels
+  labItems.forEach((l) => {
+    if (l.lane < 0) return;
+    const y = labY + l.lane * 32;
+    if (l.lane > 0 || Math.abs(l.cx - (l.x0 + l.w / 2)) > 2) o += `<path d="M${l.cx} ${barY + barH} L${l.cx} ${y + 2}" stroke="${FAINT}" stroke-width=".8"/>`;
+    o += `<text x="${l.x0 + l.w / 2}" y="${y + 12}" font-size="12.5" font-weight="600" text-anchor="middle" fill="${INK}">${esc(l.name)}</text>`;
+    o += `<text x="${l.x0 + l.w / 2}" y="${y + 26}" font-size="11.5" text-anchor="middle" fill="${MUTED}">${l.sub}</text>`;
+  });
+  // beats
+  beatItems.forEach((b) => {
+    const y = 14 + b.lane * 19;
+    o += `<path d="M${b.x} ${y + 4} L${b.x} ${barY}" stroke="${INK2}" stroke-width="1"/><circle cx="${b.x}" cy="${barY}" r="3.5" fill="${INK2}"/>`;
+    o += `<text x="${b.anchorEnd ? b.x - 5 : b.x + 5}" y="${y + 4}" font-size="12.5" text-anchor="${b.anchorEnd ? 'end' : 'start'}" fill="${INK}"><tspan font-weight="700">${b.i + 1}</tspan> ${esc(b.b.text)} <tspan fill="${MUTED}">${clock(b.b.t)}</tspan></text>`;
+  });
+  // time axis
+  const step = [5, 10, 15, 30, 60, 120, 300, 600].find((s) => s * k >= 64) || 600;
+  o += `<path d="M${padL} ${axisY} L${X(T)} ${axisY}" stroke="${FAINT}"/>`;
+  for (let t = 0; t <= T + 1e-6; t += step) o += `<path d="M${X(t)} ${axisY} L${X(t)} ${axisY + 5}" stroke="${FAINT}"/><text x="${X(t)}" y="${axisY + 18}" font-size="11" text-anchor="middle" fill="${MUTED}">${clock(t)}</text>`;
+  o += `<text x="${X(T) + 6}" y="${axisY + 4}" font-size="12" font-weight="650" fill="${INK}">${clock(T)}</text>`;
+  // level profile
+  if (!flat) {
+    const Y = (y) => profY + profH - ((y - ymin) / (ymax - ymin)) * (profH - 10) - 5;
+    let lastY = -1e9;
+    lv.sort((a, b) => b - a).forEach((l) => {
+      o += `<path d="M${padL} ${Y(l)} L${X(T)} ${Y(l)}" stroke="${mix(levelColor(l), '#ffffff', 0.3)}" stroke-dasharray="3 3"/>`;
+      if (Y(l) - lastY >= 11) { o += `<text x="${padL - 6}" y="${Y(l) + 4}" font-size="11" text-anchor="end" fill="${MUTED}">${lvl(l)}</text>`; lastY = Y(l); }
+    });
+    o += `<path d="${m.route.pts.map((p, i) => `${i ? 'L' : 'M'}${X(p.t).toFixed(1)} ${Y(p.y).toFixed(1)}`).join(' ')}" stroke="${ROUTE}" stroke-width="2" fill="none"/>`;
+    o += `<text x="${X(T) + 6}" y="${profY + profH / 2}" font-size="11" fill="${MUTED}">floor</text>`;
+  }
+  box.innerHTML = o + '</svg>';
+}
+
+// ------------------------------------------------------------------ plan
+const plan = { k: 0, vx: 0, vz: 0, level: null, fitted: false, pinned: null };
+function planSize() {
+  const m = M(), box = $('#planBox'), b = m.bounds, W = box.clientWidth;
+  const aspect = (b[3] - b[1] + 8) / (b[2] - b[0] + 8);
+  const H = Math.round(clamp(W * aspect, 380, window.innerHeight * 0.74));
+  box.style.height = H + 'px';
+  return [W, H];
+}
+function fitPlan() {
+  const m = M(), b = m.bounds, [W, H] = planSize();
+  const mg = 3.5, bw = b[2] - b[0] + 2 * mg, bh = b[3] - b[1] + 2 * mg;
+  plan.k = Math.min(W / bw, H / bh);
+  plan.vx = (b[0] + b[2]) / 2 - W / plan.k / 2;
+  plan.vz = (b[1] + b[3]) / 2 - H / plan.k / 2;
+  plan.fitted = true;
+}
+function visibleAt(s) { return plan.level === null || spaceLevels(s).some((l) => Math.abs(l - plan.level) < 0.01); }
+function depth(s, sp) { let d = 0, p = s.parent; while (p) { d++; p = sp[p].parent; } return d; }
+function wallLine(w) {
+  const off = w.t / 2 * ({ N: -1, S: 1, E: 1, W: -1 }[w.side]);
+  return w.fixed + off;
+}
+const pt = (axis, along, fixed) => (axis === 'x' ? [along, fixed] : [fixed, along]);
+
+function renderPlan() {
+  const m = M(), sp = byId(), box = $('#planBox');
+  const [W, H] = planSize();
+  if (!plan.fitted) fitPlan();
+  const k = plan.k, X = (x) => (x - plan.vx) * k, Z = (z) => (z - plan.vz) * k;
+  let o = `<svg width="${W}" height="${H}" font-family='${FONT}'><defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 L0 6" stroke="rgba(40,44,50,.16)" stroke-width="1.2"/></pattern>
+    <pattern id="snow" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="rgba(90,110,125,.22)"/></pattern></defs>`;
+  o += `<rect width="${W}" height="${H}" fill="${PAPER}"/>`;
+  // grid
+  const g1 = k >= 7 ? 1 : k >= 1.5 ? 5 : 25, g2 = g1 === 1 ? 5 : g1 * 5;
+  const gx0 = Math.ceil(plan.vx / g1), gx1 = Math.floor((plan.vx + W / k) / g1);
+  const gz0 = Math.ceil(plan.vz / g1), gz1 = Math.floor((plan.vz + H / k) / g1);
+  let grid = '';
+  for (let i = gx0; i <= gx1; i++) { const major = (i * g1) % g2 === 0; grid += `<path d="M${X(i * g1).toFixed(1)} 0 V${H}" stroke="${major ? '#dcd6cb' : '#ece8e0'}"/>`; if (major) grid += `<text x="${X(i * g1) + 3}" y="11" font-size="9.5" fill="${FAINT}">${i * g1}</text>`; }
+  for (let i = gz0; i <= gz1; i++) { const major = (i * g1) % g2 === 0; grid += `<path d="M0 ${Z(i * g1).toFixed(1)} H${W}" stroke="${major ? '#dcd6cb' : '#ece8e0'}"/>`; if (major) grid += `<text x="3" y="${Z(i * g1) - 3}" font-size="9.5" fill="${FAINT}">${i * g1}</text>`; }
+  o += grid;
+  // spaces
+  const order = [...m.spaces].sort((a, b) => (a.kind === 'outdoor' ? 0 : 1) - (b.kind === 'outdoor' ? 0 : 1) || a.level - b.level || depth(a, sp) - depth(b, sp));
+  for (const s of order) {
+    const vis = visibleAt(s), op = vis ? 1 : 0.15;
+    const x = X(s.x0), y = Z(s.z0), w = s.w * k, h = s.d * k;
+    o += `<g opacity="${op}"><rect data-id="${s.id}" x="${x}" y="${y}" width="${w}" height="${h}" fill="${fillOf(s)}" ${s.kind === 'deck' ? 'fill-opacity=".92"' : ''}/>`;
+    if (s.kind === 'outdoor') o += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#snow)" stroke="#a9b6bf" stroke-dasharray="5 4" pointer-events="none"/>`;
+    if (s.kind === 'deck') o += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#hatch)" pointer-events="none"/>`;
+    if (isStair(s)) {
+      const along = s.rise === 'N' || s.rise === 'S', run = along ? s.d : s.w, n = Math.max(2, Math.round(Math.abs(s.top - s.level) / 0.175));
+      const every = Math.max(1, Math.ceil(3 / (run / n * k)));
+      let p = '';
+      for (let i = 1; i < n; i += every) {
+        const f = i / n;
+        if (along) { const zz = Z(s.z0 + s.d * f); p += `M${x} ${zz} H${x + w}`; } else { const xx = X(s.x0 + s.w * f); p += `M${xx} ${y} V${y + h}`; }
+      }
+      o += `<path d="${p}" stroke="rgba(40,44,50,.35)" stroke-width=".8" pointer-events="none"/>`;
+      const c = [x + w / 2, y + h / 2], d = { N: [0, -1], S: [0, 1], E: [1, 0], W: [-1, 0] }[s.rise], L = (along ? h : w) * 0.38;
+      const a = [c[0] - d[0] * L, c[1] - d[1] * L], b = [c[0] + d[0] * L, c[1] + d[1] * L];
+      o += `<path d="M${a[0]} ${a[1]} L${b[0]} ${b[1]}" stroke="${INK2}" stroke-width="1.3" pointer-events="none"/><circle cx="${a[0]}" cy="${a[1]}" r="2.2" fill="${INK2}"/>`;
+      o += `<path d="M${b[0] - d[0] * 7 - d[1] * 4} ${b[1] - d[1] * 7 + d[0] * 4} L${b[0]} ${b[1]} L${b[0] - d[0] * 7 + d[1] * 4} ${b[1] - d[1] * 7 - d[0] * 4}" stroke="${INK2}" stroke-width="1.3" fill="none"/>`;
+    }
+    o += '</g>';
+  }
+  // walls (cut at 1.2 m above each floor), rails
+  for (const w of m.walls) {
+    const s = sp[w.space], vis = visibleAt(s);
+    const base = isStair(s) ? Math.min(s.level, s.top) : s.level, cut = base + (w.rail ? 0.5 : 1.2);
+    const line = wallLine(w);
+    for (const p of w.pieces) {
+      if (!(p[2] <= cut + 1e-3 && p[3] >= cut - 1e-3)) continue;
+      const ext = !w.rail && (w.side === 'N' || w.side === 'S') ? w.t : 0;
+      const u0 = p[0] - (Math.abs(p[0] - w.lo) < 1e-3 ? ext : 0), u1 = p[1] + (Math.abs(p[1] - w.hi) < 1e-3 ? ext : 0);
+      const [ax, az] = pt(w.axis, u0, line), [bx, bz] = pt(w.axis, u1, line);
+      o += w.rail
+        ? `<path d="M${X(ax)} ${Z(az)} L${X(bx)} ${Z(bz)}" stroke="${INK2}" stroke-width="1.1" opacity="${vis ? 0.85 : 0.12}"/>`
+        : `<path d="M${X(ax)} ${Z(az)} L${X(bx)} ${Z(bz)}" stroke="${INK}" stroke-width="${Math.max(1.8, w.t * k)}" opacity="${vis ? 1 : 0.15}"/>`;
+    }
+  }
+  // openings: door leaves, windows
+  for (const l of m.links) {
+    const a = sp[l.a], b = l.b ? sp[l.b] : null, vis = visibleAt(a) || (b && visibleAt(b));
+    if (l.kind === 'window') {
+      for (const line of [...new Set([l.line_a, l.line_b])]) {
+        const t = 0.1, side = l.side, off = (line === l.line_a ? 1 : -1) * t / 2 * ({ N: -1, S: 1, E: 1, W: -1 }[side]);
+        const [ax, az] = pt(l.axis, l.u0, line + (l.mode === 'adjacent' || l.mode === 'outside' ? off : 0)), [bx, bz] = pt(l.axis, l.u1, line + (l.mode === 'adjacent' || l.mode === 'outside' ? off : 0));
+        o += `<path d="M${X(ax)} ${Z(az)} L${X(bx)} ${Z(bz)}" stroke="${GLASS}" stroke-width="${Math.max(2.2, 0.08 * k)}" opacity="${vis ? 1 : 0.2}"><title>window ${f1(l.w)} m, sill ${f2(l.y0 - l.base)} m${l.label ? ' · ' + esc(l.label) : ''}</title></path>`;
+      }
+    } else if (l.kind === 'door') {
+      // swing into the room rather than the corridor or the outside
+      const intoB = b && !(b.kind === 'corridor' || b.kind === 'outdoor') && !(a.kind !== 'corridor' && a.kind !== 'outdoor' && l.mode === 'nested');
+      const line = intoB ? l.line_b : l.line_a, dir = intoB ? l.n : [-l.n[0], -l.n[1]];
+      const [hx, hz] = pt(l.axis, l.u0, line), [ex, ez] = pt(l.axis, l.u1, line);
+      const lx = hx + dir[0] * l.w, lz = hz + dir[1] * l.w;
+      const A = [X(lx) - X(hx), Z(lz) - Z(hz)], B = [X(ex) - X(hx), Z(ez) - Z(hz)], sweep = A[0] * B[1] - A[1] * B[0] > 0 ? 1 : 0;
+      o += `<g opacity="${vis ? 1 : 0.2}"><path d="M${X(hx)} ${Z(hz)} L${X(lx)} ${Z(lz)}" stroke="${INK2}" stroke-width="1.2"/><path d="M${X(lx)} ${Z(lz)} A${l.w * k} ${l.w * k} 0 0 ${sweep} ${X(ex)} ${Z(ez)}" stroke="${INK2}" stroke-width=".8" stroke-dasharray="2 2" fill="none"/><title>door ${f1(l.w)} m${l.label ? ' · ' + esc(l.label) : ''}</title></g>`;
+    }
+  }
+  // landmarks
+  for (const lm of m.landmarks) {
+    const [x, z] = lm.at;
+    o += lm.shape === 'box'
+      ? `<rect x="${X(x - lm.w / 2)}" y="${Z(z - lm.d / 2)}" width="${lm.w * k}" height="${lm.d * k}" fill="${LANDMARK}"/>`
+      : `<circle cx="${X(x)}" cy="${Z(z)}" r="${Math.max(3, lm.r * k)}" fill="${LANDMARK}"/>`;
+  }
+  // section cuts
+  for (const s of m.sections) {
+    const [ax, az] = s.from, [bx, bz] = s.to, dx = bx - ax, dz = bz - az, L = Math.hypot(dx, dz), v = [dz / L, -dx / L];
+    o += `<path d="M${X(ax)} ${Z(az)} L${X(bx)} ${Z(bz)}" stroke="#7a5a8c" stroke-width="1.2" stroke-dasharray="10 4 2 4" opacity=".8"/>`;
+    for (const [px, pz] of [[ax, az], [bx, bz]]) {
+      const sx = X(px), sz = Z(pz);
+      o += `<path d="M${sx} ${sz} L${sx + v[0] * 16} ${sz + v[1] * 16}" stroke="#7a5a8c" stroke-width="1.6"/><path d="M${sx + v[0] * 16 - v[1] * 4 - v[0] * 5} ${sz + v[1] * 16 + v[0] * 4 - v[1] * 5} L${sx + v[0] * 16} ${sz + v[1] * 16} L${sx + v[0] * 16 + v[1] * 4 - v[0] * 5} ${sz + v[1] * 16 - v[0] * 4 - v[1] * 5}" stroke="#7a5a8c" stroke-width="1.6" fill="none"/>`;
+      o += `<circle cx="${sx}" cy="${sz}" r="9" fill="#fff" stroke="#7a5a8c" stroke-width="1.2"/><text x="${sx}" y="${sz + 4}" font-size="11" font-weight="700" text-anchor="middle" fill="#7a5a8c">${esc(s.name)}</text>`;
+    }
+  }
+  // sightlines
+  for (const s of m.sightlines) {
+    const end = s.clear ? s.to : s.block, col = s.clear ? SIGHT : BLOCK;
+    o += `<path d="M${X(s.from[0])} ${Z(s.from[2])} L${X(end[0])} ${Z(end.length === 3 ? end[2] : end[1])}" stroke="${col}" stroke-width="1.6" stroke-dasharray="6 4"><title>sightline ${esc(s.label)}: ${s.clear ? 'clear' : 'blocked by the ' + esc(s.blocked_by)}, ${f1(s.len)} m</title></path>`;
+    o += `<circle cx="${X(s.from[0])}" cy="${Z(s.from[2])}" r="3.5" fill="#fff" stroke="${col}" stroke-width="1.6"/>`;
+    if (!s.clear) { const bx = X(s.block[0]), bz = Z(s.block[1]); o += `<path d="M${bx - 5} ${bz - 5} L${bx + 5} ${bz + 5} M${bx + 5} ${bz - 5} L${bx - 5} ${bz + 5}" stroke="${BLOCK}" stroke-width="2.2"/>`; }
+  }
+  // route
+  const P = m.route.pts.map((p) => [X(p.x), Z(p.z)]);
+  o += `<path d="${P.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ')}" stroke="#fff" stroke-width="5" fill="none" stroke-linejoin="round" opacity=".7"/>`;
+  o += `<path d="${P.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ')}" stroke="${ROUTE}" stroke-width="2.4" fill="none" stroke-linejoin="round"/>`;
+  let acc = 40;
+  for (let i = 1; i < P.length; i++) {
+    const [ax, az] = P[i - 1], [bx, bz] = P[i], L = Math.hypot(bx - ax, bz - az);
+    if (L < 1e-6) continue;
+    const ux = (bx - ax) / L, uz = (bz - az) / L;
+    let d = acc;
+    while (d < L) { const cx = ax + ux * d, cz = az + uz * d; o += `<path d="M${cx - ux * 6 - uz * 4} ${cz - uz * 6 + ux * 4} L${cx + ux * 3} ${cz + uz * 3} L${cx - ux * 6 + uz * 4} ${cz - uz * 6 - ux * 4}Z" fill="${ROUTE}"/>`; d += 90; }
+    acc = d - L;
+  }
+  o += `<circle cx="${P[0][0]}" cy="${P[0][1]}" r="6" fill="${ROUTE}" stroke="#fff" stroke-width="2"/>`;
+  const E = P[P.length - 1];
+  o += `<rect x="${E[0] - 6}" y="${E[1] - 6}" width="12" height="12" fill="${ROUTE}" stroke="#fff" stroke-width="2"/>`;
+  // labels: spaces (largest first), then avoid each other, the pins and the corner furniture
+  const placed = [[W - 64, 0, W, 70], [0, H - 44, 190, H]];
+  const hit = (r) => placed.some((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]);
+  m.beats.forEach((b) => { placed.push([X(b.x) - 10, Z(b.z) - 10, X(b.x) + 10, Z(b.z) + 10]); });
+  let labels = '';
+  const sorted = order.filter(visibleAt).sort((a, b) => b.w * b.d - a.w * a.d);
+  for (const s of sorted) {
+    const name = s.label, dim = isStair(s) ? `${sizeText(s)} · ${lvl(s.level)}→${lvl(s.top)}` : `${sizeText(s)}${s.kind === 'deck' ? ' · ' + lvl(s.level) : s.kind !== 'outdoor' ? ' · h ' + f1(s.h) : ''}`;
+    const nw = tw(name, 12, 650), dw = tw(dim, 11), bw = Math.max(nw, dw) + 8;
+    const x0 = X(s.x0), y0 = Z(s.z0), x1 = X(s.x1), y1 = Z(s.z1), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const ital = s.kind === 'outdoor' ? ' font-style="italic"' : '';
+    const tries = [];
+    const fr = [0.5, 0.32, 0.68, 0.2, 0.8];
+    for (const fy of fr) for (const fx of [0.5, 0.3, 0.7]) {
+      const px = x0 + (x1 - x0) * fx, py = y0 + (y1 - y0) * fy;
+      if (bw < x1 - x0 - 4 && 30 < y1 - y0 - 4) tries.push({ r: [px - bw / 2, py - 15, px + bw / 2, py + 15], two: true, inside: true });
+    }
+    for (const fy of fr) for (const fx of [0.5, 0.3, 0.7]) {
+      const px = x0 + (x1 - x0) * fx, py = y0 + (y1 - y0) * fy;
+      if (nw + 8 < x1 - x0 - 4 && 16 < y1 - y0 - 2) tries.push({ r: [px - nw / 2 - 4, py - 8, px + nw / 2 + 4, py + 8], two: false, inside: true });
+    }
+    const outs = [];
+    for (const [dx, dy] of [[0, -1], [0, 1], [1, 0], [-1, 0]]) {
+      const ox = dx > 0 ? x1 + 8 + bw / 2 : dx < 0 ? x0 - 8 - bw / 2 : cx;
+      const oy = dy > 0 ? y1 + 8 + 15 : dy < 0 ? y0 - 8 - 15 : cy;
+      outs.push({ r: [ox - bw / 2, oy - 15, ox + bw / 2, oy + 15], two: true, out: [dx, dy] });
+    }
+    // outside spots that do not cover another space first, then any
+    const anc = new Set(); for (let p = s.parent; p; p = sp[p].parent) anc.add(p);
+    const onOther = (r) => sorted.some((o) => o !== s && !anc.has(o.id) && o.kind !== 'outdoor' && r[0] < X(o.x1) && r[2] > X(o.x0) && r[1] < Z(o.z1) && r[3] > Z(o.z0));
+    tries.push(...outs.filter((t) => !onOther(t.r)), ...outs.filter((t) => onOther(t.r)));
+    const ok = tries.find((t) => t.r[0] >= 0 && t.r[2] <= W && t.r[1] >= 0 && t.r[3] <= H && !hit(t.r));
+    if (!ok) continue;
+    placed.push(ok.r);
+    const lx = (ok.r[0] + ok.r[2]) / 2, ly = (ok.r[1] + ok.r[3]) / 2;
+    if (ok.out) {
+      const ex = clamp(lx, x0, x1), ey = clamp(ly, y0, y1);
+      const sx = ok.out[0] > 0 ? ok.r[0] : ok.out[0] < 0 ? ok.r[2] : lx, sy = ok.out[1] > 0 ? ok.r[1] : ok.out[1] < 0 ? ok.r[3] : ly;
+      labels += `<path d="M${sx} ${sy} L${ex} ${ey}" stroke="${FAINT}" stroke-width=".8"/><circle cx="${ex}" cy="${ey}" r="1.8" fill="${FAINT}"/>`;
+    }
+    const halo = `stroke="${PAPER}" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round"`;
+    if (ok.two) labels += `<text x="${lx}" y="${ly - 2}" font-size="12" font-weight="650" text-anchor="middle" fill="${INK}" ${halo}${ital}>${esc(name)}</text><text x="${lx}" y="${ly + 11}" font-size="11" text-anchor="middle" fill="${MUTED}" ${halo}>${esc(dim)}</text>`;
+    else labels += `<text x="${lx}" y="${ly + 4}" font-size="12" font-weight="650" text-anchor="middle" fill="${INK}" ${halo}${ital}>${esc(name)}</text>`;
+  }
+  for (const lm of m.landmarks) {
+    const x = X(lm.at[0]), z = Z(lm.at[1]), t = `${lm.label} · ${f1(lm.h)} m`, w = tw(t, 11.5, 600) + 8;
+    const cand = [[x + 9, z - 8], [x - w - 9, z - 8], [x - w / 2, z + 9], [x - w / 2, z - 25]].map(([a, b]) => [a, b, a + w, b + 16]).find((r) => !hit(r));
+    if (cand) { placed.push(cand); labels += `<text x="${cand[0] + 4}" y="${cand[1] + 12}" font-size="11.5" font-weight="600" fill="${LANDMARK}" stroke="${PAPER}" stroke-width="3" paint-order="stroke">${esc(t)}</text>`; }
+  }
+  o += labels;
+  // beat pins
+  m.beats.forEach((b, i) => { o += `<g><circle cx="${X(b.x)}" cy="${Z(b.z)}" r="9" fill="${INK2}" stroke="#fff" stroke-width="1.5"/><text x="${X(b.x)}" y="${Z(b.z) + 4}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#fff">${i + 1}</text><title>${esc(b.text)} (${clock(b.t)})</title></g>`; });
+  // highlight
+  const hl = plan.pinned || plan.hover;
+  if (hl && sp[hl]) { const s = sp[hl]; o += `<rect x="${X(s.x0)}" y="${Z(s.z0)}" width="${s.w * k}" height="${s.d * k}" fill="none" stroke="${INK}" stroke-width="2" pointer-events="none"/>`; }
+  // north arrow and scale bar
+  o += `<g transform="translate(${W - 34},38)"><circle r="17" fill="#fff" stroke="${INK2}" stroke-width="1"/><path d="M0 -12 L6 7 L0 3 L-6 7Z" fill="${INK2}"/><text y="-21" font-size="11" font-weight="700" text-anchor="middle" fill="${INK2}" dy="-2">N</text></g>`;
+  const sb = [1, 2, 5, 10, 20, 50, 100, 200].find((v) => v * k >= 70) || 200, sbw = sb * k;
+  o += `<g transform="translate(18,${H - 22})"><rect width="${sbw}" height="6" fill="#fff" stroke="${INK2}"/><rect width="${sbw / 2}" height="6" fill="${INK2}"/><text y="-5" font-size="10.5" fill="${INK2}">0</text><text x="${sbw}" y="-5" font-size="10.5" fill="${INK2}" text-anchor="middle">${sb} m</text><text x="${sbw + 14}" y="6" font-size="10.5" fill="${MUTED}">grid ${g1} m${g2 !== g1 ? ` / ${g2} m` : ''}</text></g>`;
+  o += '</svg>';
+  const tip = $('#tip');
+  box.innerHTML = o;
+  box.append(tip);
+}
+
+function planUI() {
+  const m = M(), bar = $('#planBar');
+  bar.innerHTML = '';
+  const levels = [...new Set(m.spaces.filter((s) => !isStair(s)).map((s) => +s.level.toFixed(2)))].sort((a, b) => a - b);
+  if (levels.length > 1) {
+    bar.append(el('span', {}, 'Levels'));
+    const mk = (label, v, col) => {
+      const c = el('button', { class: 'chip' + (plan.level === v ? ' on' : '') }, (col ? `<i style="background:${col}"></i>` : '') + label);
+      c.onclick = () => { plan.level = v; planUI(); renderPlan(); };
+      bar.append(c);
+    };
+    mk('all', null);
+    levels.forEach((l) => mk(lvl(l), l, levelColor(l)));
+  } else {
+    bar.append(el('span', {}, `<span class="chip" style="cursor:default"><i style="background:${levelColor(levels[0] ?? 0)}"></i>one level, ${lvl(levels[0] ?? 0)}</span>`));
+  }
+  bar.append(el('span', { class: 'spacer' }));
+  bar.append(el('span', { class: 'hint' }, 'drag to pan · Ctrl + scroll or buttons to zoom · hover a space for details'));
+  for (const [t, f] of [['−', 1 / 1.5], ['+', 1.5], ['fit', 0]]) {
+    const b = el('button', { class: 'btn' }, t);
+    b.onclick = () => { if (!f) fitPlan(); else zoomPlan(f, $('#planBox').clientWidth / 2, $('#planBox').clientHeight / 2); renderPlan(); };
+    bar.append(b);
+  }
+  const lg = $('#planLegend');
+  lg.innerHTML = `<span><svg width="26" height="8"><path d="M1 4 H25" stroke="${ROUTE}" stroke-width="2.4"/></svg>route</span>` +
+    `<span><svg width="26" height="8"><path d="M1 4 H25" stroke="${INK}" stroke-width="3"/></svg>wall</span>` +
+    `<span><svg width="26" height="8"><path d="M1 4 H25" stroke="${INK2}" stroke-width="1.1"/></svg>rail</span>` +
+    `<span><svg width="26" height="8"><path d="M1 4 H25" stroke="${GLASS}" stroke-width="3"/></svg>window</span>` +
+    `<span><svg width="26" height="8"><path d="M1 4 H25" stroke="${SIGHT}" stroke-width="1.6" stroke-dasharray="6 4"/></svg>sightline (red: blocked)</span>` +
+    `<span><svg width="26" height="8"><path d="M1 4 H25" stroke="#7a5a8c" stroke-width="1.2" stroke-dasharray="10 4 2 4"/></svg>section cut</span>` +
+    `<span><svg width="14" height="14"><rect width="14" height="14" fill="#cfd8e6"/><path d="M0 14 L14 0" stroke="rgba(40,44,50,.3)"/></svg>gallery / deck</span>` +
+    `<span><svg width="14" height="14"><rect width="14" height="14" fill="#e8edf0" stroke="#a9b6bf" stroke-dasharray="3 2"/></svg>outdoor</span>`;
+  $('#beatList').innerHTML = m.beats.map((b, i) => `<li><span class="pin">${i + 1}</span><span class="t">${clock(b.t)}</span><span>${esc(b.text)}</span></li>`).join('');
+}
+function zoomPlan(f, sx, sy) {
+  const wx = plan.vx + sx / plan.k, wz = plan.vz + sy / plan.k;
+  plan.k = clamp(plan.k * f, 0.4, 400);
+  plan.vx = wx - sx / plan.k; plan.vz = wz - sy / plan.k;
+}
+(function planEvents() {
+  const box = $('#planBox');
+  let drag = null, raf = 0;
+  const redraw = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; renderPlan(); }); };
+  box.addEventListener('wheel', (e) => {
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    const r = box.getBoundingClientRect();
+    zoomPlan(Math.exp(-e.deltaY * 0.004), e.clientX - r.left, e.clientY - r.top);
+    redraw();
+  }, { passive: false });
+  box.addEventListener('dblclick', (e) => { const r = box.getBoundingClientRect(); zoomPlan(1.8, e.clientX - r.left, e.clientY - r.top); redraw(); });
+  box.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, vx: plan.vx, vz: plan.vz, moved: false }; box.setPointerCapture(e.pointerId); });
+  box.addEventListener('pointermove', (e) => {
+    const r = box.getBoundingClientRect();
+    if (drag) {
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 3) { drag.moved = true; box.classList.add('drag'); }
+      if (drag.moved) { plan.vx = drag.vx - dx / plan.k; plan.vz = drag.vz - dy / plan.k; $('#tip').style.display = 'none'; redraw(); return; }
+    }
+    // hover: the topmost space under the pointer
+    const wx = plan.vx + (e.clientX - r.left) / plan.k, wz = plan.vz + (e.clientY - r.top) / plan.k;
+    const sp = byId(), under = M().spaces.filter((s) => visibleAt(s) && inRect(s, wx, wz, 0)).sort((a, b) => depth(b, sp) - depth(a, sp) || spaceLevel(b) - spaceLevel(a));
+    const s = under[0];
+    const id = s ? s.id : null;
+    if (id !== plan.hover) { plan.hover = id; redraw(); }
+    showTip(plan.pinned ? sp[plan.pinned] : s, e.clientX - r.left, e.clientY - r.top);
+  });
+  box.addEventListener('pointerup', (e) => {
+    box.classList.remove('drag');
+    if (drag && !drag.moved) { plan.pinned = plan.pinned === plan.hover ? null : plan.hover; redraw(); }
+    drag = null;
+  });
+  box.addEventListener('pointerleave', () => { if (!plan.pinned) { plan.hover = null; $('#tip').style.display = 'none'; redraw(); } });
+})();
+function showTip(s, x, y) {
+  const tip = $('#tip'), box = $('#planBox');
+  if (!s) { tip.style.display = 'none'; return; }
+  tip.innerHTML = `<b>${esc(s.label)}</b> <span class="m">${kindWord(s)}</span><br>${sizeText(s)}${hasCeiling(s) ? `, ${f1(s.h)} m high` : ''} · ${area(s.w * s.d)} m²<br>${levelText(s)}` +
+    (s.purpose ? `<div style="margin-top:4px">${esc(s.purpose)}</div>` : '') + (plan.pinned ? '<div class="m" style="margin-top:4px">pinned: click again to release</div>' : '');
+  tip.style.display = 'block';
+  const tw_ = tip.offsetWidth, th = tip.offsetHeight;
+  tip.style.left = clamp(x + 16, 4, box.clientWidth - tw_ - 4) + 'px';
+  tip.style.top = clamp(y + 16, 4, box.clientHeight - th - 4) + 'px';
+}
+
+// ------------------------------------------------------------------ sections
+function clipSeg(ax, az, bx, bz, r) {
+  let t0 = 0, t1 = 1;
+  const dx = bx - ax, dz = bz - az, p = [-dx, dx, -dz, dz], q = [ax - r.x0, r.x1 - ax, az - r.z0, r.z1 - az];
+  for (let i = 0; i < 4; i++) {
+    if (Math.abs(p[i]) < 1e-12) { if (q[i] < 0) return null; continue; }
+    const t = q[i] / p[i];
+    if (p[i] < 0) { if (t > t1) return null; if (t > t0) t0 = t; } else { if (t < t0) return null; if (t < t1) t1 = t; }
+  }
+  return t1 - t0 > 1e-6 ? [t0, t1] : null;
+}
+function figureSVG(x, yFeet, s) {
+  // a 1.75 m person, feet at (x, yFeet), s px per metre
+  const h = 1.75 * s, hr = 0.115 * s, top = yFeet - h;
+  return `<g fill="${INK2}" opacity=".75"><circle cx="${x}" cy="${top + hr}" r="${hr}"/>` +
+    `<path d="M${x - 0.21 * s} ${top + 2.25 * hr} h${0.42 * s} l${0.03 * s} ${0.62 * s} h${-0.08 * s} l-${0.02 * s} ${-0.5 * s} l0 ${0.43 * s} l${-0.05 * s} ${0.77 * s} h${-0.09 * s} l${-0.03 * s} ${-0.7 * s} l${-0.03 * s} ${0.7 * s} h${-0.09 * s} l${-0.05 * s} ${-0.77 * s} l0 ${-0.43 * s} l${-0.02 * s} ${0.5 * s} h${-0.08 * s}Z"/></g>`;
+}
+function renderSections() {
+  const m = M(), sp = byId(), list = $('#sectionList');
+  const keep = [...list.querySelectorAll('.scroll')].map((d) => d.scrollLeft);
+  list.innerHTML = '';
+  if (!m.sections.length) { list.innerHTML = '<div class="hint">No [[section]] in the design file.</div>'; return; }
+  const avail = list.clientWidth || 1200;
+  m.sections.forEach((sec, si) => {
+    const [ax, az] = sec.from, [bx, bz] = sec.to, L = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / L, uz = (bz - az) / L;
+    const looking = (() => { const v = [uz, -ux]; return Math.abs(v[0]) > Math.abs(v[1]) ? (v[0] > 0 ? 'E' : 'W') : (v[1] > 0 ? 'S' : 'N'); })();
+    const cuts = [];
+    for (const s of m.spaces) { const c = clipSeg(ax, az, bx, bz, s); if (c) cuts.push({ s, u0: c[0] * L, u1: c[1] * L }); }
+    let ymin = m.ground ?? 0, ymax = (m.ground ?? 0) + 3;
+    cuts.forEach(({ s }) => { const [lo, hi] = isStair(s) ? [Math.min(s.level, s.top), Math.max(s.level, s.top) + s.h] : [s.level, s.level + (s.kind === 'outdoor' ? 2.5 : s.h)]; ymin = Math.min(ymin, lo); ymax = Math.max(ymax, hi); });
+    // landmarks cut or seen beyond the line (on the side we look at)
+    const lms = [];
+    for (const lm of m.landmarks) {
+      const rx = lm.at[0] - ax, rz = lm.at[1] - az, u = rx * ux + rz * uz, beyond = rx * uz - rz * ux;
+      const half = lm.shape === 'box' ? Math.max(lm.w, lm.d) / 2 : lm.r;
+      if (u < -half || u > L + half || beyond < -half || beyond > 60) continue;
+      lms.push({ lm, u, beyond: Math.max(0, beyond - half), half });
+      ymax = Math.max(ymax, lm.level + lm.h);
+    }
+    ymin -= 1.0; ymax += 1.2;
+    const padL = 54, padR = 30, s = clamp(Math.min((avail - padL - padR - 4) / L, 440 / (ymax - ymin)), 14, 60), padT = 14, padB = 34;
+    const W = Math.ceil(padL + L * s + padR), H = Math.ceil(padT + (ymax - ymin) * s + padB);
+    const X = (u) => padL + u * s, Y = (y) => padT + (ymax - y) * s;
+    let o = `<svg width="${W}" height="${H}" font-family='${FONT}'><rect width="${W}" height="${H}" fill="${PAPER}"/>`;
+    // metre grid, light
+    for (let y = Math.ceil(ymin); y <= ymax; y++) o += `<path d="M${padL} ${Y(y)} H${X(L)}" stroke="#efebe4"/>`;
+    // ground
+    if (m.ground !== null && m.ground !== undefined) {
+      o += `<rect x="${padL}" y="${Y(m.ground)}" width="${L * s}" height="${Y(ymin) - Y(m.ground)}" fill="#e9eef2"/>`;
+      o += `<path d="M${padL} ${Y(m.ground)} H${X(L)}" stroke="#93a9b8" stroke-width="1.5" stroke-dasharray="7 4"/>`;
+      o += `<text x="${X(L) - 4}" y="${Y(m.ground) - 5}" font-size="11" text-anchor="end" fill="#6f8797">snow ${lvl(m.ground)}</text>`;
+    }
+    // landmarks beyond (faint) then cut
+    for (const { lm, u, beyond, half } of lms) {
+      const x0 = X(u - half), x1 = X(u + half);
+      o += beyond > 0 ? `<rect x="${x0}" y="${Y(lm.level + lm.h)}" width="${Math.max(2, x1 - x0)}" height="${lm.h * s}" fill="none" stroke="${LANDMARK}" stroke-dasharray="4 3" opacity=".6"/>`
+        : `<rect x="${x0}" y="${Y(lm.level + lm.h)}" width="${Math.max(2, x1 - x0)}" height="${lm.h * s}" fill="${LANDMARK}" opacity=".9"/>`;
+      o += `<text x="${x1 + 4}" y="${Y(lm.level + lm.h) + 11}" font-size="11" fill="${LANDMARK}">${esc(lm.label)}${beyond > 0 ? ` (${Math.round(beyond)} m beyond)` : ''}</text>`;
+    }
+    cuts.sort((a, b) => depth(a.s, sp) - depth(b.s, sp) || (a.s.kind === 'outdoor' ? -1 : 0));
+    const labelBoxes = [];
+    for (const { s: sp_, u0, u1 } of cuts) {
+      const S = sp_, x0 = X(u0), x1 = X(u1);
+      const top = isStair(S) ? Math.max(S.level, S.top) + S.h : S.level + S.h;
+      if (S.kind === 'outdoor') {
+        o += `<path d="M${x0} ${Y(S.level)} H${x1}" stroke="#93a9b8" stroke-width="2"/>`;
+      } else if (S.kind === 'deck') {
+        o += `<rect x="${x0}" y="${Y(S.level)}" width="${x1 - x0}" height="${0.22 * s}" fill="${INK2}"/>`;
+      } else {
+        o += `<rect x="${x0}" y="${Y(top)}" width="${x1 - x0}" height="${(top - Math.min(S.level, S.top ?? S.level)) * s}" fill="${fillOf(S)}" opacity="${depth(S, sp) ? 0.55 : 0.85}"/>`;
+        if (S.walls === 'full') o += `<rect x="${x0}" y="${Y(top) - 0.14 * s}" width="${x1 - x0}" height="${0.14 * s}" fill="${INK2}"/>`;
+      }
+      if (isStair(S)) {
+        const n = 24, pts = [];
+        for (let i = 0; i <= n; i++) { const u = u0 + (u1 - u0) * i / n; pts.push([X(u), Y(floorAtS(S, ax + ux * u, az + uz * u))]); }
+        const base = Y(Math.min(S.level, S.top) - 0.15);
+        o += `<path d="M${pts[0][0]} ${base} ${pts.map((p) => `L${p[0]} ${p[1]}`).join(' ')} L${pts[n][0]} ${base}Z" fill="${INK2}" opacity=".8"/>`;
+      } else if (S.kind !== 'outdoor' && S.kind !== 'deck') {
+        o += `<rect x="${x0}" y="${Y(S.level)}" width="${x1 - x0}" height="${0.15 * s}" fill="${INK2}"/>`;
+      }
+      // walls where the cut crosses this space's sides: use the real wall pieces, so doors and windows show
+      for (const [u, px, pz] of [[u0, ax + ux * u0, az + uz * u0], [u1, ax + ux * u1, az + uz * u1]]) {
+        const d = { N: Math.abs(pz - S.z0), S: Math.abs(pz - S.z1), W: Math.abs(px - S.x0), E: Math.abs(px - S.x1) };
+        const side = Object.keys(d).sort((a, b) => d[a] - d[b])[0];
+        if (d[side] > 0.02) continue;
+        const w = m.walls.find((w) => w.space === S.id && w.side === side);
+        const along = side === 'N' || side === 'S' ? px : pz;
+        if (w) {
+          const t = Math.max(2, w.t * s), xx = X(u) + (u === u0 ? -t : 0);
+          for (const p of w.pieces) if (along >= p[0] - 1e-3 && along <= p[1] + 1e-3) o += `<rect x="${xx}" y="${Y(p[3])}" width="${w.rail ? 1.5 : t}" height="${(p[3] - p[2]) * s}" fill="${INK}"/>`;
+        }
+        for (const l of m.links) if (l.kind === 'window' && l.cuts.some((c) => c[0] === S.id && c[1] === side) && along >= l.u0 && along <= l.u1) o += `<rect x="${X(u) - 1}" y="${Y(l.y1)}" width="2.5" height="${(l.y1 - l.y0) * s}" fill="${GLASS}"/>`;
+      }
+      // label and figure
+      const ly = isStair(S) ? (S.level + S.top) / 2 + 1.2 : S.level + Math.min(S.kind === 'outdoor' ? 2 : S.h, 3) * 0.62;
+      const txt = S.label, sub = S.kind === 'outdoor' || S.kind === 'deck' ? lvl(S.level) : isStair(S) ? `${lvl(S.level)} → ${lvl(S.top)}` : `${lvl(S.level)} · h ${f1(S.h)}`;
+      const bw = Math.max(tw(txt, 11.5, 650), tw(sub, 10.5)) + 6, cx = (x0 + x1) / 2;
+      const r = [cx - bw / 2, Y(ly) - 12, cx + bw / 2, Y(ly) + 14];
+      if (bw < x1 - x0 + (isStair(S) ? 30 : 0) && !labelBoxes.some((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1])) {
+        labelBoxes.push(r);
+        o += `<text x="${cx}" y="${Y(ly)}" font-size="11.5" font-weight="650" text-anchor="middle" fill="${INK}" stroke="${PAPER}" stroke-width="3" paint-order="stroke">${esc(txt)}</text><text x="${cx}" y="${Y(ly) + 12}" font-size="10.5" text-anchor="middle" fill="${MUTED}" stroke="${PAPER}" stroke-width="3" paint-order="stroke">${sub}</text>`;
+      }
+      if (!isStair(S) && u1 - u0 > 2.2 && (S.kind !== 'corridor' || u1 - u0 > 6)) {
+        const fx = X(u0 + 0.8);
+        if (!labelBoxes.some((q) => fx + 10 > q[0] && fx - 10 < q[2] && Y(S.level + 1.75) < q[3] && Y(S.level) > q[1])) o += figureSVG(fx, Y(S.level), s);
+      }
+    }
+    // level ticks on the left, ruler at the bottom
+    const lv = [...new Set(cuts.flatMap(({ s }) => spaceLevels(s)).concat(m.ground ?? []).map((v) => +v.toFixed(2)))].sort((a, b) => a - b);
+    let lastY = 1e9;
+    for (const l of lv.reverse()) { const y = Y(l); if (Math.abs(y - lastY) < 12) continue; lastY = y; o += `<path d="M${padL - 6} ${y} H${padL}" stroke="${INK2}"/><text x="${padL - 9}" y="${y + 4}" font-size="10.5" text-anchor="end" fill="${MUTED}">${lvl(l)}</text>`; }
+    const rstep = s * 5 >= 40 ? 5 : 10;
+    o += `<path d="M${padL} ${H - padB + 8} H${X(L)}" stroke="${FAINT}"/>`;
+    for (let u = 0; u <= L + 1e-6; u += 1) { const major = Math.round(u) % rstep === 0; if (!major && s < 10) continue; o += `<path d="M${X(u)} ${H - padB + 8} V${H - padB + (major ? 14 : 11)}" stroke="${FAINT}"/>`; if (major) o += `<text x="${X(u)}" y="${H - padB + 26}" font-size="10" text-anchor="middle" fill="${MUTED}">${u} m</text>`; }
+    o += `<text x="${padL}" y="${padT + 2}" font-size="13" font-weight="700" fill="#7a5a8c" dy="8">${esc(sec.name)}</text><text x="${X(L)}" y="${padT + 2}" font-size="13" font-weight="700" fill="#7a5a8c" dy="8" text-anchor="end">${esc(sec.name)}′</text>`;
+    o += '</svg>';
+    const div = el('div', { class: 'section' });
+    div.append(el('div', { class: 'head' }, `<b>Section ${esc(sec.name)}</b><span>${esc(sec.label || '')}${sec.label ? ' · ' : ''}looking ${looking} · ${f1(L)} m · figure 1.75 m${W > avail ? ' · scroll sideways' : ''}</span>`));
+    const sc = el('div', { class: 'scroll' }, o);
+    div.append(sc);
+    list.append(div);
+    if (keep[si]) sc.scrollLeft = keep[si];
+  });
+}
+
+// ------------------------------------------------------------------ walk (three.js)
+const walk = { built: null, keys: new Set(), yaw: 0, pitch: 0, x: 0, z: 0, feet: 0, vy: 0, camY: 0, auto: null, mul: 1, lastMouse: -1e9, ceilings: true, labels: true, beatShown: -1 };
+const canvas = $('#walkBox canvas.gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: FRAME });
+renderer.setPixelRatio(FRAME ? 1 : Math.min(2, window.devicePixelRatio || 1));
+const scene = new THREE.Scene();
+const SKY = new THREE.Color('#dde4ea');
+scene.background = SKY;
+scene.fog = new THREE.Fog(SKY, 60, 320);
+const camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.05, 900);
+camera.rotation.order = 'YXZ';
+scene.add(new THREE.HemisphereLight(0xffffff, 0xeae6df, 1.9));
+const sun = new THREE.DirectionalLight(0xffffff, 1.1);
+sun.position.set(-0.45, 1, -0.3);
+scene.add(sun);
+const fill = new THREE.DirectionalLight(0xffffff, 0.5);
+fill.position.set(0.6, 0.4, 0.8);
+scene.add(fill);
+const bounce = new THREE.DirectionalLight(0xfff6ea, 0.9);   // light off the floor, so ceilings and gallery undersides are not muddy
+bounce.position.set(0.2, -1, 0.35);
+scene.add(bounce);
+
+class Geo {
+  constructor() { this.p = []; this.n = []; this.c = []; this.e = []; }
+  tri(a, b, c, col) {
+    const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+    let n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    const L = Math.hypot(...n) || 1; n = n.map((x) => x / L);
+    for (const p of [a, b, c]) { this.p.push(...p); this.n.push(...n); this.c.push(col.r, col.g, col.b); }
+  }
+  quad(a, b, c, d, col, edges = false) { this.tri(a, b, c, col); this.tri(a, c, d, col); if (edges) this.e.push(...a, ...b, ...b, ...c, ...c, ...d, ...d, ...a); }
+  box(x0, y0, z0, x1, y1, z1, col, edges = true) {
+    if (x1 - x0 < 1e-4 || y1 - y0 < 1e-4 || z1 - z0 < 1e-4) return;
+    const P = (i) => [i & 1 ? x1 : x0, i & 2 ? y1 : y0, i & 4 ? z1 : z0];
+    const faces = [[0, 4, 6, 2], [1, 3, 7, 5], [0, 1, 5, 4], [2, 6, 7, 3], [0, 2, 3, 1], [4, 5, 7, 6]];
+    for (const f of faces) this.quad(P(f[0]), P(f[1]), P(f[2]), P(f[3]), col);
+    if (edges) for (const [a, b] of [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]]) this.e.push(...P(a), ...P(b));
+  }
+  mesh(mat) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3));
+    g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3));
+    return new THREE.Mesh(g, mat);
+  }
+  lines(mat) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.e, 3)); return new THREE.LineSegments(g, mat); }
+}
+const MAT = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+const MAT_GROUND = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.FrontSide });
+const MAT_GLASS = new THREE.MeshLambertMaterial({ color: 0xa9d0ea, transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false });
+const MAT_EDGE = new THREE.LineBasicMaterial({ color: 0x4a5058, transparent: true, opacity: 0.24 });
+const C = (hex) => new THREE.Color(hex);
+
+function buildWalk() {
+  const m = M(), sp = byId();
+  if (walk.built) { scene.remove(walk.built); walk.built.traverse((o) => o.geometry && o.geometry.dispose()); }
+  const root = new THREE.Group(), solid = new Geo(), ceil = new Geo(), glass = new Geo(), ground = new Geo();
+  const wallCol = {}, floorCol = {};
+  for (const s of m.spaces) {
+    const base = s.kind === 'outdoor' ? '#f3f5f7' : levelColor(spaceLevel(s));
+    wallCol[s.id] = C(s.kind === 'outdoor' ? '#eef1f3' : mix(base, '#f3f1ec', s.kind === 'corridor' ? 0.8 : 0.72));
+    floorCol[s.id] = C(s.kind === 'outdoor' ? '#f4f6f8' : mix(base, s.kind === 'deck' ? '#ebe8e2' : '#b9b2a6', s.kind === 'deck' ? 0.86 : 0.78));
+  }
+  // floors
+  for (const s of m.spaces) {
+    const fc = floorCol[s.id];
+    if (isStair(s)) {
+      const along = s.rise === 'N' || s.rise === 'S', run = along ? s.d : s.w, dh = s.top - s.level, n = Math.max(2, Math.round(Math.abs(dh) / 0.175));
+      const lo = Math.min(s.level, s.top) - 0.12;
+      for (let i = 0; i < n; i++) {
+        // tread i from the low end
+        const f0 = i / n, f1_ = (i + 1) / n, h = Math.min(s.level, s.top) + Math.abs(dh) * (i + 1) / n;
+        const lowEnd = dh > 0 ? { E: 'W', W: 'E', N: 'S', S: 'N' }[s.rise] : s.rise; // side where the stair is lowest
+        let a0, a1;
+        if (lowEnd === 'W') { a0 = s.x0 + s.w * f0; a1 = s.x0 + s.w * f1_; }
+        else if (lowEnd === 'E') { a0 = s.x1 - s.w * f1_; a1 = s.x1 - s.w * f0; }
+        else if (lowEnd === 'N') { a0 = s.z0 + s.d * f0; a1 = s.z0 + s.d * f1_; }
+        else { a0 = s.z1 - s.d * f1_; a1 = s.z1 - s.d * f0; }
+        const col = i % 2 ? fc : C(mix('#' + fc.getHexString(), '#ffffff', 0.12));
+        if (along) solid.box(s.x0, lo, a0, s.x1, h, a1, col); else solid.box(a0, lo, s.z0, a1, h, s.z1, col);
+      }
+    } else if (s.kind === 'outdoor') {
+      solid.box(s.x0, s.level - 0.06, s.z0, s.x1, s.level, s.z1, fc, false);
+    } else {
+      solid.box(s.x0, s.level - (s.kind === 'deck' ? 0.25 : 0.12), s.z0, s.x1, s.level, s.z1, fc);
+    }
+    if (s.walls === 'full' && s.kind !== 'outdoor' && s.kind !== 'deck') {
+      const top = isStair(s) ? Math.max(s.level, s.top) + s.h : s.level + s.h;
+      ceil.box(s.x0 - 0.1, top, s.z0 - 0.1, s.x1 + 0.1, top + 0.1, s.z1 + 0.1, C('#f6f4f0'));
+    }
+  }
+  for (const c of m.connectors) solid.box(c.x0, c.y - 0.12, c.z0, c.x1, c.y, c.z1, C('#bdb6aa'));
+  // walls from the resolved pieces
+  const railCol = C('#59606a');
+  for (const w of m.walls) {
+    const s = sp[w.space], col = wallCol[s.id], t = w.t;
+    const sgn = { N: -1, S: 1, E: 1, W: -1 }[w.side];
+    const f0 = Math.min(w.fixed, w.fixed + sgn * t), f1x = Math.max(w.fixed, w.fixed + sgn * t);
+    const parallelStair = isStair(s) && !(w.side === s.rise || w.side === { N: 'S', S: 'N', E: 'W', W: 'E' }[s.rise]);
+    if (w.rail && parallelStair) {
+      // a sloped balustrade following the stair
+      const n = 12;
+      for (let i = 0; i < n; i++) {
+        const ua = w.lo + (w.hi - w.lo) * i / n, ub = w.lo + (w.hi - w.lo) * (i + 1) / n;
+        const [ax, az] = pt(w.axis, ua, w.fixed), [bx, bz] = pt(w.axis, ub, w.fixed);
+        const ya = floorAtS(s, ax, az), yb = floorAtS(s, bx, bz);
+        glass.quad([ax, ya, az], [bx, yb, bz], [bx, yb + 1, bz], [ax, ya + 1, az], C('#ffffff'));
+        solid.quad([ax, ya + 0.96, az], [bx, yb + 0.96, bz], [bx, yb + 1.02, bz], [ax, ya + 1.02, az], railCol);   // sloped handrail
+      }
+      continue;
+    }
+    for (const p of w.pieces) {
+      const ext = !w.rail && (w.side === 'N' || w.side === 'S') ? t : 0;
+      const u0 = p[0] - (Math.abs(p[0] - w.lo) < 1e-3 ? ext : 0), u1 = p[1] + (Math.abs(p[1] - w.hi) < 1e-3 ? ext : 0);
+      if (w.rail) {
+        const [a0, b0] = w.axis === 'x' ? [[u0, w.fixed - 0.02], [u1, w.fixed + 0.02]] : [[w.fixed - 0.02, u0], [w.fixed + 0.02, u1]];
+        if (w.axis === 'x') glass.quad([u0, p[2], w.fixed], [u1, p[2], w.fixed], [u1, p[3], w.fixed], [u0, p[3], w.fixed], C('#ffffff'));
+        else glass.quad([w.fixed, p[2], u0], [w.fixed, p[2], u1], [w.fixed, p[3], u1], [w.fixed, p[3], u0], C('#ffffff'));
+        solid.box(a0[0] - 0.005, p[3] - 0.05, a0[1] - 0.005, b0[0] + 0.005, p[3], b0[1] + 0.005, railCol, false);
+      } else if (w.axis === 'x') solid.box(u0, p[2], f0, u1, p[3], f1x, col);
+      else solid.box(f0, p[2], u0, f1x, p[3], u1, col);
+    }
+  }
+  // openings: door frames, glass, reveals across wall gaps
+  const frameCol = C('#6a7079');
+  for (const l of m.links) {
+    // frames stand 2 cm proud of both wall faces (no z-fighting with the walls they sit in)
+    const f0 = Math.min(l.line_a, l.line_b) - (l.mode === 'adjacent' ? 0.02 : 0.08), f1x = Math.max(l.line_a, l.line_b) + (l.mode === 'adjacent' ? 0.02 : 0.08);
+    const sgnA = { N: -1, S: 1, E: 1, W: -1 }[l.side];
+    let g0 = f0, g1 = f1x;
+    if (l.mode === 'outside') { g0 = Math.min(l.line_a, l.line_a + sgnA * 0.1); g1 = Math.max(l.line_a, l.line_a + sgnA * 0.1); }
+    const B = (a0, y0, a1, y1, col) => (l.axis === 'x' ? solid.box(a0, y0, g0, a1, y1, g1, col, false) : solid.box(g0, y0, a0, g1, y1, a1, col, false));
+    if (l.kind === 'door') {
+      // inside the opening, a hair off the wall ends so no face is shared with them
+      B(l.u0 + 0.003, l.base, l.u0 + 0.05, l.y1 - 0.003, frameCol); B(l.u1 - 0.05, l.base, l.u1 - 0.003, l.y1 - 0.003, frameCol); B(l.u0 + 0.003, l.y1 - 0.05, l.u1 - 0.003, l.y1 - 0.003, frameCol);
+    }
+    if (l.kind === 'window') {
+      const mid = (g0 + g1) / 2;
+      if (l.axis === 'x') glass.quad([l.u0, l.y0, mid], [l.u1, l.y0, mid], [l.u1, l.y1, mid], [l.u0, l.y1, mid], C('#ffffff'));
+      else glass.quad([mid, l.y0, l.u0], [mid, l.y0, l.u1], [mid, l.y1, l.u1], [mid, l.y1, l.u0], C('#ffffff'));
+      B(l.u0 + 0.003, l.y0 + 0.003, l.u1 - 0.003, l.y0 + 0.04, frameCol);
+    }
+    if (l.mode === 'adjacent' && Math.abs(l.line_b - l.line_a) > 0.21) {
+      // close the cavity between the two walls (each wall is at most 0.1 m thick) around the opening
+      const a = sp[l.a], b = sp[l.b], topW = Math.min(a.level + a.h, b.level + b.h), col = wallCol[a.id];
+      const lo = Math.min(l.line_a, l.line_b) + 0.1, hi = Math.max(l.line_a, l.line_b) - 0.1;
+      const R = (a0, y0, a1, y1) => (l.axis === 'x' ? solid.box(a0, y0, lo, a1, y1, hi, col, false) : solid.box(lo, y0, a0, hi, y1, a1, col, false));
+      R(l.u0 - 0.1, l.base, l.u0, topW); R(l.u1, l.base, l.u1 + 0.1, topW);
+      if (l.kind !== 'open') R(l.u0, l.y1, l.u1, topW);
+      if (l.kind === 'window') R(l.u0, l.base, l.u1, l.y0);
+    }
+  }
+  // landmarks
+  for (const lm of m.landmarks) {
+    const mesh = lm.shape === 'box' ? new THREE.Mesh(new THREE.BoxGeometry(lm.w, lm.h, lm.d), new THREE.MeshLambertMaterial({ color: LANDMARK }))
+      : new THREE.Mesh(new THREE.CylinderGeometry(lm.r, lm.r, lm.h, 24), new THREE.MeshLambertMaterial({ color: LANDMARK }));
+    mesh.position.set(lm.at[0], lm.level + lm.h / 2, lm.at[1]);
+    root.add(mesh);
+  }
+  // 1.75 m figures
+  const body = new THREE.CylinderGeometry(0.17, 0.13, 1.5, 12), head = new THREE.SphereGeometry(0.115, 16, 12), fmat = new THREE.MeshLambertMaterial({ color: 0xb8664a });
+  for (const [x, y, z] of FRAME ? [] : m.figures) {   // no people in paint-over frames
+    const b = new THREE.Mesh(body, fmat); b.position.set(x, y + 0.75, z); root.add(b);
+    const h = new THREE.Mesh(head, fmat); h.position.set(x, y + 1.75 - 0.115, z); root.add(h);
+  }
+  // snow field with holes where buildings come up through it
+  if (m.ground !== null && m.ground !== undefined) {
+    const gy = m.ground, b = m.bounds, mg = 12, x0 = Math.floor(b[0] - mg), x1 = Math.ceil(b[2] + mg), z0 = Math.floor(b[1] - mg), z1 = Math.ceil(b[3] + mg), gc = C('#f2f5f8');
+    const holes = m.spaces.filter((s) => (isStair(s) ? Math.max(s.level, s.top) + s.h : s.level + Math.max(s.h, 0.1)) > gy + 0.02 && (s.kind !== 'outdoor' || Math.abs(s.level - gy) < 0.05))
+      .map((s) => ({ x0: s.x0 - 0.11, x1: s.x1 + 0.11, z0: s.z0 - 0.11, z1: s.z1 + 0.11 }));
+    const step = 0.5;
+    for (let z = z0; z < z1; z += step) {
+      let runStart = null;
+      for (let x = x0; x <= x1; x += step) {
+        const free = x < x1 && !holes.some((h) => x < h.x1 && x + step > h.x0 && z < h.z1 && z + step > h.z0);
+        if (free && runStart === null) runStart = x;
+        if (!free && runStart !== null) { ground.quad([runStart, gy, z], [runStart, gy, z + step], [x, gy, z + step], [x, gy, z], gc); runStart = null; }
+      }
+    }
+    const F = 600;
+    ground.quad([x0 - F, gy, z0 - F], [x0 - F, gy, z1 + F], [x0, gy, z1 + F], [x0, gy, z0 - F], gc);
+    ground.quad([x1, gy, z0 - F], [x1, gy, z1 + F], [x1 + F, gy, z1 + F], [x1 + F, gy, z0 - F], gc);
+    ground.quad([x0, gy, z0 - F], [x0, gy, z0], [x1, gy, z0], [x1, gy, z0 - F], gc);
+    ground.quad([x0, gy, z1], [x0, gy, z1 + F], [x1, gy, z1 + F], [x1, gy, z1], gc);
+  }
+  const solidMesh = solid.mesh(MAT);
+  walk.solidMesh = solidMesh;
+  root.add(solidMesh, solid.lines(MAT_EDGE), ground.mesh(MAT_GROUND));
+  const cm = ceil.mesh(MAT), cl = ceil.lines(MAT_EDGE);
+  cm.name = 'ceilings'; cl.name = 'ceilings';
+  root.add(cm, cl);
+  const gm = glass.mesh(MAT_GLASS); gm.renderOrder = 2; root.add(gm);
+  scene.add(root);
+  walk.built = root;
+  walk.ceilMeshes = [cm, cl];
+  walk.ceilMeshes.forEach((o) => { o.visible = walk.ceilings; });
+  walk.solids = m.solids.map((s) => ({ ax: s.a[0], az: s.a[1], bx: s.b[0], bz: s.b[1], y0: s.y0, y1: s.y1,
+    minx: Math.min(s.a[0], s.b[0]) - 0.3, maxx: Math.max(s.a[0], s.b[0]) + 0.3, minz: Math.min(s.a[1], s.b[1]) - 0.3, maxz: Math.max(s.a[1], s.b[1]) + 0.3 }));
+}
+
+function floorAt(x, z, feet) {
+  let best = null;
+  for (const s of M().spaces) if (inRect(s, x, z)) { const h = floorAtS(s, x, z); if (h <= feet + 0.45 && (best === null || h > best)) best = h; }
+  for (const c of M().connectors) if (inRect(c, x, z, 0.02)) { if (c.y <= feet + 0.45 && (best === null || c.y > best)) best = c.y; }
+  return best;
+}
+function collide(px, pz, feet) {
+  const lo = feet + 0.3, hi = feet + 1.7, R = 0.25;
+  for (let it = 0; it < 3; it++) {
+    for (const s of walk.solids) {
+      if (px < s.minx || px > s.maxx || pz < s.minz || pz > s.maxz || s.y1 <= lo || s.y0 >= hi) continue;
+      const dx = s.bx - s.ax, dz = s.bz - s.az, L2 = dx * dx + dz * dz;
+      const t = L2 ? clamp(((px - s.ax) * dx + (pz - s.az) * dz) / L2, 0, 1) : 0;
+      const cx = s.ax + dx * t, cz = s.az + dz * t;
+      let ex = px - cx, ez = pz - cz, d = Math.hypot(ex, ez);
+      if (d < R) { if (d < 1e-6) { ex = -dz; ez = dx; d = Math.hypot(ex, ez) || 1; } px = cx + ex / d * R; pz = cz + ez / d * R; }
+    }
+  }
+  return [px, pz];
+}
+function currentSpace() {
+  const sp = byId();
+  const c = M().spaces.filter((s) => inRect(s, walk.x, walk.z, 0.05) && Math.abs(floorAtS(s, walk.x, walk.z) - walk.feet) < 0.6);
+  c.sort((a, b) => depth(b, sp) - depth(a, sp) || a.w * a.d - b.w * b.d);
+  return c[0] || null;
+}
+function setView(v) {
+  walk.x = v.pos[0]; walk.z = v.pos[2]; walk.feet = v.pos[1] - M().eye; walk.camY = v.pos[1]; walk.vy = 0;
+  const dx = v.look[0] - v.pos[0], dy = v.look[1] - v.pos[1], dz = v.look[2] - v.pos[2];
+  walk.yaw = Math.atan2(-dx, -dz); walk.pitch = Math.atan2(dy, Math.hypot(dx, dz));
+}
+function pathAt(d) {
+  const P = M().route.pts;
+  if (d <= 0) return P[0];
+  for (let i = 1; i < P.length; i++) if (P[i].d >= d) {
+    const a = P[i - 1], b = P[i], f = b.d === a.d ? 0 : (d - a.d) / (b.d - a.d);
+    return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, z: a.z + (b.z - a.z) * f, step: b.step };
+  }
+  return P[P.length - 1];
+}
+function angDiff(a, b) { let d = b - a; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; }
+
+function stepWalk(dt) {  // eslint-disable-line no-param-reassign
+  const m = M();
+  if (walk.auto && walk.auto.playing) {
+    const A = walk.auto;
+    A.t = Math.min(m.route.time, A.t + dt * walk.mul);
+    const d = A.t * m.speed, p = pathAt(d), ahead = pathAt(d + 2.2);
+    walk.x = p.x; walk.z = p.z; walk.feet = p.y;
+    const hx = ahead.x - p.x, hz = ahead.z - p.z;
+    if (performance.now() - walk.lastMouse > 2500 && Math.hypot(hx, hz) > 0.05) {
+      const k = 1 - Math.exp(-dt * 3.2 * Math.sqrt(walk.mul));
+      walk.yaw += angDiff(walk.yaw, Math.atan2(-hx, -hz)) * k;
+      walk.pitch += (Math.atan2(ahead.y - p.y, 2.2) * 0.6 - walk.pitch) * k;
+    }
+    m.beats.forEach((b, i) => { if (A.t >= b.t && A.last < b.t) showBeat(i); });
+    A.last = A.t;
+    if (A.t >= m.route.time) { A.playing = false; walkUI(); }
+  } else {
+    dt = Math.min(dt, 0.12);
+    const k = walk.keys, fwd = (k.has('KeyW') || k.has('ArrowUp') ? 1 : 0) - (k.has('KeyS') || k.has('ArrowDown') ? 1 : 0);
+    const side = (k.has('KeyD') || k.has('ArrowRight') ? 1 : 0) - (k.has('KeyA') || k.has('ArrowLeft') ? 1 : 0);
+    if (fwd || side) {
+      const sp = m.speed * (k.has('ShiftLeft') || k.has('ShiftRight') ? 2.2 : 1);
+      const L = Math.hypot(fwd, side), sy = Math.sin(walk.yaw), cy = Math.cos(walk.yaw);
+      const mx = (-sy * fwd + cy * side) / L * sp * dt, mz = (-cy * fwd - sy * side) / L * sp * dt;
+      const n = Math.max(1, Math.ceil(Math.hypot(mx, mz) / 0.08));
+      for (let i = 0; i < n; i++) {
+        for (const [ox, oz] of [[mx / n, mz / n], [mx / n, 0], [0, mz / n]]) {
+          const [nx, nz] = collide(walk.x + ox, walk.z + oz, walk.feet);
+          const h = floorAt(nx, nz, walk.feet);
+          if (h !== null) { walk.x = nx; walk.z = nz; if (h > walk.feet) walk.feet = h; break; }
+        }
+      }
+    }
+    const h = floorAt(walk.x, walk.z, walk.feet);
+    if (h !== null && h < walk.feet - 0.005) { walk.vy -= 9.8 * dt; walk.feet = Math.max(h, walk.feet + walk.vy * dt); } else walk.vy = 0;
+  }
+  const target = walk.feet + m.eye;
+  walk.camY += (target - walk.camY) * (1 - Math.exp(-dt * 14));
+  if (Math.abs(target - walk.camY) > 1.5) walk.camY = target;
+  camera.position.set(walk.x, walk.camY, walk.z);
+  camera.rotation.set(walk.pitch, walk.yaw, 0);
+}
+
+let beatTimer = 0;
+function showBeat(i) {
+  const b = M().beats[i], e = $('#hudBeat');
+  e.innerHTML = `<b>${i + 1}</b>&nbsp; ${esc(b.text)}`;
+  e.style.opacity = 1;
+  clearTimeout(beatTimer);
+  beatTimer = setTimeout(() => { e.style.opacity = 0; }, 5000);
+}
+
+function hud() {
+  const m = M(), s = currentSpace();
+  $('#hudSpace').innerHTML = s ? `<b>${esc(s.label)}</b> <span class="m">${kindWord(s)} · ${sizeText(s)}${hasCeiling(s) ? `, ${f1(s.h)} m high` : ''} · ${levelText(s)}</span>${s.purpose ? `<div class="m">${esc(s.purpose)}</div>` : ''}` : '<span class="m">between spaces</span>';
+  const ck = $('#hudClock');
+  if (walk.auto) {
+    const st = m.route.steps[Math.min(m.route.steps.length - 1, pathAt(walk.auto.t * m.speed).step ?? 0)];
+    ck.style.display = 'block';
+    ck.innerHTML = `<b>${clock(walk.auto.t)}</b> / ${clock(m.route.time)}${walk.mul !== 1 ? ` · ${walk.mul}×` : ''}<br><span style="opacity:.75">${walk.auto.t >= m.route.time ? 'arrived' : esc(byId()[st.space].label)}</span>`;
+  } else ck.style.display = 'none';
+  // labels at the openings of the current space, and landmarks
+  const box = $('#labels');
+  let html = '';
+  if (walk.labels && !FRAME) {
+    const Wd = canvas.clientWidth, Hd = canvas.clientHeight, sp = byId();
+    const put = (x, y, z, text, cls = '') => {
+      const v = new THREE.Vector3(x, y, z).project(camera);
+      if (v.z > 1 || v.z < -1 || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05) return;
+      html += `<div class="${cls}" style="left:${(v.x + 1) / 2 * Wd}px;top:${(1 - v.y) / 2 * Hd}px">${esc(text)}</div>`;
+    };
+    if (s) for (const l of m.links) {
+      if (l.kind === 'window' || (l.a !== s.id && l.b !== s.id) || !l.b) continue;
+      const other = sp[l.a === s.id ? l.b : l.a], [x, z] = pt(l.axis, l.c, (l.line_a + l.line_b) / 2);
+      if (Math.hypot(x - walk.x, z - walk.z) > 30) continue;
+      put(x, Math.min(l.y1, l.base + 2.1) + 0.35, z, `→ ${other.label}`);
+    }
+    for (const lm of m.landmarks) {   // only when it can be seen from here
+      const top = new THREE.Vector3(lm.at[0], lm.level + lm.h * 0.8, lm.at[1]), dir = top.clone().sub(camera.position), dist = dir.length();
+      ray.set(camera.position, dir.normalize()); ray.far = dist - 0.5;
+      if (!ray.intersectObject(walk.solidMesh, false).length) put(lm.at[0], lm.level + lm.h + 0.6, lm.at[1], lm.label, 'lm');
+    }
+  }
+  box.innerHTML = html;
+  drawMini(s);
+}
+
+const ray = new THREE.Raycaster();
+function drawMini(cur) {
+  const mc = $('#mini'), g = mc.getContext('2d'), m = M(), S = mc.width, k = S / 32;
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.clearRect(0, 0, S, S);
+  g.save();
+  g.translate(S / 2 - walk.x * k, S / 2 - walk.z * k);
+  for (const s of [...m.spaces].sort((a, b) => a.level - b.level)) {
+    const here = spaceLevels(s).some((l) => Math.abs(l - walk.feet) < 0.8) || (isStair(s) && walk.feet >= Math.min(s.level, s.top) - 0.1 && walk.feet <= Math.max(s.level, s.top) + 0.1);
+    g.globalAlpha = here ? 1 : 0.3;
+    g.fillStyle = fillOf(s);
+    g.fillRect(s.x0 * k, s.z0 * k, s.w * k, s.d * k);
+    g.strokeStyle = s === cur ? INK : 'rgba(40,44,50,.45)';
+    g.lineWidth = s === cur ? 4 : 1.5;
+    g.strokeRect(s.x0 * k, s.z0 * k, s.w * k, s.d * k);
+  }
+  g.globalAlpha = 0.8;
+  g.strokeStyle = ROUTE; g.lineWidth = 2.5; g.setLineDash([6, 5]);
+  g.beginPath(); m.route.pts.forEach((p, i) => (i ? g.lineTo(p.x * k, p.z * k) : g.moveTo(p.x * k, p.z * k))); g.stroke();
+  g.setLineDash([]);
+  g.restore();
+  g.globalAlpha = 1;
+  g.translate(S / 2, S / 2); g.rotate(-walk.yaw);
+  g.fillStyle = INK; g.beginPath(); g.moveTo(0, -16); g.lineTo(10, 12); g.lineTo(0, 6); g.lineTo(-10, 12); g.closePath(); g.fill();
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.fillStyle = MUTED; g.font = `600 22px ${FONT}`; g.fillText('N', S - 30, 30);
+}
+
+function resizeWalk() {
+  const box = $('#walkBox');
+  // frames: an exact size from the URL (headless --window-size is the outer window, not the viewport)
+  const W = FRAME ? +(Q.get('w') || window.innerWidth) : box.clientWidth;
+  const H = FRAME ? +(Q.get('h') || window.innerHeight) : Math.round(Math.min(W * 9 / 16, window.innerHeight * 0.78));
+  if (FRAME) canvas.style.width = W + 'px';
+  renderer.setSize(W, H, false);
+  canvas.style.height = H + 'px';
+  camera.aspect = W / H;
+  camera.updateProjectionMatrix();
+}
+
+function walkUI() {
+  const m = M(), bar = $('#walkBar');
+  bar.innerHTML = '';
+  const playing = walk.auto && walk.auto.playing;
+  const b = el('button', { class: 'btn primary' + (playing ? ' on' : '') }, playing ? '❚❚ Pause' : walk.auto && walk.auto.t > 0 && walk.auto.t < m.route.time ? '▶ Resume the route' : '▶ Walk the route');
+  b.onclick = () => {
+    if (!walk.auto || walk.auto.t >= m.route.time) walk.auto = { t: 0, last: -1, playing: true };
+    else walk.auto.playing = !walk.auto.playing;
+    walk.lastMouse = -1e9;
+    walkUI();
+    $('#walkBox').focus();
+  };
+  bar.append(b);
+  const sel = el('select', { class: 'btn', title: 'route walk speed' }, [1, 2, 4].map((v) => `<option value="${v}" ${v === walk.mul ? 'selected' : ''}>${v === 1 ? 'real time' : v + '× faster'}</option>`).join(''));
+  sel.onchange = () => { walk.mul = +sel.value; };
+  bar.append(sel);
+  if (walk.auto) { const r = el('button', { class: 'btn' }, 'Stop'); r.onclick = () => { walk.auto = null; walkUI(); }; bar.append(r); }
+  bar.append(el('span', { class: 'spacer' }));
+  const tog = (label, key, fn) => {
+    const l = el('label', { class: 'tog' }, `<input type="checkbox" ${walk[key] ? 'checked' : ''}> ${label}`);
+    l.querySelector('input').onchange = (e) => { walk[key] = e.target.checked; fn && fn(); };
+    bar.append(l);
+  };
+  tog('ceilings', 'ceilings', () => walk.ceilMeshes.forEach((o) => { o.visible = walk.ceilings; }));
+  tog('labels', 'labels');
+  const jumps = $('#jumps');
+  jumps.innerHTML = '<span class="hint" style="align-self:center;margin-right:4px">Jump to</span>';
+  for (const v of m.views) {
+    const s = v.space ? byId()[v.space] : null;
+    const c = el('button', { class: 'chip' }, (s ? `<i style="background:${strongOf(s)}"></i>` : '◎ ') + esc(v.label));
+    c.onclick = () => { walk.auto = null; setView(v); walkUI(); $('#walkBox').focus(); };
+    jumps.append(c);
+  }
+}
+
+(function walkEvents() {
+  const box = $('#walkBox');
+  let dragLook = null;
+  canvas.addEventListener('click', () => { if (document.pointerLockElement !== canvas && canvas.requestPointerLock) { try { const r = canvas.requestPointerLock(); if (r && r.catch) r.catch(() => {}); } catch (e) { /* drag to look instead */ } } box.focus(); });
+  canvas.addEventListener('pointerdown', (e) => { if (document.pointerLockElement !== canvas) dragLook = { x: e.clientX, y: e.clientY }; });
+  window.addEventListener('pointerup', () => { dragLook = null; });
+  const look = (dx, dy) => { walk.yaw -= dx * 0.0024; walk.pitch = clamp(walk.pitch - dy * 0.0024, -1.45, 1.45); walk.lastMouse = performance.now(); };
+  document.addEventListener('mousemove', (e) => {
+    if (document.pointerLockElement === canvas) look(e.movementX, e.movementY);
+    else if (dragLook) { look(e.clientX - dragLook.x, e.clientY - dragLook.y); dragLook.x = e.clientX; dragLook.y = e.clientY; }
+  });
+  const active = () => document.pointerLockElement === canvas || document.activeElement === box;
+  const KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ShiftLeft', 'ShiftRight'];
+  window.addEventListener('keydown', (e) => {
+    if (!active() || !KEYS.includes(e.code)) return;
+    e.preventDefault();
+    walk.keys.add(e.code);
+    if (walk.auto && !e.code.startsWith('Shift')) { walk.auto = null; walkUI(); }
+  });
+  window.addEventListener('keyup', (e) => walk.keys.delete(e.code));
+  window.addEventListener('blur', () => walk.keys.clear());
+  box.addEventListener('blur', () => { if (document.pointerLockElement !== canvas) walk.keys.clear(); });
+})();
+
+let last = performance.now(), hudTick = 0, visible = true;
+new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe($('#walkBox'));
+function loop(now) {
+  const dt = Math.min(0.5, (now - last) / 1000);   // the route clock follows real time even on a slow GPU
+  last = now;
+  if (visible || FRAME || (walk.auto && walk.auto.playing)) {
+    stepWalk(dt);
+    renderer.render(scene, camera);
+    if (!FRAME && (hudTick += dt) > 0.1) { hudTick = 0; hud(); }
+  }
+  requestAnimationFrame(loop);
+}
+
+// ------------------------------------------------------------------ boot
+function startView() {
+  const m = M(), want = Q.get('view');
+  const cam = Q.get('cam');
+  if (cam) {
+    const [x, y, z, yaw, pitch] = cam.split(',').map(Number);
+    walk.x = x; walk.z = z; walk.camY = y; walk.feet = y - m.eye; walk.yaw = (yaw || 0) * Math.PI / 180; walk.pitch = (pitch || 0) * Math.PI / 180;
+    return;
+  }
+  const v = m.views.find((v) => v.name === want) || m.views.find((v) => v.name === `space:${want}`) || m.views[0];
+  setView(v);
+}
+function renderAll(keepWalk) {
+  renderHeader();
+  if (!FRAME) { renderArt(); artEmpty(); renderRoute(); planUI(); renderPlan(); renderSections(); renderRooms(); }
+  buildWalk();
+  if (!keepWalk || floorAt(walk.x, walk.z, walk.feet + 0.5) === null) startView();
+  walkUI();
+}
+function switchAlt(i) {
+  if (i === ai) return;
+  const old = M().bounds;
+  ai = i;
+  const b = M().bounds;
+  if (Math.abs(old[0] - b[0]) + Math.abs(old[2] - b[2]) + Math.abs(old[1] - b[1]) + Math.abs(old[3] - b[3]) > 20) plan.fitted = false;
+  walk.auto = null;
+  const u = new URL(location.href);
+  u.searchParams.set('alt', i);
+  history.replaceState(null, '', u);
+  renderAll(true);
+}
+if (FRAME) document.body.classList.add('frame');
+resizeWalk();
+renderAll(false);
+if (Q.get('view') && !FRAME) setTimeout(() => $('#walk').scrollIntoView(), 50);
+let rz = 0;
+window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { resizeWalk(); if (!FRAME) { plan.fitted = false; renderRoute(); renderPlan(); renderSections(); } }, 120); });
+if (FRAME) { stepWalk(0.016); stepWalk(1); renderer.render(scene, camera); }
+window.__designReady = true;
+window.__design = { walk, stepWalk, floorAt, setView, M, renderer, scene, camera };   // for headless checks
+requestAnimationFrame(loop);

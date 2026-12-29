@@ -1,0 +1,222 @@
+# Alternative B for b-commons: the mess and the living room swap sides of the hall, so the mess (and its
+# window) faces north and the living room faces south, onto the approach. Everything else as design.toml.
+title = "B: commons"
+variant = "B: mess and living swapped"
+ground = 0.0          # snow level outside
+wall = 0.3            # gap between joined rooms (the modules' wall thickness)
+
+# the order the player walks the spaces (top-level keys go above the first [[table]])
+route = ["approach", "boot", "hall", "living", "hall", "mess", "hall", "hall2", "radio", "hall2", "laundry",
+         { space = "hall2", stop = [14.9, 0.6] }]
+
+[[space]]
+id = "approach"
+label = "Approach"
+kind = "outdoor"
+size = [6.4, 9.0]
+join = "boot S"
+align = "W"
+along = -1.8
+art = "concept/arrival.png"
+purpose = "Arrive on foot in a blizzard; the door lamp and one warm window are all you can see."
+lights = ["door lamp over the boot-room door, neutral white"]
+notes = ["footprints filling in", "the library's glass wing glows faintly beyond (off this page)"]
+
+[[space]]
+id = "boot"
+label = "Boot room"
+size = [4.4, 3.4, 2.6]
+at = [-2.2, -1.7]
+purpose = "Out of the wind. Strip off: boots, parka, the first warmth."
+furniture = ["bench with boots (W wall)", "lockers (S wall)", "parka on a hook (N wall)", "gear shelf (E wall)", "radiator (N wall)"]
+read = ["label BOOT ROOM over the hall door"]
+lights = ["ceiling panel"]
+notes = ["outside door leaf swung open against the W jamb"]
+
+[[space]]
+id = "hall"
+label = "Hall"
+kind = "corridor"
+size = [6.4, 2.0, 2.5]
+join = "boot E"
+along = 0.6
+purpose = "The spine: three doors, warm air, pipes overhead."
+furniture = ["electrical panel + thermostat (N wall)", "extinguisher"]
+lights = ["ceiling strip"]
+notes = ["keep the middle strip free"]
+
+[[space]]
+id = "mess"
+label = "Mess"
+size = [4.6, 4.6, 2.6]
+join = "hall N"
+align = "W"
+along = 0.9
+purpose = "Where people eat: the galley run, a table under one warm bulb."
+furniture = ["galley run with sink and stove (S wall)", "fridge", "dining table (centre, under the bulb)", "dresser (N wall)", "coffee station (W wall by the door)", "steel rack and crates (E wall)"]
+read = ["notice board (W wall)", "clock (N wall)"]
+lights = ["pendant bulb 2700 K over the table", "heater glow (N wall)"]
+notes = ["oak floor", "closed door on the E wall"]
+
+[[space]]
+id = "living"
+label = "Living room"
+size = [4.6, 5.0, 2.6]
+join = "hall S"
+align = "W"
+along = 0.7
+purpose = "Sit down, facing south: sofa, armchair by the window over the approach, books."
+furniture = ["sofa (W wall, faces E)", "rug", "coffee table", "armchair facing the window", "bookcase (N wall)", "radiator under the window"]
+read = ["quote card (E wall)", "two paintings (E wall)"]
+lights = ["armchair lamp", "window: blizzard light"]
+notes = ["closed doors E and W"]
+
+[[space]]
+id = "hall2"
+label = "Hall 2"
+kind = "corridor"
+size = [6.4, 2.0, 2.5]
+join = "hall E"
+purpose = "Second half of the spine, ending at the closed library door."
+furniture = ["fire hose cabinet (N wall, opposite the radio door)", "extinguisher"]
+read = ["LIBRARY label over the E door"]
+lights = ["ceiling strip", "exit sign"]
+
+[[space]]
+id = "radio"
+label = "Radio room"
+size = [4.6, 3.8, 2.6]
+join = "hall2 S"
+align = "W"
+along = 0.9
+purpose = "The station's ear: one chair at a long desk of sets."
+furniture = ["desk along the S wall with radio sets", "one chair", "racks (E wall)", "chest (W wall)", "filing cabinet (N wall)"]
+read = ["chart (W wall)", "cork board (N wall)", "weather log (N wall)"]
+lights = ["desk lamp", "set dials"]
+notes = ["closed door on the E wall"]
+
+[[space]]
+id = "laundry"
+label = "Laundry"
+size = [3.0, 3.0, 2.5]
+join = "hall2 N"
+align = "W"
+along = 2.9
+purpose = "Small and practical: two washers and a shelf."
+furniture = ["two washers side by side (W wall)", "laundry shelf (N wall, opposite the door)"]
+lights = ["one ceiling panel"]
+notes = ["the open door leaf stands just inside, W of the door"]
+
+[[link]]
+between = ["approach", "boot"]
+at = 1.2
+label = "outside door"
+
+[[link]]
+between = ["boot", "hall"]
+at = 0.6
+
+[[link]]
+between = ["hall", "mess"]
+at = 4.5
+
+[[link]]
+between = ["hall", "living"]
+at = 6.9
+
+[[link]]
+between = ["hall", "hall2"]
+at = 0.6
+
+[[link]]
+between = ["hall2", "radio"]
+at = 11.2
+
+[[link]]
+between = ["hall2", "laundry"]
+at = 13.6
+
+[[link]]
+space = "living"
+side = "S"
+kind = "window"
+width = 1.5
+at = 6.3
+sill = 0.8
+
+[[link]]
+space = "mess"
+side = "N"
+kind = "window"
+width = 0.8
+at = 6.4
+sill = 1.1
+
+[[link]]
+space = "boot"
+side = "S"
+kind = "window"
+width = 0.8
+at = -0.8
+sill = 1.0
+label = "the warm window seen from outside"
+
+[[link]]
+space = "hall2"
+side = "E"
+kind = "door"
+label = "to the library (closed)"
+
+[[beat]]
+space = "approach"
+text = "The door lamp through the snow"
+
+[[beat]]
+space = "boot"
+text = "Out of the wind"
+
+[[beat]]
+space = "mess"
+text = "First warmth: the bulb over the table (now later in the walk)"
+
+[[beat]]
+at = [8.3, 0.6]
+text = "Look back down the hall to the boot room"
+
+[[beat]]
+at = [14.9, 0.6]
+text = "The library door, closed: the way on"
+
+[[landmark]]
+id = "mast"
+label = "Weather mast"
+shape = "cylinder"
+at = [-1.2, -3.2]
+radius = 0.15
+height = 7.0
+
+[[sightline]]
+from = [1.2, 9.5]
+to = "mast"
+label = "the mast over the roof"
+
+[[sightline]]
+from = [9.7, 0.6]
+to = [15.5, 0.6]
+label = "down hall 2 to the library door"
+
+[[section]]
+name = "A"
+z = 0.6
+label = "along the spine, W to E"
+
+[[section]]
+name = "B"
+x = 5.6
+label = "mess, hall and living, N to S"
+
+[[view]]
+name = "lookback"
+label = "Look back from hall 2"
+at = [8.3, 0.6]
+look = [1.5, 1.4, 0.6]

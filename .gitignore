@@ -12,3 +12,5 @@ assets/library/_cache/
 .godot-*.lock
 # written by `wander release` (per-place presets with long file lists)
 /export_presets.cfg
+# written by `wander design` (regenerate with the command)
+places/*/design/

@@ -1,0 +1,148 @@
+# design.toml: the file behind `wander design`
+
+`./wander design <slug>` reads `places/<slug>/design.toml` and writes `places/<slug>/design/index.html`
+(key art in route order, route diagram, plan, sections, walkable greybox, room lists). Every
+`design-*.toml` beside it is drawn as another tab on the same page, keeping the same view; copy the
+file, change what differs, and give it a `variant` name. `--frames` also saves a greybox still per space
+(standing in its doorway on the route, looking in) and per `[[view]]` into `design/frames/` (`design-b.toml`'s in
+`frames/b/`), for `./wander concept <slug> "..." --ref <frame>`. The stills have no scale figures in them.
+The page is static: serve the repo over HTTP (the laptop already does; `python3 -m http.server`
+works) and open it in a browser. Opened straight from disk with `file://`, the browser blocks the page's script.
+
+Units are metres. Coordinates are Godot's: **x east, z south (north = −z), y up**. A space's
+`size = [w, d, h]` is its interior: `w` along x, `d` along z, `h` floor to ceiling. Rooms that are
+joined sit `wall` apart (default 0.2 m), which is where the walls go.
+
+The command fails with a message naming the entry for: unknown keys or ids, two spaces overlapping at
+heights that meet, a link between spaces that do not share a wall (at most 0.8 m apart), a door that does
+not fit its wall or joins floors at different heights, and a route step with no door or open link to
+the next one. It warns (top of the page, and in the terminal) when the route walks through a wall or
+the side of a stair, a sightline is blocked, a stair is steep, or an art file is missing.
+
+**TOML trap:** a plain `key = value` written after a `[[space]]` (or any `[[...]]`) header belongs to
+that table. Put `title`, `route` and the other top-level keys above the first `[[...]]`.
+
+## A commented example
+
+```toml
+title = "Polar station: commons"
+variant = "A"            # tab name (default: "Main" for design.toml, else the part after design-)
+walk_speed = 2.4         # m/s (default 2.4; the walk clock and all route times use it)
+eye = 1.62               # eye height (default 1.62)
+ground = 0.0             # optional snow/ground level: drawn in sections and as a snow field in the walk
+wall = 0.3               # gap left between joined spaces (default 0.2)
+
+# The order the player walks the spaces. Revisits are fine. A step can be a table:
+#   { space = "arm", via = [[x, z], ...] }  walk through these points (inside that space) on the way
+#   { space = "gallery", stop = [x, z] }    walk to this point and back out (a dead end), or end here
+route = ["approach", "boot", "hall", "mess", "hall", { space = "hall2", stop = [14.9, 0.6] }]
+
+[[space]]
+id = "boot"                      # letters, digits, - and _
+label = "Boot room"              # default: from the id
+kind = "room"                    # room | corridor | outdoor | stair | ramp | deck (gallery, mezzanine, landing)
+size = [4.4, 3.4, 2.6]           # w, d, h; h may be left out (room 2.6, corridor 2.5, stair 2.4 above its top)
+at = [-2.2, -1.7]                # absolute: the north-west corner [x, z]   (or centre = [x, z])
+level = 0.0                      # floor height (default: the space it is joined to, else 0; outdoor: ground)
+purpose = "Out of the wind."     # one line: shown on hover, on the HUD and in the room list
+art = "concept/arrival.png"      # key art, a path under places/<slug>/
+furniture = ["bench with boots (W wall)", "lockers (S wall)"]
+read = ["label BOOT ROOM over the hall door"]   # things to read
+lights = ["ceiling panel"]
+notes = ["outside door leaf swung open"]
+# stop = [x, z]                  # where the route walk pauses in this space if it is a dead end (default: centre)
+# walls = "full"                 # full | rail (1 m balustrade) | none; default by kind (outdoor: none; deck: rail)
+# figure = false                 # no 1.75 m scale figure in this space
+
+[[space]]
+id = "hall"
+kind = "corridor"
+size = [6.4, 2.0, 2.5]
+join = "boot E"                  # against boot's east side, `wall` apart, centred on that side...
+along = 0.6                      # ...then slid 0.6 m along it (+ = east on N/S sides, + = south on E/W sides)
+# align = "N"                    # or line up an edge: N/S on an E/W side, W/E on an N/S side (`along` still adds)
+# gap = 0                        # override `wall` for this join (0 for a stair flight continuing a corridor)
+
+[[space]]
+id = "flight"
+kind = "stair"                   # a stair or ramp is a space whose floor slopes
+size = [2.0, 2.8]
+join = "hall N"
+level = 0.0                      # bottom
+top = 1.7                        # top
+rise = "N"                       # which way is up (worked out from the join when it can be)
+
+[[space]]
+id = "gallery"
+kind = "deck"
+size = [66.0, 1.65]
+inside = "arm N"                 # nested inside "arm", against its north side (or inside = "arm" + at/centre)
+level = 3.4                      # a nested space may overlap its parent; sides on the parent's wall get no rail
+
+# ---- links: how spaces connect. A link needs a shared wall (or a nested space and its parent).
+[[link]]
+between = ["boot", "hall"]
+kind = "door"                    # door (default) | open | window (see through, cannot walk through)
+width = 1.0                      # default: door 1.0, window 1.2, open = the whole shared wall
+at = 0.6                         # where its middle is, as an absolute x or z along the wall...
+# along = 0.0                    # ...or as an offset from the middle of the shared stretch
+# height = 2.1                   # door head (default 2.1)
+
+[[link]]
+space = "living"                 # an opening to the outside: one space and a side
+side = "N"
+kind = "window"
+width = 1.5
+sill = 0.8                       # window sill and head heights above the floor (defaults 0.9 and 2.1)
+head = 2.1
+
+[[link]]
+between = ["arm", "gstair"]      # a nested stair opens into its parent at its bottom or top end, found from
+kind = "open"                    # the levels; for anything else nested, say `side = "S"` (the child's side)
+
+# ---- moments, views, drawings
+[[beat]]                         # a short note pinned to the route, numbered on the route diagram and plan
+space = "mess"                   # when the route first enters this space...
+text = "First warmth: the bulb over the table"
+# at = [8.3, 0.6]                # ...or at the route's nearest point to [x, z]...
+# step = 4                       # ...or at the 4th route step (for revisits)
+
+[[landmark]]                     # a named tall thing seen from afar: shape box (size = [w, d, h]) or cylinder
+id = "mast"
+label = "Weather mast"
+shape = "cylinder"
+at = [-1.2, -3.2]                # centre
+radius = 0.15
+height = 7.0
+# level = 0.0                    # its base (default: ground)
+
+[[sightline]]                    # drawn on the plan; checked against walls (windows and open links are clear)
+from = [1.2, 9.5]                # [x, z] at eye height over the floor there, [x, y, z], or a space id
+to = "mast"                      # a landmark id, a space id, [x, z] or [x, y, z]
+label = "the mast over the roof"
+
+[[section]]                      # an elevation cut: z = ... (west to east), x = ... (north to south), or from/to
+name = "A"
+z = 0.6
+label = "along the spine"
+# from = [x, z]  to = [x, z]
+
+[[view]]                         # an extra camera for the Walk's jump buttons and for --frames
+name = "lookback"                # becomes frames/lookback.png and ?view=lookback
+label = "Look back from hall 2"
+at = [8.3, 0.6]                  # [x, z] (eye height over the floor there) or [x, y, z] with y = eye
+look = [1.5, 1.4, 0.6]           # [x, z], [x, y, z], a space id or a landmark id
+```
+
+## The page's URL
+
+`index.html?alt=1` opens the second tab. `?view=space:mess` (or a `[[view]]` name) puts the Walk camera
+there; `?cam=x,y,z,yaw,pitch` puts it anywhere (y is eye height; degrees; yaw 0 looks north, 90 west).
+Add `&frame=1&w=1600&h=900` for the 3D view alone at that size, which is what `--frames` captures.
+
+## Worked examples
+
+- `places/b-commons/design.toml` (+ `design-b.toml`): a one-level wing of joined rooms, doors at given
+  positions, windows, an outdoor approach, a landmark, two sections.
+- `places/b-library/design.toml`: levels, nested galleries and landings, stairs, a 49 m tunnel, a 2 min
+  14 s route with via points, sightlines and three sections.

@@ -51,6 +51,7 @@ render budget, batched looking. Everything else here applies to full builds.
 |---|---|
 | `new <slug> [--look interior_night\|interior_day\|overcast\|dusk\|void]` | scaffold `places/<slug>/` |
 | `concept <slug> "<prompt>" [-n 4] [--ref img]` | GPT-image concept art → `concept/` (~1–2 min per image) |
+| `design <slug> [--frames]` | the design page from `places/<slug>/design.toml`, no Godot: key art in route order, route diagram with walk times, to-scale plan and sections, a greybox to walk in the browser, room lists. `--frames` saves greybox stills for paint-overs (`concept --ref`). See `docs/DESIGN_FIRST.md` |
 | `concept <slug> "<prompt>" --art [--aspect 2:3]` | flat 2D in-game art (poster, painting, sign, note, label, backdrop) → `art/` |
 | `asset search <words> [--type texture\|model\|hdri]` | CC0 Poly Haven / ambientCG search; **look at the contact-sheet PNG it prints** |
 | `asset get <id>` / `asset list` | download; textures become world-triplanar `.tres` materials |
@@ -83,6 +84,12 @@ All agents share two render lanes, so a run may wait its turn. `perf` (all its m
 meanwhile: run them at milestones, not after each change.
 
 ## Workflow
+
+**Design first.** Steps 0 and 1, and the layout that step 2 builds, are settled with the user before
+anything is built in Godot: intent, look, route, plan and sections, a greybox walked in the browser,
+and what goes in each room. `docs/DESIGN_FIRST.md` says how, and when a step can be skipped.
+`wander design` makes the page the user reviews. Building starts from the agreed `brief.md` and
+`design.toml`; redesigning by re-rendering a dressed scene is the expensive mistake to avoid.
 
 **0. Brief (with the user).** Fill in `brief.md`: intent, mood, 2–5 spaces, route, sound.
 Ask the user what they want; don't invent a big narrative. "Somewhere to walk" is a valid brief.
