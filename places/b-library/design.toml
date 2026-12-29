@@ -1,7 +1,8 @@
 # b-library as a design (worked example for `wander design`; schema: docs/DESIGN_FILE.md).
 # Approximates the built wing (layout.toml, furnish_notes.md): a stair down from the surface stub, a ~49 m
 # tunnel, two 66 m glass-vaulted arms 6.8 m wide with galleries at +3.40, and a centre with a sunken pit
-# (-0.68) under a mezzanine (+3.40) reached by two straight stairs. Shelving is listed, not modelled.
+# (-0.68) under a mezzanine (+3.40) reached by two straight stairs. The shelf rows are [[block]]s with gaps at the pauses
+# (furnish_notes.md has the numbers); the centre's sofa and kitchen island are rough masses.
 title = "B: Library"
 ground = 3.4          # the snow field outside is level with the galleries
 wall = 0.2
@@ -295,7 +296,7 @@ label = "Gallery stair (E)"
 kind = "stair"
 size = [5.6, 1.1]
 inside = "east_arm"
-at = [174.2, 3.9]
+at = [174.2, 4.0]
 level = 0.0
 top = 3.4
 rise = "W"
@@ -306,8 +307,87 @@ label = "Gallery landing (E)"
 kind = "deck"
 size = [1.1, 1.2]
 inside = "east_arm"
-at = [173.1, 3.9]
+at = [173.1, 4.0]
 level = 3.4
+
+# ---------------------------------------------------------------- blocks: shelf rows and the centre's furniture masses
+# Inner rows 3.2 m high, 0.32 deep, fronts at z 4.00 / 7.30, so the nave is 3.3 m wide between them. Outer rows
+# 1.9 m high, 0.28 deep against the panel wall (z 2.55 / 8.75). The 0.85 m back aisle between them stays empty.
+# The rows stop 0.4 m short of the openings into the centre. `gaps` are the pauses: [centre x, width]; the 2.1 m ones are the window seats.
+
+[[block]]
+id = "w_inner_n"
+label = "Shelf row"
+space = "west_arm"
+size = [65.6, 0.32, 3.2]
+at = [54.6, 3.68]
+gaps = [[58.35, 1.2], [67.35, 2.1], [76.35, 1.2], [85.35, 1.2], [94.35, 1.2], [103.35, 2.1], [112.35, 1.2]]
+[[block]]
+id = "w_inner_s"
+label = "Shelf row"
+space = "west_arm"
+size = [65.6, 0.32, 3.2]
+at = [54.6, 7.30]
+gaps = [[62.85, 1.2], [71.85, 1.2], [80.85, 1.2], [89.85, 2.1], [98.85, 1.2], [107.85, 1.2], [116.85, 1.2]]
+[[block]]
+id = "w_outer_n"
+space = "west_arm"
+size = [65.6, 0.28, 1.9]
+at = [54.6, 2.55]
+gaps = [[58.35, 1.2], [67.35, 2.1], [76.35, 1.2], [85.35, 1.2], [94.35, 1.2], [103.35, 2.1], [112.35, 1.2]]
+[[block]]
+id = "w_outer_s"
+space = "west_arm"
+size = [65.6, 0.28, 1.9]
+at = [54.6, 8.47]
+gaps = [[62.85, 1.2], [71.85, 1.2], [80.85, 1.2], [89.85, 2.1], [98.85, 1.2], [107.85, 1.2], [116.85, 1.2]]
+
+[[block]]
+id = "e_inner_n"
+label = "Shelf row"
+space = "east_arm"
+size = [65.6, 0.32, 3.2]
+at = [133.0, 3.68]
+gaps = [[190.35, 1.2], [181.35, 1.2], [172.35, 1.2], [163.35, 2.1], [154.35, 1.2], [145.35, 1.2], [136.35, 1.2]]
+[[block]]
+id = "e_inner_s"
+label = "Shelf row"
+space = "east_arm"
+size = [65.6, 0.32, 3.2]
+at = [133.0, 7.30]
+gaps = [[194.85, 1.2], [185.85, 2.1], [176.85, 1.2], [167.85, 1.2], [158.85, 1.2], [149.85, 2.1], [140.85, 1.2]]
+[[block]]
+id = "e_outer_n"
+space = "east_arm"
+size = [65.6, 0.28, 1.9]
+at = [133.0, 2.55]
+gaps = [[190.35, 1.2], [181.35, 1.2], [172.35, 1.2], [163.35, 2.1], [154.35, 1.2], [145.35, 1.2], [136.35, 1.2]]
+[[block]]
+id = "e_outer_s"
+space = "east_arm"
+size = [65.6, 0.28, 1.9]
+at = [133.0, 8.47]
+gaps = [[194.85, 1.2], [185.85, 2.1], [176.85, 1.2], [167.85, 1.2], [158.85, 1.2], [149.85, 2.1], [140.85, 1.2]]
+
+# the centre: sofa at the lamp end (124.0, 8.05) in the pit; the kitchen in the south bay, island facing the bases on the S glass
+[[block]]
+id = "sofa"
+label = "Sofa"
+space = "pit"
+size = [2.3, 0.95, 0.85]
+at = [124.4, 7.1]
+[[block]]
+id = "kitchen_bases"
+label = "Kitchen bases"
+space = "south_bay"
+size = [2.14, 0.64, 0.9]
+at = [122.9, 16.73]
+[[block]]
+id = "island"
+label = "Kitchen island"
+space = "south_bay"
+size = [2.6, 1.0, 0.92]
+centre = [124.0, 14.0]
 
 # ---------------------------------------------------------------- links
 

@@ -1,0 +1,121 @@
+{
+ "duration_api_ms": 373826,
+ "stop_reason": "end_turn",
+ "session_id": "5191df4f-1a35-4073-b965-beb41f9d86b2",
+ "total_cost_usd": 1.7274831000000006,
+ "usage": {
+  "input_tokens": 112,
+  "cache_creation_input_tokens": 164809,
+  "cache_read_input_tokens": 5967631,
+  "output_tokens": 47126,
+  "output_tokens_details": {
+   "thinking_tokens": 20737
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 164809,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1412,
+    "cache_read_input_tokens": 164514,
+    "cache_creation_input_tokens": 295,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 295
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 112,
+   "outputTokens": 47126,
+   "cacheReadInputTokens": 5967631,
+   "cacheCreationInputTokens": 164809,
+   "webSearchRequests": 0,
+   "costUSD": 1.7274831000000006,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 20737,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 164809,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 67,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Scale cues and `[[block]]` are both in, and both pages and their `--frames` stills are regenerated. Nothing is committed. I looked at stills, the plan, the sections and Walk views, and ran no console-error-prone scripts beyond that. The only scripted checks were headless-Chromium console watching (no errors) and walker collision tests.\n\n## What changed\n- **`tools/design/design.js`:**\n  - Floors, decks and the outdoor floor get a 1 m grid with a stronger line every 5 m, drawn in the shader from world x/z.\n  - Lines are one pixel wide and fade as cells shrink, so they don't shimmer at distance or at grazing angles.\n  - Stair treads have no grid.\n  - Edge lines are darker (opacity 0.24 \u2192 0.42), and a polygon offset stops the faces from hiding them.\n  - Blocks are drawn in the plan, the sections and the Walk.\n  - A section figure is skipped where a block would stand on it.\n  - I added `window.__designWalk` as a headless test hook.\n- **`tools/wander/design.py`:** `[[block]]` parsing and validation, block solids for the walker and sightlines, and the route-vs-block warning.\n- **Designs and docs:** `places/b-library/design.toml` and `places/b-commons/design.toml` use blocks. `docs/DESIGN_FILE.md` documents them.\n\n## `[[block]]` format\n```toml\n[[block]]\nid = \"galley\"; label = \"Galley run\"      # both optional\nspace = \"mess\"                           # must lie wholly inside it\nsize = [3.49, 0.64, 0.9]                 # w, d, h\nat = [3.46, 5.86]       # or centre = [x, z], or side = \"S\" + along / align / inset (as for spaces)\n# count = 4, spacing = 3.0, dir = \"x\"    # repeat in a row\n# gaps = [[58.35, 1.2], [67.35, 2.1]]    # [centre, width] cuts along dir (I added this for the shelf pauses)\n```\n- A block that sticks out of its space, or stands across a door or open link, is an error. It must keep 0.4 m clear of the opening.\n- A route line within 0.25 m of a block is a warning that names the block.\n\n## What I verified by looking\n- **Stills:** commons mess and living, and library west arm, pit, south bay and the gallery down the nave. The grid is quiet and fades into the distance. Block tops read as a different tone from the walls.\n- **Plan, zoomed:** the shelf rows show as outlines with gaps at the pauses.\n- **Section C across the west arm:** inner rows are 3.2 m, outer rows 1.9 m, and the nave is 3.3 m between them.\n- **Console errors:** none, on both pages.\n- **Walker:** it stops at the south inner row at z 7.05 and at the north inner row at z 4.25. It walks through a pause gap to the arm wall. It stops 0.25 m from the commons sofa.\n- **Route:** neither design gives a block warning.\n\n## Things that did not go as expected\n- **Broken sightline check:** the existing check could never report a blocked sightline, because its height band had zero width. I fixed it with a height test at the crossing. This exposed that a sightline to a landmark was \"blocked\" by that landmark, so the thing being looked at is now excluded.\n- **Library design edits:**\n  - The shelf rows stop 0.4 m short of the openings into the centre, which the door-clearance rule requires.\n  - I moved the east gallery stair and landing 0.1 m south, to z 4.0 as in `furnish_notes.md`. They had overlapped the north inner row. The route length is unchanged.\n  - Pause widths are guessed at 1.2 m, except the 2.1 m window seats. The sofa, island and kitchen bases are approximate.\n- **Left as is:** window and door walls show a short vertical seam line above the opening. That was already there.\n- **`design-b.toml`:** the commons variant has no blocks.\n- **Scratch files:** removed from `/tmp/wander-design/`.\n- **Untouched:** `docs/fast-levels/runs/design-tool/log.txt` was already modified before I started, so I left it alone.",
+ "ttft_ms": 1311,
+ "type": "result",
+ "duration_ms": 1587225,
+ "uuid": "9689e0e4-90fd-4c5a-ae14-85134abd2352",
+ "ttft_stream_ms": 702,
+ "time_to_request_ms": 74,
+ "first_content_frame_ms": 702,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 112,
+   "outputTokens": 47126,
+   "cacheReadInputTokens": 5967631,
+   "cacheCreationInputTokens": 164809,
+   "webSearchRequests": 0,
+   "costUSD": 1.7274831000000006,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 20737,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 164809,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2027-01-20T07:10:41.094Z",
+ "written_at": "2026-12-29T00:56:33.197Z"
+}

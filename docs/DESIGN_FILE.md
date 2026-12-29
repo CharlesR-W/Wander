@@ -17,7 +17,9 @@ The command fails with a message naming the entry for: unknown keys or ids, two 
 heights that meet, a link between spaces that do not share a wall (at most 0.8 m apart), a door that does
 not fit its wall or joins floors at different heights, and a route step with no door or open link to
 the next one. It warns (top of the page, and in the terminal) when the route walks through a wall or
-the side of a stair, a sightline is blocked, a stair is steep, or an art file is missing.
+the side of a stair, the route runs into a block, a sightline is blocked, a stair is steep, or an art file is
+missing. A `[[block]]` that sticks out of its space, or stands across a door or open link (it keeps 0.4 m clear of the
+mouth), is an error.
 
 **TOML trap:** a plain `key = value` written after a `[[space]]` (or any `[[...]]`) header belongs to
 that table. Put `title`, `route` and the other top-level keys above the first `[[...]]`.
@@ -100,6 +102,23 @@ head = 2.1
 between = ["arm", "gstair"]      # a nested stair opens into its parent at its bottom or top end, found from
 kind = "open"                    # the levels; for anything else nested, say `side = "S"` (the child's side)
 
+# ---- blocks: solid boxes standing on a space's floor (shelf rows, a counter, a sofa, a partition that is not a room wall)
+[[block]]
+id = "galley"                    # optional (default block1, block2...); label is optional too and is drawn lightly on the plan
+label = "Galley run"
+space = "mess"                   # the space it stands in; it must lie wholly inside it
+size = [3.5, 0.64, 0.9]          # w (x), d (z), h
+at = [3.46, 5.86]                # position, one of: at = [x, z] (north-west corner) | centre = [x, z] |
+# side = "S"                     #   side = "N|E|S|W": against that side of the space, then optionally
+# along = 0.5                    #   `along` (offset from the middle of that side; + = east on N/S, + = south on E/W),
+# align = "W"                    #   `align` (line up an edge instead of centring; `along` still adds) and
+# inset = 0.1                    #   `inset` (stand this far off the wall)
+# count = 4                      # repeat it in a row: `count` copies, `spacing` m apart (start to start,
+# spacing = 3.0                  #   default = its own length, so touching), along `dir` ("x" or "z";
+# dir = "x"                      #   default: along the chosen side, else x)
+# gaps = [[58.35, 1.2], [67.35, 2.1]]   # cut the block (or each copy) at these [centre, width] stretches along `dir`
+                                 #   (absolute x or z): a shelf row with pauses becomes one entry. Pieces are named id.1, id.2...
+
 # ---- moments, views, drawings
 [[beat]]                         # a short note pinned to the route, numbered on the route diagram and plan
 space = "mess"                   # when the route first enters this space...
@@ -134,6 +153,18 @@ at = [8.3, 0.6]                  # [x, z] (eye height over the floor there) or [
 look = [1.5, 1.4, 0.6]           # [x, z], [x, y, z], a space id or a landmark id
 ```
 
+## Blocks, the grid and edges
+
+Blocks show in the plan as filled outlines (labelled when the text fits), in every section that cuts them, and in the
+Walk as plain tan boxes. The walker cannot pass through one (any block taller than 0.3 m above the feet), and a sightline is
+blocked when it crosses a block lower than the block's top at the crossing (the eye line has to clear it). The route
+check warns, naming the block, when the route line passes within 0.25 m of one; nudge it with `via`. A block cannot
+stand in a stair or ramp; on a deck it stands on the deck.
+
+In the Walk (and the `--frames` stills) floors carry a quiet measuring grid: a 1 m line, a stronger one every 5 m,
+one pixel wide and faded with distance and at grazing angles so it does not shimmer, and every wall, ceiling and block
+edge, door and window opening has a thin dark line. Stair treads have no grid; their steps give the scale.
+
 ## The page's URL
 
 `index.html?alt=1` opens the second tab. `?view=space:mess` (or a `[[view]]` name) puts the Walk camera
@@ -143,6 +174,8 @@ Add `&frame=1&w=1600&h=900` for the 3D view alone at that size, which is what `-
 ## Worked examples
 
 - `places/b-commons/design.toml` (+ `design-b.toml`): a one-level wing of joined rooms, doors at given
-  positions, windows, an outdoor approach, a landmark, two sections.
+  positions, windows, an outdoor approach, a landmark, two sections, three blocks (galley run, fridge, sofa;
+  `design-b.toml` has none).
 - `places/b-library/design.toml`: levels, nested galleries and landings, stairs, a 49 m tunnel, a 2 min
-  14 s route with via points, sightlines and three sections.
+  14 s route with via points, sightlines and three sections; shelf rows with gaps at the pauses as `gaps` blocks,
+  a sofa and a kitchen island.

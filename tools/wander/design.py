@@ -643,21 +643,154 @@ def connectors(links: list) -> list:
     return out
 
 
-def blocked(p3, q3, solids, band=BODY, skip_windows=False):
+def blocked(p3, q3, solids, band=BODY, skip_windows=False, skip_what=()):
     """First solid that the segment p->q (x, y, z; y = feet or eye) runs into, or None."""
     p, q = (p3[0], p3[2]), (q3[0], q3[2])
     best = None
     for s in solids:
-        if skip_windows and s.get("window"):
+        if (skip_windows and s.get("window")) or s["what"] in skip_what:
             continue
         t = seg_hit(p, q, s["a"], s["b"])
         if t is None:
             continue
         y = p3[1] + (q3[1] - p3[1]) * t
         lo, hi = y + band[0], y + band[1]
-        if min(hi, s["y1"]) - max(lo, s["y0"]) > EPS and (best is None or t < best[0]):
+        if band[1] - band[0] < EPS:      # a sightline: a point at the crossing, blocked if it is under the top
+            hit = s["y0"] - EPS <= y <= s["y1"] + EPS
+        else:
+            hit = min(hi, s["y1"]) - max(lo, s["y0"]) > EPS
+        if hit and (best is None or t < best[0]):
             best = (t, s)
     return best
+
+
+# ------------------------------------------------------------------ blocks
+
+BLOCK_KEYS = {"id", "label", "space", "size", "at", "centre", "center", "side", "along", "align", "inset",
+              "count", "spacing", "dir", "gaps"}
+DOOR_CLEAR = 0.4    # a block keeps this far from the mouth of a door or open link
+ROUTE_CLEAR = 0.25  # and the route line keeps about a body's radius from a block
+
+
+def resolve_blocks(raw: list, spaces: dict, links: list, top: dict) -> list:
+    """[[block]] entries -> a flat list of boxes standing on their space's floor (a row is several boxes)."""
+    out, ids = [], set()
+    for i, B in enumerate(raw):
+        bid = B.get("id") if isinstance(B, dict) and isinstance(B.get("id"), str) else None
+        where = f"block {i + 1}" + (f" '{bid}'" if bid else "")
+        _check_keys(B, BLOCK_KEYS, where)
+        bid = bid or f"block{i + 1}"
+        if bid in ids:
+            raise DesignError(f"{where}: duplicate id '{bid}'")
+        ids.add(bid)
+        sid = _str(B, "space", where, req=True)
+        if sid not in spaces:
+            raise DesignError(f"{where}: unknown space '{sid}' (have: {', '.join(spaces)})")
+        s = spaces[sid]
+        if s["kind"] in ("stair", "ramp"):
+            raise DesignError(f"{where}: blocks cannot stand on a {s['kind']} ('{sid}')")
+        w, d, h = _vec(B, "size", where, (3,), req=True)
+        if min(w, d, h) <= 0:
+            raise DesignError(f"{where}: `size` must be positive [w, d, h], got {[w, d, h]}")
+        label = _str(B, "label", where, "")
+        side = _str(B, "side", where, choices=SIDES)
+        along, align = _num(B, "along", where, 0.0), _str(B, "align", where, choices=SIDES)
+        inset = _num(B, "inset", where, 0.0)
+        at, centre = _vec(B, "at", where), _vec(B, "centre", where) or _vec(B, "center", where)
+        modes = [k for k in ("at", "centre", "center", "side") if k in B]
+        if len(modes) != 1:
+            raise DesignError(f"{where}: give exactly one of `at = [x, z]` (north-west corner), `centre = [x, z]` or "
+                              f"`side = \"N\"|\"E\"|\"S\"|\"W\"` (against that side of '{sid}') (has {', '.join(modes) or 'none'})")
+        if side is None and ("align" in B or "inset" in B or "along" in B):
+            raise DesignError(f"{where}: `along`, `align` and `inset` only apply with `side`")
+        if side:
+            x0, z0 = _attach(s, side, w, d, along, align, where, outside=False, gap=0.0)
+            x0 += {"W": inset, "E": -inset}.get(side, 0.0)
+            z0 += {"N": inset, "S": -inset}.get(side, 0.0)
+        elif at:
+            x0, z0 = at
+        else:
+            x0, z0 = centre[0] - w / 2, centre[1] - d / 2
+        axis = _str(B, "dir", where, ("x" if side in (None, "N", "S") else "z"), choices=("x", "z"))
+        count = int(_num(B, "count", where, 1))
+        if count < 1:
+            raise DesignError(f"{where}: `count` must be at least 1")
+        run = w if axis == "x" else d
+        spacing = _num(B, "spacing", where, run)
+        if count > 1 and spacing < run - EPS:
+            raise DesignError(f"{where}: `spacing` {spacing:g} m is less than the block's size along {axis} ({run:g} m): the copies would overlap")
+        gaps = B.get("gaps", [])
+        if not (isinstance(gaps, list) and all(isinstance(g, list) and len(g) == 2 and all(_isnum(v) for v in g) and g[1] > 0 for g in gaps)):
+            raise DesignError(f"{where}: `gaps` must be a list of [centre, width] pairs along {axis}, e.g. [[58.35, 1.2], [67.35, 2.1]]")
+        inst = []
+        for n in range(count):
+            a0 = (x0 if axis == "x" else z0) + n * spacing
+            segs = [(a0, a0 + run)]
+            for gc, gw in sorted(gaps):
+                nxt = []
+                for lo, hi in segs:
+                    if gc + gw / 2 <= lo + EPS or gc - gw / 2 >= hi - EPS:
+                        nxt.append((lo, hi))
+                        continue
+                    if gc - gw / 2 > lo + EPS:
+                        nxt.append((lo, gc - gw / 2))
+                    if gc + gw / 2 < hi - EPS:
+                        nxt.append((gc + gw / 2, hi))
+                segs = nxt
+            inst += [(n, lo, hi) for lo, hi in segs]
+        if not inst:
+            raise DesignError(f"{where}: the gaps leave nothing of the block")
+        for k, (n, lo, hi) in enumerate(inst):
+            bx0, bx1 = (lo, hi) if axis == "x" else (x0, x0 + w)
+            bz0, bz1 = (z0, z0 + d) if axis == "x" else (lo, hi)
+            name = bid if len(inst) == 1 else f"{bid}.{k + 1}"
+            if (bx0 < s["x0"] - EPS or bx1 > s["x1"] + EPS or bz0 < s["z0"] - EPS or bz1 > s["z1"] + EPS):
+                raise DesignError(f"block '{name}' sticks out of '{sid}' (block x {bx0:.2f}..{bx1:.2f}, z {bz0:.2f}..{bz1:.2f}; "
+                                  f"'{sid}' x {s['x0']:.2f}..{s['x1']:.2f}, z {s['z0']:.2f}..{s['z1']:.2f})")
+            for o in links:
+                if o["kind"] == "window" or sid not in (o["a"], o["b"]):
+                    continue
+                f0, f1 = sorted((o["line_a"], o["line_b"]))
+                f0, f1 = f0 - DOOR_CLEAR, f1 + DOOR_CLEAR
+                r = (o["u0"], o["u1"], f0, f1) if o["axis"] == "x" else (f0, f1, o["u0"], o["u1"])
+                if min(bx1, r[1]) - max(bx0, r[0]) > EPS and min(bz1, r[3]) - max(bz0, r[2]) > EPS:
+                    other = o["b"] if o["a"] == sid else o["a"]
+                    raise DesignError(f"block '{name}' in '{sid}' stands across the {o['kind']} to "
+                                      f"'{other or 'outside'}' (it needs {DOOR_CLEAR:g} m clear in front of it): move or shorten the block")
+            out.append({"id": name, "group": bid, "label": label, "space": sid, "x0": bx0, "z0": bz0, "x1": bx1, "z1": bz1,
+                        "y0": s["level"], "y1": s["level"] + h, "h": h})
+    return out
+
+
+def block_solids(blocks: list) -> list:
+    """Each block's four faces as wall-like solids (for the walker and sightlines)."""
+    out = []
+    for b in blocks:
+        cs = [(b["x0"], b["z0"]), (b["x1"], b["z0"]), (b["x1"], b["z1"]), (b["x0"], b["z1"])]
+        for k in range(4):
+            out.append({"a": cs[k], "b": cs[(k + 1) % 4], "y0": b["y0"], "y1": b["y1"], "what": f"block {b['id']}", "block": True})
+    return out
+
+
+def seg_rect(p, q, x0, z0, x1, z1):
+    """Does the 2D segment p-q touch the rectangle? Returns the entry point or None."""
+    t0, t1 = 0.0, 1.0
+    dx, dz = q[0] - p[0], q[1] - p[1]
+    for pp, qq in ((-dx, p[0] - x0), (dx, x1 - p[0]), (-dz, p[1] - z0), (dz, z1 - p[1])):
+        if abs(pp) < 1e-12:
+            if qq < 0:
+                return None
+            continue
+        t = qq / pp
+        if pp < 0:
+            if t > t1:
+                return None
+            t0 = max(t0, t)
+        else:
+            if t < t0:
+                return None
+            t1 = min(t1, t)
+    return (p[0] + dx * t0, p[1] + dz * t0) if t0 <= t1 else None
 
 
 # ------------------------------------------------------------------ route
@@ -799,7 +932,7 @@ def nearest_on_path(pts, x, z):
 # ------------------------------------------------------------------ the whole file
 
 TOP_KEYS = {"title", "variant", "walk_speed", "eye", "ground", "wall", "space", "link", "route", "beat",
-            "sightline", "landmark", "section", "view"}
+            "sightline", "landmark", "section", "view", "block"}
 
 
 def resolve(path: Path, slug: str) -> dict:
@@ -819,6 +952,7 @@ def resolve(path: Path, slug: str) -> dict:
     links = resolve_links(raw.get("link", []), spaces)
     walls, solids = build_walls(spaces, links)
     conns = connectors(links)
+    blocks = resolve_blocks(raw.get("block", []), spaces, links, top)
     steps, pts = resolve_route(raw.get("route"), spaces, links, top["speed"])
 
     # does the route walk through a wall?
@@ -830,6 +964,19 @@ def resolve(path: Path, slug: str) -> dict:
             warnings.append(f"route step {b['step'] + 1} ('{st['space']}') runs through the {hit[1]['what']} near "
                             f"({a['x'] + (b['x'] - a['x']) * hit[0]:.1f}, {a['z'] + (b['z'] - a['z']) * hit[0]:.1f}): "
                             f"add `via` points to that route step")
+
+    # does it walk into a block?
+    said_b = set()
+    for k in range(1, len(pts)):
+        a, b = pts[k - 1], pts[k]
+        for bl in blocks:
+            if (b["step"], bl["group"]) in said_b or (abs(a["y"] - bl["y0"]) > 0.6 and abs(b["y"] - bl["y0"]) > 0.6):
+                continue   # already said, or on another floor
+            hit = seg_rect((a["x"], a["z"]), (b["x"], b["z"]), bl["x0"] - ROUTE_CLEAR, bl["z0"] - ROUTE_CLEAR, bl["x1"] + ROUTE_CLEAR, bl["z1"] + ROUTE_CLEAR)
+            if hit:
+                said_b.add((b["step"], bl["group"]))
+                warnings.append(f"route step {b['step'] + 1} ('{steps[b['step']]['space']}') runs into block '{bl['id']}' near "
+                                f"({hit[0]:.1f}, {hit[1]:.1f}): add `via` points to that route step")
 
     # does it walk through the body of a stair or the edge of a deck?
     said = set()
@@ -871,6 +1018,7 @@ def resolve(path: Path, slug: str) -> dict:
         for k in range(len(cs)):
             solids.append({"a": cs[k], "b": cs[(k + 1) % len(cs)], "y0": lm["level"], "y1": lm["level"] + lm["h"], "what": f"landmark {lm['id']}"})
     lm_by = {l["id"]: l for l in landmarks}
+    solids += block_solids(blocks)
 
     def target(v, where, key):
         """[x, z] / [x, y, z] / space id / landmark id -> (x, y or None, z, name)."""
@@ -901,7 +1049,8 @@ def resolve(path: Path, slug: str) -> dict:
         tx, ty, tz, tname = target(S["to"], where, "to")
         fy = fy if fy is not None else (top["ground"] or 0) + top["eye"]
         ty = ty if ty is not None else fy
-        hit = blocked((fx, fy, fz), (tx, ty, tz), solids, band=(0.0, 0.0), skip_windows=True)
+        hit = blocked((fx, fy, fz), (tx, ty, tz), solids, band=(0.0, 0.0), skip_windows=True,
+                      skip_what={f"landmark {v}" for v in (S["from"], S["to"]) if isinstance(v, str)})   # the thing looked at
         sl = {"from": [fx, fy, fz], "to": [tx, ty, tz], "label": _str(S, "label", where, "") or (f"to {tname}" if tname else ""),
               "clear": hit is None, "len": math.dist((fx, fz), (tx, tz))}
         if hit:
@@ -1063,7 +1212,7 @@ def resolve(path: Path, slug: str) -> dict:
         "file": path.name, "title": top["title"],
         "variant": _str(raw, "variant", "top level") or ("Main" if path.name == "design.toml" else path.stem[len("design-"):]),
         "speed": top["speed"], "eye": top["eye"], "ground": top["ground"],
-        "spaces": list(spaces.values()), "links": links, "walls": walls, "solids": solids, "connectors": conns,
+        "spaces": list(spaces.values()), "links": links, "walls": walls, "solids": solids, "blocks": blocks, "connectors": conns,
         "route": {"steps": steps, "pts": pts, "time": pts[-1]["t"], "length": pts[-1]["d"]},
         "beats": beats, "sightlines": sightlines, "landmarks": landmarks, "sections": sections, "views": views,
         "figures": figures, "levels": levels, "bounds": bounds,

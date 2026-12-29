@@ -9,6 +9,7 @@ const FRAME = Q.get('frame') === '1';
 const $ = (s) => document.querySelector(s);
 const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif';
 const INK = '#24272c', INK2 = '#3a3e45', MUTED = '#6d717a', FAINT = '#a4a7ad', PAPER = '#fbfaf6';
+const BLOCKC = '#a89f90', BLOCKS = '#6f675b';
 const ROUTE = '#c4552b', SIGHT = '#2f7d6d', BLOCK = '#c0392b', GLASS = '#4f93c9', LANDMARK = '#46525e';
 const PALETTE = ['#5f94c4', '#7fae6f', '#d0944f', '#a97cb8', '#d07474', '#4fa9a2', '#b0a04a', '#7d86c9'];
 let ai = Math.max(0, Math.min(DATA.alts.length - 1, +(Q.get('alt') || 0)));
@@ -282,6 +283,11 @@ function renderPlan() {
         : `<path d="M${X(ax)} ${Z(az)} L${X(bx)} ${Z(bz)}" stroke="${INK}" stroke-width="${Math.max(1.8, w.t * k)}" opacity="${vis ? 1 : 0.15}"/>`;
     }
   }
+  // blocks: solid masses standing in spaces (drawn whole, as a filled outline)
+  for (const b of m.blocks || []) {
+    const s = sp[b.space], vis = visibleAt(s), x = X(b.x0), y = Z(b.z0), w = (b.x1 - b.x0) * k, h = (b.z1 - b.z0) * k;
+    o += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${BLOCKC}" stroke="${BLOCKS}" stroke-width="1" opacity="${vis ? 0.92 : 0.15}"><title>${esc(b.label || b.id)}: ${f1(b.x1 - b.x0)} × ${f1(b.z1 - b.z0)} m, ${f2(b.h)} m high</title></rect>`;
+  }
   // openings: door leaves, windows
   for (const l of m.links) {
     const a = sp[l.a], b = l.b ? sp[l.b] : null, vis = visibleAt(a) || (b && visibleAt(b));
@@ -390,6 +396,14 @@ function renderPlan() {
     const cand = [[x + 9, z - 8], [x - w - 9, z - 8], [x - w / 2, z + 9], [x - w / 2, z - 25]].map(([a, b]) => [a, b, a + w, b + 16]).find((r) => !hit(r));
     if (cand) { placed.push(cand); labels += `<text x="${cand[0] + 4}" y="${cand[1] + 12}" font-size="11.5" font-weight="600" fill="${LANDMARK}" stroke="${PAPER}" stroke-width="3" paint-order="stroke">${esc(t)}</text>`; }
   }
+  for (const b of m.blocks || []) {   // block labels, only where the text fits inside (or the block is a single labelled mass)
+    if (!b.label || !visibleAt(sp[b.space])) continue;
+    const bw = (b.x1 - b.x0) * k, bh = (b.z1 - b.z0) * k, tx = tw(b.label, 10.5, 600), cx = X((b.x0 + b.x1) / 2), cy = Z((b.z0 + b.z1) / 2);
+    const r = [cx - tx / 2 - 2, cy - 8, cx + tx / 2 + 2, cy + 8];
+    if (tx + 6 > bw || bh < 13 || hit(r)) continue;
+    placed.push(r);
+    labels += `<text x="${cx}" y="${cy + 3.5}" font-size="10.5" font-weight="600" text-anchor="middle" fill="#3f3a32">${esc(b.label)}</text>`;
+  }
   o += labels;
   // beat pins
   m.beats.forEach((b, i) => { o += `<g><circle cx="${X(b.x)}" cy="${Z(b.z)}" r="9" fill="${INK2}" stroke="#fff" stroke-width="1.5"/><text x="${X(b.x)}" y="${Z(b.z) + 4}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#fff">${i + 1}</text><title>${esc(b.text)} (${clock(b.t)})</title></g>`; });
@@ -436,6 +450,7 @@ function planUI() {
     `<span><svg width="26" height="8"><path d="M1 4 H25" stroke="${GLASS}" stroke-width="3"/></svg>window</span>` +
     `<span><svg width="26" height="8"><path d="M1 4 H25" stroke="${SIGHT}" stroke-width="1.6" stroke-dasharray="6 4"/></svg>sightline (red: blocked)</span>` +
     `<span><svg width="26" height="8"><path d="M1 4 H25" stroke="#7a5a8c" stroke-width="1.2" stroke-dasharray="10 4 2 4"/></svg>section cut</span>` +
+    ((m.blocks || []).length ? `<span><svg width="14" height="14"><rect x=".5" y=".5" width="13" height="13" fill="${BLOCKC}" stroke="${BLOCKS}"/></svg>block (shelves, furniture)</span>` : '') +
     `<span><svg width="14" height="14"><rect width="14" height="14" fill="#cfd8e6"/><path d="M0 14 L14 0" stroke="rgba(40,44,50,.3)"/></svg>gallery / deck</span>` +
     `<span><svg width="14" height="14"><rect width="14" height="14" fill="#e8edf0" stroke="#a9b6bf" stroke-dasharray="3 2"/></svg>outdoor</span>`;
   $('#beatList').innerHTML = m.beats.map((b, i) => `<li><span class="pin">${i + 1}</span><span class="t">${clock(b.t)}</span><span>${esc(b.text)}</span></li>`).join('');
@@ -595,8 +610,18 @@ function renderSections() {
       }
       if (!isStair(S) && u1 - u0 > 2.2 && (S.kind !== 'corridor' || u1 - u0 > 6)) {
         const fx = X(u0 + 0.8);
-        if (!labelBoxes.some((q) => fx + 10 > q[0] && fx - 10 < q[2] && Y(S.level + 1.75) < q[3] && Y(S.level) > q[1])) o += figureSVG(fx, Y(S.level), s);
+        const inBlock = (m.blocks || []).some((b) => { const c = clipSeg(ax, az, bx, bz, b); return c && fx + 8 > X(c[0] * L) && fx - 8 < X(c[1] * L) && b.y1 > S.level && b.y0 < S.level + 1.75; });
+        if (!inBlock && !labelBoxes.some((q) => fx + 10 > q[0] && fx - 10 < q[2] && Y(S.level + 1.75) < q[3] && Y(S.level) > q[1])) o += figureSVG(fx, Y(S.level), s);
       }
+    }
+    // blocks the cut passes through
+    for (const b of m.blocks || []) {
+      const c = clipSeg(ax, az, bx, bz, b);
+      if (!c) continue;
+      const bx0 = X(c[0] * L), bx1 = X(c[1] * L);
+      o += `<rect x="${bx0}" y="${Y(b.y1)}" width="${Math.max(1.5, bx1 - bx0)}" height="${(b.y1 - b.y0) * s}" fill="${BLOCKC}" stroke="${BLOCKS}" stroke-width=".8"><title>${esc(b.label || b.id)} ${f1(b.x1 - b.x0)} × ${f1(b.z1 - b.z0)} × ${f2(b.h)} m</title></rect>`;
+      const lw = tw(b.label, 10.5, 600) + 6;
+      if (b.label && lw < bx1 - bx0 && b.h * s > 14) o += `<text x="${(bx0 + bx1) / 2}" y="${Y(b.y1) + 12}" font-size="10.5" font-weight="600" text-anchor="middle" fill="#3f3a32">${esc(b.label)}</text>`;
     }
     // level ticks on the left, ruler at the bottom
     const lv = [...new Set(cuts.flatMap(({ s }) => spaceLevels(s)).concat(m.ground ?? []).map((v) => +v.toFixed(2)))].sort((a, b) => a - b);
@@ -639,19 +664,19 @@ bounce.position.set(0.2, -1, 0.35);
 scene.add(bounce);
 
 class Geo {
-  constructor() { this.p = []; this.n = []; this.c = []; this.e = []; }
-  tri(a, b, c, col) {
+  constructor() { this.p = []; this.n = []; this.c = []; this.e = []; this.g = []; }
+  tri(a, b, c, col, g = 0) {
     const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
     let n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
     const L = Math.hypot(...n) || 1; n = n.map((x) => x / L);
-    for (const p of [a, b, c]) { this.p.push(...p); this.n.push(...n); this.c.push(col.r, col.g, col.b); }
+    for (const p of [a, b, c]) { this.p.push(...p); this.n.push(...n); this.c.push(col.r, col.g, col.b); this.g.push(g); }
   }
-  quad(a, b, c, d, col, edges = false) { this.tri(a, b, c, col); this.tri(a, c, d, col); if (edges) this.e.push(...a, ...b, ...b, ...c, ...c, ...d, ...d, ...a); }
-  box(x0, y0, z0, x1, y1, z1, col, edges = true) {
+  quad(a, b, c, d, col, edges = false, g = 0) { this.tri(a, b, c, col, g); this.tri(a, c, d, col, g); if (edges) this.e.push(...a, ...b, ...b, ...c, ...c, ...d, ...d, ...a); }
+  box(x0, y0, z0, x1, y1, z1, col, edges = true, grid = false) {   // grid: the top face carries the 1 m measuring grid
     if (x1 - x0 < 1e-4 || y1 - y0 < 1e-4 || z1 - z0 < 1e-4) return;
     const P = (i) => [i & 1 ? x1 : x0, i & 2 ? y1 : y0, i & 4 ? z1 : z0];
     const faces = [[0, 4, 6, 2], [1, 3, 7, 5], [0, 1, 5, 4], [2, 6, 7, 3], [0, 2, 3, 1], [4, 5, 7, 6]];
-    for (const f of faces) this.quad(P(f[0]), P(f[1]), P(f[2]), P(f[3]), col);
+    faces.forEach((f, i) => this.quad(P(f[0]), P(f[1]), P(f[2]), P(f[3]), col, false, grid && i === 3 ? 1 : 0));
     if (edges) for (const [a, b] of [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]]) this.e.push(...P(a), ...P(b));
   }
   mesh(mat) {
@@ -659,14 +684,34 @@ class Geo {
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3));
     g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3));
     g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3));
+    g.setAttribute('aGrid', new THREE.Float32BufferAttribute(this.g, 1));
     return new THREE.Mesh(g, mat);
   }
   lines(mat) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.e, 3)); return new THREE.LineSegments(g, mat); }
 }
-const MAT = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+// Faces flagged by the aGrid attribute (floors) get a 1 m measuring grid, a stronger line every 5 m, drawn in the shader from
+// world x/z. Line width is one screen pixel (anti-aliased with fwidth) and each level fades out as its cells shrink to a few
+// pixels, so it never shimmers at distance or at grazing angles. The polygon offset keeps the edge lines in front of faces.
+const MAT = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+MAT.onBeforeCompile = (sh) => {
+  sh.vertexShader = sh.vertexShader
+    .replace('#include <common>', '#include <common>\nattribute float aGrid;\nvarying float vGrid;\nvarying vec3 vWorld;')
+    .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGrid = aGrid;\nvWorld = (modelMatrix * vec4(position, 1.0)).xyz;');
+  sh.fragmentShader = sh.fragmentShader
+    .replace('#include <common>', '#include <common>\nvarying float vGrid;\nvarying vec3 vWorld;')
+    .replace('#include <color_fragment>', `#include <color_fragment>
+    {
+      vec2 p = vWorld.xz, fw = max(fwidth(p), vec2(1e-5));
+      float m = max(fw.x, fw.y);
+      vec2 d1 = abs(fract(p + 0.5) - 0.5) / fw, d5 = abs(fract(p / 5.0 + 0.5) - 0.5) * 5.0 / fw;
+      float l1 = (1.0 - min(min(d1.x, d1.y), 1.0)) * (1.0 - smoothstep(0.07, 0.2, m));
+      float l5 = (1.0 - min(min(d5.x, d5.y), 1.0)) * (1.0 - smoothstep(0.3, 0.9, m));
+      diffuseColor.rgb *= 1.0 - vGrid * max(l1 * 0.12, l5 * 0.24);
+    }`);
+};
 const MAT_GROUND = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.FrontSide });
 const MAT_GLASS = new THREE.MeshLambertMaterial({ color: 0xa9d0ea, transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false });
-const MAT_EDGE = new THREE.LineBasicMaterial({ color: 0x4a5058, transparent: true, opacity: 0.24 });
+const MAT_EDGE = new THREE.LineBasicMaterial({ color: 0x3a4048, transparent: true, opacity: 0.42 });
 const C = (hex) => new THREE.Color(hex);
 
 function buildWalk() {
@@ -695,12 +740,12 @@ function buildWalk() {
         else if (lowEnd === 'N') { a0 = s.z0 + s.d * f0; a1 = s.z0 + s.d * f1_; }
         else { a0 = s.z1 - s.d * f1_; a1 = s.z1 - s.d * f0; }
         const col = i % 2 ? fc : C(mix('#' + fc.getHexString(), '#ffffff', 0.12));
-        if (along) solid.box(s.x0, lo, a0, s.x1, h, a1, col); else solid.box(a0, lo, s.z0, a1, h, s.z1, col);
+        if (along) solid.box(s.x0, lo, a0, s.x1, h, a1, col); else solid.box(a0, lo, s.z0, a1, h, s.z1, col);   // treads: no grid, their own steps give scale
       }
     } else if (s.kind === 'outdoor') {
-      solid.box(s.x0, s.level - 0.06, s.z0, s.x1, s.level, s.z1, fc, false);
+      solid.box(s.x0, s.level - 0.06, s.z0, s.x1, s.level, s.z1, fc, false, true);
     } else {
-      solid.box(s.x0, s.level - (s.kind === 'deck' ? 0.25 : 0.12), s.z0, s.x1, s.level, s.z1, fc);
+      solid.box(s.x0, s.level - (s.kind === 'deck' ? 0.25 : 0.12), s.z0, s.x1, s.level, s.z1, fc, true, true);
     }
     if (s.walls === 'full' && s.kind !== 'outdoor' && s.kind !== 'deck') {
       const top = isStair(s) ? Math.max(s.level, s.top) + s.h : s.level + s.h;
@@ -768,6 +813,9 @@ function buildWalk() {
       if (l.kind === 'window') R(l.u0, l.base, l.u1, l.y0);
     }
   }
+  // blocks: plain boxes in a neutral tone, edged like the walls
+  const blockCol = C(BLOCKC);
+  for (const b of m.blocks || []) solid.box(b.x0, b.y0, b.z0, b.x1, b.y1, b.z1, blockCol);
   // landmarks
   for (const lm of m.landmarks) {
     const mesh = lm.shape === 'box' ? new THREE.Mesh(new THREE.BoxGeometry(lm.w, lm.h, lm.d), new THREE.MeshLambertMaterial({ color: LANDMARK }))
@@ -1095,6 +1143,7 @@ if (Q.get('view') && !FRAME) setTimeout(() => $('#walk').scrollIntoView(), 50);
 let rz = 0;
 window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { resizeWalk(); if (!FRAME) { plan.fitted = false; renderRoute(); renderPlan(); renderSections(); } }, 120); });
 if (FRAME) { stepWalk(0.016); stepWalk(1); renderer.render(scene, camera); }
+window.__designWalk = walk;   // for headless checks
 window.__designReady = true;
 window.__design = { walk, stepWalk, floorAt, setView, M, renderer, scene, camera };   // for headless checks
 requestAnimationFrame(loop);
