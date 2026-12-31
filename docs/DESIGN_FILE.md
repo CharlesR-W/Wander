@@ -153,6 +153,76 @@ at = [8.3, 0.6]                  # [x, z] (eye height over the floor there) or [
 look = [1.5, 1.4, 0.6]           # [x, z], [x, y, z], a space id or a landmark id
 ```
 
+## Rings, turned rooms, cars and structure
+
+For places that are not all boxes on the grid. Bearings are compass bearings on the plan: degrees clockwise from north
+(0 N, 90 E, 180 S, 270 W).
+
+```toml
+[[space]]                        # an ARC ROOM: a level stretch of a ring. Rooms on one ring share centre, radius and width
+id = "library"
+centre = [0, 0]                  # the ring's centre
+radius = 13.5                    # to the middle of the room
+arc = [45, 135]                  # from bearing, to bearing, clockwise (2 to 350 degrees; a full ring = several arc rooms)
+width = 5
+height = 3
+level = 6
+# facet = 6                      # degrees per flat piece; larger = wider flats, for wider windows and doors to the outside
+
+[[space]]                        # a TURNED BOX: `heading` is the bearing its own N side faces; N/E/S/W below are its own sides
+id = "hub"
+centre = [0, 0]
+heading = 90
+size = [6, 6, 4]                 # across, along the heading, height
+
+[[space]]                        # joined to a ring radially: its S side is against the ring, N faces away
+id = "catwalk"
+kind = "stair"                   # stairs and ramps can be turned too
+join = "library outer"           # or inner
+bearing = 120
+size = [1.4, 9, 2.4]             # across, length away from the ring, height
+top = 10
+walls = "rail"                   # then join = "catwalk N" continues from its far end at the same heading
+
+[[space]]                        # a PASSAGE BETWEEN TWO RINGS: heading, length and both floor levels are worked out
+id = "climb"
+join = "library outer"
+to = "study_west outer"          # runs along the line between the two ring centres
+width = 2.2                      # (rings with one centre: also give `bearing`)
+height = 2.5                     # kind: corridor when level, ramp up to 1:8, else stair
+
+[[link]]                         # links work as usual: arc to next arc, arc to passage, turned box to turned box.
+between = ["library", "climb"]   # Move one with `along` (+ = to the right, walking from the first to the second), not `at`
+[[link]]
+space = "library"                # opening to the outside: side = inner | outer (also start | end)
+side = "outer"
+kind = "window"                  # no width and no bearing = glass along the whole side; or give `bearing` and `width`
+
+[[link]]                         # a CAR between two spots however far apart; the route may use it, and in the Walk E rides it
+kind = "car"
+between = ["library", "sky"]
+spots = [[13.5, 0], [0, 13.5]]   # one [x, z] in each (default: their middles)
+time = 20                        # seconds, shown dashed on the route diagram
+label = "car"
+
+[[structure]]                    # seen, not walked: in plan, sections and Walk. It does not block the walker or sightlines
+id = "great"
+shape = "ring"                   # ring | disc | boom | sphere
+centre = [0, 18, 0]              # [x, y, z]
+radius = 26
+thickness = 1.2                  # of the tube (disc: its depth; boom: its diameter; a sphere has none)
+heading = 60                     # the bearing its plane runs along
+tilt = 90                        # from level: 90 upright (ring default), 0 flat (disc default); the side to the right of
+                                 #   `heading` is the raised one
+# arc = [0, 90]                  # part of a ring: degrees from the `heading` side up over the top (0..90 = a quarter circle)
+# hole = 3                       # disc only: radius of the hole
+# shape = "boom" takes from = [x, y, z], to = [x, y, z] and thickness
+```
+
+A `[[section]]` can take `height = [lowest, highest]` to crop a very tall one. Structure and arc or turned rooms beyond a cut
+are drawn pale; structure in front of it is left out. Structure is hollowed out where it would come through a room. Blocks,
+`inside`, `align` and `at` do not work in arc and turned spaces.
+
 ## Blocks, the grid and edges
 
 Blocks show in the plan as filled outlines (labelled when the text fits), in every section that cuts them, and in the
@@ -176,6 +246,7 @@ Add `&frame=1&w=1600&h=900` for the 3D view alone at that size, which is what `-
 - `places/b-commons/design.toml` (+ `design-b.toml`): a one-level wing of joined rooms, doors at given
   positions, windows, an outdoor approach, a landmark, two sections, three blocks (galley run, fridge, sofa;
   `design-b.toml` has none).
+- `places/armillary/design.toml`: a test of the ring keys (three rings at three heights, sloping passages, a car, each structure).
 - `places/b-library/design.toml`: levels, nested galleries and landings, stairs, a 49 m tunnel, a 2 min
   14 s route with via points, sightlines and three sections; shelf rows with gaps at the pauses as `gaps` blocks,
   a sofa and a kitchen island.
