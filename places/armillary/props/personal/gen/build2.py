@@ -11,7 +11,7 @@ def calendar(p, m):
     m.box("oak", (0, .318, .009), (.47, .022, .018), .004); m.box("oak", (0, -.318, .009), (.47, .022, .018), .004); m.page("t_calendar", (0, 0, .006), .455, .618, rx=90, back="paper"); m.tube("string", [(-.19, .33, .01), (0, .41, .004), (.19, .33, .01)], .0012, 5); pin(m, (0, .41, 0))
     m.tube("string", smooth([(.225, .32, .018), (.262, .20, .012), (.266, .0, .012), (.262, -.13, .012)], 5), .0011, 5)
     with m.at((.262, -.2, .012), rx=90): pencil(m, (0, -.0037, 0), .14, "navy", 0, .0045)
-    p.read("Sheet", (0, 0, .03), (.46, .64, .06), "WINTER\n\n6 September: door shut\n11 October: first lemon flower\n19 November: last sun\n21 December: half way\n25 December: peaches\n14 January: lemon!\n2 February: sun?\n\n(crossed off to 18 January)", "Look")
+    p.read("Sheet", (0, 0, .03), (.46, .64, .06), "WINTER\n\n6 September: door shut\n11 October: first lemon flower\n19 November: last sun\n21 December: half way\n25 December: peaches\n14 January: lemon!\n2 February: sun?\n\n(crossed off to 31 December)", "Look")
 @prop("WALL. Ship's time, home time and the stars' time, all running. Origin: wall, board centre (hang at 1.9).")
 def clocks(p, m):
     m.box("oak", (0, 0, .012), (1.0, .36, .024), .006); m.box("oak", (0, .186, .018), (1.03, .02, .036), .005); m.box("oak", (0, -.186, .018), (1.03, .02, .036), .005)
@@ -38,7 +38,7 @@ def letter_rack(p, m):
 @prop("WALL. A postcard of somewhere warm, pinned beside a window. Origin: wall, card centre.")
 def postcard(p, m):
     m.page("t_postcard", (0, 0, .006), .148, .0985, .006, "paper", n=6, rx=90, ry=0, rz=0); pin(m, (.002, .041, .002))
-    p.read("Card", (0, 0, .01), (.16, .11, .04), "On the back:\n\nTwenty-eight degrees and not a cloud. The lemons here are the size of your head. We have kept you a chair in the shade.\n\n(below, in another ink: 1 chair. Noted.)")
+    p.read("Card", (0, 0, .01), (.16, .11, .04), "On the back:\n\nTwenty-eight degrees and not a cloud. The lemons here are the size of your head. We have kept you a chair in the shade.\n\n(below, in another ink: lemons disputed. See tree.)")
 @prop("WALL. Framed photograph: the survey instrument on a summit, a coat hung on it. Nobody in it. Origin: wall, frame centre.")
 def photo_summit(p, m):
     W, Hh = .40, .28
@@ -169,7 +169,7 @@ def telescope(p, m):
 @prop("A strip of sill with binoculars and the tally of what has been seen from it. Origin: base centre of the sill.")
 def binoculars_sill(p, m):
     m.box("oak", (0, .015, 0), (.80, .03, .22), .006); p.inst("Binoculars", "vintage_binocular", (-.18, .062, 0), (0, 24, 0)); m.page("t_sightings", (.16, .0308, .015), .155, .115, .003, "paper", n=4, ry=-9); pencil(m, (.27, .03, .02), .11, "pencil_c", 16)
-    p.read("Tally", (.16, .05, .015), (.17, .05, .13), "Seen from this window\n\nships   0\nbirds   1 (lost?)\nsuns   0, resting\nclouds shaped like coasts   212")
+    p.read("Tally", (.16, .05, .015), (.17, .05, .13), "Seen from this window\n\nships   0\nbirds   1 (lost?)\nsuns   0\nclouds shaped like coasts   212")
 @prop("Oilskin, sou'wester and boots on a drip tray, for beside the heavy outer door. Origin: floor, at the wall.")
 def oilskin_door(p, m):
     m.box("oak", (0, 1.76, .012), (.62, .10, .024), .005)

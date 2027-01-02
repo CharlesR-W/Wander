@@ -59,7 +59,7 @@ def helm_controls():
         m.cyl("brass", (0, 0, -.09), (0, 0, -.07), .07, 24)
     pic(m, "pl_halo", (-.43, .7835, .175), .14, r=(-90, 0, 0))
     with m.at((-.43, .84, -.04), (-50, 0, 0)):                                 # Halo bearing repeater
-        m.cyl("brass", (0, 0, -.09), (0, 0, .012), .135, 44, ch=.006); disc(m, "d_halo", (0, 0, .0125), .12, seg=48); needle(m, .1, 62, .016); m.torus("brass", .125, .008, (0, 0, .015), (90, 0, 0), n=44, m=8)
+        m.cyl("brass", (0, 0, -.09), (0, 0, .012), .135, 44, ch=.006); disc(m, "d_halo", (0, 0, .0125), .12, seg=48); needle(m, .1, 48, .016); m.torus("brass", .125, .008, (0, 0, .015), (90, 0, 0), n=44, m=8)
     for x, k, d, p in ((.20, "bakelite", 14, "pl_drive"), (.43, "oak_uv", -6, "pl_trim"), (.66, "red_lead", 0, "pl_hold")): lever(m, x, k, d, p)
     with m.at((-.02, .785, .06), (-90, 8, 0)): pass
     with m.at((-.03, .782, -.10), (0, 10, 0)): pic(m, "auto", (0, .050, 0), .17, r=(-14, 0, 0)); m.box("brass", (0, .006, .0), (.12, .012, .03), .003)
@@ -71,8 +71,8 @@ def gauge(m, n, c, R, a, r=(0, 0, 0)):
     with m.at(c, r): m.cyl("brass", (0, 0, -.02), (0, 0, .016), R * 1.14, 40, ch=.004); disc(m, n, (0, 0, .0165), R); needle(m, R * .84, a, .020); m.torus("brass", R * 1.05, R * .07, (0, 0, .018), (90, 0, 0), n=40, m=8)
 def binnacle():
     m = Mesh(); m.lathe("oak_uv", [(.25, 0), (.25, .05), (.235, .065), (.19, .08), (.18, .11), (.165, .55), (.17, .80), (.20, .84), (.215, .86), (.215, .90)], 8, sharp=8)
-    m.lathe("brass", [(.19, .90), (.20, .905), (.20, 1.04), (.212, 1.05), (.212, 1.062), (.185, 1.066)], 44, sharp=35, caps=False); disc(m, "card", (0, 1.035, 0), .183, (-90, 31, 0), 64)
-    m.cyl("brass", (0, 1.03, 0), (0, 1.047, 0), .008, 12, .003); m.box("iron", (0, 1.040, .172), (.004, .004, .03), .0005)
+    m.lathe("brass", [(.19, .90), (.20, .905), (.20, 1.04), (.212, 1.05), (.212, 1.062), (.185, 1.066)], 44, sharp=35, caps=False); disc(m, "card", (0, 1.035, 0), .183, (-90, 72, 0), 64)
+    m.cyl("brass", (0, 1.03, 0), (0, 1.047, 0), .008, 12, .003); m.box("iron", (0, 1.040, -.172), (.004, .004, .03), .0005)
     a = np.linspace(0, math.pi / 2, 9); m.lathe("glass", [(.187 * math.cos(t), 1.064 + .05 * math.sin(t)) for t in a], 40, sharp=80, caps=False)
     for s in (-1, 1): m.box("brass", (s * .235, .98, 0), (.09, .02, .05), .004); m.cyl("brass", (s * .27, .965, 0), (s * .27, 1.0, 0), .03, 16); m.ball("red_lead" if s < 0 else "enamel_green", (s * .27, 1.065, 0), .068, 24)
     with m.at((0, 1.06, 0)):                                                 # the hood: back half only, a lamp inside its crown
@@ -81,7 +81,7 @@ def binnacle():
             P = [np.c_[rad * f * np.sin(th), np.full(40, y), rad * f * np.cos(th)] for f, y in ((1, 0), (1, .12), (.93, .19), (.74, .245), (.40, .275), (.0, .283))]; m.grid("brass", P, flip=fl)
         m.cyl("brass", (0, .27, -.03), (0, .31, -.03), .05, 20, .035); m.cyl("glow", (0, .225, -.06), (0, .255, -.06), .016, 10)
     m.cyl("brass", (0, .55, .170), (0, .55, .188), .030, 24); m.box("oak_uv", (0, .55, .176), (.13, .30, .012), .004); m.cyl("brass", (.045, .55, .18), (.045, .55, .196), .010, 12); pic(m, "pl_helm", (0, .655, .1826), .09)
-    save("binnacle", m, [((0, .65, 0), (.46, 1.3, .44))], ROOM, "Octagonal oak binnacle, brass half-hood, compass card lit from inside under a glass dome, red and green iron spheres at the sides. Steering 031. Read it from +Z.",
+    save("binnacle", m, [((0, .65, 0), (.46, 1.3, .44))], ROOM, "Octagonal oak binnacle, brass half-hood, compass card lit from inside under a glass dome, red and green iron spheres at the sides. Steering 072. Read it from +Z.",
          [("Lamp", "OmniLight3D", (0, 1.27, -.03), (0, 0, 0), {"light_color": "Color(1, 0.82, 0.58, 1)", "light_energy": "0.35", "omni_range": "0.8"})])
 def clino(m, c, px, r=(0, 0, 0), a=46, lo=290, hi=800):
     pg, u0, v0, u1, v1, _ = UV["clino"]; t = np.radians(np.linspace(-a, a, 30)); R = np.linspace(hi, lo, 6)[:, None]; x, y = R * np.sin(t), R * np.cos(t)
@@ -90,7 +90,7 @@ def instrument_board():
     m = Mesh(); W, H, y = 1.56, .70, 1.02; m.box("oak_uv", (0, y, 0), (W, H, .03), .008)
     for s in (-1, 1): m.box("oak_uv", (s * .66, (y + .2) / 2, -.04), (.07, y + .2, .05), .006); m.box("oak_uv", (s * .66, .03, 0), (.09, .06, .38), .008); m.box("oak_uv", (0, y + s * (H / 2 - .015), .012), (W + .02, .05, .04), .008); m.box("oak_uv", (s * (W / 2 - .015), y, .012), (.05, H, .04), .008)
     m.tube("brass", [(-.5, y - .36, -.03), (-.5, .3, -.05), (-.46, .1, -.06), (-.3, .05, -.1)], .008, 8); m.tube("brass", [(-.44, y - .36, -.03), (-.44, .35, -.05), (-.40, .14, -.06), (-.24, .09, -.1)], .008, 8)
-    for n, x, dy, a in (("d_air", -.54, .15, -140 + 280 * 52 / 120), ("d_wind", -.54, -.155, -140 + 280 * .58), ("d_height", .54, .15, -150 + 300 * 2.41 / 6), ("d_amp", .54, -.155, -60 + 120 * .71)): gauge(m, n, (x, y + dy, .03), .112, a)
+    for n, x, dy, a in (("d_air", -.54, .15, -140 + 280 * 155 / 200), ("d_wind", -.54, -.155, -140 + 280 * .58), ("d_height", .54, .15, -150 + 300 * 2.41 / 6), ("d_amp", .54, -.155, -60 + 120 * .71)): gauge(m, n, (x, y + dy, .03), .112, a)
     px = .36 / 800; py = y + .25
     with m.at((0, py, .018)):                                                 # the clinometer is bolted to the drum, 23 degrees down; its bob hangs true
         with m.at((0, 0, 0), (0, 0, -23)):
@@ -98,7 +98,7 @@ def instrument_board():
             for A, B in ((o[0], i[0]), (i[-1], o[-1])): m.grid("brass", [[A, B], [A + z, B + z]]); m.grid("brass", [[A, B], [A + z, B + z]], flip=True)
         clino(m, (0, 0, .0172), px, (0, 0, -23)); m.cyl("steel_bright", (0, 0, .024), (0, -.325, .024), .0022, 6); m.lathe("brass", [(.002, -.345), (.014, -.315), (.014, -.285), (.003, -.27)], 16, c=(0, 0, .026)); m.cyl("brass", (0, 0, 0), (0, 0, .034), .022, 20, ch=.003)
     with m.at((-.275, y + .20, .03)): gauge(m, "horizon", (0, 0, 0), .075, 90) if False else None
-    for x, n in ((-.27, "d_halo"),): gauge(m, n, (x, y + .225, .026), .062, 62)
+    for x, n in ((-.27, "d_halo"),): gauge(m, n, (x, y + .225, .026), .062, 48)
     with m.at((.27, y + .225, .026)): m.cyl("brass", (0, 0, -.02), (0, 0, .016), .071, 36, ch=.004); disc(m, "horizon", (0, 0, .0165), .062, k=.42); m.torus("brass", .0655, .0045, (0, 0, .018), (90, 0, 0), n=36, m=8); [m.box("red_lead", (s * .030, 0, .0185), (.026, .003, .001), .0003) for s in (-1, 1)]; m.ball("red_lead", (0, 0, .018), .003, 6)
     for s in (-1, 1): m.cyl("brass", (s * .2, y + H / 2 + .0, .02), (s * .2, y + H / 2 + .05, .05), .007, 8); m.cyl("enamel_green", (s * .2 - .09, y + H / 2 + .055, .07), (s * .2 + .09, y + H / 2 + .055, .07), .022, 16)
     save("instrument_board", m, [((0, .62, -.01), (W, 1.38, .12))], ROOM, "Six lit dials round a clinometer as long as a forearm. Its scale is bolted to the drum and so lies over at 23 degrees; its plumb bob hangs true and points to 23, NOSE DOWN. Set it on a level terrace, facing the chair.",
@@ -125,7 +125,7 @@ def chart_desk():
     mug(m, (-.66, y, -.12), 200); m.torus("beans", .036, .0006, (-.63, y + .0008, .02), n=24, m=4)
     for k in range(4): m.cyl("paper_art" if False else "paper", (.30 + k * .0, .2 + 0, 0), (.30, .2, 0), .03) if False else None
     save("chart_desk", m, [((0, .39, 0), (W, .78, D))], ROOM, "Chart desk: the flight log open at yesterday (21.45, 'Still watching.') and today ('Rain, but a better sort.'), a parallel rule lying along the course, dividers, a brass-weighted chart whose free edge still curls. Log readable on [E].",
-         [("Lamp", f"{LAMPS}/desk_brass.tscn", (-.44, y, -.28), (0, 25, 0), {})], [((-.43, y + .06, .17), (.60, .12, .24), "FLIGHT LOG, day 116.\\n\\n02.14   Strike on the Middle. Lamps dipped.\\n04.00   Ghost range to port. Not there.\\n08.00   Coffee. Nothing to do; did it thoroughly.\\n17.20   Second summit, higher than yesterday's.\\n20.00   Supper here. Sat and watched.\\n21.45   Still watching.\\n\\nDay 117.\\n\\n00.00   Rain.\\n04.00   Rain.\\n07.30   Rain, but a better sort.")])
+         [("Lamp", f"{LAMPS}/desk_brass.tscn", (-.44, y, -.28), (0, 25, 0), {})], [((-.43, y + .06, .17), (.60, .12, .24), "FLIGHT LOG, day 116.\\n\\n02.14   Strike on the Middle. Lamps dipped.\\n04.00   Ghost range abeam to port, 6 km.\\n08.00   Coffee. Nothing to do; did it thoroughly.\\n17.20   Second summit, higher than yesterday's.\\n20.00   Supper here. Sat and watched.\\n21.45   Still watching.\\n\\nDay 117.\\n\\n00.00   Rain.\\n04.00   Rain.\\n07.30   Rain, but a better sort.")])
 def voice_pipe():
     m = Mesh(); m.cyl("steel_greygreen", (0, 0, -.02), (0, .012, -.02), .065, 24, ch=.003); m.tube("brass", [(0, 0, -.02), (0, .5, -.02), (0, 1.0, -.02), (0, 1.17, -.02), (0, 1.25, -.005), (0, 1.30, .045), (0, 1.325, .10)], .021, 18)
     d = np.array([0, .36, .93]); d /= np.linalg.norm(d); rx = -math.degrees(math.asin(d[1])) + 90

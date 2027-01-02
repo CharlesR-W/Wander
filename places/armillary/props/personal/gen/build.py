@@ -76,8 +76,8 @@ def board(m, s, fen, psc, y=0., frame=.028, t=.018, seed=1):
             if ch.isdigit(): a += int(ch); continue
             piece(m, ch, ((a-3.5)*s+r.gauss(0, s*.035), y+t, (i-3.5)*s+r.gauss(0, s*.035)), psc, r.gauss(0, 7)); a += 1
 NOW = "1r2k1r1/pbppnp1p/1bn2P2/8/Q7/B1PB1N1q/P4PPP/3RR1K1"; PREV = "1r2k1r1/pbppnp1p/1bn2P2/7q/Q7/B1PB1N2/P4PPP/3RR1K1"
-RG = {19: "RADIOGRAM  ·  Q7TL to Q2AR  ·  18 JAN\n\n19 ... QH3\n\nTHE BOOK SAYS I TAKE THE KNIGHT AND LOSE BEAUTIFULLY. QH3 INSTEAD. MATE ON G2 UNLESS YOU OBJECT.\n\n(in pen: hm.)",
-      18: "RADIOGRAMS, newest on top, one every six days\n\n18 ... RG8   YOUR PAWN ON F6 IS VERY RUDE. WIND HERE 50 KNOTS. GENERATOR HAS A COUGH.\n17 ... GXF6   HAD TO. SAW IT AN HOUR AFTER I SENT. COOK HAS TAKEN YOUR SIDE.\n16 ... QH5   HAPPY NEW YEAR. WE HAD TINNED PEACHES. WHAT DID YOU HAVE.\n\n(in pen: a lemon)"}
+RG = {19: "RADIOGRAM  ·  Q7TL to Q2AR  ·  31 DEC\n\n19 ... QH3\n\nHAPPY NEW YEAR. THE BOOK SAYS I TAKE THE KNIGHT AND LOSE BEAUTIFULLY. QH3 INSTEAD. MATE ON G2 UNLESS YOU OBJECT.\n\n(in pen: hm.)",
+      18: "RADIOGRAMS, newest on top, one every six days\n\n18 ... RG8   YOUR PAWN ON F6 IS VERY RUDE. WIND HERE 50 KNOTS. GENERATOR HAS A COUGH.\n17 ... GXF6   HAD TO. SAW IT AN HOUR AFTER I SENT. COOK HAS TAKEN YOUR SIDE.\n16 ... QH5   I GAVE IT A WHOLE EVENING. WE HAD TINNED PEACHES. WHAT DID YOU HAVE.\n\n(in pen: a lemon)"}
 @prop("Correspondence chess: the game now, a travelling set one move behind, radiograms on a spike, a pad of candidates. White (at +Z) is to move and g2 is pinned.")
 def chess_table(p, m):
     T = .72; table(m, 1.04, .68, T); p.solid((0, T/2, 0), (1.04, T, .68))

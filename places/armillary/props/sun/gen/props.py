@@ -60,7 +60,7 @@ def console():
         for n in range(2): q.toggle(.16+.035*n, -.125, n == 0)
     def turn(q):
         q.screws(.50, .40, .005); q.meter(.125, "TURN OF THE HALO", "DEGREES", [-25, -15, -5, 5, 15, 25], None, x=.02, y=.055, red=(0, .1)); q.plate("SLOWLY", .11, .026, "red", y=-.120, x=.02)
-        q.meter(.060, "CENTRE FIELD", "GAMMA", [-50, 0, 50], .5, x=-.215, y=.135); q.plate("reads nothing. good.", .115, .020, "cream", x=-.212, y=.045); q.lamp("#ff9a3c", -.10, -.120)
+        q.meter(.060, "CENTRE FIELD", "GAMMA", [-50, 0, 50], .5, x=-.215, y=.135); q.plate("reads nothing.", .115, .020, "cream", x=-.212, y=.045); q.lamp("#ff9a3c", -.10, -.120)
     panel(0, "Depth", depth); p = panel(4, "Turn", turn); sc.mesh("Needle", needle(.125*.87*1.17*.9), p, (.02, .055-.45*.125*.87, .0085), shadow=False)
     with k.at(0, 0, ZC, ry=-2*STEP):                                          # handwheel for the Halo, flat on the desk
         with k.at(.02, .764, -.96):
@@ -297,7 +297,7 @@ def spare_valves():
         x = -.49+.085*i; h = .135+.012*((i*7) % 3); k.bar(("faces:#a9803f", "faces:#7c2f22", "faces:#c6b68a")[(i*5) % 3], (x, ys[4]+.011+h/2, .03), (.074, h, .074), .0015)
         with k.at(x, ys[4]+.011+h*.55, .0673): k.art("faces", plate_face(["VALVE", "one"], .056, .050, "cream"), .056, .050, .0005)
     with k.at(.44, ys[4]+.011, .02): k.bar("faces:#a9803f", (0, .050, 0), (.20, .10, .12), .002); k.plate("RETURN TO MAKER", .15, .030, "cream", y=.05) if False else None
-    dead = ["ran 11 004 h", "went out laughing", "dropped. my fault", "first one, 14 Mar", "9 211 h", "never worked", "lit the whole night", "gone blue"]
+    dead = ["ran 11 004 h", "went out quietly", "dropped. my fault", "first one, 14 Mar", "9 211 h", "never worked", "lit the whole night", "gone blue"]
     for i, t in enumerate(dead):                                               # the kept dead, each on its own label
         x = -.49+.14*i
         k.bar(ok, (x, ys[0]+.022, .05), (.095, .024, .095), .003)

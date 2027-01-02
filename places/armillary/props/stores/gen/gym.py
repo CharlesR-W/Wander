@@ -101,7 +101,7 @@ def tally_board():
     m.box("oak_uv", (0, y - H / 2 - .055, .045), (W + .12, .018, .09), .004); m.box("oak_uv", (0, y - H / 2 - .042, .087), (W + .12, .02, .012), .003); pic(m, "gymboard", (0, y, .0102), W * .97, H * .97)
     for k, x in enumerate((-.62, -.55, .1)): m.cyl("cotton", (x, y - H / 2 - .040, .04), (x + .05 + .01 * k, y - H / 2 - .040, .05 - .02 * k), .0055, 7)
     with m.at((.48, y - H / 2 - .026, .045), (0, 12, 0)): m.box("oak_uv", (0, .008, 0), (.13, .02, .05), .004); m.box("felt_green", (0, -.009, 0), (.13, .016, .05), .002)
-    save("tally_board", m, [((0, y, 0), (W + .12, H + .12, .05))], ROOM, "Slate with 117 days of five-barred gates and not one missing. Underneath: rowed 5 km a day, 585 km; once round the Halo is 0.804 km; so, 727 times round. Wall piece, origin on the floor below it.")
+    save("tally_board", m, [((0, y, 0), (W + .12, H + .12, .05))], ROOM, "Slate with 117 days of five-barred gates and not one missing. Underneath: rowed 5 km a day, 585 km; once round the Halo is 0.905 km; so, 646 times round. Wall piece, origin on the floor below it.")
 def shirt_and_tie():
     gc = cloth(); m = Mesh(); W = .9; y = 1.78
     m.box("oak_uv", (0, y, .012), (W, .10, .024), .005)

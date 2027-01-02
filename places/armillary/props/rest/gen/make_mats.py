@@ -126,12 +126,12 @@ def handpages():
     d.rectangle([150 + 38 * 6.6, 210, 150 + 50 * 6.6, 900], outline=(150, 50, 44), width=3); f = font(CAV, 54)
     for xy, t in (((170, 50), "Extraction"), ((430, 920), "seconds above the boil"), ((500, 690), "bitter after this"), ((170, 1010), "44 s. Not 40. Not 48."), ((170, 1080), "Cup 611: perfect")): d.text(xy, t, font=f, fill=ink)
     save(im, "brew_log.jpg")
-JARS = ["RICE", "LENTILS", "OATS", "SPLIT PEAS", "SUGAR", "SALT", "BARLEY", "RAISINS", "FLOUR", "BEANS", "DRIED EGG\n(last resort)", "TEA\n(guests)", "CLOVES", "PEPPER", "BAY", "JUNIPER", "LEMONS\nNov.", "LEMONS\nDec.", "MARMALADE\nno. 3", "MARMALADE\nno. 4 (burnt)", "HONEY", "STARTER\nfeed me", "MUSTARD", "CINNAMON"]
+JARS = ["RICE", "LENTILS", "OATS", "SPLIT PEAS", "SUGAR", "SALT", "BARLEY", "RAISINS", "FLOUR", "BEANS", "DRIED EGG\n(last resort)", "TEA\n(Sundays)", "CLOVES", "PEPPER", "BAY", "JUNIPER", "LEMONS\nNov.", "LEMONS\nDec.", "MARMALADE\nno. 3", "MARMALADE\nno. 4 (burnt)", "HONEY", "STARTER\nWed. & Sat.", "MUSTARD", "CINNAMON"]
 def labels():
     im = Image.new("RGB", (1536, 1024), (229, 220, 198)); d = ImageDraw.Draw(im)
     for k, t in enumerate(JARS):
         x, y = k % 6 * 256, k // 6 * 256; d.rectangle([x + 3, y + 3, x + 252, y + 252], outline=(120, 50, 44), width=5); d.rectangle([x + 13, y + 13, x + 242, y + 242], outline=(120, 50, 44), width=2)
-        big = "\n" not in t; s = min(76, 1500 / max(map(len, t.split("\n"))) / (1 if big else 1)); s = min(s, 210 / max(d.textlength(l, font(CAV, 100)) for l in t.split("\n")) * 100); d.multiline_text((x + 128, y + 126), t.title() if big else t[0] + t[1:].lower(), font=font(CAV, s * 1.06), fill=(40, 42, 62), anchor="mm", align="center", spacing=0)
+        big = "\n" not in t; s = min(76, 1500 / max(map(len, t.split("\n"))) / (1 if big else 1)); s = min(s, 210 / max(d.textlength(l, font(CAV, 100)) for l in t.split("\n")) * 100); d.multiline_text((x + 128, y + 126), t.title() if big else t.split("\n")[0].capitalize() + "\n" + t.split("\n")[1], font=font(CAV, s * 1.06), fill=(40, 42, 62), anchor="mm", align="center", spacing=0)
     save(age(im, .05), "jar_labels.jpg")
 def crates():
     """4 stencil panels, alpha: dark ink on bare wood"""

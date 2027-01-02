@@ -2,6 +2,30 @@
 
 Read from the six generators, the text that gets painted on the props. Nothing has been changed. Paths are from `props/`; **fix** lines are suggestions. The current ship, from `brief.md` and the newer parts: rings at 77.4 / 115.4 / 144 m, 80 m/s, 78° N, about 2 400 m up, Halo moving ±25°.
 
+## Fixed (day 117)
+
+The text fixes below are applied in the generators and the affected images, meshes and scenes are regenerated. The sections after this one are the audit as first written, so their quotations and line numbers are the old ones.
+
+**Changed**
+- **A1.** Radiograms 13, 19, 25 and 31 December, New Year wishes on the newest. Calendar crossed off to 31 December. Pencil stubs 8 September to 27 December. Lemon-tree ruler ends at "now".
+- **A2.** Milk: 80 laid in, 4 used, 76 left, and the tins wall matches. Coffee slate 29¼ / 30¾ kg. "Nailed shut again" is day 117, not 118.
+- **B, D1.** Tea is for Sundays; "ask somebody", "say something aloud", "1 chair. Noted." and "shirker!" reworded. The lemon tag keeps the one visitor joke.
+- **C1.** 0.905 km and 646 times round; 80 m/s and 144 m give 52 volts a turn. `em/SPEC.md` has the new radii.
+- **C2.** Heading 072 on the binnacle, flight log and gravimeter (correction now +331 mGal). The binnacle's iron mark was on the reader's side, where the card shows 252; it is now on the far side.
+- **C3, C5.** "Ship" for "station" on the maps; "flat ice" in the Sun log.
+- **C4.** `em/SPEC.md` says the charts' growing shift is the true one.
+- **C6.** Air speed to 200 knots; HALO ANGLE, 30-0-30; loop current "x 1400 turns".
+- **D2 to D5.** Every listed cut made. "Dogs I Have Not Owned" is now "A History of Fog", "GLASS EYES" is "LENSES, ODD", "hello again" is "bigger again".
+- Also: the washing-up rota is written smaller, since a line ran off the paper.
+
+**Left, and why**
+- **A3.** The Instruments barograph agrees with its own trace and is not placed.
+- **A4, A5.** They hold if the ship flew earlier winters. "Third winter", "Station col" and "Station Ice" stay for the same reason.
+- **B.** "serves 40" is a maker's mark.
+- **C7, D6, D7, E.** Advice on what to place, not text.
+- `em/prototype.html` still draws the old radii and the fixed shift.
+- Not in the audit: air speed reads 155 knots and "WIND ON THE GLASS" 58. They want one explanation.
+
 ## First five to fix
 
 1. **The Personal group runs 18 days ahead** (to day 135, not 117). A1.

@@ -39,7 +39,7 @@ Runs along one wall, left to right as you face it: sink, worktop, range, pans. C
 | `kitchen_range` | 1.08 × 0.72 × 2.90 | flue ends at 2.9 m; socks airing, lentils on, note "runs hot back left" |
 | `kitchen_sink` | 1.52 × 0.59 × 2.00 | washing-up rota with one name on it ("me"); one plate missing from the rack (it is on the table); a lemon pip sprouting in a milk tin |
 | `kitchen_worktop` | 1.32 × 0.59 × 1.09 | cut loaf, butter, open marmalade, sourdough starter; drawers "Knives, sharp", "Knives, not", "String" |
-| `kitchen_shelves` | 1.24 × 0.17, from 1.30 to 2.20 up | 26 labelled jars behind fiddle rails; marmalade by batch, a nearly empty "Tea (guests)" |
+| `kitchen_shelves` | 1.24 × 0.17, from 1.30 to 2.20 up | 26 labelled jars behind fiddle rails; marmalade by batch, a nearly empty "Tea (Sundays)" |
 | `kitchen_pans` | 1.32 × 0.15, from 1.49 to 2.03 up | each pan's outline is painted on the wall; one is empty |
 | `kitchen_table` | 1.04 × 1.42 × 0.99 | laid for one, book against the coffee pot, the only chair pulled out. Away from the wall; the chair is on the −Z side |
 

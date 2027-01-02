@@ -106,7 +106,7 @@ def kitchen_sink():
     for k in range(9):                                # a lemon pip that took
         b = st[3 + k]; a = k * 2.4; d = V(math.cos(a), .35, math.sin(a)) * (.055 - .003 * k); n = V(-math.sin(a), 0, math.cos(a)) * .013; P = [b, b + d * .5 + n, b + d, b + d * .5 - n, b + d * .5 - V(0, .002, 0)]; m.add("leaf", P, [(0, 4, 1), (1, 4, 2), (2, 4, 3), (3, 4, 0)])
     p.text("pip, Nov. 3rd", (px, y1 + .09, -D / 2 + .1592), (0, 0, 0), .0105); m.quad("paper", (px, y1 + .09, -D / 2 + .1586), .055, .018)
-    m.quad("paper", (.34, H + .62, -D / 2 + .006), .17, .235, (0, 0, -1.5)); [m.ell("brass", (.34 + s, H + .728, -D / 2 + .007), (.004, .004, .003), n=6) for s in (0,)]; p.text("WASHING UP\nMon    me\nTue    me\nWed   me\nThu    me (2nd warning)\nFri     me\nSat    shirker!\nSun   me", (.262, H + .615, -D / 2 + .0068), (0, 0, -1.5), .0235, align=0)
+    m.quad("paper", (.34, H + .62, -D / 2 + .006), .17, .235, (0, 0, -1.5)); [m.ell("brass", (.34 + s, H + .728, -D / 2 + .007), (.004, .004, .003), n=6) for s in (0,)]; p.text("WASHING UP\nMon    me\nTue    me\nWed   me\nThu    me (2nd warning)\nFri     me\nSat    me, late\nSun   me", (.262, H + .615, -D / 2 + .0068), (0, 0, -1.5), .019, align=0)
     p.solid((0, .45, 0), (W, .9, D)); p.save("Sink, drainer and plate rack, with a washing-up rota for one")
 def kitchen_worktop():
     p = Prop("kitchen_worktop"); m = p.m; W, D, H = 1.30, .58, .90; m.bx("oakh", (-W / 2 - .01, H - .04, -D / 2), (W / 2 + .01, H, D / 2 + .01), .005); m.bx("green", (-W / 2, .07, -D / 2), (W / 2, H - .04, D / 2 - .035), 0); xs = panel_front(m, W, H - .22, D / 2 - .01, n=3); [pull(m, x, .58, D / 2 - .027) for x in xs]
@@ -198,7 +198,7 @@ def rest_birthday():
     m.cyl("white", .0032, y + h + .006, y + h + .050, (-.03, 0, -.02)); m.tube("iron", [(-.03, y + h + .05, -.02), (-.028, y + h + .058, -.02)], .0008, 4)
     for k in range(9): t = math.radians(95 + k * 30); m.ell("redwood", (.078 * math.cos(t), y + h + .013, .078 * math.sin(t)), .0055, n=8)
     with m.at((.14, H, .10), (0, 30, 0)): pass
-    m.quad("paper", (-.10, H + .052, .145), .11, .075, (-14, 16, 0)); m.quad("paper", (-.10, H + .052, .128), .11, .075, (14, 196, 0)); p.text("Many happy\nreturns.\n  — me", (-.0998, H + .053, .1458), (-14, 16, 0), .020); matches(m, (.13, H, .11), 30)
+    m.quad("paper", (-.10, H + .052, .145), .11, .075, (-14, 16, 0)); m.quad("paper", (-.10, H + .052, .128), .11, .075, (14, 196, 0)); p.text("One slice a day.\nNo exceptions.", (-.0998, H + .053, .1458), (-14, 16, 0), .020); matches(m, (.13, H, .11), 30)
     p.solid((0, .4, 0), (.4, .8, .4)); p.save("A small cake, one slice gone, one candle blown out")
 def leaf_note(): pass
 KITCHEN = [kitchen_range, kitchen_sink, kitchen_worktop, kitchen_shelves, kitchen_pans, kitchen_table, rest_washing_line, rest_ironing, rest_birthday]

@@ -11,7 +11,7 @@
 size = Vector3(1.72, 1.12, 0.05)
 
 [node name="TallyBoard" type="StaticBody3D"]
-metadata/summary = "Slate with 117 days of five-barred gates and not one missing. Underneath: rowed 5 km a day, 585 km; once round the Halo is 0.804 km; so, 727 times round. Wall piece, origin on the floor below it. 1.72 x 0.11 x 1.11 m (w x d x h)"
+metadata/summary = "Slate with 117 days of five-barred gates and not one missing. Underneath: rowed 5 km a day, 585 km; once round the Halo is 0.905 km; so, 646 times round. Wall piece, origin on the floor below it. 1.72 x 0.11 x 1.11 m (w x d x h)"
 
 [node name="Mesh" type="MeshInstance3D" parent="."]
 mesh = ExtResource("mesh")

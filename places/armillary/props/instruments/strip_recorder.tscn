@@ -88,7 +88,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 1.37, -0.03)
 script = ExtResource("e0")
 prompt = "Read"
 text = "Strikes show on all three at once.
-Anything that shows on ONE is mine: kettle, lamp, left shoe."
+Anything that shows on ONE is mine: kettle, lamp."
 
 [node name="Shape" type="CollisionShape3D" parent="Note"]
 shape = SubResource("n0")

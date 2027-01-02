@@ -41,7 +41,7 @@ Sizes are width x height x depth in metres. "[E]" means it can be read.
 | scene | size | suits | what is particular |
 |---|---|---|---|
 | `clocks` | 1.03 x .39 x .06, *wall*, 1.9 | Deck main desk, Helm | Ship, home and the stars, all running; the stars' is a 24-hour sidereal dial. Exports `start_hours`, `home_offset`, `star_offset` |
-| `calendar` | .50 x .74 x .02, *wall*, 1.5 | Deck kitchen | The winter on one sheet, crossed off to 18 January; its pencil hangs beside it on a string |
+| `calendar` | .50 x .74 x .02, *wall*, 1.5 | Deck kitchen | The winter on one sheet, crossed off to 31 December; its pencil hangs beside it on a string |
 | `letter_rack` | .37 x .25 x .25, *desk or wall* | Deck main desk | Five letters written and not sent [E] |
 | `postcard` | .15 x .10, *wall*, 1.5 | beside a window | Somewhere warm, pinned up; the back can be read [E] |
 | `photo_summit` | .42 x .30, *wall*, 1.6 | Chart loft, Deck library | Theodolite on a summit with a coat hung on it. Nobody in it |

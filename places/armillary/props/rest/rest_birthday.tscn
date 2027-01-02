@@ -53,9 +53,8 @@ modulate = Color(0.13, 0.13, 0.16, 1)
 outline_size = 0
 font = ExtResource("e0")
 font_size = 64
-text = "Many happy
-returns.
-  — me"
+text = "One slice a day.
+No exceptions."
 horizontal_alignment = 1
 line_spacing = 0.0
 texture_filter = 5

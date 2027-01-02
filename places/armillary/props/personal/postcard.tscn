@@ -18,7 +18,7 @@ size = Vector3(0.16, 0.11, 0.04)
 position = Vector3(0, 0, 0.01)
 script = ExtResource("r0")
 prompt = "Read"
-text = "On the back:\n\nTwenty-eight degrees and not a cloud. The lemons here are the size of your head. We have kept you a chair in the shade.\n\n(below, in another ink: 1 chair. Noted.)"
+text = "On the back:\n\nTwenty-eight degrees and not a cloud. The lemons here are the size of your head. We have kept you a chair in the shade.\n\n(below, in another ink: lemons disputed. See tree.)"
 
 [node name="Shape" type="CollisionShape3D" parent="Card"]
 shape = SubResource("shape_0p16_0p11_0p04")

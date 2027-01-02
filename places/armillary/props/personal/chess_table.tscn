@@ -54,7 +54,7 @@ rotation_degrees = Vector3(0, 12, 0)
 position = Vector3(0.285, 0.74, 0.02)
 script = ExtResource("r1")
 prompt = "Read"
-text = "RADIOGRAM  ·  Q7TL to Q2AR  ·  18 JAN\n\n19 ... QH3\n\nTHE BOOK SAYS I TAKE THE KNIGHT AND LOSE BEAUTIFULLY. QH3 INSTEAD. MATE ON G2 UNLESS YOU OBJECT.\n\n(in pen: hm.)"
+text = "RADIOGRAM  ·  Q7TL to Q2AR  ·  31 DEC\n\n19 ... QH3\n\nHAPPY NEW YEAR. THE BOOK SAYS I TAKE THE KNIGHT AND LOSE BEAUTIFULLY. QH3 INSTEAD. MATE ON G2 UNLESS YOU OBJECT.\n\n(in pen: hm.)"
 
 [node name="Shape" type="CollisionShape3D" parent="LastRadiogram"]
 shape = SubResource("shape_0p18_0p04_0p12")
@@ -63,7 +63,7 @@ shape = SubResource("shape_0p18_0p04_0p12")
 position = Vector3(0.2, 0.8, -0.17)
 script = ExtResource("r1")
 prompt = "Read"
-text = "RADIOGRAMS, newest on top, one every six days\n\n18 ... RG8   YOUR PAWN ON F6 IS VERY RUDE. WIND HERE 50 KNOTS. GENERATOR HAS A COUGH.\n17 ... GXF6   HAD TO. SAW IT AN HOUR AFTER I SENT. COOK HAS TAKEN YOUR SIDE.\n16 ... QH5   HAPPY NEW YEAR. WE HAD TINNED PEACHES. WHAT DID YOU HAVE.\n\n(in pen: a lemon)"
+text = "RADIOGRAMS, newest on top, one every six days\n\n18 ... RG8   YOUR PAWN ON F6 IS VERY RUDE. WIND HERE 50 KNOTS. GENERATOR HAS A COUGH.\n17 ... GXF6   HAD TO. SAW IT AN HOUR AFTER I SENT. COOK HAS TAKEN YOUR SIDE.\n16 ... QH5   I GAVE IT A WHOLE EVENING. WE HAD TINNED PEACHES. WHAT DID YOU HAVE.\n\n(in pen: a lemon)"
 
 [node name="Shape" type="CollisionShape3D" parent="Spike"]
 shape = SubResource("shape_0p13_0p16_0p11")

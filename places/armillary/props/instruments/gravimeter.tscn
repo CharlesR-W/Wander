@@ -62,8 +62,8 @@ shape = SubResource("c1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.54, 0.03)
 script = ExtResource("e0")
 prompt = "Read"
-text = "78° N, heading 090, 80 m/s.
-Eötvös correction +342 mGal.
+text = "78° N, heading 072, 80 m/s.
+Eötvös correction +331 mGal.
 Ghost range, expected: 0.0.  Noise (rain, me walking): 9.
 
 It weighs my speed and nothing else.

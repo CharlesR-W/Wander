@@ -11,7 +11,7 @@
 size = Vector3(2.82, 2, 0.38)
 
 [node name="TinsWall" type="StaticBody3D"]
-metadata/summary = "A wall of tins that is also a graph: each shelf one food, each bay thirty days, and a red plumb line slid along to today. Bare to the left and full to the right would be on schedule; the peaches are far ahead of it, the condensed milk has never been touched. 2.87 x 0.41 x 2.12 m (w x d x h)"
+metadata/summary = "A wall of tins that is also a graph: each shelf one food, each bay thirty days, and a red plumb line slid along to today. Bare to the left and full to the right would be on schedule; the peaches are far ahead of it, the condensed milk has hardly been touched. 2.87 x 0.41 x 2.12 m (w x d x h)"
 
 [node name="Mesh" type="MeshInstance3D" parent="."]
 mesh = ExtResource("mesh")

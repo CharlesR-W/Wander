@@ -44,7 +44,7 @@ One hand on all of them, with ghosts of earlier work. The physics follows `em/`.
 | `board_two_ranges.tscn` | 2.90 wide, top 2.25 | The section, seen against felt. "Why does it agree at the Saddle?" |
 | `board_skin.tscn` | 1.60 wide, top 2.13 | Waves in the skin current |
 | `board_wiped.tscn` | 1.30 wide, top 2.05 | Everything wiped but "no." |
-| `board_house.tscn` | .97 wide, top 1.89 | Domestic: bread, calm nights, "say something aloud today". Galley or hall |
+| `board_house.tscn` | .97 wide, top 1.89 | Domestic: bread, calm nights, "turn the mattress, Sunday". Galley or hall |
 | `slate_hand.tscn` | .40 × .27 | Table-top slate |
 
 ## Library
@@ -55,7 +55,7 @@ One hand on all of them, with ghosts of earlier work. The physics follows `em/`.
 | `shelf_oak.tscn` | 1.04 × .30 × 2.28 | One bay. Shelf tops at .09 .44 .79 1.14 1.49 1.84 |
 | `ladder_rail.tscn` | 3.04 wide, rail 2.30 | Spans three bays, .28 in front of the wall; includes the ladder, with a novel left on a step |
 | `library_ladder.tscn` | .45 × .61 × 2.36 | The ladder alone |
-| `card_index.tscn` | 1.02 × .78 × 1.24 | Three of twenty drawers are Ice. Pulled card: "Ice, sound of … like a door: no reference found. ask somebody." |
+| `card_index.tscn` | 1.02 × .78 × 1.24 | Three of twenty drawers are Ice. Pulled card: "Ice, sound of … like a door: no reference; like a cello: see Wind" |
 | `atlas_stand.tscn` | .92 × .61 × 1.21 | Comparative heights of mountains, with one added by hand |
 | `books/books_science`, `books_science_2`, `books_personal` | .86 / .55 / .73 wide | Runs of survey proceedings; what they read for pleasure. Invented titles, no authors |
 | `books/journals_tied.tscn` | .18 × .25 × .13 | Bundle tied with string |

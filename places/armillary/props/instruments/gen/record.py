@@ -95,9 +95,9 @@ def strip_recorder():
     n = np.cross(np.gradient(G, axis=0), np.gradient(G, axis=1)); p.grid("paper", G-np.sign(1)*n/np.linalg.norm(n, axis=2, keepdims=True)*.0006, N=-n/np.linalg.norm(n, axis=2, keepdims=True))
     p.box("oak", 0, .27, .42, .36, .012, .25, .003); [p.box("oak", s*.182, .27, .42, .012, .07, .25, .003) for s in (-1, 1)]; p.box("oak", 0, .27, .548, .376, .055, .012, .003); [p.box("brass", s*.15, .24, .32, .016, .035, .12, .003) for s in (-1, 1)]
     # top shelf: a cup ring, pencil, and the note
-    p.box("green", 0, 1.345, -.05, W+.01, .02, D-.12, .006); im = A.note("Strikes show on all three\nat once. Anything that shows\non ONE is mine: kettle,\nlamp, left shoe.", .13, .085, .0125); 
+    p.box("green", 0, 1.345, -.05, W+.01, .02, D-.12, .006); im = A.note("Strikes show on all three\nat once. Anything that\nshows on ONE is mine:\nkettle, lamp.", .13, .085, .0125); 
     with p.at(.215, 1.02, .2105, rx=-9, rz=-3): p.art(im, .0, .0, .0012, .0, .0) if False else None
-    flat(p, im, -.17, 1.366, -.03, .13, .085, 8, curl=.006); pencil(p, -.06, 1.366, -.02, 60); p.note("Note", "Strikes show on all three at once.\nAnything that shows on ONE is mine: kettle, lamp, left shoe.", -.17, 1.37, -.03, .14, .03, .1)
+    flat(p, im, -.17, 1.366, -.03, .13, .085, 8, curl=.006); pencil(p, -.06, 1.366, -.02, 60); p.note("Note", "Strikes show on all three at once.\nAnything that shows on ONE is mine: kettle, lamp.", -.17, 1.37, -.03, .14, .03, .1)
     p.omni("DialGlow", (0, 1.2, .36), .10, .9); p.col(0, 0, .02, W, 1.37, D); p.col(0, .24, .42, .38, .1, .26); return p.finish()
 
 def galvanometer_bench():
@@ -211,7 +211,7 @@ def magnetometer_pier():
     p.col(0, 0, 0, .46, 1.3, .46); return p.finish()
 
 def iron_tray():
-    p = Prop("iron_tray", "Where the pockets are emptied before the magnetometer: an oak stand and green baize tray with keys, penknife, tie clip, spectacles, a stopped watch, and one teaspoon nobody can explain.", "beside magnetometer_pier, or at the Sun's inner door")
+    p = Prop("iron_tray", "Where the pockets are emptied before the magnetometer: an oak stand and green baize tray with keys, penknife, tie clip, spectacles, a stopped watch and one teaspoon.", "beside magnetometer_pier, or at the Sun's inner door")
     Ht = 1.0; p.box("oak", 0, 0, 0, .30, .03, .30, .006); p.box("oak", 0, .03, 0, .16, .025, .16, .006); p.lathe("oakv", [(0, .055), (.035, .055), (.026, .10), (.020, .30), (.018, .6), (.022, .88), (.032, .93), (.0, .935)], 24); y = .935
     p.box("oak", 0, y, 0, .38, .012, .27, .003); [p.box("oak", s*.185, y+.012, 0, .012, .032, .27, .003) for s in (-1, 1)]; [p.box("oak", 0, y+.012, s*.129, .358, .032, .012, .003) for s in (-1, 1)]; p.box("felt", 0, y+.012, 0, .356, .002, .244, 0); y += .014
     p.ring("nickel", .017, .0012, (-.11, y+.0015, .04))
@@ -249,11 +249,11 @@ def gravimeter():
             p.tube("leather", [(-.095, .24, 0), (-.13, .30, 0), (-.10, .42, 0), (0, .455, 0), (.10, .42, 0), (.13, .30, 0), (.095, .24, 0)], .006)
             im = plate("GRAVITY METER  No. 31\n1 div = 0.0093 mGal", .011, bg=(24, 22, 22)); th = im.mw/.0925/2
             p.sheet(im, [[(.0928*math.sin(t), v, .0928*math.cos(t)) for t in np.linspace(-th, th, 9)] for v in (.17+im.mh/2, .17-im.mh/2)], back=None)
-        bk = A.note("78° N  hdg 090  80 m/s\nEötvös corr.   +342 mGal\nghost range, expected   0.0\nnoise (rain, me walking)  9\n\nIt weighs my speed and\nnothing else. A mountain\nwith no weight. Good.", .15, .20, .0135)
+        bk = A.note("78° N  hdg 072  80 m/s\nEötvös corr.   +331 mGal\nghost range, expected   0.0\nnoise (rain, me walking)  9\n\nIt weighs my speed and\nnothing else. A mountain\nwith no weight. Good.", .15, .20, .0135)
         with p.at(.15, y, .03, ry=-10): p.box("navy", 0, 0, 0, .31, .004, .21, .001); p.box("paper", -.076, .004, 0, .148, .010, .20, .003); p.box("paper", .076, .004, 0, .148, .007, .20, .003); flat(p, bk, .076, .0112, 0, .146, .198)
         b2 = A.note("drift  −0.02 / hr\n  06:00   4471.20\n  09:00   4471.14\n  12:00   4471.09\n  15:00   4471.02\n  18:00   4470.97", .146, .198, .0135); 
         with p.at(.15, y, .03, ry=-10): flat(p, b2, -.076, .0142, 0, .146, .198)
-        pencil(p, .25, y+.011, .06, 80); p.note("Book", "78° N, heading 090, 80 m/s.\nEötvös correction +342 mGal.\nGhost range, expected: 0.0.  Noise (rain, me walking): 9.\n\nIt weighs my speed and nothing else.\nA mountain with no weight. Good.", .15, y+.02, .03, .32, .05, .22)
+        pencil(p, .25, y+.011, .06, 80); p.note("Book", "78° N, heading 072, 80 m/s.\nEötvös correction +331 mGal.\nGhost range, expected: 0.0.  Noise (rain, me walking): 9.\n\nIt weighs my speed and nothing else.\nA mountain with no weight. Good.", .15, y+.02, .03, .32, .05, .22)
     with p.at(.68, 0, .02, ry=-16):   # carrying case, lid back
         p.box("leather", 0, 0, 0, .34, .40, .30, .012); p.box("navy", 0, .395, 0, .30, .008, .26, .003); p.cyl("void", (0, .400, 0), (0, .4045, 0), .10, seg=40, bev=0)
         for s in (-1, 1): p.box("brass", s*.11, .33, .151, .025, .05, .004, .001)

@@ -11,7 +11,7 @@ def w(x, y, t, s=40, f=PEN):
     d.text((x+rng.uniform(-3, 3), y+rng.uniform(-2, 2)), t, font=hand(s), fill=f, anchor="ls", stroke_width=1)
 L = [("", "Run 214.  Heading 072, wind on the nose all night."), ("21:10", "Plates on. All twelve adders steady."), ("21:40", "Halo 10.1, rising to 10.6 over the ridge."), ("", "Middle -1.6.  Inner 0.9."), ("22:15", "Centre field 0.  It is always 0. I still look."), ("22:50", "V9 in adder 3 gone soft. Pulled it, warm as an egg."), ("23:30", "Focus 1200 m. Wound it to 1600 and the noise"), ("", "came up like surf. Back to 1200."), ("00:20", "Line 7 done. The two maps agree along the river"), ("", "and nowhere else."), ("01:05", "Halo over 9 degrees to hold against the gust."), ("", "Felt it in the cup before the needle."), ("02:00", "Soup.")]
 for i, (t, s) in enumerate(L): y = 110+41*(i+(i > 0)); w(28, y, t, 37); w(168, y, s, 36 if i else 40)
-R = [("03:15", "There it is again, at 30 across and 42 down."), ("", "Magnetic only. 800 m of hill, at least, and the"), ("", "optical shows flat water.")]
+R = [("03:15", "There it is again, at 30 across and 42 down."), ("", "Magnetic only. 800 m of hill, at least, and the"), ("", "optical shows flat ice.")]
 for i, (t, s) in enumerate(R): y = 110+41*i; w(796, y, t, 37); w(936, y, s, 36)
 def hill(y0, a, col, wd, dash=False):
     P = [(950+i*5, y0-a*math.exp(-((i-52)/15)**2)-9*S(i*.17)-5*S(i*.41+1)) for i in range(105)]

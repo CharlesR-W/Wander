@@ -54,7 +54,7 @@ def focus():
     b.save("board_focus", [(60, 100, 105, 96, 5, .12)])
 def induced():
     b = B(180, 110, 6); g = b.ghost(.6, 20); g.math(20, 92, r"E = -\nabla\phi - \frac{\partial A}{\partial t}", 15); h = b.hand(); y = b.hand("y"); h.text(8, 13, "Crossing a summit I cannot see:", 10.5)
-    h.math(10, 33, r"\oint \vec{E} \cdot d\vec{l} = -\frac{d\Phi}{dt} = -\pi a^2 \vec{v} \cdot \nabla B", 12); h.text(8, 52, "twenty metres a second, a gauss every ten metres:", 9.5); h.math(10, 67, r"\pi (128)^2 \times 20 \times 10^{-5} = 10.3", 11.5, box=0); h.text(112, 67, "volts a turn", 10)
+    h.math(10, 33, r"\oint \vec{E} \cdot d\vec{l} = -\frac{d\Phi}{dt} = -\pi a^2 \vec{v} \cdot \nabla B", 12); h.text(8, 52, "eighty metres a second, a gauss every ten metres:", 9.5); h.math(10, 67, r"\pi (144)^2 \times 80 \times 10^{-5} = 52", 11.5, box=0); h.text(112, 67, "volts a turn", 10)
     X = np.linspace(-1, 1, 60); gx = np.exp(-(X / .33) ** 2); axes(h, 14, 99, 92, 22); h.stroke([(60 + 42 * u, 98.5 - 17 * v) for u, v in zip(X, gx)], .5); y.stroke([(60 + 42 * u, 98.5 + 20 * u / .33 * v * .55) for u, v in zip(X, gx)], .5); h.text(66, 82, "B", 9); y.text(84, 108, "E", 9)
     h.text(114, 82, "before it: one way", 9.5); h.text(114, 92, "over it: silence", 9.5); h.text(114, 102, "after: the other way", 9.5); h.line((111, 75), (110, 105), .5); y.text(120, 52, "", 9); r = b.hand("r"); r.circle(60, 98.5, 4, .55); r.text(129, 20, "I feel it pass", 10, angle=-5); r.text(129, 29, "like a stair", 10, angle=-5); r.text(129, 38, "that is not there", 10, angle=-5)
     b.save("board_induced")
@@ -99,7 +99,7 @@ def house():
         if k % 5 == 4: h.line((gx - 1.5, gy + 7), (gx + 8, gy + 1), .5)
         else: h.line((gx + (k % 5) * 2, gy), (gx + (k % 5) * 2 - .4, gy + 8), .5)
     h.math(53, 32, r"7 \times 8 = ", 8); h.text(70, 32, "54", 8); r.line((69, 31), (77, 28.6), .7); r.text(78, 27.5, "56", 8); r.text(50, 41, "(three days lost)", 7, angle=-2)
-    h.text(5, 48, "say something aloud today", 8.5, angle=-1); y.line((5.5, 50.5), (57, 49.5), .45); h.line((66, 47), (69, 51), .8); h.line((69, 51), (78, 42), .8); h.text(5, 57, "no: to a person", 6.5) if 0 else None
+    h.text(5, 48, "turn the mattress", 8.5, angle=-1); y.line((5.5, 50.5), (57, 49.5), .45); h.line((66, 47), (69, 51), .8); h.line((69, 51), (78, 42), .8); h.text(5, 57, "no: to a person", 6.5) if 0 else None
     b.save("board_house")
 def wiped():
     b = B(120, 90, 12); 
@@ -109,7 +109,7 @@ def wiped():
 def slate():
     b = B(30, 21, 13, 3000); g = b.ghost(.9, -10); g.text(4, 13, "118  121", 6); h = b.hand(pen=.05); r = b.hand("r", .05); h.text(2, 4, "line 46", 3.6)
     for i, (a, c) in enumerate((("420", "+ 31"), ("421", "+ 88"), ("422", "+ 132"), ("423", "+ 94"))): h.text(2.5, 8 + i * 3.6, a, 3.4); h.text(9, 8 + i * 3.6, c, 3.4)
-    r.circle(11.2, 14.2, 3.4, .2, 1.9); X = np.linspace(-1, 1, 30); h.line((17, 17), (28.5, 17), .16); h.stroke([(22.7 + 5.4 * u, 16.7 - 9 * math.exp(-(u / .4) ** 2)) for u in X], .2); h.text(17.5, 4.6, "hello again", 3.2, angle=-4); b.save("slate_hand")
+    r.circle(11.2, 14.2, 3.4, .2, 1.9); X = np.linspace(-1, 1, 30); h.line((17, 17), (28.5, 17), .16); h.stroke([(22.7 + 5.4 * u, 16.7 - 9 * math.exp(-(u / .4) ** 2)) for u in X], .2); h.text(17.5, 4.6, "bigger again", 3.2, angle=-4); b.save("slate_hand")
 ALL = dict(lift=lift, focus=focus, induced=induced, two=tworanges, skin=skin, servo=servo, delay=delay, house=house, wiped=wiped, slate=slate)
 if __name__ == "__main__":
     for a in (sys.argv[1:] or ALL): ALL[a](); print(a, flush=True)

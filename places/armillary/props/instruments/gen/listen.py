@@ -290,7 +290,7 @@ def whistler_score():
             p.sheet(im, [[(u*w/2, -v*h/2, .0008+c*max(0, v)**2*(.5+.5*abs(u))) for u in np.linspace(-1, 1, 7)] for v in np.linspace(-1, 1, 7)], back=None); [p.cyl("brass" if (a+b) else "red", (a*(w/2-.012), b*(h/2-.010), 0), (a*(w/2-.012), b*(h/2-.010), .008), .0055, seg=14) for a, b in pins]
     up(roll_sheet(0, 24, 1.62, .33, "31 xii.  before midnight"), .02, 1.945, 1.62, .33, .5); up(roll_sheet(24, 42, .86, .30, "31 xii.  after"), -.43, 1.60, .86, .30, -1.0)
     sg = score_sheet("gliss", .46, .50); up(sg, .27, 1.50, .46, .50, 1.0, .0015); up(score_sheet("tune", .36, .48), .695, 1.49, .36, .48, -1.8, .003)
-    up(A.note("3 → 6   same again, lower\n\nD:  62 74 58 66\n      80 62 70 54\n\nnot a row. Not primes.\nNot the date.", .17, .17, .0155), -.76, 1.31, .17, .17, 2, .001); up(A.note("Whoever is calling has\nonly the one word, and\nsays it from the far side\nof the world.\n\n(Lightning. It is lightning.)", .22, .15, .0162, bg=(226, 212, 160)), -.50, 1.31, .22, .15, -3, .002)
+    up(A.note("3 → 6   same again, lower\n\nD:  62 74 58 66\n      80 62 70 54\n\nnot a row. Not primes.\nNot the date.", .17, .17, .0155), -.76, 1.31, .17, .17, 2, .001); up(A.note("Whoever is calling has\nonly the one word, and\nsays it from the far side\nof the world.", .22, .15, .0162, bg=(226, 212, 160)), -.50, 1.31, .22, .15, -3, .002)
     up(Image.fromarray(np.asarray(photo("summit_b", .20, .14, 2200))), -.235, 1.30, .20, .14, 4, .001)
     p.tube("red", [(-.60, 1.69, z+.011), (-.30, 1.655, z+.016), (.085, 1.665, z+.013)], .0011, 5)        # thread from a whistler to its staff
     # on the desk: working sheet, and a roll that runs over the keys to the floor
@@ -305,7 +305,7 @@ def whistler_score():
     for s in (-1, 1):       # candle-bracket lamps are wrong for 1950: two small shaded picture lights
         p.tube("brass", [(s*.45, by+BH/2+.02, bz), (s*.45, by+BH/2+.10, bz+.05), (s*.45, by+BH/2+.09, bz+.18)], .006); p.cyl("brass", (s*.45-.14, by+BH/2+.075, bz+.19), (s*.45+.14, by+BH/2+.075, bz+.19), .024, seg=28); p.box("warm", s*.45, by+BH/2+.049, bz+.19, .25, .004, .02, 0)
         p.node("BoardLight"+"LR"[s > 0], "SpotLight3D", (s*.45, by+BH/2+.05, bz+.24), rx=-72, light_color=Raw("Color(1, 0.86, 0.68, 1)"), light_energy=1.3, spot_range=2.0, spot_angle=66.0, spot_attenuation=.5, shadow_enabled=False)
-    p.note("Score", "Strikes 1 to 8. Each falls two octaves every time the time doubles; all settle on E flat.\n\nPitch one second after the stroke, three octaves down: it nearly is a tune.", .28, 1.58, bz+.02, .46, .36, .03); p.note("Word", "Whoever is calling has only the one word,\nand says it from the far side of the world.\n\n(Lightning. It is lightning.)", -.5, 1.31, bz+.02, .23, .16, .03)
+    p.note("Score", "Strikes 1 to 8. Each falls two octaves every time the time doubles; all settle on E flat.\n\nPitch one second after the stroke, three octaves down: it nearly is a tune.", .28, 1.58, bz+.02, .46, .36, .03); p.note("Word", "Whoever is calling has only the one word,\nand says it from the far side of the world.", -.5, 1.31, bz+.02, .23, .16, .03)
     return p.finish()
 
 def whistler_globe():

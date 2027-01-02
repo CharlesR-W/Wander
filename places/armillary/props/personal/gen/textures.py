@@ -27,10 +27,10 @@ def line(d, a, b, col, w=3, j=1.5, seed=0):
 def save(im, n): im.convert("RGB").save(ART/f"{n}.png")
 
 MOVES = "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O d3 Qb3 Qf6 e5 Qg6 Re1 Nge7 Ba3 b5 Qxb5 Rb8 Qa4 Bb6 Nbd2 Bb7 Ne4 Qf5 Bxd3 Qh5 Nf6+ gxf6 exf6 Rg8 Rad1 Qh3".split()
-MSG = {19: ("18 JAN", "THE BOOK SAYS I TAKE THE KNIGHT AND LOSE BEAUTIFULLY.", "QH3 INSTEAD. MATE ON G2 UNLESS YOU OBJECT."),
-       18: ("12 JAN", "ROOK G8. YOUR PAWN ON F6 IS VERY RUDE.", "WIND HERE 50 KNOTS. GENERATOR HAS A COUGH."),
-       17: ("6 JAN", "G TAKES F6. HAD TO. SAW IT AN HOUR AFTER I SENT.", "COOK HAS TAKEN YOUR SIDE."),
-       16: ("31 DEC", "QUEEN H5. HAPPY NEW YEAR.", "WE HAD TINNED PEACHES. WHAT DID YOU HAVE.")}
+MSG = {19: ("31 DEC", "HAPPY NEW YEAR. THE BOOK SAYS I TAKE THE KNIGHT AND LOSE BEAUTIFULLY.", "QH3 INSTEAD. MATE ON G2 UNLESS YOU OBJECT."),
+       18: ("25 DEC", "ROOK G8. YOUR PAWN ON F6 IS VERY RUDE.", "WIND HERE 50 KNOTS. GENERATOR HAS A COUGH."),
+       17: ("19 DEC", "G TAKES F6. HAD TO. SAW IT AN HOUR AFTER I SENT.", "COOK HAS TAKEN YOUR SIDE."),
+       16: ("13 DEC", "QUEEN H5. I GAVE IT A WHOLE EVENING.", "WE HAD TINNED PEACHES. WHAT DID YOU HAVE.")}
 def radiogram(n):
     im = paper(1000, 660, (226, 214, 176), n); d = ImageDraw.Draw(im); g = (74, 92, 78)
     d.rectangle((24, 24, 976, 636), outline=g, width=4); d.text((500, 62), "R A D I O G R A M", g, font("bold", 44), anchor="mm")
@@ -67,7 +67,7 @@ def calendar():
             i, j = (st+n-1) % 7, (st+n-1)//7; x, y = ox+cw*i, oy+108+ch*j
             d.rectangle((x, y, x+cw, y+ch), outline=(176, 166, 146), width=2)
             d.text((x+10, y+6), str(n), RED if i == 0 else INK, font("serif", 36))
-            done = mn in ("SEP", "OCT", "NOV", "DEC") or (mn == "JAN" and n <= 18)
+            done = mn in ("SEP", "OCT", "NOV", "DEC")
             if done: line(d, (x+12, y+ch-10), (x+cw-10, y+10), PEN, 5, 2, n)
             if (mn, n) in notes: d.ellipse((x+4, y+3, x+cw-4, y+ch-3), outline=PEN, width=5)
         for q, t in [(q, t) for (m, q), t in notes.items() if m == mn]:
@@ -152,7 +152,7 @@ def finds():
     d.ellipse((846, 250, 860, 264), fill=RED); hand(d, (720, 262), "the big one", 50, RED); hand(d, (60, 50), "where down was", 64, PEN); save(im, "tilt_plate")
     # strips: pencil stubs, stones, darts log, tree ruler, tags
     im = paper(1400, 300, (232, 222, 196), 23); d = ImageDraw.Draw(im)
-    for i, t in enumerate("Sep 2|Sep 21|Oct 8|Oct 30|Nov 14|Dec 3|Dec 22|Jan 9".split("|")): hand(d, (60+165*i, 214), t, 44, PENCIL)
+    for i, t in enumerate("Sep 8|Sep 23|Oct 8|Oct 26|Nov 9|Nov 24|Dec 11|Dec 27".split("|")): hand(d, (60+165*i, 214), t, 44, PENCIL)
     save(im, "pencil_card")
     im = paper(1400, 260, (232, 222, 196), 24); d = ImageDraw.Draw(im)
     for i, t in enumerate("61 04 S|67 31 S|70 12 S|74 48 S|78 20 S".split("|")): d.text((140+280*i, 190), t, INK, font("sans", 40), anchor="mm")
@@ -162,10 +162,10 @@ def finds():
     line(d, (50, 542), (330, 548), RED, 5); save(im, "dart_log")
     im = paper(120, 1600, (226, 196, 140), 26); d = ImageDraw.Draw(im)
     for i in range(81): d.line((0, 1600-i*20, 50 if i % 5 == 0 else 26, 1600-i*20), INK, 4 if i % 5 == 0 else 2)
-    for y, t in tuple((529+o, t) for o, t in ((196, "Sep"), (150, "Oct"), (102, "Nov"), (48, "Dec"), (0, "Jan"))): d.line((0, y, 120, y), RED, 5); hand(d, (52, y-46), t, 44, PEN)
+    for y, t in tuple((529+o, t) for o, t in ((196, "Sep"), (150, "Oct"), (102, "Nov"), (48, "Dec"), (0, "now"))): d.line((0, y, 120, y), RED, 5); hand(d, (52, y-46), t, 44, PEN)
     save(im, "tree_ruler")
     im = paper(700, 520, (232, 222, 196), 31); d = ImageDraw.Draw(im); hand(d, (40, 26), "Seen from this window", 62, PEN)
-    for i, (a, b) in enumerate((("ships", "0"), ("birds", "1 (lost?)"), ("suns", "0, resting"), ("clouds shaped", ""), ("   like coasts", "212"))): hand(d, (50, 130+72*i), a, 56, PENCIL); hand(d, (390, 130+72*i), b, 56, PENCIL)
+    for i, (a, b) in enumerate((("ships", "0"), ("birds", "1 (lost?)"), ("suns", "0"), ("clouds shaped", ""), ("   like coasts", "212"))): hand(d, (50, 130+72*i), a, 56, PENCIL); hand(d, (390, 130+72*i), b, 56, PENCIL)
     save(im, "sightings")
     im = paper(400, 260, (238, 230, 204), 27); d = ImageDraw.Draw(im); hand(d, (30, 20), "4 lemons.", 80, PEN); hand(d, (30, 120), "1 is for", 62, PEN); hand(d, (30, 180), "the first visitor", 58, PEN); save(im, "lemon_tag")
     S = 1024; yy, xx = np.mgrid[:S, :S]-S/2; R = np.hypot(xx, yy)/(S/2); g = 20+6*np.sin(R*520)+4*np.sin(R*90); a = np.arctan2(yy, xx); g += 26*np.abs(np.cos(a))**24*(R > .36)

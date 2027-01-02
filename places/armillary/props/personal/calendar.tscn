@@ -23,7 +23,7 @@ size = Vector3(0.46, 0.64, 0.06)
 position = Vector3(0, 0, 0.03)
 script = ExtResource("r0")
 prompt = "Look"
-text = "WINTER\n\n6 September: door shut\n11 October: first lemon flower\n19 November: last sun\n21 December: half way\n25 December: peaches\n14 January: lemon!\n2 February: sun?\n\n(crossed off to 18 January)"
+text = "WINTER\n\n6 September: door shut\n11 October: first lemon flower\n19 November: last sun\n21 December: half way\n25 December: peaches\n14 January: lemon!\n2 February: sun?\n\n(crossed off to 31 December)"
 
 [node name="Shape" type="CollisionShape3D" parent="Sheet"]
 shape = SubResource("shape_0p46_0p64_0p06")

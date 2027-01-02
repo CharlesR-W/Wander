@@ -16,7 +16,7 @@
 size = Vector3(0.380, 0.980, 0.280)
 
 [node name="IronTray" type="StaticBody3D"]
-metadata/summary = "Where the pockets are emptied before the magnetometer: an oak stand and green baize tray with keys, penknife, tie clip, spectacles, a stopped watch, and one teaspoon nobody can explain. 0.38 x 0.30 x 0.99 m (w x d x h), front faces +Z"
+metadata/summary = "Where the pockets are emptied before the magnetometer: an oak stand and green baize tray with keys, penknife, tie clip, spectacles, a stopped watch and one teaspoon. 0.38 x 0.30 x 0.99 m (w x d x h), front faces +Z"
 
 [node name="Mesh" type="MeshInstance3D" parent="."]
 mesh = ExtResource("e0")

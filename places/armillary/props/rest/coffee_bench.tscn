@@ -63,8 +63,8 @@ outline_size = 0
 font = ExtResource("e0")
 font_size = 64
 text = "COFFEE
-used  28 kg
-left   22 kg
+used  29¼ kg
+left   30¾ kg
 days  plenty"
 horizontal_alignment = 0
 line_spacing = 0.0
@@ -79,3 +79,4 @@ shape = SubResource("s0")
 [node name="Shape1" type="CollisionShape3D" parent="Set/Solid"]
 position = Vector3(-0.42, 1.18, -0.02)
 shape = SubResource("s1")
+

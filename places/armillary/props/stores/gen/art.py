@@ -95,7 +95,7 @@ LEDGER = [  # article, laid in, used, left, lasts to (day 117; rates are used / 
     ("Coffee, green", "60 kg", "29¼", "30¾", "!240"), ("Flour", "90 kg", "35", "55", "300"), ("Oatmeal", "48 tins", "16", "32", "351"),
     ("Tomatoes", "72", "26", "46", "324"), ("Green peas", "48", "13", "35", "432"), ("Pea soup", "72", "31", "41", "271"), ("Corned beef", "60", "22", "38", "319"),
     ("Sardines", "96", "24", "72", "468"), ("Butter", "48", "13", "35", "432"), ("Marmalade", "24", "9", "15", "312"), ("Peaches", "60", "39", "21", "180"),
-    ("Cond. milk", "80", "0", "80", "for ever"), ("Chocolate", "40 bars", "29", "11", "!161"), ("Whisky", "6 btl", "1½", "4½", "468"), ("Valves", "144", "17", "127", "991")]
+    ("Cond. milk", "80", "4", "76", "2340"), ("Chocolate", "40 bars", "29", "11", "!161"), ("Whisky", "6 btl", "1½", "4½", "468"), ("Valves", "144", "17", "127", "991")]
 def stores():
     cut("labels_src", 4, 3, TINS, (512, 454)); cut("sleeves_src", 3, 2, [f"sleeve{k}" for k in range(6)], (512, 512))
     for n, l in {"s_prov": [("PROVISIONS", 1), ("24 TINS  KEEP DRY", .5)], "s_books": [("BOOKS", 1.3), ("HEAVY", .6)], "s_books2": [("BOOKS", 1.3), ("ALSO HEAVY", .6)],
@@ -122,11 +122,11 @@ def stores():
     R = paper(1500, 1100); d = ImageDraw.Draw(R)
     for y in range(210, 1040, 55): d.line((70, y, 1430, y), (150, 166, 176), 2)
     for i, (t, c) in enumerate([("Coffee runs out 60 days before the flour does.", PEN), ("Flour is not what I am here for.", PEN), ("", PEN), ("   30¾ kg ÷ 183 days  =  0.168 kg a day", PEN), ("   at present:  0.250", PEN), ("   i.e. I should drink two thirds of what I drink.", PEN), ("No.", RED), ("", PEN),
-                                ("Peaches: every third day, no exceptions. Kept so far.", PEN), ("Milk: 80 laid in, 80 left. I take it black.", PEN), ("Who ordered the milk?   (I did.)", PEN), ("Chocolate crate to be nailed shut again. Day 118.", PEN)]):
+                                ("Peaches: every third day, no exceptions. Kept so far.", PEN), ("Milk: 80 laid in, 76 left. I take it black.", PEN), ("Who ordered the milk?   (I did.)", PEN), ("Chocolate crate to be nailed shut again. Day 117.", PEN)]):
         d.text((90, 200 + 55 * i + 46), t, c, font("hand", 56), anchor="ls")
     d.line((84, 200 + 55 * 6 + 58, 180, 200 + 55 * 6 + 54), RED, 5); put("paper_art", "ledgerR", R)
     for n, t in {"tag_in": "into the Sun\nday 109", "tag_rope": "manila\n40 m", "tag_cab1": "7-core\n60 m", "tag_cab2": "screened\n25 m", "tag_cab3": "single\n110 m", "tag_dead": "spent", "tag_cab4": "earth\n30 m"}.items(): label(n, t, 260, 170, f="hand", col=PEN, tone=(214, 190, 142), border=False)
-    for k, t in enumerate("FUSES;BELTS 5 mm;BELTS 8 mm;LAMPS;SPRINGS;WASHERS;SCREWS 4 BA;SCREWS 2 BA;PEN NIBS;CHART PENS;TERMINALS;SOLDER;RESISTORS;CONDENSERS;VALVE BASES;CRYSTALS;STRING;SHORT STRING;WICKS;KEYS, UNKNOWN;BRUSHES;CORKS;TAPE;GRAPHITE;ROSIN;HINGES;HOOKS;GLASS EYES;CHALK, WHITE;CHALK, RED".split(";")): label(f"dr{k}", t, 340, 96)
+    for k, t in enumerate("FUSES;BELTS 5 mm;BELTS 8 mm;LAMPS;SPRINGS;WASHERS;SCREWS 4 BA;SCREWS 2 BA;PEN NIBS;CHART PENS;TERMINALS;SOLDER;RESISTORS;CONDENSERS;VALVE BASES;CRYSTALS;STRING;SHORT STRING;WICKS;KEYS, UNKNOWN;BRUSHES;CORKS;TAPE;GRAPHITE;ROSIN;HINGES;HOOKS;LENSES, ODD;CHALK, WHITE;CHALK, RED".split(";")): label(f"dr{k}", t, 340, 96)
     for k in range(10): label(f"wk{k}", f"DAYS {k * 30 + 1}-{k * 30 + 30}", 420, 72, border=False)
     label("choc", "PLAIN CHOCOLATE\n200 g", 512, 256, f="serif", col=(226, 204, 150), tone=(74, 40, 34)); label("whisky", "MALT WHISKY\nfifteen years old", 420, 420, f="serif", size=54)
     label("roast", "LIGHT 11 min\nMEDIUM 13 min\nRIGHT 14½ min", 420, 300, f="hand", col=PEN, border=False, size=78); label("straw_tag", "PACKED BY HAND\nUNPACK LIKEWISE", 420, 170)
@@ -138,22 +138,22 @@ def gym():
         for i, (t, n) in enumerate((("1st month", 30), ("2nd", 30), ("3rd", 30), ("4th", 27))):
             y = 230 + i * 150; d.text((60, y), t, 255, f(92)); tally(d, 420, y + 5, n, 96, 7, 22)
         d.line((50, 850, 1950, 850), 255, 6)
-        for i, (a, b) in enumerate((("rowed, 5 km a day", "585 km"), ("once round the Halo", "0.804 km"), ("so, times round", "727"))): d.text((60, 880 + i * 105), a, 255, f(98)); d.text((880, 880 + i * 105), b, 255, f(98))
+        for i, (a, b) in enumerate((("rowed, 5 km a day", "585 km"), ("once round the Halo", "0.905 km"), ("so, times round", "646"))): d.text((60, 880 + i * 105), a, 255, f(98)); d.text((880, 880 + i * 105), b, 255, f(98))
         d.ellipse((1330, 890, 1830, 1190), outline=255, width=8); d.ellipse((1540, 1015, 1620, 1065), outline=255, width=6); d.line((1830, 1040, 1800, 1000), 255, 7); d.line((1830, 1040, 1862, 998), 255, 7); d.line((880, 1180, 1030, 1180), 255, 7)
     chalk(2000, 1250, board, "gymboard", .5)
     for n, t in {"kg5": "5", "kg8": "8", "kg12": "12"}.items(): stencil("i_" + n, [(t, 1)], 110, (206, 200, 184))
     dial("strokes", "STROKES", -150, 150, "0 2 4 6 8 10".split(), 5, "paper_art", .62, "x 100", 420); label("clubs", "CLUBS  1 kg", 340, 90)
 # =================================================================== helm
-LOG = [("00.00", "071", "58 NE", "2 410", "Rain. All three loops quiet."), ("02.14", "071", "61", "2 410", "Strike on the Middle. Lamps dipped."), ("04.00", "071", "55", "2 380", "Ghost range to port. Not there."),
+LOG = [("00.00", "071", "58 NE", "2 410", "Rain. All three loops quiet."), ("02.14", "071", "61", "2 410", "Strike on the Middle. Lamps dipped."), ("04.00", "071", "55", "2 380", "Ghost range abeam to port, 6 km."),
        ("06.10", "074", "52 NE", "2 400", "Brought her round 3° to run along it."), ("08.00", "074", "54", "2 420", "Coffee. Nothing to do; did it thoroughly."), ("11.30", "074", "63", "2 450", "Halo turned 12° for the long section."),
        ("14.00", "074", "66", "2 440", "Ice on the lower panes, gone by 15.00."), ("17.20", "074", "59", "2 430", "Second summit, higher than yesterday's."), ("20.00", "074", "57", "2 410", "Supper here. Sat and watched."), ("21.45", "074", "57", "2 410", "Still watching.")]
 def helm():
     put("paper_art", "logL", table(1500, 1050, 70, [70, 240, 380, 560, 740], ["TIME", "COURSE", "WIND kn", "HEIGHT m", "REMARKS"], [list(r) for r in LOG], 210, 76, 52, "FLIGHT LOG.   Day 116"))
-    put("paper_art", "logR", table(1500, 1050, 70, [70, 240, 380, 560, 740], ["TIME", "COURSE", "WIND kn", "HEIGHT m", "REMARKS"], [["00.00", "074", "60 NE", "2 400", "Rain."], ["04.00", "074", "62", "2 420", "Rain."], ["07.30", "074", "58", "2 410", "Rain, but a better sort."]], 210, 76, 52, "FLIGHT LOG.   Day 117"))
+    put("paper_art", "logR", table(1500, 1050, 70, [70, 240, 380, 560, 740], ["TIME", "COURSE", "WIND kn", "HEIGHT m", "REMARKS"], [["00.00", "072", "60 NE", "2 400", "Rain."], ["04.00", "072", "62", "2 420", "Rain."], ["07.30", "072", "58", "2 410", "Rain, but a better sort."]], 210, 76, 52, "FLIGHT LOG.   Day 117"))
     p = f"{OUT}/art/chart_src.png"
     if os.path.exists(p): put("paper_art", "chart", Image.open(p).convert("RGB").resize((1800, 1200), Image.LANCZOS))
-    dial("d_air", "AIR SPEED", -140, 140, "0 20 40 60 80 100 120".split(), 4, sub="knots"); dial("d_height", "HEIGHT", -150, 150, "0 1 2 3 4 5 6".split(), 5, sub="km"); dial("d_halo", "HALO BEARING", 0, 360, "N 30 60 E 120 150 S 210 240 W 300 330 ".split(" "), 6)
-    dial("d_wind", "WIND ON THE GLASS", -140, 140, "0 20 40 60 80 100".split(), 4, sub="knots"); dial("d_amp", "LOOP CURRENT", -60, 60, "0 2 4 6 8 10".split(), 5, sub="kiloamperes")
+    dial("d_air", "AIR SPEED", -140, 140, "0 40 80 120 160 200".split(), 4, sub="knots"); dial("d_height", "HEIGHT", -150, 150, "0 1 2 3 4 5 6".split(), 5, sub="km"); dial("d_halo", "HALO ANGLE", -120, 120, "30 20 10 0 10 20 30".split(), 5, sub="degrees")
+    dial("d_wind", "WIND ON THE GLASS", -140, 140, "0 20 40 60 80 100".split(), 4, sub="knots"); dial("d_amp", "LOOP CURRENT", -60, 60, "0 2 4 6 8 10".split(), 5, sub="kiloamperes x 1400 turns")
     # compass card
     S = 1400; im = Image.new("RGB", (S, S), (238, 228, 198)); d = ImageDraw.Draw(im); c = S / 2; q = lambda a, r: (c + r * math.sin(math.radians(a)), c - r * math.cos(math.radians(a)))
     for a in range(360): d.line((*q(a, 690), *q(a, 640 if a % 10 == 0 else 662 if a % 5 == 0 else 674)), (26, 28, 30), 5 if a % 5 == 0 else 3)

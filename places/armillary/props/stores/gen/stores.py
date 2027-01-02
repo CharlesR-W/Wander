@@ -9,7 +9,7 @@ def tin(m, n, c, face, r=.037, h=.108):
         for y in (0, h - .005): m.lathe("tinplate", [(r + .0012, y), (r + .0012, y + .005)], 14, sharp=40, caps=False)
         m.lathe("tinplate", [(r + .0012, h), (r - .003, h), (r - .003, h - .003), (0, h - .003)], 14, caps=False)
 def tins_wall():
-    m = Mesh(); W, D, cw = 2.72, .34, .26; ys = [.10, .46, .82, 1.18, 1.54]; L = [("milk", 0), ("soup", 31 / 72), ("peaches", 39 / 60), ("tomatoes", 26 / 72), ("oatmeal", 16 / 48)]
+    m = Mesh(); W, D, cw = 2.72, .34, .26; ys = [.10, .46, .82, 1.18, 1.54]; L = [("milk", 4 / 120), ("soup", 31 / 72), ("peaches", 39 / 60), ("tomatoes", 26 / 72), ("oatmeal", 16 / 48)]
     for x in (-W / 2, W / 2): m.box("oak_uv", (x, 1.0, 0), (.035, 2.0, D), .004)
     m.box("oak_uv", (0, 1.985, .0), (W + .11, .035, D + .04), .005); m.box("oak_uv", (0, .04, -.02), (W - .03, .08, D - .06), .003)
     for x in np.arange(-W / 2 + .12, W / 2, .2): m.box("oak_uv", (x, 1.02, -D / 2 + .006), (.197, 1.9, .012), .002)
@@ -31,7 +31,7 @@ def tins_wall():
     for s in (-1.33, 0, 1.33): m.box("brass", (s, 1.96, z - .014), (.014, .02, .03), .002)
     m.box("brass", (x, 1.955, z), (.03, .026, .022), .003); m.cyl("red_lead", (x, .30, z), (x, 1.95, z), .0016, 5); m.lathe("brass", [(.002, .205), (.016, .262), (.016, .285), (.005, .295), (.005, .31)], 14, c=(x, 0, z))
     for j, (n, a) in enumerate((("marmalade", -9), ("marmalade", 12), ("syrup", 4), ("cocoa", 0), ("cocoa", -14), ("cocoa", 8))): tin(m, n, (.72 + j * .095, 2.004, .03), a, .042, .12)
-    save("tins_wall", m, [((0, 1, 0), (W + .1, 2.0, D + .04))], ROOM, "A wall of tins that is also a graph: each shelf one food, each bay thirty days, and a red plumb line slid along to today. Bare to the left and full to the right would be on schedule; the peaches are far ahead of it, the condensed milk has never been touched.")
+    save("tins_wall", m, [((0, 1, 0), (W + .1, 2.0, D + .04))], ROOM, "A wall of tins that is also a graph: each shelf one food, each bay thirty days, and a red plumb line slid along to today. Bare to the left and full to the right would be on schedule; the peaches are far ahead of it, the condensed milk has hardly been touched.")
 def small_crates():
     for nm, s, f, e, what in (("crate_large", (.95, .55, .62), [("s_prov", 0, .30, .62), ("up", -.34, .44, .1)], [("t23", 0, .36, .34)], "Large provisions crate, rope handles, count chalked on the end."),
                               ("crate_medium", (.62, .40, .44), [("s_books", 0, .21, .36)], [("s_gross", 0, .09, .3), ("t7", 0, .25, .24)], "Medium crate: BOOKS, HEAVY."),
@@ -133,7 +133,7 @@ def ledger_desk():
     for k in range(4): m.cyl(("red_lead", "deal_uv", "steel_greygreen", "deal_uv")[k], (-.2, 1.167 + .0, -.262 + k * .009), (-.04, 1.167, -.258 + k * .009), .0036, 6)
     with m.at((.31, 1.163, -.24)): m.box("iron", (0, .012, 0), (.07, .024, .05), .006); m.cyl("brass", (0, .022, 0), (0, .05, 0), .012, 12, ch=.003)
     save("ledger_desk", m, [((0, .58, 0), (W, 1.16, D + .02))], ROOM, "Standing desk with the stores ledger open at day 117, every line extrapolated to the day it runs out. The right-hand page works out how much less coffee to drink, and answers it. Readable on [E].",
-         [("Lamp", f"res://places/armillary/parts/lamps/desk_brass.tscn", (.22, 1.163, -.245), (0, 0, 0), {})], [((0, 1.16, .05), (.66, .14, .34), "STORES, day 117.\\n\\nCoffee, 30¾ kg left: lasts to day 240.\\nFlour, 55 kg left: lasts to day 300.\\nCondensed milk, 80 laid in, 80 left: for ever.\\n\\nCoffee runs out 60 days before the flour does.\\nFlour is not what I am here for.\\n\\n30¾ kg ÷ 183 days = 0.168 kg a day. At present: 0.250.\\ni.e. I should drink two thirds of what I drink.\\n\\nNo.")])
+         [("Lamp", f"res://places/armillary/parts/lamps/desk_brass.tscn", (.22, 1.163, -.245), (0, 0, 0), {})], [((0, 1.16, .05), (.66, .14, .34), "STORES, day 117.\\n\\nCoffee, 30¾ kg left: lasts to day 240.\\nFlour, 55 kg left: lasts to day 300.\\nCondensed milk, 80 laid in, 76 left: lasts to day 2340.\\n\\nCoffee runs out 60 days before the flour does.\\nFlour is not what I am here for.\\n\\n30¾ kg ÷ 183 days = 0.168 kg a day. At present: 0.250.\\ni.e. I should drink two thirds of what I drink.\\n\\nNo.")])
 def sack_trolley():
     m = Mesh()
     with m.at((0, .10, -.12), (-17, 0, 0)):

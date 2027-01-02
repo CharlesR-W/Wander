@@ -45,7 +45,7 @@ shape = SubResource("b0")
 [node name="Read0" type="StaticBody3D" parent="."]
 position = Vector3(0, 1.16, 0.05)
 script = ExtResource("note")
-text = "STORES, day 117.\n\nCoffee, 30¾ kg left: lasts to day 240.\nFlour, 55 kg left: lasts to day 300.\nCondensed milk, 80 laid in, 80 left: for ever.\n\nCoffee runs out 60 days before the flour does.\nFlour is not what I am here for.\n\n30¾ kg ÷ 183 days = 0.168 kg a day. At present: 0.250.\ni.e. I should drink two thirds of what I drink.\n\nNo."
+text = "STORES, day 117.\n\nCoffee, 30¾ kg left: lasts to day 240.\nFlour, 55 kg left: lasts to day 300.\nCondensed milk, 80 laid in, 76 left: lasts to day 2340.\n\nCoffee runs out 60 days before the flour does.\nFlour is not what I am here for.\n\n30¾ kg ÷ 183 days = 0.168 kg a day. At present: 0.250.\ni.e. I should drink two thirds of what I drink.\n\nNo."
 
 [node name="Shape" type="CollisionShape3D" parent="Read0"]
 shape = SubResource("n0")

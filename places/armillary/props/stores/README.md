@@ -13,7 +13,7 @@ that date if other props in the house carry one.
 
 | scene | size | what is particular about it |
 |---|---|---|
-| `tins_wall.tscn` | 2.87 × 2.12 × 0.41 | A wall of tins that is also a graph: each shelf one food, each bay thirty days, and a red plumb line slid along to today. Bare to the left and full to the right would be on schedule; the peaches are far ahead of it, the condensed milk has never been touched. |
+| `tins_wall.tscn` | 2.87 × 2.12 × 0.41 | A wall of tins that is also a graph: each shelf one food, each bay thirty days, and a red plumb line slid along to today. Bare to the left and full to the right would be on schedule; the peaches are far ahead of it, the condensed milk has hardly been touched. |
 | `crate_large.tscn` | 1.02 × 0.56 × 0.65 | Large provisions crate, rope handles, count chalked on the end. |
 | `crate_medium.tscn` | 0.69 × 0.41 × 0.47 | Medium crate: BOOKS, HEAVY. |
 | `crate_small.tscn` | 0.42 × 0.27 × 0.35 | Small crate of lamps. |
@@ -42,7 +42,7 @@ that date if other props in the house carry one.
 | `medicine_ball.tscn` | 0.35 × 0.35 × 0.34 | Medicine ball, eight leather panels and a laced mouth, parked in a rope ring so that it stays put when the ship does not. |
 | `vaulting_horse.tscn` | 1.45 × 1.17 × 0.79 | Leather vaulting horse, oak legs on steel extensions, brass-nailed. |
 | `coir_mat.tscn` | 2.01 × 0.06 × 1.04 | Coir tumbling mat, canvas-bound, leather corners, rope handles. Low enough to step onto. |
-| `tally_board.tscn` | 1.72 × 1.11 × 0.11 | Slate with 117 days of five-barred gates and not one missing. Underneath: rowed 5 km a day, 585 km; once round the Halo is 0.804 km; so, 727 times round. Wall piece, origin on the floor below it. |
+| `tally_board.tscn` | 1.72 × 1.11 × 0.11 | Slate with 117 days of five-barred gates and not one missing. Underneath: rowed 5 km a day, 585 km; once round the Halo is 0.905 km; so, 646 times round. Wall piece, origin on the floor below it. |
 | `shirt_and_tie.tscn` | 0.90 × 1.83 × 0.34 | A white dress shirt, pressed, on a hanger; the tie over the next hook; polished shoes under the bench and the watch taken off. Work starts after exercise. Back to the wall. |
 
 ## Helm

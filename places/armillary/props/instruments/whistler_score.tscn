@@ -103,9 +103,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.31, -0.17)
 script = ExtResource("e0")
 prompt = "Read"
 text = "Whoever is calling has only the one word,
-and says it from the far side of the world.
-
-(Lightning. It is lightning.)"
+and says it from the far side of the world."
 
 [node name="Shape" type="CollisionShape3D" parent="Word"]
 shape = SubResource("n1")

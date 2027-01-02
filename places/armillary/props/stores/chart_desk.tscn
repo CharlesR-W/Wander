@@ -47,7 +47,7 @@ shape = SubResource("b0")
 [node name="Read0" type="StaticBody3D" parent="."]
 position = Vector3(-0.43, 0.84, 0.17)
 script = ExtResource("note")
-text = "FLIGHT LOG, day 116.\n\n02.14   Strike on the Middle. Lamps dipped.\n04.00   Ghost range to port. Not there.\n08.00   Coffee. Nothing to do; did it thoroughly.\n17.20   Second summit, higher than yesterday's.\n20.00   Supper here. Sat and watched.\n21.45   Still watching.\n\nDay 117.\n\n00.00   Rain.\n04.00   Rain.\n07.30   Rain, but a better sort."
+text = "FLIGHT LOG, day 116.\n\n02.14   Strike on the Middle. Lamps dipped.\n04.00   Ghost range abeam to port, 6 km.\n08.00   Coffee. Nothing to do; did it thoroughly.\n17.20   Second summit, higher than yesterday's.\n20.00   Supper here. Sat and watched.\n21.45   Still watching.\n\nDay 117.\n\n00.00   Rain.\n04.00   Rain.\n07.30   Rain, but a better sort."
 
 [node name="Shape" type="CollisionShape3D" parent="Read0"]
 shape = SubResource("n0")
