@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dewsyaddc0wub"
+path="res://.godot/imported/bay_arithmetic_open_case.obj-5fa00da9d90c49720f48030d60af2479.mesh"
+
+[deps]
+
+files=["res://.godot/imported/bay_arithmetic_open_case.obj-5fa00da9d90c49720f48030d60af2479.mesh"]
+
+source_file="res://places/armillary/props/sun/mesh/bay_arithmetic_open_case.obj"
+dest_files=["res://.godot/imported/bay_arithmetic_open_case.obj-5fa00da9d90c49720f48030d60af2479.mesh", "res://.godot/imported/bay_arithmetic_open_case.obj-5fa00da9d90c49720f48030d60af2479.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

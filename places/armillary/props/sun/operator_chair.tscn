@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/iron_dull.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h_local.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_local.tres" id="e5"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/operator_chair_chair.obj" id="e6"]
+
+[sub_resource type="BoxShape3D" id="box1"]
+size = Vector3(0.46, 0.5, 0.44)
+
+[sub_resource type="BoxShape3D" id="box2"]
+size = Vector3(0.42, 0.34, 0.08)
+
+[node name="OperatorChair" type="Node3D"]
+
+[node name="Body" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Chair" type="MeshInstance3D" parent="Body"]
+mesh = ExtResource("e6")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+surface_material_override/3 = ExtResource("e4")
+surface_material_override/4 = ExtResource("e5")
+
+[node name="Solid" type="StaticBody3D" parent="Body"]
+
+[node name="Shape1" type="CollisionShape3D" parent="Body/Solid"]
+position = Vector3(0, 0.25, 0)
+shape = SubResource("box1")
+
+[node name="Shape2" type="CollisionShape3D" parent="Body/Solid"]
+position = Vector3(0, 0.66, -0.27)
+shape = SubResource("box2")

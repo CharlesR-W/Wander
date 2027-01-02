@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Silvered top of a valve
+
+[resource]
+texture_filter = 5
+albedo_color = Color(0.52, 0.5, 0.47, 1)
+roughness = 0.2
+metallic = 0.9
+emission_enabled = true
+emission = Color(0.1, 0.045, 0.015, 1)

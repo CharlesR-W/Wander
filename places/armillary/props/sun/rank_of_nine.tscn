@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://places/armillary/props/sun/bay_register.tscn" id="e1"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/sun/bay_arithmetic.tscn" id="e2"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/sun/bay_focus.tscn" id="e3"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/sun/bay_arithmetic_open.tscn" id="e4"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/sun/bay_patch.tscn" id="e5"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/sun/bay_power.tscn" id="e6"]
+
+[node name="RankOfNine" type="Node3D"]
+
+[node name="Bay1" parent="." instance=ExtResource("e1")]
+position = Vector3(-3.3899, 0, -0.67831)
+rotation_degrees = Vector3(0, -22.63, 0)
+lit = false
+random_seed = 2
+
+[node name="Bay2" parent="." instance=ExtResource("e2")]
+position = Vector3(-2.5718, 0, -0.38373)
+rotation_degrees = Vector3(0, -16.973, 0)
+lit = true
+random_seed = 3
+
+[node name="Bay3" parent="." instance=ExtResource("e3")]
+position = Vector3(-1.7286, 0, -0.17124)
+rotation_degrees = Vector3(0, -11.315, 0)
+lit = false
+random_seed = 4
+
+[node name="Bay4" parent="." instance=ExtResource("e2")]
+position = Vector3(-0.86851, 0, -0.042915)
+rotation_degrees = Vector3(0, -5.6576, 0)
+lit = false
+random_seed = 5
+
+[node name="Bay5" parent="." instance=ExtResource("e4")]
+position = Vector3(0, 0, 0)
+lit = true
+random_seed = 6
+
+[node name="Bay6" parent="." instance=ExtResource("e5")]
+position = Vector3(0.86851, 0, -0.042915)
+rotation_degrees = Vector3(0, 5.6576, 0)
+lit = false
+random_seed = 7
+
+[node name="Bay7" parent="." instance=ExtResource("e1")]
+position = Vector3(1.7286, 0, -0.17124)
+rotation_degrees = Vector3(0, 11.315, 0)
+lit = false
+random_seed = 8
+
+[node name="Bay8" parent="." instance=ExtResource("e2")]
+position = Vector3(2.5718, 0, -0.38373)
+rotation_degrees = Vector3(0, 16.973, 0)
+lit = true
+random_seed = 9
+
+[node name="Bay9" parent="." instance=ExtResource("e6")]
+position = Vector3(3.3899, 0, -0.67831)
+rotation_degrees = Vector3(0, 22.63, 0)
+lit = true
+random_seed = 10

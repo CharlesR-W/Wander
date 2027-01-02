@@ -1,0 +1,116 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://places/armillary/props/sun/scripts/plotters.gd" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_cream_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/felt_green_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_rib_local.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/faces.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/faces_lit.tres" id="e8"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/plotting_tables_optical.obj" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/plot_optical.tres" id="e10"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/plotting_tables_paper.obj" id="e11"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/cloth.tres" id="e12"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/plotting_tables_gantry.obj" id="e13"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/plotting_tables_pen.obj" id="e14"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/plotting_tables_magnetic.obj" id="e15"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/plot_magnetic.tres" id="e16"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/plotting_tables_paper2.obj" id="e17"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/plotting_tables_gantry2.obj" id="e18"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/plotting_tables_pen2.obj" id="e19"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_local.tres" id="e20"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/plotting_tables_frame.obj" id="e21"]
+
+[sub_resource type="BoxShape3D" id="box1"]
+size = Vector3(1.7, 1, 1.34)
+
+[sub_resource type="BoxShape3D" id="box2"]
+size = Vector3(1.7, 1, 1.34)
+
+[node name="PlottingTables" type="Node3D"]
+script = ExtResource("e1")
+
+[node name="Body" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Optical" type="MeshInstance3D" parent="Body"]
+position = Vector3(-0.9, 0.955, 0)
+rotation_degrees = Vector3(13, 0, 0)
+mesh = ExtResource("e9")
+surface_material_override/0 = ExtResource("e2")
+surface_material_override/1 = ExtResource("e3")
+surface_material_override/2 = ExtResource("e4")
+surface_material_override/3 = ExtResource("e5")
+surface_material_override/4 = ExtResource("e6")
+surface_material_override/5 = ExtResource("e7")
+surface_material_override/6 = ExtResource("e8")
+
+[node name="Paper" type="MeshInstance3D" parent="Body/Optical"]
+position = Vector3(0, 0.0012, 0)
+mesh = ExtResource("e11")
+surface_material_override/0 = ExtResource("e10")
+cast_shadow = 0
+
+[node name="Gantry" type="MeshInstance3D" parent="Body/Optical"]
+mesh = ExtResource("e13")
+surface_material_override/0 = ExtResource("e4")
+surface_material_override/1 = ExtResource("e7")
+surface_material_override/2 = ExtResource("e6")
+surface_material_override/3 = ExtResource("e12")
+
+[node name="Pen" type="MeshInstance3D" parent="Body/Optical/Gantry"]
+mesh = ExtResource("e14")
+surface_material_override/0 = ExtResource("e7")
+surface_material_override/1 = ExtResource("e4")
+surface_material_override/2 = ExtResource("e6")
+surface_material_override/3 = ExtResource("e12")
+
+[node name="Solid" type="StaticBody3D" parent="Body"]
+
+[node name="Shape1" type="CollisionShape3D" parent="Body/Solid"]
+position = Vector3(-0.9, 0.5, 0)
+shape = SubResource("box1")
+
+[node name="Magnetic" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.9, 0.955, 0)
+rotation_degrees = Vector3(13, 0, 0)
+mesh = ExtResource("e15")
+surface_material_override/0 = ExtResource("e2")
+surface_material_override/1 = ExtResource("e3")
+surface_material_override/2 = ExtResource("e4")
+surface_material_override/3 = ExtResource("e5")
+surface_material_override/4 = ExtResource("e6")
+surface_material_override/5 = ExtResource("e7")
+surface_material_override/6 = ExtResource("e8")
+
+[node name="Paper" type="MeshInstance3D" parent="Body/Magnetic"]
+position = Vector3(0, 0.0012, 0)
+mesh = ExtResource("e17")
+surface_material_override/0 = ExtResource("e16")
+cast_shadow = 0
+
+[node name="Gantry" type="MeshInstance3D" parent="Body/Magnetic"]
+mesh = ExtResource("e18")
+surface_material_override/0 = ExtResource("e4")
+surface_material_override/1 = ExtResource("e7")
+surface_material_override/2 = ExtResource("e6")
+surface_material_override/3 = ExtResource("e12")
+
+[node name="Pen" type="MeshInstance3D" parent="Body/Magnetic/Gantry"]
+mesh = ExtResource("e19")
+surface_material_override/0 = ExtResource("e7")
+surface_material_override/1 = ExtResource("e4")
+surface_material_override/2 = ExtResource("e6")
+surface_material_override/3 = ExtResource("e12")
+
+[node name="Shape2" type="CollisionShape3D" parent="Body/Solid"]
+position = Vector3(0.9, 0.5, 0)
+shape = SubResource("box2")
+
+[node name="Frame" type="MeshInstance3D" parent="Body"]
+mesh = ExtResource("e21")
+surface_material_override/0 = ExtResource("e20")
+surface_material_override/1 = ExtResource("e5")
+surface_material_override/2 = ExtResource("e6")
+surface_material_override/3 = ExtResource("e12")

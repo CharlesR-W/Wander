@@ -35,6 +35,8 @@ after any wind over 20 kn."
 - **`station_label.tscn`** shows printed signage (IBM Plex Sans Condensed). `kind` is
   `door_plate`, `engraved` (switch or valve plate), `shelf` or `dymo`, with a `scheme` of colours.
   The plate sizes itself to the text.
+- **Routed Gothic** (`assets/shared/fonts/routed-gothic*.ttf`) is the lettering of engraved panels,
+  meter faces and drawing-office title blocks, about 1930-1970. No prop uses it by default.
 
 ## Legibility (medium quality, FSR at 0.6)
 

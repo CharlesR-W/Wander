@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+; Moving chart
+[ext_resource type="Shader" path="res://places/armillary/props/sun/scripts/recorder.gdshader" id="s"]
+[ext_resource type="Texture2D" path="res://places/armillary/props/sun/art/recorder_strip.png" id="strip"]
+
+[resource]
+shader = ExtResource("s")
+shader_parameter/strip = ExtResource("strip")

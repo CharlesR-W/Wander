@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/arc.tres" id="e1"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/still_point_spot.obj" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/faces.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/stone.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/slate_board.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/blued.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/mercury.tres" id="e10"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/faces_lit.tres" id="e11"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/cloth.tres" id="e12"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/still_point_plinth.obj" id="e13"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/bell_glass.tres" id="e14"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/still_point_jar.obj" id="e15"]
+
+[sub_resource type="BoxShape3D" id="box1"]
+size = Vector3(0.44, 1, 0.44)
+
+[sub_resource type="BoxShape3D" id="box2"]
+size = Vector3(0.44, 1, 0.44)
+
+[sub_resource type="BoxShape3D" id="box3"]
+size = Vector3(0.3, 0.56, 0.3)
+
+[node name="StillPoint" type="Node3D"]
+
+[node name="Body" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Spot" type="MeshInstance3D" parent="Body"]
+mesh = ExtResource("e2")
+surface_material_override/0 = ExtResource("e1")
+cast_shadow = 0
+
+[node name="Plinth" type="MeshInstance3D" parent="Body"]
+mesh = ExtResource("e13")
+surface_material_override/0 = ExtResource("e3")
+surface_material_override/1 = ExtResource("e4")
+surface_material_override/2 = ExtResource("e5")
+surface_material_override/3 = ExtResource("e6")
+surface_material_override/4 = ExtResource("e7")
+surface_material_override/5 = ExtResource("e8")
+surface_material_override/6 = ExtResource("e9")
+surface_material_override/7 = ExtResource("e10")
+surface_material_override/8 = ExtResource("e11")
+surface_material_override/9 = ExtResource("e12")
+
+[node name="Jar" type="MeshInstance3D" parent="Body"]
+mesh = ExtResource("e15")
+surface_material_override/0 = ExtResource("e14")
+cast_shadow = 0
+
+[node name="Light" type="SpotLight3D" parent="Body"]
+position = Vector3(0, 2.3, 0.55)
+rotation_degrees = Vector3(-68, 0, 0)
+light_color = Color(1, 0.86, 0.68, 1)
+light_energy = 4.5
+spot_range = 3.6
+spot_angle = 17.0
+spot_angle_attenuation = 1.4
+shadow_enabled = true
+light_size = 0.02
+
+[node name="Solid" type="StaticBody3D" parent="Body"]
+
+[node name="Shape1" type="CollisionShape3D" parent="Body/Solid"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("box1")
+
+[node name="Shape2" type="CollisionShape3D" parent="Body/Solid"]
+position = Vector3(0, 0.5, 0)
+rotation_degrees = Vector3(0, 45, 0)
+shape = SubResource("box2")
+
+[node name="Shape3" type="CollisionShape3D" parent="Body/Solid"]
+position = Vector3(0, 1.22, 0)
+shape = SubResource("box3")

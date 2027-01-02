@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://by70huv6w3qfo"
+path="res://.godot/imported/bay_power_bulb.obj-c274f87d4e62fd6bd71ae68e0cb71d5d.mesh"
+
+[deps]
+
+files=["res://.godot/imported/bay_power_bulb.obj-c274f87d4e62fd6bd71ae68e0cb71d5d.mesh"]
+
+source_file="res://places/armillary/props/sun/mesh/bay_power_bulb.obj"
+dest_files=["res://.godot/imported/bay_power_bulb.obj-c274f87d4e62fd6bd71ae68e0cb71d5d.mesh", "res://.godot/imported/bay_power_bulb.obj-c274f87d4e62fd6bd71ae68e0cb71d5d.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

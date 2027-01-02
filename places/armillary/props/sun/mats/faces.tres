@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Engraved plates, scales and flat colours (gen/sunkit.py atlas)
+[ext_resource type="Texture2D" path="res://places/armillary/props/sun/art/faces.png" id="albedo"]
+
+[resource]
+texture_filter = 5
+albedo_texture = ExtResource("albedo")
+roughness = 0.42

@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Bell jar
+
+[resource]
+texture_filter = 5
+transparency = 1
+albedo_color = Color(0.28, 0.32, 0.3, 0.06)
+roughness = 0.03
+metallic_specular = 0.7
+rim_enabled = true
+rim = 0.3
+rim_tint = 0.2
+cull_mode = 2

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bo2cp3afc5t40"
+path="res://.godot/imported/bay_register_glass.obj-d9940d40b393e4c8c36f885c54fd73bd.mesh"
+
+[deps]
+
+files=["res://.godot/imported/bay_register_glass.obj-d9940d40b393e4c8c36f885c54fd73bd.mesh"]
+
+source_file="res://places/armillary/props/sun/mesh/bay_register_glass.obj"
+dest_files=["res://.godot/imported/bay_register_glass.obj-d9940d40b393e4c8c36f885c54fd73bd.mesh", "res://.godot/imported/bay_register_glass.obj-d9940d40b393e4c8c36f885c54fd73bd.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

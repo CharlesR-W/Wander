@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_v_local.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_rib_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/slate_board.tres" id="e4"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/model_pedestal_pedestal.obj" id="e5"]
+
+[sub_resource type="BoxShape3D" id="box1"]
+size = Vector3(0.44, 0.92, 0.44)
+
+[node name="ModelPedestal" type="Node3D"]
+
+[node name="Body" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Pedestal" type="MeshInstance3D" parent="Body"]
+mesh = ExtResource("e5")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+surface_material_override/3 = ExtResource("e4")
+
+[node name="Solid" type="StaticBody3D" parent="Body"]
+
+[node name="Shape1" type="CollisionShape3D" parent="Body/Solid"]
+position = Vector3(0, 0.46, 0)
+shape = SubResource("box1")

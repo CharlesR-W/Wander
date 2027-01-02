@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+; Same, blackened back panel
+[ext_resource type="Shader" path="res://places/armillary/props/sun/scripts/valve_lit.gdshader" id="s"]
+
+[resource]
+shader = ExtResource("s")
+shader_parameter/paint = Color(0.16, 0.15, 0.14, 1)
+shader_parameter/energy = 0.9

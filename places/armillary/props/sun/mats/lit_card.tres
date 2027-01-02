@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Opal card with lamps behind
+
+[resource]
+texture_filter = 5
+albedo_color = Color(0.2, 0.195, 0.165, 1)
+roughness = 0.95
+emission_enabled = true
+emission = Color(1, 0.7, 0.42, 1)
+emission_energy_multiplier = 0.03

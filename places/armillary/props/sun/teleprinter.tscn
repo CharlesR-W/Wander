@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_local.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_rib_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/faces.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/faces_lit.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/teleprint.tres" id="e7"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/teleprinter_machine.obj" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/cloth.tres" id="e9"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/teleprinter_basket.obj" id="e10"]
+
+[sub_resource type="BoxShape3D" id="box1"]
+size = Vector3(0.58, 1, 0.5)
+
+[sub_resource type="BoxShape3D" id="box2"]
+size = Vector3(0.56, 0.3, 0.31)
+
+[node name="Teleprinter" type="Node3D"]
+
+[node name="Body" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Machine" type="MeshInstance3D" parent="Body"]
+mesh = ExtResource("e8")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+surface_material_override/3 = ExtResource("e4")
+surface_material_override/4 = ExtResource("e5")
+surface_material_override/5 = ExtResource("e6")
+surface_material_override/6 = ExtResource("e7")
+
+[node name="Basket" type="MeshInstance3D" parent="Body"]
+mesh = ExtResource("e10")
+surface_material_override/0 = ExtResource("e4")
+surface_material_override/1 = ExtResource("e9")
+
+[node name="Solid" type="StaticBody3D" parent="Body"]
+
+[node name="Shape1" type="CollisionShape3D" parent="Body/Solid"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("box1")
+
+[node name="Shape2" type="CollisionShape3D" parent="Body/Solid"]
+position = Vector3(0, 0.15, -0.565)
+shape = SubResource("box2")

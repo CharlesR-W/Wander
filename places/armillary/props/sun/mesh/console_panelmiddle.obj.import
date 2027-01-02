@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://c8cmatemiwgeh"
+path="res://.godot/imported/console_panelmiddle.obj-2308d49d4846f21b1f0e677d76d3cf02.mesh"
+
+[deps]
+
+files=["res://.godot/imported/console_panelmiddle.obj-2308d49d4846f21b1f0e677d76d3cf02.mesh"]
+
+source_file="res://places/armillary/props/sun/mesh/console_panelmiddle.obj"
+dest_files=["res://.godot/imported/console_panelmiddle.obj-2308d49d4846f21b1f0e677d76d3cf02.mesh", "res://.godot/imported/console_panelmiddle.obj-2308d49d4846f21b1f0e677d76d3cf02.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

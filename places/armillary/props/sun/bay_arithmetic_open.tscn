@@ -1,0 +1,124 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://places/armillary/props/sun/scripts/valve_bay.gd" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/chassis.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/chassis_under.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_greygreen_local.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/cloth.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/faces.tres" id="e6"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/bay_arithmetic_open_chassis.obj" id="e7"]
+[ext_resource type="Script" path="res://places/armillary/props/sun/scripts/valve_bank.gd" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_cream_local.tres" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="e10"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="e11"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/circuit.tres" id="e12"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e13"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/bay_arithmetic_open_leaf.obj" id="e14"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/glass_clear.tres" id="e15"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/bay_arithmetic_open_glass.obj" id="e16"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_rib_local.tres" id="e17"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_local.tres" id="e18"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/faces_lit.tres" id="e19"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/valve_lit.tres" id="e20"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/valve_lit_dark.tres" id="e21"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/bay_arithmetic_open_case.obj" id="e22"]
+
+[sub_resource type="BoxShape3D" id="box1"]
+size = Vector3(0.78, 0.4, 0.36)
+
+[sub_resource type="BoxShape3D" id="box2"]
+size = Vector3(0.05, 1.685, 0.784)
+
+[sub_resource type="BoxShape3D" id="box3"]
+size = Vector3(0.84, 2.34, 0.62)
+
+[node name="BayArithmeticOpen" type="Node3D"]
+script = ExtResource("e1")
+door_angle = 118.0
+
+[node name="Body" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Chassis" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 1.089, 0.555)
+rotation_degrees = Vector3(-38, 0, 0)
+mesh = ExtResource("e7")
+surface_material_override/0 = ExtResource("e2")
+surface_material_override/1 = ExtResource("e3")
+surface_material_override/2 = ExtResource("e4")
+surface_material_override/3 = ExtResource("e5")
+surface_material_override/4 = ExtResource("e6")
+
+[node name="Pulled" type="MultiMeshInstance3D" parent="Body/Chassis"]
+position = Vector3(0, 0.0575, -0.017)
+script = ExtResource("e8")
+kind = "st"
+count = Vector3i(8, 1, 2)
+pitch = Vector3(0.088, 0.28, 0.115)
+level = 0.0
+dead = 0.0
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Solid" type="StaticBody3D" parent="Body"]
+
+[node name="Shape1" type="CollisionShape3D" parent="Body/Solid"]
+position = Vector3(0, 1.049, 0.55)
+shape = SubResource("box1")
+
+[node name="Valves" type="MultiMeshInstance3D" parent="Body"]
+position = Vector3(0, 0.445, 0.195)
+script = ExtResource("e8")
+kind = "st"
+count = Vector3i(8, 6, 2)
+pitch = Vector3(0.088, 0.272, 0.115)
+random_seed = 4
+skip_tiers = PackedInt32Array(2)
+
+[node name="Door" type="Node3D" parent="Body"]
+position = Vector3(-0.392, 0, 0.313)
+
+[node name="Leaf" type="MeshInstance3D" parent="Body/Door"]
+mesh = ExtResource("e14")
+surface_material_override/0 = ExtResource("e9")
+surface_material_override/1 = ExtResource("e10")
+surface_material_override/2 = ExtResource("e11")
+surface_material_override/3 = ExtResource("e12")
+surface_material_override/4 = ExtResource("e13")
+
+[node name="Glass" type="MeshInstance3D" parent="Body/Door"]
+mesh = ExtResource("e16")
+surface_material_override/0 = ExtResource("e15")
+cast_shadow = 0
+
+[node name="Shape2" type="CollisionShape3D" parent="Body/Solid"]
+position = Vector3(-0.582, 1.1875, 0.66)
+rotation_degrees = Vector3(0, -28, 0)
+shape = SubResource("box2")
+
+[node name="Case" type="MeshInstance3D" parent="Body"]
+mesh = ExtResource("e22")
+surface_material_override/0 = ExtResource("e17")
+surface_material_override/1 = ExtResource("e18")
+surface_material_override/2 = ExtResource("e9")
+surface_material_override/3 = ExtResource("e11")
+surface_material_override/4 = ExtResource("e10")
+surface_material_override/5 = ExtResource("e19")
+surface_material_override/6 = ExtResource("e6")
+surface_material_override/7 = ExtResource("e5")
+surface_material_override/8 = ExtResource("e4")
+surface_material_override/9 = ExtResource("e13")
+surface_material_override/10 = ExtResource("e20")
+surface_material_override/11 = ExtResource("e21")
+surface_material_override/12 = ExtResource("e2")
+
+[node name="Glow1" type="OmniLight3D" parent="Body"]
+position = Vector3(0, 1.15, 0.63)
+light_color = Color(1, 0.6, 0.3, 1)
+light_energy = 0.42
+omni_range = 3.0
+omni_attenuation = 1.2
+light_specular = 0.3
+
+[node name="Shape3" type="CollisionShape3D" parent="Body/Solid"]
+position = Vector3(0, 1.17, 0)
+shape = SubResource("box3")

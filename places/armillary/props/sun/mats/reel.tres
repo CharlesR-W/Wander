@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Spun aluminium
+
+[resource]
+texture_filter = 5
+albedo_color = Color(0.58, 0.58, 0.57, 1)
+roughness = 0.3
+metallic = 0.7

@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Oxide tape
+
+[resource]
+texture_filter = 5
+albedo_color = Color(0.15, 0.07, 0.045, 1)
+roughness = 0.3

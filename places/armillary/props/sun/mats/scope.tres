@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+; Loop scopes
+[ext_resource type="Shader" path="res://places/armillary/props/sun/scripts/scope.gdshader" id="s"]
+[ext_resource type="Texture2D" path="res://places/armillary/props/sun/art/scope_data.png" id="data"]
+
+[resource]
+shader = ExtResource("s")
+shader_parameter/data = ExtResource("data")

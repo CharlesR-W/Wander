@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://places/armillary/props/sun/scripts/ship_model.gd" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/model_black.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/gold.tres" id="e4"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/ship_model_ship.obj" id="e5"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/ship_model_halo.obj" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/faces.tres" id="e7"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/ship_model_base.obj" id="e8"]
+
+[sub_resource type="BoxShape3D" id="box1"]
+size = Vector3(0.3, 0.6, 0.3)
+
+[node name="ShipModel" type="Node3D"]
+script = ExtResource("e1")
+
+[node name="Body" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Ship" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 0.335, 0)
+mesh = ExtResource("e5")
+surface_material_override/0 = ExtResource("e2")
+surface_material_override/1 = ExtResource("e3")
+surface_material_override/2 = ExtResource("e4")
+
+[node name="Halo" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 0.335, 0)
+mesh = ExtResource("e6")
+surface_material_override/0 = ExtResource("e2")
+surface_material_override/1 = ExtResource("e3")
+
+[node name="Base" type="MeshInstance3D" parent="Body"]
+mesh = ExtResource("e8")
+surface_material_override/0 = ExtResource("e2")
+surface_material_override/1 = ExtResource("e3")
+surface_material_override/2 = ExtResource("e7")
+
+[node name="Solid" type="StaticBody3D" parent="Body"]
+
+[node name="Shape1" type="CollisionShape3D" parent="Body/Solid"]
+position = Vector3(0, 0.3, 0)
+shape = SubResource("box1")

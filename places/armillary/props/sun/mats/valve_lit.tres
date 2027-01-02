@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+; Metal lit by a row of valves
+[ext_resource type="Shader" path="res://places/armillary/props/sun/scripts/valve_lit.gdshader" id="s"]
+
+[resource]
+shader = ExtResource("s")

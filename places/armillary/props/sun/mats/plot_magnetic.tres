@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+; Plotter sheet
+[ext_resource type="Shader" path="res://places/armillary/props/sun/scripts/plot_paper.gdshader" id="s"]
+[ext_resource type="Texture2D" path="res://places/armillary/props/sun/art/map_magnetic_sheet.png" id="sheet"]
+[ext_resource type="Texture2D" path="res://places/armillary/props/sun/art/map_magnetic_ink.png" id="ink"]
+
+[resource]
+shader = ExtResource("s")
+shader_parameter/sheet = ExtResource("sheet")
+shader_parameter/ink = ExtResource("ink")

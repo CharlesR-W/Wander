@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Flat art
+[ext_resource type="Texture2D" path="res://places/armillary/props/sun/art/circuit.png" id="albedo"]
+
+[resource]
+texture_filter = 5
+albedo_texture = ExtResource("albedo")
+roughness = 0.8
+metallic_specular = 0.25
+cull_mode = 2

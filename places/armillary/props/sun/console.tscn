@@ -1,0 +1,230 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://places/armillary/props/sun/scripts/console.gd" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/faces.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/faces_lit.tres" id="e5"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/console_panelinner.obj" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/scope.tres" id="e7"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/console_scope.obj" id="e8"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/console_needle.obj" id="e9"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/console_panelhalo.obj" id="e10"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/console_scope2.obj" id="e11"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/console_needle2.obj" id="e12"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/console_panelmiddle.obj" id="e13"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/console_scope3.obj" id="e14"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/console_needle3.obj" id="e15"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/console_paneldepth.obj" id="e16"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e17"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_cream_local.tres" id="e18"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/console_panelturn.obj" id="e19"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/console_needle4.obj" id="e20"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h_local.tres" id="e21"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_local.tres" id="e22"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_rib_local.tres" id="e23"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_local.tres" id="e24"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/logbook.tres" id="e25"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_local.tres" id="e26"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/console_desk.obj" id="e27"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/console_cup.obj" id="e28"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/lamps/desk_brass.tscn" id="e29"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/console_spectacles.obj" id="e30"]
+[ext_resource type="Material" path="res://places/armillary/props/sun/mats/glass_clear.tres" id="e31"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/sun/mesh/console_lenses.obj" id="e32"]
+
+[sub_resource type="BoxShape3D" id="box1"]
+size = Vector3(0.52, 1.22, 0.865)
+
+[sub_resource type="BoxShape3D" id="box2"]
+size = Vector3(0.66, 1.22, 0.475)
+
+[sub_resource type="BoxShape3D" id="box3"]
+size = Vector3(0.66, 1.22, 0.475)
+
+[sub_resource type="BoxShape3D" id="box4"]
+size = Vector3(0.66, 1.22, 0.475)
+
+[sub_resource type="BoxShape3D" id="box5"]
+size = Vector3(0.52, 1.22, 0.865)
+
+[sub_resource type="BoxShape3D" id="box6"]
+size = Vector3(0.66, 0.05, 0.36)
+
+[node name="Console" type="Node3D"]
+script = ExtResource("e1")
+
+[node name="Body" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="PanelInner" type="MeshInstance3D" parent="Body"]
+position = Vector3(-0.56221, 1.0025, -0.3027)
+rotation_degrees = Vector3(-30.124, 26, 0)
+mesh = ExtResource("e6")
+surface_material_override/0 = ExtResource("e2")
+surface_material_override/1 = ExtResource("e3")
+surface_material_override/2 = ExtResource("e4")
+surface_material_override/3 = ExtResource("e5")
+
+[node name="Scope" type="MeshInstance3D" parent="Body/PanelInner"]
+position = Vector3(0, 0.035, 0.012)
+mesh = ExtResource("e8")
+surface_material_override/0 = ExtResource("e7")
+instance_shader_parameters/loop_index = 0
+cast_shadow = 0
+
+[node name="Needle" type="MeshInstance3D" parent="Body/PanelInner"]
+position = Vector3(0.228, 0.11034, 0.0085)
+mesh = ExtResource("e9")
+surface_material_override/0 = ExtResource("e4")
+surface_material_override/1 = ExtResource("e3")
+cast_shadow = 0
+
+[node name="PanelHalo" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 1.0025, -0.4325)
+rotation_degrees = Vector3(-30.124, 0, 0)
+mesh = ExtResource("e10")
+surface_material_override/0 = ExtResource("e2")
+surface_material_override/1 = ExtResource("e3")
+surface_material_override/2 = ExtResource("e4")
+surface_material_override/3 = ExtResource("e5")
+
+[node name="Scope" type="MeshInstance3D" parent="Body/PanelHalo"]
+position = Vector3(0, 0.035, 0.012)
+mesh = ExtResource("e11")
+surface_material_override/0 = ExtResource("e7")
+instance_shader_parameters/loop_index = 2
+cast_shadow = 0
+
+[node name="Needle" type="MeshInstance3D" parent="Body/PanelHalo"]
+position = Vector3(0.228, 0.11034, 0.0085)
+mesh = ExtResource("e12")
+surface_material_override/0 = ExtResource("e4")
+surface_material_override/1 = ExtResource("e3")
+cast_shadow = 0
+
+[node name="PanelMiddle" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.56221, 1.0025, -0.3027)
+rotation_degrees = Vector3(-30.124, -26, 0)
+mesh = ExtResource("e13")
+surface_material_override/0 = ExtResource("e2")
+surface_material_override/1 = ExtResource("e3")
+surface_material_override/2 = ExtResource("e4")
+surface_material_override/3 = ExtResource("e5")
+
+[node name="Scope" type="MeshInstance3D" parent="Body/PanelMiddle"]
+position = Vector3(0, 0.035, 0.012)
+mesh = ExtResource("e14")
+surface_material_override/0 = ExtResource("e7")
+instance_shader_parameters/loop_index = 1
+cast_shadow = 0
+
+[node name="Needle" type="MeshInstance3D" parent="Body/PanelMiddle"]
+position = Vector3(0.228, 0.11034, 0.0085)
+mesh = ExtResource("e15")
+surface_material_override/0 = ExtResource("e4")
+surface_material_override/1 = ExtResource("e3")
+cast_shadow = 0
+
+[node name="PanelDepth" type="MeshInstance3D" parent="Body"]
+position = Vector3(-1.0106, 1.0025, 0.060414)
+rotation_degrees = Vector3(-30.124, 52, 0)
+mesh = ExtResource("e16")
+surface_material_override/0 = ExtResource("e2")
+surface_material_override/1 = ExtResource("e4")
+surface_material_override/2 = ExtResource("e3")
+surface_material_override/3 = ExtResource("e5")
+
+[node name="PanelTurn" type="MeshInstance3D" parent="Body"]
+position = Vector3(1.0106, 1.0025, 0.060414)
+rotation_degrees = Vector3(-30.124, -52, 0)
+mesh = ExtResource("e19")
+surface_material_override/0 = ExtResource("e2")
+surface_material_override/1 = ExtResource("e3")
+surface_material_override/2 = ExtResource("e5")
+surface_material_override/3 = ExtResource("e17")
+surface_material_override/4 = ExtResource("e4")
+surface_material_override/5 = ExtResource("e18")
+
+[node name="Needle" type="MeshInstance3D" parent="Body/PanelTurn"]
+position = Vector3(0.02, 0.0060625, 0.0085)
+mesh = ExtResource("e20")
+surface_material_override/0 = ExtResource("e4")
+surface_material_override/1 = ExtResource("e3")
+cast_shadow = 0
+
+[node name="Desk" type="MeshInstance3D" parent="Body"]
+mesh = ExtResource("e27")
+surface_material_override/0 = ExtResource("e21")
+surface_material_override/1 = ExtResource("e18")
+surface_material_override/2 = ExtResource("e22")
+surface_material_override/3 = ExtResource("e23")
+surface_material_override/4 = ExtResource("e2")
+surface_material_override/5 = ExtResource("e4")
+surface_material_override/6 = ExtResource("e3")
+surface_material_override/7 = ExtResource("e24")
+surface_material_override/8 = ExtResource("e25")
+surface_material_override/9 = ExtResource("e26")
+
+[node name="Cup" type="MeshInstance3D" parent="Body"]
+position = Vector3(-0.58542, 0.764, 0.22001)
+rotation_degrees = Vector3(0, 40, 0)
+mesh = ExtResource("e28")
+surface_material_override/0 = ExtResource("e18")
+surface_material_override/1 = ExtResource("e4")
+
+[node name="Lamp" parent="Body" instance=ExtResource("e29")]
+position = Vector3(-0.47, 0.764, -0.03)
+rotation_degrees = Vector3(0, -122, 0)
+light_range = 2.2
+energy = 0.3
+
+[node name="Spectacles" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.1, 0.812, 0.06)
+rotation_degrees = Vector3(7.5, 24, 0)
+mesh = ExtResource("e30")
+surface_material_override/0 = ExtResource("e2")
+
+[node name="Lenses" type="MeshInstance3D" parent="Body"]
+position = Vector3(0.1, 0.812, 0.06)
+rotation_degrees = Vector3(7.5, 24, 0)
+mesh = ExtResource("e32")
+surface_material_override/0 = ExtResource("e31")
+cast_shadow = 0
+
+[node name="ScopeGlow" type="OmniLight3D" parent="Body"]
+position = Vector3(0, 1.1, 0.1)
+light_color = Color(0.72, 0.5, 1, 1)
+light_energy = 0.1
+light_specular = 0.0
+omni_range = 1.6
+
+[node name="Solid" type="StaticBody3D" parent="Body"]
+
+[node name="Shape1" type="CollisionShape3D" parent="Body/Solid"]
+position = Vector3(-0.93773, 0.61, 0.11736)
+rotation_degrees = Vector3(0, 52, 0)
+shape = SubResource("box1")
+
+[node name="Shape2" type="CollisionShape3D" parent="Body/Solid"]
+position = Vector3(-0.60934, 0.61, -0.39932)
+rotation_degrees = Vector3(0, 26, 0)
+shape = SubResource("box2")
+
+[node name="Shape3" type="CollisionShape3D" parent="Body/Solid"]
+position = Vector3(0, 0.61, -0.54)
+shape = SubResource("box3")
+
+[node name="Shape4" type="CollisionShape3D" parent="Body/Solid"]
+position = Vector3(0.60934, 0.61, -0.39932)
+rotation_degrees = Vector3(0, -26, 0)
+shape = SubResource("box4")
+
+[node name="Shape5" type="CollisionShape3D" parent="Body/Solid"]
+position = Vector3(0.93773, 0.61, 0.11736)
+rotation_degrees = Vector3(0, -52, 0)
+shape = SubResource("box5")
+
+[node name="Shape6" type="CollisionShape3D" parent="Body/Solid"]
+position = Vector3(0, 0.74, -0.02)
+shape = SubResource("box6")

@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Phenolic valve base
+
+[resource]
+texture_filter = 5
+albedo_color = Color(0.1, 0.055, 0.04, 1)
+roughness = 0.4
