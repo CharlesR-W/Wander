@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://edwaoipqgiat"
+path="res://.godot/imported/lectern_spot.obj-8988af1ff1aa0df04b29004ce5109d42.mesh"
+
+[deps]
+
+files=["res://.godot/imported/lectern_spot.obj-8988af1ff1aa0df04b29004ce5109d42.mesh"]
+
+source_file="res://places/armillary/rooms/mesh/lectern_spot.obj"
+dest_files=["res://.godot/imported/lectern_spot.obj-8988af1ff1aa0df04b29004ce5109d42.mesh", "res://.godot/imported/lectern_spot.obj-8988af1ff1aa0df04b29004ce5109d42.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

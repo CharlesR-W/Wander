@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/walks_bench.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/long_paper.tres" id="m_long_paper"]
+[ext_resource type="Material" path="res://places/armillary/materials/felt_green_local.tres" id="m_felt_green"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_local.tres" id="m_leather"]
+[ext_resource type="Material" path="res://places/armillary/materials/wool_oat_local.tres" id="m_wool_oat"]
+[ext_resource type="Material" path="res://places/armillary/materials/wool_navy_local.tres" id="m_wool_navy"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_pale_uv.tres" id="m_oak_pale_uv"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/rubber.tres" id="m_rubber"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/cotton.tres" id="m_cotton"]
+[ext_resource type="Script" path="res://core/kit/note.gd" id="note"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(1.5, 0.45, 0.4)
+
+[sub_resource type="BoxShape3D" id="n0"]
+size = Vector3(0.34, 0.4, 0.2)
+
+[node name="WalksBench" type="StaticBody3D"]
+metadata/summary = "Low bench at the turn of the pacing line: hat, stick, scarf, gloves and boots for a walk, and a card saying where each day's walk goes. Under 0.9 m. Front +Z. 1.50 x 0.52 x 0.85 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_oak_uv")
+surface_material_override/1 = ExtResource("m_long_paper")
+surface_material_override/2 = ExtResource("m_felt_green")
+surface_material_override/3 = ExtResource("m_leather")
+surface_material_override/4 = ExtResource("m_wool_oat")
+surface_material_override/5 = ExtResource("m_wool_navy")
+surface_material_override/6 = ExtResource("m_oak_pale_uv")
+surface_material_override/7 = ExtResource("m_brass")
+surface_material_override/8 = ExtResource("m_rubber")
+surface_material_override/9 = ExtResource("m_cotton")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.225, 0)
+shape = SubResource("b0")
+
+[node name="Read0" type="StaticBody3D" parent="."]
+position = Vector3(-0.47, 0.65, 0)
+script = ExtResource("note")
+text = "WALKS
+Monday: by the canal.
+Tuesday: the hill road.
+Wednesday: round the lake.
+Thursday: to the station, and back.
+Friday: round the lake again.
+
+All distances true. Take the stick."
+
+[node name="Shape" type="CollisionShape3D" parent="Read0"]
+shape = SubResource("n0")

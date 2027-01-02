@@ -1,0 +1,12 @@
+newmtl oak_uv
+Kd .8 .8 .8
+
+newmtl brass
+Kd .8 .8 .8
+
+newmtl listen_porcelain
+Kd .8 .8 .8
+
+newmtl copper
+Kd .8 .8 .8
+

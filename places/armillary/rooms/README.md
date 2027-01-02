@@ -87,3 +87,16 @@ Furnishing only, in the drum's own frame: origin at the centre of the start disc
 - **Break the axis with things that stand out from the wall**: racks across the drum, a table in the middle of the floor, something hung under a tie beam. Pieces along the walls only leave a tunnel of ribs over a bare floor.
 - **One used thing in the middle of each terrace, under a lamp**, did more than more stock along the walls.
 - Wall pieces on the left sit at yaw about 84 (+Z props) or −95.5 (−Z props); the wall line at a level is x = √(12.25 − ((level − 0.1756·run)·0.985)²).
+
+## Long room (`long.tscn`)
+
+Bench: `places/arm-room-long`. Exercise room and long gallery on three terraces.
+
+- **Instance** at the drum's transform: position `(-9.79, -7.09, 39.18)`, yaw `165.964`. Inside the scene a point is (across, height, −run from the Deck door).
+- **Brings** lamps, reflection probes, `Indoors`, shelters, storm bed and one creak. It does not bring the storm; set `cloud_steps = 40` on that. No shell lamps need turning down.
+- **Landing:** `IndoorsLanding` and `ShelterLanding` cover the car landing outside the side door. Delete them if the landing brings its own.
+- **Lectern:** the chalk outline (`LecternSpot`) marks its place, at about `(1.1, -2.08, -4.5)`. The reader stands on the chalked feet with the board behind, facing −Z, toward the chair marked Reserved.
+- **Slot side:** everything against the rail (chart table, walking bench) is under 0.9 m. Keep it so.
+- **Hammock:** its own reading beam reaches the pillow from behind the canvas, so `LampBed` lights the pillow. `LampBeam` and `Glow` are raised here through editable children.
+- **Small pieces** (`voyage_desk`, `handle_board`, `pace_line`, `pace_counter`, `walks_bench`, `lectern_spot`, `reading_stool`, `reserved_card`, `board_back`, `board_feet`, `coffee_table`, `dinner_card`) come from `uv run --with numpy --with pillow python places/armillary/rooms/gen/long_bits.py`. `long.tscn` is edited by hand.
+- **Numbers that must agree:** day 117, 585 km rowed at 5 km a day, 2 340 km home (arriving day 468), 67 turns of the line to 1 km.

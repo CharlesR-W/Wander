@@ -1,0 +1,398 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/bed_hammock.tscn" id="bed_hammock"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/personal/rug.tscn" id="rug"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/personal/tie_chair.tscn" id="tie_chair"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/personal/shirt_rail.tscn" id="shirt_rail"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/dinner_card.tscn" id="dinner_card"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/personal/wash_stand.tscn" id="wash_stand"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/curtain.tscn" id="curtain"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/personal/shoes_newspaper.tscn" id="shoes_newspaper"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/personal/ironing_board.tscn" id="ironing_board"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/lamps/pendant_green.tscn" id="pendant_green"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/stores/wall_bars.tscn" id="wall_bars"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/stores/coir_mat.tscn" id="coir_mat"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/stores/rings.tscn" id="rings"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/stores/vaulting_horse.tscn" id="vaulting_horse"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/stores/rowing_machine.tscn" id="rowing_machine"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/voyage_desk.tscn" id="voyage_desk"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/stores/tally_board.tscn" id="tally_board"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/handle_board.tscn" id="handle_board"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/stores/clubs_and_bells.tscn" id="clubs_and_bells"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/stores/medicine_ball.tscn" id="medicine_ball"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/lamps/chart_light.tscn" id="chart_light"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/pace_line.tscn" id="pace_line"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/pace_counter.tscn" id="pace_counter"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/coffee_table.tscn" id="coffee_table"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/item_percolator.tscn" id="item_percolator"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/item_cup.tscn" id="item_cup"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/reading_chair.tscn" id="reading_chair"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/charting/board_skin.tscn" id="board_skin"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/charting/board_sash.tscn" id="board_sash"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/board_back.tscn" id="board_back"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/lectern_spot.tscn" id="lectern_spot"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/reading_stool.tscn" id="reading_stool"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/reserved_card.tscn" id="reserved_card"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/charting/board_lift.tscn" id="board_lift"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/board_feet.tscn" id="board_feet"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/charting/library_steps.tscn" id="library_steps"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/walks_bench.tscn" id="walks_bench"]
+[ext_resource type="Script" path="res://places/armillary/parts/storm/storm_shelter.gd" id="storm_shelter"]
+[ext_resource type="Script" path="res://core/kit/ambient_zone.gd" id="ambient_zone"]
+[ext_resource type="Script" path="res://core/kit/indoors.gd" id="indoors"]
+[ext_resource type="AudioStream" path="res://places/armillary/parts/storm/audio/inside_lee.ogg" id="inside_lee"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/out_creak_mast.ogg" id="out_creak_mast"]
+
+[sub_resource type="BoxShape3D" id="zone"]
+size = Vector3(7.4, 7.4, 31)
+
+; Furnishing of the Long room, in the drum's own frame: point = (across, level, -run). See README.md.
+[node name="LongRoom" type="Node3D"]
+
+; ---- Terrace 3, bed and shirts (floor -5.54): the walker comes in here from the car
+
+[node name="Hammock" parent="." instance=ExtResource("bed_hammock")]
+position = Vector3(0, -5.54, -28.6)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="LampBeam" parent="Hammock/Set"]
+light_energy = 4.0
+spot_angle = 30.0
+
+[node name="Glow" parent="Hammock/Set"]
+light_energy = 0.35
+omni_range = 1.9
+
+[node name="Rug" parent="." instance=ExtResource("rug")]
+position = Vector3(-0.5, -5.539, -27)
+rotation_degrees = Vector3(0, 86, 0)
+
+[node name="TieChair" parent="." instance=ExtResource("tie_chair")]
+position = Vector3(-1.75, -5.54, -26.5)
+rotation_degrees = Vector3(0, 35, 0)
+
+[node name="ShirtRail" parent="." instance=ExtResource("shirt_rail")]
+position = Vector3(2.9, -5.54, -24.4)
+rotation_degrees = Vector3(0, -86, 0)
+
+[node name="DinnerCard" parent="." instance=ExtResource("dinner_card")]
+position = Vector3(3.42, -3.99, -25.15)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="WashStand" parent="." instance=ExtResource("wash_stand")]
+position = Vector3(3, -5.54, -25.9)
+rotation_degrees = Vector3(0, -86, 0)
+
+[node name="Curtain" parent="." instance=ExtResource("curtain")]
+position = Vector3(2.8, -5.54, -26.62)
+
+[node name="Shoes" parent="." instance=ExtResource("shoes_newspaper")]
+position = Vector3(2.25, -5.54, -25.2)
+rotation_degrees = Vector3(0, -70, 0)
+
+[node name="IroningBoard" parent="." instance=ExtResource("ironing_board")]
+position = Vector3(0.45, -5.54, -24.9)
+rotation_degrees = Vector3(0, 160, 0)
+
+[node name="LampShirts" parent="." instance=ExtResource("pendant_green")]
+position = Vector3(1.55, -2.855, -23.93)
+drop = 0.75
+energy = 5.6
+light_range = 8
+spill = 0.025
+
+[node name="LampBed" parent="." instance=ExtResource("pendant_green")]
+position = Vector3(-0.85, -2.855, -27.37)
+drop = 0.75
+energy = 4.2
+light_range = 6
+spill = 0.025
+
+; ---- Terrace 2, gymnasium (floor -3.81)
+
+[node name="WallBars" parent="." instance=ExtResource("wall_bars")]
+position = Vector3(3.3, -3.81, -17.6)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Mat" parent="." instance=ExtResource("coir_mat")]
+position = Vector3(-0.5, -3.81, -17.9)
+rotation_degrees = Vector3(0, 4, 0)
+
+[node name="Rings" parent="." instance=ExtResource("rings")]
+position = Vector3(-0.5, -4.02, -17.87)
+
+[node name="Horse" parent="." instance=ExtResource("vaulting_horse")]
+position = Vector3(-0.5, -3.81, -16.2)
+rotation_degrees = Vector3(0, 8, 0)
+
+[node name="RowingMachine" parent="." instance=ExtResource("rowing_machine")]
+position = Vector3(0.1, -3.81, -14.2)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="VoyageDesk" parent="." instance=ExtResource("voyage_desk")]
+position = Vector3(-3.08, -3.81, -14.2)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="TallyBoard" parent="." instance=ExtResource("tally_board")]
+position = Vector3(3.4, -3.81, -15.1)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="HandleBoard" parent="." instance=ExtResource("handle_board")]
+position = Vector3(3.42, -3.81, -13.4)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Clubs" parent="." instance=ExtResource("clubs_and_bells")]
+position = Vector3(1.2, -3.81, -10.35)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="MedicineBall" parent="." instance=ExtResource("medicine_ball")]
+position = Vector3(0.2, -3.81, -10.5)
+rotation_degrees = Vector3(0, 30, 0)
+
+[node name="LampRower" parent="." instance=ExtResource("pendant_green")]
+position = Vector3(-0.9, -1.125, -14.19)
+drop = 0.6
+energy = 4.6
+light_range = 7.5
+spill = 0.025
+
+[node name="LampTally" parent="." instance=ExtResource("chart_light")]
+position = Vector3(3.22, -1.51, -14.95)
+rotation_degrees = Vector3(0, 90, 0)
+energy = 2.2
+
+[node name="LampHandles" parent="." instance=ExtResource("chart_light")]
+position = Vector3(3.3, -1.81, -13.4)
+rotation_degrees = Vector3(0, 90, 0)
+energy = 2.2
+
+[node name="LampMat" parent="." instance=ExtResource("pendant_green")]
+position = Vector3(0.7, -1.125, -17.87)
+drop = 0.6
+energy = 3.8
+light_range = 7.5
+spill = 0.025
+
+[node name="LampClubs" parent="." instance=ExtResource("chart_light")]
+position = Vector3(1.2, -2.25, -9.99)
+energy = 2.6
+
+; ---- Terrace 1, gallery (floor -2.08)
+
+[node name="PaceLine" parent="." instance=ExtResource("pace_line")]
+position = Vector3(-1.6, -2.08, -5.05)
+
+[node name="PaceCounter" parent="." instance=ExtResource("pace_counter")]
+position = Vector3(-0.85, -2.08, -6.3)
+rotation_degrees = Vector3(0, 190, 0)
+
+[node name="CoffeeTable" parent="." instance=ExtResource("coffee_table")]
+position = Vector3(1.5, -2.08, -7.9)
+rotation_degrees = Vector3(0, 200, 0)
+
+[node name="Percolator" parent="." instance=ExtResource("item_percolator")]
+position = Vector3(1.7, -1.36, -7.75)
+rotation_degrees = Vector3(0, 40, 0)
+
+[node name="Cup" parent="." instance=ExtResource("item_cup")]
+position = Vector3(1.28, -1.36, -7.76)
+rotation_degrees = Vector3(0, 120, 0)
+
+[node name="CoffeeChair" parent="." instance=ExtResource("reading_chair")]
+position = Vector3(2.15, -2.08, -8.3)
+rotation_degrees = Vector3(0, 120, 0)
+
+[node name="BoardSkin" parent="." instance=ExtResource("board_skin")]
+position = Vector3(3.38, -2.08, -7)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="BoardSash" parent="." instance=ExtResource("board_sash")]
+position = Vector3(1.75, -2.08, -3.2)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="BoardBack" parent="." instance=ExtResource("board_back")]
+position = Vector3(1.75, -2.08, -3.2)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="LecternSpot" parent="." instance=ExtResource("lectern_spot")]
+position = Vector3(1.1, -2.08, -4.3)
+
+[node name="ReadingStool" parent="." instance=ExtResource("reading_stool")]
+position = Vector3(2, -2.08, -4.35)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="AudienceChair" parent="." instance=ExtResource("reading_chair")]
+position = Vector3(0.95, -2.08, -6.35)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="ReservedCard" parent="." instance=ExtResource("reserved_card")]
+position = Vector3(0.95, -1.61, -6.3)
+
+[node name="BoardLift" parent="." instance=ExtResource("board_lift")]
+position = Vector3(2.8, -2.08, -1.62)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="BoardFeet" parent="." instance=ExtResource("board_feet")]
+position = Vector3(2.8, -2.08, -1.62)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="LibrarySteps" parent="." instance=ExtResource("library_steps")]
+position = Vector3(1.95, -2.08, -0.8)
+rotation_degrees = Vector3(0, -50, 0)
+
+[node name="LampCoffee" parent="." instance=ExtResource("pendant_green")]
+position = Vector3(1.5, 0.605, -8.235)
+drop = 0.75
+energy = 4.0
+light_range = 6.5
+spill = 0.025
+
+[node name="LampLecture" parent="." instance=ExtResource("pendant_green")]
+position = Vector3(0.35, 0.605, -5.005)
+drop = 0.6
+energy = 5.0
+light_range = 7.5
+spill = 0.025
+
+[node name="LampDeckDoor" parent="." instance=ExtResource("pendant_green")]
+position = Vector3(1.2, 0.605, -1.774)
+drop = 0.3
+energy = 3.4
+light_range = 6.5
+spill = 0.025
+
+[node name="WalksBench" parent="." instance=ExtResource("walks_bench")]
+position = Vector3(-2.72, -2.08, -2.5)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="LampWalks" parent="." instance=ExtResource("pendant_green")]
+position = Vector3(-2, 0.605, -1.774)
+drop = 0.75
+energy = 3.2
+light_range = 5.5
+spill = 0.025
+
+; ---- Air, rain and sound
+
+[node name="ShelterDrum" type="Node3D" parent="."]
+position = Vector3(0, -2.6, -14.78)
+rotation_degrees = Vector3(-99.96, 0, 0)
+script = ExtResource("storm_shelter")
+shape = 1
+size = Vector3(7.5, 31, 7.5)
+
+[node name="ShelterLanding" type="Node3D" parent="."]
+position = Vector3(5.45, -4.18, -30)
+script = ExtResource("storm_shelter")
+size = Vector3(2.7, 2.9, 7)
+
+[node name="StormBed" type="Area3D" parent="."]
+position = Vector3(0, -2.6, -14.78)
+rotation_degrees = Vector3(-9.96, 0, 0)
+script = ExtResource("ambient_zone")
+stream = ExtResource("inside_lee")
+volume_db = -22.0
+
+[node name="Shape" type="CollisionShape3D" parent="StormBed"]
+shape = SubResource("zone")
+
+[node name="Creak" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(-0.4, -1.1, -17.87)
+stream = ExtResource("out_creak_mast")
+volume_db = -20.0
+unit_size = 2.0
+max_distance = 9.0
+autoplay = true
+
+[node name="IndoorsBoards" type="Node3D" parent="."]
+position = Vector3(0, -4.582, -4.12)
+rotation_degrees = Vector3(-9.96, 0, 0)
+script = ExtResource("indoors")
+size = Vector3(7.6, 7.6, 10.5)
+daylight = 0.2
+base_ambient = Color(0.62, 0.6, 0.6, 1)
+base_ambient_energy = 0.085
+storm_cast = 0.1
+exposure = 1.15
+saturation = 0.95
+reflections = false
+probe_blend = 0.05
+
+[node name="IndoorsGym" type="Node3D" parent="."]
+position = Vector3(0, -6.311, -13.969)
+rotation_degrees = Vector3(-9.96, 0, 0)
+script = ExtResource("indoors")
+size = Vector3(7.6, 7.6, 10.3)
+daylight = 0.2
+base_ambient = Color(0.62, 0.6, 0.6, 1)
+base_ambient_energy = 0.085
+storm_cast = 0.1
+exposure = 1.15
+saturation = 0.95
+reflections = false
+probe_blend = 0.05
+
+[node name="IndoorsBed" type="Node3D" parent="."]
+position = Vector3(0, -8.067, -23.966)
+rotation_degrees = Vector3(-9.96, 0, 0)
+script = ExtResource("indoors")
+size = Vector3(7.6, 7.6, 10.8)
+daylight = 0.2
+base_ambient = Color(0.62, 0.6, 0.6, 1)
+base_ambient_energy = 0.085
+storm_cast = 0.1
+exposure = 1.15
+saturation = 0.95
+reflections = false
+probe_blend = 0.05
+
+[node name="IndoorsLanding" type="Node3D" parent="."]
+position = Vector3(5.45, -5.63, -30)
+script = ExtResource("indoors")
+size = Vector3(2.7, 2.9, 7.2)
+daylight = 0.2
+base_ambient = Color(0.62, 0.6, 0.6, 1)
+base_ambient_energy = 0.085
+storm_cast = 0.1
+exposure = 1.15
+saturation = 0.95
+reflections = false
+probe_blend = 0.05
+
+[node name="ProbeBoards" type="ReflectionProbe" parent="."]
+position = Vector3(0, -0.48, -4.9)
+size = Vector3(7.6, 5.4, 9.9)
+origin_offset = Vector3(-0.6, 0, 0)
+box_projection = true
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="ProbeGym" type="ReflectionProbe" parent="."]
+position = Vector3(0, -2.21, -14.78)
+size = Vector3(7.6, 5.4, 9.9)
+origin_offset = Vector3(-0.6, 0, 0)
+box_projection = true
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="ProbeBed" type="ReflectionProbe" parent="."]
+position = Vector3(0, -3.94, -24.6)
+size = Vector3(7.6, 5.4, 9.9)
+origin_offset = Vector3(-0.6, 0, 0)
+box_projection = true
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+; for the looking-glass behind the standing board
+[node name="ProbeGlass" type="ReflectionProbe" parent="."]
+position = Vector3(1.3, -0.5, -1.35)
+size = Vector3(3.6, 4, 2.7)
+box_projection = true
+interior = true
+ambient_mode = 0
+
+; the reading lamp, turned up to hold its own against the window
+[editable path="Hammock"]

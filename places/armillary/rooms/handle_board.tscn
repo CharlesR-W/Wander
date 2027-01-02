@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/handle_board.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/materials/felt_green_local.tres" id="m_felt_green"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/long_paper.tres" id="m_long_paper"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_pale_uv.tres" id="m_oak_pale_uv"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_local.tres" id="m_leather"]
+[ext_resource type="Script" path="res://core/kit/note.gd" id="note"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(0.74, 0.8, 0.09)
+
+[sub_resource type="BoxShape3D" id="n0"]
+size = Vector3(0.74, 0.8, 0.12)
+
+[node name="HandleBoard" type="StaticBody3D"]
+metadata/summary = "Board of rowing-machine handles on brass pegs, two worn through at the left grip, one pair of pegs empty for the handle in use, one spare. Wall piece, origin on the floor, 0.98 to 1.78 m up. Front +Z. 0.74 x 0.08 x 0.80 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_oak_uv")
+surface_material_override/1 = ExtResource("m_felt_green")
+surface_material_override/2 = ExtResource("m_brass")
+surface_material_override/3 = ExtResource("m_long_paper")
+surface_material_override/4 = ExtResource("m_oak_pale_uv")
+surface_material_override/5 = ExtResource("m_leather")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.38, 0.02)
+shape = SubResource("b0")
+
+[node name="Read0" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.38, 0.05)
+script = ExtResource("note")
+text = "Days 1 to 41: worn on the left.
+Days 42 to 88: left again.
+In use: I swap ends on Sundays."
+
+[node name="Shape" type="CollisionShape3D" parent="Read0"]
+shape = SubResource("n0")

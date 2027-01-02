@@ -1,0 +1,9 @@
+newmtl enamel_green
+Kd .8 .8 .8
+
+newmtl listen_sign
+Kd .8 .8 .8
+
+newmtl brass
+Kd .8 .8 .8
+

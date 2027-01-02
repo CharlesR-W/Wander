@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/aerial_feeders.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/listen_porcelain.tres" id="m_listen_porcelain"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/copper.tres" id="m_copper"]
+
+
+[node name="AerialFeeders" type="StaticBody3D"]
+metadata/summary = "Three bare copper aerial feeders on porcelain, along the left wall, in the drum's own frame. 0.32 x 20.92 x 9.44 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_oak_uv")
+surface_material_override/1 = ExtResource("m_brass")
+surface_material_override/2 = ExtResource("m_listen_porcelain")
+surface_material_override/3 = ExtResource("m_copper")

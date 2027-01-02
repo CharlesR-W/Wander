@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://jnerc11gk36i"
+path="res://.godot/imported/reserved_card.obj-8568508783148a1be75d507bb3d24cca.mesh"
+
+[deps]
+
+files=["res://.godot/imported/reserved_card.obj-8568508783148a1be75d507bb3d24cca.mesh"]
+
+source_file="res://places/armillary/rooms/mesh/reserved_card.obj"
+dest_files=["res://.godot/imported/reserved_card.obj-8568508783148a1be75d507bb3d24cca.mesh", "res://.godot/imported/reserved_card.obj-8568508783148a1be75d507bb3d24cca.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

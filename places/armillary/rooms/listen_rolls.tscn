@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/listen_rolls.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/listen_rolls.tres" id="m_listen_rolls"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="m_steel_bright"]
+[ext_resource type="Script" path="res://core/kit/note.gd" id="note"]
+
+[sub_resource type="BoxShape3D" id="n0"]
+size = Vector3(2.2, 1.5, 0.06)
+
+[node name="ListenRolls" type="StaticBody3D"]
+metadata/summary = "Five spectrograph rolls drying on a brass rail. 2.34 x 0.10 x 1.86 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_brass")
+surface_material_override/1 = ExtResource("m_listen_rolls")
+surface_material_override/2 = ExtResource("m_oak_uv")
+surface_material_override/3 = ExtResource("m_steel_bright")
+
+[node name="Read0" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.8, 0.03)
+script = ExtResource("note")
+text = "Nights 109 to 113, hung in order.
+
+The gaps between calls are all the one length. I measured with a ruler, then with a better ruler.
+It is the time it takes me to say good evening."
+
+[node name="Shape" type="CollisionShape3D" parent="Read0"]
+shape = SubResource("n0")

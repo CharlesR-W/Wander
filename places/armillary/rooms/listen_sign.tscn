@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/listen_sign.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_local.tres" id="m_enamel_green"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/listen_sign.tres" id="m_listen_sign"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+
+
+[node name="ListenSign" type="StaticBody3D"]
+metadata/summary = "Lit box sign, LISTENING. 0.66 x 0.10 x 0.36 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_enamel_green")
+surface_material_override/1 = ExtResource("m_listen_sign")
+surface_material_override/2 = ExtResource("m_brass")
+
+[node name="Glow" type="OmniLight3D" parent="."]
+position = Vector3(0, -0.05, 0.25)
+rotation_degrees = Vector3(0, 0, 0)
+light_color = Color(1, 0.8, 0.56, 1)
+light_energy = 0.10
+omni_range = 1.6
+light_specular = 0.2

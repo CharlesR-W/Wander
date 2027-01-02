@@ -1,0 +1,338 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://places/armillary/props/instruments/receiver_bank.tscn" id="receiver_bank"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/listen_sign.tscn" id="listen_sign"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/instruments/strip_recorder.tscn" id="strip_recorder"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/lamps/pendant_green.tscn" id="pendant_green"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/instruments/tape_machine.tscn" id="tape_machine"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/tape_loop.tscn" id="tape_loop"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/instruments/reel_shelves.tscn" id="reel_shelves"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/lamps/bulkhead_caged.tscn" id="bulkhead_caged"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/bed_camp_cot.tscn" id="bed_camp_cot"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/instruments/whistler_score.tscn" id="whistler_score"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/instruments/listening_chair.tscn" id="listening_chair"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/instruments/horn_speaker.tscn" id="horn_speaker"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/felt_baffle.tscn" id="felt_baffle"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/instruments/spectrograph.tscn" id="spectrograph"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/listen_rolls.tscn" id="listen_rolls"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/sun/model_pedestal.tscn" id="model_pedestal"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/instruments/whistler_globe.tscn" id="whistler_globe"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/coffee_percolator.tscn" id="coffee_percolator"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/answer_key.tscn" id="answer_key"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/aerial_feeders.tscn" id="aerial_feeders"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/listen_cable.tscn" id="listen_cable"]
+[ext_resource type="Script" path="res://core/kit/indoors.gd" id="indoors"]
+[ext_resource type="Script" path="res://places/armillary/parts/storm/storm_shelter.gd" id="storm_shelter"]
+[ext_resource type="Script" path="res://core/kit/ambient_zone.gd" id="ambient_zone"]
+[ext_resource type="Script" path="res://places/armillary/rooms/storm_answer.gd" id="answer"]
+[ext_resource type="AudioStream" path="res://places/armillary/parts/storm/audio/inside_lee.ogg" id="inside_lee"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/out_creak_mast.ogg" id="creak"]
+[ext_resource type="AudioStream" path="res://places/armillary/props/instruments/audio/whistlers.ogg" id="whistlers"]
+[ext_resource type="AudioStream" path="res://places/armillary/props/instruments/audio/chorus.ogg" id="chorus"]
+[ext_resource type="AudioStream" path="res://places/armillary/props/instruments/audio/sferics.ogg" id="sferics"]
+[ext_resource type="AudioStream" path="res://places/armillary/rooms/audio/horn_whistler.ogg" id="horn_call"]
+
+[sub_resource type="BoxShape3D" id="zone"]
+size = Vector3(7.4, 7.4, 31)
+
+; Furnishing of the Listening drum, in the drum's own frame: point = (across, level, -run). See README.md.
+[node name="ListeningRoom" type="Node3D"]
+
+; ---- Terrace 1, the signal arrives (floor -0.52)
+
+[node name="Receivers" parent="." instance=ExtResource("receiver_bank")]
+position = Vector3(-0.55, -0.52, -5.05)
+
+[node name="Sign" parent="." instance=ExtResource("listen_sign")]
+position = Vector3(-0.55, 1.57, -5.42)
+
+[node name="StripRecorder" parent="." instance=ExtResource("strip_recorder")]
+position = Vector3(-2.82, -0.52, -1.45)
+rotation_degrees = Vector3(0, 84, 0)
+
+[node name="LampArrive" parent="." instance=ExtResource("pendant_green")]
+position = Vector3(-1.7, 2.17, -1.193)
+drop = 0.85
+energy = 2.8
+light_range = 4.6
+spill = 0.01
+
+; ---- Terrace 2, it is recorded (floor 1.85)
+
+[node name="TapeMachine" parent="." instance=ExtResource("tape_machine")]
+position = Vector3(0.25, 1.85, -7.9)
+
+[node name="TapeLoop" parent="." instance=ExtResource("tape_loop")]
+position = Vector3(0.25, 1.85, -7.9)
+
+[node name="Reels" parent="." instance=ExtResource("reel_shelves")]
+position = Vector3(0.65, 1.85, -10.8)
+
+[node name="LampLoop" parent="." instance=ExtResource("pendant_green")]
+position = Vector3(0.6, 4.54, -6.46)
+drop = 0.8
+energy = 3.0
+light_range = 4.8
+spill = 0.01
+
+[node name="WallLampStair" parent="." instance=ExtResource("bulkhead_caged")]
+position = Vector3(-3.42, 4.0, -9.3)
+rotation_degrees = Vector3(0, -90, 0)
+energy = 0.35
+light_range = 4.0
+
+; ---- Terrace 3, it is written out, and slept beside (floor 4.22)
+
+[node name="Cot" parent="." instance=ExtResource("bed_camp_cot")]
+position = Vector3(-2.5, 4.22, -13.4)
+rotation_degrees = Vector3(0, -95, 0)
+
+[node name="LampCot" parent="." instance=ExtResource("pendant_green")]
+position = Vector3(-2.1, 8.9, -14.1)
+drop = 2.6
+energy = 0.8
+light_range = 3.2
+spill = 0.0
+
+[node name="Score" parent="." instance=ExtResource("whistler_score")]
+position = Vector3(-0.75, 4.22, -15.95)
+
+; ---- Terrace 4, the one chair (floor 6.59)
+
+[node name="Chair" parent="." instance=ExtResource("listening_chair")]
+position = Vector3(0.6, 6.59, -18.3)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="HornL" parent="." instance=ExtResource("horn_speaker")]
+position = Vector3(-0.15, 6.59, -21.3)
+rotation_degrees = Vector3(0, 5, 0)
+
+[node name="HornR" parent="." instance=ExtResource("horn_speaker")]
+position = Vector3(1.3, 6.59, -21.3)
+rotation_degrees = Vector3(0, -5, 0)
+
+[node name="Baffle" parent="." instance=ExtResource("felt_baffle")]
+position = Vector3(0.3, 6.59, -22.0)
+
+[node name="LampHorns" parent="." instance=ExtResource("pendant_green")]
+position = Vector3(0.6, 9.28, -17.49)
+drop = 0.8
+energy = 0.9
+light_range = 3.6
+spill = 0.0
+
+; ---- Terrace 5, it is drawn, and the storm itself (floor 8.96)
+
+[node name="Spectrograph" parent="." instance=ExtResource("spectrograph")]
+position = Vector3(-2.72, 8.96, -24.9)
+rotation_degrees = Vector3(0, 85, 0)
+
+[node name="Rolls" parent="." instance=ExtResource("listen_rolls")]
+position = Vector3(1.25, 11.42, -23.475)
+
+[node name="GlobeStand" parent="." instance=ExtResource("model_pedestal")]
+position = Vector3(1.3, 8.96, -26.6)
+
+[node name="Globe" parent="." instance=ExtResource("whistler_globe")]
+position = Vector3(1.3, 9.888, -26.6)
+rotation_degrees = Vector3(0, -20, 0)
+
+[node name="Coffee" parent="." instance=ExtResource("coffee_percolator")]
+position = Vector3(2.72, 8.96, -24.9)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="LampDraw" parent="." instance=ExtResource("pendant_green")]
+position = Vector3(-1.6, 11.65, -23.475)
+drop = 0.9
+energy = 2.8
+light_range = 4.8
+spill = 0.01
+
+[node name="AnswerKey" parent="." instance=ExtResource("answer_key")]
+position = Vector3(-1.45, 8.96, -27.0)
+rotation_degrees = Vector3(0, 8, 0)
+
+; The weather door to the outside platform goes here: floor centre, on the far end wall. Kept clear from the stair.
+[node name="WeatherDoorSpot" type="Marker3D" parent="."]
+position = Vector3(0, 8.96, -28.2)
+
+[node name="Feeders" parent="." instance=ExtResource("aerial_feeders")]
+position = Vector3(0, 0, 0)
+
+[node name="Flex" parent="." instance=ExtResource("listen_cable")]
+position = Vector3(0, 0, 0)
+
+; ---- Air, rain and sound
+
+[node name="ShelterDrum" type="Node3D" parent="."]
+position = Vector3(0, 5.921, -13.787)
+rotation_degrees = Vector3(-66.76, 0, 0)
+script = ExtResource("storm_shelter")
+shape = 1
+size = Vector3(7.5, 31, 7.5)
+
+[node name="ShelterLanding" type="Node3D" parent="."]
+position = Vector3(-5.05, -0.52, 1.3)
+script = ExtResource("storm_shelter")
+size = Vector3(1.9, 2.9, 10.8)
+
+[node name="IndoorsLanding" type="Node3D" parent="."]
+position = Vector3(-5.05, -0.52, 1.3)
+script = ExtResource("indoors")
+size = Vector3(1.9, 2.9, 10.8)
+daylight = 0.3
+reflections = false
+
+[node name="StormBed" type="Area3D" parent="."]
+position = Vector3(0, 5.921, -13.787)
+rotation_degrees = Vector3(23.24, 0, 0)
+script = ExtResource("ambient_zone")
+stream = ExtResource("inside_lee")
+volume_db = -23.0
+
+[node name="Shape" type="CollisionShape3D" parent="StormBed"]
+shape = SubResource("zone")
+
+[node name="Sferics" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(-0.55, 0.8, -4.7)
+stream = ExtResource("sferics")
+volume_db = -17.0
+unit_size = 1.6
+max_distance = 8.0
+autoplay = true
+
+[node name="Chorus" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0.55, 7.9, -20.8)
+stream = ExtResource("chorus")
+volume_db = -16.0
+unit_size = 2.0
+max_distance = 11.0
+autoplay = true
+
+[node name="Creak" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0.3, 4.5, -6.46)
+stream = ExtResource("creak")
+volume_db = -21.0
+unit_size = 2.0
+max_distance = 9.0
+autoplay = true
+
+[node name="IndoorsArrival" type="Node3D" parent="."]
+position = Vector3(0, -2.308, -4.256)
+rotation_degrees = Vector3(23.24, 0, 0)
+script = ExtResource("indoors")
+size = Vector3(7.6, 7.6, 6.5)
+daylight = 0.2
+base_ambient = Color(0.62, 0.6, 0.6, 1)
+base_ambient_energy = 0.06
+storm_cast = 0.1
+exposure = 1.15
+saturation = 0.95
+reflections = false
+probe_blend = 0.05
+
+[node name="IndoorsLoop" type="Node3D" parent="."]
+position = Vector3(0, 0.060, -9.769)
+rotation_degrees = Vector3(23.24, 0, 0)
+script = ExtResource("indoors")
+size = Vector3(7.6, 7.6, 6.5)
+daylight = 0.2
+base_ambient = Color(0.62, 0.6, 0.6, 1)
+base_ambient_energy = 0.06
+storm_cast = 0.1
+exposure = 1.15
+saturation = 0.95
+reflections = false
+probe_blend = 0.05
+
+[node name="IndoorsScore" type="Node3D" parent="."]
+position = Vector3(0, 2.427, -15.282)
+rotation_degrees = Vector3(23.24, 0, 0)
+script = ExtResource("indoors")
+size = Vector3(7.6, 7.6, 6.5)
+daylight = 0.2
+base_ambient = Color(0.62, 0.6, 0.6, 1)
+base_ambient_energy = 0.06
+storm_cast = 0.1
+exposure = 1.15
+saturation = 0.95
+reflections = false
+probe_blend = 0.05
+
+[node name="IndoorsChair" type="Node3D" parent="."]
+position = Vector3(0, 4.795, -20.795)
+rotation_degrees = Vector3(23.24, 0, 0)
+script = ExtResource("indoors")
+size = Vector3(7.6, 7.6, 6.5)
+daylight = 0.2
+base_ambient = Color(0.62, 0.6, 0.6, 1)
+base_ambient_energy = 0.06
+storm_cast = 0.1
+exposure = 1.15
+saturation = 0.95
+reflections = false
+probe_blend = 0.05
+
+[node name="IndoorsGlass" type="Node3D" parent="."]
+position = Vector3(0, 7.162, -26.309)
+rotation_degrees = Vector3(23.24, 0, 0)
+script = ExtResource("indoors")
+size = Vector3(7.6, 7.6, 6.5)
+daylight = 0.2
+base_ambient = Color(0.62, 0.6, 0.6, 1)
+base_ambient_energy = 0.06
+storm_cast = 0.1
+exposure = 1.15
+saturation = 0.95
+reflections = false
+probe_blend = 0.05
+
+[node name="ProbeArrival" type="ReflectionProbe" parent="."]
+position = Vector3(0, 1.08, -2.755)
+size = Vector3(7.6, 7.4, 11.2)
+origin_offset = Vector3(0.5, 0, 0.6)
+box_projection = true
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="ProbeScore" type="ReflectionProbe" parent="."]
+position = Vector3(0, 5.82, -13.785)
+size = Vector3(7.6, 7.4, 11.2)
+origin_offset = Vector3(0.5, 0, 0.6)
+box_projection = true
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="ProbeGlass" type="ReflectionProbe" parent="."]
+position = Vector3(0, 10.56, -25.0)
+size = Vector3(7.6, 7.4, 11.2)
+origin_offset = Vector3(0.5, 0, 0.6)
+box_projection = true
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+; lightning: lamps dip, then a whistler falls from the horns
+[node name="StormAnswer" type="Node3D" parent="."]
+position = Vector3(0.55, 7.9, -20.8)
+script = ExtResource("answer")
+lights = [NodePath("../Sign/Glow"), NodePath("../LampArrive/Head/Light/Pool"), NodePath("../LampDraw/Head/Light/Pool")]
+
+[node name="Call" type="AudioStreamPlayer3D" parent="StormAnswer"]
+stream = ExtResource("horn_call")
+volume_db = -7.0
+unit_size = 3.0
+max_distance = 26.0
+
+[node name="Lamp" parent="Chair"]
+energy = 1.7
+light_range = 5.0
+
+[node name="Lamp" parent="Cot/Set"]
+energy = 2.4
+spill = 0.06
+
+[editable path="Chair"]
+[editable path="Cot"]

@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/board_back.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/long_mirror.tres" id="m_mirror"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/long_paper.tres" id="m_long_paper"]
+[ext_resource type="Script" path="res://core/kit/note.gd" id="note"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(2.48, 2.8, 0.16)
+
+[sub_resource type="BoxShape3D" id="b1"]
+size = Vector3(0.07, 0.08, 0.86)
+
+[sub_resource type="BoxShape3D" id="b2"]
+size = Vector3(0.07, 0.08, 0.86)
+
+[sub_resource type="BoxShape3D" id="n0"]
+size = Vector3(0.4, 0.8, 0.1)
+
+[node name="BoardBack" type="StaticBody3D"]
+metadata/summary = "Boarded back, feet and braces for props/charting/board_sash: put both at the same place and the pair stands free in the room. On the back a looking-glass and a card. Board faces +Z. 2.44 x 0.86 x 2.72 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_oak_uv")
+surface_material_override/1 = ExtResource("m_brass")
+surface_material_override/2 = ExtResource("m_mirror")
+surface_material_override/3 = ExtResource("m_long_paper")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.4, 0.05)
+shape = SubResource("b0")
+
+[node name="Collision1" type="CollisionShape3D" parent="."]
+position = Vector3(-1.1, 0.04, -0.16)
+shape = SubResource("b1")
+
+[node name="Collision2" type="CollisionShape3D" parent="."]
+position = Vector3(1.1, 0.04, -0.16)
+shape = SubResource("b2")
+
+[node name="Read0" type="StaticBody3D" parent="."]
+position = Vector3(0.35, 1.45, -0.08)
+script = ExtResource("note")
+text = "Tie. Hair. Face.
+Then the Deck."
+
+[node name="Shape" type="CollisionShape3D" parent="Read0"]
+shape = SubResource("n0")

@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/reading_stool.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/materials/wool_navy_local.tres" id="m_wool_navy"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_local.tres" id="m_paper"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/red_lead.tres" id="m_red_lead"]
+[ext_resource type="Material" path="res://places/armillary/materials/felt_green_local.tres" id="m_felt_green"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/glass.tres" id="m_glass"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/water.tres" id="m_water"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/long_paper.tres" id="m_long_paper"]
+[ext_resource type="Script" path="res://core/kit/note.gd" id="note"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(0.36, 0.7, 0.36)
+
+[sub_resource type="BoxShape3D" id="n0"]
+size = Vector3(0.38, 0.2, 0.38)
+
+[node name="ReadingStool" type="StaticBody3D"]
+metadata/summary = "Stool with the books in hand, a glass of water and the reading list. 0.37 x 0.37 x 0.71 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_oak_uv")
+surface_material_override/1 = ExtResource("m_wool_navy")
+surface_material_override/2 = ExtResource("m_paper")
+surface_material_override/3 = ExtResource("m_red_lead")
+surface_material_override/4 = ExtResource("m_felt_green")
+surface_material_override/5 = ExtResource("m_glass")
+surface_material_override/6 = ExtResource("m_water")
+surface_material_override/7 = ExtResource("m_long_paper")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.35, 0)
+shape = SubResource("b0")
+
+[node name="Read0" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.66, 0)
+script = ExtResource("note")
+text = "Read aloud, so the voice keeps.
+
+114: ch. 27. Too fast.
+115: ch. 28. Did the voices.
+116: ch. 29. Coughed.
+117: ch. 30.
+
+Applause: the rain, at the sad part."
+
+[node name="Shape" type="CollisionShape3D" parent="Read0"]
+shape = SubResource("n0")

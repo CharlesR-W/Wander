@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/listen_cable.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/listen_flex.tres" id="m_listen_flex"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+
+
+[node name="ListenCable" type="StaticBody3D"]
+metadata/summary = "Cloth-covered flex from the receivers to the horns, in the drum's own frame. 0.57 x 15.73 x 6.81 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_listen_flex")
+surface_material_override/1 = ExtResource("m_brass")

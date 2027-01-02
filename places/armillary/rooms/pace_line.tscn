@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/pace_line.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/long_floor.tres" id="m_long_floor"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+
+
+[node name="PaceLine" type="StaticBody3D"]
+metadata/summary = "Painted pacing line, 7.5 m between the turns, the boards worn pale beside it and most of all at the ends. Lies on the floor along Z; no collision. 0.66 x 7.90 x 0.01 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_long_floor")
+surface_material_override/1 = ExtResource("m_brass")

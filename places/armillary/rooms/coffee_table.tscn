@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/coffee_table.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/materials/felt_green_local.tres" id="m_felt_green"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_local.tres" id="m_paper"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/long_paper.tres" id="m_long_paper"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(0.66, 0.72, 0.66)
+
+[node name="CoffeeTable" type="StaticBody3D"]
+metadata/summary = "Small round oak table with a book left open. Leave room on it for the percolator and cup (surface at 0.72). 0.69 x 0.69 x 0.73 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_oak_uv")
+surface_material_override/1 = ExtResource("m_felt_green")
+surface_material_override/2 = ExtResource("m_paper")
+surface_material_override/3 = ExtResource("m_long_paper")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.36, 0)
+shape = SubResource("b0")

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bqvkydbmyj4y8"
+path="res://.godot/imported/listen_sign.obj-8d8c0e7d9f33933e1490cf1d2926856f.mesh"
+
+[deps]
+
+files=["res://.godot/imported/listen_sign.obj-8d8c0e7d9f33933e1490cf1d2926856f.mesh"]
+
+source_file="res://places/armillary/rooms/mesh/listen_sign.obj"
+dest_files=["res://.godot/imported/listen_sign.obj-8d8c0e7d9f33933e1490cf1d2926856f.mesh", "res://.godot/imported/listen_sign.obj-8d8c0e7d9f33933e1490cf1d2926856f.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

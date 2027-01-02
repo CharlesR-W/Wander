@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/pace_counter.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/iron.tres" id="m_iron"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="m_steel_bright"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_pale_uv.tres" id="m_oak_pale_uv"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/red_lead.tres" id="m_red_lead"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/long_paper.tres" id="m_long_paper"]
+[ext_resource type="Script" path="res://core/kit/note.gd" id="note"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(0.4, 1.2, 0.3)
+
+[sub_resource type="BoxShape3D" id="n0"]
+size = Vector3(0.5, 0.4, 0.1)
+
+[node name="PaceCounter" type="StaticBody3D"]
+metadata/summary = "Counting frame on an iron foot: turns walked today, in beads. It stands at 164. 0.51 x 0.34 x 1.28 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_iron")
+surface_material_override/1 = ExtResource("m_oak_uv")
+surface_material_override/2 = ExtResource("m_steel_bright")
+surface_material_override/3 = ExtResource("m_oak_pale_uv")
+surface_material_override/4 = ExtResource("m_red_lead")
+surface_material_override/5 = ExtResource("m_long_paper")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.6, 0)
+shape = SubResource("b0")
+
+[node name="Read0" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.07, 0.03)
+script = ExtResource("note")
+text = "67 turns = 1 kilometre.
+Turn to face the window."
+
+[node name="Shape" type="CollisionShape3D" parent="Read0"]
+shape = SubResource("n0")

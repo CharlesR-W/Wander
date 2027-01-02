@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/felt_baffle.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/materials/wool_navy_local.tres" id="m_wool_navy"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(2.28, 2.02, 0.08)
+
+[node name="FeltBaffle" type="StaticBody3D"]
+metadata/summary = "Felt-covered sound baffle in an oak frame. 2.33 x 0.08 x 2.06 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_wool_navy")
+surface_material_override/1 = ExtResource("m_oak_uv")
+surface_material_override/2 = ExtResource("m_brass")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.01, 0.04)
+shape = SubResource("b0")

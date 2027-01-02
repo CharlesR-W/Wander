@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/dinner_card.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/long_paper.tres" id="m_long_paper"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+[ext_resource type="Script" path="res://core/kit/note.gd" id="note"]
+
+[sub_resource type="BoxShape3D" id="n0"]
+size = Vector3(0.2, 0.16, 0.04)
+
+[node name="DinnerCard" type="StaticBody3D"]
+metadata/summary = "Pinned card: Dinner, seven. Shirt and tie. Party of one. Origin at its centre, faces +Z. 0.17 x 0.01 x 0.12 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_long_paper")
+surface_material_override/1 = ExtResource("m_brass")
+
+[node name="Read0" type="StaticBody3D" parent="."]
+position = Vector3(0, 0, 0.02)
+script = ExtResource("note")
+text = "Dinner, seven.
+Shirt and tie.
+Party of one."
+
+[node name="Shape" type="CollisionShape3D" parent="Read0"]
+shape = SubResource("n0")
