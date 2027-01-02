@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 950" role="img">
+<title>One loop, unrolled: what the light on it means</title>
+<style>text{font-family:"DejaVu Sans",sans-serif;font-size:14px;fill:#e6e1d6}
+.t{font-size:18px;font-weight:bold}.s{fill:#9aa4b2;font-size:13px}.m{text-anchor:middle}.e{text-anchor:end}
+.b{font-weight:bold}.v{fill:#b9a2ff}.r{fill:#ff5a4a}.g{fill:#9fd8a8}.a{fill:#f0b35a}.k{fill:#1b1e24}.k2{fill:#1b1e24;font-size:13px}
+.ld{stroke:#8f9aa6;stroke-width:1;fill:none}.st{stroke:#8f9aa6;stroke-width:1.3;fill:none}</style>
+<defs><marker id="w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e6e1d6"/></marker><linearGradient id="nr0" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff5a4a" stop-opacity=".85"/><stop offset="1" stop-color="#ff5a4a" stop-opacity="0"/></linearGradient><linearGradient id="nr1" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stop-color="#ff5a4a" stop-opacity=".85"/><stop offset="1" stop-color="#ff5a4a" stop-opacity="0"/></linearGradient><linearGradient id="pv0" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b9a2ff" stop-opacity=".85"/><stop offset="1" stop-color="#b9a2ff" stop-opacity="0"/></linearGradient><linearGradient id="pv1" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stop-color="#b9a2ff" stop-opacity=".85"/><stop offset="1" stop-color="#b9a2ff" stop-opacity="0"/></linearGradient></defs>
+<rect width="1280" height="950" fill="#0d1117"/>
+<text x="24" y="38" class="t">One loop, unrolled: what the light on it means</text>
+<!-- cross-section, 40 px per metre -->
+<text x="24" y="66" class="s">Cross-section of the loop</text>
+<rect x="96" y="86" width="48" height="200" fill="#1b1e24" stroke="#e6e1d6" stroke-width="2.5"/>
+<circle cx="111" cy="168" r="3.4" fill="none" stroke="#8f9aa6" stroke-width="1.3"/>
+<circle cx="111" cy="177" r="3.4" fill="none" stroke="#8f9aa6" stroke-width="1.3"/>
+<circle cx="111" cy="186" r="3.4" fill="none" stroke="#8f9aa6" stroke-width="1.3"/>
+<circle cx="111" cy="195" r="3.4" fill="none" stroke="#8f9aa6" stroke-width="1.3"/>
+<circle cx="111" cy="204" r="3.4" fill="none" stroke="#8f9aa6" stroke-width="1.3"/>
+<circle cx="120" cy="168" r="3.4" fill="none" stroke="#8f9aa6" stroke-width="1.3"/>
+<circle cx="120" cy="177" r="3.4" fill="none" stroke="#8f9aa6" stroke-width="1.3"/>
+<circle cx="120" cy="186" r="3.4" fill="none" stroke="#8f9aa6" stroke-width="1.3"/>
+<circle cx="120" cy="195" r="3.4" fill="none" stroke="#8f9aa6" stroke-width="1.3"/>
+<circle cx="120" cy="204" r="3.4" fill="none" stroke="#8f9aa6" stroke-width="1.3"/>
+<circle cx="129" cy="168" r="3.4" fill="none" stroke="#8f9aa6" stroke-width="1.3"/>
+<circle cx="129" cy="177" r="3.4" fill="none" stroke="#8f9aa6" stroke-width="1.3"/>
+<circle cx="129" cy="186" r="3.4" fill="none" stroke="#8f9aa6" stroke-width="1.3"/>
+<circle cx="129" cy="195" r="3.4" fill="none" stroke="#8f9aa6" stroke-width="1.3"/>
+<circle cx="129" cy="204" r="3.4" fill="none" stroke="#8f9aa6" stroke-width="1.3"/>
+<path d="M78 86h-8M78 286h-8M74 86v200M96 298v8M144 298v8M96 302h48" class="ld"/>
+<text x="64" y="191" class="e">5 m</text>
+<text x="120" y="324" class="m">1.2 m</text>
+<line x1="122" y1="108" x2="186" y2="108" class="ld" />
+<text x="194" y="113">ferrite core (black)</text>
+<line x1="136" y1="186" x2="186" y2="186" class="ld" />
+<text x="194" y="182">lift winding: superconducting,</text>
+<text x="194" y="201">runs the long way round</text>
+<line x1="146" y1="262" x2="186" y2="262" class="ld" />
+<text x="194" y="248">skin: a fine two-way delay winding and a thin film;</text>
+<text x="194" y="267">the slow charge waves run here; this is what glows</text>
+<!-- legend -->
+<text x="700" y="66" class="s">What the light means</text>
+<circle cx="724.4" cy="106.8" r="1.5" fill="#ff5a4a"/>
+<circle cx="726.3" cy="105.8" r="1.5" fill="#ff5a4a"/>
+<circle cx="741.2" cy="98.7" r="2.0" fill="#ff5a4a"/>
+<circle cx="726.4" cy="111.3" r="1.4" fill="#ff5a4a"/>
+<circle cx="726.4" cy="106.5" r="1.3" fill="#ff5a4a"/>
+<circle cx="742.6" cy="99.0" r="2.0" fill="#ff5a4a"/>
+<circle cx="726.2" cy="100.3" r="1.4" fill="#ff5a4a"/>
+<circle cx="711.5" cy="97.0" r="2.1" fill="#ff5a4a"/>
+<circle cx="727.4" cy="102.3" r="1.8" fill="#ff5a4a"/>
+<circle cx="717.8" cy="97.7" r="1.2" fill="#ff5a4a"/>
+<circle cx="719.3" cy="104.4" r="2.2" fill="#ff5a4a"/>
+<circle cx="733.2" cy="98.3" r="1.4" fill="#ff5a4a"/>
+<circle cx="736.1" cy="99.8" r="2.1" fill="#ff5a4a"/>
+<circle cx="731.6" cy="98.2" r="1.5" fill="#ff5a4a"/>
+<circle cx="714.5" cy="100.3" r="1.2" fill="#ff5a4a"/>
+<circle cx="717.2" cy="114.3" r="1.1" fill="#ff5a4a"/>
+<circle cx="738.8" cy="106.4" r="1.4" fill="#ff5a4a"/>
+<circle cx="711.9" cy="102.5" r="1.4" fill="#ff5a4a"/>
+<circle cx="731.3" cy="103.9" r="1.5" fill="#ff5a4a"/>
+<circle cx="728.6" cy="112.1" r="1.4" fill="#ff5a4a"/>
+<circle cx="712.7" cy="111.8" r="1.4" fill="#ff5a4a"/>
+<circle cx="701.8" cy="99.3" r="1.1" fill="#ff5a4a"/>
+<circle cx="731.3" cy="105.6" r="2.0" fill="#ff5a4a"/>
+<circle cx="717.9" cy="101.1" r="1.4" fill="#ff5a4a"/>
+<circle cx="729.4" cy="110.0" r="1.1" fill="#ff5a4a"/>
+<circle cx="716.4" cy="91.9" r="2.2" fill="#ff5a4a"/>
+<circle cx="721.4" cy="88.9" r="1.0" fill="#ff5a4a"/>
+<circle cx="717.1" cy="119.1" r="2.0" fill="#ff5a4a"/>
+<circle cx="701.7" cy="111.7" r="1.8" fill="#ff5a4a"/>
+<circle cx="727.8" cy="99.4" r="1.2" fill="#ff5a4a"/>
+<circle cx="718.4" cy="105.1" r="1.5" fill="#ff5a4a"/>
+<circle cx="733.6" cy="102.7" r="1.0" fill="#ff5a4a"/>
+<circle cx="730.4" cy="105.0" r="2.0" fill="#ff5a4a"/>
+<circle cx="718.1" cy="107.8" r="1.1" fill="#ff5a4a"/>
+<text x="768" y="109">negative charge: beaded, twinkling (negative corona)</text>
+<rect x="700" y="140" width="48" height="12" rx="6" fill="#b9a2ff"/>
+<text x="768" y="151">positive charge: smooth glow (positive corona)</text>
+<path d="M700 188h44" stroke="#e6e1d6" stroke-width="2" marker-end="url(#w)"/>
+<text x="768" y="193">waves travel along at about 30 m/s, across at about 6 m/s</text>
+<text x="700" y="232" class="s">Drawn for the Middle and Inner loops. On the Halo, which lies nearly</text>
+<text x="700" y="251" class="s">level, the field passes through the face with one sign all the way round.</text>
+<!-- field through the face -->
+<text x="150" y="360">part of the ghost field that passes through the ribbon's face</text>
+<path d="M150.0 424.0 L150.0 380.0 L159.0 380.1 L168.0 380.2 L177.0 380.5 L186.0 381.0 L195.0 381.5 L204.0 382.2 L213.0 382.9 L222.0 383.8 L231.0 384.8 L240.0 385.9 L249.0 387.1 L258.0 388.4 L267.0 389.8 L276.0 391.3 L285.0 392.9 L294.0 394.6 L303.0 396.3 L312.0 398.1 L321.0 400.0 L330.0 402.0 L339.0 404.0 L348.0 406.1 L357.0 408.2 L366.0 410.4 L375.0 412.6 L384.0 414.9 L393.0 417.1 L402.0 419.4 L411.0 421.7 L420.0 424.0 L420.0 424.0z" fill="#b9a2ff" fill-opacity=".2"/>
+<path d="M420.0 424.0 L420.0 424.0 L429.0 426.3 L438.0 428.6 L447.0 430.9 L456.0 433.1 L465.0 435.4 L474.0 437.6 L483.0 439.8 L492.0 441.9 L501.0 444.0 L510.0 446.0 L519.0 448.0 L528.0 449.9 L537.0 451.7 L546.0 453.4 L555.0 455.1 L564.0 456.7 L573.0 458.2 L582.0 459.6 L591.0 460.9 L600.0 462.1 L609.0 463.2 L618.0 464.2 L627.0 465.1 L636.0 465.8 L645.0 466.5 L654.0 467.0 L663.0 467.5 L672.0 467.8 L681.0 467.9 L690.0 468.0 L699.0 467.9 L708.0 467.8 L717.0 467.5 L726.0 467.0 L735.0 466.5 L744.0 465.8 L753.0 465.1 L762.0 464.2 L771.0 463.2 L780.0 462.1 L789.0 460.9 L798.0 459.6 L807.0 458.2 L816.0 456.7 L825.0 455.1 L834.0 453.4 L843.0 451.7 L852.0 449.9 L861.0 448.0 L870.0 446.0 L879.0 444.0 L888.0 441.9 L897.0 439.8 L906.0 437.6 L915.0 435.4 L924.0 433.1 L933.0 430.9 L942.0 428.6 L951.0 426.3 L960.0 424.0 L960.0 424.0z" fill="#ff5a4a" fill-opacity=".2"/>
+<path d="M960.0 424.0 L960.0 424.0 L969.0 421.7 L978.0 419.4 L987.0 417.1 L996.0 414.9 L1005.0 412.6 L1014.0 410.4 L1023.0 408.2 L1032.0 406.1 L1041.0 404.0 L1050.0 402.0 L1059.0 400.0 L1068.0 398.1 L1077.0 396.3 L1086.0 394.6 L1095.0 392.9 L1104.0 391.3 L1113.0 389.8 L1122.0 388.4 L1131.0 387.1 L1140.0 385.9 L1149.0 384.8 L1158.0 383.8 L1167.0 382.9 L1176.0 382.2 L1185.0 381.5 L1194.0 381.0 L1203.0 380.5 L1212.0 380.2 L1221.0 380.1 L1230.0 380.0 L1230.0 424.0z" fill="#b9a2ff" fill-opacity=".2"/>
+<line x1="150" y1="424" x2="1230" y2="424" class="ld" />
+<path d="M150.0 380.0 L159.0 380.1 L168.0 380.2 L177.0 380.5 L186.0 381.0 L195.0 381.5 L204.0 382.2 L213.0 382.9 L222.0 383.8 L231.0 384.8 L240.0 385.9 L249.0 387.1 L258.0 388.4 L267.0 389.8 L276.0 391.3 L285.0 392.9 L294.0 394.6 L303.0 396.3 L312.0 398.1 L321.0 400.0 L330.0 402.0 L339.0 404.0 L348.0 406.1 L357.0 408.2 L366.0 410.4 L375.0 412.6 L384.0 414.9 L393.0 417.1 L402.0 419.4 L411.0 421.7 L420.0 424.0 L429.0 426.3 L438.0 428.6 L447.0 430.9 L456.0 433.1 L465.0 435.4 L474.0 437.6 L483.0 439.8 L492.0 441.9 L501.0 444.0 L510.0 446.0 L519.0 448.0 L528.0 449.9 L537.0 451.7 L546.0 453.4 L555.0 455.1 L564.0 456.7 L573.0 458.2 L582.0 459.6 L591.0 460.9 L600.0 462.1 L609.0 463.2 L618.0 464.2 L627.0 465.1 L636.0 465.8 L645.0 466.5 L654.0 467.0 L663.0 467.5 L672.0 467.8 L681.0 467.9 L690.0 468.0 L699.0 467.9 L708.0 467.8 L717.0 467.5 L726.0 467.0 L735.0 466.5 L744.0 465.8 L753.0 465.1 L762.0 464.2 L771.0 463.2 L780.0 462.1 L789.0 460.9 L798.0 459.6 L807.0 458.2 L816.0 456.7 L825.0 455.1 L834.0 453.4 L843.0 451.7 L852.0 449.9 L861.0 448.0 L870.0 446.0 L879.0 444.0 L888.0 441.9 L897.0 439.8 L906.0 437.6 L915.0 435.4 L924.0 433.1 L933.0 430.9 L942.0 428.6 L951.0 426.3 L960.0 424.0 L969.0 421.7 L978.0 419.4 L987.0 417.1 L996.0 414.9 L1005.0 412.6 L1014.0 410.4 L1023.0 408.2 L1032.0 406.1 L1041.0 404.0 L1050.0 402.0 L1059.0 400.0 L1068.0 398.1 L1077.0 396.3 L1086.0 394.6 L1095.0 392.9 L1104.0 391.3 L1113.0 389.8 L1122.0 388.4 L1131.0 387.1 L1140.0 385.9 L1149.0 384.8 L1158.0 383.8 L1167.0 382.9 L1176.0 382.2 L1185.0 381.5 L1194.0 381.0 L1203.0 380.5 L1212.0 380.2 L1221.0 380.1 L1230.0 380.0" fill="none" stroke="#e6e1d6" stroke-width="2"/>
+<text x="140" y="390" class="e s">outward</text>
+<text x="140" y="429" class="e s">zero</text>
+<text x="140" y="468" class="e s">inward</text>
+<!-- ribbon -->
+<rect x="150" y="520" width="1080" height="200" fill="#1b1e24" stroke="#5b6470" stroke-width="2"/>
+<rect x="158" y="521" width="254" height="30" fill="url(#nr0)"/>
+<text x="200" y="537" class="m b">−</text>
+<text x="285" y="537" class="m b">−</text>
+<text x="370" y="537" class="m b">−</text>
+<rect x="158" y="689" width="254" height="30" fill="url(#pv1)"/>
+<text x="200" y="713" class="m b">+</text>
+<text x="285" y="713" class="m b">+</text>
+<text x="370" y="713" class="m b">+</text>
+<rect x="428" y="521" width="524" height="30" fill="url(#pv0)"/>
+<text x="472" y="537" class="m b">+</text>
+<text x="559" y="537" class="m b">+</text>
+<text x="646" y="537" class="m b">+</text>
+<text x="734" y="537" class="m b">+</text>
+<text x="821" y="537" class="m b">+</text>
+<text x="908" y="537" class="m b">+</text>
+<rect x="428" y="689" width="524" height="30" fill="url(#nr1)"/>
+<text x="472" y="713" class="m b">−</text>
+<text x="559" y="713" class="m b">−</text>
+<text x="646" y="713" class="m b">−</text>
+<text x="734" y="713" class="m b">−</text>
+<text x="821" y="713" class="m b">−</text>
+<text x="908" y="713" class="m b">−</text>
+<rect x="968" y="521" width="254" height="30" fill="url(#nr0)"/>
+<text x="1010" y="537" class="m b">−</text>
+<text x="1095" y="537" class="m b">−</text>
+<text x="1180" y="537" class="m b">−</text>
+<rect x="968" y="689" width="254" height="30" fill="url(#pv1)"/>
+<text x="1010" y="713" class="m b">+</text>
+<text x="1095" y="713" class="m b">+</text>
+<text x="1180" y="713" class="m b">+</text>
+<!-- rim wave path and blobs -->
+<path d="M250 568H350C400 568 440 672 490 672H890C940 672 980 568 1030 568H1190" fill="none" stroke="#e6e1d6" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#w)"/>
+<ellipse cx="275" cy="568" rx="19" ry="8" transform="rotate(0 275 568)" fill="#e6e1d6"/>
+<ellipse cx="340" cy="568" rx="19" ry="8" transform="rotate(0 340 568)" fill="#e6e1d6"/>
+<ellipse cx="420" cy="620" rx="19" ry="8" transform="rotate(48 420 620)" fill="#e6e1d6"/>
+<ellipse cx="500" cy="672" rx="19" ry="8" transform="rotate(0 500 672)" fill="#e6e1d6"/>
+<ellipse cx="565" cy="672" rx="19" ry="8" transform="rotate(0 565 672)" fill="#e6e1d6"/>
+<path d="M610 652h70" stroke="#e6e1d6" stroke-width="2.5" marker-end="url(#w)"/>
+<text x="690" y="657">the rim wave</text>
+<!-- rain -->
+<circle cx="1183" cy="624" r="1.3" fill="#ff5a4a"/>
+<circle cx="1019" cy="589" r="1.2" fill="#ff5a4a"/>
+<circle cx="1128" cy="598" r="1.1" fill="#ff5a4a"/>
+<circle cx="1095" cy="607" r="2.4" fill="#ff5a4a"/>
+<circle cx="1030" cy="634" r="2.1" fill="#ff5a4a"/>
+<circle cx="1081" cy="677" r="1.7" fill="#ff5a4a"/>
+<circle cx="1051" cy="623" r="1.1" fill="#ff5a4a"/>
+<circle cx="1083" cy="607" r="2.2" fill="#ff5a4a"/>
+<circle cx="1156" cy="631" r="1.0" fill="#ff5a4a"/>
+<circle cx="1053" cy="607" r="1.3" fill="#ff5a4a"/>
+<circle cx="1049" cy="666" r="1.2" fill="#ff5a4a"/>
+<circle cx="1017" cy="671" r="1.8" fill="#ff5a4a"/>
+<circle cx="1184" cy="622" r="2.3" fill="#ff5a4a"/>
+<circle cx="1124" cy="658" r="2.0" fill="#ff5a4a"/>
+<circle cx="1096" cy="593" r="1.3" fill="#ff5a4a"/>
+<circle cx="1164" cy="669" r="2.3" fill="#ff5a4a"/>
+<circle cx="1068" cy="646" r="2.1" fill="#ff5a4a"/>
+<circle cx="1122" cy="661" r="1.7" fill="#ff5a4a"/>
+<circle cx="1125" cy="648" r="1.4" fill="#ff5a4a"/>
+<circle cx="1172" cy="674" r="1.1" fill="#ff5a4a"/>
+<circle cx="1181" cy="674" r="1.9" fill="#ff5a4a"/>
+<circle cx="1016" cy="669" r="1.2" fill="#ff5a4a"/>
+<circle cx="1180" cy="647" r="1.1" fill="#ff5a4a"/>
+<circle cx="1038" cy="644" r="1.8" fill="#ff5a4a"/>
+<circle cx="1141" cy="671" r="1.3" fill="#ff5a4a"/>
+<circle cx="1009" cy="671" r="1.0" fill="#ff5a4a"/>
+<circle cx="1164" cy="595" r="2.1" fill="#ff5a4a"/>
+<circle cx="1147" cy="667" r="1.8" fill="#ff5a4a"/>
+<circle cx="1164" cy="603" r="1.9" fill="#ff5a4a"/>
+<circle cx="1067" cy="668" r="2.1" fill="#ff5a4a"/>
+<circle cx="1092" cy="633" r="1.0" fill="#ff5a4a"/>
+<circle cx="1014" cy="640" r="1.7" fill="#ff5a4a"/>
+<circle cx="1162" cy="641" r="1.2" fill="#ff5a4a"/>
+<circle cx="1073" cy="656" r="1.7" fill="#ff5a4a"/>
+<circle cx="1010" cy="663" r="2.2" fill="#ff5a4a"/>
+<circle cx="1023" cy="635" r="1.5" fill="#ff5a4a"/>
+<circle cx="1148" cy="613" r="1.3" fill="#ff5a4a"/>
+<circle cx="1095" cy="675" r="1.1" fill="#ff5a4a"/>
+<circle cx="1028" cy="642" r="2.2" fill="#ff5a4a"/>
+<circle cx="1161" cy="657" r="1.1" fill="#ff5a4a"/>
+<circle cx="1165" cy="602" r="1.4" fill="#ff5a4a"/>
+<circle cx="1157" cy="624" r="2.1" fill="#ff5a4a"/>
+<circle cx="1038" cy="666" r="1.2" fill="#ff5a4a"/>
+<circle cx="1035" cy="630" r="1.5" fill="#ff5a4a"/>
+<circle cx="1104" cy="669" r="2.0" fill="#ff5a4a"/>
+<circle cx="1009" cy="613" r="1.8" fill="#ff5a4a"/>
+<circle cx="1095" cy="651" r="1.7" fill="#ff5a4a"/>
+<circle cx="1021" cy="607" r="2.2" fill="#ff5a4a"/>
+<circle cx="1072" cy="656" r="2.4" fill="#ff5a4a"/>
+<circle cx="1120" cy="648" r="1.9" fill="#ff5a4a"/>
+<circle cx="1064" cy="670" r="1.7" fill="#ff5a4a"/>
+<circle cx="1170" cy="613" r="2.2" fill="#ff5a4a"/>
+<circle cx="1148" cy="642" r="1.6" fill="#ff5a4a"/>
+<circle cx="1033" cy="656" r="1.5" fill="#ff5a4a"/>
+<circle cx="1126" cy="597" r="1.1" fill="#ff5a4a"/>
+<circle cx="1034" cy="660" r="1.2" fill="#ff5a4a"/>
+<circle cx="1169" cy="619" r="1.8" fill="#ff5a4a"/>
+<circle cx="1070" cy="642" r="1.1" fill="#ff5a4a"/>
+<circle cx="1080" cy="672" r="1.3" fill="#ff5a4a"/>
+<circle cx="1035" cy="612" r="7" fill="none" stroke="#ff5a4a" stroke-opacity=".8"/><circle cx="1035" cy="612" r="12" fill="none" stroke="#ff5a4a" stroke-opacity=".4"/>
+<circle cx="1070" cy="655" r="7" fill="none" stroke="#ff5a4a" stroke-opacity=".8"/><circle cx="1070" cy="655" r="12" fill="none" stroke="#ff5a4a" stroke-opacity=".4"/>
+<circle cx="1160" cy="604" r="7" fill="none" stroke="#ff5a4a" stroke-opacity=".8"/><circle cx="1160" cy="604" r="12" fill="none" stroke="#ff5a4a" stroke-opacity=".4"/>
+<circle cx="1172" cy="656" r="7" fill="none" stroke="#ff5a4a" stroke-opacity=".8"/><circle cx="1172" cy="656" r="12" fill="none" stroke="#ff5a4a" stroke-opacity=".4"/>
+<!-- zero crossings -->
+<line x1="420" y1="374" x2="420" y2="720" class="" stroke="#e6e1d6" stroke-dasharray="3 5"/>
+<line x1="960" y1="374" x2="960" y2="720" class="" stroke="#e6e1d6" stroke-dasharray="3 5"/>
+<text x="430" y="484" class="s">here the field lies flat</text>
+<text x="430" y="501" class="s">along the ribbon</text>
+<text x="950" y="484" class="s e">here the field lies flat</text>
+<text x="950" y="501" class="s e">along the ribbon</text>
+<!-- axes -->
+<text x="140" y="532" class="e">upper rim</text>
+<text x="140" y="720" class="e">lower rim</text>
+<text transform="translate(48 620) rotate(-90)" class="m">across the ribbon, 5 m</text>
+<line x1="150" y1="720" x2="150" y2="728" class="ld" />
+<text x="150" y="745" class="m">0°</text>
+<line x1="420" y1="720" x2="420" y2="728" class="ld" />
+<text x="420" y="745" class="m">90°</text>
+<line x1="690" y1="720" x2="690" y2="728" class="ld" />
+<text x="690" y="745" class="m">180°</text>
+<line x1="960" y1="720" x2="960" y2="728" class="ld" />
+<text x="960" y="745" class="m">270°</text>
+<line x1="1230" y1="720" x2="1230" y2="728" class="ld" />
+<text x="1230" y="745" class="m">360°</text>
+<path d="M465 730v7H650v-7M1005 730v7H1190v-7" class="st"/>
+<text x="557" y="756" class="m">leeward side: calmer</text>
+<text x="1097" y="756" class="m">windward side</text>
+<text x="690" y="786" class="m">position round the loop</text>
+<line x1="200" y1="608" x2="200" y2="552" class="ld" />
+<line x1="200" y1="632" x2="200" y2="690" class="ld" />
+<circle cx="200" cy="620" r="12" fill="#0d1117" stroke="#f0b35a" stroke-width="1.5"/><text x="200" y="625" class="m a b">A</text>
+<circle cx="520" cy="620" r="12" fill="#0d1117" stroke="#f0b35a" stroke-width="1.5"/><text x="520" y="625" class="m a b">B</text>
+<circle cx="1112" cy="628" r="12" fill="#0d1117" stroke="#f0b35a" stroke-width="1.5"/><text x="1112" y="633" class="m a b">C</text>
+<circle cx="36" cy="835" r="12" fill="#0d1117" stroke="#f0b35a" stroke-width="1.5"/><text x="36" y="840" class="m a b">A</text>
+<text x="60" y="840">A current along the loop is pushed</text>
+<text x="60" y="859">sideways by the field: negative charge</text>
+<text x="60" y="878">piles on one rim, positive on the other,</text>
+<text x="60" y="897">and they swap where the field changes</text>
+<text x="60" y="916">sign (Hall effect).</text>
+<circle cx="446" cy="835" r="12" fill="#0d1117" stroke="#f0b35a" stroke-width="1.5"/><text x="446" y="840" class="m a b">B</text>
+<text x="470" y="840">Rim waves run one way only on each</text>
+<text x="470" y="859">rim, so at the crossing they must change</text>
+<text x="470" y="878">rims: the pattern snakes.</text>
+<circle cx="856" cy="835" r="12" fill="#0d1117" stroke="#f0b35a" stroke-width="1.5"/><text x="856" y="840" class="m a b">C</text>
+<text x="880" y="840">Rain and ice strike here and leave</text>
+<text x="880" y="859">negative charge: more sparkle.</text>
+</svg>

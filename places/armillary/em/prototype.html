@@ -1,0 +1,383 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Armillary: the loop system (moving prototype)</title>
+<!-- The electromagnetic loop system of Armillary, to scale and moving. Built from em/SPEC.md on the scene of ../form-v7.html.
+     Units: metres, seconds. x = direction of flight, y = up. Red = negative surface charge, violet = positive.
+
+     KEYS  1-4 views · drag, wheel orbit · X lightning · M red electric / violet magnetic · S Halo servo · , . turn the Halo by hand
+           G hold the ghost range on · T time-lapse 1/4/16/64 · [ ] FOCUS depth · B blink the optical scope · P panel · L labels · space pause
+     URL   view=1..4  w= h= (fixed canvas)  pre= (seconds simulated first)  after= (seconds since the last strike; absent = none yet)
+           freeze=1 (hold that moment: stills)  panel=0  labels=0  lapse=  lines= (flown before the start)  focus=  ghost=1  map=2
+           and any constant in P below, e.g. fmax=5&cw=4&gamma=.05
+     PARTS script 1 is the physics, no three.js (em/check.mjs runs it in Node); script 2 is the scene, the glow and the panel. -->
+<style>
+html,body{margin:0;background:#070a0f;overflow:hidden;font:12px "DejaVu Sans",sans-serif;color:#c9d2dc}
+canvas{display:block}#panel{position:absolute;right:0;top:0}
+.lab{position:absolute;transform:translate(-50%,-100%);padding:1px 6px;background:rgba(8,11,16,.7);border:1px solid #2c3541;white-space:nowrap;pointer-events:none}
+#keys{position:absolute;left:14px;bottom:10px;line-height:1.6;color:#a9b4c0;text-shadow:0 0 3px #0a0e14,0 0 6px #0a0e14,0 1px 2px #0a0e14;pointer-events:none}#keys b{color:#c9b48a;font-weight:normal}
+</style>
+<canvas id="c"></canvas><canvas id="panel"></canvas><div id="labs"></div><div id="keys"></div>
+
+<script id="physics">
+// ===================================================================== 1. PHYSICS =====================================================================
+function makeEM(over = {}){
+const P = { cs:30, cw:6, gamma:.05, fmax:5,        // wave speed along, across (m/s); damping (1/s); gyration rate (1/s)
+  leak:.08, bleed:.02, rim:3,                      // leak = rate + bleed*(|q|-1) above 1; x rim at the leeward rims
+  visc:.4,                                         // smoothing along the loop, m2/s, only to kill grid noise
+  gE:12, kI:4, kM:.5, link:3,                      // search-coil term, load current, mutual induction, pivot conduction
+  rain:.7, drop:1,                                 // drops per second per 100 m of loop, charge of one
+  bolt:16, kick:60,                                // lightning: charge put down, circulating current kicked
+  lapse:4, lines:6, focus:1200, servo:1, ...over };
+const Ns = 512, Nw = 12, NV = Nw + 1, DT = 1/120, TAU = 2*Math.PI, D = Math.PI/180, VT = 80;
+const dot = (a,b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2], add = (a,b,s=1) => [a[0]+b[0]*s, a[1]+b[1]*s, a[2]+b[2]*s];
+const unit = a => { const l = Math.hypot(...a); return a.map(x => x/l); }, cross = (a,b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+const square = (a,n) => unit(add(a, n, -dot(a,n)));
+let seed = 7; const rnd = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const n1 = unit([.35,.9,.25]), n2 = square([1,0,.25], n1), n3 = cross(n1, n2);
+
+// ---------- terrain, ghost range, field: one periodic tile, 12.8 km ----------
+const N = 128, CELL = 100, TILE = N*CELL, N2 = 256;
+function fft(re, im, o, st, inv){ const n = N;     // radix-2, in place, on n values starting at o, st apart
+  for (let i = 1, j = 0; i < n; i++){ let b = n >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b;
+    if (i < j){ const a = o+i*st, c = o+j*st; let t = re[a]; re[a] = re[c]; re[c] = t; t = im[a]; im[a] = im[c]; im[c] = t; } }
+  for (let len = 2; len <= n; len <<= 1){ const h = len >> 1, w = n/len;
+    for (let k = 0; k < h; k++){ const c = COS[k*w], s = inv ? SIN[k*w] : -SIN[k*w];
+      for (let i = k; i < n; i += len){ const a = o+i*st, b = o+(i+h)*st, x = re[b]*c - im[b]*s, y = re[b]*s + im[b]*c;
+        re[b] = re[a]-x; im[b] = im[a]-y; re[a] += x; im[a] += y; } } } }
+const COS = Float64Array.from({length:N}, (_, i) => Math.cos(TAU*i/N)), SIN = Float64Array.from({length:N}, (_, i) => Math.sin(TAU*i/N));
+function fft2(re, im, inv){ for (let r = 0; r < N; r++) fft(re, im, r*N, 1, inv); for (let c = 0; c < N; c++) fft(re, im, c, N, inv);
+  if (inv) for (let i = 0; i < N*N; i++){ re[i] /= N*N; im[i] /= N*N; } }
+const KX = new Float64Array(N*N), KZ = new Float64Array(N*N), KK = new Float64Array(N*N);
+for (let z = 0; z < N; z++) for (let x = 0; x < N; x++){ const i = z*N+x; KX[i] = TAU/TILE*(x < N/2 ? x : x-N); KZ[i] = TAU/TILE*(z < N/2 ? z : z-N); KK[i] = Math.hypot(KX[i], KZ[i]); }
+// the visible range: ridged octaves of a few plane waves each, integer wavenumbers so it tiles, ridges striking 60 deg to the flight
+const H2 = new Float32Array(N2*N2), G2 = new Float32Array(N2*N2);
+{ const oct = []; for (let o = 0, s = 1; o < 4; o++, s *= 2){ const w = [];
+    for (const [a,b] of [[2,-1],[3,-2],[2,-2],[3,-1]]) w.push([a*s + Math.round((rnd()-.5)*1.4*s), b*s + Math.round((rnd()-.5)*(.9+o)*s), rnd()*TAU]); oct.push(w); }
+  let lo = 1e9, hi = -1e9;
+  for (let z = 0; z < N2; z++) for (let x = 0; x < N2; x++){ let h = 0, amp = 1, wt = 1;
+    for (const w of oct){ let n = 0; for (const [a,b,p] of w) n += Math.sin(TAU*(a*x + b*z)/N2 + p); let r = 1 - Math.min(1, Math.sqrt(n*n + .03)*.42); r = Math.pow(r, 1.4); h += amp*wt*r; wt = Math.min(1, .25 + r); amp *= .36; }
+    H2[z*N2+x] = h; lo = Math.min(lo, h); hi = Math.max(hi, h); }
+  for (let i = 0; i < N2*N2; i++) H2[i] = 900*Math.pow(Math.max(0, (H2[i]-lo)/(hi-lo)), 1.15); }
+const sub2 = A => Float64Array.from({length:N*N}, (_, i) => A[(i/N|0)*2*N2 + (i%N)*2]);
+const H = sub2(H2);
+{ for (let z = 0; z < N2; z++) for (let x = 0; x < N2; x++) G2[z*N2+x] = H2[((z+14)&255)*N2 + ((x-22)&255)];          // H(x - 1100, z + 700)
+  const re = H.map((h,i) => h + .5*G2[(i/N|0)*2*N2 + (i%N)*2]), im = new Float64Array(N*N); fft2(re, im);                 // the extra peak stands in the broadest valley
+  for (let i = 0; i < N*N; i++){ const g = Math.exp(-KK[i]*KK[i]*600*600/2); re[i] *= g; im[i] *= g; } fft2(re, im, true);
+  let m = 0; for (let i = 0; i < N*N; i++) if (re[i] < re[m]) m = i; const px = (m%N)*2, pz = (m/N|0)*2;
+  for (let z = 0; z < N2; z++) for (let x = 0; x < N2; x++){ const dx = ((x-px+384)&255)-128, dz = ((z-pz+384)&255)-128; G2[z*N2+x] += 800*Math.exp(-Math.hypot(dx,dz)*50/520); } }
+const G = sub2(G2);
+// field at flight level from G, and its slope along the flight: [bx, by, bz, d/dx of each]
+const h0 = 1200, F = [0,1,2,3,4,5].map(() => new Float32Array(N*N)); let M = 1;
+{ const gr = G.slice(), gi = new Float64Array(N*N); fft2(gr, gi); const re = new Float64Array(N*N), im = new Float64Array(N*N);
+  for (const c of [1,0,2]) for (const slope of [0,1]){
+    for (let i = 0; i < N*N; i++){ const k = KK[i] || 1, a = M*KK[i]*Math.exp(-k*h0); let x = a*gr[i], y = a*gi[i], t;
+      if (c !== 1){ const s = (c ? KZ[i] : KX[i])/k; t = x; x = y*s; y = -t*s; }        // times -i k/|k|
+      if (slope){ t = x; x = -y*KX[i]; y = t*KX[i]; }                                    // times  i kx
+      re[i] = x; im[i] = y; }
+    fft2(re, im, true);
+    if (c === 1 && !slope){ let mx = 0; for (const v of re) mx = Math.max(mx, Math.abs(v)); M = .35/mx; for (let i = 0; i < N*N; i++) re[i] *= M; }
+    F[c + 3*slope].set(re); } }
+function sample(A, x, z){ x = x/CELL; z = z/CELL; const i = Math.floor(x), j = Math.floor(z), a = x-i, b = z-j, i0 = i&127, i1 = i+1&127, j0 = (j&127)*N, j1 = (j+1&127)*N;
+  return (A[j0+i0]*(1-a) + A[j0+i1]*a)*(1-b) + (A[j1+i0]*(1-a) + A[j1+i1]*a)*b; }
+
+// ---------- the loops ----------
+// The sheet: i along (periodic), j across. s x w = the face normal, so w runs along the axis on the two bands and INWARD on the Halo (j = 0 is its outer rim).
+function loop(name, n, R, W, hint, washer){ const z = k => new Float32Array(k);
+  const L = { name, n, R, W, washer, e1: square(hint, n), ds: TAU*R/Ns, dw: W/Nw, q: z(Ns*Nw), u: z(Ns*Nw), v: z(Ns*NV), f: z(Ns), E: z(Ns), Es: z(Ns),
+    tan: z(Ns*3), rad: z(Ns*3), nt: [z(Ns), z(Ns), z(Ns)], ub: 0, dub: 0, load: 0, leakRim: z(Ns).fill(1) };
+  L.e10 = L.e1; L.n0 = n; return L; }
+const inner = loop('Inner', n2, 70, 4.5, [0,1,0]), middle = loop('Middle', n3, 98, 5, [0,1,0]), halo = loop('Halo', n1, 128, 6, [1,0,0], true);
+const loops = [inner, middle, halo];
+const frame = L => { L.e2 = cross(L.n, L.e1); for (let i = 0; i < Ns; i++){ const c = Math.cos(TAU*i/Ns), s = Math.sin(TAU*i/Ns);
+  for (let k = 0; k < 3; k++){ L.rad[i*3+k] = c*L.e1[k] + s*L.e2[k]; L.tan[i*3+k] = -s*L.e1[k] + c*L.e2[k]; } } };
+loops.forEach(frame);
+const at = (L, u) => (Math.round(Math.atan2(dot(u, L.e2), dot(u, L.e1))/TAU*Ns) + Ns) % Ns;
+const neg = a => a.map(x => -x);
+const links = [[inner, middle, n1], [inner, middle, neg(n1)], [middle, halo, n2], [middle, halo, neg(n2)]].map(([a,b,u]) => [a, at(a,u), b, at(b,u)]);
+const ground = [at(inner, n3), at(inner, neg(n3))];
+
+const S = { P, loops, inner, middle, halo, n1, n2, n3, N, N2, TILE, Ns, Nw, H, G, H2, G2, F, KK, sample, rnd, at, fft2,
+  t: 0, x: 0, z: 0, line: 0, turn: 0, hand: 0, B: [0,1,0], b: [0,0,0], lastStrike: -1e9, next: 1e9, hit: null, auto: true, tick: 0 };
+
+// the Halo turns by `turn` from n1 toward n3: about -n2
+function turnHalo(){ const c = Math.cos(S.turn), s = Math.sin(S.turn), L = halo;
+  const rot = a => { const k = cross(n2, a), d = dot(n2, a); return [0,1,2].map(i => a[i]*c - k[i]*s + n2[i]*d*(1-c)); };
+  L.n = rot(L.n0); L.e1 = rot(L.e10); frame(L); }
+function fieldAndDrives(dt){
+  for (let k = 0; k < 3; k++){ S.b[k] = sample(F[k], S.x, S.z); S.B[k] = n1[k] + S.b[k]; }
+  const want = P.servo ? Math.atan2(dot(S.B, n3), dot(S.B, n1)) : S.turn + S.hand*1e3, r = 1.5*D*dt;
+  S.turn = Math.max(-25*D, Math.min(25*D, S.turn + Math.max(-r, Math.min(r, (want - S.turn)*dt/6)))); turnHalo();
+  const Bh = unit(S.B);
+  for (const L of loops){ L.load = P.kI*dot(S.B, L.n);
+    for (let i = 0; i < Ns; i++){ const o = i*3, T = L.tan, r = L.rad, x = S.x + L.R*r[o], z = S.z + L.R*r[o+2];
+      L.f[i] = P.fmax*(L.washer ? dot(Bh, L.n) : Bh[0]*r[o] + Bh[1]*r[o+1] + Bh[2]*r[o+2]);
+      L.Es[i] = P.gE ? -P.gE*VT*(T[o]*sample(F[3], x, z) + T[o+1]*sample(F[4], x, z) + T[o+2]*sample(F[5], x, z)) : 0;
+      L.leakRim[i] = r[o] < 0 ? P.rim : 1;
+      for (let a = 0; a < 3; a++){ const m = loops[a].n; L.nt[a][i] = m[0]*T[o] + m[1]*T[o+1] + m[2]*T[o+2]; } } } }
+function blob(L, i0, j0, amount, sigS, sigW){ const m = Math.ceil(3*sigS/L.ds);
+  for (let k = -m; k <= m; k++){ const g = amount*Math.exp(-((k*L.ds)**2)/(2*sigS*sigS)), i = (i0 + k + Ns*4) % Ns;
+    for (let j = 0; j < Nw; j++) L.q[i*Nw+j] += sigW ? g*Math.exp(-(((j-j0)*L.dw)**2)/(2*sigW*sigW)) : g; } }
+function rain(dt){ const gust = Math.max(.15, 1 + .6*Math.sin(S.t*.23) + .4*Math.sin(S.t*.61 + 2));
+  for (const L of loops){ let p = P.rain*gust*dt*L.R*TAU/100;
+    while (p > 0 && rnd() < p){ p -= 1; let i; do i = rnd()*Ns | 0; while (rnd() > .05 + Math.max(0, L.rad[i*3]));
+      blob(L, i, rnd()*Nw, -P.drop*(.4 + 1.2*rnd()), 1 + 2*rnd(), .5); } } }
+function strike(){ let i; do i = rnd()*Ns | 0; while (rnd() > .1 + .5*Math.max(0, halo.rad[i*3]) + .9*Math.max(0, halo.rad[i*3+1]));
+  const j = (at(middle, [0,-1,0]) + Math.round((rnd()-.5)*70) + Ns) % Ns;
+  blob(halo, i, 0, -P.bolt, 6, 0); blob(middle, j, 0, P.bolt, 6, 0);
+  [[halo,1],[middle,-.6],[inner,.4]].forEach(([L,k]) => { for (let m = 0; m < L.u.length; m++) L.u[m] += k*P.kick; });
+  S.lastStrike = S.t; S.next = S.t + 40 + 30*rnd(); S.hit = [i, j]; if (S.onStrike) S.onStrike(i, j); }
+
+function sheet(L){ const {q, u, v, f, E, ds, dw} = L, {cs, cw, gamma} = P, damp = 1 - gamma*DT;
+  const pu = DT*cs*cs/ds, pv = DT*cw*cw/dw, cu = DT*cs/cw/4, cv = DT*cw/cs/4, du = DT/ds, dv = DT/dw, nu = P.visc*DT/(ds*ds);
+  for (let i = 0; i < Ns; i++){ const i1 = i+1 === Ns ? 0 : i+1, a = i*Nw, b = i1*Nw, m = i*NV, m1 = i1*NV, fa = f[i]*cu, fb = f[i1]*cu, e = DT*E[i];
+    for (let j = 0; j < Nw; j++) u[a+j] = (u[a+j] - pu*(q[b+j] - q[a+j]) + fa*(v[m+j] + v[m+j+1]) + fb*(v[m1+j] + v[m1+j+1]) + e)*damp; }
+  for (let i = 0; i < Ns; i++){ const a = i*Nw, b = (i ? i-1 : Ns-1)*Nw, m = i*NV, g = f[i]*cv;
+    for (let j = 1; j < Nw; j++) v[m+j] = (v[m+j] - pv*(q[a+j] - q[a+j-1]) - g*(u[a+j] + u[a+j-1] + u[b+j] + u[b+j-1]))*damp; }
+  for (let i = 0; i < Ns; i++){ const a = i*Nw, b = (i ? i-1 : Ns-1)*Nw, c = (i+1 === Ns ? 0 : i+1)*Nw, m = i*NV, lr = L.leakRim[i];
+    for (let j = 0; j < Nw; j++){ const Q = q[a+j], A = Q < 0 ? -Q : Q; let k = P.leak + (A > 1 ? P.bleed*(A-1) : 0); if (j === 0 || j === Nw-1) k *= lr;
+      q[a+j] = Q - du*(u[a+j] - u[b+j]) - dv*(v[m+j+1] - v[m+j]) + nu*(q[b+j] + q[c+j] - 2*Q) - DT*k*Q; } } }
+function substep(){ S.t += DT; S.x += VT*P.lapse*DT; S.z += VT*P.lapse*DT*800/TILE; if (S.x >= TILE){ S.x -= TILE; S.line++; } if (S.z >= TILE) S.z -= TILE;
+  if (!(S.tick++ & 1)) fieldAndDrives(2*DT);
+  for (const L of loops){ let s = 0; for (let k = 0; k < L.u.length; k++) s += L.u[k]; s /= L.u.length; L.dub = s - L.ub; L.ub = s; }
+  for (const L of loops){ const push = P.kI ? (L.load - L.ub)/2 : 0, [A,B,C] = L.nt, k = P.kM/DT, a = L === inner ? 0 : k*inner.dub, b = L === middle ? 0 : k*middle.dub, c = L === halo ? 0 : k*halo.dub;
+    for (let i = 0; i < Ns; i++) L.E[i] = L.Es[i] + push + a*A[i] + b*B[i] + c*C[i]; }
+  if (P.rain) rain(DT); loops.forEach(sheet);
+  if (P.link){ for (const [a, i, b, j] of links) for (let k = -4; k <= 4; k++){ const ia = ((i+k+Ns)%Ns)*Nw, ib = ((j+k+Ns)%Ns)*Nw, g = P.link*DT, ra = 1/(a.ds*a.dw), rb = 1/(b.ds*b.dw), m = 2/(ra+rb);
+      for (let w = 0; w < Nw; w++){ const f = g*m*(a.q[ia+w] - b.q[ib+w]); a.q[ia+w] -= f*ra; b.q[ib+w] += f*rb; } }
+    for (const i of ground) for (let k = -4; k <= 4; k++) for (let w = 0; w < Nw; w++) inner.q[((i+k+Ns)%Ns)*Nw+w] *= 1 - .3*DT; }
+  if (S.auto && S.t > S.next) strike(); }
+
+// ---------- the survey: measure, grid, focus downward ----------
+const num = new Float64Array(N*N), den = new Float64Array(N*N), est = new Float64Array(N*N), eim = new Float64Array(N*N);
+function measure(x, z, metres){ const val = sample(F[1], x, z) + .02*.35*(rnd() + rnd() + rnd() - 1.5)*2, w = metres/CELL, sg = 3.6, cx = x/CELL, cz = z/CELL, ix = Math.round(cx), iz = Math.round(cz);
+  for (let b = -10; b <= 10; b++) for (let a = -10; a <= 10; a++){ const dx = ix+a-cx, dz = iz+b-cz, g = w*Math.exp(-(dx*dx+dz*dz)/(2*sg*sg)), k = (iz+b&127)*N + (ix+a&127); num[k] += g*val; den[k] += g; } }
+const BLUR = (3.6*CELL)**2/2;     // the smoothing that gridding itself adds
+function resolve(){ const zf = P.focus, mt = M/(zf*Math.E), lam = (.05*mt)**2;
+  for (let i = 0; i < N*N; i++){ est[i] = den[i] > 1 ? num[i]/den[i] : 0; eim[i] = 0; }
+  fft2(est, eim); for (let i = 0; i < N*N; i++){ const T = M*KK[i]*Math.exp(-KK[i]*zf - BLUR*KK[i]*KK[i]), w = T/(T*T + lam); est[i] *= w; eim[i] *= w; } fft2(est, eim, true); }
+for (let l = 0; l < P.lines; l++) for (let x = 0; x < TILE; x += 50) measure(x, (l + x/TILE)*800, 50);
+S.line = Math.floor(P.lines); S.z = S.line*800 % TILE;
+
+// advance by `sec` in whole substeps; the remainder is carried over
+let carry = 0; S.step = sec => { carry += sec; const x0 = S.x; while (carry >= DT - 1e-9){ carry -= DT; substep(); if (!(S.tick % 6)) measure(S.x, S.z, VT*P.lapse*DT*6); } };
+Object.assign(S, { substep, sheet, strike, blob, resolve, fieldAndDrives, den, est, num, DT }); fieldAndDrives(0); return S; }
+</script>
+<script type="module">
+// ====================================================================== 2. SCENE ======================================================================
+import * as THREE from '../../../tools/design/vendor/three.module.min.js';
+const q = new URLSearchParams(location.search), num = (k, d) => q.has(k) ? +q.get(k) : d;
+const over = {}; for (const [k, v] of q) if (v !== '' && !isNaN(v)) over[k] = +v;
+const sim = makeEM(over), P = sim.P, fixed = q.has('w'), freeze = q.has('freeze');
+let W = num('w', innerWidth), H = num('h', innerHeight), showPanel = q.get('panel') !== '0', showLabels = q.get('labels') === '1', mapping = num('map', 1), ghostOn = num('ghost', 0), blink = false, paused = false;
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, preserveDrawingBuffer:true}); renderer.setPixelRatio(fixed ? 1 : devicePixelRatio);
+const NIGHT = 0x121a26, scene = new THREE.Scene(); scene.background = new THREE.Color(NIGHT); scene.fog = new THREE.FogExp2(NIGHT, .00034);
+const cam = new THREE.PerspectiveCamera(32, W/H, 1, 7000);
+const sky = new THREE.HemisphereLight(0x9db4d6, 0x18202c, 1.3); scene.add(sky);
+const moon = new THREE.DirectionalLight(0xc8d6ff, 1.5); moon.position.set(-200, 320, 260); scene.add(moon);
+const flashLight = new THREE.DirectionalLight(0xcfdcff, 0); scene.add(flashLight);
+
+// ---------- the instrument, from form-v7 ----------
+const V = (x,y,z) => new THREE.Vector3(x,y,z), A3 = a => V(a[0],a[1],a[2]);
+const std = (color, roughness, metalness, more) => new THREE.MeshStandardMaterial({color, roughness, metalness, ...more});
+const shell = std(0x8e959c,.8,.1,{flatShading:true}), dark = std(0x39424d,.45,.65), plate = std(0x6a7077,.85,.25,{flatShading:true}), rib = std(0x1d2026,.6,.2);
+const warm = new THREE.MeshBasicMaterial({color:0xffb45c});
+function canvasTex(w, h, draw){ const cv = document.createElement('canvas'); cv.width = w; cv.height = h; draw(cv.getContext('2d'), w, h); const t = new THREE.CanvasTexture(cv);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t; }
+const trussTex = canvasTex(128, 128, (g,w,h) => { g.clearRect(0,0,w,h); g.strokeStyle = '#fff'; g.lineWidth = 11; g.strokeRect(5,5,w-10,h-10); g.beginPath(); g.moveTo(0,0); g.lineTo(w,h); g.moveTo(w,0); g.lineTo(0,h); g.stroke(); });
+const truss = std(0x8e959c,.8,0,{map:trussTex, alphaTest:.5, side:THREE.DoubleSide});
+const winTex = canvasTex(256, 16, (g,w,h) => { g.fillStyle = '#1b1712'; g.fillRect(0,0,w,h); [1,1,0,1,0,0,1,0].forEach((on,i) => { g.fillStyle = on ? '#ffbe63' : '#3a3024'; g.fillRect(i*32+5, 2, 22, h-4); }); });
+function winMat(rep){ const t = winTex.clone(); t.needsUpdate = true; t.repeat.set(rep, 1); return new THREE.MeshBasicMaterial({map:t, side:THREE.DoubleSide}); }
+const add = (m, parent) => { (parent || scene).add(m); return m; }, mesh = (g, m, parent) => add(new THREE.Mesh(g, m), parent);
+function boom(a, b, s){ const d = b.clone().sub(a), L = d.length(), g = add(new THREE.Group()), n = Math.max(1, Math.round(L/s)), bay = L/n, geo = new THREE.BoxGeometry(s, s, bay);
+  g.position.copy(a).addScaledVector(d, .5); g.lookAt(b); for (let i = 0; i < n; i++) mesh(geo, truss, g).position.z = -L/2 + bay*(i+.5);
+  mesh(new THREE.BoxGeometry(s*.5, s*.5, L), shell, g); mesh(new THREE.BoxGeometry(s*.52, .7, L), winMat(Math.round(L/20)), g); }
+function ribbon(r, radial, axial, basis, mat = rib){ const a = r-radial/2, b = r+radial/2, h = axial/2, g = add(new THREE.Group()); if (basis) g.quaternion.setFromRotationMatrix(basis);
+  mesh(new THREE.LatheGeometry([[a,-h],[b,-h],[b,h],[a,h],[a,-h]].map(p => new THREE.Vector2(...p)), 200), mat, g).rotation.x = Math.PI/2; return g; }
+const basisOf = L => new THREE.Matrix4().makeBasis(A3(L.e1), A3(L.e2), A3(L.n));
+{ mesh(new THREE.SphereGeometry(12.3, 32, 20), new THREE.MeshBasicMaterial({color:0xffc478}));                                  // the Sun
+  const t = trussTex.clone(); t.needsUpdate = true; t.repeat.set(18, 9); mesh(new THREE.SphereGeometry(13, 36, 18), std(0x2e3237,.8,0,{map:t, alphaTest:.5, side:THREE.DoubleSide}));
+  mesh(new THREE.TorusGeometry(13.4, .8, 8, 100), plate).rotation.x = Math.PI/2; add(new THREE.PointLight(0xffb45c, 1500, 0, 1.9)); }
+const deckPt = (deg, r, y = 0) => V(r*Math.cos(deg*Math.PI/180), y, -r*Math.sin(deg*Math.PI/180));
+ribbon(38, 5, 4, new THREE.Matrix4().makeBasis(V(1,0,0), V(0,0,-1), V(0,1,0)));                                                  // the Deck, and its lived-in side
+for (let i = 0; i < 23; i++){ const deg = 40 + 140*(i+.5)/23, g = add(new THREE.Group()), L = 38*140/23*Math.PI/180; g.position.copy(deckPt(deg, 38)); g.rotation.y = deg*Math.PI/180;
+  mesh(new THREE.BoxGeometry(5.8, 5.8, L*1.03), shell, g); if ((i*7) % 5 > 1) mesh(new THREE.BoxGeometry(6, 1, L*.62), warm, g).position.y = .3; }
+[75, 210].forEach(a => boom(deckPt(a, 12.5), deckPt(a, 36), 3.2));
+function drum(u, r0, r1){ const g = add(new THREE.Group()); g.position.copy(u).multiplyScalar((r0+r1)/2); g.quaternion.setFromUnitVectors(V(0,1,0), u); mesh(new THREE.CylinderGeometry(4, 4, 30, 32), rib, g);
+  for (const t of [-1, 1]) mesh(new THREE.CylinderGeometry(4.25, 4.25, 1.2, 32), dark, g).position.y = t*14.4;
+  const w = V(1,-.6,0); w.addScaledVector(u, -w.dot(u)).normalize().applyQuaternion(g.quaternion.clone().invert());
+  mesh(new THREE.CylinderGeometry(4.05, 4.05, 24, 16, 1, true, Math.atan2(w.x, w.z) - .45, .9), warm, g); }
+for (const [n, a, b] of [[sim.n3,41,70],[sim.n1,70,98],[sim.n2,98,128]]) for (const s of [1,-1]) drum(A3(n).multiplyScalar(s), a, b);
+ribbon(70, 1.2, 4.5, basisOf(sim.inner)); ribbon(98, 1.2, 5, basisOf(sim.middle)); const haloG = ribbon(128, 6, 1.2, basisOf(sim.halo));
+
+// ---------- the glow ----------
+// Each sheet goes up as a 12 x 512 texture: R = negative charge, G = positive, B = current, each stored as sqrt(x/16) so the faint end keeps its steps.
+const glowU = { uT:{value:0}, uMap:{value:1}, uOn:{value:1} };
+const GLOW = `uniform sampler2D uQ; uniform float uT, uMap, uOn;
+  float hash(vec2 p){ vec3 a = fract(vec3(p.xyx)*.1031); a += dot(a, a.yzx + 33.33); return fract((a.x + a.y)*a.z); }
+  float lit(float q){ return .45*q/(1. + q) + smoothstep(.25, 2.5, q); }
+  float beads(vec2 m, float q){ vec2 p = m/.3, c = floor(p), f = fract(p) - .5; float h = hash(c), k = hash(c+17.), w = max(fwidth(p.x), fwidth(p.y));   // one corona bead per 0.3 m cell
+    float d = length(f - (vec2(k, hash(c+31.)) - .5)*.5), on = step(h, .3 + .12*q)*(.35 + .65*step(.35, fract(uT*(3. + 6.*k) + h*7.)));
+    return mix(.22 + 2.2*on*smoothstep(.34, .06, d), .75, smoothstep(.25, .8, w)); }
+  vec3 glow(vec2 uv, vec2 m, float bead){ vec3 s = texture2D(uQ, uv).rgb; s = s*s*16.; float red = s.r, vio = s.g; if (uMap > 1.5){ red = s.r + s.g; vio = s.b; }
+    vec3 c = vec3(1., .16, .10)*lit(red)*(bead > .5 ? beads(m, red) : .75) + vec3(.62, .45, 1.)*lit(vio); float hot = smoothstep(3., 10., max(red, vio)*(uMap > 1.5 ? .7 : 1.));
+    return (c + vec3(1., .85, .9)*hot*.75)*uOn; }`;
+const additive = { transparent:true, blending:THREE.AdditiveBlending, depthWrite:false };
+function glowMeshes(L, parent){ const data = new Uint8Array(sim.Ns*sim.Nw*4), tex = new THREE.DataTexture(data, sim.Nw, sim.Ns, THREE.RGBAFormat); tex.wrapT = THREE.RepeatWrapping; tex.minFilter = tex.magFilter = THREE.LinearFilter;
+  const at = (a, w, h) => { const r = L.washer ? L.R - w : L.R + h, z = L.washer ? h : w; return [r*Math.cos(a), r*Math.sin(a), z]; };      // w across the sheet, h out of it
+  const build = (sec, nrm) => { const pos = [], uv = [], met = [], no = [], rim = [], idx = [], n = 320;
+    sec.forEach(([w0,h0,w1,h1,isRim]) => { const base = pos.length/3; for (let i = 0; i <= n; i++){ const a = i/n*2*Math.PI, v = i/n + .5/sim.Ns; for (const [w,h] of [[w0,h0],[w1,h1]]){ pos.push(...at(a, w, h));
+        uv.push(w/L.W + .5, v); met.push(a*L.R, isRim ? h : w); rim.push(isRim ? 1 : 0); if (nrm){ const o = at(a, 0, 0), p = at(a, w/(L.W/2+3)**2, h/(.6+3)**2); no.push(p[0]-o[0], p[1]-o[1], p[2]-o[2]); } } }
+      for (let i = 0; i < n; i++){ const k = base + i*2; idx.push(k, k+1, k+2, k+1, k+3, k+2); } });
+    const g = new THREE.BufferGeometry(), f = (k, a, s) => g.setAttribute(k, new THREE.Float32BufferAttribute(a, s)); f('position', pos, 3); f('uv', uv, 2); f('met', met, 2); f('rim', rim, 1); if (nrm) f('normal', no, 3); g.setIndex(idx); return g; };
+  const w = L.W/2 + .07, h = .6 + .07, uniforms = { ...glowU, uQ:{value:tex} };
+  // the light on the surface itself
+  mesh(build([[-w,h,w,h],[-w,-h,w,-h],[-w,-h,-w,h,1],[w,-h,w,h,1]]), new THREE.ShaderMaterial({ uniforms, side:THREE.DoubleSide, ...additive,
+    vertexShader:`attribute vec2 met; attribute float rim; varying vec2 vUv, vM; varying float vR; void main(){ vUv = uv; vM = met; vR = rim; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }`,
+    fragmentShader:GLOW + `varying vec2 vUv, vM; varying float vR; void main(){ gl_FragColor = vec4(glow(vUv, vM, 1.)*(1. + .5*vR), 1.); }` }), parent);
+  // the light in the wet air round it: a soft tube, brightest where you look through most of it
+  const sec = []; for (let k = 0; k < 14; k++){ const a = k/14*2*Math.PI, b = (k+1)/14*2*Math.PI, rw = L.W/2+3, rh = 3.6; sec.push([rw*Math.cos(a), rh*Math.sin(a), rw*Math.cos(b), rh*Math.sin(b)]); }
+  mesh(build(sec, true), new THREE.ShaderMaterial({ uniforms, side:THREE.FrontSide, ...additive,
+    vertexShader:`varying vec2 vUv; varying vec3 vN, vP; void main(){ vUv = uv; vN = normalMatrix*normal; vec4 p = modelViewMatrix*vec4(position, 1.); vP = p.xyz; gl_Position = projectionMatrix*p; }`,
+    fragmentShader:GLOW + `varying vec2 vUv; varying vec3 vN, vP; void main(){ float k = abs(dot(normalize(vN), normalize(vP))); gl_FragColor = vec4(glow(vec2(clamp(vUv.x, .04, .96), vUv.y), vec2(0.), 0.)*k*k*k*.3, 1.); }` }), parent).material.side = THREE.DoubleSide;
+  return () => { const {q, u, v} = L, a = 1/(P.cs*P.cs), b = 1/(P.cw*P.cw), Nw = sim.Nw; for (let i = 0, k = 0; i < sim.Ns; i++) for (let j = 0; j < Nw; j++, k++){ const c = q[k], V = v[i*(Nw+1)+j], e = Math.min(255, 63.75*Math.sqrt(Math.abs(c)));
+      data[k*4] = c < 0 ? e : 0; data[k*4+1] = c < 0 ? 0 : e; data[k*4+2] = Math.min(255, 63.75*Math.pow(u[k]*u[k]*a + V*V*b, .25)); data[k*4+3] = 255; } tex.needsUpdate = true; }; }
+const fixedG = L => { const g = add(new THREE.Group()); g.quaternion.setFromRotationMatrix(basisOf(L)); return g; };
+const paint = [glowMeshes(sim.inner, fixedG(sim.inner)), glowMeshes(sim.middle, fixedG(sim.middle)), glowMeshes(sim.halo, haloG)];
+
+// ---------- lightning ----------
+const bolts = add(new THREE.Group()), boltM = new THREE.LineBasicMaterial({color:0xe6ebff, fog:false, transparent:true}); let flash = 0, reveal = 0, sinceStrike = 1e9;
+function jag(a, b, n, fork){ const pts = [], d = b.clone().sub(a).length()/n*.55; for (let i = 0; i <= n; i++){ const p = a.clone().lerp(b, i/n); if (i && i < n) p.add(V(Math.random()-.5, Math.random()-.5, Math.random()-.5).multiplyScalar(d*2)); pts.push(p);
+    if (fork && i > 2 && Math.random() < .2) jag(p, p.clone().add(b.clone().sub(a).multiplyScalar(.2)).add(V((Math.random()-.5)*160, 0, (Math.random()-.5)*160)), 6, false); }
+  for (const o of fork ? [0, .5, -.5] : [0]) add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map(p => p.clone().addScalar(o))), boltM), bolts); }
+const cell = (L, i, r = L.R) => V(...[0,1,2].map(k => L.rad[i*3+k]*r));
+sim.onStrike = (i, j) => { bolts.clear(); const a = cell(sim.halo, i, 131), b = cell(sim.middle, j, 99); jag(a.clone().add(V(-160 + Math.random()*320, 620, -160 + Math.random()*320)), a, 26, true); jag(b, b.clone().add(V(-120 + Math.random()*240, -760, -120 + Math.random()*240)), 30, true); flashLight.position.copy(a).add(V(0, 200, 0)); };
+function flashNow(){ const s = sinceStrike = sim.t - sim.lastStrike; flash = s > 2 ? 0 : Math.exp(-s*7) + .6*Math.exp(-Math.abs(s-.22)*22) + .35*Math.exp(-Math.abs(s-.42)*18); reveal = Math.max(ghostOn*.55, Math.exp(-s*.6));
+  flashLight.intensity = flash*5; sky.intensity = 1.3 + flash*3; bolts.visible = flash > .04; boltM.opacity = Math.min(1, flash*1.6); scene.background.setHex(NIGHT).lerp(SKYLIT, Math.min(.3, flash*.3)); scene.fog.color.copy(scene.background); }
+const SKYLIT = new THREE.Color(0x5b6a8c);
+
+// ---------- the two ranges: one tile in 8 x 8 chunks, each drawn at its image nearest the ship ----------
+const BASE = -1200, TILE = sim.TILE, NC = 8, chunks = [];
+const hAt = (A, i, j) => A[(j & 255)*256 + (i & 255)];
+const rock = std(0xffffff,1,0,{vertexColors:true});
+const ghostM = new THREE.ShaderMaterial({ uniforms:{uO:{value:0}}, ...additive, vertexShader:`varying float vD, vH; void main(){ vec4 p = modelViewMatrix*vec4(position, 1.); vD = length(p.xyz); vH = position.y/900.; gl_Position = projectionMatrix*p; }`,
+  fragmentShader:`uniform float uO; varying float vD, vH; void main(){ gl_FragColor = vec4(vec3(.56, .46, 1.)*(.3 + 1.1*vH)*uO*exp(-vD*vD*9.0e-8), 1.); }` });
+for (let cj = 0; cj < NC; cj++) for (let ci = 0; ci < NC; ci++){ const g = add(new THREE.Group()), pos = [], col = [], nor = [], idx = [], gp = [];
+  for (let j = 0; j <= 32; j++) for (let i = 0; i <= 32; i++){ const I = ci*32+i, J = cj*32+j, h = hAt(sim.H2, I, J), gx = (hAt(sim.H2, I+1, J) - hAt(sim.H2, I-1, J))/100, gz = (hAt(sim.H2, I, J+1) - hAt(sim.H2, I, J-1))/100, sl = Math.hypot(gx, gz), nl = Math.hypot(sl, 1);
+    pos.push(i*50, h, j*50); nor.push(-gx/nl, 1/nl, -gz/nl); const s = Math.min(1, Math.max(0, (h-230)/330))*Math.min(1, Math.max(.12, 1.7 - sl)); col.push(.045+.5*s, .06+.54*s, .085+.6*s); }
+  for (let j = 0; j < 32; j++) for (let i = 0; i < 32; i++){ const a = j*33+i; idx.push(a, a+33, a+34, a, a+34, a+1); }   // cut along the ridges, not across them
+  for (let j = 0; j < 32; j += 2) for (let i = 0; i < 32; i++) gp.push(i*50, hAt(sim.G2, ci*32+i, cj*32+j), j*50, i*50+50, hAt(sim.G2, ci*32+i+1, cj*32+j), j*50);       // the ghost is drawn as survey profiles
+  for (let i = 0; i < 32; i += 4) for (let j = 0; j < 32; j++) gp.push(i*50, hAt(sim.G2, ci*32+i, cj*32+j), j*50, i*50, hAt(sim.G2, ci*32+i, cj*32+j+1), j*50+50);
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.setIndex(idx); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); mesh(geo, rock, g);
+  const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(gp, 3)); const gl = add(new THREE.LineSegments(gg, ghostM), g); g.userData = { x: ci*1600, z: cj*1600, gl }; chunks.push(g); }
+const wrap = d => d - TILE*Math.round(d/TILE);
+function placeRanges(){ ghostM.uniforms.uO.value = reveal; for (const g of chunks){ const x = wrap(g.userData.x + 800 - sim.x) - 800, z = wrap(g.userData.z + 800 - sim.z) - 800; g.position.set(x, BASE, z); g.visible = Math.hypot(x+800, z+800) < 6300; g.userData.gl.visible = reveal > .01; } }
+
+// ---------- cloud: a dome of slow noise, lit from inside by the flash ----------
+const cloudM = new THREE.ShaderMaterial({ side:THREE.BackSide, depthWrite:false, fog:false, uniforms:{uT:{value:0}, uF:{value:0}, uC:{value:scene.background}}, vertexShader:`varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position, 1.); }`,
+  fragmentShader:`varying vec3 vP; uniform float uT, uF; uniform vec3 uC; float h(vec2 p){ vec3 a = fract(vec3(p.xyx)*.1031); a += dot(a, a.yzx + 33.33); return fract((a.x + a.y)*a.z); }
+    float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3. - 2.*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+1.), f.x), f.y); }
+    void main(){ vec3 d = normalize(vP); vec2 p = d.xz/(abs(d.y) + .22)*1.6 + vec2(uT*.02, 0.); float c = 0., a = .5; for (int i = 0; i < 5; i++){ c += a*n(p); p = p*2.1 + 7.; a *= .5; } c = smoothstep(.38, .8, c)*smoothstep(-.02, .25, d.y);
+      gl_FragColor = vec4(uC + vec3(.020, .027, .040)*c*1.0 + vec3(.35, .42, .6)*uF*(.15 + c)*.8, 1.);
+      #include <colorspace_fragment>
+    }` });
+mesh(new THREE.SphereGeometry(5000, 32, 20), cloudM).renderOrder = -1;
+
+// ---------- rain, blown aft ----------
+const rainM = new THREE.ShaderMaterial({ uniforms:{uT:{value:0}, uF:{value:0}}, ...additive, vertexShader:`attribute float end; uniform float uT; varying float vA; void main(){ vec3 vel = vec3(-95., -42., 6.); vec3 p = mod(position + vel*uT - cameraPosition, 240.) - 120. + cameraPosition;
+    vec4 m = viewMatrix*vec4(p - vel*end*.045, 1.); vA = (1. - end)*smoothstep(4., 30., -m.z)*smoothstep(125., 50., -m.z); gl_Position = projectionMatrix*m; }`,
+  fragmentShader:`uniform float uF; varying float vA; void main(){ gl_FragColor = vec4(vec3(.55, .65, .8)*vA*(.16 + uF*.6), 1.); }` });
+{ const p = [], e = []; for (let i = 0; i < 2600; i++){ const a = [0,1,2].map(() => Math.random()*240); p.push(...a, ...a); e.push(0, 1); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('end', new THREE.Float32BufferAttribute(e, 1));
+  add(new THREE.LineSegments(g, rainM)).frustumCulled = false; }
+
+// ---------- cameras ----------  [target, direction from it, distance, field of view, rides with the Halo]
+const n1 = A3(sim.n1), n2 = A3(sim.n2), n3 = A3(sim.n3), ringPt = (L, deg, r = L.R) => A3(L.e10).multiplyScalar(r*Math.cos(deg*Math.PI/180)).addScaledVector(A3(L.n0).cross(A3(L.e10)), r*Math.sin(deg*Math.PI/180));
+const from = (eye, target, fov, rides) => [target, eye.clone().sub(target), eye.distanceTo(target), fov, rides];
+const views = { 1:[V(0,-14,0), V(.60,.27,.75), 590, 32], 2:from(deckPt(64, 43, 3), n3.clone().multiplyScalar(.74).addScaledVector(n1, .67).multiplyScalar(74), 58),
+  3:from(ringPt(sim.halo, 22, 112).addScaledVector(n1, 17), ringPt(sim.halo, 44, 127), 50, true), 4:[V(0,0,0), V(.5,-.62,.45), 430, 42] };
+let target = V(0,0,0), dir = V(0,0,1), dist = 560, rides = false;
+function setView(k){ const v = views[k] || views[1]; target.copy(v[0]); dir.copy(v[1]).normalize(); dist = v[2]; cam.fov = v[3]; rides = !!v[4]; resize(); }
+function aim(){ cam.position.copy(target).addScaledVector(dir, dist); const t = target.clone(); if (rides){ cam.position.applyAxisAngle(n2, -sim.turn); t.applyAxisAngle(n2, -sim.turn); } cam.lookAt(t); }
+
+// =================================================================== 3. THE PANEL ====================================================================
+// drawn on a 420 x 900 board; the enamel, bezels and lettering are drawn once, the live parts about twenty times a second
+const pc = document.getElementById('panel'), g = pc.getContext('2d'), board = document.createElement('canvas'); let ps = 1;
+const RED = '#ff5a48', VIO = '#b79bff', INK = ['#1d2c55','#8a2018','#2b5a38','#4a3a30'], PAPER = [26, 292, 368, 232], SC = [[20,64],[220,64]], SS = 180, LS = [[82,622],[210,622],[338,622]], LR = 50;
+const pic = k => { const c = document.createElement('canvas'); c.width = c.height = k; return c; }, optical = pic(256), em = pic(128);
+function letter(c, s, x, y, size, color = '#d9d2bd', align = 'center', space = 1.5){ c.font = `${size}px "Liberation Sans Narrow","Liberation Sans",Arial,sans-serif`; c.letterSpacing = space + 'px'; c.textAlign = align; c.fillStyle = 'rgba(0,0,0,.65)'; c.fillText(s, x + space/2, y - .8); c.fillStyle = color; c.fillText(s, x + space/2, y); c.letterSpacing = '0px'; }
+const tube = (c, x, y, s) => { c.beginPath(); c.roundRect(x, y, s, s, s*.24); };
+function screw(c, x, y, a){ c.fillStyle = '#6d6c64'; c.beginPath(); c.arc(x, y, 4.5, 0, 7); c.fill(); c.strokeStyle = '#1b1c1b'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x-3.4*Math.cos(a), y-3.4*Math.sin(a)); c.lineTo(x+3.4*Math.cos(a), y+3.4*Math.sin(a)); c.stroke(); }
+function drawBoard(){ const c = board.getContext('2d'); board.width = pc.width; board.height = pc.height; c.scale(ps, ps);
+  const e = c.createLinearGradient(0, 0, 420, 900); e.addColorStop(0, '#343a38'); e.addColorStop(.5, '#2a302f'); e.addColorStop(1, '#202524'); c.fillStyle = e; c.fillRect(0, 0, 420, 900);
+  for (let i = 0; i < 5200; i++){ c.fillStyle = Math.random() < .5 ? 'rgba(255,255,255,.022)' : 'rgba(0,0,0,.06)'; c.fillRect(Math.random()*420, Math.random()*900, 1.3, 1.3); }      // crackle enamel
+  c.strokeStyle = '#12151a'; c.lineWidth = 3; c.strokeRect(1.5, 1.5, 417, 897); [[14,14],[406,14],[14,886],[406,886],[14,572],[406,572]].forEach(([x,y], i) => screw(c, x, y, i*1.3 + .4));
+  letter(c, 'FIELD PLOT', 210, 25, 15, '#e6dfc8', 'center', 5);
+  const bezel = (path, grow) => { c.fillStyle = '#0c0e0e'; path(grow); c.fill(); c.strokeStyle = '#77776d'; c.lineWidth = 1.6; c.stroke(); c.strokeStyle = '#000'; c.lineWidth = 3; path(grow - 4); c.stroke(); };
+  SC.forEach(([x,y]) => bezel(k => tube(c, x-k+2, y-k+2, SS+2*k-4), 9)); LS.forEach(([x,y]) => bezel(k => { c.beginPath(); c.arc(x, y, LR+k, 0, 7); }, 8));
+  letter(c, 'OPTICAL', 110, 47, 11.5); letter(c, 'E . M .', 310, 47, 11.5); letter(c, 'THE RANGE BELOW', 110, 272, 9, '#a9a594'); letter(c, 'THE GHOST RANGE', 310, 272, 9, '#a9a594');
+  const [x,y,w,h] = PAPER; c.fillStyle = '#0d0f0f'; c.fillRect(x-10, y-8, w+20, h+16); c.strokeStyle = '#77776d'; c.lineWidth = 1.4; c.strokeRect(x-10, y-8, w+20, h+16);
+  letter(c, 'LOOP CURRENTS, AS THE SHIP FLIES', 210, 551, 9, '#a9a594');
+  ['INNER LOOP','MIDDLE LOOP','HALO'].forEach((s, i) => letter(c, s, LS[i][0], 695, 10)); letter(c, 'CHARGE ROUND EACH LOOP:  OUT = POSITIVE,  IN = NEGATIVE', 210, 711, 8, '#a9a594', 'center', .8);
+  const dial = (x, name, marks) => { c.strokeStyle = '#a9a594'; c.lineWidth = 1; marks.forEach((m, i) => { const a = dialAngle(i/(marks.length-1)); c.beginPath(); c.moveTo(x+30*Math.cos(a), 776+30*Math.sin(a)); c.lineTo(x+35*Math.cos(a), 776+35*Math.sin(a)); c.stroke(); if (m) letter(c, m, x+45*Math.cos(a), 779+42*Math.sin(a), 8, '#c9c3af', 'center', 0); }); letter(c, name, x, 825, 10); };
+  dial(82, 'FOCUS DEPTH', ['400','','800','','1200','','1600','','2000','','2400']); dial(210, 'TIME-LAPSE', ['1','4','16','64']); dial(338, 'HALO SERVO', ['HAND','AUTO']);
+  c.strokeStyle = 'rgba(0,0,0,.5)'; c.beginPath(); c.moveTo(24, 852); c.lineTo(396, 852); c.stroke();
+  letter(c, '[ ] FOCUS    T TIME-LAPSE    S SERVO    , . TURN    B BLINK', 210, 868, 8, '#a9a594', 'center', .7); }
+const dialAngle = f => (-225 + 270*f)*Math.PI/180;
+// shaded relief, lit from the upper left (north is up, the flight runs left to right)
+function relief(cv, A, n, lo, hi, tint, slope){ const c = cv.getContext('2d'), im = c.createImageData(n, n), m = n-1, k = n/128, den = sim.den;
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++){ const o = (j*n+i)*4, d = den[(j/k|0)*128 + (i/k|0)], a = Math.min(1, Math.max(0, (d-1.2)/3)), v = Math.min(1, Math.max(0, (A[j*n+i]-lo)/(hi-lo)));
+    const s = (A[j*n+(i+1&m)] - A[j*n+(i-1&m)] + A[(j+1&m)*n+i] - A[(j-1&m)*n+i])/(hi-lo)*slope, b = a*Math.min(1.15, Math.max(0, .10 + .62*v*v + .2*v + s*(.35+.65*v)));
+    for (let t = 0; t < 3; t++) im.data[o+t] = 255*Math.min(1, tint[t]*b + Math.max(0, b-.75)*.5); im.data[o+3] = 255; } c.putImageData(im, 0, 0); }
+function resolveScopes(){ sim.resolve(); let m = 0, s = 0, n = 0; const E = sim.est, D = sim.den; for (let i = 0; i < E.length; i++) if (D[i] > 3){ n++; m += E[i]; s += E[i]*E[i]; } m /= n||1; s = Math.sqrt(Math.max(1e-9, s/(n||1) - m*m));
+  relief(em, E, 128, m-1.5*s, m+2.4*s, [.80,.70,1], 1.1); relief(optical, sim.H2, 256, 0, 820, [.52,1,.66], 1.4); }
+const pen = { n: 368, a: [0,1,2,3].map(() => new Float32Array(368)), head: 0, t: 0, count: 0 };
+function penTick(){ const B = A3(sim.B), v = [B.dot(A3(sim.halo.n)) - 1, B.dot(A3(sim.middle.n)), B.dot(A3(sim.inner.n)), sim.turn/.44*.35]; v.forEach((x, k) => pen.a[k][pen.head] = x); pen.head = (pen.head+1) % pen.n; pen.count++; }
+function drawScope(img, [x,y], tint){ g.save(); tube(g, x, y, SS); g.clip(); g.fillStyle = '#050706'; g.fillRect(x, y, SS, SS); g.imageSmoothingEnabled = true; g.drawImage(img, x, y, SS, SS);
+  g.fillStyle = 'rgba(0,0,0,.20)'; for (let k = 0; k < SS; k += 3) g.fillRect(x, y+k, SS, 1);
+  const cx = x + sim.x/TILE*SS, cy = y + sim.z/TILE*SS; g.strokeStyle = tint; g.globalAlpha = .55; g.lineWidth = .8; g.beginPath(); g.moveTo(cx, y); g.lineTo(cx, cy-6); g.moveTo(cx, cy+6); g.lineTo(cx, y+SS); g.moveTo(x, cy); g.lineTo(cx-6, cy); g.moveTo(cx+6, cy); g.lineTo(x+SS, cy); g.stroke(); g.globalAlpha = 1; g.fillStyle = tint; g.beginPath(); g.arc(cx, cy, 1.8, 0, 7); g.fill();
+  const v = g.createRadialGradient(x+SS*.45, y+SS*.4, SS*.2, x+SS/2, y+SS/2, SS*.72); v.addColorStop(0, 'rgba(255,255,255,.05)'); v.addColorStop(.5, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.75)'); g.fillStyle = v; g.fillRect(x, y, SS, SS); g.restore(); }
+function drawPanel(){ g.setTransform(1,0,0,1,0,0); g.drawImage(board, 0, 0); g.setTransform(ps,0,0,ps,0,0);
+  const swap = blink && (performance.now()/250 & 1); drawScope(swap ? em : optical, SC[0], swap ? '#e4d8ff' : '#c9ffd6'); drawScope(em, SC[1], '#e4d8ff');
+  // pen recorder: newest at the right, under the pens
+  const [x,y,w,h] = PAPER, lane = h/4, off = pen.count % 23; g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.fillStyle = '#dcd2b4'; g.fillRect(x, y, w, h); g.strokeStyle = 'rgba(120,95,60,.22)'; g.lineWidth = .7; g.beginPath();
+  for (let k = w - off; k > 0; k -= 23){ g.moveTo(x+k, y); g.lineTo(x+k, y+h); } for (let k = 0; k <= 16; k++){ g.moveTo(x, y+k*h/16); g.lineTo(x+w, y+k*h/16); } g.stroke(); g.strokeStyle = 'rgba(90,65,40,.5)'; g.beginPath(); for (let k = 1; k < 4; k++){ g.moveTo(x, y+k*lane); g.lineTo(x+w, y+k*lane); } g.stroke();
+  pen.a.forEach((a, k) => { g.strokeStyle = INK[k]; g.lineWidth = 1.25; g.lineJoin = 'round'; g.beginPath(); for (let i = Math.max(0, pen.n - pen.count); i < pen.n; i++){ const Y = y + lane*(k+.5) - a[(pen.head+i) % pen.n]/.36*lane*.44; i ? g.lineTo(x+i*(w-10)/pen.n, Y) : g.moveTo(x, Y); } g.stroke();
+    const Y = y + lane*(k+.5) - a[(pen.head+pen.n-1) % pen.n]/.36*lane*.44; g.fillStyle = '#23211d'; g.beginPath(); g.moveTo(x+w-9, Y); g.lineTo(x+w+2, Y-3); g.lineTo(x+w+2, Y+3); g.fill();
+    g.font = 'italic 10px "Liberation Serif",serif'; g.textAlign = 'left'; const s = ['Halo current (the lift)','Middle Loop current (sideways)','Inner Loop current (along the track)','turn of the Halo'][k]; g.fillStyle = 'rgba(220,210,180,.8)'; g.fillRect(x+4, y+lane*k+3, g.measureText(s).width+4, 11); g.fillStyle = INK[k]; g.fillText(s, x+6, y+lane*k+12); }); g.restore();
+  // loop scopes: wind from the right; the Halo from above, the two bands with their tops up
+  [sim.inner, sim.middle, sim.halo].forEach((L, k) => { const [cx,cy] = LS[k]; g.save(); g.beginPath(); g.arc(cx, cy, LR, 0, 7); g.clip(); g.fillStyle = '#060807'; g.fillRect(cx-LR, cy-LR, 2*LR, 2*LR); g.strokeStyle = 'rgba(150,190,160,.22)'; g.lineWidth = .7; g.beginPath(); g.arc(cx, cy, LR*.6, 0, 7); g.moveTo(cx-LR, cy); g.lineTo(cx+LR, cy); g.moveTo(cx, cy-LR); g.lineTo(cx, cy+LR); g.stroke();
+    let px = 0, py = 0; for (const pass of [0, 1]){ g.lineWidth = pass ? 1.5 : 4.5; g.globalAlpha = pass ? 1 : .22; for (const sign of [-1, 1]){ g.strokeStyle = sign < 0 ? RED : VIO; g.beginPath(); for (let i = 0; i <= 128; i++){ const c = (i & 127)*4*sim.Nw; let m = 0; for (let j = 0; j < 48; j++) m += L.q[c+j]; m /= 48; const r = LR*(.6 + .34*m/(Math.abs(m)+.7)), a = i/128*2*Math.PI + (k < 2 ? Math.PI/2 : 0), X = cx + r*Math.cos(a), Y = cy - r*Math.sin(a); if (i && m*sign > 0){ g.moveTo(px, py); g.lineTo(X, Y); } px = X; py = Y; } g.stroke(); } } g.globalAlpha = 1; g.restore(); });
+  const knob = (X, f) => { const a = dialAngle(f), e = g.createRadialGradient(X-7, 768, 2, X, 776, 26); e.addColorStop(0, '#4b4741'); e.addColorStop(1, '#141312'); g.fillStyle = e; g.beginPath(); g.arc(X, 776, 24, 0, 7); g.fill(); g.strokeStyle = '#050505'; g.lineWidth = 1.5; g.stroke(); g.strokeStyle = '#eee4c8'; g.lineWidth = 2.2; g.beginPath(); g.moveTo(X+8*Math.cos(a), 776+8*Math.sin(a)); g.lineTo(X+22*Math.cos(a), 776+22*Math.sin(a)); g.stroke(); };
+  knob(82, (P.focus-400)/2000); knob(210, Math.log(P.lapse)/Math.log(64)); knob(338, P.servo ? 1 : 0);
+  letter(g, `${P.focus} M`, 82, 841, 9.5, '#f0b35a'); letter(g, `x ${P.lapse}`, 210, 841, 9.5, '#f0b35a'); const deg = sim.turn*57.3; letter(g, `${Math.abs(deg).toFixed(0)}° ${deg < 0 ? 'LEFT' : 'RIGHT'}`, 338, 841, 9.5, '#f0b35a'); }
+
+// ---------- labels, keys, size ----------
+const labels = [[V(0,17,0),'the Sun'],[deckPt(150,38,-9),'the Deck'],[ringPt(sim.inner,50).add(V(0,6,0)),'Inner Loop, 140 m'],[ringPt(sim.middle,310).add(V(0,6,0)),'Middle Loop, 196 m'],[ringPt(sim.halo,120).add(V(0,6,0)),'the Halo, 256 m'],[V(150,8,0),'wind from here']].map(([p, s]) => { const el = document.createElement('div'); el.className = 'lab'; el.textContent = s; document.getElementById('labs').appendChild(el); return {p, el}; });
+const keysEl = document.getElementById('keys'); function legend(){ keysEl.style.display = q.get('labels') === '0' ? 'none' : ''; const k = (a, b) => `<b>${a}</b> ${b}`;
+  keysEl.innerHTML = [k('1-4','views'), k('X','lightning'), k('M', mapping > 1 ? 'colours: red = charge, violet = current' : 'colours: red = negative, violet = positive'), k('G','ghost range' + (ghostOn ? ' (held)' : ''))].join(' &nbsp; ') + '<br>' + [k('S','servo ' + (P.servo ? 'on' : 'off')), k(', .','turn the Halo'), k('T','time-lapse x' + P.lapse), k('[ ]','focus'), k('B','blink'), k('P','panel'), k('L','labels'), k('space', paused ? 'go on' : 'pause')].join(' &nbsp; '); }
+function resize(){ if (!fixed){ W = innerWidth; H = innerHeight; } renderer.setSize(W, H); const k = Math.min(H/900, W*.45/420), pw = showPanel ? 420*k : 0, dpr = fixed ? 1 : devicePixelRatio; pc.style.display = showPanel ? '' : 'none';
+  if (fixed) keysEl.style.top = H - 50 + 'px', keysEl.style.bottom = 'auto', pc.style.left = (W - 420*k) + 'px', pc.style.right = 'auto'; if (pc.width !== Math.round(420*k*dpr)){ pc.width = Math.round(420*k*dpr); pc.height = Math.round(900*k*dpr); pc.style.width = 420*k + 'px'; ps = k*dpr; drawBoard(); } cam.aspect = W/H; cam.setViewOffset(W, H, pw/2, 0, W, H); cam.updateProjectionMatrix(); }
+addEventListener('resize', () => resize());
+let drag = null; canvas.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); }); canvas.addEventListener('pointerup', () => drag = null);
+canvas.addEventListener('pointermove', e => { if (!drag) return; const s = new THREE.Spherical().setFromVector3(dir); s.theta -= (e.clientX - drag[0])*.005; s.phi = Math.min(3, Math.max(.08, s.phi - (e.clientY - drag[1])*.005)); dir.setFromSpherical(s).normalize(); drag = [e.clientX, e.clientY]; });
+canvas.addEventListener('wheel', e => { dist = Math.min(1400, Math.max(15, dist*(e.deltaY > 0 ? 1.1 : .9))); e.preventDefault(); }, {passive:false});
+addEventListener('keydown', e => { const k = e.key.toLowerCase(); if (views[k]) setView(k); if (k === 'x') sim.strike(); if (k === 'm') mapping = 3 - mapping; if (k === 's') P.servo = P.servo ? 0 : 1; if (k === 'g') ghostOn = ghostOn ? 0 : 1; if (k === 'b') blink = !blink; if (k === 'l') showLabels = !showLabels; if (k === 'p'){ showPanel = !showPanel; resize(); }
+  if (k === 't') P.lapse = {1:4, 4:16, 16:64}[P.lapse] || 1; if (k === '[' || k === ']'){ P.focus = Math.min(2400, Math.max(400, P.focus + (k === ']' ? 100 : -100))); resolveIn = 0; } if (k === ',' || k === '.') { if (P.servo) P.servo = 0; sim.hand = k === ',' ? -1 : 1; } if (k === ' ') paused = !paused; legend(); });
+addEventListener('keyup', e => { if (e.key === ',' || e.key === '.' || e.key === '<' || e.key === '>') sim.hand = 0; });
+
+// ---------- running ----------
+let resolveIn = 0, panelIn = 0, cost = 0;
+function advance(sec){ for (let left = sec; left > 1e-9;){ const d = Math.min(left, .1); sim.step(d); left -= d; pen.t += d; while (pen.t >= .12){ pen.t -= .12; penTick(); } } }
+{ const pre = num('pre', 14), after = q.has('after') ? num('after', 7) : -1; sim.auto = false; if (after >= 0){ advance(Math.max(0, pre - after)); sim.strike(); advance(after); } else advance(pre); sim.auto = true; if (after < 0) sim.next = sim.t + 40 + 30*sim.rnd(); }
+const tmp = V(0,0,0), mat = new THREE.Matrix4(); let last = performance.now(), frames = 0;
+function frame(now){ const dt = Math.min(.1, Math.max(0, (now - last)/1000)); last = now; if (!freeze && !paused){ const a = performance.now(); advance(dt); cost += ((performance.now() - a) - cost)*.05; }
+  flashNow(); haloG.quaternion.setFromRotationMatrix(mat.makeBasis(tmp.set(...sim.halo.e1).clone(), A3(sim.halo.e2), A3(sim.halo.n))); paint.forEach(f => f()); placeRanges(); aim();
+  glowU.uT.value = sim.t % 600; glowU.uMap.value = mapping; rainM.uniforms.uT.value = sim.t % 600; cloudM.uniforms.uT.value = sim.t; cloudM.uniforms.uF.value = flash; rainM.uniforms.uF.value = flash;
+  if (showPanel){ resolveIn -= dt; if (resolveIn <= 0){ resolveScopes(); resolveIn = .5; panelIn = 0; } panelIn -= dt; if (panelIn <= 0){ drawPanel(); panelIn = .05; } }
+  renderer.render(scene, cam);
+  for (const {p, el} of labels){ tmp.copy(p).project(cam); const on = showLabels && tmp.z < 1; el.style.display = on ? '' : 'none'; if (on){ el.style.left = (tmp.x*.5+.5)*W + 'px'; el.style.top = (-tmp.y*.5+.5)*H + 'px'; } }
+  if (!freeze || ++frames < 2) requestAnimationFrame(frame); else document.title = 'ready'; }
+setView(q.get('view') || 1); legend(); requestAnimationFrame(frame);
+window.__em = { sim, P, step: advance, strike: sim.strike, get cost(){ return cost; }, bench(n = 600){ const a = performance.now(); sim.step(n/60); const b = performance.now(); for (let i = 0; i < 60; i++) paint.forEach(f => f()); const c = performance.now(); for (let i = 0; i < 5; i++) resolveScopes(); const d = performance.now(); for (let i = 0; i < 20; i++) drawPanel(); return { simMsPerFrame:(b-a)/n, encodeMs:(c-b)/60, resolveMs:(d-c)/5, panelMs:(performance.now()-d)/20 }; } };
+if (q.has('bench')) document.title = JSON.stringify(window.__em.bench());
+</script>

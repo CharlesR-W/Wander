@@ -1,0 +1,2961 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="x0"]
+[ext_resource type="Script" path="res://core/kit/room.gd" id="x1"]
+[ext_resource type="Environment" path="res://places/armillary/materials/look_interior.tres" id="x2"]
+[ext_resource type="Material" path="res://places/armillary/materials/cork.tres" id="x3"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_cream.tres" id="x4"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_rib.tres" id="x5"]
+[ext_resource type="Material" path="res://places/armillary/materials/lino.tres" id="x6"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_boards_x.tres" id="x7"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h.tres" id="x8"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_v_local.tres" id="x9"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass.tres" id="x10"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite.tres" id="x11"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_cream_local.tres" id="x12"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_lattice_local.tres" id="x13"]
+[ext_resource type="Material" path="res://places/armillary/materials/glass_thick.tres" id="x14"]
+[ext_resource type="Material" path="res://places/armillary/materials/glass_edge.tres" id="x15"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright.tres" id="x16"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_greygreen.tres" id="x17"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_v.tres" id="x18"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper.tres" id="x19"]
+[ext_resource type="Material" path="res://places/armillary/materials/wool_oat.tres" id="x20"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather.tres" id="x21"]
+[ext_resource type="Material" path="res://places/armillary/materials/wool_navy.tres" id="x22"]
+[ext_resource type="Material" path="res://places/armillary/materials/slate.tres" id="x23"]
+[ext_resource type="FontFile" path="res://assets/shared/fonts/GentiumBookPlus-Italic.ttf" id="xf"]
+[ext_resource type="Material" path="res://places/armillary/materials/felt_green.tres" id="x25"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green.tres" id="x26"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_cream.tres" id="x27"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_chart.tres" id="x28"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/lamps/pendant_green.tscn" id="x29"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/lamps/desk_brass.tscn" id="x30"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/lamps/bulkhead_caged.tscn" id="x31"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/lamps/chart_light.tscn" id="x32"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_boards_z.tres" id="x33"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_lattice.tres" id="x34"]
+[ext_resource type="Material" path="res://places/armillary/materials/ferrite.tres" id="x35"]
+[ext_resource type="Material" path="res://places/armillary/materials/ferrite_plain.tres" id="x36"]
+[ext_resource type="Material" path="res://places/armillary/materials/ferrite_uv.tres" id="x37"]
+
+[sub_resource type="SphereMesh" id="riv"]
+radius = 0.011
+height = 0.014
+radial_segments = 10
+rings = 5
+
+[sub_resource type="FontVariation" id="f"]
+base_font = ExtResource("xf")
+
+[node name="ArmMat" type="Node3D"]
+script = ExtResource("place")
+title = "Armillary materials bench"
+vfog_grid = Vector2i(64, 64)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("x2")
+
+[node name="Spawn" type="Marker3D" parent="."]
+script = ExtResource("x0")
+position = Vector3(0, 0, 3.2)
+kind = "spawn"
+
+[node name="Room" type="Node3D" parent="."]
+script = ExtResource("x1")
+size = Vector3(6, 3, 8)
+thickness = 0.15
+skip_walls = "w"
+footstep = "wood"
+floor_material = ExtResource("x3")
+wall_material = ExtResource("x4")
+ceiling_material = ExtResource("x4")
+trim_material = ExtResource("x5")
+openings = [{"wall": "n", "at": -1.6, "w": 0.9, "h": 2.1, "sill": 0.0, "frame": true}]
+
+[node name="LinoRunner" type="CSGBox3D" parent="."]
+position = Vector3(-0.35, 0.003, 1)
+size = Vector3(1.9, 0.006, 6)
+material = ExtResource("x6")
+use_collision = false
+
+[node name="OakStage" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.006, -3)
+size = Vector3(6, 0.012, 2)
+material = ExtResource("x7")
+use_collision = false
+
+[node name="OakNosing" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.008, -1.99)
+size = Vector3(6, 0.016, 0.05)
+material = ExtResource("x8")
+use_collision = false
+
+[node name="Door" type="CSGBox3D" parent="."]
+position = Vector3(-1.6, 1.045, -4.03)
+size = Vector3(0.88, 2.08, 0.045)
+material = ExtResource("x9")
+use_collision = true
+
+[node name="DoorPlate" type="CSGBox3D" parent="."]
+position = Vector3(-1.25, 1.05, -4)
+size = Vector3(0.05, 0.18, 0.012)
+material = ExtResource("x10")
+use_collision = true
+
+[node name="DoorKnob" type="CSGCylinder3D" parent="."]
+position = Vector3(-1.25, 1.05, -3.965)
+radius = 0.024
+height = 0.05
+sides = 28
+material = ExtResource("x11")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="RibE0" type="CSGBox3D" parent="."]
+position = Vector3(2.94, 1.5, -3.9)
+size = Vector3(0.12, 3, 0.1)
+material = ExtResource("x5")
+use_collision = true
+
+[node name="RibC0" type="CSGBox3D" parent="."]
+position = Vector3(0.3, 2.94, -3.9)
+size = Vector3(5.3, 0.12, 0.1)
+material = ExtResource("x5")
+use_collision = true
+
+[node name="Haunch0" type="CSGBox3D" parent="."]
+position = Vector3(2.72, 2.72, -3.9)
+size = Vector3(0.12, 0.62, 0.1)
+material = ExtResource("x5")
+use_collision = true
+rotation_degrees = Vector3(0, 0, 45)
+
+[node name="RibE1" type="CSGBox3D" parent="."]
+position = Vector3(2.94, 1.5, -1.95)
+size = Vector3(0.12, 3, 0.1)
+material = ExtResource("x5")
+use_collision = true
+
+[node name="RibC1" type="CSGBox3D" parent="."]
+position = Vector3(0.3, 2.94, -1.95)
+size = Vector3(5.3, 0.12, 0.1)
+material = ExtResource("x5")
+use_collision = true
+
+[node name="Haunch1" type="CSGBox3D" parent="."]
+position = Vector3(2.72, 2.72, -1.95)
+size = Vector3(0.12, 0.62, 0.1)
+material = ExtResource("x5")
+use_collision = true
+rotation_degrees = Vector3(0, 0, 45)
+
+[node name="RibE2" type="CSGBox3D" parent="."]
+position = Vector3(2.94, 1.5, 0)
+size = Vector3(0.12, 3, 0.1)
+material = ExtResource("x5")
+use_collision = true
+
+[node name="RibC2" type="CSGBox3D" parent="."]
+position = Vector3(0.3, 2.94, 0)
+size = Vector3(5.3, 0.12, 0.1)
+material = ExtResource("x5")
+use_collision = true
+
+[node name="Haunch2" type="CSGBox3D" parent="."]
+position = Vector3(2.72, 2.72, 0)
+size = Vector3(0.12, 0.62, 0.1)
+material = ExtResource("x5")
+use_collision = true
+rotation_degrees = Vector3(0, 0, 45)
+
+[node name="RibE3" type="CSGBox3D" parent="."]
+position = Vector3(2.94, 1.5, 1.95)
+size = Vector3(0.12, 3, 0.1)
+material = ExtResource("x5")
+use_collision = true
+
+[node name="RibC3" type="CSGBox3D" parent="."]
+position = Vector3(0.3, 2.94, 1.95)
+size = Vector3(5.3, 0.12, 0.1)
+material = ExtResource("x5")
+use_collision = true
+
+[node name="Haunch3" type="CSGBox3D" parent="."]
+position = Vector3(2.72, 2.72, 1.95)
+size = Vector3(0.12, 0.62, 0.1)
+material = ExtResource("x5")
+use_collision = true
+rotation_degrees = Vector3(0, 0, 45)
+
+[node name="RibE4" type="CSGBox3D" parent="."]
+position = Vector3(2.94, 1.5, 3.9)
+size = Vector3(0.12, 3, 0.1)
+material = ExtResource("x5")
+use_collision = true
+
+[node name="RibC4" type="CSGBox3D" parent="."]
+position = Vector3(0.3, 2.94, 3.9)
+size = Vector3(5.3, 0.12, 0.1)
+material = ExtResource("x5")
+use_collision = true
+
+[node name="Haunch4" type="CSGBox3D" parent="."]
+position = Vector3(2.72, 2.72, 3.9)
+size = Vector3(0.12, 0.62, 0.1)
+material = ExtResource("x5")
+use_collision = true
+rotation_degrees = Vector3(0, 0, 45)
+
+[node name="CeilSeam" type="CSGBox3D" parent="."]
+position = Vector3(0, 2.985, 0)
+size = Vector3(0.05, 0.03, 8)
+material = ExtResource("x4")
+use_collision = true
+
+[node name="Conduit" type="CSGCylinder3D" parent="."]
+position = Vector3(0.28, 2.86, 0)
+radius = 0.018
+height = 7.8
+sides = 28
+material = ExtResource("x5")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Conduit2" type="CSGCylinder3D" parent="."]
+position = Vector3(0.36, 2.86, 0)
+radius = 0.012
+height = 7.8
+sides = 28
+material = ExtResource("x10")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="WestLow" type="CSGBox3D" parent="."]
+position = Vector3(-3.05, 0.42, 0)
+size = Vector3(0.12, 0.84, 8)
+material = ExtResource("x4")
+use_collision = true
+
+[node name="Sill" type="CSGBox3D" parent="."]
+position = Vector3(-2.93, 0.87, 0)
+size = Vector3(0.36, 0.05, 8)
+material = ExtResource("x4")
+use_collision = true
+
+[node name="WestSkirt" type="CSGBox3D" parent="."]
+position = Vector3(-2.98, 0.06, 0)
+size = Vector3(0.03, 0.12, 8)
+material = ExtResource("x5")
+use_collision = true
+
+[node name="Window" type="Node3D" parent="."]
+position = Vector3(-3, 0.89, 0)
+rotation_degrees = Vector3(0, 0, -18)
+
+[node name="Mullion0" type="CSGBox3D" parent="Window"]
+position = Vector3(0, 1.1093, -4)
+size = Vector3(0.16, 2.2186, 0.13)
+material = ExtResource("x12")
+use_collision = true
+
+[node name="Bar0" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.03, 1.1093, -4)
+size = Vector3(0.2, 2.2186, 0.06)
+material = ExtResource("x13")
+use_collision = true
+
+[node name="Mullion1" type="CSGBox3D" parent="Window"]
+position = Vector3(0, 1.1093, -2.4)
+size = Vector3(0.16, 2.2186, 0.13)
+material = ExtResource("x12")
+use_collision = true
+
+[node name="Bar1" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.03, 1.1093, -2.4)
+size = Vector3(0.2, 2.2186, 0.06)
+material = ExtResource("x13")
+use_collision = true
+
+[node name="Mullion2" type="CSGBox3D" parent="Window"]
+position = Vector3(0, 1.1093, -0.8)
+size = Vector3(0.16, 2.2186, 0.13)
+material = ExtResource("x12")
+use_collision = true
+
+[node name="Bar2" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.03, 1.1093, -0.8)
+size = Vector3(0.2, 2.2186, 0.06)
+material = ExtResource("x13")
+use_collision = true
+
+[node name="Mullion3" type="CSGBox3D" parent="Window"]
+position = Vector3(0, 1.1093, 0.8)
+size = Vector3(0.16, 2.2186, 0.13)
+material = ExtResource("x12")
+use_collision = true
+
+[node name="Bar3" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.03, 1.1093, 0.8)
+size = Vector3(0.2, 2.2186, 0.06)
+material = ExtResource("x13")
+use_collision = true
+
+[node name="Mullion4" type="CSGBox3D" parent="Window"]
+position = Vector3(0, 1.1093, 2.4)
+size = Vector3(0.16, 2.2186, 0.13)
+material = ExtResource("x12")
+use_collision = true
+
+[node name="Bar4" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.03, 1.1093, 2.4)
+size = Vector3(0.2, 2.2186, 0.06)
+material = ExtResource("x13")
+use_collision = true
+
+[node name="Mullion5" type="CSGBox3D" parent="Window"]
+position = Vector3(0, 1.1093, 4)
+size = Vector3(0.16, 2.2186, 0.13)
+material = ExtResource("x12")
+use_collision = true
+
+[node name="Bar5" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.03, 1.1093, 4)
+size = Vector3(0.2, 2.2186, 0.06)
+material = ExtResource("x13")
+use_collision = true
+
+[node name="Trans0" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.02, 0.04, 0)
+size = Vector3(0.13, 0.07, 8)
+material = ExtResource("x13")
+use_collision = true
+
+[node name="Trans1" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.02, 1.3755, 0)
+size = Vector3(0.13, 0.07, 8)
+material = ExtResource("x13")
+use_collision = true
+
+[node name="Trans2" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.02, 2.1786, 0)
+size = Vector3(0.13, 0.07, 8)
+material = ExtResource("x13")
+use_collision = true
+
+[node name="Pane00" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.05, 0.7078, -3.2)
+size = Vector3(0.03, 1.2655, 1.48)
+material = ExtResource("x14")
+use_collision = true
+
+[node name="Edge00" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.05, 0.081, -3.2)
+size = Vector3(0.032, 0.012, 1.47)
+material = ExtResource("x15")
+use_collision = false
+
+[node name="Pane01" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.05, 1.7771, -3.2)
+size = Vector3(0.03, 0.7331, 1.48)
+material = ExtResource("x14")
+use_collision = true
+
+[node name="Edge01" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.05, 1.4165, -3.2)
+size = Vector3(0.032, 0.012, 1.47)
+material = ExtResource("x15")
+use_collision = false
+
+[node name="Pane10" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.05, 0.7078, -1.6)
+size = Vector3(0.03, 1.2655, 1.48)
+material = ExtResource("x14")
+use_collision = true
+
+[node name="Edge10" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.05, 0.081, -1.6)
+size = Vector3(0.032, 0.012, 1.47)
+material = ExtResource("x15")
+use_collision = false
+
+[node name="Pane11" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.05, 1.7771, -1.6)
+size = Vector3(0.03, 0.7331, 1.48)
+material = ExtResource("x14")
+use_collision = true
+
+[node name="Edge11" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.05, 1.4165, -1.6)
+size = Vector3(0.032, 0.012, 1.47)
+material = ExtResource("x15")
+use_collision = false
+
+[node name="Pane20" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.05, 0.7078, 0)
+size = Vector3(0.03, 1.2655, 1.48)
+material = ExtResource("x14")
+use_collision = true
+
+[node name="Edge20" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.05, 0.081, 0)
+size = Vector3(0.032, 0.012, 1.47)
+material = ExtResource("x15")
+use_collision = false
+
+[node name="Pane21" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.05, 1.7771, 0)
+size = Vector3(0.03, 0.7331, 1.48)
+material = ExtResource("x14")
+use_collision = true
+
+[node name="Edge21" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.05, 1.4165, 0)
+size = Vector3(0.032, 0.012, 1.47)
+material = ExtResource("x15")
+use_collision = false
+
+[node name="Pane30" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.05, 0.7078, 1.6)
+size = Vector3(0.03, 1.2655, 1.48)
+material = ExtResource("x14")
+use_collision = true
+
+[node name="Edge30" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.05, 0.081, 1.6)
+size = Vector3(0.032, 0.012, 1.47)
+material = ExtResource("x15")
+use_collision = false
+
+[node name="Pane31" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.05, 1.7771, 1.6)
+size = Vector3(0.03, 0.7331, 1.48)
+material = ExtResource("x14")
+use_collision = true
+
+[node name="Edge31" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.05, 1.4165, 1.6)
+size = Vector3(0.032, 0.012, 1.47)
+material = ExtResource("x15")
+use_collision = false
+
+[node name="Pane40" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.05, 0.7078, 3.2)
+size = Vector3(0.03, 1.2655, 1.48)
+material = ExtResource("x14")
+use_collision = true
+
+[node name="Edge40" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.05, 0.081, 3.2)
+size = Vector3(0.032, 0.012, 1.47)
+material = ExtResource("x15")
+use_collision = false
+
+[node name="Pane41" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.05, 1.7771, 3.2)
+size = Vector3(0.03, 0.7331, 1.48)
+material = ExtResource("x14")
+use_collision = true
+
+[node name="Edge41" type="CSGBox3D" parent="Window"]
+position = Vector3(-0.05, 1.4165, 3.2)
+size = Vector3(0.032, 0.012, 1.47)
+material = ExtResource("x15")
+use_collision = false
+
+[node name="Riv0a0" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.15, -2.448)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv0a1" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.3898, -2.448)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv0a2" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.6296, -2.448)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv0a3" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.8695, -2.448)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv0a4" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.1093, -2.448)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv0a5" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.3491, -2.448)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv0a6" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.5889, -2.448)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv0a7" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.8288, -2.448)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv0a8" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 2.0686, -2.448)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv0b0" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.15, -2.352)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv0b1" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.3898, -2.352)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv0b2" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.6296, -2.352)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv0b3" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.8695, -2.352)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv0b4" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.1093, -2.352)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv0b5" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.3491, -2.352)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv0b6" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.5889, -2.352)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv0b7" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.8288, -2.352)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv0b8" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 2.0686, -2.352)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv1a0" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.15, -0.848)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv1a1" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.3898, -0.848)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv1a2" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.6296, -0.848)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv1a3" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.8695, -0.848)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv1a4" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.1093, -0.848)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv1a5" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.3491, -0.848)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv1a6" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.5889, -0.848)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv1a7" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.8288, -0.848)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv1a8" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 2.0686, -0.848)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv1b0" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.15, -0.752)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv1b1" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.3898, -0.752)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv1b2" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.6296, -0.752)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv1b3" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.8695, -0.752)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv1b4" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.1093, -0.752)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv1b5" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.3491, -0.752)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv1b6" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.5889, -0.752)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv1b7" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.8288, -0.752)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv1b8" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 2.0686, -0.752)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv2a0" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.15, 0.752)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv2a1" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.3898, 0.752)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv2a2" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.6296, 0.752)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv2a3" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.8695, 0.752)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv2a4" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.1093, 0.752)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv2a5" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.3491, 0.752)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv2a6" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.5889, 0.752)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv2a7" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.8288, 0.752)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv2a8" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 2.0686, 0.752)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv2b0" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.15, 0.848)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv2b1" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.3898, 0.848)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv2b2" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.6296, 0.848)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv2b3" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.8695, 0.848)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv2b4" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.1093, 0.848)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv2b5" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.3491, 0.848)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv2b6" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.5889, 0.848)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv2b7" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.8288, 0.848)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv2b8" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 2.0686, 0.848)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv3a0" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.15, 2.352)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv3a1" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.3898, 2.352)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv3a2" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.6296, 2.352)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv3a3" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.8695, 2.352)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv3a4" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.1093, 2.352)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv3a5" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.3491, 2.352)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv3a6" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.5889, 2.352)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv3a7" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.8288, 2.352)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv3a8" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 2.0686, 2.352)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv3b0" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.15, 2.448)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv3b1" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.3898, 2.448)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv3b2" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.6296, 2.448)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv3b3" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 0.8695, 2.448)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv3b4" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.1093, 2.448)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv3b5" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.3491, 2.448)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv3b6" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.5889, 2.448)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv3b7" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 1.8288, 2.448)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Riv3b8" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.081, 2.0686, 2.448)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("riv")
+material_override = ExtResource("x12")
+
+[node name="Rail" type="CSGCylinder3D" parent="."]
+position = Vector3(-2.72, 1.02, 0)
+radius = 0.02
+height = 7.8
+sides = 28
+material = ExtResource("x16")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="RailPost0" type="CSGCylinder3D" parent="."]
+position = Vector3(-2.78, 0.95, -3.2)
+radius = 0.014
+height = 0.14
+sides = 28
+material = ExtResource("x16")
+rotation_degrees = Vector3(0, 0, -35)
+
+[node name="RailPost1" type="CSGCylinder3D" parent="."]
+position = Vector3(-2.78, 0.95, -1.6)
+radius = 0.014
+height = 0.14
+sides = 28
+material = ExtResource("x16")
+rotation_degrees = Vector3(0, 0, -35)
+
+[node name="RailPost2" type="CSGCylinder3D" parent="."]
+position = Vector3(-2.78, 0.95, 0)
+radius = 0.014
+height = 0.14
+sides = 28
+material = ExtResource("x16")
+rotation_degrees = Vector3(0, 0, -35)
+
+[node name="RailPost3" type="CSGCylinder3D" parent="."]
+position = Vector3(-2.78, 0.95, 1.6)
+radius = 0.014
+height = 0.14
+sides = 28
+material = ExtResource("x16")
+rotation_degrees = Vector3(0, 0, -35)
+
+[node name="RailPost4" type="CSGCylinder3D" parent="."]
+position = Vector3(-2.78, 0.95, 3.2)
+radius = 0.014
+height = 0.14
+sides = 28
+material = ExtResource("x16")
+rotation_degrees = Vector3(0, 0, -35)
+
+[node name="Bench" type="CSGBox3D" parent="."]
+position = Vector3(-2.62, 0.23, 1.7)
+size = Vector3(0.6, 0.44, 3.2)
+material = ExtResource("x17")
+use_collision = true
+
+[node name="BenchTop" type="CSGBox3D" parent="."]
+position = Vector3(-2.61, 0.465, 1.7)
+size = Vector3(0.66, 0.04, 3.26)
+material = ExtResource("x18")
+use_collision = true
+
+[node name="BenchDr0" type="CSGBox3D" parent="."]
+position = Vector3(-2.312, 0.25, 0.65)
+size = Vector3(0.02, 0.32, 0.96)
+material = ExtResource("x17")
+use_collision = true
+
+[node name="BenchPull0" type="CSGBox3D" parent="."]
+position = Vector3(-2.3, 0.28, 0.65)
+size = Vector3(0.012, 0.045, 0.09)
+material = ExtResource("x10")
+use_collision = true
+
+[node name="BenchCard0" type="CSGBox3D" parent="."]
+position = Vector3(-2.293, 0.28, 0.65)
+size = Vector3(0.002, 0.028, 0.065)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="BenchDr1" type="CSGBox3D" parent="."]
+position = Vector3(-2.312, 0.25, 1.7)
+size = Vector3(0.02, 0.32, 0.96)
+material = ExtResource("x17")
+use_collision = true
+
+[node name="BenchPull1" type="CSGBox3D" parent="."]
+position = Vector3(-2.3, 0.28, 1.7)
+size = Vector3(0.012, 0.045, 0.09)
+material = ExtResource("x10")
+use_collision = true
+
+[node name="BenchCard1" type="CSGBox3D" parent="."]
+position = Vector3(-2.293, 0.28, 1.7)
+size = Vector3(0.002, 0.028, 0.065)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="BenchDr2" type="CSGBox3D" parent="."]
+position = Vector3(-2.312, 0.25, 2.75)
+size = Vector3(0.02, 0.32, 0.96)
+material = ExtResource("x17")
+use_collision = true
+
+[node name="BenchPull2" type="CSGBox3D" parent="."]
+position = Vector3(-2.3, 0.28, 2.75)
+size = Vector3(0.012, 0.045, 0.09)
+material = ExtResource("x10")
+use_collision = true
+
+[node name="BenchCard2" type="CSGBox3D" parent="."]
+position = Vector3(-2.293, 0.28, 2.75)
+size = Vector3(0.002, 0.028, 0.065)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="Bedroll" type="CSGCylinder3D" parent="."]
+position = Vector3(-2.6, 0.635, 1.1)
+radius = 0.15
+height = 0.75
+sides = 28
+material = ExtResource("x20")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Strap0" type="CSGCylinder3D" parent="."]
+position = Vector3(-2.6, 0.635, 0.87)
+radius = 0.155
+height = 0.035
+sides = 28
+material = ExtResource("x21")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Strap1" type="CSGCylinder3D" parent="."]
+position = Vector3(-2.6, 0.635, 1.33)
+radius = 0.155
+height = 0.035
+sides = 28
+material = ExtResource("x21")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Blanket0" type="CSGBox3D" parent="."]
+position = Vector3(-2.6, 0.522, 2)
+size = Vector3(0.46, 0.07, 0.62)
+material = ExtResource("x22")
+use_collision = true
+
+[node name="Blanket1" type="CSGBox3D" parent="."]
+position = Vector3(-2.6, 0.585, 2)
+size = Vector3(0.45, 0.06, 0.605)
+material = ExtResource("x20")
+use_collision = true
+
+[node name="Blanket2" type="CSGBox3D" parent="."]
+position = Vector3(-2.6, 0.648, 2)
+size = Vector3(0.44, 0.05, 0.59)
+material = ExtResource("x22")
+use_collision = true
+
+[node name="Cab0" type="CSGBox3D" parent="."]
+position = Vector3(2.66, 0.45, -0.97)
+size = Vector3(0.44, 0.9, 1.84)
+material = ExtResource("x17")
+use_collision = true
+
+[node name="CabTop0" type="CSGBox3D" parent="."]
+position = Vector3(2.645, 0.915, -0.97)
+size = Vector3(0.5, 0.035, 1.86)
+material = ExtResource("x8")
+use_collision = true
+
+[node name="CabDr00" type="CSGBox3D" parent="."]
+position = Vector3(2.432, 0.24, -1.43)
+size = Vector3(0.02, 0.395, 0.89)
+material = ExtResource("x17")
+use_collision = true
+
+[node name="Pull00" type="CSGBox3D" parent="."]
+position = Vector3(2.42, 0.29, -1.43)
+size = Vector3(0.012, 0.05, 0.1)
+material = ExtResource("x10")
+use_collision = true
+
+[node name="Card00" type="CSGBox3D" parent="."]
+position = Vector3(2.4125, 0.29, -1.43)
+size = Vector3(0.003, 0.032, 0.075)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="CabDr01" type="CSGBox3D" parent="."]
+position = Vector3(2.432, 0.24, -0.51)
+size = Vector3(0.02, 0.395, 0.89)
+material = ExtResource("x17")
+use_collision = true
+
+[node name="Pull01" type="CSGBox3D" parent="."]
+position = Vector3(2.42, 0.29, -0.51)
+size = Vector3(0.012, 0.05, 0.1)
+material = ExtResource("x10")
+use_collision = true
+
+[node name="Card01" type="CSGBox3D" parent="."]
+position = Vector3(2.4125, 0.29, -0.51)
+size = Vector3(0.003, 0.032, 0.075)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="CabDr02" type="CSGBox3D" parent="."]
+position = Vector3(2.432, 0.66, -1.43)
+size = Vector3(0.02, 0.395, 0.89)
+material = ExtResource("x17")
+use_collision = true
+
+[node name="Pull02" type="CSGBox3D" parent="."]
+position = Vector3(2.42, 0.71, -1.43)
+size = Vector3(0.012, 0.05, 0.1)
+material = ExtResource("x10")
+use_collision = true
+
+[node name="Card02" type="CSGBox3D" parent="."]
+position = Vector3(2.4125, 0.71, -1.43)
+size = Vector3(0.003, 0.032, 0.075)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="CabDr03" type="CSGBox3D" parent="."]
+position = Vector3(2.432, 0.66, -0.51)
+size = Vector3(0.02, 0.395, 0.89)
+material = ExtResource("x17")
+use_collision = true
+
+[node name="Pull03" type="CSGBox3D" parent="."]
+position = Vector3(2.42, 0.71, -0.51)
+size = Vector3(0.012, 0.05, 0.1)
+material = ExtResource("x10")
+use_collision = true
+
+[node name="Card03" type="CSGBox3D" parent="."]
+position = Vector3(2.4125, 0.71, -0.51)
+size = Vector3(0.003, 0.032, 0.075)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="Cab1" type="CSGBox3D" parent="."]
+position = Vector3(2.66, 0.45, 0.97)
+size = Vector3(0.44, 0.9, 1.84)
+material = ExtResource("x17")
+use_collision = true
+
+[node name="CabTop1" type="CSGBox3D" parent="."]
+position = Vector3(2.645, 0.915, 0.97)
+size = Vector3(0.5, 0.035, 1.86)
+material = ExtResource("x8")
+use_collision = true
+
+[node name="CabDr10" type="CSGBox3D" parent="."]
+position = Vector3(2.432, 0.24, 0.51)
+size = Vector3(0.02, 0.395, 0.89)
+material = ExtResource("x17")
+use_collision = true
+
+[node name="Pull10" type="CSGBox3D" parent="."]
+position = Vector3(2.42, 0.29, 0.51)
+size = Vector3(0.012, 0.05, 0.1)
+material = ExtResource("x10")
+use_collision = true
+
+[node name="Card10" type="CSGBox3D" parent="."]
+position = Vector3(2.4125, 0.29, 0.51)
+size = Vector3(0.003, 0.032, 0.075)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="CabDr11" type="CSGBox3D" parent="."]
+position = Vector3(2.432, 0.24, 1.43)
+size = Vector3(0.02, 0.395, 0.89)
+material = ExtResource("x17")
+use_collision = true
+
+[node name="Pull11" type="CSGBox3D" parent="."]
+position = Vector3(2.42, 0.29, 1.43)
+size = Vector3(0.012, 0.05, 0.1)
+material = ExtResource("x10")
+use_collision = true
+
+[node name="Card11" type="CSGBox3D" parent="."]
+position = Vector3(2.4125, 0.29, 1.43)
+size = Vector3(0.003, 0.032, 0.075)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="CabDr12" type="CSGBox3D" parent="."]
+position = Vector3(2.432, 0.66, 0.51)
+size = Vector3(0.02, 0.395, 0.89)
+material = ExtResource("x17")
+use_collision = true
+
+[node name="Pull12" type="CSGBox3D" parent="."]
+position = Vector3(2.42, 0.71, 0.51)
+size = Vector3(0.012, 0.05, 0.1)
+material = ExtResource("x10")
+use_collision = true
+
+[node name="Card12" type="CSGBox3D" parent="."]
+position = Vector3(2.4125, 0.71, 0.51)
+size = Vector3(0.003, 0.032, 0.075)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="CabDr13" type="CSGBox3D" parent="."]
+position = Vector3(2.432, 0.66, 1.43)
+size = Vector3(0.02, 0.395, 0.89)
+material = ExtResource("x17")
+use_collision = true
+
+[node name="Pull13" type="CSGBox3D" parent="."]
+position = Vector3(2.42, 0.71, 1.43)
+size = Vector3(0.012, 0.05, 0.1)
+material = ExtResource("x10")
+use_collision = true
+
+[node name="Card13" type="CSGBox3D" parent="."]
+position = Vector3(2.4125, 0.71, 1.43)
+size = Vector3(0.003, 0.032, 0.075)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="Cab2" type="CSGBox3D" parent="."]
+position = Vector3(2.66, 0.45, 2.92)
+size = Vector3(0.44, 0.9, 1.84)
+material = ExtResource("x17")
+use_collision = true
+
+[node name="CabTop2" type="CSGBox3D" parent="."]
+position = Vector3(2.645, 0.915, 2.92)
+size = Vector3(0.5, 0.035, 1.86)
+material = ExtResource("x8")
+use_collision = true
+
+[node name="CabDr20" type="CSGBox3D" parent="."]
+position = Vector3(2.432, 0.24, 2.46)
+size = Vector3(0.02, 0.395, 0.89)
+material = ExtResource("x17")
+use_collision = true
+
+[node name="Pull20" type="CSGBox3D" parent="."]
+position = Vector3(2.42, 0.29, 2.46)
+size = Vector3(0.012, 0.05, 0.1)
+material = ExtResource("x10")
+use_collision = true
+
+[node name="Card20" type="CSGBox3D" parent="."]
+position = Vector3(2.4125, 0.29, 2.46)
+size = Vector3(0.003, 0.032, 0.075)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="CabDr21" type="CSGBox3D" parent="."]
+position = Vector3(2.432, 0.24, 3.38)
+size = Vector3(0.02, 0.395, 0.89)
+material = ExtResource("x17")
+use_collision = true
+
+[node name="Pull21" type="CSGBox3D" parent="."]
+position = Vector3(2.42, 0.29, 3.38)
+size = Vector3(0.012, 0.05, 0.1)
+material = ExtResource("x10")
+use_collision = true
+
+[node name="Card21" type="CSGBox3D" parent="."]
+position = Vector3(2.4125, 0.29, 3.38)
+size = Vector3(0.003, 0.032, 0.075)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="CabDr22" type="CSGBox3D" parent="."]
+position = Vector3(2.432, 0.66, 2.46)
+size = Vector3(0.02, 0.395, 0.89)
+material = ExtResource("x17")
+use_collision = true
+
+[node name="Pull22" type="CSGBox3D" parent="."]
+position = Vector3(2.42, 0.71, 2.46)
+size = Vector3(0.012, 0.05, 0.1)
+material = ExtResource("x10")
+use_collision = true
+
+[node name="Card22" type="CSGBox3D" parent="."]
+position = Vector3(2.4125, 0.71, 2.46)
+size = Vector3(0.003, 0.032, 0.075)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="CabDr23" type="CSGBox3D" parent="."]
+position = Vector3(2.432, 0.66, 3.38)
+size = Vector3(0.02, 0.395, 0.89)
+material = ExtResource("x17")
+use_collision = true
+
+[node name="Pull23" type="CSGBox3D" parent="."]
+position = Vector3(2.42, 0.71, 3.38)
+size = Vector3(0.012, 0.05, 0.1)
+material = ExtResource("x10")
+use_collision = true
+
+[node name="Card23" type="CSGBox3D" parent="."]
+position = Vector3(2.4125, 0.71, 3.38)
+size = Vector3(0.003, 0.032, 0.075)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="BoardPanel" type="CSGBox3D" parent="."]
+position = Vector3(2.93, 1.69, 0)
+size = Vector3(0.05, 1.54, 3.75)
+material = ExtResource("x18")
+use_collision = true
+
+[node name="Board" type="CSGBox3D" parent="."]
+position = Vector3(2.89, 1.66, 0)
+size = Vector3(0.03, 1.14, 2.5)
+material = ExtResource("x23")
+use_collision = true
+
+[node name="BoardFrT" type="CSGBox3D" parent="."]
+position = Vector3(2.875, 2.255, 0)
+size = Vector3(0.05, 0.07, 2.64)
+material = ExtResource("x8")
+use_collision = true
+
+[node name="BoardFrB" type="CSGBox3D" parent="."]
+position = Vector3(2.86, 1.065, 0)
+size = Vector3(0.08, 0.05, 2.64)
+material = ExtResource("x8")
+use_collision = true
+
+[node name="BoardFrL" type="CSGBox3D" parent="."]
+position = Vector3(2.875, 1.66, -1.285)
+size = Vector3(0.05, 1.14, 0.07)
+material = ExtResource("x18")
+use_collision = true
+
+[node name="BoardFrR" type="CSGBox3D" parent="."]
+position = Vector3(2.875, 1.66, 1.285)
+size = Vector3(0.05, 1.14, 0.07)
+material = ExtResource("x18")
+use_collision = true
+
+[node name="Chalk0" type="Label3D" parent="."]
+position = Vector3(2.872, 1.98, -0.6)
+rotation_degrees = Vector3(0, -90, 1)
+text = "∇ × E = − ∂B/∂t"
+font = SubResource("f")
+font_size = 96
+pixel_size = 0.0011
+outline_size = 0
+shaded = true
+modulate = Color(0.8, 0.8, 0.76, 0.8)
+texture_filter = 5
+
+[node name="Chalk1" type="Label3D" parent="."]
+position = Vector3(2.872, 1.72, -0.62)
+rotation_degrees = Vector3(0, -90, 0.2)
+text = "Φ = ∮ A · dl"
+font = SubResource("f")
+font_size = 96
+pixel_size = 0.0011
+outline_size = 0
+shaded = true
+modulate = Color(0.8, 0.8, 0.76, 0.8)
+texture_filter = 5
+
+[node name="Chalk2" type="Label3D" parent="."]
+position = Vector3(2.872, 1.44, -0.18)
+rotation_degrees = Vector3(0, -90, -0.6)
+text = "ε = − dΦ/dt = − N A (dB/dt) cos θ"
+font = SubResource("f")
+font_size = 96
+pixel_size = 0.0011
+outline_size = 0
+shaded = true
+modulate = Color(0.8, 0.8, 0.76, 0.8)
+texture_filter = 5
+
+[node name="CaseBack" type="CSGBox3D" parent="."]
+position = Vector3(2.94, 1.95, 2.92)
+size = Vector3(0.03, 2, 1.84)
+material = ExtResource("x18")
+use_collision = true
+
+[node name="Shelf0" type="CSGBox3D" parent="."]
+position = Vector3(2.79, 1.45, 2.92)
+size = Vector3(0.3, 0.03, 1.84)
+material = ExtResource("x8")
+use_collision = true
+
+[node name="Shelf1" type="CSGBox3D" parent="."]
+position = Vector3(2.79, 1.95, 2.92)
+size = Vector3(0.3, 0.03, 1.84)
+material = ExtResource("x8")
+use_collision = true
+
+[node name="Shelf2" type="CSGBox3D" parent="."]
+position = Vector3(2.79, 2.45, 2.92)
+size = Vector3(0.3, 0.03, 1.84)
+material = ExtResource("x8")
+use_collision = true
+
+[node name="Bk0_2100" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.0668, 2.1161)
+size = Vector3(0.17, 0.2535, 0.0302)
+material = ExtResource("x22")
+use_collision = false
+
+[node name="Bk0_2132" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.0682, 2.1517)
+size = Vector3(0.17, 0.2565, 0.0369)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="Bk0_2351" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.0554, 2.3764)
+size = Vector3(0.17, 0.2307, 0.0471)
+material = ExtResource("x25")
+use_collision = false
+
+[node name="Bk0_2401" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.0666, 2.4247)
+size = Vector3(0.17, 0.2533, 0.0437)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="Bk0_2447" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.051, 2.4701)
+size = Vector3(0.17, 0.222, 0.0415)
+material = ExtResource("x25")
+use_collision = false
+
+[node name="Bk0_2492" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.0747, 2.5125)
+size = Vector3(0.17, 0.2693, 0.0383)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk0_2532" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.0467, 2.5597)
+size = Vector3(0.17, 0.2134, 0.0505)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk0_2586" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.0688, 2.6031)
+size = Vector3(0.17, 0.2576, 0.0311)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk0_2619" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.0608, 2.646)
+size = Vector3(0.17, 0.2416, 0.0495)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="Bk0_2672" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.0802, 2.6988)
+size = Vector3(0.17, 0.2803, 0.0499)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk0_2905" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.0553, 2.9253)
+size = Vector3(0.17, 0.2306, 0.0375)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk0_2945" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.0618, 2.9705)
+size = Vector3(0.17, 0.2437, 0.0476)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk0_2995" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.0613, 3.0164)
+size = Vector3(0.17, 0.2426, 0.0386)
+material = ExtResource("x25")
+use_collision = false
+
+[node name="Bk0_3036" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.0822, 3.0596)
+size = Vector3(0.17, 0.2843, 0.0427)
+material = ExtResource("x22")
+use_collision = false
+
+[node name="Bk0_3082" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.0515, 3.1049)
+size = Vector3(0.17, 0.223, 0.0424)
+material = ExtResource("x22")
+use_collision = false
+
+[node name="Bk0_3127" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.0678, 3.1536)
+size = Vector3(0.17, 0.2555, 0.049)
+material = ExtResource("x25")
+use_collision = false
+
+[node name="Bk0_3179" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.0557, 3.207)
+size = Vector3(0.17, 0.2314, 0.0514)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk0_3234" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.0846, 3.2596)
+size = Vector3(0.17, 0.2892, 0.0476)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk0_3284" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.0809, 3.2984)
+size = Vector3(0.17, 0.2818, 0.0254)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk0_3311" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.0799, 3.3359)
+size = Vector3(0.17, 0.2798, 0.0452)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk0_3359" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.0601, 3.3839)
+size = Vector3(0.17, 0.2402, 0.045)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="Bk0_3407" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.0842, 3.4335)
+size = Vector3(0.17, 0.2885, 0.0483)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="Bk0_3459" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.0453, 3.4723)
+size = Vector3(0.17, 0.2106, 0.0245)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk0_3485" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.0529, 3.4983)
+size = Vector3(0.17, 0.2258, 0.0244)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk0_3511" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.0726, 3.5277)
+size = Vector3(0.17, 0.2652, 0.0309)
+material = ExtResource("x22")
+use_collision = false
+
+[node name="Bk0_3544" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.0809, 3.571)
+size = Vector3(0.17, 0.2817, 0.0505)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk0_3597" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.0604, 3.6235)
+size = Vector3(0.17, 0.2409, 0.048)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="Bk0_3649" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.0839, 3.6631)
+size = Vector3(0.17, 0.2878, 0.0264)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="Bk0_3677" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.0736, 3.6991)
+size = Vector3(0.17, 0.2672, 0.0414)
+material = ExtResource("x22")
+use_collision = false
+
+[node name="Bk1_2100" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.5821, 2.1164)
+size = Vector3(0.17, 0.2342, 0.0308)
+material = ExtResource("x22")
+use_collision = false
+
+[node name="Bk1_2312" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.5932, 2.3315)
+size = Vector3(0.17, 0.2564, 0.0352)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk1_2350" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.5753, 2.3715)
+size = Vector3(0.17, 0.2207, 0.0401)
+material = ExtResource("x22")
+use_collision = false
+
+[node name="Bk1_2392" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.5841, 2.4156)
+size = Vector3(0.17, 0.2382, 0.0427)
+material = ExtResource("x22")
+use_collision = false
+
+[node name="Bk1_2438" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.5724, 2.4511)
+size = Vector3(0.17, 0.2148, 0.0241)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk1_2463" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.5883, 2.4802)
+size = Vector3(0.17, 0.2465, 0.0306)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="Bk1_2496" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.5774, 2.5116)
+size = Vector3(0.17, 0.2248, 0.0285)
+material = ExtResource("x22")
+use_collision = false
+
+[node name="Bk1_2526" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.6015, 2.5432)
+size = Vector3(0.17, 0.273, 0.0309)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk1_2559" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.5928, 2.5726)
+size = Vector3(0.17, 0.2555, 0.0243)
+material = ExtResource("x25")
+use_collision = false
+
+[node name="Bk1_2585" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.6022, 2.6013)
+size = Vector3(0.17, 0.2743, 0.0298)
+material = ExtResource("x25")
+use_collision = false
+
+[node name="Bk1_2617" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.596, 2.6399)
+size = Vector3(0.17, 0.262, 0.0426)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk1_2662" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.5834, 2.6799)
+size = Vector3(0.17, 0.2367, 0.0326)
+material = ExtResource("x25")
+use_collision = false
+
+[node name="Bk1_2697" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.5768, 2.7225)
+size = Vector3(0.17, 0.2235, 0.0476)
+material = ExtResource("x22")
+use_collision = false
+
+[node name="Bk1_2747" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.5927, 2.7636)
+size = Vector3(0.17, 0.2555, 0.0296)
+material = ExtResource("x22")
+use_collision = false
+
+[node name="Bk1_2779" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.5912, 2.7937)
+size = Vector3(0.17, 0.2524, 0.0269)
+material = ExtResource("x25")
+use_collision = false
+
+[node name="Bk1_2808" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.593, 2.8331)
+size = Vector3(0.17, 0.256, 0.0471)
+material = ExtResource("x22")
+use_collision = false
+
+[node name="Bk1_2858" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.5734, 2.883)
+size = Vector3(0.17, 0.2168, 0.0468)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="Bk1_2907" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.5817, 2.9224)
+size = Vector3(0.17, 0.2334, 0.0272)
+material = ExtResource("x22")
+use_collision = false
+
+[node name="Bk1_2936" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.5816, 2.9589)
+size = Vector3(0.17, 0.2332, 0.0414)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="Bk1_2980" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.5762, 3.0072)
+size = Vector3(0.17, 0.2225, 0.0495)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk1_3033" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.5949, 3.0585)
+size = Vector3(0.17, 0.2598, 0.047)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="Bk1_3083" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.6071, 3.1102)
+size = Vector3(0.17, 0.2842, 0.0503)
+material = ExtResource("x25")
+use_collision = false
+
+[node name="Bk1_3316" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.6001, 3.3363)
+size = Vector3(0.17, 0.2703, 0.0364)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="Bk1_3355" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.6056, 3.3763)
+size = Vector3(0.17, 0.2812, 0.0388)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk1_3396" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.5748, 3.424)
+size = Vector3(0.17, 0.2196, 0.0509)
+material = ExtResource("x25")
+use_collision = false
+
+[node name="Bk1_3631" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.5977, 3.6572)
+size = Vector3(0.17, 0.2655, 0.049)
+material = ExtResource("x25")
+use_collision = false
+
+[node name="Bk1_3683" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 1.5931, 3.7092)
+size = Vector3(0.17, 0.2562, 0.0489)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk2_2100" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.0901, 2.1143)
+size = Vector3(0.17, 0.2503, 0.0269)
+material = ExtResource("x25")
+use_collision = false
+
+[node name="Bk2_2128" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.0866, 2.149)
+size = Vector3(0.17, 0.2431, 0.0383)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="Bk2_2169" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.1089, 2.1838)
+size = Vector3(0.17, 0.2878, 0.027)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="Bk2_2198" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.0841, 2.2224)
+size = Vector3(0.17, 0.2381, 0.0456)
+material = ExtResource("x25")
+use_collision = false
+
+[node name="Bk2_2246" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.0748, 2.2724)
+size = Vector3(0.17, 0.2195, 0.0485)
+material = ExtResource("x25")
+use_collision = false
+
+[node name="Bk2_2298" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.1022, 2.3246)
+size = Vector3(0.17, 0.2745, 0.0495)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk2_2350" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.086, 2.372)
+size = Vector3(0.17, 0.242, 0.0396)
+material = ExtResource("x22")
+use_collision = false
+
+[node name="Bk2_2393" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.0908, 2.4148)
+size = Vector3(0.17, 0.2516, 0.0409)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk2_2436" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.0701, 2.4607)
+size = Vector3(0.17, 0.2101, 0.0454)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk2_2484" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.072, 2.498)
+size = Vector3(0.17, 0.214, 0.0248)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk2_2511" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.0734, 2.5366)
+size = Vector3(0.17, 0.2169, 0.0476)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="Bk2_2561" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.0729, 2.5767)
+size = Vector3(0.17, 0.2157, 0.0279)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk2_2591" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.0844, 2.6129)
+size = Vector3(0.17, 0.2389, 0.04)
+material = ExtResource("x25")
+use_collision = false
+
+[node name="Bk2_2634" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.0751, 2.6531)
+size = Vector3(0.17, 0.2202, 0.0356)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk2_2672" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.0732, 2.6902)
+size = Vector3(0.17, 0.2164, 0.0342)
+material = ExtResource("x25")
+use_collision = false
+
+[node name="Bk2_2888" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.096, 2.9079)
+size = Vector3(0.17, 0.262, 0.0365)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="Bk2_2927" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.0949, 2.9518)
+size = Vector3(0.17, 0.2598, 0.0461)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk2_2976" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.1004, 2.9982)
+size = Vector3(0.17, 0.2708, 0.0412)
+material = ExtResource("x22")
+use_collision = false
+
+[node name="Bk2_3020" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.0884, 3.043)
+size = Vector3(0.17, 0.2469, 0.0431)
+material = ExtResource("x25")
+use_collision = false
+
+[node name="Bk2_3065" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.0936, 3.0825)
+size = Vector3(0.17, 0.2572, 0.0311)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk2_3099" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.0711, 3.1135)
+size = Vector3(0.17, 0.2122, 0.0272)
+material = ExtResource("x22")
+use_collision = false
+
+[node name="Bk2_3127" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.1016, 3.1539)
+size = Vector3(0.17, 0.2733, 0.0488)
+material = ExtResource("x22")
+use_collision = false
+
+[node name="Bk2_3179" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.1076, 3.2028)
+size = Vector3(0.17, 0.2851, 0.043)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="Bk2_3225" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.0993, 3.2481)
+size = Vector3(0.17, 0.2687, 0.0423)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="Bk2_3270" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.0987, 3.2953)
+size = Vector3(0.17, 0.2673, 0.0464)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk2_3319" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.0718, 3.3441)
+size = Vector3(0.17, 0.2135, 0.0453)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk2_3368" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.085, 3.3906)
+size = Vector3(0.17, 0.2401, 0.0421)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk2_3413" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.071, 3.4383)
+size = Vector3(0.17, 0.212, 0.0475)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk2_3463" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.1081, 3.4886)
+size = Vector3(0.17, 0.2862, 0.0471)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="Bk2_3513" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.1098, 3.5275)
+size = Vector3(0.17, 0.2897, 0.026)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="Bk2_3541" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.0743, 3.5645)
+size = Vector3(0.17, 0.2185, 0.0437)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Bk2_3587" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.083, 3.6012)
+size = Vector3(0.17, 0.2359, 0.0252)
+material = ExtResource("x19")
+use_collision = false
+
+[node name="Bk2_3614" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.1099, 3.6283)
+size = Vector3(0.17, 0.2899, 0.0257)
+material = ExtResource("x25")
+use_collision = false
+
+[node name="Bk2_3641" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.1077, 3.6649)
+size = Vector3(0.17, 0.2854, 0.0432)
+material = ExtResource("x22")
+use_collision = false
+
+[node name="Bk2_3687" type="CSGBox3D" parent="."]
+position = Vector3(2.77, 2.084, 3.7064)
+size = Vector3(0.17, 0.238, 0.0347)
+material = ExtResource("x21")
+use_collision = false
+
+[node name="Inst" type="CSGBox3D" parent="."]
+position = Vector3(1.2, 0.95, -3.72)
+size = Vector3(1.3, 1.9, 0.5)
+material = ExtResource("x26")
+use_collision = true
+
+[node name="InstFace" type="CSGBox3D" parent="."]
+position = Vector3(1.2, 1.42, -3.465)
+size = Vector3(1.16, 0.72, 0.02)
+material = ExtResource("x27")
+use_collision = true
+
+[node name="InstDesk" type="CSGBox3D" parent="."]
+position = Vector3(1.2, 0.93, -3.34)
+size = Vector3(1.24, 0.05, 0.3)
+material = ExtResource("x26")
+use_collision = true
+
+[node name="InstPanel" type="CSGBox3D" parent="."]
+position = Vector3(1.2, 0.58, -3.465)
+size = Vector3(1.16, 0.5, 0.015)
+material = ExtResource("x11")
+use_collision = true
+
+[node name="Bez0" type="CSGCylinder3D" parent="."]
+position = Vector3(0.82, 1.58, -3.45)
+radius = 0.115
+height = 0.03
+sides = 28
+material = ExtResource("x11")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Dial0" type="CSGCylinder3D" parent="."]
+position = Vector3(0.82, 1.58, -3.433)
+radius = 0.1
+height = 0.006
+sides = 28
+material = ExtResource("x19")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Ndl0" type="CSGBox3D" parent="."]
+position = Vector3(0.82, 1.6, -3.428)
+size = Vector3(0.004, 0.09, 0.003)
+material = ExtResource("x11")
+use_collision = false
+rotation_degrees = Vector3(0, 0, 35)
+
+[node name="Bez1" type="CSGCylinder3D" parent="."]
+position = Vector3(1.2, 1.58, -3.45)
+radius = 0.115
+height = 0.03
+sides = 28
+material = ExtResource("x11")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Dial1" type="CSGCylinder3D" parent="."]
+position = Vector3(1.2, 1.58, -3.433)
+radius = 0.1
+height = 0.006
+sides = 28
+material = ExtResource("x19")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Ndl1" type="CSGBox3D" parent="."]
+position = Vector3(1.2, 1.6, -3.428)
+size = Vector3(0.004, 0.09, 0.003)
+material = ExtResource("x11")
+use_collision = false
+rotation_degrees = Vector3(0, 0, 5)
+
+[node name="Bez2" type="CSGCylinder3D" parent="."]
+position = Vector3(1.58, 1.58, -3.45)
+radius = 0.115
+height = 0.03
+sides = 28
+material = ExtResource("x11")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Dial2" type="CSGCylinder3D" parent="."]
+position = Vector3(1.58, 1.58, -3.433)
+radius = 0.1
+height = 0.006
+sides = 28
+material = ExtResource("x19")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Ndl2" type="CSGBox3D" parent="."]
+position = Vector3(1.58, 1.6, -3.428)
+size = Vector3(0.004, 0.09, 0.003)
+material = ExtResource("x11")
+use_collision = false
+rotation_degrees = Vector3(0, 0, -25)
+
+[node name="Knob0" type="CSGCylinder3D" parent="."]
+position = Vector3(0.72, 1.22, -3.43)
+radius = 0.026
+height = 0.045
+sides = 28
+material = ExtResource("x11")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="KnobR0" type="CSGCylinder3D" parent="."]
+position = Vector3(0.72, 1.22, -3.452)
+radius = 0.036
+height = 0.006
+sides = 28
+material = ExtResource("x10")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Knob1" type="CSGCylinder3D" parent="."]
+position = Vector3(0.91, 1.22, -3.43)
+radius = 0.026
+height = 0.045
+sides = 28
+material = ExtResource("x11")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="KnobR1" type="CSGCylinder3D" parent="."]
+position = Vector3(0.91, 1.22, -3.452)
+radius = 0.036
+height = 0.006
+sides = 28
+material = ExtResource("x10")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Knob2" type="CSGCylinder3D" parent="."]
+position = Vector3(1.1, 1.22, -3.43)
+radius = 0.026
+height = 0.045
+sides = 28
+material = ExtResource("x11")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="KnobR2" type="CSGCylinder3D" parent="."]
+position = Vector3(1.1, 1.22, -3.452)
+radius = 0.036
+height = 0.006
+sides = 28
+material = ExtResource("x10")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Knob3" type="CSGCylinder3D" parent="."]
+position = Vector3(1.29, 1.22, -3.43)
+radius = 0.026
+height = 0.045
+sides = 28
+material = ExtResource("x11")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="KnobR3" type="CSGCylinder3D" parent="."]
+position = Vector3(1.29, 1.22, -3.452)
+radius = 0.036
+height = 0.006
+sides = 28
+material = ExtResource("x10")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Knob4" type="CSGCylinder3D" parent="."]
+position = Vector3(1.48, 1.22, -3.43)
+radius = 0.026
+height = 0.045
+sides = 28
+material = ExtResource("x11")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="KnobR4" type="CSGCylinder3D" parent="."]
+position = Vector3(1.48, 1.22, -3.452)
+radius = 0.036
+height = 0.006
+sides = 28
+material = ExtResource("x10")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Knob5" type="CSGCylinder3D" parent="."]
+position = Vector3(1.67, 1.22, -3.43)
+radius = 0.026
+height = 0.045
+sides = 28
+material = ExtResource("x11")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="KnobR5" type="CSGCylinder3D" parent="."]
+position = Vector3(1.67, 1.22, -3.452)
+radius = 0.036
+height = 0.006
+sides = 28
+material = ExtResource("x10")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TableTop" type="CSGBox3D" parent="."]
+position = Vector3(1, 0.735, -1)
+size = Vector3(1.7, 0.045, 0.95)
+material = ExtResource("x8")
+use_collision = true
+
+[node name="TableApr" type="CSGBox3D" parent="."]
+position = Vector3(1, 0.66, -1)
+size = Vector3(1.56, 0.1, 0.82)
+material = ExtResource("x8")
+use_collision = true
+
+[node name="Leg0" type="CSGBox3D" parent="."]
+position = Vector3(0.22, 0.355, -1.38)
+size = Vector3(0.07, 0.71, 0.07)
+material = ExtResource("x18")
+use_collision = true
+
+[node name="Leg1" type="CSGBox3D" parent="."]
+position = Vector3(1.78, 0.355, -1.38)
+size = Vector3(0.07, 0.71, 0.07)
+material = ExtResource("x18")
+use_collision = true
+
+[node name="Leg2" type="CSGBox3D" parent="."]
+position = Vector3(0.22, 0.355, -0.62)
+size = Vector3(0.07, 0.71, 0.07)
+material = ExtResource("x18")
+use_collision = true
+
+[node name="Leg3" type="CSGBox3D" parent="."]
+position = Vector3(1.78, 0.355, -0.62)
+size = Vector3(0.07, 0.71, 0.07)
+material = ExtResource("x18")
+use_collision = true
+
+[node name="Blotter" type="CSGBox3D" parent="."]
+position = Vector3(0.95, 0.7595, -0.8)
+size = Vector3(0.62, 0.004, 0.42)
+material = ExtResource("x25")
+use_collision = false
+
+[node name="Chart" type="CSGBox3D" parent="."]
+position = Vector3(0.9, 0.763, -0.82)
+size = Vector3(0.5, 0.002, 0.34)
+material = ExtResource("x28")
+use_collision = false
+rotation_degrees = Vector3(0, 7, 0)
+
+[node name="Sheet" type="CSGBox3D" parent="."]
+position = Vector3(1.5, 0.7592, -0.85)
+size = Vector3(0.3, 0.002, 0.42)
+material = ExtResource("x19")
+use_collision = false
+rotation_degrees = Vector3(0, -11, 0)
+
+[node name="BookA" type="CSGBox3D" parent="."]
+position = Vector3(0.42, 0.78, -1.2)
+size = Vector3(0.2, 0.045, 0.27)
+material = ExtResource("x21")
+use_collision = true
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="BookB" type="CSGBox3D" parent="."]
+position = Vector3(0.42, 0.82, -1.2)
+size = Vector3(0.18, 0.035, 0.25)
+material = ExtResource("x25")
+use_collision = true
+rotation_degrees = Vector3(0, -5, 0)
+
+[node name="Mug" type="CSGCylinder3D" parent="."]
+position = Vector3(1.62, 0.81, -1.18)
+radius = 0.042
+height = 0.095
+sides = 28
+material = ExtResource("x27")
+
+[node name="Seat" type="CSGBox3D" parent="."]
+position = Vector3(0.95, 0.45, -0.05)
+size = Vector3(0.46, 0.06, 0.44)
+material = ExtResource("x21")
+use_collision = true
+
+[node name="SeatFr" type="CSGBox3D" parent="."]
+position = Vector3(0.95, 0.4, -0.05)
+size = Vector3(0.48, 0.045, 0.46)
+material = ExtResource("x8")
+use_collision = true
+
+[node name="SeatBk" type="CSGBox3D" parent="."]
+position = Vector3(0.95, 0.82, 0.19)
+size = Vector3(0.44, 0.3, 0.03)
+material = ExtResource("x18")
+use_collision = true
+
+[node name="SLeg0" type="CSGBox3D" parent="."]
+position = Vector3(0.74, 0.2, -0.24)
+size = Vector3(0.04, 0.4, 0.04)
+material = ExtResource("x18")
+use_collision = true
+
+[node name="SLeg1" type="CSGBox3D" parent="."]
+position = Vector3(1.16, 0.2, -0.24)
+size = Vector3(0.04, 0.4, 0.04)
+material = ExtResource("x18")
+use_collision = true
+
+[node name="SLeg2" type="CSGBox3D" parent="."]
+position = Vector3(0.74, 0.48, 0.16)
+size = Vector3(0.04, 0.96, 0.04)
+material = ExtResource("x18")
+use_collision = true
+
+[node name="SLeg3" type="CSGBox3D" parent="."]
+position = Vector3(1.16, 0.48, 0.16)
+size = Vector3(0.04, 0.96, 0.04)
+material = ExtResource("x18")
+use_collision = true
+
+[node name="PendantA" parent="." instance=ExtResource("x29")]
+position = Vector3(0.32, 2.84, -1)
+
+[node name="PendantB" parent="." instance=ExtResource("x29")]
+position = Vector3(0.32, 2.84, 2.2)
+
+[node name="Desk" parent="." instance=ExtResource("x30")]
+position = Vector3(0.95, 0.758, -1.3)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Bulkhead" parent="." instance=ExtResource("x31")]
+position = Vector3(-0.4, 2.2, -4)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="BoardLight" parent="." instance=ExtResource("x32")]
+position = Vector3(2.89, 2.42, 0)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Probe" type="ReflectionProbe" parent="."]
+position = Vector3(0, 1.5, 0)
+size = Vector3(6.4, 3.2, 8.4)
+box_projection = true
+interior = true
+ambient_mode = 0
+intensity = 0.9
+
+[node name="SwRoom" type="Node3D" parent="."]
+script = ExtResource("x1")
+position = Vector3(20, 0, 0)
+size = Vector3(8, 3.6, 5)
+thickness = 0.15
+floor_material = ExtResource("x6")
+wall_material = ExtResource("x4")
+ceiling_material = ExtResource("x4")
+
+[node name="SwPlate_oak_boards_x" type="CSGBox3D" parent="."]
+position = Vector3(16.8, 0.67, -2.4)
+size = Vector3(0.66, 0.66, 0.04)
+material = ExtResource("x7")
+use_collision = true
+
+[node name="Sw_oak_boards_x" type="CSGSphere3D" parent="."]
+position = Vector3(16.9, 0.55, -2.18)
+radius = 0.19
+radial_segments = 40
+rings = 24
+material = ExtResource("x7")
+
+[node name="SwT_oak_boards_x" type="Label3D" parent="."]
+position = Vector3(16.8, 0.28, -2.05)
+text = "oak_boards_x"
+pixel_size = 0.0026
+font_size = 32
+outline_size = 8
+
+[node name="SwPlate_oak_boards_z" type="CSGBox3D" parent="."]
+position = Vector3(17.6, 0.67, -2.4)
+size = Vector3(0.66, 0.66, 0.04)
+material = ExtResource("x33")
+use_collision = true
+
+[node name="Sw_oak_boards_z" type="CSGSphere3D" parent="."]
+position = Vector3(17.7, 0.55, -2.18)
+radius = 0.19
+radial_segments = 40
+rings = 24
+material = ExtResource("x33")
+
+[node name="SwT_oak_boards_z" type="Label3D" parent="."]
+position = Vector3(17.6, 0.28, -2.05)
+text = "oak_boards_z"
+pixel_size = 0.0026
+font_size = 32
+outline_size = 8
+
+[node name="SwPlate_oak_joinery_v" type="CSGBox3D" parent="."]
+position = Vector3(18.4, 0.67, -2.4)
+size = Vector3(0.66, 0.66, 0.04)
+material = ExtResource("x18")
+use_collision = true
+
+[node name="Sw_oak_joinery_v" type="CSGSphere3D" parent="."]
+position = Vector3(18.5, 0.55, -2.18)
+radius = 0.19
+radial_segments = 40
+rings = 24
+material = ExtResource("x18")
+
+[node name="SwT_oak_joinery_v" type="Label3D" parent="."]
+position = Vector3(18.4, 0.28, -2.05)
+text = "oak_joinery_v"
+pixel_size = 0.0026
+font_size = 32
+outline_size = 8
+
+[node name="SwPlate_oak_joinery_h" type="CSGBox3D" parent="."]
+position = Vector3(19.2, 0.67, -2.4)
+size = Vector3(0.66, 0.66, 0.04)
+material = ExtResource("x8")
+use_collision = true
+
+[node name="Sw_oak_joinery_h" type="CSGSphere3D" parent="."]
+position = Vector3(19.3, 0.55, -2.18)
+radius = 0.19
+radial_segments = 40
+rings = 24
+material = ExtResource("x8")
+
+[node name="SwT_oak_joinery_h" type="Label3D" parent="."]
+position = Vector3(19.2, 0.28, -2.05)
+text = "oak_joinery_h"
+pixel_size = 0.0026
+font_size = 32
+outline_size = 8
+
+[node name="SwPlate_cork" type="CSGBox3D" parent="."]
+position = Vector3(20, 0.67, -2.4)
+size = Vector3(0.66, 0.66, 0.04)
+material = ExtResource("x3")
+use_collision = true
+
+[node name="Sw_cork" type="CSGSphere3D" parent="."]
+position = Vector3(20.1, 0.55, -2.18)
+radius = 0.19
+radial_segments = 40
+rings = 24
+material = ExtResource("x3")
+
+[node name="SwT_cork" type="Label3D" parent="."]
+position = Vector3(20, 0.28, -2.05)
+text = "cork"
+pixel_size = 0.0026
+font_size = 32
+outline_size = 8
+
+[node name="SwPlate_lino" type="CSGBox3D" parent="."]
+position = Vector3(20.8, 0.67, -2.4)
+size = Vector3(0.66, 0.66, 0.04)
+material = ExtResource("x6")
+use_collision = true
+
+[node name="Sw_lino" type="CSGSphere3D" parent="."]
+position = Vector3(20.9, 0.55, -2.18)
+radius = 0.19
+radial_segments = 40
+rings = 24
+material = ExtResource("x6")
+
+[node name="SwT_lino" type="Label3D" parent="."]
+position = Vector3(20.8, 0.28, -2.05)
+text = "lino"
+pixel_size = 0.0026
+font_size = 32
+outline_size = 8
+
+[node name="SwPlate_steel_cream" type="CSGBox3D" parent="."]
+position = Vector3(21.6, 0.67, -2.4)
+size = Vector3(0.66, 0.66, 0.04)
+material = ExtResource("x4")
+use_collision = true
+
+[node name="Sw_steel_cream" type="CSGSphere3D" parent="."]
+position = Vector3(21.7, 0.55, -2.18)
+radius = 0.19
+radial_segments = 40
+rings = 24
+material = ExtResource("x4")
+
+[node name="SwT_steel_cream" type="Label3D" parent="."]
+position = Vector3(21.6, 0.28, -2.05)
+text = "steel_cream"
+pixel_size = 0.0026
+font_size = 32
+outline_size = 8
+
+[node name="SwPlate_steel_greygreen" type="CSGBox3D" parent="."]
+position = Vector3(22.4, 0.67, -2.4)
+size = Vector3(0.66, 0.66, 0.04)
+material = ExtResource("x17")
+use_collision = true
+
+[node name="Sw_steel_greygreen" type="CSGSphere3D" parent="."]
+position = Vector3(22.5, 0.55, -2.18)
+radius = 0.19
+radial_segments = 40
+rings = 24
+material = ExtResource("x17")
+
+[node name="SwT_steel_greygreen" type="Label3D" parent="."]
+position = Vector3(22.4, 0.28, -2.05)
+text = "steel_greygreen"
+pixel_size = 0.0026
+font_size = 32
+outline_size = 8
+
+[node name="SwPlate_steel_rib" type="CSGBox3D" parent="."]
+position = Vector3(23.2, 0.67, -2.4)
+size = Vector3(0.66, 0.66, 0.04)
+material = ExtResource("x5")
+use_collision = true
+
+[node name="Sw_steel_rib" type="CSGSphere3D" parent="."]
+position = Vector3(23.3, 0.55, -2.18)
+radius = 0.19
+radial_segments = 40
+rings = 24
+material = ExtResource("x5")
+
+[node name="SwT_steel_rib" type="Label3D" parent="."]
+position = Vector3(23.2, 0.28, -2.05)
+text = "steel_rib"
+pixel_size = 0.0026
+font_size = 32
+outline_size = 8
+
+[node name="SwPlate_steel_lattice" type="CSGBox3D" parent="."]
+position = Vector3(16.8, 1.72, -2.4)
+size = Vector3(0.66, 0.66, 0.04)
+material = ExtResource("x34")
+use_collision = true
+
+[node name="Sw_steel_lattice" type="CSGSphere3D" parent="."]
+position = Vector3(16.9, 1.6, -2.18)
+radius = 0.19
+radial_segments = 40
+rings = 24
+material = ExtResource("x34")
+
+[node name="SwT_steel_lattice" type="Label3D" parent="."]
+position = Vector3(16.8, 1.33, -2.05)
+text = "steel_lattice"
+pixel_size = 0.0026
+font_size = 32
+outline_size = 8
+
+[node name="SwPlate_enamel_cream" type="CSGBox3D" parent="."]
+position = Vector3(17.6, 1.72, -2.4)
+size = Vector3(0.66, 0.66, 0.04)
+material = ExtResource("x27")
+use_collision = true
+
+[node name="Sw_enamel_cream" type="CSGSphere3D" parent="."]
+position = Vector3(17.7, 1.6, -2.18)
+radius = 0.19
+radial_segments = 40
+rings = 24
+material = ExtResource("x27")
+
+[node name="SwT_enamel_cream" type="Label3D" parent="."]
+position = Vector3(17.6, 1.33, -2.05)
+text = "enamel_cream"
+pixel_size = 0.0026
+font_size = 32
+outline_size = 8
+
+[node name="SwPlate_enamel_green" type="CSGBox3D" parent="."]
+position = Vector3(18.4, 1.72, -2.4)
+size = Vector3(0.66, 0.66, 0.04)
+material = ExtResource("x26")
+use_collision = true
+
+[node name="Sw_enamel_green" type="CSGSphere3D" parent="."]
+position = Vector3(18.5, 1.6, -2.18)
+radius = 0.19
+radial_segments = 40
+rings = 24
+material = ExtResource("x26")
+
+[node name="SwT_enamel_green" type="Label3D" parent="."]
+position = Vector3(18.4, 1.33, -2.05)
+text = "enamel_green"
+pixel_size = 0.0026
+font_size = 32
+outline_size = 8
+
+[node name="SwPlate_bakelite" type="CSGBox3D" parent="."]
+position = Vector3(19.2, 1.72, -2.4)
+size = Vector3(0.66, 0.66, 0.04)
+material = ExtResource("x11")
+use_collision = true
+
+[node name="Sw_bakelite" type="CSGSphere3D" parent="."]
+position = Vector3(19.3, 1.6, -2.18)
+radius = 0.19
+radial_segments = 40
+rings = 24
+material = ExtResource("x11")
+
+[node name="SwT_bakelite" type="Label3D" parent="."]
+position = Vector3(19.2, 1.33, -2.05)
+text = "bakelite"
+pixel_size = 0.0026
+font_size = 32
+outline_size = 8
+
+[node name="SwPlate_brass" type="CSGBox3D" parent="."]
+position = Vector3(20, 1.72, -2.4)
+size = Vector3(0.66, 0.66, 0.04)
+material = ExtResource("x10")
+use_collision = true
+
+[node name="Sw_brass" type="CSGSphere3D" parent="."]
+position = Vector3(20.1, 1.6, -2.18)
+radius = 0.19
+radial_segments = 40
+rings = 24
+material = ExtResource("x10")
+
+[node name="SwT_brass" type="Label3D" parent="."]
+position = Vector3(20, 1.33, -2.05)
+text = "brass"
+pixel_size = 0.0026
+font_size = 32
+outline_size = 8
+
+[node name="SwPlate_steel_bright" type="CSGBox3D" parent="."]
+position = Vector3(20.8, 1.72, -2.4)
+size = Vector3(0.66, 0.66, 0.04)
+material = ExtResource("x16")
+use_collision = true
+
+[node name="Sw_steel_bright" type="CSGSphere3D" parent="."]
+position = Vector3(20.9, 1.6, -2.18)
+radius = 0.19
+radial_segments = 40
+rings = 24
+material = ExtResource("x16")
+
+[node name="SwT_steel_bright" type="Label3D" parent="."]
+position = Vector3(20.8, 1.33, -2.05)
+text = "steel_bright"
+pixel_size = 0.0026
+font_size = 32
+outline_size = 8
+
+[node name="SwPlate_leather" type="CSGBox3D" parent="."]
+position = Vector3(21.6, 1.72, -2.4)
+size = Vector3(0.66, 0.66, 0.04)
+material = ExtResource("x21")
+use_collision = true
+
+[node name="Sw_leather" type="CSGSphere3D" parent="."]
+position = Vector3(21.7, 1.6, -2.18)
+radius = 0.19
+radial_segments = 40
+rings = 24
+material = ExtResource("x21")
+
+[node name="SwT_leather" type="Label3D" parent="."]
+position = Vector3(21.6, 1.33, -2.05)
+text = "leather"
+pixel_size = 0.0026
+font_size = 32
+outline_size = 8
+
+[node name="SwPlate_wool_oat" type="CSGBox3D" parent="."]
+position = Vector3(22.4, 1.72, -2.4)
+size = Vector3(0.66, 0.66, 0.04)
+material = ExtResource("x20")
+use_collision = true
+
+[node name="Sw_wool_oat" type="CSGSphere3D" parent="."]
+position = Vector3(22.5, 1.6, -2.18)
+radius = 0.19
+radial_segments = 40
+rings = 24
+material = ExtResource("x20")
+
+[node name="SwT_wool_oat" type="Label3D" parent="."]
+position = Vector3(22.4, 1.33, -2.05)
+text = "wool_oat"
+pixel_size = 0.0026
+font_size = 32
+outline_size = 8
+
+[node name="SwPlate_wool_navy" type="CSGBox3D" parent="."]
+position = Vector3(23.2, 1.72, -2.4)
+size = Vector3(0.66, 0.66, 0.04)
+material = ExtResource("x22")
+use_collision = true
+
+[node name="Sw_wool_navy" type="CSGSphere3D" parent="."]
+position = Vector3(23.3, 1.6, -2.18)
+radius = 0.19
+radial_segments = 40
+rings = 24
+material = ExtResource("x22")
+
+[node name="SwT_wool_navy" type="Label3D" parent="."]
+position = Vector3(23.2, 1.33, -2.05)
+text = "wool_navy"
+pixel_size = 0.0026
+font_size = 32
+outline_size = 8
+
+[node name="SwPlate_felt_green" type="CSGBox3D" parent="."]
+position = Vector3(16.8, 2.77, -2.4)
+size = Vector3(0.66, 0.66, 0.04)
+material = ExtResource("x25")
+use_collision = true
+
+[node name="Sw_felt_green" type="CSGSphere3D" parent="."]
+position = Vector3(16.9, 2.65, -2.18)
+radius = 0.19
+radial_segments = 40
+rings = 24
+material = ExtResource("x25")
+
+[node name="SwT_felt_green" type="Label3D" parent="."]
+position = Vector3(16.8, 2.38, -2.05)
+text = "felt_green"
+pixel_size = 0.0026
+font_size = 32
+outline_size = 8
+
+[node name="SwPlate_slate" type="CSGBox3D" parent="."]
+position = Vector3(17.6, 2.77, -2.4)
+size = Vector3(0.66, 0.66, 0.04)
+material = ExtResource("x23")
+use_collision = true
+
+[node name="Sw_slate" type="CSGSphere3D" parent="."]
+position = Vector3(17.7, 2.65, -2.18)
+radius = 0.19
+radial_segments = 40
+rings = 24
+material = ExtResource("x23")
+
+[node name="SwT_slate" type="Label3D" parent="."]
+position = Vector3(17.6, 2.38, -2.05)
+text = "slate"
+pixel_size = 0.0026
+font_size = 32
+outline_size = 8
+
+[node name="SwPlate_paper" type="CSGBox3D" parent="."]
+position = Vector3(18.4, 2.77, -2.4)
+size = Vector3(0.66, 0.66, 0.04)
+material = ExtResource("x19")
+use_collision = true
+
+[node name="Sw_paper" type="CSGSphere3D" parent="."]
+position = Vector3(18.5, 2.65, -2.18)
+radius = 0.19
+radial_segments = 40
+rings = 24
+material = ExtResource("x19")
+
+[node name="SwT_paper" type="Label3D" parent="."]
+position = Vector3(18.4, 2.38, -2.05)
+text = "paper"
+pixel_size = 0.0026
+font_size = 32
+outline_size = 8
+
+[node name="SwPlate_paper_chart" type="CSGBox3D" parent="."]
+position = Vector3(19.2, 2.77, -2.4)
+size = Vector3(0.66, 0.66, 0.04)
+material = ExtResource("x28")
+use_collision = true
+
+[node name="Sw_paper_chart" type="CSGSphere3D" parent="."]
+position = Vector3(19.3, 2.65, -2.18)
+radius = 0.19
+radial_segments = 40
+rings = 24
+material = ExtResource("x28")
+
+[node name="SwT_paper_chart" type="Label3D" parent="."]
+position = Vector3(19.2, 2.38, -2.05)
+text = "paper_chart"
+pixel_size = 0.0026
+font_size = 32
+outline_size = 8
+
+[node name="SwPlate_glass_thick" type="CSGBox3D" parent="."]
+position = Vector3(20, 2.77, -2.4)
+size = Vector3(0.66, 0.66, 0.04)
+material = ExtResource("x14")
+use_collision = true
+
+[node name="Sw_glass_thick" type="CSGSphere3D" parent="."]
+position = Vector3(20.1, 2.65, -2.18)
+radius = 0.19
+radial_segments = 40
+rings = 24
+material = ExtResource("x14")
+
+[node name="SwT_glass_thick" type="Label3D" parent="."]
+position = Vector3(20, 2.38, -2.05)
+text = "glass_thick"
+pixel_size = 0.0026
+font_size = 32
+outline_size = 8
+
+[node name="SwPlate_glass_edge" type="CSGBox3D" parent="."]
+position = Vector3(20.8, 2.77, -2.4)
+size = Vector3(0.66, 0.66, 0.04)
+material = ExtResource("x15")
+use_collision = true
+
+[node name="Sw_glass_edge" type="CSGSphere3D" parent="."]
+position = Vector3(20.9, 2.65, -2.18)
+radius = 0.19
+radial_segments = 40
+rings = 24
+material = ExtResource("x15")
+
+[node name="SwT_glass_edge" type="Label3D" parent="."]
+position = Vector3(20.8, 2.38, -2.05)
+text = "glass_edge"
+pixel_size = 0.0026
+font_size = 32
+outline_size = 8
+
+[node name="SwPlate_ferrite" type="CSGBox3D" parent="."]
+position = Vector3(21.6, 2.77, -2.4)
+size = Vector3(0.66, 0.66, 0.04)
+material = ExtResource("x35")
+use_collision = true
+
+[node name="Sw_ferrite" type="CSGSphere3D" parent="."]
+position = Vector3(21.7, 2.65, -2.18)
+radius = 0.19
+radial_segments = 40
+rings = 24
+material = ExtResource("x35")
+
+[node name="SwT_ferrite" type="Label3D" parent="."]
+position = Vector3(21.6, 2.38, -2.05)
+text = "ferrite"
+pixel_size = 0.0026
+font_size = 32
+outline_size = 8
+
+[node name="SwPlate_ferrite_plain" type="CSGBox3D" parent="."]
+position = Vector3(22.4, 2.77, -2.4)
+size = Vector3(0.66, 0.66, 0.04)
+material = ExtResource("x36")
+use_collision = true
+
+[node name="Sw_ferrite_plain" type="CSGSphere3D" parent="."]
+position = Vector3(22.5, 2.65, -2.18)
+radius = 0.19
+radial_segments = 40
+rings = 24
+material = ExtResource("x36")
+
+[node name="SwT_ferrite_plain" type="Label3D" parent="."]
+position = Vector3(22.4, 2.38, -2.05)
+text = "ferrite_plain"
+pixel_size = 0.0026
+font_size = 32
+outline_size = 8
+
+[node name="SwPlate_ferrite_uv" type="CSGBox3D" parent="."]
+position = Vector3(23.2, 2.77, -2.4)
+size = Vector3(0.66, 0.66, 0.04)
+material = ExtResource("x37")
+use_collision = true
+
+[node name="Sw_ferrite_uv" type="CSGSphere3D" parent="."]
+position = Vector3(23.3, 2.65, -2.18)
+radius = 0.19
+radial_segments = 40
+rings = 24
+material = ExtResource("x37")
+
+[node name="SwT_ferrite_uv" type="Label3D" parent="."]
+position = Vector3(23.2, 2.38, -2.05)
+text = "ferrite_uv"
+pixel_size = 0.0026
+font_size = 32
+outline_size = 8
+
+[node name="SwLamp1" parent="." instance=ExtResource("x29")]
+position = Vector3(18, 3.6, 0.6)
+drop = 0.5
+energy = 7.0
+
+[node name="SwLamp2" parent="." instance=ExtResource("x29")]
+position = Vector3(22, 3.6, 0.6)
+drop = 0.5
+energy = 7.0
+
+[node name="SwFill" type="OmniLight3D" parent="."]
+position = Vector3(20, 2.3, 1.6)
+light_color = Color(1, 0.9, 0.8, 1)
+light_energy = 1.6
+omni_range = 7.0
+omni_attenuation = 0.6
+
+[node name="SwProbe" type="ReflectionProbe" parent="."]
+position = Vector3(20, 1.7, 0.5)
+size = Vector3(8.4, 3.8, 5.4)
+box_projection = true
+interior = true
+ambient_mode = 0
+
+[node name="RibS" type="CSGBox3D" parent="."]
+position = Vector3(0, 1.5, 3.95)
+size = Vector3(0.12, 3, 0.1)
+material = ExtResource("x5")
+use_collision = true
+
+[node name="Loop" type="CSGTorus3D" parent="."]
+position = Vector3(-46, -6, -10)
+rotation_degrees = Vector3(68, 25, 0)
+inner_radius = 33
+outer_radius = 36
+sides = 96
+ring_sides = 8
+smooth_faces = false
+layers = 8
+material = ExtResource("x35")
+
+[node name="Storm" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-30, -60, 0)
+light_color = Color(0.6, 0.7, 0.9, 1)
+light_energy = 1.2
+shadow_enabled = true
+light_cull_mask = 8
+light_volumetric_fog_energy = 0.0
+
+[node name="ShotHero" type="Marker3D" parent="."]
+script = ExtResource("x0")
+position = Vector3(-0.9, 1.62, 3.6)
+aim = true
+aim_at = Vector3(0.6, 1.3, -2.6)
+fov = 60
+note = "the reference picture"
+
+[node name="ShotWindow" type="Marker3D" parent="."]
+script = ExtResource("x0")
+position = Vector3(1.6, 1.62, -2.4)
+aim = true
+aim_at = Vector3(-2.9, 1.25, 1.2)
+fov = 60
+note = "slanted glass, bench, wool"
+
+[node name="ShotBoard" type="Marker3D" parent="."]
+script = ExtResource("x0")
+position = Vector3(-0.6, 1.55, 0.9)
+aim = true
+aim_at = Vector3(2.9, 1.4, -0.2)
+fov = 60
+note = "blackboard, drawers, chart light"
+
+[node name="ShotDesk" type="Marker3D" parent="."]
+script = ExtResource("x0")
+position = Vector3(0.2, 1.5, 0.35)
+aim = true
+aim_at = Vector3(1.05, 0.75, -1.1)
+fov = 60
+note = "desk lamp on oak, paper, leather"
+
+[node name="ShotInst" type="Marker3D" parent="."]
+script = ExtResource("x0")
+position = Vector3(0.3, 1.55, -1.9)
+aim = true
+aim_at = Vector3(1.05, 1.2, -3.6)
+fov = 60
+note = "enamel, bakelite, brass, bulkhead lamp"
+
+[node name="ShotSwatches" type="Marker3D" parent="."]
+script = ExtResource("x0")
+position = Vector3(20, 1.75, 2.35)
+aim = true
+aim_at = Vector3(20, 1.7, -2.5)
+fov = 56
+note = "every material"
+
+[node name="ShotFerrite" type="Marker3D" parent="."]
+script = ExtResource("x0")
+position = Vector3(-8, 2, 6)
+aim = true
+aim_at = Vector3(-21, 9, -12)
+fov = 45
+note = "exterior ferrite close"
+
+[node name="ShotGlass" type="Marker3D" parent="."]
+script = ExtResource("x0")
+position = Vector3(-1.9, 1.45, -2)
+aim = true
+aim_at = Vector3(-2.75, 1.35, 0.2)
+fov = 60
+note = "glass, lattice, sill up close"
+
+[node name="ShotPaper" type="Marker3D" parent="."]
+script = ExtResource("x0")
+position = Vector3(0.95, 1.12, -0.55)
+aim = true
+aim_at = Vector3(0.95, 0.76, -0.85)
+fov = 50
+note = "chart paper, felt, oak"
+
+[node name="Wp0" type="Marker3D" parent="."]
+script = ExtResource("x0")
+position = Vector3(-0.4, 0, -0.6)
+kind = "waypoint"
+order = 1
+
+[node name="Wp1" type="Marker3D" parent="."]
+script = ExtResource("x0")
+position = Vector3(-1.6, 0, -3.3)
+kind = "waypoint"
+order = 2

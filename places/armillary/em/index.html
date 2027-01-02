@@ -1,0 +1,231 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Armillary: the loop system</title>
+<!-- Design page for the electromagnetic loop system. Prototype: prototype.html. Build spec: SPEC.md. Numeric checks of the sim: check.mjs. -->
+<style>
+:root{--bg:#0d1117;--ink:#e6e1d6;--dim:#9aa4b2;--line:#2a3340;--amber:#f0b35a;--red:#ff5a4a;--vio:#b9a2ff;--grn:#9fd8a8}
+html{background:var(--bg)}
+body{margin:0 auto;padding:28px 22px 80px;max-width:980px;color:var(--ink);font:16px/1.55 "DejaVu Sans",Verdana,sans-serif}
+h1{font-size:30px;margin:0 0 4px}h2{font-size:21px;margin:44px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+h3{font-size:16.5px;margin:24px 0 4px;color:var(--amber)}
+p{margin:8px 0}a{color:#8fc0ff}b{color:#fff}small,.dim{color:var(--dim)}
+.sum{border:1px solid #4a3d25;background:#17140e;border-radius:6px;padding:12px 18px;margin:16px 0}
+.sum ol{margin:4px 0;padding-left:22px}.sum li{margin:5px 0}
+.eq{font:15px/1.7 "DejaVu Sans Mono",monospace;background:#121822;border-left:3px solid #3b4a5e;padding:8px 14px;margin:8px 0;white-space:pre-wrap;color:#dfe6ee}
+.why{color:var(--dim);font-size:14.5px;margin:2px 0 12px 17px}
+table{border-collapse:collapse;margin:10px 0;font-size:14.5px;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:6px 10px 6px 0;text-align:left;vertical-align:top}
+th{color:var(--dim);font-weight:normal;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+td.n{white-space:nowrap;font-family:"DejaVu Sans Mono",monospace;font-size:14px}
+img{max-width:100%;display:block;border:1px solid var(--line);border-radius:4px}
+figure{margin:16px 0}figcaption{color:var(--dim);font-size:14px;margin-top:5px}
+.wide{width:min(1500px,96vw);margin-left:50%;transform:translateX(-50%)}
+iframe{width:100%;height:min(74vh,780px);border:1px solid var(--line);border-radius:4px;background:#070a0f;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.r{color:var(--red)}.v{color:var(--vio)}.g{color:var(--grn)}.a{color:var(--amber)}
+.tag{display:inline-block;font-size:12px;padding:0 7px;border-radius:9px;border:1px solid;margin-right:4px;white-space:nowrap}
+.real{color:#9fd8a8}.str{color:#f0b35a}.inv{color:#ff8f7f}
+ol.ch>li{margin:9px 0}ol.ch i{color:var(--dim)}
+.box{border:1px solid #33405a;background:#101724;border-radius:6px;padding:10px 16px;margin:14px 0}
+</style>
+
+<h1>Armillary: the loop system</h1>
+<p class="dim">Design for what the three great loops are, what is seen on them, and how the survey works. 2027-01-01. Nothing here is built in Godot.</p>
+
+<div class="sum">
+<ol>
+<li><b>One invented phenomenon: the ghost range is a mountain range that is strongly magnetised and otherwise absent.</b> No light, no rock. Its field at the ship is about <b>50 millitesla, 900 times the Earth's</b>. The rest is real physics, some of it stretched in size, with <b>one invented material</b>: the loops' slow skin (item 5; real equations, no real hardware).</li>
+<li><b>The three loops hold the magnetic field at the centre at zero</b>, one direction each. A loop that cancels a field is pushed toward where the field is weaker, and it weakens upward: <b>cancelling the field is the lift</b>. The ship flies about 500 m above a ghost ridge, balanced there by its servos.</li>
+<li><b>The cancelling currents are the measurement.</b> Logged along the flight and "focused" downward, they become the map of the ghost range. The ship charts the thing it stands on.</li>
+<li><b>The Halo turns to keep its axis along the field line</b>, as the sensing coil of the 1944 airborne magnetometer did. The other two loops read what is left over.</li>
+<li><b>The light is slow charge waves in each loop's skin:</b> <span class="r"><b>red = negative charge</b> (beaded, twinkling)</span>, <span class="v"><b>violet = positive</b> (smooth)</span>. The field sends them along the rims one way only, so they cross from rim to rim where the field changes sign: the pattern goes along, across, and snakes.</li>
+</ol>
+</div>
+
+<figure class="wide">
+<iframe src="prototype.html?lines=9" loading="lazy" title="The loop system, moving"></iframe>
+<figcaption><b>The prototype, live</b> (<a href="prototype.html?lines=9">open it full-size</a>). Click it first, then: <b>X</b> lightning · <b>1 to 4</b> views (2 and 3 are close, where the across-the-ribbon pattern reads) · <b>[ ]</b> focus · <b>B</b> blink · <b>T</b> time-lapse · <b>S</b> then <b>, .</b> turn the Halo by hand · <b>M</b> the other colour meaning · <b>G</b> show the ghost range. Calm is meant to be faint; press X.</figcaption>
+</figure>
+
+<div class="two">
+<figure><img src="shots/surge-wide.png" alt=""><figcaption>Just after a strike on the Halo. The flash also shows the ghost range (violet mesh) for a moment.</figcaption></figure>
+<figure><img src="shots/surge-deck.png" alt=""><figcaption>From a Deck window, a few seconds after: negative charge beaded red on the face, positive as a smooth violet rim.</figcaption></figure>
+<figure><img src="shots/calm-halo.png" alt=""><figcaption>Calm, beside the Halo: rain leaves red specks on the windward stretch.</figcaption></figure>
+<figure><img src="shots/calm-wide.png" alt=""><figcaption>Calm, from far off: barely there. This level is an open choice (VII.6).</figcaption></figure>
+<figure><img src="shots/flash-wide.png" alt=""><figcaption>The instant of the strike.</figcaption></figure>
+<figure><img src="shots/surge-late.png" alt=""><figcaption>Some seconds later: the surge has passed through the pivots and is on all three loops.</figcaption></figure>
+</div>
+
+<h2>I. The two diagrams</h2>
+<figure><img src="fig/system.svg" alt="Side view: the ship above the visible range and the displaced ghost range, its field lines, the lift and the weight"></figure>
+<figure><img src="fig/ribbon.svg" alt="One loop unrolled: the field through its face, charge on the two rims, the rim wave crossing, rain on the windward side"></figure>
+
+<h2>II. How it flies</h2>
+
+<h3>A. The Earth's field cannot do it</h3>
+<p>You asked whether the loops could block the Earth's field and float on it. <b>No, by a factor between a million and ten billion</b>, whichever way it is tried. For the Halo (radius 128 m, area 51,500 m²) and a ship of about 5,000 tonnes (49 million newtons; my guess, it scales everything linearly):</p>
+<table>
+<tr><th>way of getting lift from the Earth's field (58 µT, weakening upward by 0.027 nT per metre)</th><th>lift</th><th>short by</th></tr>
+<tr><td>A superconducting ring that simply refuses the flux: current = flux ÷ inductance ≈ 4,100 A</td><td class="n">0.006 N</td><td class="n">10¹⁰</td></tr>
+<tr><td>The same ring driven hard, at 10 million ampere-turns</td><td class="n">14 N</td><td class="n">4 × 10⁶</td></tr>
+<tr><td>A perfect screen over the whole area, shutting the field out: the field's pressure B²/2μ₀ = 1.3 millipascal</td><td class="n">69 N</td><td class="n">7 × 10⁵</td></tr>
+</table>
+<div class="eq">pressure a magnetic field can exert  =  B² / 2μ₀         B = 58 µT → 0.0013 Pa        B = 50 mT → 995 Pa</div>
+<p class="why">The pressure of a field on a body that shuts it out is the field's energy density. It is a scale, not a ceiling (a driven current can do better, in proportion to the current), but it shows the size of the gap: the ship needs about 950 Pa over the Halo.</p>
+
+<h3>B. The ghost range closes it</h3>
+<p><b>The ghost range is magnetised matter you cannot see or touch.</b> Set its field at the ship to <b>50 mT</b> (a loudspeaker magnet held close) and that pressure over the Halo is 51 million newtons: the ship's weight. It is the one phenomenon that must be invented, and it is the subject of the survey anyway.</p>
+<p>A field that strong would wreck the ship's own instruments: cathode-ray traces are visibly disturbed by about a microtesla. So the centre has to be kept quiet, and that turns out to be the whole machine:</p>
+<div class="eq">current to cancel a field B at the centre of a loop of radius a
+        N·I = 2aB / μ₀  =  10 million ampere-turns          (a = 128 m, B = 50 mT)
+lift on that loop
+        F = N·I × 2πa × B<sub>outward</sub>  =  49 million newtons       (B<sub>outward</sub> = 6 mT)</div>
+<p class="why">B<sub>outward</sub> is the part of the field that leans away from the loop's axis at its rim; the current crossing it is what is pushed up. Fields cannot lean outward without weakening upward: B<sub>outward</sub> = (a/2) × (rate the field weakens with height). 6 mT needs the field to lose <b>94 µT per metre</b>, that is, 50 mT fading over about 530 m. <b>That is the field about 530 m above a long ridge</b> (a line source's field goes as 1/distance). A uniform 50 mT would give no lift at all. So: <b>the current that quiets the centre also carries the ship, provided it flies close above a ghost ridge</b>.</p>
+<ul>
+<li><b>10 million ampere-turns is real-sized:</b> one of ITER's toroidal field coils carries 9.1 million (68,000 A in 134 turns). The Halo would store about 38 gigajoules, close to the 41 GJ in ITER's whole set. In copper it would burn about a gigawatt, so the <b>lift winding is superconducting</b> (niobium-tin: found 1954, shown to carry large currents in 1961). That is the ship's "one high-tech thing".</li>
+<li><b>It balances; it does not rest.</b> Earnshaw's theorem forbids levitating ordinary magnets at rest. A body that opposes the field escapes it (Braunbek 1939) and is pushed toward weak field: here, upward, which is the lift, but also sideways off the ridge, and a loop whose current opposes the field would rather flip over. So the ship is <b>held over its ridge by feedback</b>, as real magnetic-levitation trains are: small trims of the three currents and of the Halo's tilt. <b>It can only go where the ghost range holds it up. Its survey lines are the ghost ridges.</b></li>
+<li><b>A lived-in consequence:</b> the cancelling is exact at one point. A metre from it the field is already 94 µT, nearly twice the Earth's; at the Deck's edge a few millitesla; beside the Halo's winding, teslas. <b>The Sun room's console is the quiet point</b>, with each tube in its own soft-iron hood (real practice), and the outer rooms are loud: in the Helm a watch stops and a steel key on a string hangs off plumb. (Rolex made the Milgauss in 1956 for exactly this customer.)</li>
+</ul>
+
+<h3>C. Why the loops turn</h3>
+<p>The US Navy's wartime airborne magnetometer (Vacquier's, 1944) had three sensing coils at right angles on motor-driven gimbals. Two of them drove the motors until they themselves read zero, which left the third pointing exactly along the field, where it measured the strength. <b>Armillary is that instrument, 250 m across.</b></p>
+<ul>
+<li><b>Halo</b> (256 m, nearly level): the lifting loop. A motor at the Helm pivot turns it, slowly, so its axis stays on the field line. Its current reads the <b>field strength</b>.</li>
+<li><b>Middle loop</b> (196 m): reads the <b>sideways part</b> of the field. When it is not zero the Halo is off the line, and that error is what turns the Halo.</li>
+<li><b>Inner loop</b> (140 m, faces the wind): reads the <b>part along the track</b>, the first to change as new ground comes up.</li>
+</ul>
+<p>Only the Halo needs to turn in the game (up to about ±25°, at 1.5° a second). The Helm sits on its pivot, so no room moves. Once it has turned, the three axes are no longer at right angles, so the three currents are found together (three equations, three unknowns) and the loops begin to induce in one another, in proportion to the sine of the turn. The older ancestor is the <b>earth inductor</b>: a coil spun about an axis gives no current when the axis lies along the field, which is how observatories measured magnetic dip from the late 1800s.</p>
+
+<h2>III. What is seen on the loops</h2>
+
+<h3>A. What a loop is made of</h3>
+<p>A light hollow hoop, black with a thin ferrite coat; inside it the <b>lift winding</b> (heavy, slow, unseen); over it a <b>skin</b> in which charge moves as slow waves, along and across, and is turned sideways by the field. The skin's windings run round the hoop's section, so every metre of it is also a small search coil pointing along the loop. <b>The skin is the one material here I cannot build</b> (III.E).</p>
+
+<h3>B. The equations on the skin</h3>
+<p>Treat each ribbon as a sheet: <i>s</i> along the loop (440 to 800 m round), <i>w</i> across it (5 m). <i>q</i> is surface charge, <i>u</i> and <i>v</i> the sheet current along and across.</p>
+<div class="eq">∂q/∂t = −∂u/∂s − ∂v/∂w − leak + rain + lightning     charge moves only by flowing
+∂u/∂t = −c<sub>s</sub>² ∂q/∂s − γu + f·(c<sub>s</sub>/c<sub>w</sub>)·v + E<sub>induced</sub>     charge pushes current along; the field turns it
+∂v/∂t = −c<sub>w</sub>² ∂q/∂w − γv − f·(c<sub>w</sub>/c<sub>s</sub>)·u             the same, across;  v = 0 at the rims</div>
+<p class="why">c<sub>s</sub> = 30 m/s and c<sub>w</sub> = 6 m/s are the wave speeds along and across; γ = 0.05 per second is loss (a wave lasts about one lap); <b>f = f<sub>max</sub> × (the fraction of the ghost field passing through the ribbon's face at that spot)</b> is how fast the field turns a current sideways, as in the Hall effect. These are the equations of a sheet of electrons in a magnetic field (Fetter 1985). They are also exactly the equations of a shallow sea on a spinning planet, with q as water height and f as the Coriolis rate.</p>
+
+<h3>C. What those equations do, and so what you see</h3>
+<table>
+<tr><th>what you see</th><th>why</th></tr>
+<tr><td><b>Pulses running round a loop</b>, a lap in 15 to 27 s, passing through one another</td><td>Plain waves along the delay line at c<sub>s</sub>.</td></tr>
+<tr><td><b>Light hugging one rim</b>, travelling one way only; the other rim carries the other direction</td><td>Where f is not zero, slow waves cannot cross the sheet; they are trapped within about c<sub>w</sub>/f ≈ 1.2 m of a rim and can run only with the rim on one particular side. The sea does this: coastal Kelvin waves. On a sheet of electrons they are called <b>edge magnetoplasmons</b> (seen 1985).</td></tr>
+<tr><td><b>The snake:</b> on the Inner and Middle loops a rim wave swaps rims twice a lap</td><td>Their faces look outward, so the field passes out through the face on one half of the loop and in on the other. f changes sign at the two places where the field lies flat along the ribbon, and the allowed rim swaps. Near those places f is small, nothing holds the wave to a rim, and in the simulation it drifts across and is caught by the other one. <b>At the two crossing places the ribbon runs along the field</b>; they slide round as the field swings.</td></tr>
+<tr><td><b><span class="r">One rim red</span>, <span class="v">the other violet</span></b>, steady, swapping at the same two places; on the Halo all the way round, breathing</td><td>Hall effect: a current along the loop is pushed sideways, negative charge to one rim. The Halo always carries load, so <b>its rims show how hard it is lifting</b>; the other two flare when the field swings off the Halo's axis.</td></tr>
+<tr><td><b>A slow two-lobed blush</b>, red on one half of a loop and violet on the other (sometimes four lobes)</td><td>Induction in the skin's winding. Each metre picks up the change of the field along its own direction, which goes as a cosine round the loop: E = −g · (tangent · dB/dt), with dB/dt = speed × gradient. Two lobes mean the field is changing; four mean it differs across the ship. (A plain hoop would feel only the total, with no pattern.) <b>Flying is what makes this signal</b>; hover and the blush stops, leaving the rims and the rain.</td></tr>
+<tr><td><b>More sparkle to windward</b></td><td>Precipitation static: rain and ice striking at speed leave negative charge (real aircraft reach over 200,000 volts this way and bleed it off as St Elmo's fire). Specks appear on the half facing the wind and spread as ripples; leeward only what has travelled round arrives.</td></tr>
+<tr><td><b>Lightning:</b> a white-red burst that splits, runs both ways round the Halo, meets on the far side, and leaks through the pivots into the other loops; every rim flares; a fainter two-lobed echo on the others</td><td>The strike puts down charge at one point and takes it off at the foot of the Middle loop. A lightning channel that threads a loop kicks the current in its skin winding all the way round (a winding round a hoop is a Rogowski coil, which is how lightning current is really measured). A jump of current in one loop induces a two-lobed pattern in the others, adding to nothing round the loop, since loops at right angles do not couple as wholes. In the prototype the sizes of these kicks are set by hand.</td></tr>
+</table>
+<p><b>Checked in the prototype's numbers</b> (<a href="check.mjs">check.mjs</a>): a rim pulse on the Halo keeps 92 % of itself on its own rim and travels at 29.9 m/s; on the Middle loop the share on the starting rim goes 89 % → 11 % → 89 % over a lap. The crossing is gradual, about a quarter of the loop, so it reads as a long lazy snake and not a sharp zigzag. Stable over ten simulated minutes with eleven strikes.</p>
+
+<h3>D. Why red and violet</h3>
+<p><b>Corona in air usually looks different by sign.</b> From a negative surface it tends to be discrete reddish spots that flicker; from a positive one a smooth bluish-white sheath (typical of wires in the laboratory, not a law). So <span class="r"><b>red, beaded = negative</b></span> and <span class="v"><b>violet, smooth = positive</b></span>, and the texture tells them apart even for someone who cannot see the hue. (This is the reverse of form-v7, which had red positive.) The hues are pushed: real corona is nearer purple-pink and blue-white.</p>
+<p>The alternative you raised, one colour for the magnetic field, is on key <b>M</b>: red = charge (electric), violet = current (magnetic, since the field just above a sheet is μ₀ × current ÷ 2). It has one nice property: a travelling wave shows both colours together and a standing wave alternates them. But it loses the red rim against violet rim, which is the clearest sign of the field. I recommend sign of charge.</p>
+
+<h3>E. "Slowed like light", and why the skin is an invention</h3>
+<div class="eq">speed on a delay line  =  1 / √(L′C′)         L′ = inductance per metre       C′ = capacitance per metre</div>
+<p class="why">A wave on a line is slow when each metre stores a lot of magnetic energy (L′) and a lot of charge (C′). 30 m/s needs L′C′ ≈ 10⁻³ s²/m²; ordinary cable has 10⁻¹⁷.</p>
+<ul>
+<li><b>As solid ferrite it fails.</b> A winding of 600 turns per metre on a 5.4 m² ferrite core, 1 mm from a foil, does give 30 m/s on paper. But the Halo's core alone would weigh <b>21,000 tonnes</b>, four times the ship, and the lift winding (2 tesla at one metre) would saturate it (ferrite gives up at about 0.5 T).</li>
+<li><b>The nearest real thing is a ladder of parts.</b> One choke and one capacitor per 1.6 m cell, 50 henries and 54 microfarads, delay each wave by √(LC) = 52 ms per cell: 30 m/s, a few tonnes a loop, 1950s catalogue parts. A grid of them with Hall-effect plates between the rows (the "gyrator", proposed by Tellegen in 1948; I have not checked the 1950s Hall versions) obeys exactly the equations in III.B. <b>The catch is loss:</b> at these frequencies, under 1 hertz, a copper choke wastes the wave in a fraction of a cycle (its resistance, some 500 Ω, is five times its reactance). The chokes would have to be superconducting too, or each cell boosted by a valve.</li>
+<li><b>So the skin is an invented material with real equations:</b> a sheet in which charge waves run at 30 m/s along and 6 m/s across, last about one lap, and feel the field. Slow waves themselves are not exotic; light has been slowed to 17 m/s (Hau 1999).</li>
+</ul>
+
+<h2>IV. The survey, and what the Sun room shows</h2>
+
+<h3>A. The measurement</h3>
+<div class="eq">field component along loop k  =  μ₀ N I<sub>k</sub> / 2a<sub>k</sub>                           three cancelling currents → the field vector, continuously
+field at height h above ghost relief G:   F[b] = (μ₀M/2) · |k| · e<sup>−|k|h</sup> · F[G]       F[ ] = Fourier transform over the map, k = spatial frequency
+to resolve the map, undo it:              F[G] ≈ F[b] · e<sup>+|k|z</sup> / |k|  ÷  (μ₀M/2)       z = the FOCUS depth</div>
+<p class="why">The second line is why height blurs: detail of wavelength λ is weakened by e<sup>−2πh/λ</sup>, so from 1,200 m up, features under about a kilometre are gone. The third is real practice ("downward continuation", done by hand with coefficient grids from 1949; Parker's 1972 series is the modern form). It multiplies fine detail by a growing exponential, so it also multiplies noise: <b>resolve too shallow and the map is soft; too deep and it breaks into ripples.</b> That is a focus knob with a real meaning. Where it breaks gives only a rough depth (in the prototype 1,200 m and 1,500 m score the same), because a deep rough source and a shallow smooth one give the same field.</p>
+<p>Each line flown adds a strip; the map sharpens as lines accumulate. (The prototype flies straight parallel lines 800 m apart; by II.B they should be the ghost ridges, a few kilometres apart.) In the prototype the resolved map matches the true ghost range with correlation 0.87 and the visible range with 0.01, at the right focus.</p>
+
+<h3>B. The console</h3>
+<figure><img src="fig/console.svg" alt="The Sun room console: loop scopes, pen recorder, twin map tubes with blink lever, focus wheel, Halo angle dial"></figure>
+<div class="two">
+<figure><img src="shots/panel.png" alt="" style="max-height:760px;margin:0 auto"><figcaption>The prototype's version after about 12 lines.</figcaption></figure>
+<div>
+<table>
+<tr><th>instrument</th><th>real ancestor</th></tr>
+<tr><td><b>Twin map tubes</b>, same scale: <span class="g">OPTICAL</span> (the range below) and <span class="v">E.M.</span> (the ghost range, filling in)</td><td>Long-persistence radar tubes (P7 phosphor), which already drew a live map under a flying aircraft in 1943.</td></tr>
+<tr><td><b>BLINK lever</b>: flips one tube between the two maps</td><td>The blink comparator (Pluto, 1930): what jumps is what differs.</td></tr>
+<tr><td><b>FOCUS wheel</b></td><td>Downward continuation (Peters 1949; Vacquier and others 1951, <i>Interpretation of Aeromagnetic Maps</i>, which belongs on the shelf).</td></tr>
+<tr><td><b>Pen recorder</b>, four traces</td><td>Esterline-Angus strip charts, the actual record of 1940s aeromagnetic flights.</td></tr>
+<tr><td><b>Loop scopes</b>: a circle per loop, bulging where charge sits</td><td>Circular-trace direction-finding scopes.</td></tr>
+<tr><td><b>HALO: follow / hand</b>, and its angle dial</td><td>The magnetometer's gimbal servo.</td></tr>
+</table>
+<p class="dim">For the keeper copy, a pen plotter draws each flight line as a wiggle ("stacked profiles", how such maps looked before contouring) and the cartographer contours it by hand.</p>
+</div></div>
+
+<h3>C. "Optical" for the ghost range itself</h3>
+<p><b>A field this strong leaves a faint mark on light.</b> A magnetic field turns the polarisation of light passing along it (Faraday 1845). Air's constant is about 1.4 × 10⁻³ radian per tesla-metre, so 50 mT along 3 km of sight line turns it by about <b>12°</b>. Send out polarised light and look at its return through a crossed polariser (a Nicol prism, which is Iceland spar): the plain view is dark, and <b>about 4 % of the light leaks through where the sight line has run along the field</b>. That is a dim smear of the field summed along each line of sight, not a picture of peaks, and it needs a polarised searchlight swept over ice. <b>Lightning cannot be the lamp</b>: its light is not polarised. So the brief's "lightning shows it for a moment" is better read on the E.M. tube, where a strike really does help (VI.5), and the Lens room is a second, weaker witness.</p>
+
+<h2>V. Real, stretched, invented</h2>
+<table>
+<tr><th style="width:23%">thing</th><th>status</th></tr>
+<tr><td>The ghost range</td><td><span class="tag inv">invented</span> The one invented phenomenon. Magnetised, invisible, intangible; 50 mT at the ship, fading upward over about 500 m.</td></tr>
+<tr><td>The slow skin</td><td><span class="tag inv">invented</span> material, <span class="tag real">real</span> equations. Nearest real thing: a ladder of chokes, capacitors and Hall plates, which gives the speed but not the low loss (III.E).</td></tr>
+<tr><td>Cancelling current = lift; N·I = 2aB/μ₀; F = N·I·2πa·B<sub>outward</sub></td><td><span class="tag real">real</span></td></tr>
+<tr><td>Balancing over a ghost ridge</td><td><span class="tag str">stretched</span> Not stable by itself (it would slide off sideways, and tend to flip); held by feedback, which is real practice for levitated trains. I have not designed the controller.</td></tr>
+<tr><td>Superconducting lift winding, 10 MA-turns, 38 GJ</td><td><span class="tag str">stretched</span> Real magnitudes (ITER); not airborne, not 250 m, not in the 1950s. Needs cooling to a few kelvin, unexplained.</td></tr>
+<tr><td>Three loops at right angles, one servoed along the field</td><td><span class="tag real">real</span> The 1944 airborne magnetometer, scaled up several thousand times.</td></tr>
+<tr><td>Thin loops quieting the centre</td><td><span class="tag real">real</span> but small. A thin ring left to itself cancels only about a third of the field at its centre, so it is driven from a sensor there (real practice), and the quiet region is about a metre.</td></tr>
+<tr><td>One-way rim waves, charge piled on the rims, the rim-to-rim crossing</td><td><span class="tag real">real</span> phenomenon and equations (electron sheets in a field, 1985; the same as coastal waves in the sea), on the invented skin. Real ones run at 150 to 1,500 km/s in millimetre samples. The crossing is what the simulation does where the field through the face changes sign; I know of no experiment on it.</td></tr>
+<tr><td>Induction patterns (two and four lobes), Rogowski kick, echo between loops</td><td><span class="tag real">real</span> for a winding that runs round the hoop's section; their strengths in the prototype are set by hand.</td></tr>
+<tr><td>Windward charging, corona, red and violet by sign</td><td><span class="tag real">real</span> mechanism and usual textures; <span class="tag str">stretched</span> hues and steadiness.</td></tr>
+<tr><td>Map by continuation; focus; resolution ≈ height</td><td><span class="tag real">real</span> The prototype uses the first term of the series and only the upward part of the field. Focus gives a rough depth, not a measured one.</td></tr>
+<tr><td>Ghost range seen through crossed polarisers</td><td><span class="tag real">real</span> effect and size (12°, 4 % of the light); <span class="tag str">stretched</span> into a view: needs a polarised lamp, shows a smear, and lightning does not help.</td></tr>
+<tr><td>The constants in the simulation</td><td>Set by eye (c<sub>s</sub> 30, c<sub>w</sub> 6, γ 0.05, f<sub>max</sub> 5): they are the invented skin's properties.</td></tr>
+</table>
+<p class="dim">A real precedent for the whole conceit: the Gamburtsev Mountains in Antarctica, a range the size of the Alps under up to 3 km of ice, found in 1958 and charted in 2008 to 2009 from aircraft by magnetics, gravity and radar. Nobody has seen them.</p>
+
+<h2>VI. What could be interactive later</h2>
+<ol>
+<li><b>FOCUS wheel.</b> Soft → sharp → ripples. The one control with real meaning; works already (<b>[ ]</b>).</li>
+<li><b>BLINK lever.</b> The ghost jumps against the visible range. Works already (<b>B</b>).</li>
+<li><b>HALO to HAND.</b> Turn it off the field line: the Middle loop's rims flare, its pen trace climbs, and (in the game) the deck could lean a little as lift is lost. Works already (<b>S</b>, then <b>, .</b>), without the lean.</li>
+<li><b>Ping a loop.</b> A button sends one pulse round a chosen loop; you watch from the window as it runs a rim and changes rims at the two places that point along the field. A way of seeing the field with your eyes.</li>
+<li><b>Lightning as flashbulb.</b> A strike sharpens the map near the ship for a while, and lights the polariscope. Real prospecting has used distant lightning as its source since 1959 (AFMAG).</li>
+<li><b>Choose the next line.</b> The map fills where you fly.</li>
+</ol>
+<div class="box"><b>Cheapest worthwhile version:</b> no controls. The loops run the skin simulation, driven by a baked record of the field along the route; the twin maps are two pre-made pictures uncovered along the track; the pen recorder replays the same record; lightning on a timer. <b>Next step up:</b> the FOCUS wheel, from eight to ten pre-made maps at different depths, which avoids doing the transform in the game.</div>
+
+<h2>VII. Choices for you</h2>
+<ol class="ch">
+<li><b>Colours.</b> Default: <span class="r">red = negative (beaded)</span>, <span class="v">violet = positive (smooth)</span>, after real corona. <i>Other: red electric, violet magnetic (key M); or keep form-v7's red positive.</i></li>
+<li><b>What the ghost range is.</b> Default: magnetised, invisible, the visible range doubled and displaced by about 1.3 km, plus a few peaks of its own. <i>Other: unrelated in shape to the visible range.</i></li>
+<li><b>The ship can only fly over ghost ridges.</b> Default: yes, it runs along one about 500 m above the crest, its survey lines are the ridges, and crossing to the next is an event. <i>Other: it flies where it likes, and the lift is left vague.</i></li>
+<li><b>What the skin is.</b> Default: an unexplained black material, the cartographer's own. <i>Other: visibly a ladder of thousands of small chokes and Hall plates under a black cover, which is nearer real and would show at the pivots.</i></li>
+<li><b>What turns.</b> Default: the Halo only, slowly, ±25°, by itself. <i>Other: nothing turns; or the player can take it in hand.</i></li>
+<li><b>How bright the calm state is.</b> Default: as the prototype, nearly invisible from far off and clear on a loop near a window. <i>Other: brighter, so the whole figure reads from the Sun room (one number).</i></li>
+<li><b>Speed of the waves.</b> Default: 30 m/s along, a lap in 15 to 27 s. <i>Other: slower is calmer and more "slow light"; try <a href="prototype.html?cs=15&cw=4">15 m/s</a>.</i></li>
+<li><b>"Optical map".</b> Default: the visible range beside the ghost on twin tubes; the Lens room a polariscope with a polarised searchlight, showing a dim smear; lightning sharpens the E.M. tube. <i>Other: keep the brief's lightning-lit view through the crystal, as fiction; or twin tubes only.</i></li>
+<li><b>Quiet centre, loud rim.</b> Default: yes, as set-dressing (stopped watch in the Helm, hooded scopes at the centre of the Sun room). <i>Other: leave it out.</i></li>
+<li><b>What drives the ship forward.</b> Default: not explained, as the brief has it. <i>Other: the loops pull against the ghost ridges as a linear motor, which is real in principle and I have not costed.</i></li>
+<li><b>Map display.</b> Default: live round tubes plus a paper plot as the kept copy. <i>Other: paper only (plotting table and pen), which is quieter and more 1950s.</i></li>
+</ol>
+
+<h2>VIII. Porting to Godot</h2>
+<ul>
+<li><b>The simulation moves to the graphics card.</b> One small floating-point texture holds all three loops (512 × 12 cells each; charge and the two currents in three channels), updated twice a frame by a shader in a pair of SubViewports that feed each other (or one compute shader). The field's effect on each cell is a formula in the angle round the loop, so the script passes only a few numbers a frame: the field, its rate of change, the Halo's angle, and a short list of rain specks and strikes.</li>
+<li><b>The ribbons</b> get a material whose emission reads that texture, with the bead pattern for red. The glow already on at medium quality gives the halo. Emission casts no light, so lightning gets one real light, and each loop perhaps two dim unshadowed ones near windows.</li>
+<li><b>Cost:</b> about 18,000 cells, twice a frame: well under 0.1 ms on the Arc. (In the browser the same thing on the processor takes 0.4 ms plus 0.24 ms to upload; GDScript would be too slow for it.)</li>
+<li><b>The maps</b> are made offline as pictures; the game only uncovers them.</li>
+<li><b>Unsure:</b> whether `wander shots`, which draws frames itself with the render loop off, advances feeding-back SubViewports every frame; and the exact setting for floating-point viewports in 4.7. Both are an hour's test before anything depends on them.</li>
+</ul>
+
+<h2>IX. What the prototype fakes</h2>
+<ul>
+<li>The map panel runs 4 times faster than life by default, and starts with some lines already flown.</li>
+<li>The skin's constants are chosen by eye, and rain, leak and lightning strengths are tuned for looks.</li>
+<li>The ghost field is computed to first order from a made-up terrain plus a uniform 50 mT, with the ship at constant height on straight lines. <b>That field could not carry the ship:</b> it weakens upward by at most 24 µT per metre where lift needs 94. Lift is not simulated.</li>
+<li>Each loop's current is worked out separately, which is right only while the Halo is square to the others; and the sizes of the lightning kicks are set by hand.</li>
+<li>Both ranges sit 1,200 m below the ship so the peaks clear it.</li>
+</ul>
+
+<h2>Sources</h2>
+<p class="dim" style="font-size:13.5px;line-height:1.5">Checked by web search on 2027-01-01; "weak" marks ones resting on a single informal source. The physics was also read critically by a second model (GPT), whose corrections are folded in: the lift needs a field gradient, solid ferrite is far too heavy, field pressure is not a ceiling, stability needs feedback, the polariscope is weak. Ferrite density and saturation: <a href="https://www.tdk-electronics.tdk.com/download/528882/d6940b239127a8bab71b22168746021b/pdf-n87.pdf">TDK N87 data sheet</a>. Ring levitation stability: <a href="https://arxiv.org/abs/2012.13199">arXiv 2012.13199</a> (not read by me).
+Airborne magnetometer gimbals: J. Milsom, <a href="https://johnmilsom.online/asq/">"ASQ"</a>. Earth inductor: <a href="https://geomag.nrcan.gc.ca/lab/vm/inductor-en.php">Natural Resources Canada</a>. Aeromagnetic history, Peters 1949, Vacquier et al. 1951: <a href="https://sites.ualberta.ca/~unsworth/UA-classes/223/nabighian_2005.pdf">Nabighian et al. 2005</a>. Continuation series: <a href="https://topex.ucsd.edu/geodynamics/parker.pdf">Parker 1972</a> (the magnetic form with the extra |k| follows by differentiating his gravity result; not read verbatim). Edge magnetoplasmons: Fetter 1985, Phys. Rev. B 32, 7676; Mast, Dahm, Fetter 1985 and Glattli et al. 1985, PRL 54; speeds from <a href="https://arxiv.org/pdf/1001.4225">Kamata et al. 2010</a>. Same equations as rotating shallow water: <a href="https://arxiv.org/html/2406.04807v1">Rodionov and Zagorodnev 2024</a>. Corona by polarity: <a href="https://www.sciencedirect.com/topics/engineering/negative-corona">ScienceDirect topic page</a>. Precipitation static: <a href="https://www.ema3d.com/wp-content/uploads/downloads/AEP_3.pdf">Perala, review</a>; 200 kV from patent US4398234. Slow light: <a href="https://www.nature.com/articles/17475">Hau et al. 1999</a>. Faraday rotation in air: <a href="https://arxiv.org/pdf/1502.06151">Phelps et al. 2015</a>. Indium antimonide mobility 7.8 m²/V·s. AFMAG: Ward 1959, Geophysics 24, 761. Earth's field gradient: my calculation, 3B/R. ITER coils: <a href="https://usiter.ornl.gov/wp-content/uploads/2026/05/TFCC-Fact-Sheet-Toroidal-Field-Coil-Conductor-2026-May.pdf">US ITER fact sheet</a>. Cathode-ray tubes and stray fields: Banfai et al. 2000 (alternating fields; weak for steady ones). Blink comparator: <a href="https://www.aps.org/apsnews/2009/03/tombaugh-discovery-pluto-1930">APS News</a>. Strip-chart records: <a href="https://asprs.org/wp-content/uploads/pers/1947journal/dec/1947_dec_644-647.pdf">Keller et al. 1947</a>. Braunbek 1939, Z. Phys. 112, 753. Lightning on Rogowski coils: <a href="https://www.epfl.ch/labs/emc/page-97269-en-html">EPFL Säntis tower</a>. Niobium-tin: Matthias et al. 1954; Kunzler et al. 1961. <a href="https://en.wikipedia.org/wiki/Gamburtsev_Mountain_Range">Gamburtsev Mountains</a>. Build spec for the simulation: <a href="SPEC.md">SPEC.md</a>.</p>

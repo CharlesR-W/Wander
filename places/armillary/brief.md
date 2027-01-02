@@ -68,15 +68,24 @@ No stays, no pods, no ruled numbers, no truss-work on show.
   blackboards with mathematics, bedrolls in cosy corners (**no bedroom anywhere**), a pilot's room,
   an instrument room.
 
-## The survey and the loops (in design: `em/`)
-The cartographer is charting a second, "ghost" range that is not optically there. The loops are
-induction loops: flying through a changing magnetic field drives charge and current over their
-surfaces, seen as **red and pale violet light that dances along and across the ribbons**, visible
-from any window, beautiful but ignorable. Lightning passing through causes a great surge. The loops
-keep the centre magnetically quiet, hold the ship up, and are the measurement; "mostly-real
-physics", with the invented part named. The Sun's computer resolves the field into a map, shown
-**side by side with the optical map**. The Halo turns to aim the instrument. A separate design
-(`em/index.html`, `em/prototype.html`) works this out.
+## The survey and the loops (designed 2027-01-01: `em/index.html`, `em/prototype.html`, `em/SPEC.md`)
+Not yet seen by the user; the agent is building to the design's defaults, all reversible.
+- **The one invented phenomenon: the ghost range**, a mountain range that is strongly magnetised
+  and otherwise absent (no light, no rock): the visible range doubled and displaced about 1.3 km,
+  with a few peaks of its own. Its field at the ship is about 50 mT (900 times the Earth's).
+- **The three loops hold the field at the ship's centre at zero**, one direction each. The Halo's
+  cancelling current is also the lift (the field weakens upward), so the ship flies about 500 m
+  above the ghost ridges. **The cancelling currents are the measurement**: logged along the
+  flight and focused downward they become the map, shown beside the optical map.
+- **Only the Halo turns**, slowly and by itself, within about 25 degrees, keeping its axis on the
+  field line as the sensing coil of the 1944 airborne magnetometer did.
+- **The light is slow charge waves in each loop's skin** (an invented material with real
+  equations), about 30 m/s, a lap in 15-27 s: **red = negative charge, beaded and twinkling;
+  violet = positive, a smooth glow** (after real corona). The waves run along the rims one way
+  only and cross from rim to rim where the field through the ribbon changes sign, which gives the
+  along, across and snaking patterns. Calm: nearly invisible from far off, clear up close.
+  Lightning: a great surge.
+- The quiet point at the centre is about a metre across (the still point under its bell jar).
 
 ## Visual beats
 The user (2027-01-01): every space should have "at least a handful of individual visual beats to

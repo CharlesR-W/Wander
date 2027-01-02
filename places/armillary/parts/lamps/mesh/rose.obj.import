@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://c5rv1e1ptu2bj"
+path="res://.godot/imported/rose.obj-b49a6e90be1bd9d1aadc4b193fba69cd.mesh"
+
+[deps]
+
+files=["res://.godot/imported/rose.obj-b49a6e90be1bd9d1aadc4b193fba69cd.mesh"]
+
+source_file="res://places/armillary/parts/lamps/mesh/rose.obj"
+dest_files=["res://.godot/imported/rose.obj-b49a6e90be1bd9d1aadc4b193fba69cd.mesh", "res://.godot/imported/rose.obj-b49a6e90be1bd9d1aadc4b193fba69cd.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

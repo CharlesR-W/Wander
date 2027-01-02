@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" load_steps=4 format=3]
+
+; Exterior matte black ferrite (see ferrite.gdshader). Object-space already, so safe on turning loops.
+[ext_resource type="Shader" path="res://places/armillary/materials/ferrite.gdshader" id="s"]
+[ext_resource type="Texture2D" path="res://places/armillary/materials/tex/ferrite_mottle.jpg" id="m"]
+[ext_resource type="Texture2D" path="res://places/armillary/materials/tex/ferrite_nor.png" id="n"]
+
+[resource]
+shader = ExtResource("s")
+shader_parameter/mottle = ExtResource("m")
+shader_parameter/nor = ExtResource("n")
+shader_parameter/inlay = 1.0
+shader_parameter/ring_mode = 1

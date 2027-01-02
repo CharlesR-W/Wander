@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://places/armillary/parts/lamps/lamp.gd" id="lamp"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass.tres" id="brass"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite.tres" id="black"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_rib_local.tres" id="rib"]
+[ext_resource type="Material" path="res://places/armillary/parts/lamps/shade_glass.tres" id="green"]
+[ext_resource type="Material" path="res://places/armillary/parts/lamps/shade_inner.tres" id="white"]
+[ext_resource type="Material" path="res://places/armillary/parts/lamps/jar.tres" id="jar"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/parts/lamps/mesh/bulkhead.obj" id="mesh"]
+
+[node name="BulkheadCaged" type="Node3D"]
+script = ExtResource("lamp")
+energy = 0.9
+light_range = 5.0
+
+[node name="Body" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("rib")
+surface_material_override/1 = ExtResource("jar")
+surface_material_override/2 = ExtResource("rib")
+
+[node name="Light" type="Node3D" parent="."]
+position = Vector3(0, 0, -0.085)
+script = ExtResource("fixture")
+kind = "bulb"
+cord = 0.0
+source_glow = 0.6

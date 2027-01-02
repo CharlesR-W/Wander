@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+; Thick window glass, slightly green (see glass_thick.gdshader).
+[ext_resource type="Shader" path="res://places/armillary/materials/glass_thick.gdshader" id="s"]
+
+[resource]
+shader = ExtResource("s")
