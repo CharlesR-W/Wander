@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://jykfrq6yfjgp"
+path="res://.godot/imported/charge.glsl-8dd34ae3f6599424bb385264cea72c84.res"
+
+[deps]
+
+source_file="res://places/armillary/parts/exterior/charge.glsl"
+dest_files=["res://.godot/imported/charge.glsl-8dd34ae3f6599424bb385264cea72c84.res"]
+
+[params]
+

@@ -1,0 +1,242 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://places/arm-exterior/bench.gd" id="bench"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/storm/storm.tscn" id="storm"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/exterior/exterior.tscn" id="ext"]
+
+[sub_resource type="BoxShape3D" id="pad"]
+size = Vector3(6, 0.3, 6)
+
+[node name="ArmExterior" type="Node3D"]
+script = ExtResource("bench")
+title = "Exterior bench"
+
+[node name="Storm" parent="." instance=ExtResource("storm")]
+distant_every = Vector2(9000, 9000)
+ship_every = Vector2(0, 0)
+
+[node name="Exterior" parent="." instance=ExtResource("ext")]
+
+[node name="Pad" type="StaticBody3D" parent="."]
+position = Vector3(12.997, 3.5, -35.708)
+
+[node name="Shape" type="CollisionShape3D" parent="Pad"]
+shape = SubResource("pad")
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(12.997, 3.7, -35.708)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(0, 6, 0)
+note = "on the Deck's roof"
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="Title" type="Marker3D" parent="Markers"]
+position = Vector3(310.062, 130.026, 370.074)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0.000, -4.000, 0.000)
+fov = 40.0
+note = "the whole ship, about 400 m from its near edge"
+
+[node name="TitleFar" type="Marker3D" parent="Markers"]
+position = Vector3(457.351, 76.225, -602.179)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0.000, 0.000, 0.000)
+fov = 30.0
+note = "from ahead and far"
+
+[node name="DeckLoop" type="Marker3D" parent="Markers"]
+position = Vector3(14.365, 1.620, -39.467)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(31.770, 56.478, -41.593)
+fov = 60.0
+note = "just outside the Deck's glass: the Inner Loop passing"
+
+[node name="DeckAhead" type="Marker3D" parent="Markers"]
+position = Vector3(41.840, 1.620, -3.661)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(160.000, 10.000, -20.000)
+fov = 60.0
+note = "from the main desk, into the wind"
+
+[node name="LoftSlot" type="Marker3D" parent="Markers"]
+position = Vector3(37.321, 84.114, 23.988)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(150.000, 20.000, -40.000)
+fov = 60.0
+note = "from the Chart loft's slot"
+
+[node name="Ride" type="Marker3D" parent="Markers"]
+position = Vector3(-86.001, 70.710, -8.733)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-17.313, 11.283, 6.081)
+fov = 75.0
+note = "a gondola's place on the Middle Loop, looking back at the ship"
+
+[node name="RideAlong" type="Marker3D" parent="Markers"]
+position = Vector3(-86.001, 70.710, -8.733)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-115.177, 38.857, -21.779)
+fov = 70.0
+note = "the same, looking along the ribbon"
+
+[node name="Close" type="Marker3D" parent="Markers"]
+position = Vector3(-85.493, 71.711, -7.170)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-90.641, 70.802, -9.877)
+fov = 60.0
+note = "3 m off the ribbon's inner face"
+
+[node name="HaloNear" type="Marker3D" parent="Markers"]
+position = Vector3(39.477, -34.554, 136.955)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.042, -38.707, 139.405)
+fov = 55.0
+note = "20 m above the Halo"
+
+[node name="Collar" type="Marker3D" parent="Markers"]
+position = Vector3(129.479, -51.717, 40.822)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(130.383, -56.905, 22.321)
+fov = 55.0
+note = "the Helm's end in the Halo's collar"
+
+[node name="Surge2" type="Marker3D" parent="Markers"]
+position = Vector3(311.062, 130.026, 370.074)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0.000, -4.000, 0.000)
+fov = 40.0
+note = "2 s after a strike"
+
+[node name="Surge8" type="Marker3D" parent="Markers"]
+position = Vector3(312.062, 130.026, 370.074)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0.000, -4.000, 0.000)
+fov = 40.0
+note = "8 s after a strike"
+
+[node name="Surge2Deck" type="Marker3D" parent="Markers"]
+position = Vector3(14.365, 1.770, -39.467)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(31.770, 56.478, -41.593)
+fov = 60.0
+note = "2 s after a strike, from the Deck"
+
+[node name="Seq01" type="Marker3D" parent="Markers"]
+position = Vector3(14.365, 1.625, -39.467)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(31.770, 56.478, -41.593)
+fov = 60.0
+note = "just outside the Deck's glass: the Inner Loop passing"
+
+[node name="Seq02" type="Marker3D" parent="Markers"]
+position = Vector3(14.365, 1.630, -39.467)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(31.770, 56.478, -41.593)
+fov = 60.0
+note = "just outside the Deck's glass: the Inner Loop passing"
+
+[node name="Seq03" type="Marker3D" parent="Markers"]
+position = Vector3(14.365, 1.635, -39.467)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(31.770, 56.478, -41.593)
+fov = 60.0
+note = "just outside the Deck's glass: the Inner Loop passing"
+
+[node name="Seq04" type="Marker3D" parent="Markers"]
+position = Vector3(14.365, 1.640, -39.467)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(31.770, 56.478, -41.593)
+fov = 60.0
+note = "just outside the Deck's glass: the Inner Loop passing"
+
+[node name="Seq05" type="Marker3D" parent="Markers"]
+position = Vector3(14.365, 1.645, -39.467)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(31.770, 56.478, -41.593)
+fov = 60.0
+note = "just outside the Deck's glass: the Inner Loop passing"
+
+[node name="Seq06" type="Marker3D" parent="Markers"]
+position = Vector3(14.365, 1.650, -39.467)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(31.770, 56.478, -41.593)
+fov = 60.0
+note = "just outside the Deck's glass: the Inner Loop passing"
+
+[node name="Seq07" type="Marker3D" parent="Markers"]
+position = Vector3(14.365, 1.655, -39.467)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(31.770, 56.478, -41.593)
+fov = 60.0
+note = "just outside the Deck's glass: the Inner Loop passing"
+
+[node name="Seq08" type="Marker3D" parent="Markers"]
+position = Vector3(14.365, 1.660, -39.467)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(31.770, 56.478, -41.593)
+fov = 60.0
+note = "just outside the Deck's glass: the Inner Loop passing"
+
+[node name="Seq09" type="Marker3D" parent="Markers"]
+position = Vector3(14.365, 1.665, -39.467)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(31.770, 56.478, -41.593)
+fov = 60.0
+note = "just outside the Deck's glass: the Inner Loop passing"
+
+[node name="Seq10" type="Marker3D" parent="Markers"]
+position = Vector3(14.365, 1.670, -39.467)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(31.770, 56.478, -41.593)
+fov = 60.0
+note = "just outside the Deck's glass: the Inner Loop passing"

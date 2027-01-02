@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+; The ship from outside. Put it at the ship's centre, unrotated, beside parts/storm/storm.tscn. See README.md.
+[ext_resource type="Script" path="res://places/armillary/parts/exterior/exterior.gd" id="ext"]
+[ext_resource type="Script" path="res://places/armillary/parts/exterior/charge_sim.gd" id="charge"]
+[ext_resource type="Script" path="res://places/armillary/parts/exterior/loop_ribbon.gd" id="loop"]
+[ext_resource type="Script" path="res://places/armillary/parts/exterior/sun_globe.gd" id="sun"]
+[ext_resource type="Script" path="res://places/armillary/parts/exterior/deck_outside.gd" id="deck"]
+[ext_resource type="Script" path="res://places/armillary/parts/exterior/drum_standin.gd" id="drum"]
+
+[node name="Exterior" type="Node3D"]
+script = ExtResource("ext")
+
+[node name="Charge" type="Node" parent="."]
+script = ExtResource("charge")
+
+[node name="Inner" type="Node3D" parent="."]
+script = ExtResource("loop")
+
+[node name="Middle" type="Node3D" parent="."]
+script = ExtResource("loop")
+which = 1
+radius = 115.4
+width = 5.0
+
+[node name="Halo" type="Node3D" parent="."]
+script = ExtResource("loop")
+which = 2
+radius = 144.0
+width = 6.0
+
+[node name="Sun" type="Node3D" parent="."]
+script = ExtResource("sun")
+
+[node name="SunLight" type="OmniLight3D" parent="Sun"]
+light_color = Color(1, 0.6, 0.24, 1)
+light_energy = 60.0
+light_cull_mask = 1024
+omni_range = 130.0
+omni_attenuation = 1.3
+
+[node name="Deck" type="Node3D" parent="."]
+script = ExtResource("deck")
+
+[node name="Drums" type="Node3D" parent="."]
+
+[node name="Stores" type="Node3D" parent="Drums"]
+script = ExtResource("drum")
+direction = Vector3(0.2389, 0.1725, -0.9556)
+from_radius = 41.0
+seed = 1.0
+
+[node name="LongRoom" type="Node3D" parent="Drums"]
+script = ExtResource("drum")
+direction = Vector3(-0.2389, -0.1725, 0.9556)
+from_radius = 41.0
+seed = 2.0
+
+[node name="ChartLoft" type="Node3D" parent="Drums"]
+script = ExtResource("drum")
+direction = Vector3(0.3509, 0.9023, 0.2506)
+from_radius = 79.0
+seed = 3.0
+
+[node name="LensRoom" type="Node3D" parent="Drums"]
+script = ExtResource("drum")
+direction = Vector3(-0.3509, -0.9023, -0.2506)
+from_radius = 79.0
+seed = 4.0
+
+[node name="Helm" type="Node3D" parent="Drums"]
+script = ExtResource("drum")
+direction = Vector3(0.9054, -0.3952, 0.1550)
+from_radius = 117.0
+seed = 5.0
+
+[node name="ListeningRoom" type="Node3D" parent="Drums"]
+script = ExtResource("drum")
+direction = Vector3(-0.9054, 0.3952, -0.1550)
+from_radius = 117.0
+seed = 6.0
