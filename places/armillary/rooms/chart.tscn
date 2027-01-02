@@ -355,10 +355,10 @@ light_range = 6.5
 spill = 0.0
 
 [node name="Desk7" parent="." instance=ExtResource("reading_desk")]
-position = Vector3(0.15, 19.7, -12.021)
+position = Vector3(-0.1, 19.7, -12.021)
 
 [node name="Bottle" parent="." instance=ExtResource("find_mountain_bottle")]
-position = Vector3(-0.35, 20.45, -12.171)
+position = Vector3(-0.6, 20.45, -12.171)
 rotation_degrees = Vector3(0, 10, 0)
 
 [node name="Chair7" parent="." instance=ExtResource("armchair_campaign")]
@@ -378,7 +378,7 @@ position = Vector3(0.3, 19.7, -9.871)
 rotation_degrees = Vector3(0, 70, 0)
 
 [node name="Dip" parent="." instance=ExtResource("dip_circle")]
-position = Vector3(0.7, 20.45, -12.121)
+position = Vector3(0.45, 20.45, -12.121)
 rotation_degrees = Vector3(0, -12, 0)
 
 ; ---- 8, the chart table and what it has cost

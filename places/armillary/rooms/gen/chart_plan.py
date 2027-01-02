@@ -45,8 +45,8 @@ put("Stereo", C + "stereo_stand", 6, -.9, -2.35, 165); put("Bench6", U + "bench_
 
 say("7, looking out")
 put("HangMaps", C + "hanging_maps", 7, .1, -2.25, 180); put("HangCords", M + "chart_cords", 7, .1, -2.25, 180, 2.79); pend("LampMaps", 7, .1, -.7, .6, 3.2)
-put("Desk7", C + "reading_desk", 7, .15, 2.6, 0); put("Bottle", Q + "find_mountain_bottle", 7, -.35, 2.75, 10, .75)
-put("Chair7", U + "armchair_campaign", 7, -.35, .55, 190); put("Lamp7", U + "lamp_standard", 7, -1.05, 1.0, 180); put("Darning", Q + "find_darning", 7, .3, .95, 20); put("Books7", C + "books/journals_tied", 7, .3, .45, 70); put("Dip", "props/instruments/dip_circle", 7, .7, 2.7, -12, .75)
+put("Desk7", C + "reading_desk", 7, -.1, 2.6, 0); put("Bottle", Q + "find_mountain_bottle", 7, -.6, 2.75, 10, .75)
+put("Chair7", U + "armchair_campaign", 7, -.35, .55, 190); put("Lamp7", U + "lamp_standard", 7, -1.05, 1.0, 180); put("Darning", Q + "find_darning", 7, .3, .95, 20); put("Books7", C + "books/journals_tied", 7, .3, .45, 70); put("Dip", "props/instruments/dip_circle", 7, .45, 2.7, -12, .75)
 
 say("8, the chart table and what it has cost")
 put("Rejected", U + "display_frame_rejected", 8, .1, -1.95, 180); put("ChartTable", C + "chart_table", 8, .2, -.15, 180)

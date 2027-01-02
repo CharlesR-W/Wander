@@ -168,3 +168,13 @@ Furnishing only, in the drum's own frame: a point is (across, level, −run). Be
 - **Keep 0.7 m or more between the stairhead rail corner and whatever stands by the window.** Less than that closes the floor; it was the only thing that broke the walk.
 - **Walls lean and carry a rail at 1.05 m.** Flat pieces go on feet, on cords from a beam, or beside the stairs where the lining is near vertical. Wall brackets end up hanging in the air.
 - **The well is only the stair holes.** Long vertical things (flight strip, hoist) go beside a stair, where you pass them twice.
+
+## Deck (`deck.tscn`)
+
+Furnishing only, all round the ring. Bench: `places/arm-room-deck`.
+
+- **Instance it** at the origin, unrotated, as `DeckRoom`, beside `parts/centre/deck.tscn`.
+- **Don't hand-edit the scene.** Edit `places/arm-room-deck/layout.py` (things placed by bearing and radius) and run `python3 places/arm-room-deck/layout.py` from the repo root. It writes this scene and the bench, and warns about things through walls or glass, overlaps, and passages under 2 m.
+- **Copy the shell overrides** or the pools wash out: every node with `parent="Deck/..."` in `places/arm-room-deck/place.tscn`, with `Deck` changed to the shell's path. They switch off the pendants between stops, set the rest (`spill = 0.03`), dim each `EndLamp` to 0.25, and set `base_ambient_energy = 0.05` on each `IndoorsN`.
+- **Brings** its own lamps and local pendants. It brings no `Indoors`, shelter, storm or sound.
+- **Frame time** (ultra, 1920x1200, median, in the bench): ShotLongLibrary 9.5 ms (p95 14.7), ShotLongDesk 7.5. The library is the heaviest stretch; add no more shadowed lamps there.
