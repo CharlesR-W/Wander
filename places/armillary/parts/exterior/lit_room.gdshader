@@ -2,7 +2,7 @@ shader_type spatial;
 // A lived-in room seen through its glass from outside, without the room: a back wall, floor and ceiling found by
 // ray, warm lamps in some bays. For windows that are only ever seen from tens of metres off.
 // UV = metres along the glass and up it. Glass bars are drawn too.
-uniform vec3 warm : source_color = vec3(1.0, 0.52, 0.18);
+uniform vec3 warm : source_color = vec3(1.0, 0.80, 0.56);
 uniform float energy = 1.0;
 uniform float depth = 4.6;
 uniform float height = 2.3;

@@ -14,7 +14,8 @@ signal strike(world_position: Vector3, strength: float)
 @export var start_at := Vector2(5200.0, 2600.0)   ## where over the looping 16 km map the flight begins
 @export_group("Weather")
 @export_range(0.0, 1.0) var rain := 0.7
-@export var rain_speed := 60.0      ## m/s the streaks cross the view; true airspeed reads as noise
+@export var rain_speed := 26.0      ## m/s the streaks cross the view; true airspeed reads as noise
+@export var rain_fall := 22.0       ## m/s downward: with rain_speed it sets the slant (level streaks read as scratches)
 @export_range(0.0, 1.0) var cloud_below := 0.28
 @export_range(0.0, 1.0) var cloud_around := 0.38
 @export_range(0.0, 1.0) var cloud_above := 0.78
@@ -24,6 +25,7 @@ signal strike(world_position: Vector3, strength: float)
 @export var moonlight := 1.0        ## scales moon, sky and horizon glow outside (not the moon lamp)
 @export var moon_dir := Vector3(0.55, 0.42, -0.72)
 @export var moon_lamp_energy := 0.22 ## the shadowed light that picks out the ship's hull
+@export var shadow_distance := 110.0 ## metres from the eye that moon and flash shadows reach
 @export var flash_lamp_energy := 2.2 ## the same for a flash of energy 1 beside the ship
 @export var ambient := 2.0          ## night sky light on the ship's outside (Indoors rooms have their own)
 @export var flash_ambient := 6.0     ## added to it by a flash of energy 1 beside the ship
@@ -47,9 +49,9 @@ const SLOTS := 3
 const LATTICE := {"off_field": [15000.0, 2.0, 1.0, 0.3005], "off_base": [3300.0, 1.9, 1.0, -0.2269],
 	"off_fine": [760.0, 1.5, 1.0, 0.2003], "off_wisp": [170.0, 1.3, 0.6, 0.0]}
 const RAIN := [   # box, count, streak m, half-width m, opacity, near fade m
-	[Vector3(22, 12, 22), 5200, 0.85, 0.0022, 0.62, 0.5],
-	[Vector3(80, 44, 80), 7000, 2.2, 0.005, 0.42, 9.0],
-	[Vector3(260, 130, 260), 11000, 4.6, 0.014, 0.3, 34.0]]
+	[Vector3(22, 12, 22), 5200, 0.6, 0.0016, 0.36, 0.5],
+	[Vector3(80, 44, 80), 7000, 1.5, 0.004, 0.27, 9.0],
+	[Vector3(260, 130, 260), 11000, 3.2, 0.011, 0.2, 34.0]]
 
 var travelled := 0.0                ## metres flown
 var flash := 0.0                    ## 0..about 1: the light of lightning at the ship right now
@@ -96,14 +98,25 @@ func _ready() -> void:
 	_lamp.name = "_Flash"; _lamp.visible = false; _lamp.shadow_enabled = true
 	_lamp.light_color = Color(0.74, 0.82, 1.0)
 	_lamp.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
-	_lamp.directional_shadow_max_distance = 320.0
+	_shadow_range(_lamp)
 	_lamp.shadow_bias = 0.05; _lamp.shadow_normal_bias = 1.5
 	add_child(_lamp)
 	if _weather and _weather.get("_sun"):
 		var s: DirectionalLight3D = _weather._sun
 		s.light_energy = moon_lamp_energy
+		_shadow_range(s)
 		s.look_at_from_position(Vector3.ZERO, -moon_dir, Vector3.UP)
 	_push(0.0)
+
+
+## Shadows reach `shadow_distance` from the eye: a texel is about 2 cm within a room and 10 cm at the far end.
+## (At 320 m they were 3 and 30 cm, which drew the storm light on drum walls as stair-stepped blocks.)
+func _shadow_range(l: DirectionalLight3D) -> void:
+	l.directional_shadow_max_distance = shadow_distance
+	l.directional_shadow_split_1 = 0.22
+	l.directional_shadow_blend_splits = true
+	l.directional_shadow_fade_start = 0.85
+	l.shadow_blur = 1.6
 
 
 # ------------------------------------------------------------------ building
@@ -205,7 +218,7 @@ func _process(delta: float) -> void:
 	travelled += speed * delta
 	_gust_t += delta
 	var sway := Vector3(0, sin(_gust_t * 0.37) * 1.6 + sin(_gust_t * 1.13) * 0.8, sin(_gust_t * 0.29 + 1.0) * 4.0 + sin(_gust_t * 0.83) * 1.5)
-	var wind := Vector3(-rain_speed, -4.6, 0) + sway
+	var wind := Vector3(-rain_speed, -rain_fall, 0) + sway
 	_fallen += wind * delta
 	for m in _rain: m.set_shader_parameter("fall_dir", wind.normalized())
 	_lightning(delta)

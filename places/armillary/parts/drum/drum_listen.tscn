@@ -15,7 +15,7 @@ glass_end = "end"
 floors = [{"level": -0.52, "finish": "boards", "run": [-3, 5.51]}, {"level": 1.85, "finish": "cork", "run": [5.51, 11.03]}, {"level": 4.22, "finish": "cork", "run": [11.03, 16.54]}, {"level": 6.59, "finish": "cork", "run": [16.54, 22.06]}, {"level": 8.96, "finish": "boards", "run": [22.06, 33]}]
 stairs = [{"run": [1.59, 5.51], "level": -0.52, "top": 1.85, "across": 1.7, "width": 1.0, "open": false}, {"run": [7.11, 11.03], "level": 1.85, "top": 4.22, "across": -1.7, "width": 1.0, "open": false}, {"run": [12.62, 16.54], "level": 4.22, "top": 6.59, "across": 1.7, "width": 1.0, "open": false}, {"run": [18.14, 22.06], "level": 6.59, "top": 8.96, "across": -1.7, "width": 1.0, "open": false}]
 doors = [{"floor": 0, "side": "W", "at": 3.28, "leaf": false}]
-berths = [{"edge": 3, "across": [-0.7, 1.3]}]
+berths = []
 collar_start = true
 collar_end = false
 

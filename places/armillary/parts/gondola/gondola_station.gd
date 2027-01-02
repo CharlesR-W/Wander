@@ -92,13 +92,13 @@ func _shell(m: Mesher, b: StaticBody3D) -> void:
 		var z := 0.0 + DEPTH * i / 3.0
 		for s: float in [-1.0, 1.0]:
 			var skip := exit == ("right" if s < 0 else "left") and z > EX[0] - 0.05 and z < EX[1] + 0.05
-			for o: Array in [["cream", -0.03, 0.06, 0.09], ["dark", 0.045, 0.07, 0.07]]:
+			for o: Array in [["green", -0.03, 0.06, 0.09], ["dark", 0.045, 0.07, 0.07]]:
 				var x: float = s * (HW + o[1])
 				var lo := EH + 0.05 if skip else -0.02
 				m.box(o[0], Vector3(x, (lo + H) * 0.5, z), Vector3(o[2], H - lo, o[3]))
-			if not skip: m.rivets("cream", Vector3(s * (HW - 0.06), 0.1, z), Vector3(s * (HW - 0.06), H - 0.1, z), Vector3(-s, 0, 0), 0.15, 0.008)
-			m.prism("cream", PackedVector3Array([Vector3(s * (HW - 0.05), H, z - 0.02), Vector3(s * (HW - 0.3), H, z - 0.02), Vector3(s * (HW - 0.05), H - 0.25, z - 0.02)]), Vector3(0, 0, 0.04))
-		m.box("cream", Vector3(0, H - 0.025, z), Vector3(HW * 2, 0.05, 0.09))
+			if not skip: m.rivets("green", Vector3(s * (HW - 0.06), 0.1, z), Vector3(s * (HW - 0.06), H - 0.1, z), Vector3(-s, 0, 0), 0.15, 0.008)
+			m.prism("green", PackedVector3Array([Vector3(s * (HW - 0.05), H, z - 0.02), Vector3(s * (HW - 0.3), H, z - 0.02), Vector3(s * (HW - 0.05), H - 0.25, z - 0.02)]), Vector3(0, 0, 0.04))
+		m.box("green", Vector3(0, H - 0.025, z), Vector3(HW * 2, 0.05, 0.09))
 	# long sides: painted to the rail, glass above, unless it is the way out
 	for s: float in [-1.0, 1.0]:
 		var out := exit == ("right" if s < 0 else "left")
@@ -121,9 +121,9 @@ func _shell(m: Mesher, b: StaticBody3D) -> void:
 			for z: float in [0.6, 1.2]: m.tube("brass", Vector3(s * (HW - 0.12), 0.95, z), Vector3(s * (HW - 0.02), 0.91, z), 0.01, 8)
 	# ring side: solid by the door, then glass on one side and the call button on the other
 	for s: float in [-1.0, 1.0]:
-		m.box("cream", Vector3(s * 0.735, H * 0.5, 0.0), Vector3(0.33, H, 0.05))
+		m.box("green", Vector3(s * 0.735, H * 0.5, 0.0), Vector3(0.33, H, 0.05))
 		m.box("dark", Vector3(s * 0.735, H * 0.5, -0.045), Vector3(0.33, H, 0.04))
-		m.rivets("cream", Vector3(s * 0.87, 0.1, 0.025), Vector3(s * 0.87, H - 0.1, 0.025), Vector3.BACK, 0.15, 0.008)
+		m.rivets("green", Vector3(s * 0.87, 0.1, 0.025), Vector3(s * 0.87, H - 0.1, 0.025), Vector3.BACK, 0.15, 0.008)
 		_wainscot(m, Vector3(s * 0.9, 0, 0), Vector3(s * HW, 0, 0), Vector3.BACK)
 		if s > 0: m.box("cream", Vector3(1.1, (1.0 + H) * 0.5, 0), Vector3(0.4, H - 1.0, 0.05))     # the call button's panel
 		else: m.pane([Vector3(s * 0.9, 1.0, 0), Vector3(s * HW, 1.0, 0), Vector3(s * HW, H, 0), Vector3(s * 0.9, H, 0)], 0.035)
@@ -158,9 +158,9 @@ func _wainscot(m: Mesher, a: Vector3, c: Vector3, n: Vector3) -> void:
 	var mid := (a + c) * 0.5
 	var u := (c - a).normalized()
 	var w := a.distance_to(c)
-	m.box_axes("green", mid + Vector3.UP * 0.46, u, Vector3.UP, n, Vector3(w, 0.96, 0.04))
+	m.box_axes("rib", mid + Vector3.UP * 0.46, u, Vector3.UP, n, Vector3(w, 0.96, 0.04))
 	m.box_axes("rubber", mid + Vector3.UP * 0.05 + n * 0.024, u, Vector3.UP, n, Vector3(w, 0.1, 0.01))
-	m.box_axes("cream", mid + Vector3.UP * 0.965 + n * 0.015, u, Vector3.UP, n, Vector3(w, 0.07, 0.06))
+	m.box_axes("oak", mid + Vector3.UP * 0.965 + n * 0.015, u, Vector3.UP, n, Vector3(w, 0.07, 0.06))
 	m.box_axes("dark", mid + Vector3.UP * 0.5 - n * 0.035, u, Vector3.UP, n, Vector3(w, 1.0, 0.03))
 
 func _frame(m: Mesher, c: Vector3, u: Vector3, n: Vector3, hw: float, h: float) -> void:
@@ -208,7 +208,6 @@ func _bellows(b: StaticBody3D) -> void:
 	for x: float in [-1.0, 1.0]:
 		s.box("dark", Vector3(x * 0.64, 1.04, 0.03), Vector3(0.1, 2.2, 0.06))
 		s.box("rubber", Vector3(x * 0.64, 1.04, 0.005), Vector3(0.07, 2.16, 0.012))
-		s.tube("steel", Vector3(x * 0.76, 0.5, 0.05), Vector3(x * 0.76, 0.5, 0.25), 0.02, 10, true)
 	s.box("dark", Vector3(0, 2.11, 0.03), Vector3(1.38, 0.1, 0.06))
 	s.finish(_seat, true)
 	_solid(b, Vector3(-0.7, -0.1, -_len - 0.05), Vector3(0.7, 0, -0.08), "BridgeFloor")

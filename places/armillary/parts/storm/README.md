@@ -27,7 +27,8 @@ Thunder follows at distance / 343 m/s. It is silent in harness runs.
 |---|---|---|
 | `speed` | 110 m/s | ground speed (em/SPEC.md assumes 80) |
 | `altitude` | 750 m | above the highest summit; valleys are ~1800 m lower |
-| `rain`, `rain_speed` | 0.7, 60 m/s | amount, and how level it flies |
+| `rain` | 0.7 | amount |
+| `rain_speed`, `rain_fall` | 26, 22 m/s | across and down: together they set the slant. Streak length and opacity are in the `RAIN` table in `storm.gd` |
 | `cloud_below / around / above` | 0.28 / 0.38 / 0.78 | share covered; more `below` hides the mountains |
 | `haze` | 1 | valley mist |
 | `distant_every`, `ship_every` | 5–13 s, 40–70 s | gaps between strikes |
@@ -59,3 +60,8 @@ Whole bench frame on the laptop's Arc GPU, median, other agents' renders running
 - Sound levels were measured, not listened to.
 
 Terrain and cloud data: `gen/make_terrain.py`, `gen/make_clouds.py` (numpy, scipy) write `tex/`.
+
+## Second integration pass (2027-01-01)
+
+- Moon and flash shadows reach 110 m (`shadow_distance`), which sharpened the blocky light on drum walls.
+- Rain is steeper, shorter and fainter: level streaks read as scratches on the picture.

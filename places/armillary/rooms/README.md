@@ -157,9 +157,10 @@ Furnishing only, in the drum's own frame: a point is (across, level, −run). Be
 - **Instance it** as a child of the `drum_chart.tscn` node with no transform, or as a sibling at `position = Vector3(27.73, 71.26, 19.83)`, `rotation_degrees = Vector3(0, -125.569, 0)`.
 - **Brings** lamps, reflection probes, `Indoors`, a shelter, storm bed and one creak. It does not bring the storm; set `cloud_steps = 40` on that. No shell lamps need turning down.
 - **Landings:** `IndoorsLandingLow/High` and `ShelterLandingLow/High` cover the landings outside the floor 1 (south) and floor 8 (east) doors. Drop them if the assembler covers those.
-- **Lamp overrides:** the bed's `Set/LampBeam` and `Set/Glow` are raised, and every pendant's `Pool` has `light_specular = 0` (with `spill = 0`), through editable children; without that each pendant is a white ball in the slot glass. Everything else uses the lamps' own properties.
+- **Lamp overrides:** the bed's `Set/LampBeam` and `Set/Glow` are raised, and every pendant's `Pool` has `light_specular = 0` (with `spill = 0`), through editable children; the tripod, standard, desk and picture lamps also have `light_specular = 0`. Without that each lamp is a white ball in the slot glass. Everything else uses the lamps' own properties.
 - **Generated, so don't hand-edit:** change `gen/chart_plan.py` (one `put(name, prop, floor, x, metres north, yaw, height)` per piece, plus shots and waypoints), then `python3 places/armillary/rooms/gen/chart_layout.py`. It writes `chart.tscn` and the bench.
-- **Small pieces** (`chart_strip`, `chart_line_seps`, `chart_line_high`, `chart_stand`, `chart_stand_pair`, `chart_cords`, `chart_hoist`, `chart_chalk_yes`, `chart_chalk_no`, `chart_bin`, `chart_pile`) come from `uv run --with numpy --with pillow python places/armillary/rooms/gen/chart_bits.py`.
+- **Small pieces** (`chart_strip`, `chart_line_seps`, `chart_line_high`, `chart_stand`, `chart_stand_pair`, `chart_cords`, `chart_hoist`, `chart_chalk_yes`, `chart_chalk_no`, `chart_bin`, `chart_pile`, floor plates `chart_plate_1..8`, pinboards `chart_pins_1..7`, the hanging contour mountain `chart_absentee`) come from `uv run --with numpy --with pillow python places/armillary/rooms/gen/chart_bits.py`.
+- **Frame time** (ultra, 1920x1200, median, in the bench): M_Maps 7.6 ms (p95 12.2), N_Chart 7.4, P_Back 7.2; other views not measured.
 
 ### What the first tower needed that the galleries did not
 
@@ -167,6 +168,7 @@ Furnishing only, in the drum's own frame: a point is (across, level, −run). Be
 - **You arrive facing the glass and turn round.** So each floor has two pictures: something low by the window, and the floor's main piece against the south wall.
 - **Keep 0.7 m or more between the stairhead rail corner and whatever stands by the window.** Less than that closes the floor; it was the only thing that broke the walk.
 - **Walls lean and carry a rail at 1.05 m.** Flat pieces go on feet, on cords from a beam, or beside the stairs where the lining is near vertical. Wall brackets end up hanging in the air.
+- **At each stair foot you walk straight at a bare wall.** Floors 1 to 7 have a lit pinboard there, tilted to lie on the lining (`lie()` in `chart_layout.py`), and floors 3, 5 and 7 a lamp on the ledge you face as you arrive.
 - **The well is only the stair holes.** Long vertical things (flight strip, hoist) go beside a stair, where you pass them twice.
 
 ## Deck (`deck.tscn`)
@@ -178,3 +180,12 @@ Furnishing only, all round the ring. Bench: `places/arm-room-deck`.
 - **Copy the shell overrides** or the pools wash out: every node with `parent="Deck/..."` in `places/arm-room-deck/place.tscn`, with `Deck` changed to the shell's path. They switch off the pendants between stops, set the rest (`spill = 0.03`), dim each `EndLamp` to 0.25, and set `base_ambient_energy = 0.05` on each `IndoorsN`.
 - **Brings** its own lamps and local pendants. It brings no `Indoors`, shelter, storm or sound.
 - **Frame time** (ultra, 1920x1200, median, in the bench): ShotLongLibrary 9.5 ms (p95 14.7), ShotLongDesk 7.5. The library is the heaviest stretch; add no more shadowed lamps there.
+
+## Status in the assembled ship (2027-01-01)
+
+- **In `place.tscn`:** Sun hall, Sun hearth, Stores, Long room, Listening room. **Not yet:** Deck, Chart loft, Lens room, Helm (bare shells with plain lamps).
+- **Sun hearth (`sun_hearth.tscn`)**, hand-written, same frame as `sun_hall.tscn`: chart table, rug, wing chair, standard lamp, revolving bookcase.
+- **Reflection probes:** `project.godot` allows 160 (was 96). Godot crashes ("Index p_index = -1") when the ship has more than the limit, so count them when adding rooms.
+- `ship_lod.gd` captures every one-shot probe while loading. Without it the first frames in a drum are pale blue.
+- In the hall, `CoronaGlobe1/3/5` are off and `0/2/4` are at 1.2, to save frame time.
+- `ship_lod.gd` turns off the five lamps under the hall floor (`Keel*`) while the camera is inside the hall: 0.5 ms, and nothing there shows them. Lamp shadows cost little here; most of the frame is lit surface at native resolution.

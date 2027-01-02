@@ -13,6 +13,9 @@ def res(path, typ="PackedScene"):
 def put(name, path, f, x, n, yaw=0, h=0.0, rx=0, rz=0, **kw):
     assert name not in names, name; names[name] = 1
     body.append(f'[node name="{name}" parent="." instance={res(A + path + ".tscn")}]\nposition = {v3(P(f, x, n, h))}\n' + (f"rotation_degrees = {v3((rx, yaw, rz))}\n" if yaw or rx or rz else "") + "".join(f"{k} = {v}\n" for k, v in kw.items()))
+    k = path.split("/")[-1]                                                       # lamps would show as white dots in the slot glass
+    if k == "picture_lamp": edit.append((name, "Wash", dict(light_specular=0.0)))
+    elif k in ("lamp_tripod", "lamp_standard", "desk_brass", "lamp_picture"): edit.append((name + "/Light", "Pool", dict(light_specular=0.0)))
 def say(s): body.append(f"; ---- {s}\n")
 def over(path, name, typ="", **kw): edit.append((path, name, kw))
 def pend(name, f, x, n, drop=.75, e=3.6, r=6.5, top=None, **kw):
@@ -27,14 +30,18 @@ def sheet(k, name, f, x, n, yaw, h=0.0, lamp=None):
 def wall(f, side, n, h=1.5, off=.02):
     """x and yaw (+Z props) for a flat piece on the E (1) or W (-1) lining, its middle at height h"""
     v = n - .4782 * h; x = 3.5 * math.sqrt(1 - (v / 3.88) ** 2) - off; t = math.degrees(math.atan2(v / 3.88 ** 2, x / 3.5 ** 2))
-    return side * x, n, -side * 90 - side * t
+    return side * x, n, -side * 90 + side * t
+def lie(f, side, n, h, off):
+    """position along n, and (yaw, rx), for a +Z piece lying on the lining with its tilt"""
+    v = n - .4782 * h; x = 3.5 * math.sqrt(1 - (v / 3.88) ** 2); N = [-side * x / 12.25, .4782 * v / 15.05, v / 15.05]; l = math.hypot(*N); N = [c / l for c in N]   # inward, in (x, h, z = -n)
+    return side * x + N[0] * off, n - N[2] * off, h + N[1] * off, math.degrees(math.atan2(N[0], N[2])), math.degrees(-math.asin(N[1]))
 def raw(name, typ, pos, rot=None, script=None, **kw):
     body.append(f'[node name="{name}" type="{typ}" parent="."]\nposition = {v3(pos)}\n' + (f"rotation_degrees = {v3(rot)}\n" if rot else "") + (f'script = {res(script, "Script")}\n' if script else "") + "".join(f"{k} = {v}\n" for k, v in kw.items()))
 exec(open(__file__.replace("chart_layout", "chart_plan")).read())
 
 # ---- interior light, probes, shelter, sound
 say("Interior light, one tilted box per floor")
-IN = dict(daylight=.2, base_ambient="Color(0.62, 0.6, 0.6, 1)", base_ambient_energy=.085, storm_cast=.1, exposure=1.15, saturation=.95, reflections="false", probe_blend=.05)
+IN = dict(daylight=.2, base_ambient="Color(0.62, 0.6, 0.6, 1)", base_ambient_energy=.06, storm_cast=.1, exposure=1.15, saturation=.95, reflections="false", probe_blend=.05)
 a = math.radians(LEAN)                                                          # axis in the plane of (level, run)
 for i in reversed(range(4)):                                                              # Indoors boxes lie along the axis: local -z = onward
     s = 7.5 * (i + .5); L = 7.9; c = (0, s * math.sin(a), -s * math.cos(a)); up = (0, math.cos(a), math.sin(a))

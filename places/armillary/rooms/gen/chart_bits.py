@@ -132,8 +132,8 @@ def ball(x, y, z, r, seed, k="paper"):
     q = np.random.default_rng(seed); th = np.linspace(0, np.pi, 8); ph = np.linspace(0, 2 * np.pi, 11); R = r * q.uniform(.72, 1.12, (8, 11)); R[:, -1] = R[:, 0]; R[0] = R[0, 0]; R[-1] = R[-1, 0]
     m.grid(k, np.array([[(x + R[i, j] * math.sin(a) * math.cos(b), y + R[i, j] * math.cos(a), z + R[i, j] * math.sin(a) * math.sin(b)) for j, b in enumerate(ph)] for i, a in enumerate(th)]), smooth=False)
 for a in range(0, 360, 15):
-    c, s = math.cos(math.radians(a)), math.sin(math.radians(a)); m.cyl("steel_greygreen", (.11 * c, .01, .11 * s), (.16 * c, .36, .16 * s), .0025, 5)
-for y, r in ((.01, .11), (.12, .127), (.24, .144), (.36, .16)): m.torus("steel_greygreen", r, .004, (0, y, 0), n=28, m=5)
+    c, s = math.cos(math.radians(a)), math.sin(math.radians(a)); m.cyl("steel_greygreen", (.11 * c, .01, .11 * s), (.16 * c, .36, .16 * s), .004, 5)
+for y, r in ((.01, .11), (.12, .127), (.24, .144), (.36, .16)): m.torus("steel_greygreen", r, .006, (0, y, 0), n=28, m=5)
 for i, p in enumerate(((0, .07, 0, .07), (.05, .15, .03, .065), (-.05, .17, -.02, .07), (.0, .26, .05, .07), (.04, .3, -.05, .075), (-.06, .32, .02, .07), (.0, .4, .0, .075), (.34, .045, .16, .055), (.23, .05, .33, .06), (-.36, .045, .2, .055))): ball(*p, seed=i + 5)
 save("chart_bin", m, [((0, .2, 0), (.3, .4, .3))], ROOM, "Wire basket of spoiled sheets, three of which missed.")
 m = Mesh()
@@ -143,3 +143,66 @@ for i in range(9):
         else: u0, v0, du, dv = cell(2); m.quad("chart_seps", (0, .001, 0), .9, .62, (u0, 1 - v0 - dv, u0 + du, 1 - v0), (-90, 0, 0))
 for x, z in ((-.33, -.2), (.3, .22)): m.ball("slate", (x, .062, z), .045, 10, (1.2, .55, .9))
 save("chart_pile", m, [], ROOM, "Pile of flat proofs with two stones on it.")
+
+# ---- enamel floor plates, the Lens room's pattern (gen/lens_bits.py) with this tower's names
+import re, tempfile as _tf, shutil as _sh
+_src = open("places/armillary/rooms/gen/lens_bits.py").read(); _ns = {}
+exec(_src[:re.search(r"^for i, ", _src, re.M).start()], _ns)
+_loop = _src[re.search(r"^for i, ", _src, re.M).start():_src.index("\ndef card")]
+_loop = re.sub(r'"GROUND [A-Z ]+"\.split\(\)', "NAMES", _loop, count=1); assert "NAMES" in _loop; _loop = _loop.replace("lens_plate_", "chart_plate_")
+_ns["NAMES"] = ("INDEX", "GROUND", "PRESS", "PROOF", "REST", "GLASS", "OUTLOOK", "CHART"); exec(_loop, _ns)
+for _i in range(1, 9):
+    _p = f"places/armillary/rooms/chart_plate_{_i}.tscn"; _t = open(_p).read().replace("gen/lens_bits.py", "gen/chart_bits.py"); open(_p, "w").write(_t)
+
+# ---- seven pinboards for the walls faced at each stair foot, one subject to a floor; a ring of card contours hung as a mountain
+BW, BH, K = 1.24, .72, 1050
+def jpg(f): return Image.open(TEX + f + ".jpg").convert("RGB")
+def crop(f, cx, cy, frac, w, h):
+    a = jpg(f); cw = a.width * frac; ch = cw * h / w; x = min(max(cx * a.width - cw / 2, 0), a.width - cw); y = min(max(cy * a.height - ch / 2, 0), max(a.height - ch, 0)); return a.crop((int(x), int(y), int(x + cw), int(y + ch))).resize((w, h), Image.LANCZOS)
+def card(w, h, col=PAPER): return Image.new("RGB", (w, h), col)
+def hand(im, x, y, s, c=INK, sz=40, a="la"):
+    q = ImageDraw.Draw(im); [q.text((x, y + i * sz * .88), l, c, font(HANDF, sz), a, stroke_width=1) for i, l in enumerate(s.split("\n"))]; return im
+def framed(im, s, sz=36): o = card(im.width + 24, im.height + 74, (236, 230, 214)); o.paste(im, (12, 12)); return hand(o, 20, im.height + 20, s, INK, sz)
+def profile(w, h, seed, felt=True, label=""):
+    o = card(w, h); q = ImageDraw.Draw(o); r = np.random.default_rng(seed); xs = np.linspace(0, w, 90); k = np.arange(0, 16)
+    for c, am in ((BROWN, .42), (VIOLET, .62)) if felt else ((BROWN, .5),):
+        ys = h * .82 - am * h * np.interp(xs / w * 14, k, r.uniform(.15, 1, 16)) * np.sin(np.pi * xs / w) ** .6; q.line(list(zip(xs, ys)), c, 4)
+    q.line((0, h * .82, w, h * .82), INK, 2); return hand(o, 14, 8, label, INK, 38)
+def rose(s, a, label):
+    o = card(s, s); q = ImageDraw.Draw(o); c = s / 2; R = s * .36
+    for t in range(0, 360, 10): u = math.radians(t); r0 = R * (.86 if t % 30 == 0 else .93); q.line((c + r0 * math.sin(u), c - r0 * math.cos(u), c + R * math.sin(u), c - R * math.cos(u)), INK, 2)
+    q.ellipse((c - R, c - R, c + R, c + R), outline=INK, width=2); u = math.radians(a); q.line((c - R * .7 * math.sin(u), c + R * .7 * math.cos(u), c + R * .8 * math.sin(u), c - R * .8 * math.cos(u)), RED, 6); return hand(o, c, s * .87, label, INK, 34, "ma")
+def swatch(c, s): o = card(150, 190, (236, 230, 214)); ImageDraw.Draw(o).rectangle((10, 10, 140, 130), fill=c); return hand(o, 12, 138, s, INK, 34)
+def board(i, items, strings=()):
+    r = np.random.default_rng(900 + i); W, H = int(BW * K), int(BH * K); g = r.normal(0, 1, (H, W)) * 9 + np.asarray(Image.fromarray((r.random((H // 5, W // 5)) * 255).astype("uint8")).resize((W, H), Image.BICUBIC), float) * .22 - 28
+    im = Image.fromarray(np.clip(np.array((150, 108, 70)) + g[..., None], 0, 255).astype("uint8")); q = ImageDraw.Draw(im)
+    for it, x, y, rot in items:
+        s = it.convert("RGBA").rotate(rot, expand=True, resample=Image.BICUBIC); x, y = int(x * W), int(y * H); m_ = s.split()[3]
+        im.paste(Image.new("RGB", s.size, (66, 44, 28)), (x + 7, y + 9), m_.point(lambda v: int(v * .6))); im.paste(s, (x, y), m_); q.ellipse((x + s.width // 2 - 9, y + 8, x + s.width // 2 + 9, y + 26), fill=(150, 40, 28) if r.random() < .5 else (196, 158, 74))
+    for a, b in strings: q.line((a[0] * W, a[1] * H, b[0] * W, b[1] * H), RED, 4)
+    k = f"chart_pins_{i}"; put(im, k); mat(k, 'albedo_texture = ExtResource("a")\nroughness = 0.92\nmetallic_specular = 0.2\ntexture_filter = 5', k)
+    m = Mesh(); m.quad(k, (0, 0, .012), BW, BH, (0, 0, 1, 1)); m.box("oak_uv", (0, 0, 0), (BW, BH, .02), .002)
+    for s in (-1, 1): m.box("oak_uv", (s * (BW / 2 + .02), 0, .006), (.045, BH + .085, .04), .004); m.box("oak_uv", (0, s * (BH / 2 + .02), .006), (BW, .045, .04), .004); m.box("oak_uv", (s * .4, 0, -.05), (.05, BH * .8, .09), .004)
+    save(k, m, [], ROOM, "Pinboard for the wall faced at a stair foot, one subject to a floor. Origin at its middle, battens 0.09 m behind.")
+board(1, [(framed(crop("photo_l", .3, .4, .5, 380, 280), "day 3. last rock with a name"), .03, .05, 3), (framed(crop("photo_r", .7, .5, .45, 330, 250), "day 23. one too many"), .40, .07, -2), (framed(crop("photo_l", .7, .6, .4, 300, 220), "day 61. cloud, and under it?"), .71, .10, 4), (crop("map_10_index", .5, .5, .9, 480, 290), .10, .57, -2), (hand(card(430, 240), 24, 20, "where I have been, in order.\nwhere I have NOT been:\nsee the other drawer", INK, 42), .56, .60, 2)], [((.2, .5), (.3, .66)), ((.54, .45), (.34, .7)), ((.84, .42), (.4, .72))])
+board(2, [(crop("map_01_seen", .4, .45, .34, 400, 300), .04, .06, 2), (crop("map_02_felt", .4, .45, .34, 400, 300), .37, .05, -2), (crop("map_03_difference", .4, .45, .34, 330, 300), .70, .08, 3), (hand(card(360, 210), 20, 18, "same ground, same hour.\nI have checked the hour.", INK, 42), .05, .62, -3), (profile(560, 250, 4, True, "along the join"), .42, .58, 1)])
+board(3, [(swatch((104, 66, 38), "Rock"), .03, .06, 2), (swatch((84, 52, 128), "Ghost Violet"), .17, .05, -3), (swatch((116, 82, 160), "weaker"), .31, .07, 1), (swatch((158, 132, 190), "no"), .45, .05, 3), (swatch((166, 36, 26), "Correction"), .59, .06, -2), (swatch((70, 92, 84), "Ice, wet"), .73, .05, 2), (swatch((138, 160, 158), "Ice, dry"), .86, .08, -3), (crop("map_02_felt", .55, .5, .3, 440, 310), .05, .48, -2), (crop("map_01_seen", .55, .5, .2, 300, 300), .43, .50, 3), (hand(card(330, 250), 20, 16, "violet LAST.\nit sits on the brown\nlike weather.\n1 in 9 is good", INK, 42), .70, .50, -2)])
+board(4, [(hand(card(470, 300), 24, 18, "Z(k) = Z0 exp(-kh)\nso small things vanish first.\nthe Absentee is not small.", INK, 46), .04, .06, 2), (profile(500, 290, 9, True, "if h = 3000"), .47, .05, -2), (hand(card(190, 190, (214, 196, 140)), 20, 20, "sign?\nSIGN.", RED, 60), .84, .09, 5), (profile(430, 260, 12, True, "if h = 2400"), .06, .56, -2), (hand(card(360, 250), 20, 16, "error, metres\n412  388  61\n 57   49  44\nnot going to zero", INK, 46), .43, .57, 2), (crop("board_two_ranges", .5, .4, .5, 280, 210), .74, .58, -4)])
+board(5, [(framed(crop("photo_r", .4, .4, .6, 340, 250), "looked at too often"), .05, .07, -3), (hand(card(330, 400), 22, 18, "read, in order\n 1 tides\n 2 the long novel\n 3 tides again\n 4 cookery\n 5 the long novel,\n   from the end", INK, 46), .38, .06, 2), (hand(card(360, 280, (222, 206, 166)), 20, 16, "shirts: Mon white\nTue white, Wed blue\nThu white\nFri (an occasion)", INK, 46), .67, .09, -2), (hand(card(430, 180), 20, 18, "no maps after ten.\nno maps before coffee.", RED, 50), .06, .70, 2), (crop("map_09_horizon", .5, .5, .8, 470, 220), .58, .62, -2)])
+board(6, [(rose(300, 12, "day 20"), .03, .05, 2), (rose(300, 34, "day 44"), .27, .07, -2), (rose(300, 71, "day 76"), .51, .05, 3), (rose(300, 158, "day 79 (!)"), .75, .07, -2), (crop("map_06_needle", .5, .5, .5, 480, 300), .05, .55, -2), (hand(card(540, 250), 24, 20, "stand on YES and there is one range.\nstand on NO and there are two.\nsomebody should stand on NO.", INK, 46), .47, .58, 2)])
+board(7, [(profile(700, 230, 21, False, "from the desk, clear, 0410"), .03, .05, 1), (profile(700, 230, 21, True, "from the desk, as it should be"), .05, .39, -1), (hand(card(390, 300), 20, 16, "named so far\nthe Saddle\nthe Two Clerks\nthe Absentee\nthe Absentee's Wife", INK, 48), .63, .06, 3), (crop("map_09_horizon", .3, .5, .5, 620, 200), .06, .72, 1), (framed(crop("photo_l", .5, .3, .35, 340, 230), "nothing there. noted."), .64, .52, -3)])
+
+mat("chart_card", 'cull_mode = 2\nalbedo_color = Color(0.86, 0.80, 0.68, 1)\nroughness = 0.95\nmetallic_specular = 0.15\nbacklight_enabled = true\nbacklight = Color(0.3, 0.24, 0.16, 1)'); mat("chart_card_felt", 'cull_mode = 2\nalbedo_color = Color(0.34, 0.22, 0.5, 1)\nroughness = 0.95\nmetallic_specular = 0.15')
+m = Mesh(); th = np.linspace(0, 2 * np.pi, 73); NL = 15
+def rim(t, l):
+    f = (1 - t) ** .8 * .62 + .03; wob = .17 * np.cos(2 * l + .5) + .13 * np.cos(3 * l + 1.1 + t) + .07 * np.cos(5 * l + 2 - 2 * t) + .04 * np.cos(9 * l + 3 * t); r = f * (1 + wob * (1 - .5 * t)); return .07 * t + r * np.cos(l), .05 * t - r * np.sin(l) * .8
+for i in range(NL):
+    t = i / (NL - 1); y = -1.62 + 1.12 * t; x0, z0 = rim(t, th); q = 1 - min(.1 / ((1 - t) ** .8 * .62 + .03), .97); cx, cz = .07 * t, .05 * t; x1, z1 = cx + (x0 - cx) * q, cz + (z0 - cz) * q
+    k = "chart_card_felt" if i in (5, 10, NL - 1) else "chart_card"
+    for dy in (0, .004): m.grid(k, np.array([[(a, y + dy, b) for a, b in zip(x0, z0)], [(a, y + dy, b) for a, b in zip(x1, z1)]]))
+    m.grid(k, np.array([[(a, y, b) for a, b in zip(x0, z0)], [(a, y + .004, b) for a, b in zip(x0, z0)]]))
+for j in range(6):
+    l = j * math.pi / 3 + .3; p = [(float(rim(i / (NL - 1), l)[0]), -1.62 + 1.12 * i / (NL - 1), float(rim(i / (NL - 1), l)[1])) for i in range(NL)]; m.tube("rope", p + [(.34 * math.cos(l), 0, -.27 * math.sin(l))], .0016, 5)
+m.torus("brass", .31, .006, (0, 0, 0), n=40, m=6); m.cyl("rope", (0, 0, 0), (0, .85, 0), .003, 5)
+for j in range(3): l = j * 2 * math.pi / 3; m.cyl("rope", (.31 * math.cos(l), 0, .31 * math.sin(l)), (0, .25, 0), .002, 5)
+save("chart_absentee", m, [((0, -1.3, 0), (1.0, .7, .8))], ROOM, "The mountain nobody has seen, hung from a beam as fifteen card contours on threads, 1.3 m across. Origin at the brass ring; hangs 1.62 m.")

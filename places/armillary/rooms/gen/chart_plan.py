@@ -26,7 +26,7 @@ put("LineSeps", M + "chart_line_seps", 3, -.1, -1.0, 180, 2.66)
 say("4, mathematics")
 put("Board", C + "board_two_ranges", 4, -.15, -2.15, 180); put("BoardEasel", U + "easel_wide", 4, -.15, -2.15, 180); put("BoardLamp", U + "lamp_blackboard", 4, -.15, -2.15, 180, 2.24)
 put("Chair4", U + "armchair_campaign", 4, .2, .55, -12); put("Stool4", U + "stool_drafting", 4, -.85, -.85, 10)
-put("SlateGlobe", C + "slate_globe", 4, .75, 2.3, 0); pend("LampGlobe", 4, .95, 2.1, .6, 1.8, 5)
+put("SlateGlobe", C + "slate_globe", 4, .75, 2.3, 0); pend("LampGlobe", 4, .55, 1.95, .55, 4.2, 5)
 put("Hoist", M + "chart_hoist", 4, 3.02, .9, 20, 5.9)
 
 put("Bin4", M + "chart_bin", 4, -1.22, -1.75, 200); put("Journals4", C + "books/journals_tied", 4, .75, .85, 30); put("Books4", C + "books/books_science_2", 4, 1.0, .45, 200, .0)
@@ -45,18 +45,32 @@ put("Stereo", C + "stereo_stand", 6, -.9, -2.35, 165); put("Bench6", U + "bench_
 
 say("7, looking out")
 put("HangMaps", C + "hanging_maps", 7, .1, -2.25, 180); put("HangCords", M + "chart_cords", 7, .1, -2.25, 180, 2.79); pend("LampMaps", 7, .1, -.7, .6, 3.2)
-put("Desk7", C + "reading_desk", 7, -.1, 2.6, 0); put("Bottle", Q + "find_mountain_bottle", 7, -.6, 2.75, 10, .75)
+put("Absentee", M + "chart_absentee", 7, .1, -1.3, 30, 2.15)
+put("Desk7", C + "reading_desk", 7, -.1, 2.6, 0)
 put("Chair7", U + "armchair_campaign", 7, -.35, .55, 190); put("Lamp7", U + "lamp_standard", 7, -1.05, 1.0, 180); put("Darning", Q + "find_darning", 7, .3, .95, 20); put("Books7", C + "books/journals_tied", 7, .3, .45, 70); put("Dip", "props/instruments/dip_circle", 7, .45, 2.7, -12, .75)
 
 say("8, the chart table and what it has cost")
 put("Rejected", U + "display_frame_rejected", 8, .1, -1.95, 180); put("ChartTable", C + "chart_table", 8, .2, -.15, 180)
 put("BoardLamp8", U + "lamp_blackboard", 8, .1, -1.95, 180, 2.4, energy=1.3); put("LineHigh", M + "chart_line_high", 8, 0, 2.8, 0, 3.05); pend("LampLong", 8, .75, 1.95, 2.3, 3.4, 6, top=4.5)
-put("Table8", U + "table_reading_drum", 8, .75, 1.95, 20); put("Copper", C + "copper_plate", 8, .7, 1.85, 150, .78); put("Bin8", M + "chart_bin", 8, 1.95, -.95, 40)
+put("Table8", U + "table_reading_drum", 8, .75, 1.95, 20); put("Copper", C + "copper_plate", 8, .7, 1.85, 150, .78); put("Bin8", M + "chart_bin", 8, 2.6, -1.3, 40)
 put("StripLamp", U + "lamp_picture", 8, -3.04, .3, 90, 1.98); put("Strip", M + "chart_strip", 8, -3.06, .3, 90, 4.05)
 
 say("Sheets 1 to 6 climb beside the stairs")
 for i, (k, nm) in enumerate((("01_seen", "Sheet01"), ("02_felt", "Sheet02"), ("03_difference", "Sheet03"), ("04_force", "Sheet04"), ("05_crossings", "Sheet05"), ("06_needle", "Sheet06"))):
     x, n, y = wall(i + 1, -1 if i % 2 == 0 else 1, .55, 2.55, .06); sheet(k, nm, i + 1, x, n, y, 1.1, lamp=True)
+
+for f in range(1, 9):                                                             # odd floors: ahead of you as you arrive, north-east; even: passed on the last steps
+    if f in (3, 5, 7): x, n, y = wall(f, 1, 2.75, 1.62, .05); put(f"Plate{f}", M + f"chart_plate_{f}", f, x, n, y, 1.62)
+    else: put(f"Plate{f}", M + f"chart_plate_{f}", f, -3.3 if f == 1 else -3.36, -.4 if f == 8 else .0, 90, 1.75)
+say("Something lit on the ledge where the stair comes up facing the wall")
+for f, thing in ((3, C + "slate_hand"), (5, Q + "find_pencils"), (7, Q + "find_mountain_bottle")):
+    put(f"Ledge{f}", thing, f, 1.66, 3.27, -29, .93); put(f"LedgeLamp{f}", "parts/lamps/desk_brass", f, 2.02, 3.1, -29, .92, energy=1.1, light_range=2.6)
+
+say("A lit pinboard on the wall faced at each stair foot, and something on the ledge under it")
+for f, (thing, yw) in enumerate(((C + "books/books_personal", 0), (C + "slate_hand", 8), (R + "item_tin_night", 20), (C + "books/journals_tied", 25), (R + "item_cup", 40), (C + "books/books_science_2", 0), (Q + "binoculars_sill", 0)), 1):
+    sd = -1 if f % 2 else 1; x, n, h, y, rx = lie(f, sd, -2.05, 1.46, .1); put(f"Pins{f}", M + f"chart_pins_{f}", f, x, n, y, h, rx)
+    c_ = .44; u = math.radians(rx); put(f"PinsLamp{f}", T + "picture_lamp", f, x + c_ * math.sin(u) * math.sin(math.radians(y)), n - c_ * math.sin(u) * math.cos(math.radians(y)), y, h + c_ * math.cos(u), rx)
+    put(f"PinsLedge{f}", thing, f, x - .1 * math.sin(math.radians(y)), n + .1 * math.cos(math.radians(y)), y + yw, .925)
 
 say("Sound")
 sub.append('[sub_resource type="BoxShape3D" id="zone"]\nsize = Vector3(7.4, 7.4, 31)\n')
@@ -65,7 +79,7 @@ body.append('[node name="Shape" type="CollisionShape3D" parent="StormBed"]\nshap
 raw("Creak", "AudioStreamPlayer3D", P(6, 0, 0, 2.8), None, None, stream=res("res://assets/shared/audio/ambience/out_creak_mast.ogg", "AudioStream"), volume_db=-20.0, unit_size=2.0, max_distance=9.0, autoplay="true")
 
 E_ = 1.62
-SHOTS = [("T_Stair1", P(1, -2.15, .2, 1.0 + E_), P(1, -3.0, 2.2, 2.9)), ("U_Stair4", P(4, 2.15, -.6, .5 + E_), P(4, 3.2, 1.2, 2.4)), ("A_Enter", P(1, 1.65, -2.5, E_), P(1, .3, 1.5, 1.2)), ("B_Index", P(1, -.9, -.6, E_), P(1, 1.6, 2.0, 1.1)),
+SHOTS = [(f"X_Turn{f}", P(f, (1 if f % 2 == 0 else -1) * 1.2, -.75, E_), P(f, (1 if f % 2 == 0 else -1) * 2.45, -2.05, 1.35)) for f in range(1, 8)] + [("V_Arrive5", P(5, 2.1, 1.0, 1.1), P(5, 2.1, 3.4, 1.3)), ("W_Arrive7", P(7, 2.1, 1.9, E_), P(7, 1.8, 3.4, 1.2)), ("T_Stair1", P(1, -2.15, .2, 1.0 + E_), P(1, -3.0, 2.2, 2.9)), ("U_Stair4", P(4, 2.15, -.6, .5 + E_), P(4, 3.2, 1.2, 2.4)), ("A_Enter", P(1, 1.65, -2.5, E_), P(1, .3, 1.5, 1.2)), ("B_Index", P(1, -.9, -.6, E_), P(1, 1.6, 2.0, 1.1)),
  ("C_SameGround", P(2, -1.0, 2.5, E_), P(2, 0, -2.0, .95)), ("D_LightTable", P(2, -.3, .4, E_), P(2, .8, 2.7, .8)),
  ("E_Print", P(3, 1.5, 2.6, E_), P(3, -.3, -1.0, 1.1)), ("F_Graver", P(3, -.9, -1.4, E_), P(3, 1.4, -1.6, 1.1)),
  ("G_Maths", P(4, -1.1, 2.6, E_), P(4, .1, -2.0, 1.3)), ("H_Globe", P(4, -.9, .2, E_), P(4, 1.1, 2.6, .9)),
@@ -76,6 +90,6 @@ SHOTS = [("T_Stair1", P(1, -2.15, .2, 1.0 + E_), P(1, -3.0, 2.2, 2.9)), ("U_Stai
 WAY = [P(1, 1.65, -2.3), P(1, .9, -.4)]
 for f in range(1, 9):
     s = 1 if f % 2 == 0 else -1                                                  # side of the stair going up
-    if f > 1: WAY += [P(f, -s * 2.15, 2.6), P(f, -s * 1.25, 1.9 if f != 5 else 2.4), P(f, s * 1.25 if f not in (5, 7) else s * 1.3, -.9)]
+    if f > 1: WAY += [P(f, -s * 2.15, 2.6), P(f, -s * 1.25, 1.9 if f != 5 else 2.4), P(f, s * {5: 1.3, 7: 1.3, 8: 2.0}.get(f, 1.25), -.9)]
     if f < 8: WAY += [P(f, s * 2.15, -1.65)]
 WAY += [P(8, 2.5, .6)]

@@ -89,7 +89,7 @@ mesh = SubResource("bulb")
 [node name="Pool" type="SpotLight3D" parent="Body/Lamp"]
 rotation_degrees = Vector3(-90, 0, 0)
 light_color = Color(1, 0.79, 0.56, 1)
-light_energy = 2.6
+light_energy = 2.0
 light_specular = 0.0
 shadow_enabled = true
 shadow_bias = 0.03
@@ -111,8 +111,8 @@ script = ExtResource("gondola_carriage")
 [node name="WorkLampA" parent="Carriage" instance=ExtResource("bulkhead")]
 position = Vector3(0, 2.78, 0)
 rotation_degrees = Vector3(-90, 0, 0)
-energy = 1.4
-light_range = 5.5
+energy = 0.7
+light_range = 4.0
 shadows = false
 
 [node name="Floor" type="CollisionShape3D" parent="."]

@@ -1,0 +1,12 @@
+newmtl chart_card
+Kd .8 .8 .8
+
+newmtl chart_card_felt
+Kd .8 .8 .8
+
+newmtl rope
+Kd .8 .8 .8
+
+newmtl brass
+Kd .8 .8 .8
+

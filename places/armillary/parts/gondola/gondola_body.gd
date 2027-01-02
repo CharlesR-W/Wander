@@ -60,7 +60,7 @@ func _floor(m: Mesher) -> void:
 	for s: float in [-1.0, 1.0]:
 		m.box("dark", Vector3(s * 0.71, -0.055, 0), Vector3(0.44, 0.02, 2.4))
 
-## The long sides: three bays of three panes, ribs dark outside and cream inside.
+## The long sides: three bays of three panes, ribs dark outside and grey-green inside.
 func _shell(m: Mesher) -> void:
 	var zs := [-ZE, -0.4, 0.4, ZE]
 	for s: float in [-1.0, 1.0]:
@@ -71,8 +71,8 @@ func _shell(m: Mesher) -> void:
 			for z: float in zs:
 				var w := 0.08 if absf(z) > 1.0 else 0.065
 				m.beam("dark", _v(a, s, z) + nrm * 0.045, _v(b, s, z) + nrm * 0.045, w, 0.06, nrm)
-				m.beam("cream", _v(a, s, z) - nrm * 0.02, _v(b, s, z) - nrm * 0.02, w + 0.02, 0.05, nrm)
-				m.rivets("cream", _v(a, s, z) - nrm * 0.045, _v(b, s, z) - nrm * 0.045, -nrm, 0.14, 0.0075)
+				m.beam("green", _v(a, s, z) - nrm * 0.02, _v(b, s, z) - nrm * 0.02, w + 0.02, 0.05, nrm)
+				m.rivets("green", _v(a, s, z) - nrm * 0.045, _v(b, s, z) - nrm * 0.045, -nrm, 0.14, 0.0075)
 			for i in 3:
 				var zz0: float = zs[i] + 0.03; var zz1: float = zs[i + 1] - 0.03
 				m.pane([_v(a, s, zz0), _v(a, s, zz1), _v(b, s, zz1), _v(b, s, zz0)], 0.035)
@@ -80,7 +80,7 @@ func _shell(m: Mesher) -> void:
 			var p: Vector2 = SEC[k]
 			var h := 0.07
 			m.box("dark", Vector3((p.x + 0.035) * s, p.y, 0), Vector3(0.07, h, 2.4))
-			m.box("cream", Vector3((p.x - 0.015) * s, p.y + (0.02 if k == 0 else 0.0), 0), Vector3(0.05, h + 0.015, 2.4))
+			m.box("green", Vector3((p.x - 0.015) * s, p.y + (0.02 if k == 0 else 0.0), 0), Vector3(0.05, h + 0.015, 2.4))
 		# brass hand rail on brackets
 		m.tube("brass", Vector3(s * 1.13, 1.0, -1.12), Vector3(s * 1.13, 1.0, 0.62 if s > 0 else 0.95), 0.017, 10, true)
 		for z: float in [-0.4, 0.4]:
@@ -93,10 +93,10 @@ func _roof(m: Mesher) -> void:
 	m.box("dark", Vector3(0, 2.545, 0), Vector3(0.56, 0.05, 2.46))
 	for s: float in [-1.0, 1.0]:
 		m.pane([Vector3(s * 0.25, 2.5, -1.18), Vector3(s * 0.25, 2.5, 1.18), Vector3(s * 0.84, 2.5, 1.18), Vector3(s * 0.84, 2.5, -1.18)], 0.035)
-		m.rivets("cream", Vector3(s * 0.21, 2.465, -1.15), Vector3(s * 0.21, 2.465, 1.15), Vector3.DOWN, 0.14, 0.008)
+		m.rivets("green", Vector3(s * 0.21, 2.465, -1.15), Vector3(s * 0.21, 2.465, 1.15), Vector3.DOWN, 0.14, 0.008)
 	for z: float in [-ZE, -0.4, 0.4, ZE]:
 		m.box("dark", Vector3(0, 2.53, z), Vector3(1.7, 0.05, 0.065))
-		m.box("cream", Vector3(0, 2.475, z), Vector3(1.7, 0.045, 0.085))
+		m.box("green", Vector3(0, 2.475, z), Vector3(1.7, 0.045, 0.085))
 	# the lamp: green enamel shade, white inside, on a short brass stem
 	m.tube("brass", Vector3(0, 2.465, 0), Vector3(0, 2.3, 0), 0.011, 8)
 	m.lathe("brass", Vector3(0, 2.44, 0), [Vector2(0.02, 0), Vector2(0.05, 0.02), Vector2(0.05, 0.03)], 14)
@@ -124,11 +124,11 @@ func _ends(m: Mesher) -> void:
 			# the blind end behind the bench: painted to the back rail, three panes above
 			_panel(m, [Vector2(-0.95, 0), Vector2(0.95, 0), Vector2(1.24, 0.68), Vector2(1.24, 0.92), Vector2(-1.24, 0.92), Vector2(-1.24, 0.68)], z)
 			m.box("dark", Vector3(0, 0.95, z + e * 0.045), Vector3(2.5, 0.07, 0.06))
-			m.box("cream", Vector3(0, 0.95, z - e * 0.02), Vector3(2.5, 0.08, 0.05))
+			m.box("green", Vector3(0, 0.95, z - e * 0.02), Vector3(2.5, 0.08, 0.05))
 			for x: float in [-0.42, 0.42]:
 				m.box("dark", Vector3(x, 1.72, z + e * 0.045), Vector3(0.065, 1.5, 0.06))
-				m.box("cream", Vector3(x, 1.72, z - e * 0.02), Vector3(0.085, 1.5, 0.05))
-				m.rivets("cream", Vector3(x, 1.0, z - e * 0.045), Vector3(x, 2.44, z - e * 0.045), -n, 0.14, 0.0075)
+				m.box("green", Vector3(x, 1.72, z - e * 0.02), Vector3(0.085, 1.5, 0.05))
+				m.rivets("green", Vector3(x, 1.0, z - e * 0.045), Vector3(x, 2.44, z - e * 0.045), -n, 0.14, 0.0075)
 			m.pane([Vector3(-0.39, 0.98, z), Vector3(0.39, 0.98, z), Vector3(0.39, 2.46, z), Vector3(-0.39, 2.46, z)], 0.035)
 			for s: float in [-1.0, 1.0]:
 				m.pane([Vector3(s * 0.45, 0.98, z), Vector3(s * 1.24, 0.98, z), Vector3(s * 1.24, 1.92, z), Vector3(s * 0.84, 2.46, z), Vector3(s * 0.45, 2.46, z)], 0.035)
@@ -136,13 +136,13 @@ func _ends(m: Mesher) -> void:
 			# the door end: posts each side of the doorway, glass beyond them, a transom over it
 			for s: float in [-1.0, 1.0]:
 				m.box("dark", Vector3(s * (DOOR_W + 0.045), 1.25, z + e * 0.035), Vector3(0.09, 2.5, 0.05))
-				m.box("cream", Vector3(s * (DOOR_W + 0.05), 1.25, z - e * 0.02), Vector3(0.1, 2.5, 0.05))
-				m.rivets("cream", Vector3(s * (DOOR_W + 0.07), 0.05, z - e * 0.045), Vector3(s * (DOOR_W + 0.07), 2.44, z - e * 0.045), -n, 0.14, 0.0075)
+				m.box("green", Vector3(s * (DOOR_W + 0.05), 1.25, z - e * 0.02), Vector3(0.1, 2.5, 0.05))
+				m.rivets("green", Vector3(s * (DOOR_W + 0.07), 0.05, z - e * 0.045), Vector3(s * (DOOR_W + 0.07), 2.44, z - e * 0.045), -n, 0.14, 0.0075)
 				_panel(m, [Vector2(s * 0.67, 0), Vector2(s * 0.95, 0), Vector2(s * 1.24, 0.68), Vector2(s * 1.24, 0.92), Vector2(s * 0.67, 0.92)], z)
-				m.box("cream", Vector3(s * 0.94, 0.95, z - e * 0.02), Vector3(0.6, 0.08, 0.05))
+				m.box("green", Vector3(s * 0.94, 0.95, z - e * 0.02), Vector3(0.6, 0.08, 0.05))
 				m.pane([Vector3(s * 0.67, 0.98, z), Vector3(s * 1.24, 0.98, z), Vector3(s * 1.24, 1.92, z), Vector3(s * 0.84, 2.46, z), Vector3(s * 0.67, 2.46, z)], 0.035)
 			m.box("dark", Vector3(0, DOOR_H + 0.05, z + e * 0.035), Vector3(DOOR_W * 2, 0.1, 0.05))
-			m.box("cream", Vector3(0, DOOR_H + 0.05, z - e * 0.02), Vector3(DOOR_W * 2, 0.1, 0.05))
+			m.box("green", Vector3(0, DOOR_H + 0.05, z - e * 0.02), Vector3(DOOR_W * 2, 0.1, 0.05))
 			m.pane([Vector3(-DOOR_W, DOOR_H + 0.1, z), Vector3(DOOR_W, DOOR_H + 0.1, z), Vector3(DOOR_W, 2.46, z), Vector3(-DOOR_W, 2.46, z)], 0.035)
 			# door track inside, above the leaves, and the sill plate
 			m.box("brass", Vector3(0, DOOR_H + 0.035, 1.11), Vector3(1.76, 0.05, 0.085))
@@ -151,7 +151,7 @@ func _ends(m: Mesher) -> void:
 func _panel(m: Mesher, pts: Array, z: float) -> void:
 	var q := PackedVector3Array()
 	for p: Vector2 in pts: q.append(Vector3(p.x, p.y, z - 0.02))
-	m.prism("green", q, Vector3(0, 0, 0.04))
+	m.prism("rib", q, Vector3(0, 0, 0.04))
 
 func _hoops(m: Mesher) -> void:
 	var a := Vector3(0, sin(lean), cos(lean))       # the ring's axis, seen from the cabin
@@ -175,10 +175,10 @@ func _hoops(m: Mesher) -> void:
 
 func _furniture(m: Mesher) -> void:
 	# bench across the blind end: oak slats on a grey-green locker, a blanket folded on it
-	m.box("green", Vector3(0, 0.2, -1.0), Vector3(1.86, 0.4, 0.34))
+	m.box("rib", Vector3(0, 0.2, -1.0), Vector3(1.86, 0.4, 0.34))
 	m.box("rubber", Vector3(0, 0.04, -0.825), Vector3(1.86, 0.08, 0.02))
 	for x: float in [-0.47, 0.47]:    # two locker doors with brass pulls
-		m.box("green", Vector3(x, 0.235, -0.822), Vector3(0.84, 0.25, 0.018))
+		m.box("rib", Vector3(x, 0.235, -0.822), Vector3(0.84, 0.25, 0.018))
 		m.box("brass", Vector3(x, 0.3, -0.805), Vector3(0.1, 0.018, 0.018))
 	for i in 4:
 		m.box("oak", Vector3(0, 0.432, -1.11 + i * 0.108), Vector3(2.02, 0.032, 0.098))

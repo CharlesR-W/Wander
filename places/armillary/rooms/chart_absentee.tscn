@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/chart_absentee.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/chart_card.tres" id="m_chart_card"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/chart_card_felt.tres" id="m_chart_card_felt"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/rope.tres" id="m_rope"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(1, 0.7, 0.8)
+
+[node name="ChartAbsentee" type="StaticBody3D"]
+metadata/summary = "The mountain nobody has seen, hung from a beam as fifteen card contours on threads, 1.3 m across. Origin at the brass ring; hangs 1.62 m. 1.61 x 0.96 x 2.47 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_chart_card")
+surface_material_override/1 = ExtResource("m_chart_card_felt")
+surface_material_override/2 = ExtResource("m_rope")
+surface_material_override/3 = ExtResource("m_brass")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, -1.3, 0)
+shape = SubResource("b0")

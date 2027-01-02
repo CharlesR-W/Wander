@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://places/armillary/ship_lod.gd" id="r4"]
 [ext_resource type="PackedScene" path="res://places/armillary/parts/centre/sun_hall.tscn" id="r5"]
 [ext_resource type="PackedScene" path="res://places/armillary/rooms/sun_hall.tscn" id="r6"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/sun_hearth.tscn" id="r6h"]
 [ext_resource type="PackedScene" path="res://places/armillary/parts/centre/deck.tscn" id="r7"]
 [ext_resource type="PackedScene" path="res://places/armillary/parts/drum/drum_stores.tscn" id="r8"]
 [ext_resource type="PackedScene" path="res://places/armillary/rooms/stores.tscn" id="r9"]
@@ -27,6 +28,8 @@
 [ext_resource type="PackedScene" path="res://places/armillary/parts/gondola/gondola.tscn" id="r23"]
 [ext_resource type="PackedScene" path="res://places/armillary/parts/gondola/gondola_station.tscn" id="r24"]
 [ext_resource type="Script" path="res://core/kit/markers.gd" id="r25"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/long.tscn" id="r_long"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/listen.tscn" id="r_listen"]
 
 [sub_resource type="CylinderShape3D" id="s1"]
 height = 30.0
@@ -71,7 +74,7 @@ speed = 80
 cloud_steps = 40
 
 [node name="Exterior" parent="." groups=["nav_skip"] instance=ExtResource("r3")]
-calm_brightness = 1.1
+calm_brightness = 1.6
 
 [node name="ShipLod" type="Node" parent="."]
 script = ExtResource("r4")
@@ -84,22 +87,22 @@ script = ExtResource("r4")
 light_energy = 2.3
 
 [node name="CoronaGlobe0" parent="SunHall/Lamps"]
-light_energy = 0.6
+light_energy = 1.2
 
 [node name="CoronaGlobe1" parent="SunHall/Lamps"]
-light_energy = 0.6
+visible = false
 
 [node name="CoronaGlobe2" parent="SunHall/Lamps"]
-light_energy = 0.6
+light_energy = 1.2
 
 [node name="CoronaGlobe3" parent="SunHall/Lamps"]
-light_energy = 0.6
+visible = false
 
 [node name="CoronaGlobe4" parent="SunHall/Lamps"]
-light_energy = 0.6
+light_energy = 1.2
 
 [node name="CoronaGlobe5" parent="SunHall/Lamps"]
-light_energy = 0.6
+visible = false
 
 [node name="Under0" parent="SunHall/Lamps"]
 shadows = false
@@ -131,6 +134,8 @@ energy = 1.5
 
 [node name="SunHallRoom" parent="." instance=ExtResource("r6")]
 
+[node name="SunHearth" parent="." instance=ExtResource("r6h")]
+
 [node name="Deck" parent="." instance=ExtResource("r7")]
 
 [node name="DeckRoom" type="Node3D" parent="."]
@@ -152,30 +157,36 @@ script = ExtResource("r10")
 position = Vector3(-6.0697, 2.44, -32.1113)
 rotation_degrees = Vector3(0, -85.6979, 0)
 size = Vector3(1.512, 2.6, 1.4253)
-daylight = 0.6
-base_ambient_energy = 0.05
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="Indoors2" type="Node3D" parent="Stores/Ways/ToInnerCar"]
 script = ExtResource("r10")
 position = Vector3(-6.045, 2.44, -29.6435)
 rotation_degrees = Vector3(0, -90, 0)
 size = Vector3(3.727, 2.6, 1.38)
-daylight = 0.6
-base_ambient_energy = 0.05
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="Indoors3" type="Node3D" parent="Stores/Ways/ToInnerCar"]
 script = ExtResource("r10")
 position = Vector3(-5.4325, 2.44, -27.13)
 rotation_degrees = Vector3(0, 180, 0)
 size = Vector3(2.605, 2.6, 1.5)
-daylight = 0.6
-base_ambient_energy = 0.05
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 ; ---- LongRoom. In its frame: (across, level, -run). LongRoom/Room is where rooms/LongRoom.tscn goes; Bare (plain lamps, light and rain volumes, air) goes when it arrives; Ways stays.
 
@@ -183,109 +194,7 @@ reflections = false
 position = Vector3(-9.79, -7.09, 39.18)
 doors = [{"floor": 0, "side": "S", "at": 0, "leaf": false}, {"floor": 2, "side": "E", "at": 27.3, "leaf": false}]
 
-[node name="Room" type="Node3D" parent="LongRoom"]
-
-[node name="Bare" type="Node3D" parent="LongRoom"]
-
-[node name="Lamps" type="Node3D" parent="LongRoom/Bare"]
-
-[node name="Floor1a" parent="LongRoom/Bare/Lamps" instance=ExtResource("r12")]
-position = Vector3(0, 0.61, -1.77)
-drop = 0.6
-energy = 2.6
-light_range = 8
-
-[node name="Floor1b" parent="LongRoom/Bare/Lamps" instance=ExtResource("r12")]
-position = Vector3(0, 0.61, -5)
-drop = 0.6
-energy = 2.6
-light_range = 8
-
-[node name="Floor1c" parent="LongRoom/Bare/Lamps" instance=ExtResource("r12")]
-position = Vector3(0, 0.61, -8.23)
-drop = 0.6
-energy = 2.6
-light_range = 8
-
-[node name="Floor2a" parent="LongRoom/Bare/Lamps" instance=ExtResource("r12")]
-position = Vector3(0, -1.12, -14.19)
-drop = 0.6
-energy = 2.6
-light_range = 8
-
-[node name="Floor2b" parent="LongRoom/Bare/Lamps" instance=ExtResource("r12")]
-position = Vector3(0, -1.12, -17.87)
-drop = 0.6
-energy = 2.6
-light_range = 8
-
-[node name="Floor3a" parent="LongRoom/Bare/Lamps" instance=ExtResource("r12")]
-position = Vector3(0, -2.85, -23.93)
-drop = 0.6
-energy = 2.6
-light_range = 8
-
-[node name="Floor3b" parent="LongRoom/Bare/Lamps" instance=ExtResource("r12")]
-position = Vector3(0, -2.85, -27.37)
-drop = 0.6
-energy = 2.6
-light_range = 8
-
-[node name="Shelter" type="Node3D" parent="LongRoom/Bare"]
-script = ExtResource("r13")
-position = Vector3(0, -2.5944, -14.7739)
-rotation_degrees = Vector3(-99.96, 0, 0)
-shape = 1
-size = Vector3(7.9, 30.2, 7.9)
-
-[node name="Tube" type="Node3D" parent="LongRoom/Bare"]
-script = ExtResource("r10")
-position = Vector3(0, -6.6326, -14.0648)
-rotation_degrees = Vector3(-9.96, 0, 0)
-size = Vector3(8.3, 8.2, 30.5)
-daylight = 0.6
-base_ambient_energy = 0.05
-storm_cast = 0.15
-reflections = false
-probe_blend = 0.05
-
-[node name="Terrace1" type="Node3D" parent="LongRoom/Bare"]
-script = ExtResource("r10")
-position = Vector3(0, -2.18, -5.035)
-size = Vector3(7.6, 4.95, 9.63)
-daylight = 0.6
-base_ambient_energy = 0.05
-storm_cast = 0.15
-probe_blend = 0.5
-
-[node name="Terrace2" type="Node3D" parent="LongRoom/Bare"]
-script = ExtResource("r10")
-position = Vector3(0, -3.91, -14.78)
-size = Vector3(7.6, 4.97, 9.86)
-daylight = 0.6
-base_ambient_energy = 0.05
-storm_cast = 0.15
-probe_blend = 0.5
-
-[node name="Terrace3" type="Node3D" parent="LongRoom/Bare"]
-script = ExtResource("r10")
-position = Vector3(0, -5.64, -24.395)
-size = Vector3(7.6, 5.01, 9.37)
-daylight = 0.6
-base_ambient_energy = 0.05
-storm_cast = 0.15
-probe_blend = 0.5
-
-[node name="Air" type="Area3D" parent="LongRoom/Bare"]
-script = ExtResource("r15")
-stream = ExtResource("r14")
-volume_db = -10
-fade_time = 2
-
-[node name="Cylinder" type="CollisionShape3D" parent="LongRoom/Bare/Air"]
-position = Vector3(0, -2.5944, -14.7739)
-rotation_degrees = Vector3(-99.96, 0, 0)
-shape = SubResource("s1")
+[node name="Room" parent="LongRoom" instance=ExtResource("r_long")]
 
 [node name="Ways" type="Node3D" parent="LongRoom"]
 
@@ -296,29 +205,35 @@ script = ExtResource("r10")
 position = Vector3(4.9125, -5.64, -32.734)
 rotation_degrees = Vector3(0, 180, 0)
 size = Vector3(2.075, 2.6, 1.416)
-daylight = 0.6
-base_ambient_energy = 0.05
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="Indoors2" type="Node3D" parent="LongRoom/Ways/ToInnerCar"]
 script = ExtResource("r10")
 position = Vector3(5.26, -5.64, -30.038)
 rotation_degrees = Vector3(0, -90, 0)
 size = Vector3(4.176, 2.6, 1.38)
-daylight = 0.6
-base_ambient_energy = 0.05
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="Indoors3" type="Node3D" parent="LongRoom/Ways/ToInnerCar"]
 script = ExtResource("r10")
 position = Vector3(5.035, -5.64, -27.3)
 size = Vector3(1.83, 2.6, 1.5)
-daylight = 0.6
-base_ambient_energy = 0.05
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 ; ---- Helm. In its frame: (across, level, -run). Helm/Room is where rooms/Helm.tscn goes; Bare (plain lamps, light and rain volumes, air) goes when it arrives; Ways stays.
 
@@ -450,150 +365,43 @@ script = ExtResource("r10")
 position = Vector3(4.5045, -2.69, 6.789)
 rotation_degrees = Vector3(0, 180, 0)
 size = Vector3(2.891, 2.6, 1.416)
-daylight = 0.6
-base_ambient_energy = 0.05
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="Indoors2" type="Node3D" parent="Helm/Ways/ToMiddleCar"]
 script = ExtResource("r10")
 position = Vector3(5.26, -2.69, 1.8505)
 rotation_degrees = Vector3(0, 90, 0)
 size = Vector3(8.661, 2.6, 1.38)
-daylight = 0.6
-base_ambient_energy = 0.05
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="Indoors3" type="Node3D" parent="Helm/Ways/ToMiddleCar"]
 script = ExtResource("r10")
 position = Vector3(5.04, -2.69, -3.13)
 size = Vector3(1.82, 2.6, 1.5)
-daylight = 0.6
-base_ambient_energy = 0.05
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 ; ---- ListeningRoom. In its frame: (across, level, -run). ListeningRoom/Room is where rooms/ListeningRoom.tscn goes; Bare (plain lamps, light and rain volumes, air) goes when it arrives; Ways stays.
 
 [node name="ListeningRoom" parent="." instance=ExtResource("r18")]
 position = Vector3(-105.96, 46.19, -18.13)
+bilge_energy = 0.5
 
-[node name="Room" type="Node3D" parent="ListeningRoom"]
-
-[node name="Bare" type="Node3D" parent="ListeningRoom"]
-
-[node name="Lamps" type="Node3D" parent="ListeningRoom/Bare"]
-
-[node name="Floor1" parent="ListeningRoom/Bare/Lamps" instance=ExtResource("r12")]
-position = Vector3(0, 2.17, -1.19)
-drop = 0.6
-energy = 2.6
-light_range = 8
-
-[node name="Floor2" parent="ListeningRoom/Bare/Lamps" instance=ExtResource("r12")]
-position = Vector3(0, 4.54, -6.46)
-drop = 0.6
-energy = 2.6
-light_range = 8
-
-[node name="Floor3" parent="ListeningRoom/Bare/Lamps" instance=ExtResource("r12")]
-position = Vector3(0, 6.91, -11.97)
-drop = 0.6
-energy = 2.6
-light_range = 8
-
-[node name="Floor4" parent="ListeningRoom/Bare/Lamps" instance=ExtResource("r12")]
-position = Vector3(0, 9.28, -17.49)
-drop = 0.6
-energy = 2.6
-light_range = 8
-
-[node name="Floor5a" parent="ListeningRoom/Bare/Lamps" instance=ExtResource("r12")]
-position = Vector3(0, 11.65, -23.47)
-drop = 0.6
-energy = 2.6
-light_range = 8
-
-[node name="Floor5b" parent="ListeningRoom/Bare/Lamps" instance=ExtResource("r12")]
-position = Vector3(0, 11.65, -26.3)
-drop = 0.6
-energy = 2.6
-light_range = 8
-
-[node name="Shelter" type="Node3D" parent="ListeningRoom/Bare"]
-script = ExtResource("r13")
-position = Vector3(0, 5.9188, -13.7829)
-rotation_degrees = Vector3(-66.76, 0, 0)
-shape = 1
-size = Vector3(7.9, 30.2, 7.9)
-
-[node name="Tube" type="Node3D" parent="ListeningRoom/Bare"]
-script = ExtResource("r10")
-position = Vector3(0, 2.1514, -15.4007)
-rotation_degrees = Vector3(23.24, 0, 0)
-size = Vector3(8.3, 8.2, 30.5)
-daylight = 0.6
-base_ambient_energy = 0.05
-storm_cast = 0.15
-reflections = false
-probe_blend = 0.05
-
-[node name="Terrace1" type="Node3D" parent="ListeningRoom/Bare"]
-script = ExtResource("r10")
-position = Vector3(0, -0.62, -3.005)
-size = Vector3(7.6, 5.84, 5.01)
-daylight = 0.6
-base_ambient_energy = 0.05
-storm_cast = 0.15
-probe_blend = 0.5
-
-[node name="Terrace2" type="Node3D" parent="ListeningRoom/Bare"]
-script = ExtResource("r10")
-position = Vector3(0, 1.75, -8.27)
-size = Vector3(7.6, 5.73, 5.52)
-daylight = 0.6
-base_ambient_energy = 0.05
-storm_cast = 0.15
-probe_blend = 0.5
-
-[node name="Terrace3" type="Node3D" parent="ListeningRoom/Bare"]
-script = ExtResource("r10")
-position = Vector3(0, 4.12, -13.785)
-size = Vector3(7.6, 5.73, 5.51)
-daylight = 0.6
-base_ambient_energy = 0.05
-storm_cast = 0.15
-probe_blend = 0.5
-
-[node name="Terrace4" type="Node3D" parent="ListeningRoom/Bare"]
-script = ExtResource("r10")
-position = Vector3(0, 6.49, -19.3)
-size = Vector3(7.6, 5.72, 5.52)
-daylight = 0.6
-base_ambient_energy = 0.05
-storm_cast = 0.15
-probe_blend = 0.5
-
-[node name="Terrace5" type="Node3D" parent="ListeningRoom/Bare"]
-script = ExtResource("r10")
-position = Vector3(0, 8.86, -24.82)
-size = Vector3(7.6, 5.73, 5.52)
-daylight = 0.6
-base_ambient_energy = 0.05
-storm_cast = 0.15
-probe_blend = 0.5
-
-[node name="Air" type="Area3D" parent="ListeningRoom/Bare"]
-script = ExtResource("r15")
-stream = ExtResource("r19")
-volume_db = -8
-fade_time = 2
-
-[node name="Cylinder" type="CollisionShape3D" parent="ListeningRoom/Bare/Air"]
-position = Vector3(0, 5.9188, -13.7829)
-rotation_degrees = Vector3(-66.76, 0, 0)
-shape = SubResource("s3")
+[node name="Room" parent="ListeningRoom" instance=ExtResource("r_listen")]
 
 [node name="Ways" type="Node3D" parent="ListeningRoom"]
 
@@ -603,30 +411,36 @@ shape = SubResource("s3")
 script = ExtResource("r10")
 position = Vector3(-5.1725, -0.62, 5.918)
 size = Vector3(1.555, 2.6, 1.416)
-daylight = 0.6
-base_ambient_energy = 0.05
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="Indoors2" type="Node3D" parent="ListeningRoom/Ways/ToMiddleCar"]
 script = ExtResource("r10")
 position = Vector3(-5.26, -0.62, 1.34)
 rotation_degrees = Vector3(0, 90, 0)
 size = Vector3(7.94, 2.6, 1.38)
-daylight = 0.6
-base_ambient_energy = 0.05
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="Indoors3" type="Node3D" parent="ListeningRoom/Ways/ToMiddleCar"]
 script = ExtResource("r10")
 position = Vector3(-5.04, -0.62, -3.28)
 rotation_degrees = Vector3(0, 180, 0)
 size = Vector3(1.82, 2.6, 1.5)
-daylight = 0.6
-base_ambient_energy = 0.05
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 ; ---- ChartLoft. In its frame: (across, level, -run). ChartLoft/Room is where rooms/ChartLoft.tscn goes; Bare (plain lamps, light and rain volumes, air) goes when it arrives; Ways stays.
 
@@ -731,40 +545,48 @@ script = ExtResource("r10")
 position = Vector3(-8.5605, -4.94, 11.75)
 rotation_degrees = Vector3(0, 25.8476, 0)
 size = Vector3(1.6004, 2.6, 1.4091)
-daylight = 0.6
-base_ambient_energy = 0.05
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="Indoors2" type="Node3D" parent="ChartLoft/Ways/ToInnerCar"]
 script = ExtResource("r10")
 position = Vector3(1.65, 1, 5.625)
 rotation_degrees = Vector3(0, -90, 0)
 size = Vector3(4.55, 2.6, 1.4)
-daylight = 0.6
-base_ambient_energy = 0.05
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="Indoors3" type="Node3D" parent="ChartLoft/Ways/ToInnerCar"]
 script = ExtResource("r10")
 position = Vector3(0.6875, 1, 7.1355)
 rotation_degrees = Vector3(0, 90, 0)
 size = Vector3(1.573, 2.6, 0.725)
-daylight = 0.6
-base_ambient_energy = 0.05
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="Indoors4" type="Node3D" parent="ChartLoft/Ways/ToInnerCar"]
 script = ExtResource("r10")
 position = Vector3(-3.6125, -4.94, 9.357)
 rotation_degrees = Vector3(0, 25.8604, 0)
 size = Vector3(9.5915, 8.54, 1.5)
-daylight = 0.6
-base_ambient_energy = 0.05
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="ToMiddleCar" type="Node3D" parent="ChartLoft/Ways"]
 
@@ -773,39 +595,47 @@ script = ExtResource("r10")
 position = Vector3(2.9227, 26.59, -18.8966)
 rotation_degrees = Vector3(0, -158.443, 0)
 size = Vector3(1.7966, 2.6, 1.6004)
-daylight = 0.6
-base_ambient_energy = 0.05
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="Indoors2" type="Node3D" parent="ChartLoft/Ways/ToMiddleCar"]
 script = ExtResource("r10")
 position = Vector3(5.593, 22.7, -11.51)
 size = Vector3(2.926, 2.6, 1.4)
-daylight = 0.6
-base_ambient_energy = 0.05
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="Indoors3" type="Node3D" parent="ChartLoft/Ways/ToMiddleCar"]
 script = ExtResource("r10")
 position = Vector3(5.7815, 22.7, -12.4265)
 rotation_degrees = Vector3(0, 180, 0)
 size = Vector3(1.519, 2.6, 0.633)
-daylight = 0.6
-base_ambient_energy = 0.05
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="Indoors4" type="Node3D" parent="ChartLoft/Ways/ToMiddleCar"]
 script = ExtResource("r10")
 position = Vector3(4.5285, 22.7, -15.363)
 rotation_degrees = Vector3(0, 111.528, 0)
 size = Vector3(6.3543, 6.49, 1.5)
-daylight = 0.6
-base_ambient_energy = 0.05
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 ; ---- LensRoom. In its frame: (across, level, -run). LensRoom/Room is where rooms/LensRoom.tscn goes; Bare (plain lamps, light and rain volumes, air) goes when it arrives; Ways stays.
 
@@ -910,39 +740,47 @@ script = ExtResource("r10")
 position = Vector3(16.7755, 29.3, -16.8025)
 rotation_degrees = Vector3(0, -64.1382, 0)
 size = Vector3(1.8129, 2.6, 1.6001)
-daylight = 0.6
-base_ambient_energy = 0.05
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="Indoors2" type="Node3D" parent="LensRoom/Ways/ToInnerCar"]
 script = ExtResource("r10")
 position = Vector3(5.255, 22.7, -11.51)
 size = Vector3(2.25, 2.6, 1.4)
-daylight = 0.6
-base_ambient_energy = 0.05
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="Indoors3" type="Node3D" parent="LensRoom/Ways/ToInnerCar"]
 script = ExtResource("r10")
 position = Vector3(6.3991, 22.7, -11.5438)
 rotation_degrees = Vector3(0, -64.1445, 0)
 size = Vector3(1.4001, 2.6, 0.8209)
-daylight = 0.6
-base_ambient_energy = 0.05
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="Indoors4" type="Node3D" parent="LensRoom/Ways/ToInnerCar"]
 script = ExtResource("r10")
 position = Vector3(11.457, 22.7, -13.9955)
 rotation_degrees = Vector3(0, 25.8588, 0)
 size = Vector3(10.6215, 9.2, 1.5)
-daylight = 0.6
-base_ambient_energy = 0.05
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="ToMiddleCar" type="Node3D" parent="LensRoom/Ways"]
 
@@ -951,39 +789,47 @@ script = ExtResource("r10")
 position = Vector3(6.9773, -0.99, 4.7621)
 rotation_degrees = Vector3(0, -158.448, 0)
 size = Vector3(1.6353, 2.6, 1.6008)
-daylight = 0.6
-base_ambient_energy = 0.05
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="Indoors2" type="Node3D" parent="LensRoom/Ways/ToMiddleCar"]
 script = ExtResource("r10")
 position = Vector3(5.185, 1, 0.02)
 size = Vector3(2.11, 2.6, 1.4)
-daylight = 0.6
-base_ambient_energy = 0.05
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="Indoors3" type="Node3D" parent="LensRoom/Ways/ToMiddleCar"]
 script = ExtResource("r10")
 position = Vector3(5.501, 1, 0.9385)
 rotation_degrees = Vector3(0, 180, 0)
 size = Vector3(1.522, 2.6, 0.637)
-daylight = 0.6
-base_ambient_energy = 0.05
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="Indoors4" type="Node3D" parent="LensRoom/Ways/ToMiddleCar"]
 script = ExtResource("r10")
 position = Vector3(6.2095, -0.99, 2.495)
 rotation_degrees = Vector3(0, 111.545, 0)
 size = Vector3(3.3813, 4.59, 1.5)
-daylight = 0.6
-base_ambient_energy = 0.05
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 ; ---- The gondolas and their eight landings (each landing puts itself at its station)
 
@@ -1003,12 +849,14 @@ quarter_time = 38
 
 [node name="Indoors" type="Node3D" parent="InnerLoop/Gondola"]
 script = ExtResource("r10")
-position = Vector3(0, 0, 0)
-size = Vector3(2.3, 2.45, 2.5)
-daylight = 0.6
-base_ambient_energy = 0.05
+position = Vector3(0, -0.1, 0)
+size = Vector3(2.66, 2.75, 2.86)
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="MiddleLoop" type="Node3D" parent="."]
 script = ExtResource("r22")
@@ -1026,12 +874,14 @@ quarter_time = 37.3
 
 [node name="Indoors" type="Node3D" parent="MiddleLoop/Gondola"]
 script = ExtResource("r10")
-position = Vector3(0, 0, 0)
-size = Vector3(2.3, 2.45, 2.5)
-daylight = 0.6
-base_ambient_energy = 0.05
+position = Vector3(0, -0.1, 0)
+size = Vector3(2.66, 2.75, 2.86)
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="Landings" type="Node3D" parent="."]
 
@@ -1041,16 +891,29 @@ index = 0
 
 [node name="Indoors" type="Node3D" parent="Landings/InnerChart"]
 script = ExtResource("r10")
-position = Vector3(0, -0.05, 0.95)
-size = Vector3(2.6, 2.5, 1.9)
-daylight = 0.6
-base_ambient_energy = 0.05
+position = Vector3(0, -0.15, 0.95)
+size = Vector3(2.96, 2.8, 2.26)
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="InnerStores" parent="Landings" instance=ExtResource("r24")]
 ring = NodePath("../../InnerLoop")
 index = 1
+
+[node name="Indoors" type="Node3D" parent="Landings/InnerStores"]
+script = ExtResource("r10")
+position = Vector3(0, -0.15, 0.95)
+size = Vector3(2.96, 2.8, 2.26)
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
+storm_cast = 0.15
+reflections = false
+probe_blend = 0.02
 
 [node name="InnerLens" parent="Landings" instance=ExtResource("r24")]
 ring = NodePath("../../InnerLoop")
@@ -1058,12 +921,14 @@ index = 2
 
 [node name="Indoors" type="Node3D" parent="Landings/InnerLens"]
 script = ExtResource("r10")
-position = Vector3(0, -0.05, 0.95)
-size = Vector3(2.6, 2.5, 1.9)
-daylight = 0.6
-base_ambient_energy = 0.05
+position = Vector3(0, -0.15, 0.95)
+size = Vector3(2.96, 2.8, 2.26)
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="InnerLong" parent="Landings" instance=ExtResource("r24")]
 ring = NodePath("../../InnerLoop")
@@ -1071,12 +936,14 @@ index = 3
 
 [node name="Indoors" type="Node3D" parent="Landings/InnerLong"]
 script = ExtResource("r10")
-position = Vector3(0, -0.05, 0.95)
-size = Vector3(2.6, 2.5, 1.9)
-daylight = 0.6
-base_ambient_energy = 0.05
+position = Vector3(0, -0.15, 0.95)
+size = Vector3(2.96, 2.8, 2.26)
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="MiddleChart" parent="Landings" instance=ExtResource("r24")]
 ring = NodePath("../../MiddleLoop")
@@ -1084,12 +951,14 @@ index = 0
 
 [node name="Indoors" type="Node3D" parent="Landings/MiddleChart"]
 script = ExtResource("r10")
-position = Vector3(0, -0.05, 0.95)
-size = Vector3(2.6, 2.5, 1.9)
-daylight = 0.6
-base_ambient_energy = 0.05
+position = Vector3(0, -0.15, 0.95)
+size = Vector3(2.96, 2.8, 2.26)
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="MiddleHelm" parent="Landings" instance=ExtResource("r24")]
 ring = NodePath("../../MiddleLoop")
@@ -1097,12 +966,14 @@ index = 1
 
 [node name="Indoors" type="Node3D" parent="Landings/MiddleHelm"]
 script = ExtResource("r10")
-position = Vector3(0, -0.05, 0.95)
-size = Vector3(2.6, 2.5, 1.9)
-daylight = 0.6
-base_ambient_energy = 0.05
+position = Vector3(0, -0.15, 0.95)
+size = Vector3(2.96, 2.8, 2.26)
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="MiddleLens" parent="Landings" instance=ExtResource("r24")]
 ring = NodePath("../../MiddleLoop")
@@ -1110,12 +981,14 @@ index = 2
 
 [node name="Indoors" type="Node3D" parent="Landings/MiddleLens"]
 script = ExtResource("r10")
-position = Vector3(0, -0.05, 0.95)
-size = Vector3(2.6, 2.5, 1.9)
-daylight = 0.6
-base_ambient_energy = 0.05
+position = Vector3(0, -0.15, 0.95)
+size = Vector3(2.96, 2.8, 2.26)
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="MiddleListening" parent="Landings" instance=ExtResource("r24")]
 ring = NodePath("../../MiddleLoop")
@@ -1123,12 +996,14 @@ index = 3
 
 [node name="Indoors" type="Node3D" parent="Landings/MiddleListening"]
 script = ExtResource("r10")
-position = Vector3(0, -0.05, 0.95)
-size = Vector3(2.6, 2.5, 1.9)
-daylight = 0.6
-base_ambient_energy = 0.05
+position = Vector3(0, -0.15, 0.95)
+size = Vector3(2.96, 2.8, 2.26)
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 ; ---- Unseen floors with a rim to stand on for the two outside viewpoints
 
@@ -1674,17 +1549,17 @@ order = 63
 
 [node name="Title" type="Marker3D" parent="Views"]
 script = ExtResource("r25")
-position = Vector3(310, 130, 370)
+position = Vector3(330, -60, 350)
 aim = true
-aim_at = Vector3(0, -4, 0)
-fov = 40
+aim_at = Vector3(0, 14, 0)
+fov = 38
 
 [node name="TitleAhead" type="Marker3D" parent="Views"]
 script = ExtResource("r25")
-position = Vector3(457, 76, -602)
+position = Vector3(420, -70, -420)
 aim = true
-aim_at = Vector3(0, 0, 0)
-fov = 30
+aim_at = Vector3(0, 14, 0)
+fov = 34
 
 [node name="HallUp" type="Marker3D" parent="Views"]
 script = ExtResource("r25")
@@ -1791,20 +1666,6 @@ aim = true
 aim_at = Vector3(11.9484, 10.83, -72.1406)
 fov = 60
 
-[node name="LongEntry" type="Marker3D" parent="Views"]
-script = ExtResource("r25")
-position = Vector3(-10.2993, -7.55, 39.9804)
-aim = true
-aim_at = Vector3(-12.6034, -9.69, 52.9075)
-fov = 60
-
-[node name="LongGlass" type="Marker3D" parent="Views"]
-script = ExtResource("r25")
-position = Vector3(-15.9018, -11.01, 58.6799)
-aim = true
-aim_at = Vector3(-16.7749, -11.29, 68.3571)
-fov = 60
-
 [node name="ChartEntry" type="Marker3D" parent="Views"]
 script = ExtResource("r25")
 position = Vector3(26.0559, 73.98, 20.1081)
@@ -1861,18 +1722,60 @@ aim = true
 aim_at = Vector3(134.646, -57.79, 22.4288)
 fov = 60
 
+[node name="LongEntry" type="Marker3D" parent="Views"]
+script = ExtResource("r25")
+position = Vector3(-9.2079, -7.55, 40.5625)
+aim = true
+aim_at = Vector3(-12.1183, -9.29, 50.9672)
+fov = 60
+
+[node name="LongGym" type="Marker3D" parent="Views"]
+script = ExtResource("r25")
+position = Vector3(-16.0231, -9.28, 57.5157)
+aim = true
+aim_at = Vector3(-12.7974, -10.09, 52.859)
+fov = 60
+
+[node name="LongGlass" type="Marker3D" parent="Views"]
+script = ExtResource("r25")
+position = Vector3(-15.9018, -11.01, 64.4522)
+aim = true
+aim_at = Vector3(-16.7507, -11.59, 67.0231)
+fov = 60
+
+[node name="LongLecture" type="Marker3D" parent="Views"]
+script = ExtResource("r25")
+position = Vector3(-10.5903, -7.55, 48.9784)
+aim = true
+aim_at = Vector3(-11.0027, -8.29, 41.9692)
+fov = 60
+
 [node name="ListenEntry" type="Marker3D" parent="Views"]
 script = ExtResource("r25")
-position = Vector3(-106.693, 47.29, -19.7771)
+position = Vector3(-106.554, 47.29, -17.6229)
 aim = true
-aim_at = Vector3(-117.856, 49.69, -19.7593)
+aim_at = Vector3(-114.831, 49.49, -19.6476)
+fov = 60
+
+[node name="ListenLoop" type="Marker3D" parent="Views"]
+script = ExtResource("r25")
+position = Vector3(-111.03, 49.66, -20.5191)
+aim = true
+aim_at = Vector3(-114.386, 48.89, -19.8759)
+fov = 60
+
+[node name="ListenChair" type="Marker3D" parent="Views"]
+script = ExtResource("r25")
+position = Vector3(-122.365, 54.4, -22.4583)
+aim = true
+aim_at = Vector3(-126.592, 53.69, -22.0654)
 fov = 60
 
 [node name="ListenGlass" type="Marker3D" parent="Views"]
 script = ExtResource("r25")
-position = Vector3(-128.068, 56.77, -22.9267)
+position = Vector3(-128.391, 56.77, -20.4456)
 aim = true
-aim_at = Vector3(-135.632, 57.69, -22.5974)
+aim_at = Vector3(-132.506, 56.49, -23.0772)
 fov = 60
 
 [node name="HelmLanding" type="Marker3D" parent="Views"]
@@ -1891,7 +1794,7 @@ fov = 60
 
 [node name="SunFromListening" type="Marker3D" parent="Views"]
 script = ExtResource("r25")
-position = Vector3(-99.1913, 47.3222, -15.1117)
+position = Vector3(-100.149, 47.322, -13.547)
 aim = true
 aim_at = Vector3(0, 2, 0)
 fov = 60
@@ -1902,12 +1805,14 @@ parked_at = 325
 
 [node name="Indoors" type="Node3D" parent="InnerLoop/RidePose"]
 script = ExtResource("r10")
-position = Vector3(0, 0, 0)
-size = Vector3(2.3, 2.45, 2.5)
-daylight = 0.6
-base_ambient_energy = 0.05
+position = Vector3(0, -0.1, 0)
+size = Vector3(2.66, 2.75, 2.86)
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="RidePose" parent="MiddleLoop" instance=ExtResource("r23")]
 pose_only = true
@@ -1915,12 +1820,14 @@ parked_at = 345
 
 [node name="Indoors" type="Node3D" parent="MiddleLoop/RidePose"]
 script = ExtResource("r10")
-position = Vector3(0, 0, 0)
-size = Vector3(2.3, 2.45, 2.5)
-daylight = 0.6
-base_ambient_energy = 0.05
+position = Vector3(0, -0.1, 0)
+size = Vector3(2.66, 2.75, 2.86)
+daylight = 0.18
+base_ambient = Color(0.62, 0.52, 0.4, 1)
+base_ambient_energy = 0.07
 storm_cast = 0.15
 reflections = false
+probe_blend = 0.02
 
 [node name="RideCabin" type="Marker3D" parent="MiddleLoop/RidePose"]
 script = ExtResource("r25")

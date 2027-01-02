@@ -88,3 +88,12 @@ Then check that everything joins (about 20 s):
 - Bilge lamps (the glow under the floors by the slot) have no visible fitting, and towers have none.
 - Passage lamps cast no shadows, so a faint glow falls on the drum's plating beside them.
 - About 55,000-68,000 triangles per drum, before its passages. Frame time has not been measured.
+
+## Second integration pass (2027-01-01)
+
+**No floor levels, door positions or `lamp_points()` changed.** Regenerated with `regen.sh`.
+
+- Rails shorter than 0.5 m are not built (`MIN_RAIL`).
+- Tie beams run to the lining and end in a bolted shoe; in the glazing slot they end on a trimmer between two uprights.
+- The oak picture rail is gone: on leaning walls it broke into floating pieces.
+- The Deck door sleeve is oak. The Listening room's berth (edge 3) is closed in `from_design.py`.

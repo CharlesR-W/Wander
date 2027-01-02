@@ -80,3 +80,9 @@ middle of the front edge; +Z points into the landing (2.6 wide, 1.8 deep, 2.4 hi
 - `places/arm-gondola/ride_test.gd`: full-speed rides with the real player: calling, queueing, standing in the door.
 
 Both run with `godot --headless --path . -s <file>`; add `--fixed-fps 120` for the ride test.
+
+## Second integration pass (2027-01-01)
+
+- Cars and landings are painted grey-green, with cream ribs and oak, and their lamps are dimmer. They were stark white.
+- The steel buffer pins at the bellows are removed: they poked through the door wall.
+- A landing needs an `Indoors` box in the assembled place, or it turns pale blue and lets rain in.

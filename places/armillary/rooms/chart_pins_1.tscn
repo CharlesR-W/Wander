@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/chart_pins_1.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/chart_pins_1.tres" id="m_chart_pins_1"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+
+
+[node name="ChartPins1" type="StaticBody3D"]
+metadata/summary = "Pinboard for the wall faced at a stair foot, one subject to a floor. Origin at its middle, battens 0.09 m behind. 1.32 x 0.12 x 0.81 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_chart_pins_1")
+surface_material_override/1 = ExtResource("m_oak_uv")

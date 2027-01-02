@@ -7,7 +7,7 @@ const Mesher := preload("res://places/armillary/parts/exterior/ext_mesh.gd")
 @export var bar_width := 0.24
 @export var bar_depth := 0.5
 @export var fake_inside := true              ## the glowing stand-in for the machine hall; off when the hall is there
-@export var inside_energy := 1.0
+@export var inside_energy := 2.4
 @export var gangway_bearings := PackedFloat32Array([150, 285])
 var glass: ShaderMaterial
 

@@ -12,7 +12,7 @@ SLOT_W = 60
 # the agent's choices: floor finish, sleeping berths, doorways (stations and Deck stairs as in gen_design.py)
 FIN = {"stores": ["lino", "cork", "boards"], "long": ["boards", "cork", "cork"], "helm": ["lino", "cork", "cork", "cork", "boards"],
        "listen": ["boards", "cork", "cork", "cork", "boards"]}
-BERTH = {"stores": [(1, -1.1, 0.95)], "long": [(1, -1.9, 0.1)], "helm": [(1, -1.7, 0.4)], "listen": [(3, -0.7, 1.3)]}
+BERTH = {"stores": [(1, -1.1, 0.95)], "long": [(1, -1.9, 0.1)], "helm": [(1, -1.7, 0.4)]}
 DECK = {"stores": 0, "long": 0}                      # the floor with a plain south doorway to the Deck's stair
 COLLAR = {"helm": (1, 0), "listen": (1, 0)}          # Helm and Listening room: the exterior builder makes the outer collar
 RINGS = {"stores": ["inner"], "long": ["inner"], "helm": ["middle"], "listen": ["middle"], "chart": ["inner", "middle"], "lens": ["inner", "middle"]}

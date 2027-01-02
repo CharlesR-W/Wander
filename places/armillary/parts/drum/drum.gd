@@ -21,7 +21,6 @@ const MATS := {
 const SEG := 72                   # facets round the full circle
 const LINE := 3.5                 # wall line: joinery and rails keep inside this radius (ribs stand behind them)
 const DADO := 0.9
-const DATUM := 2.35               # oak picture rail
 
 @export_group("Shell")
 @export_range(-80, 80, 0.01) var lean := 10.0:          ## degrees the axis climbs toward -Z
@@ -546,13 +545,18 @@ func _wall_piece(f: Dictionary, a: Vector2, b: Vector2, out: Vector2) -> void:
 		_m.box("green", p + up * 0.49, (B - A).normalized() * 0.07, up * 0.74, O * 0.03)
 	_m.beam("green", A + up * 0.83 - O * 0.006, B + up * 0.83 - O * 0.006, 0.03, 0.08)
 	_m.beam("green", A + up * 0.16 - O * 0.006, B + up * 0.16 - O * 0.006, 0.03, 0.08)
-	# oak picture rail at one level, where the lining is upright enough to carry it
-	var pa := A + O * _reach(a, out, [y + DATUM], _ri - 0.02); var pb := B + O * _reach(b, out, [y + DATUM], _ri - 0.02)
-	if (f.cut0 or f.cut1) and headroom(f.i, (a.x + b.x) / 2) > 3.2 and pa.distance_to(pb) < 4.0:
-		_m.beam("oak", pa + up * DATUM, pb + up * DATUM, 0.05, 0.09)
 
+## A run shorter than MIN_RAIL has no wall or stair to hold it and looks like a floating stub: only its collision stays.
+const MIN_RAIL := 0.5
 func _rail(pts: Array, collide := true) -> void:
 	var up := Vector3.UP
+	var total := 0.0
+	for k in pts.size() - 1: total += (pts[k] as Vector3).distance_to(pts[k + 1])
+	if total < MIN_RAIL:
+		if collide:
+			for k in pts.size() - 1:
+				if (pts[k] as Vector3).distance_to(pts[k + 1]) > 0.06: _m.wall(pts[k], pts[k + 1], 1.25)
+		return
 	for k in pts.size() - 1:
 		var a: Vector3 = pts[k]; var b: Vector3 = pts[k + 1]
 		var L := a.distance_to(b)
@@ -573,9 +577,28 @@ func _beams(i: int) -> void:
 	for u in _beam_runs(i):
 		var w := _half(u, f.y + 2.72, [0.0, 0.1], _ri - 0.02, 0.0)
 		if w < 1.0: continue
+		# The lining runs off at a slant, so the ends go on to the beam's farthest corner, and a little into the wall.
+		for du: float in [-0.05, 0.05]:
+			for dy: float in [-0.02, 0.12]: w = maxf(w, minf(_half(u + du, f.y + 2.72, [dy], _ri + 0.05, 0.0), w + 0.6))
 		var y: float = f.y + 2.77
 		_m.beam("rib", Vector3(-w, y, -u), Vector3(w, y, -u), 0.03, 0.13)
 		for e: float in [-0.065, 0.065]: _m.beam("rib", Vector3(-w, y + e, -u), Vector3(w, y + e, -u), 0.1, 0.016)
+		for sg: float in [-1.0, 1.0]: _beam_end(Vector3(sg * w, y, -u))
+
+## What a tie beam's end rests on: a bolted shoe on the lining, or across the glazing a trimmer between two uprights.
+func _beam_end(p: Vector3) -> void:
+	var s := _along(p); var a := _angle(p)
+	if s < 0.5 or s > length - 0.5: return
+	var n := _nrm(p); var t := Vector3(0, _s, -_c)
+	if _in_slot(p):
+		var bays := roundi(slot_length / rib_spacing); var bay := (_slot1 - _slot0) / bays
+		var k := clampi(floori((s - _slot0) / bay), 0, bays - 1)
+		_m.beam("rib", _ax(_slot0 + k * bay, a, _ri - 0.06), _ax(_slot0 + (k + 1) * bay, a, _ri - 0.06), 0.18, 0.1, n)
+		return
+	var c := t.cross(n)
+	_m.box("rib", _ax(s, a, _ri - 0.02), t * 0.3, n * 0.05, c * 0.3)
+	for i: float in [-0.11, 0.11]:
+		for j: float in [-0.11, 0.11]: _m.box("bright", _ax(s, a, _ri - 0.05) + t * i + c * j, t * 0.028, n * 0.02, c * 0.028)
 
 ## Open to the vault (every terrace, and the top floor of a tower) rather than under another floor.
 func _vaulted(i: int) -> bool:
@@ -787,10 +810,10 @@ func _door(k: int) -> void:
 	var L := sp.y - sp.x; var mid := c + O * (sp.x + sp.y) / 2
 	# lined sleeve through the wall
 	for s: float in [-1.0, 1.0]:
-		_m.box("cream", mid + S * s * (w + 0.03) + up * h / 2, S * 0.06, up * (h + 0.12), O * L)
+		_m.box("oakv", mid + S * s * (w + 0.03) + up * h / 2, S * 0.06, up * (h + 0.12), O * L)
 		_m.box("oakv", c + O * (sp.x - 0.02) + S * s * (w + 0.045) + up * (h + 0.09) / 2, S * 0.11, up * (h + 0.09), O * 0.05)
 		_m.wall(c + O * (sp.x - 0.12) + S * s * w, c + O * sp.y + S * s * w, h)
-	_m.box("cream", mid + up * (h + 0.03), S * (2 * w + 0.12), up * 0.06, O * L)
+	_m.box("oak", mid + up * (h + 0.03), S * (2 * w + 0.12), up * 0.06, O * L)
 	_m.box("oak", c + O * (sp.x - 0.02) + up * (h + 0.045), S * (2 * w + 0.2), up * 0.11, O * 0.05)
 	_m.box("lino", mid + up * -0.03, S * (2 * w), up * 0.06, O * (L + 0.1))
 	_m.box("brass", c + O * (sp.x - 0.03) + up * 0.003, S * (2 * w), up * 0.008, O * 0.06)

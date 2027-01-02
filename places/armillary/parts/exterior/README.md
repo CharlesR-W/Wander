@@ -60,3 +60,9 @@ about 1-2 ms. One run; the steps between varied by up to 2 ms, so per-loop costs
 `./wander shots arm-exterior`. `EXT="calm_brightness=1 aura=0.5"` and `STORM="haze=0.5"` try settings unedited.
 Motion: `--only Seq01,...,Seq10 --settle 15` gives ten frames half a second apart after a strike; `CALM=1` without one.
 The bench holds the Halo still so its views repeat.
+
+## Second integration pass (2027-01-01)
+
+- From far off the Sun is a cream-gold glass globe (`sun_glass.gdshader`) with lamps, gallery and racks inside; `inside_energy` is 2.4.
+- Lit drum windows default to a warm colour (`lit_room.gdshader`).
+- The assembled place sets `calm_brightness = 1.6`, so the loops read against the sky.
