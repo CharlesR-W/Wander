@@ -1,0 +1,33 @@
+[gd_resource type="Environment" format=3]
+
+[sub_resource type="ProceduralSkyMaterial" id="skym"]
+sky_top_color = Color(0.022, 0.03, 0.05, 1)
+sky_horizon_color = Color(0.13, 0.17, 0.22, 1)
+sky_curve = 0.25
+ground_bottom_color = Color(0.015, 0.02, 0.03, 1)
+ground_horizon_color = Color(0.1, 0.13, 0.17, 1)
+sun_angle_max = 1.0
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("skym")
+
+[resource]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.36, 0.43, 0.52, 1)
+ambient_light_energy = 0.16
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_exposure = 1.15
+ssao_enabled = true
+ssao_radius = 0.9
+ssao_intensity = 1.8
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.03
+glow_hdr_threshold = 1.1
+fog_enabled = true
+fog_light_color = Color(0.1, 0.13, 0.17, 1)
+fog_density = 0.0007
+fog_sky_affect = 0.0

@@ -22,9 +22,9 @@ A gimbal with the home at its heart. Everything is centred on the Sun; nothing h
 |---|---|---|
 | **The Sun** | glazed lattice globe, 26 m across | thick glass in a heavy steel lattice, glowing warm gold. A computer hall: the machine that resolves the survey, with its instruments and controls (later interactive). Its valves are the glow. |
 | **The Deck** | level ring, 76 m across, about 5 m wide inside | the main home: kitchen, library, main desk. Two gangways to the Sun. |
-| **Inner Loop** | 140 m across, upright, faces the wind | antenna loop: a thin black ribbon |
-| **Middle Loop** | 196 m across, upright, along the flight | antenna loop |
-| **The Halo** | 256 m across, nearly level | antenna loop; the only one that turns (on the Helm axis), to aim the instrument |
+| **Inner Loop** | 155 m across (radius 77.4), upright, faces the wind | antenna loop: a thin black ribbon |
+| **Middle Loop** | 231 m across (radius 115.4), upright, along the flight | antenna loop |
+| **The Halo** | 288 m across (radius 144, ribbon 141-147), nearly level | antenna loop; the only one that turns (on the Helm axis), to aim the instrument |
 | **Six drums** | each 8 m across, 30 m long | the rooms. One identical shape, lying along the three gimbal axes between one loop and the next: each is the bearing its loop turns on. The same space is laid out differently at each angle. |
 
 The three axes are at right angles and none is level or upright. In metres, x toward the wind, y up:
@@ -32,12 +32,12 @@ axis 1 = (0.351, 0.902, 0.251), axis 2 = (0.906, −0.395, 0.155), axis 3 = (0.2
 
 | drum | axis, from → to (radius from the Sun) | attitude | use |
 |---|---|---|---|
-| Stores | +3, Deck 41 → Inner Loop 70 | 10° from level | food, coffee, spares |
-| Long room | −3, 41 → 70 | 10° | exercise, bedroll, blackboards |
-| Chart loft | +1, Inner 70 → Middle 98 | leaning tower, 64° | charts, drawing, the finished maps |
-| Lens room | −1, 70 → 98 | the same tower hung below; the lowest room | the downward instrument, glass end |
-| Helm | +2, Middle 98 → Halo 128 | sloping 23° down into the wind | pilot's room, glass end to the weather |
-| Listening room | −2, 98 → 128 | sloping 23° up and aft | the loops made audible: receivers, horn loudspeakers, tape, an armchair (whistlers after each strike) |
+| Stores | +3, Deck 41 → 71 (Inner Loop at 77.4) | 10° from level | food, coffee, spares |
+| Long room | −3, 41 → 71 | 10° | exercise, bedroll, blackboards |
+| Chart loft | +1, 79 → 109 (between Inner 77.4 and Middle 115.4) | leaning tower, 64° | charts, drawing, the finished maps |
+| Lens room | −1, 79 → 109 | the same tower hung below; the lowest room | the downward instrument, glass end |
+| Helm | +2, 117 → 147 (Middle at 115.4; the Halo's collar round its outer end) | sloping 23° down into the wind | pilot's room, glass end to the weather |
+| Listening room | −2, 117 → 147 | sloping 23° up and aft | the loops made audible: receivers, horn loudspeakers, tape, an armchair (whistlers after each strike) |
 
 Drum windows: **one long glazed slot** along each drum and **one glass end**; no scattered lights.
 From outside each drum shows a single line of warm light.
@@ -134,10 +134,20 @@ with it; Stores is 6.2 m up from the Deck and the Long room 9.2 m down (stairs, 
 Stores has 3 terraces, Helm and Listening room 5 each, Chart loft and Lens room 8 floors each
 (about 22 m of climb). Walkable floor about 3,380 m2.
 
-**Loops at the drums (agent's decision, not yet shown to the user):** a loop never runs through a
-room and is never cut. Where it meets a drum's end the ribbon forks into a black yoke ring round
-the drum (the gimbal pivot) and rejoins on the far side, so the loop stays one closed conductor
-and the drum's glass end stays clear, framed by the yoke.
+**Loops at the drums (agent's decision 2027-01-01 night, not yet shown to the user; model
+`form-v8.html`, picture `concept/form-v8/view1.png`):** the gondola rides the inside face of each
+upright ribbon, so a drum that reached the loop would block it. The loops were therefore spaced
+out about 15% (radii 77.4, 115.4, 144 instead of 70, 98, 128; the ship is 294 m across instead
+of 256) so that every drum keeps its 30 m and **no loop is ever cut or runs through a room**:
+- a drum on a loop's inner side stops 6.4 m short of it; the car passes through the gap and the
+  drum's landing faces sideways (Stores and Long room at the Inner Loop; Chart loft and Lens room
+  at the Middle Loop);
+- a drum on a loop's outer side starts about 1.5 m beyond the ribbon, with a short passage round
+  the ribbon's edge to the landing (Chart loft and Lens room at the Inner Loop; Helm and
+  Listening room at the Middle Loop);
+- the Halo carries no gondola: it joins a black collar that turns round the outer end of the Helm
+  and of the Listening room (a true gimbal bearing), leaving their glass ends clear.
+The alternative, if the user prefers the old 256 m size: drums about 21 m long.
 
 ## Sound
 (open) Wind and rain everywhere, louder on the windward side; the loops hum. In the Listening

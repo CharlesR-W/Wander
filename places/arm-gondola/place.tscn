@@ -1,0 +1,245 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/room.gd" id="room"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Script" path="res://core/kit/farland.gd" id="far"]
+[ext_resource type="Script" path="res://places/arm-gondola/charge.gd" id="charge"]
+[ext_resource type="Environment" path="res://places/arm-gondola/look.tres" id="look"]
+[ext_resource type="Script" path="res://places/armillary/parts/gondola/gondola_ring.gd" id="ring"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/gondola/gondola.tscn" id="car"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/gondola/gondola_station.tscn" id="station"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_cream.tres" id="steel_cream"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_greygreen.tres" id="steel_greygreen"]
+[ext_resource type="Material" path="res://places/armillary/materials/lino.tres" id="lino"]
+
+[sub_resource type="StandardMaterial3D" id="gold"]
+albedo_color = Color(0.9, 0.6, 0.2, 1)
+metallic = 0.8
+roughness = 0.35
+emission_enabled = true
+emission = Color(1, 0.55, 0.16, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="SphereMesh" id="sun"]
+material = SubResource("gold")
+radius = 9.0
+height = 18.0
+
+[node name="ArmGondola" type="Node3D"]
+script = ExtResource("place")
+title = "Gondola bench"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("look")
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-34, 130, 0)
+light_color = Color(0.62, 0.74, 0.95, 1)
+light_energy = 0.3
+shadow_enabled = true
+directional_shadow_max_distance = 60.0
+
+[node name="Mountains" type="Node3D" parent="."]
+script = ExtResource("far")
+radius = 700.0
+far_radius = 2600.0
+base = -330.0
+height = Vector2(90, 420)
+color = Color(0.05, 0.06, 0.07, 1)
+far_color = Color(0.1, 0.13, 0.17, 1)
+rock_color = Color(0.09, 0.1, 0.12, 1)
+backlit = 0.2
+snow_line = -150.0
+
+[node name="Sun" type="MeshInstance3D" parent="."]
+mesh = SubResource("sun")
+
+[node name="SunGlow" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.62, 0.28, 1)
+light_energy = 14.0
+omni_range = 110.0
+omni_attenuation = 1.2
+
+[node name="MiddleLoop" type="Node3D" parent="."]
+script = ExtResource("ring")
+axis = Vector3(0.239, 0.173, -0.956)
+radius = 98.0
+ribbon_width = 5.0
+draw_ribbon = true
+
+[node name="DeckLoop" type="Node3D" parent="."]
+script = ExtResource("ring")
+axis = Vector3(0.351, 0.902, 0.251)
+radius = 41.0
+ribbon_width = 4.0
+draw_ribbon = true
+
+[node name="InnerLoop" type="Node3D" parent="."]
+script = ExtResource("ring")
+station_names = PackedStringArray("Chart loft", "Stores", "Lens room", "Long room")
+station_dirs = PackedVector3Array(0.351, 0.902, 0.251, 0.239, 0.173, -0.956, -0.351, -0.902, -0.251, -0.239, -0.173, 0.956)
+draw_ribbon = true
+
+[node name="ChargeMiddle" type="Node3D" parent="."]
+script = ExtResource("charge")
+ring = NodePath("../MiddleLoop")
+color = Color(0.5, 0.2, 1, 1)
+
+[node name="ChargeInner" type="Node3D" parent="."]
+script = ExtResource("charge")
+ring = NodePath("../InnerLoop")
+
+[node name="Gondola" parent="InnerLoop" instance=ExtResource("car")]
+start_station = 1
+
+[node name="StStores" parent="." instance=ExtResource("station")]
+ring = NodePath("../InnerLoop")
+index = 1
+exit = "back"
+
+[node name="Room" type="Node3D" parent="StStores"]
+position = Vector3(0, 0, 4.4)
+script = ExtResource("room")
+size = Vector3(4, 2.6, 4.8)
+thickness = 0.1
+openings = [{"wall": "n", "at": 0.0, "w": 1.0, "h": 2.1}]
+floor_material = ExtResource("lino")
+wall_material = ExtResource("steel_cream")
+ceiling_material = ExtResource("steel_cream")
+trim_material = ExtResource("steel_greygreen")
+footstep = "linoleum"
+
+[node name="Light" type="Node3D" parent="StStores/Room"]
+position = Vector3(0, 2.6, 0)
+script = ExtResource("fixture")
+kind = "dome"
+color = Color(1, 0.82, 0.6, 1)
+energy = 0.8
+
+[node name="StLoft" parent="." instance=ExtResource("station")]
+ring = NodePath("../InnerLoop")
+index = 0
+exit = "right"
+
+[node name="Room" type="Node3D" parent="StLoft"]
+position = Vector3(-3.5, 0, 0.87)
+script = ExtResource("room")
+size = Vector3(4, 2.6, 4.8)
+thickness = 0.1
+openings = [{"wall": "e", "at": 0.0, "w": 0.9, "h": 2.1}]
+floor_material = ExtResource("lino")
+wall_material = ExtResource("steel_cream")
+ceiling_material = ExtResource("steel_cream")
+trim_material = ExtResource("steel_greygreen")
+footstep = "linoleum"
+
+[node name="Light" type="Node3D" parent="StLoft/Room"]
+position = Vector3(0, 2.6, 0)
+script = ExtResource("fixture")
+kind = "dome"
+color = Color(1, 0.82, 0.6, 1)
+energy = 0.8
+
+[node name="Spawn" type="Marker3D" parent="StStores/Room"]
+position = Vector3(0, 0, 1)
+script = ExtResource("marker")
+kind = "spawn"
+
+[node name="WpLandA" type="Marker3D" parent="StStores"]
+position = Vector3(0, 0, 0.9)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 1
+
+[node name="WpBoardA" type="Marker3D" parent="StStores"]
+position = Vector3(0, 0, -2.3)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 2
+metadata/ride_car = NodePath("../../InnerLoop/Gondola")
+
+[node name="WpRoomB" type="Marker3D" parent="StLoft/Room"]
+position = Vector3(0, 0, 0)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 3
+
+[node name="WpBoardB" type="Marker3D" parent="StLoft"]
+position = Vector3(0, 0, -2.3)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 4
+metadata/ride_car = NodePath("../../InnerLoop/Gondola")
+
+[node name="WpHome" type="Marker3D" parent="StStores/Room"]
+position = Vector3(0, 0, 0.5)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 5
+
+[node name="ShotLanding" type="Marker3D" parent="StStores"]
+position = Vector3(-0.55, 1.62, 1.65)
+rotation_degrees = Vector3(-4, -12, 0)
+script = ExtResource("marker")
+
+[node name="ShotBoard" type="Marker3D" parent="StStores"]
+position = Vector3(0.3, 1.62, 0.2)
+rotation_degrees = Vector3(-6, 6, 0)
+script = ExtResource("marker")
+
+[node name="ShotRoom" type="Marker3D" parent="StStores/Room"]
+position = Vector3(0.9, 1.62, 2.0)
+rotation_degrees = Vector3(-3, 14, 0)
+script = ExtResource("marker")
+
+[node name="Preview" parent="InnerLoop" instance=ExtResource("car")]
+pose_only = true
+parked_at = 58.0
+
+[node name="ShotCabin" type="Marker3D" parent="InnerLoop/Preview"]
+position = Vector3(0.55, 1.62, 0.75)
+rotation_degrees = Vector3(-12, 28, 0)
+script = ExtResource("marker")
+
+[node name="ShotConsole" type="Marker3D" parent="InnerLoop/Preview"]
+position = Vector3(0.35, 1.62, 0.2)
+rotation_degrees = Vector3(-36, -142, 0)
+script = ExtResource("marker")
+
+[node name="ShotDown" type="Marker3D" parent="InnerLoop/Preview"]
+position = Vector3(0, 1.62, -0.3)
+rotation_degrees = Vector3(-62, 180, 0)
+script = ExtResource("marker")
+
+[node name="ShotUp" type="Marker3D" parent="InnerLoop/Preview"]
+position = Vector3(-0.3, 1.5, 0.6)
+rotation_degrees = Vector3(38, -35, 0)
+script = ExtResource("marker")
+
+[node name="ShotAcross" type="Marker3D" parent="InnerLoop/Preview"]
+position = Vector3(-0.45, 1.62, 0.1)
+rotation_degrees = Vector3(-4, -95, 0)
+script = ExtResource("marker")
+
+[node name="ShotOutside" type="Marker3D" parent="InnerLoop/Preview"]
+position = Vector3(6.5, -0.3, 7.5)
+rotation_degrees = Vector3(12, 40, 0)
+script = ExtResource("marker")
+
+[node name="ShotOutsideNear" type="Marker3D" parent="InnerLoop/Preview"]
+position = Vector3(-4.2, 2.0, 4.0)
+rotation_degrees = Vector3(2, -45, 0)
+script = ExtResource("marker")
+
+[node name="ShotSun" type="Marker3D" parent="InnerLoop/Preview"]
+position = Vector3(0.75, 1.62, 0.1)
+rotation_degrees = Vector3(-22, 90, 0)
+script = ExtResource("marker")
+
+[node name="ShotCarriage" type="Marker3D" parent="InnerLoop/Preview"]
+position = Vector3(-4.5, 1.2, -3.5)
+rotation_degrees = Vector3(16, -125, 0)
+script = ExtResource("marker")
+

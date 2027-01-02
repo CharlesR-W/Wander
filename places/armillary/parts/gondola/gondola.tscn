@@ -1,0 +1,228 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://places/armillary/parts/gondola/gondola.gd" id="gondola"]
+[ext_resource type="Script" path="res://places/armillary/parts/gondola/gondola_body.gd" id="gondola_body"]
+[ext_resource type="Script" path="res://places/armillary/parts/gondola/gondola_carriage.gd" id="gondola_carriage"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/lamps/bulkhead_caged.tscn" id="bulkhead"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_rail_car_hum.ogg" id="hum"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/ride_rumble_loop.ogg" id="roll"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_wind_muffled.ogg" id="wind"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/sfx/arctic_sliding_door_open.ogg" id="dopen"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/sfx/arctic_sliding_door_close.ogg" id="dclose"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/sfx/arctic_rail_car_start.ogg" id="start"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/sfx/ride_settle.ogg" id="settle"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/sfx/arctic_light_switch.ogg" id="lever"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/sfx/ride_creak_1.ogg" id="c1"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/sfx/ride_creak_3.ogg" id="c2"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/sfx/ride_creak_5.ogg" id="c3"]
+
+[sub_resource type="AudioStreamRandomizer" id="creaks"]
+random_pitch = 1.12
+streams_count = 3
+stream_0/stream = ExtResource("c1")
+stream_1/stream = ExtResource("c2")
+stream_2/stream = ExtResource("c3")
+
+[sub_resource type="StandardMaterial3D" id="glow"]
+albedo_color = Color(1, 0.9, 0.75, 1)
+emission_enabled = true
+emission = Color(1, 0.72, 0.42, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="SphereMesh" id="bulb"]
+material = SubResource("glow")
+radius = 0.032
+height = 0.075
+radial_segments = 16
+rings = 8
+
+[sub_resource type="BoxShape3D" id="bFloor"]
+size = Vector3(2.3, 0.1, 2.5)
+
+[sub_resource type="BoxShape3D" id="bWallL"]
+size = Vector3(0.1, 2.6, 2.5)
+
+[sub_resource type="BoxShape3D" id="bWallR"]
+size = Vector3(0.1, 2.6, 2.5)
+
+[sub_resource type="BoxShape3D" id="bBlind"]
+size = Vector3(2.3, 2.6, 0.1)
+
+[sub_resource type="BoxShape3D" id="bBench"]
+size = Vector3(2.1, 0.45, 0.44)
+
+[sub_resource type="BoxShape3D" id="bLedge"]
+size = Vector3(0.56, 0.06, 0.26)
+
+[sub_resource type="BoxShape3D" id="bPostL"]
+size = Vector3(0.58, 2.6, 0.12)
+
+[sub_resource type="BoxShape3D" id="bPostR"]
+size = Vector3(0.58, 2.6, 0.12)
+
+[sub_resource type="BoxShape3D" id="bLintel"]
+size = Vector3(1.16, 0.44, 0.12)
+
+[sub_resource type="BoxShape3D" id="bRoof"]
+size = Vector3(2.3, 0.1, 2.5)
+
+[sub_resource type="BoxShape3D" id="bConsole"]
+size = Vector3(0.36, 1.2, 0.3)
+
+[sub_resource type="BoxShape3D" id="bDoorBlock"]
+size = Vector3(1.16, 2.06, 0.16)
+
+[node name="Gondola" type="StaticBody3D"]
+script = ExtResource("gondola")
+metadata/footstep = "wood"
+
+[node name="Body" type="Node3D" parent="."]
+script = ExtResource("gondola_body")
+
+[node name="Lamp" type="Node3D" parent="Body"]
+position = Vector3(0, 2.15, 0)
+
+[node name="Bulb" type="MeshInstance3D" parent="Body/Lamp"]
+cast_shadow = 0
+mesh = SubResource("bulb")
+
+[node name="Pool" type="SpotLight3D" parent="Body/Lamp"]
+rotation_degrees = Vector3(-90, 0, 0)
+light_color = Color(1, 0.79, 0.56, 1)
+light_energy = 2.6
+light_specular = 0.0
+shadow_enabled = true
+shadow_bias = 0.03
+spot_range = 4.5
+spot_angle = 72.0
+spot_attenuation = 0.9
+
+[node name="Spill" type="OmniLight3D" parent="Body/Lamp"]
+position = Vector3(0, -0.12, 0)
+light_color = Color(1, 0.8, 0.6, 1)
+light_energy = 0.35
+light_specular = 0.08
+omni_range = 3.2
+
+[node name="Carriage" type="Node3D" parent="."]
+position = Vector3(0, 1.25, 0)
+script = ExtResource("gondola_carriage")
+
+[node name="WorkLampA" parent="Carriage" instance=ExtResource("bulkhead")]
+position = Vector3(0, 2.78, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+energy = 1.4
+light_range = 5.5
+shadows = false
+
+[node name="Floor" type="CollisionShape3D" parent="."]
+position = Vector3(0, -0.05, 0)
+shape = SubResource("bFloor")
+
+[node name="WallL" type="CollisionShape3D" parent="."]
+position = Vector3(-1.13, 1.25, 0)
+shape = SubResource("bWallL")
+
+[node name="WallR" type="CollisionShape3D" parent="."]
+position = Vector3(1.13, 1.25, 0)
+shape = SubResource("bWallR")
+
+[node name="Blind" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.25, -1.2)
+shape = SubResource("bBlind")
+
+[node name="Bench" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.22, -0.98)
+shape = SubResource("bBench")
+
+[node name="Ledge" type="CollisionShape3D" parent="."]
+position = Vector3(0.93, 0.98, -1.03)
+shape = SubResource("bLedge")
+
+[node name="PostL" type="CollisionShape3D" parent="."]
+position = Vector3(-0.87, 1.25, 1.2)
+shape = SubResource("bPostL")
+
+[node name="PostR" type="CollisionShape3D" parent="."]
+position = Vector3(0.87, 1.25, 1.2)
+shape = SubResource("bPostR")
+
+[node name="Lintel" type="CollisionShape3D" parent="."]
+position = Vector3(0, 2.3, 1.2)
+shape = SubResource("bLintel")
+
+[node name="Roof" type="CollisionShape3D" parent="."]
+position = Vector3(0, 2.55, 0)
+shape = SubResource("bRoof")
+
+[node name="Console" type="CollisionShape3D" parent="."]
+position = Vector3(0.86, 0.6, 0.97)
+shape = SubResource("bConsole")
+
+[node name="DoorBlock" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.03, 1.19)
+shape = SubResource("bDoorBlock")
+disabled = true
+
+[node name="Hum" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 3.9, 0)
+stream = ExtResource("hum")
+volume_db = -60.0
+unit_size = 6.0
+max_distance = 60.0
+
+[node name="Roll" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 3.9, 0)
+stream = ExtResource("roll")
+volume_db = -60.0
+unit_size = 6.0
+max_distance = 60.0
+
+[node name="Wind" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 1.3, 0)
+stream = ExtResource("wind")
+volume_db = -60.0
+unit_size = 3.0
+max_distance = 60.0
+
+[node name="DoorOpen" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 1.2, 1.2)
+stream = ExtResource("dopen")
+volume_db = -10.0
+unit_size = 3.0
+max_distance = 60.0
+
+[node name="DoorClose" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 1.2, 1.2)
+stream = ExtResource("dclose")
+volume_db = -10.0
+unit_size = 3.0
+max_distance = 60.0
+
+[node name="Start" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 3.5, 0)
+stream = ExtResource("start")
+volume_db = -14.0
+unit_size = 5.0
+max_distance = 60.0
+
+[node name="Settle" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 3.5, 0)
+stream = ExtResource("settle")
+volume_db = -12.0
+unit_size = 5.0
+max_distance = 60.0
+
+[node name="Lever" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0.9, 1.1, 0.9)
+stream = ExtResource("lever")
+volume_db = -8.0
+unit_size = 2.0
+max_distance = 60.0
+
+[node name="Creak" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 3.5, 0)
+stream = SubResource("creaks")
+volume_db = -17.0
+unit_size = 5.0
+max_distance = 40.0

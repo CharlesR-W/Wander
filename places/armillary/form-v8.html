@@ -1,0 +1,279 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Armillary: form v7 (orbit model)</title>
+<!-- A to-scale massing model of the instrument, for agreeing the form before the block-out.
+     Not the design page and not the game. Units are metres; x is the direction of flight, y is up.
+     URL: ?view=1..4 picks a camera, ?w=1600&h=900 fixes the canvas (for screenshots), ?labels=0 hides labels. -->
+<style>
+html,body{margin:0;background:#0b0f15;overflow:hidden;font:13px "DejaVu Sans",sans-serif;color:#dfe6ee}
+#c{display:block}
+.lab{position:absolute;transform:translate(-50%,-100%);padding:2px 7px;background:rgba(10,14,20,.78);border:1px solid #3a4654;border-radius:3px;white-space:nowrap;pointer-events:none}
+.lab b{color:#f0b35a;font-weight:bold}
+#hud{position:absolute;left:14px;top:10px;line-height:1.55;max-width:520px}
+#hud h1{font-size:18px;margin:0 0 2px}
+#hud .k{color:#9aa7b5}
+#hud .am{color:#f0b35a}
+#tbl{margin-top:8px;border-collapse:collapse;font-size:12px}#tbl td{padding:1px 10px 1px 0}
+</style>
+<canvas id="c"></canvas><div id="labs"></div>
+<div id="hud"><h1>Armillary, form v8</h1>
+<span class="am">Amber = lived in.</span> Everything else is instrument. To scale: about 294 m across and 230 m tall.<br>
+<span class="k">Drag to orbit, wheel to zoom, keys 1 to 5 for set views, L for labels.<br>Charge on the loops: <span style="color:#ff5a4a">red +</span>, <span style="color:#b9a2ff">violet −</span>. X = lightning strike (one comes every half minute anyway), C = charge on/off, H = Halo turning on/off.</span><table id="tbl"></table></div>
+<script type="module">
+import * as THREE from '../../tools/design/vendor/three.module.min.js';
+const q = new URLSearchParams(location.search);
+const fixed = q.has('w');
+let W = +q.get('w') || innerWidth, H = +q.get('h') || innerHeight;
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, preserveDrawingBuffer:true});
+renderer.setPixelRatio(fixed ? 1 : devicePixelRatio); renderer.setSize(W, H);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b0f15);
+scene.fog = new THREE.FogExp2(0x0b0f15, 0.0011);
+const cam = new THREE.PerspectiveCamera(32, W/H, 1, 6000);
+scene.add(new THREE.HemisphereLight(0x9db4d6, 0x18202c, 1.25));
+const key = new THREE.DirectionalLight(0xc8d6ff, 1.5); key.position.set(-200, 320, 260); scene.add(key);
+
+const V = (x,y,z) => new THREE.Vector3(x,y,z);
+const steel  = new THREE.MeshStandardMaterial({color:0xb4bcc5, roughness:.75, metalness:.15, flatShading:true});
+const dark   = new THREE.MeshStandardMaterial({color:0x39424d, roughness:.45, metalness:.65});
+const shell  = new THREE.MeshStandardMaterial({color:0xc6ccd2, roughness:.8, metalness:.1, flatShading:true});
+const darkF  = new THREE.MeshStandardMaterial({color:0x4a5461, roughness:.5, metalness:.55, flatShading:true});
+const violet = new THREE.MeshBasicMaterial({color:0x8f74ff});
+const cableM = new THREE.LineBasicMaterial({color:0x8f9aa6});
+
+function canvasTex(w, h, draw){ const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  draw(cv.getContext('2d'), w, h); const t = new THREE.CanvasTexture(cv);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t; }
+// lattice: an X-braced bay, see-through between the members
+const trussTex = canvasTex(128, 128, (g,w,h) => { g.clearRect(0,0,w,h); g.strokeStyle = '#fff'; g.lineWidth = 11;
+  g.strokeRect(5,5,w-10,h-10); g.beginPath(); g.moveTo(0,0); g.lineTo(w,h); g.moveTo(w,0); g.lineTo(0,h); g.stroke(); });
+const truss = new THREE.MeshStandardMaterial({color:0xb4bcc5, map:trussTex, alphaTest:.5, side:THREE.DoubleSide, roughness:.8});
+// a row of windows, some dark: one person does not light the whole ship
+const winTex = canvasTex(256, 16, (g,w,h) => { g.fillStyle = '#1b1712'; g.fillRect(0,0,w,h);
+  [1,1,0,1,0,0,1,0].forEach((on,i) => { g.fillStyle = on ? '#ffbe63' : '#3a3024'; g.fillRect(i*32+5, 2, 22, h-4); }); });
+function winMat(rep){ const t = winTex.clone(); t.needsUpdate = true; t.repeat.set(rep, 1); return new THREE.MeshBasicMaterial({map:t, side:THREE.DoubleSide}); }
+
+function add(mesh, parent){ (parent || scene).add(mesh); return mesh; }
+// a lattice boom between two points; passage=true puts an enclosed, lit passage inside it
+function boom(a, b, s, passage, parent){
+  const d = b.clone().sub(a), L = d.length(), g = new THREE.Group();
+  g.position.copy(a).addScaledVector(d, .5); g.lookAt(b);
+  const n = Math.max(1, Math.round(L / s)), bay = L / n, geo = new THREE.BoxGeometry(s, s, bay);
+  for (let i = 0; i < n; i++){ const m = new THREE.Mesh(geo, truss); m.position.z = -L/2 + bay*(i+.5); g.add(m); }
+  if (passage){ g.add(new THREE.Mesh(new THREE.BoxGeometry(s*.5, s*.5, L), shell));
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(s*.52, .7, L), winMat(Math.round(L/20)))); }
+  return add(g, parent);
+}
+function cable(a, b){ return add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, b]), cableM)); }
+// a lived-in level ring: a gallery of width w running round a circle of outer radius rOut, floor at c.y
+function livingRing(c, rOut, w, h = 3.6){
+  const rIn = rOut - w, P = (r,y) => new THREE.Vector2(r, y), g = new THREE.Group(); g.position.copy(c);
+  g.add(new THREE.Mesh(new THREE.LatheGeometry([P(rIn,-.6),P(rOut,-.6),P(rOut,h),P(rIn,h),P(rIn,-.6)], 72), shell));
+  const band = (r) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 1.0, 72, 1, true), winMat(Math.round(2*Math.PI*r/20))); m.position.y = 1.7; g.add(m); };
+  band(rOut + .06); band(rIn - .06);
+  const keel = new THREE.Mesh(new THREE.TorusGeometry(rOut - w/2, .8, 6, 72), dark); keel.rotation.x = Math.PI/2; keel.position.y = -1.3; g.add(keel);
+  return add(g);
+}
+// a ring made as a broad flat graduated band (lies in the XY plane, like torus())
+function band(r, radial, axial, mat){ const P = (a,b) => new THREE.Vector2(a,b), a = r-radial/2, b = r+radial/2, h = axial/2;
+  const m = new THREE.Mesh(new THREE.LatheGeometry([P(a,-h),P(b,-h),P(b,h),P(a,h),P(a,-h)], 160), mat); m.rotation.x = Math.PI/2; return m; }
+function ticks(g, r, n, depth, major){ for (let i = 0; i < n; i++){ const a = i * 2*Math.PI/n, len = i % major ? 2.5 : 6;
+  const t = new THREE.Mesh(new THREE.BoxGeometry(len, .6, depth), steel); t.position.set(Math.cos(a)*(r-len/2), Math.sin(a)*(r-len/2), 0); t.rotation.z = a; g.add(t); } }
+function torus(r, tube, mat, arc = Math.PI*2){ return new THREE.Mesh(new THREE.TorusGeometry(r, tube, 8, 160, arc), mat); }
+
+const warm  = new THREE.MeshBasicMaterial({color:0xffc070});
+const plate = new THREE.MeshStandardMaterial({color:0x8a9097, roughness:.85, metalness:.25, flatShading:true});
+const rows = [];   // what is lived in: [name, floor m2, note]
+// a wheel: centre c, axis n, radius r; pt(0) lies along e1
+function mkRing(c, n, r, e1){ n = n.clone().normalize(); e1 = e1.clone().addScaledVector(n, -e1.dot(n)).normalize(); const e2 = n.clone().cross(e1).normalize();
+  return {c, n, r, e1, e2,
+    pt(deg, rr = r){ const a = deg*Math.PI/180; return c.clone().addScaledVector(e1, rr*Math.cos(a)).addScaledVector(e2, rr*Math.sin(a)); },
+    rad(deg){ const a = deg*Math.PI/180; return e1.clone().multiplyScalar(Math.cos(a)).addScaledVector(e2, Math.sin(a)); },
+    tan(deg){ const a = deg*Math.PI/180; return e1.clone().multiplyScalar(-Math.sin(a)).addScaledVector(e2, Math.cos(a)); },
+    ext(sign){ let best = 0; for (let k = 0; k < 720; k++) if (sign*this.pt(k/2).y > sign*this.pt(best).y) best = k/2; return best; } }; }
+// a wheel hung from a point P on another wheel: its centre lies r away from P along hint
+function ringAt(P, n, r, hint){ n = n.clone().normalize(); const d = hint.clone().addScaledVector(n, -hint.dot(n)).normalize(); return mkRing(P.clone().addScaledVector(d, r), n, r, d.clone().negate()); }
+function drawRing(R, sec, nt, major){ const g = new THREE.Group(); g.position.copy(R.c);
+  g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(R.e1, R.e2, R.n));
+  g.add(band(R.r, sec, sec, plate)); ticks(g, R.r - sec/2 + .6, nt, sec + .5, major); return add(g); }
+// a lived-in stretch of a wheel: a lit shell from a0 to a1 degrees
+function lived(R, a0, a1, sec, name, note){ const level = Math.abs(R.n.y) > .7, n = Math.max(1, Math.round(R.r*(a1-a0)*Math.PI/180 / 4)), st = (a1-a0)/n; let slope = 0;
+  for (let i = 0; i < n; i++){ const deg = a0 + st*(i+.5), L = R.r*st*Math.PI/180, g = new THREE.Group(); g.position.copy(R.pt(deg));
+    g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(R.rad(deg), R.tan(deg), R.n));
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(sec+.8, L*1.03, sec+.8), shell));
+    if ((i*7) % 5 > 1){ const w = new THREE.Mesh(level ? new THREE.BoxGeometry(sec+1, L*.62, 1) : new THREE.BoxGeometry(1, L*.62, sec+1), warm); if (level) w.position.z = .3; g.add(w); }
+    add(g); slope = Math.max(slope, Math.abs(Math.asin(R.tan(deg).y))*180/Math.PI); }
+  const len = R.r*(a1-a0)*Math.PI/180; rows.push([name, Math.round(len*sec/10)*10, `${Math.round(len)} m of gallery` + (note ? ', ' + note : '')]); }
+function node(P, r = 4.5){ const m = add(new THREE.Mesh(new THREE.CylinderGeometry(r, r, 6.5, 20), shell)); m.position.copy(P);
+  const w = add(new THREE.Mesh(new THREE.CylinderGeometry(r+.06, r+.06, 1, 20, 1, true), winMat(1))); w.position.copy(P).y += .5; }
+function car(P){ const m = add(new THREE.Mesh(new THREE.BoxGeometry(3,3,3), warm)); m.position.copy(P); }
+
+// ---------- the Sun: a glazed lattice globe at the heart, the one bright thing ----------
+const S = V(0,0,0);
+{ const g = add(new THREE.Mesh(new THREE.SphereGeometry(12.3, 32, 20), new THREE.MeshBasicMaterial({color:0xffcf8a}))); g.position.copy(S);
+  const t = trussTex.clone(); t.needsUpdate = true; t.repeat.set(18, 9);
+  const l = add(new THREE.Mesh(new THREE.SphereGeometry(13, 18, 9), new THREE.MeshStandardMaterial({color:0x6e757d, map:t, alphaTest:.5, side:THREE.DoubleSide, roughness:.8}))); l.position.copy(S);
+  const eq = torus(13.4, .8, plate); eq.rotation.x = Math.PI/2; eq.position.copy(S); add(eq);
+  rows.push(['The Sun', 380, 'globe 26 m across, one main floor and a gallery']); }
+
+// ---------- a gimbal: three loops square to one another, each pivoted on the next; the rooms are the pivots ----------
+const Y = V(0,1,0), D = Math.PI/180;
+const rib = new THREE.MeshStandardMaterial({color:0x22252b, roughness:.85, metalness:.15});
+function ribbon(R, radial, axial){ const g = new THREE.Group(); g.position.copy(R.c);
+  g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(R.e1, R.e2, R.n)); g.add(band(R.r, radial, axial, rib)); return add(g, R.group); }
+// a drum: the one room shape, used six times. 8 m across and 30 m long, lying along a pivot axis between two loops,
+// so each is the trunnion its loops turn on; the same space is laid out differently at each angle
+function drum(u, r0, r1, name, note){ const g = new THREE.Group(), L = 30; g.position.copy(S).addScaledVector(u, (r0+r1)/2);
+  g.quaternion.setFromUnitVectors(Y, u.clone().normalize());
+  g.add(new THREE.Mesh(new THREE.CylinderGeometry(4, 4, L, 32), rib));
+  for (const t of [-1, 1]){ const c = new THREE.Mesh(new THREE.CylinderGeometry(4.25, 4.25, 1.2, 32), dark); c.position.y = t*(L/2 - .6); g.add(c); }
+  // one long glazed slot on the side that looks down toward the wind, and a glass outer end
+  const w = V(1,-.6,0), un = u.clone().normalize(); w.addScaledVector(un, -w.dot(un)).normalize().applyQuaternion(g.quaternion.clone().invert());
+  g.add(new THREE.Mesh(new THREE.CylinderGeometry(4.05, 4.05, 24, 16, 1, true, Math.atan2(w.x, w.z) - 26*D, 52*D), warm));
+  const cap = new THREE.Mesh(new THREE.CircleGeometry(3.3, 32), warm); cap.rotation.x = -Math.PI/2; cap.position.y = L/2 + .03; g.add(cap);
+  add(g); const tilt = Math.round(Math.asin(Math.abs(u.clone().normalize().y))/D);
+  rows.push([name, 220, `${tilt}° from level: ${note}`]); }
+
+const n1 = V(.35,.9,.25).normalize();                                        // the three axes: at right angles, none of them level or upright
+const n2 = V(1,0,.25).addScaledVector(n1, -V(1,0,.25).dot(n1)).normalize();  // this one points nearly into the wind
+const n3 = n1.clone().cross(n2).normalize();
+const R1 = mkRing(S.clone(), Y,  38,  V(1,0,0));                             // the Deck: level, close round the Sun, the thing the gimbal keeps still
+const RW = mkRing(S.clone(), n2, 77.4,  Y);                                     // the Inner Loop: faces the wind
+const RM = mkRing(S.clone(), n3, 115.4,  Y);                                     // the Middle Loop: lies along the flight
+const RH = mkRing(S.clone(), n1, 144, V(1,0,0));                              // the Halo: the widest, nearly level
+const haloG = add(new THREE.Group()); RH.group = haloG;   // the Halo turns on the Helm axis
+ribbon(R1, 5, 4); ribbon(RW, 1.2, 4.5); ribbon(RM, 1.2, 5); ribbon(RH, 6, 1.2);
+const ax = (u, r) => S.clone().addScaledVector(u, r);
+// ---------- charge on the loops ----------
+// Each loop is a ring of N cells holding charge q, with a current I between neighbours (a lossy transmission line bent
+// into a ring):   dq/dt = I[i-1] - I[i] - leak*q      dI/dt = c^2 (q[i] - q[i+1]) - damp*I + emf
+// so a lump of charge splits in two, runs both ways round at `speed` m/s, passes through what it meets and dies away.
+// Red is positive charge, violet negative. The loops pass charge to one another through the pivots.
+const EM = { on: q.get('em') !== '0', N: 160, speed: +q.get('speed') || 30, damp: .06, leak: 1/25, g: .9, drive: .05, gain: .45,
+  loops: [], t: 0, next: 12, ripple: 1, flash: 0 };
+let seed = 7; const rnd = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+function glowStrip(R, radial, axial, opacity){ const N = EM.N, pos = new Float32Array(N*12), idx = [];
+  const off = [[-radial/2,-axial/2],[radial/2,-axial/2],[radial/2,axial/2],[-radial/2,axial/2]];
+  for (let i = 0; i < N; i++){ const u = R.rad(i*360/N), k = (i+1)%N;
+    off.forEach(([dr,dz], j) => R.c.clone().addScaledVector(u, R.r+dr).addScaledVector(R.n, dz).toArray(pos, (i*4+j)*3));
+    for (let j = 0; j < 4; j++){ const a = i*4+j, b = i*4+(j+1)%4, c = k*4+(j+1)%4, d = k*4+j; idx.push(a,b,c, a,c,d); } }
+  const geo = new THREE.BufferGeometry(), col = new THREE.BufferAttribute(new Float32Array(N*12), 3);
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', col); geo.setIndex(idx);
+  add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({vertexColors:true, transparent:true, opacity, blending:THREE.AdditiveBlending, depthWrite:false, side:THREE.DoubleSide, fog:false})), R.group);
+  return col; }
+function emLoop(R, radial, axial){ const N = EM.N, L = { R, q: new Float32Array(N), I: new Float32Array(N), c: EM.speed/(2*Math.PI*R.r/N), tan: [],
+    cols: [glowStrip(R, radial+.5, axial+.5, .8), glowStrip(R, radial+3.5, axial+3.5, .12)] };
+  for (let i = 0; i < N; i++){ const a = i*2*Math.PI/N; L.tan.push(R.e1.clone().multiplyScalar(-Math.sin(a)).addScaledVector(R.e2, Math.cos(a))); }
+  L.at = u => { const a = Math.atan2(u.dot(R.e2), u.dot(R.e1)); return ((Math.round(a/(2*Math.PI)*N) % N) + N) % N; };
+  EM.loops.push(L); return L; }
+const LW = emLoop(RW, 1.2, 4.5), LM = emLoop(RM, 1.2, 5), LH = emLoop(RH, 6, 1.2);
+const links = [[LW, LM, n1], [LW, LM, n1.clone().negate()], [LM, LH, n2], [LM, LH, n2.clone().negate()]].map(([a, b, u]) => [a, a.at(u), b, b.at(u)]);
+function put(L, i, amount, width){ for (let k = -3*width; k <= 3*width; k++) L.q[((i+k) % EM.N + EM.N) % EM.N] += amount*Math.exp(-k*k/(2*width*width)); }
+// lightning: in at a point on the Halo, out at the foot of the Middle Loop
+const boltM = new THREE.LineBasicMaterial({color:0xe6ebff, fog:false, transparent:true});
+const bolts = add(new THREE.Group()); const flashLight = add(new THREE.AmbientLight(0xbfd0ff, 0));
+function jag(a, b){ const pts = [], n = 14, d = b.clone().sub(a).length()*.05; for (let i = 0; i <= n; i++){ const p = a.clone().lerp(b, i/n);
+    if (i && i < n) p.add(V(rnd()-.5, rnd()-.5, rnd()-.5).multiplyScalar(d*2)); pts.push(p); }
+  bolts.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), boltM)); }
+function strike(){ const i = rnd()*EM.N | 0, j = (LM.at(V(0,-1,0)) + ((rnd()*30 | 0) - 15) + EM.N) % EM.N;
+  put(LH, i, 9, 3); put(LM, j, -9, 3); bolts.clear();
+  const a = RH.pt(i*360/EM.N).applyQuaternion(haloG.quaternion), b = RM.pt(j*360/EM.N);
+  jag(a.clone().add(V(-120 + rnd()*240, 520, -120 + rnd()*240)), a); jag(b, b.clone().add(V(-80 + rnd()*160, -520, -80 + rnd()*160)));
+  EM.flash = 1; EM.next = EM.t + 24 + rnd()*16; }
+function emStep(dt){ EM.t += dt; const t = EM.t, N = EM.N;
+  // the field the ship is flying through, changing: a slowly wandering push on every loop
+  const G = V(Math.sin(t*.41) + .6*Math.sin(t*.93+1), Math.sin(t*.33+2) + .6*Math.sin(t*.77), Math.sin(t*.52+4) + .6*Math.sin(t*1.1+3)).multiplyScalar(EM.drive);
+  for (const L of EM.loops){ const Q = L.q, I = L.I, c2 = L.c*L.c, D = .25*L.c;
+    for (let i = 0; i < N; i++) I[i] += dt*(c2*(Q[i] - Q[(i+1)%N]) - EM.damp*I[i] + G.dot(L.tan[i]));
+    for (let i = 0; i < N; i++){ const h = (i+N-1)%N, j = (i+1)%N; Q[i] += dt*(I[h] - I[i] - EM.leak*Q[i] + D*(Q[h] + Q[j] - 2*Q[i])); } }
+  for (const [a, i, b, j] of links){ const f = EM.g*(a.q[i] - b.q[j])*dt; a.q[i] -= f; b.q[j] += f; }
+  if (t > EM.ripple){ const L = EM.loops[rnd()*3 | 0], i = rnd()*N | 0, a = (.4 + rnd()*.9)*(rnd() < .5 ? -1 : 1);   // small features in the field
+    put(L, i, a, 2); put(L, i+7, -a, 2); EM.ripple = t + .5 + rnd()*2; }
+  if (t > EM.next) strike();
+  EM.flash = Math.max(0, EM.flash - dt*3); }
+function emPaint(){ const N = EM.N; flashLight.intensity = EM.flash*EM.flash*5; boltM.opacity = Math.min(1, EM.flash*2); bolts.visible = EM.flash > 0;
+  for (const L of EM.loops) for (const col of L.cols){ const A = col.array;
+    for (let i = 0; i < N; i++){ const v = EM.on ? L.q[i] : 0, m = 1 - Math.exp(-Math.abs(v)*EM.gain), hot = Math.min(.6, Math.max(0, Math.abs(v) - 3)*.15);
+      const r = (v > 0 ? 1 : .66)*m + hot, g = (v > 0 ? .09 : .56)*m + hot, b = (v > 0 ? .05 : 1)*m + hot;
+      for (let j = 0; j < 4; j++){ const o = (i*4+j)*3; A[o] = r; A[o+1] = g; A[o+2] = b; } }
+    col.needsUpdate = true; } }
+{ const pre = q.has('pre') ? +q.get('pre') : (fixed ? 20 : 0); if (pre){ EM.next = Math.max(0, pre - (+q.get('after') || 7)); for (let i = 0; i < pre*60; i++) emStep(1/60); } }
+addEventListener('keydown', e => { if (e.key === 'x' || e.key === 'X') strike(); if (e.key === 'c' || e.key === 'C') EM.on = !EM.on; if (e.key === 'h' || e.key === 'H') turning = !turning; });
+let turning = q.get('turn') !== '0';
+
+
+// the Sun to the Deck
+[75, 210].forEach(a => boom(S.clone().add(R1.pt(a).sub(S).setLength(12.5)), R1.pt(a, 36), 3.2, true));
+// ---------- what is lived in ----------
+lived(R1, 40, 180, 5, 'The Deck', 'kitchen, library, main desk');
+// pivots on the third axis: two tunnels from the Deck out to the Inner Loop
+{ const h = n3.clone().setY(0).normalize();
+  drum(n3, 41, 71, 'Stores', 'nearly flat, one long floor: food, coffee, spares');
+  drum(n3.clone().negate(), 41, 71, 'Long room', 'nearly flat: exercise, bedroll, blackboards'); }
+// pivots on the first axis: Inner Loop to Middle Loop
+drum(n1, 79, 109, 'Chart loft', 'a leaning tower, floors stepping sideways as they climb');
+drum(n1.clone().negate(), 79, 109, 'Lens room', 'the same tower hung below; the lowest room, glass end');
+// pivots on the second axis: Middle Loop to the Halo
+drum(n2, 117, 147, 'Helm', 'sloping down into the wind: terraces stepping toward the glass');
+drum(n2.clone().negate(), 117, 147, 'Listening room', 'sloping up and aft: the loops made audible, receivers and horns');
+
+// ---------- mountains far below, and the wind ----------
+{ const g = new THREE.PlaneGeometry(6000, 6000, 150, 150); g.rotateX(-Math.PI/2);
+  const p = g.attributes.position, col = new Float32Array(p.count*3);
+  for (let i = 0; i < p.count; i++){ const x = p.getX(i), z = p.getZ(i);
+    const h = 170*Math.abs(Math.sin(x*.004 + 1.3*Math.sin(z*.003))) + 110*Math.abs(Math.sin(z*.0057 + x*.002)) + 35*Math.sin(x*.02)*Math.sin(z*.017);
+    p.setY(i, h); const s = Math.min(1, Math.max(0, (h-90)/170)); col[i*3] = .10+.5*s; col[i*3+1] = .13+.52*s; col[i*3+2] = .18+.55*s; }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.computeVertexNormals();
+  const m = add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({vertexColors:true, flatShading:true, roughness:1}))); m.position.y = -720; }
+add(new THREE.ArrowHelper(V(-1,0,0), V(205,0,0), 45, 0x7fb4e6, 12, 7));
+
+// ---------- labels ----------
+const up = (p, dy) => p.clone().add(V(0, dy, 0));
+const labels = [
+  [up(S, 17),                 '<b>The Sun</b>: glazed lattice globe, 26 m'],
+  [up(R1.pt(150), -9),        '<b>The Deck</b>, 76 m'],
+  [up(RW.pt(50), 6),          'The Inner Loop, 155 m'],
+  [up(RM.pt(310), 6),         'The Middle Loop, 231 m'],
+  [up(RH.pt(120), 6),         'The Halo, 288 m'],
+  [up(ax(n2, 113), 9),        '<b>Helm</b>'],
+  [up(ax(n2, -113), 9),       '<b>Listening room</b>'],
+  [up(ax(n1, 109), 10),        '<b>Chart loft</b>'],
+  [up(ax(n1, -109), -10),      '<b>Lens room</b>'],
+  [up(ax(n3, 58), 8),         '<b>Stores</b>'],
+  [up(ax(n3, -58), 8),        '<b>Long room</b>'],
+  [V(215,6,0),                'wind and rain'],
+].map(([p, html]) => { const el = document.createElement('div'); el.className = 'lab'; el.innerHTML = html; document.getElementById('labs').appendChild(el); return {p, el}; });
+let showLabels = q.get('labels') !== '0';
+if (!showLabels) document.getElementById('hud').style.display = 'none';
+{ const tot = rows.reduce((a, r) => a + r[1], 0);
+  document.getElementById('tbl').innerHTML = rows.map(r => `<tr><td class="am">${r[0]}</td><td>${r[1]} m²</td><td class="k">${r[2]}</td></tr>`).join('') + `<tr><td><b>Lived in, total</b></td><td><b>${tot} m²</b></td><td></td></tr>`; }
+
+// ---------- camera ----------
+const target = V(0, 0, 0);
+const views = { 1:[V(.62,.26,.74), 710], 2:[V(.02,.04,1), 735], 3:[V(.001,1,.04), 800], 4:[V(.8,-.2,.56), 690], 5:[V(-.85,.2,-.5), 690] };
+let dir = V(0,0,1), dist = 560;
+function setView(k){ const v = views[k] || views[1]; dir.copy(v[0]).normalize(); dist = v[1]; }
+setView(q.get('view') || 1);
+let drag = null;
+canvas.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointerup', () => drag = null);
+canvas.addEventListener('pointermove', e => { if (!drag) return;
+  const s = new THREE.Spherical().setFromVector3(dir); s.theta -= (e.clientX - drag[0]) * .005;
+  s.phi = Math.min(3.0, Math.max(.08, s.phi - (e.clientY - drag[1]) * .005)); dir.setFromSpherical(s).normalize(); drag = [e.clientX, e.clientY]; });
+canvas.addEventListener('wheel', e => { dist = Math.min(1500, Math.max(40, dist * (e.deltaY > 0 ? 1.1 : .9))); e.preventDefault(); }, {passive:false});
+addEventListener('keydown', e => { if (views[e.key]) setView(e.key); if (e.key === 'l' || e.key === 'L') showLabels = !showLabels; });
+addEventListener('resize', () => { if (fixed) return; W = innerWidth; H = innerHeight; renderer.setSize(W, H); cam.aspect = W/H; cam.updateProjectionMatrix(); });
+
+const tmp = V(0,0,0); let last = performance.now();
+function frame(now){ const dt = Math.min(.1, (now - last)/1000); last = now;
+  cam.position.copy(target).addScaledVector(dir, dist); cam.lookAt(target);
+  emStep(dt/2); emStep(dt/2); emPaint();
+  haloG.quaternion.setFromAxisAngle(n2, turning ? .6*Math.sin(EM.t*2*Math.PI/80) : 0);
+  renderer.render(scene, cam);
+  for (const {p, el} of labels){ tmp.copy(p).project(cam);
+    const on = showLabels && tmp.z < 1; el.style.display = on ? '' : 'none';
+    if (on){ el.style.left = ((tmp.x*.5+.5)*W) + 'px'; el.style.top = ((-tmp.y*.5+.5)*H) + 'px'; } }
+  requestAnimationFrame(frame); }
+requestAnimationFrame(frame);
+</script>
