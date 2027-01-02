@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://fgehs6ha46ra"
+path="res://.godot/imported/clocks_shipminute.obj-f8095f5dcd13c071c7315b4c334b152c.mesh"
+
+[deps]
+
+files=["res://.godot/imported/clocks_shipminute.obj-f8095f5dcd13c071c7315b4c334b152c.mesh"]
+
+source_file="res://places/armillary/props/personal/mesh/clocks_shipminute.obj"
+dest_files=["res://.godot/imported/clocks_shipminute.obj-f8095f5dcd13c071c7315b4c334b152c.mesh", "res://.godot/imported/clocks_shipminute.obj-f8095f5dcd13c071c7315b4c334b152c.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -125,3 +125,13 @@ all inherited from the modules. What fixed them, for reuse:
   from the wall and its centre ~0.25 m above the surface; no metal right under the omni (a brass neck 4 cm below
   it glowed white).
 - **Curtains over a framed window** sit ≥ 5 cm off the wall (the frame/sill pokes through pleats otherwise).
+
+## CC0 household, workshop and laboratory models (2027-01-01, Armillary)
+
+- About 90 Poly Haven models were added to `assets/library/models/`: kitchen brass and pots, lamps, tools, chemistry and
+  microscopes, clocks, a chess set, seating, plants, fruit. **`places/armillary/props/CC0.md` lists them with measured
+  size, which are sets of variants, and what is wrong with each**, so check it before searching or downloading.
+- Personal props built for that place (gramophone, telescope, wash stand, shirts on a rail, jigsaw, wall clocks that
+  run, lemon tree) are in `places/armillary/props/personal/`; its README has sizes and origins.
+- Brass, glass and mirrors look black or flat without a `ReflectionProbe`. In a closed room use `interior = true`,
+  `box_projection = true` and `ambient_mode = 0`.

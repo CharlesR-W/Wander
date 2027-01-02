@@ -1,0 +1,51 @@
+newmtl lattice
+Kd 0.8 0.8 0.8
+
+newmtl rubber
+Kd 0.8 0.8 0.8
+
+newmtl brass
+Kd 0.8 0.8 0.8
+
+newmtl t_sheet_music
+Kd 0.8 0.8 0.8
+
+newmtl paper
+Kd 0.8 0.8 0.8
+
+newmtl pencil_a
+Kd 0.8 0.8 0.8
+
+newmtl boxwood
+Kd 0.8 0.8 0.8
+
+newmtl graphite
+Kd 0.8 0.8 0.8
+
+newmtl oak
+Kd 0.8 0.8 0.8
+
+newmtl oakv
+Kd 0.8 0.8 0.8
+
+newmtl leather
+Kd 0.8 0.8 0.8
+
+newmtl felt
+Kd 0.8 0.8 0.8
+
+newmtl varnish
+Kd 0.8 0.8 0.8
+
+newmtl ebony
+Kd 0.8 0.8 0.8
+
+newmtl bright
+Kd 0.8 0.8 0.8
+
+newmtl horn
+Kd 0.8 0.8 0.8
+
+newmtl string
+Kd 0.8 0.8 0.8
+

@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://places/armillary/props/personal/art/dart_log.png" id="t"]
+
+[resource]
+albedo_texture = ExtResource("t")
+albedo_color = Color(0.86, 0.86, 0.86, 1)
+roughness = 0.88
+metallic_specular = 0.25
+texture_filter = 5
+

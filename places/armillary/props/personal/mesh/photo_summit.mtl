@@ -1,0 +1,9 @@
+newmtl walnut
+Kd 0.8 0.8 0.8
+
+newmtl paper
+Kd 0.8 0.8 0.8
+
+newmtl t_photo_ridge
+Kd 0.8 0.8 0.8
+

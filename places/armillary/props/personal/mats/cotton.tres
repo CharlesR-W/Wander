@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/Fabric034/Fabric034_1K-JPG_NormalGL.jpg" id="n"]
+
+[resource]
+albedo_color = Color(0.83, 0.83, 0.8, 1)
+roughness = 0.92
+metallic = 0
+metallic_specular = 0.4
+uv1_triplanar = true
+uv1_scale = Vector3(7, 7, 7)
+texture_filter = 5
+normal_enabled = true
+normal_scale = 0.25
+normal_texture = ExtResource("n")
+cull_mode = 2

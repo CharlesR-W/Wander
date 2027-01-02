@@ -1,0 +1,30 @@
+newmtl paper
+Kd 0.8 0.8 0.8
+
+newmtl t_coffee_rings
+Kd 0.8 0.8 0.8
+
+newmtl cream
+Kd 0.8 0.8 0.8
+
+newmtl black
+Kd 0.8 0.8 0.8
+
+newmtl ebony
+Kd 0.8 0.8 0.8
+
+newmtl pencil_b
+Kd 0.8 0.8 0.8
+
+newmtl boxwood
+Kd 0.8 0.8 0.8
+
+newmtl graphite
+Kd 0.8 0.8 0.8
+
+newmtl brass
+Kd 0.8 0.8 0.8
+
+newmtl bright
+Kd 0.8 0.8 0.8
+
