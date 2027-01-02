@@ -1,0 +1,152 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/indoors.gd" id="indoors"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fixture"]
+[ext_resource type="Material" path="res://places/armillary/parts/storm/rain_glass.tres" id="glass"]
+
+[sub_resource type="StandardMaterial3D" id="iron"]
+albedo_color = Color(0.045, 0.045, 0.05, 1)
+metallic = 0.3
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="floor"]
+albedo_color = Color(0.16, 0.1, 0.065, 1)
+roughness = 0.55
+
+[sub_resource type="QuadMesh" id="pane"]
+size = Vector2(6, 2.8)
+
+[node name="GlassBox" type="Node3D"]
+
+[node name="Floor" type="CSGBox3D" parent="."]
+position = Vector3(0, -0.15, 0)
+size = Vector3(6.4, 0.3, 6.4)
+use_collision = true
+material = SubResource("floor")
+
+[node name="Roof" type="CSGBox3D" parent="."]
+position = Vector3(0, 2.95, 0)
+size = Vector3(6.4, 0.3, 6.4)
+material = SubResource("iron")
+
+[node name="Post1" type="CSGBox3D" parent="."]
+position = Vector3(-3.1, 1.4, -3.1)
+size = Vector3(0.12, 2.8, 0.12)
+material = SubResource("iron")
+
+[node name="Post2" type="CSGBox3D" parent="."]
+position = Vector3(-3.1, 1.4, 3.1)
+size = Vector3(0.12, 2.8, 0.12)
+material = SubResource("iron")
+
+[node name="Post3" type="CSGBox3D" parent="."]
+position = Vector3(-3.1, 1.4, -3.1)
+size = Vector3(0.12, 2.8, 0.12)
+material = SubResource("iron")
+
+[node name="Post4" type="CSGBox3D" parent="."]
+position = Vector3(3.1, 1.4, -3.1)
+size = Vector3(0.12, 2.8, 0.12)
+material = SubResource("iron")
+
+[node name="Post5" type="CSGBox3D" parent="."]
+position = Vector3(-1.03, 1.4, -3.1)
+size = Vector3(0.12, 2.8, 0.12)
+material = SubResource("iron")
+
+[node name="Post6" type="CSGBox3D" parent="."]
+position = Vector3(-1.03, 1.4, 3.1)
+size = Vector3(0.12, 2.8, 0.12)
+material = SubResource("iron")
+
+[node name="Post7" type="CSGBox3D" parent="."]
+position = Vector3(-3.1, 1.4, -1.03)
+size = Vector3(0.12, 2.8, 0.12)
+material = SubResource("iron")
+
+[node name="Post8" type="CSGBox3D" parent="."]
+position = Vector3(3.1, 1.4, -1.03)
+size = Vector3(0.12, 2.8, 0.12)
+material = SubResource("iron")
+
+[node name="Post9" type="CSGBox3D" parent="."]
+position = Vector3(1.03, 1.4, -3.1)
+size = Vector3(0.12, 2.8, 0.12)
+material = SubResource("iron")
+
+[node name="Post10" type="CSGBox3D" parent="."]
+position = Vector3(1.03, 1.4, 3.1)
+size = Vector3(0.12, 2.8, 0.12)
+material = SubResource("iron")
+
+[node name="Post11" type="CSGBox3D" parent="."]
+position = Vector3(-3.1, 1.4, 1.03)
+size = Vector3(0.12, 2.8, 0.12)
+material = SubResource("iron")
+
+[node name="Post12" type="CSGBox3D" parent="."]
+position = Vector3(3.1, 1.4, 1.03)
+size = Vector3(0.12, 2.8, 0.12)
+material = SubResource("iron")
+
+[node name="Post13" type="CSGBox3D" parent="."]
+position = Vector3(3.1, 1.4, -3.1)
+size = Vector3(0.12, 2.8, 0.12)
+material = SubResource("iron")
+
+[node name="Post14" type="CSGBox3D" parent="."]
+position = Vector3(3.1, 1.4, 3.1)
+size = Vector3(0.12, 2.8, 0.12)
+material = SubResource("iron")
+
+[node name="Post15" type="CSGBox3D" parent="."]
+position = Vector3(-3.1, 1.4, 3.1)
+size = Vector3(0.12, 2.8, 0.12)
+material = SubResource("iron")
+
+[node name="Post16" type="CSGBox3D" parent="."]
+position = Vector3(3.1, 1.4, 3.1)
+size = Vector3(0.12, 2.8, 0.12)
+material = SubResource("iron")
+
+[node name="PaneN" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.4, -3.1)
+rotation_degrees = Vector3(0, 180, 0)
+cast_shadow = 0
+mesh = SubResource("pane")
+material_override = ExtResource("glass")
+
+[node name="PaneS" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.4, 3.1)
+rotation_degrees = Vector3(0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("pane")
+material_override = ExtResource("glass")
+
+[node name="PaneW" type="MeshInstance3D" parent="."]
+position = Vector3(-3.1, 1.4, 0)
+rotation_degrees = Vector3(0, -90, 0)
+cast_shadow = 0
+mesh = SubResource("pane")
+material_override = ExtResource("glass")
+
+[node name="PaneE" type="MeshInstance3D" parent="."]
+position = Vector3(3.1, 1.4, 0)
+rotation_degrees = Vector3(0, 90, 0)
+cast_shadow = 0
+mesh = SubResource("pane")
+material_override = ExtResource("glass")
+
+[node name="Indoors" type="Node3D" parent="."]
+script = ExtResource("indoors")
+size = Vector3(6.2, 2.8, 6.2)
+base_ambient = Color(0.5, 0.42, 0.34, 1)
+base_ambient_energy = 0.03
+daylight = 1.0
+
+[node name="Lamp" type="OmniLight3D" parent="."]
+position = Vector3(-1.9, 0.9, 1.9)
+light_color = Color(1, 0.66, 0.34, 1)
+light_energy = 1.6
+omni_range = 7.0
+shadow_enabled = true

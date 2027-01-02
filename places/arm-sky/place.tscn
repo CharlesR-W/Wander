@@ -1,0 +1,139 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://places/arm-sky/bench.gd" id="bench"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/storm/storm.tscn" id="storm"]
+[ext_resource type="PackedScene" path="res://places/arm-sky/glassbox.tscn" id="box"]
+
+[sub_resource type="StandardMaterial3D" id="iron"]
+albedo_color = Color(0.13, 0.13, 0.14, 1)
+metallic = 0.2
+roughness = 0.5
+
+[node name="ArmSky" type="Node3D"]
+script = ExtResource("bench")
+title = "Storm bench"
+
+[node name="Storm" parent="." instance=ExtResource("storm")]
+
+[node name="Ring" type="CSGPolygon3D" parent="."]
+polygon = PackedVector2Array(125, -1.5, 131, -1.5, 131, 1.5, 125, 1.5)
+mode = 1
+spin_sides = 160
+use_collision = true
+material = SubResource("iron")
+
+[node name="Deck" type="CSGBox3D" parent="."]
+position = Vector3(4, -0.5, 0)
+size = Vector3(16, 0.35, 8)
+use_collision = true
+material = SubResource("iron")
+
+[node name="BoxCentre" parent="." instance=ExtResource("box")]
+
+[node name="BoxWind" parent="." instance=ExtResource("box")]
+position = Vector3(128, 1.8, 0)
+
+[node name="RingLamp" type="OmniLight3D" parent="."]
+position = Vector3(40, 4.2, 121.5)
+light_color = Color(1, 0.7, 0.4, 1)
+light_energy = 3.0
+omni_range = 16.0
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(0, 0, 1.5)
+script = ExtResource("marker")
+kind = "spawn"
+aim = true
+aim_at = Vector3(100, -30, -40)
+note = "inside the box at the origin, ahead"
+
+[node name="Glass" type="Marker3D" parent="Markers"]
+position = Vector3(-1.5, 1.62, -0.1)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-7, -1.2, -14)
+note = "inside, 3 m from the pane, abeam"
+
+[node name="GlassAhead" type="Marker3D" parent="Markers"]
+position = Vector3(126.8, 3.12, 0)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(150, 1.2, -4)
+note = "inside the windward box, into the rain"
+
+[node name="Down" type="Marker3D" parent="Markers"]
+position = Vector3(8, 5, 0)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(260, -420, -170)
+note = "open air, down at the ground"
+
+[node name="GroundFar" type="Marker3D" parent="Markers"]
+position = Vector3(8, 5, -4)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(400, -190, -900)
+note = "open air, out over the range"
+
+[node name="Ring" type="Marker3D" parent="Markers"]
+position = Vector3(-118, 3.4, 45)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(40, 1, 118)
+note = "along the ring into the rain"
+
+[node name="RingAhead" type="Marker3D" parent="Markers"]
+position = Vector3(20, 3.4, 126)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(140, 3, 40)
+note = "on the ring, looking ahead along it"
+
+[node name="Ship" type="Marker3D" parent="Markers"]
+position = Vector3(-210, -40, 290)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 0, 0)
+note = "the whole ring from off the ship"
+
+[node name="Strike" type="Marker3D" parent="Markers"]
+position = Vector3(-212, -40, 290)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 0, 0)
+note = "just after a strike through the ship"
+
+[node name="StrikeFar" type="Marker3D" parent="Markers"]
+position = Vector3(8, 5, -3)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(400, -160, -900)
+note = "just after a strike 3 km off"
+
+[node name="StrikeIn" type="Marker3D" parent="Markers"]
+position = Vector3(-1.5, 1.62, 0.6)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-7, -1.2, -14)
+note = "the same strike from inside"
+
+[node name="Up" type="Marker3D" parent="Markers"]
+position = Vector3(8, 5, 0)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(60, 45, -60)
+note = "the overcast and the moon"

@@ -1,0 +1,33 @@
+[gd_resource type="Environment" format=3]
+
+[resource]
+background_mode = 1
+background_color = Color(0.03, 0.045, 0.065, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6, 0.7, 0.8, 1)
+ambient_light_energy = 2.0
+reflected_light_source = 1
+tonemap_mode = 4
+ssao_enabled = true
+ssao_radius = 1.2
+ssao_intensity = 1.6
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.04
+glow_hdr_threshold = 1.1
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+volumetric_fog_ambient_inject = 0.0
+volumetric_fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_contrast = 1.05
+metadata/sun_energy = 0.1
+metadata/sun_color = Color(0.62, 0.76, 1, 1)
+metadata/sun_rotation = Vector3(-25, 143, 0)
+metadata/sun_shadow_opacity = 1.0
+metadata/sun_fog_energy = 0.0
+metadata/precip_amount = 0.0
+metadata/indoor_light = Color(0.4, 0.55, 0.8, 1)
+metadata/indoor_light_energy = 0.03
+metadata/storm = 0.6
+metadata/outdoor_ssao = true

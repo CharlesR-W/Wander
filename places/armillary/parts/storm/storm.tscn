@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://places/armillary/parts/storm/storm.gd" id="storm"]
+[ext_resource type="Script" path="res://core/kit/weather.gd" id="weather"]
+[ext_resource type="Environment" path="res://places/armillary/parts/storm/look.tres" id="look"]
+[ext_resource type="AudioStream" path="res://places/armillary/parts/storm/audio/storm_outside.ogg" id="outside"]
+
+[node name="Storm" type="Node3D"]
+script = ExtResource("storm")
+
+[node name="Weather" type="Node3D" parent="."]
+script = ExtResource("weather")
+state = "storm"
+looks = {"storm": ExtResource("look")}
+sounds = {"storm": ExtResource("outside")}
+precipitation = false
+sun_shadow_distance = 320.0
+sun_cull_mask = 1048575
+indoor_volume_db = -9.0
+indoor_cutoff_hz = 900.0

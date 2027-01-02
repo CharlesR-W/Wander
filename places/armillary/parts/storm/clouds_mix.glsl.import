@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://dm0jqt64wxqk2"
+path="res://.godot/imported/clouds_mix.glsl-a039d8205cfc142a84c30b3ecb2a8f8d.res"
+
+[deps]
+
+source_file="res://places/armillary/parts/storm/clouds_mix.glsl"
+dest_files=["res://.godot/imported/clouds_mix.glsl-a039d8205cfc142a84c30b3ecb2a8f8d.res"]
+
+[params]
+
