@@ -20,7 +20,7 @@ put("Darts", Q + "find_darts", 2, -1.0, .35, 155); put("Rack2", C + "chart_rack"
 put("Pile2", M + "chart_pile", 2, 1.1, -2.05, 160)
 say("3, print shop")
 put("Press", T + "proofing_press", 3, -.15, .45, 195); pend("LampPress", 3, -.1, .3, .7, 3.8)
-put("Graver", T + "engraving_bench", 3, .45, -2.1, 180); put("Sink", T + "sink_draining", 3, .2, 2.95, 0)
+put("Graver", T + "engraving_bench", 3, .45, -2.1, 180); put("Sink", T + "sink_draining", 3, .12, 2.95, 0)
 put("LineSeps", M + "chart_line_seps", 3, -.1, -1.0, 180, 2.66)
 
 say("4, mathematics")
@@ -38,16 +38,16 @@ pend("LampCoffee", 5, .5, 2.5, .7, 1.6, 5)
 put("Side5", U + "side_table", 5, -1.2, 1.5, 20); put("Footstool", U + "footstool", 5, -.95, 1.75, -150)
 
 say("6, two ranges under glass")
-put("Relief", C + "glass_relief", 6, 0, 0, 12); put("LampRelief", U + "lamp_tripod", 6, -1.05, -.15, 90, energy=2.6, light_range=4.0, spill=.04)
+put("Relief", C + "glass_relief", 6, 0, 0, 12); put("LampRelief", U + "lamp_tripod", 6, -1.05, -.15, 90, energy=4.0, light_range=5.0, spill=.04)
 put("ChalkYes", M + "chart_chalk_yes", 6, -.1, 1.15, 180); put("ChalkNo", M + "chart_chalk_no", 6, 1.15, .1, 90)
-pend("Lamp6", 6, .35, 1.9, .6, 1.5, 5)
+pend("Lamp6", 6, .35, 1.9, .6, 3.0, 5)
 put("Stereo", C + "stereo_stand", 6, -.9, -2.35, 165); put("Bench6", U + "bench_plain", 6, .5, 2.95, 180)
 
 say("7, looking out")
 put("HangMaps", C + "hanging_maps", 7, .1, -2.25, 180); put("HangCords", M + "chart_cords", 7, .1, -2.25, 180, 2.79); pend("LampMaps", 7, .1, -.7, .6, 3.2)
 put("Absentee", M + "chart_absentee", 7, .1, -1.3, 30, 2.15)
 put("Desk7", C + "reading_desk", 7, -.1, 2.6, 0)
-put("Chair7", U + "armchair_campaign", 7, -.35, .55, 190); put("Lamp7", U + "lamp_standard", 7, -1.05, 1.0, 180); put("Darning", Q + "find_darning", 7, .3, .95, 20); put("Books7", C + "books/journals_tied", 7, .3, .45, 70); put("Dip", "props/instruments/dip_circle", 7, .45, 2.7, -12, .75)
+put("Chair7", U + "armchair_campaign", 7, -.35, .55, 190); put("Lamp7", U + "lamp_standard", 7, -1.05, 1.0, 180); put("Darning", Q + "find_darning", 7, .3, .95, 20); put("Books7", C + "books/journals_tied", 7, .3, .45, 70); put("Letters", Q + "letter_rack", 7, .45, 2.7, -12, .75)
 
 say("8, the chart table and what it has cost")
 put("Rejected", U + "display_frame_rejected", 8, .1, -1.95, 180); put("ChartTable", C + "chart_table", 8, .2, -.15, 180)
@@ -63,7 +63,7 @@ for f in range(1, 9):                                                           
     if f in (3, 5, 7): x, n, y = wall(f, 1, 2.75, 1.62, .05); put(f"Plate{f}", M + f"chart_plate_{f}", f, x, n, y, 1.62)
     else: put(f"Plate{f}", M + f"chart_plate_{f}", f, -3.3 if f == 1 else -3.36, -.4 if f == 8 else .0, 90, 1.75)
 say("Something lit on the ledge where the stair comes up facing the wall")
-for f, thing in ((3, C + "slate_hand"), (5, Q + "find_pencils"), (7, Q + "find_mountain_bottle")):
+for f, thing in ((3, C + "slate_hand"), (5, Q + "find_pencils"), (7, R + "item_tin_meridian")):
     put(f"Ledge{f}", thing, f, 1.66, 3.27, -29, .93); put(f"LedgeLamp{f}", "parts/lamps/desk_brass", f, 2.02, 3.1, -29, .92, energy=1.1, light_range=2.6)
 
 say("A lit pinboard on the wall faced at each stair foot, and something on the ledge under it")

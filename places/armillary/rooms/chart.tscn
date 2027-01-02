@@ -51,7 +51,7 @@
 [ext_resource type="PackedScene" path="res://places/armillary/props/charting/reading_desk.tscn" id="reading_desk"]
 [ext_resource type="PackedScene" path="res://places/armillary/props/furniture/lamp_standard.tscn" id="lamp_standard"]
 [ext_resource type="PackedScene" path="res://places/armillary/props/personal/find_darning.tscn" id="find_darning"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/instruments/dip_circle.tscn" id="dip_circle"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/personal/letter_rack.tscn" id="letter_rack"]
 [ext_resource type="PackedScene" path="res://places/armillary/props/furniture/display_frame_rejected.tscn" id="display_frame_rejected"]
 [ext_resource type="PackedScene" path="res://places/armillary/props/charting/chart_table.tscn" id="chart_table"]
 [ext_resource type="PackedScene" path="res://places/armillary/rooms/chart_line_high.tscn" id="chart_line_high"]
@@ -76,7 +76,7 @@
 [ext_resource type="PackedScene" path="res://places/armillary/props/charting/slate_hand.tscn" id="slate_hand"]
 [ext_resource type="PackedScene" path="res://places/armillary/parts/lamps/desk_brass.tscn" id="desk_brass"]
 [ext_resource type="PackedScene" path="res://places/armillary/props/personal/find_pencils.tscn" id="find_pencils"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/personal/find_mountain_bottle.tscn" id="find_mountain_bottle"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/item_tin_meridian.tscn" id="item_tin_meridian"]
 [ext_resource type="PackedScene" path="res://places/armillary/rooms/chart_pins_1.tscn" id="chart_pins_1"]
 [ext_resource type="PackedScene" path="res://places/armillary/rooms/chart_pins_2.tscn" id="chart_pins_2"]
 [ext_resource type="PackedScene" path="res://places/armillary/rooms/chart_pins_3.tscn" id="chart_pins_3"]
@@ -109,7 +109,7 @@ position = Vector3(0.2, 3.9, -0.676)
 drop = 0.8
 energy = 2.3
 light_range = 6.5
-spill = 0.0
+spill = 0.12
 
 [node name="StandIndex" parent="." instance=ExtResource("chart_stand")]
 position = Vector3(0.95, 1.1, -2.976)
@@ -173,7 +173,7 @@ position = Vector3(-0.1, 7, -1.008)
 drop = 0.8
 energy = 3.4
 light_range = 6.5
-spill = 0.0
+spill = 0.12
 
 [node name="StandPair" parent="." instance=ExtResource("chart_stand_pair")]
 position = Vector3(-0.1, 4.2, 0.492)
@@ -217,14 +217,14 @@ position = Vector3(-0.1, 10.1, -3.791)
 drop = 0.7
 energy = 3.8
 light_range = 6.5
-spill = 0.0
+spill = 0.12
 
 [node name="Graver" parent="." instance=ExtResource("engraving_bench")]
 position = Vector3(0.45, 7.3, -1.391)
 rotation_degrees = Vector3(0, 180, 0)
 
 [node name="Sink" parent="." instance=ExtResource("sink_draining")]
-position = Vector3(0.2, 7.3, -6.441)
+position = Vector3(0.12, 7.3, -6.441)
 
 [node name="LineSeps" parent="." instance=ExtResource("chart_line_seps")]
 position = Vector3(-0.1, 9.96, -2.491)
@@ -260,7 +260,7 @@ position = Vector3(0.55, 13.2, -6.923)
 drop = 0.55
 energy = 4.2
 light_range = 5
-spill = 0.0
+spill = 0.12
 
 [node name="Hoist" parent="." instance=ExtResource("chart_hoist")]
 position = Vector3(3.02, 16.3, -5.873)
@@ -306,14 +306,14 @@ position = Vector3(0.1, 16.3, -5.306)
 drop = 0.85
 energy = 2.0
 light_range = 5
-spill = 0.0
+spill = 0.12
 
 [node name="LampCoffee" parent="." instance=ExtResource("pendant_green")]
 position = Vector3(0.5, 16.3, -8.956)
 drop = 0.7
 energy = 1.6
 light_range = 5
-spill = 0.0
+spill = 0.12
 
 [node name="Side5" parent="." instance=ExtResource("side_table")]
 position = Vector3(-1.2, 13.5, -7.956)
@@ -332,8 +332,8 @@ rotation_degrees = Vector3(0, 12, 0)
 [node name="LampRelief" parent="." instance=ExtResource("lamp_tripod")]
 position = Vector3(-1.05, 16.6, -7.788)
 rotation_degrees = Vector3(0, 90, 0)
-energy = 2.6
-light_range = 4.0
+energy = 4.0
+light_range = 5.0
 spill = 0.04
 
 [node name="ChalkYes" parent="." instance=ExtResource("chart_chalk_yes")]
@@ -347,9 +347,9 @@ rotation_degrees = Vector3(0, 90, 0)
 [node name="Lamp6" parent="." instance=ExtResource("pendant_green")]
 position = Vector3(0.35, 19.4, -9.838)
 drop = 0.6
-energy = 1.5
+energy = 3.0
 light_range = 5
-spill = 0.0
+spill = 0.12
 
 [node name="Stereo" parent="." instance=ExtResource("stereo_stand")]
 position = Vector3(-0.9, 16.6, -5.588)
@@ -374,7 +374,7 @@ position = Vector3(0.1, 22.5, -8.721)
 drop = 0.6
 energy = 3.2
 light_range = 6.5
-spill = 0.0
+spill = 0.12
 
 [node name="Absentee" parent="." instance=ExtResource("chart_absentee")]
 position = Vector3(0.1, 21.85, -8.121)
@@ -399,7 +399,7 @@ rotation_degrees = Vector3(0, 20, 0)
 position = Vector3(0.3, 19.7, -9.871)
 rotation_degrees = Vector3(0, 70, 0)
 
-[node name="Dip" parent="." instance=ExtResource("dip_circle")]
+[node name="Letters" parent="." instance=ExtResource("letter_rack")]
 position = Vector3(0.45, 20.45, -12.121)
 rotation_degrees = Vector3(0, -12, 0)
 
@@ -426,7 +426,7 @@ position = Vector3(0.75, 27.3, -12.853)
 drop = 2.3
 energy = 3.4
 light_range = 6
-spill = 0.0
+spill = 0.12
 
 [node name="Table8" parent="." instance=ExtResource("table_reading_drum")]
 position = Vector3(0.75, 22.8, -12.853)
@@ -552,7 +552,7 @@ rotation_degrees = Vector3(0, -29, 0)
 energy = 1.1
 light_range = 2.6
 
-[node name="Ledge7" parent="." instance=ExtResource("find_mountain_bottle")]
+[node name="Ledge7" parent="." instance=ExtResource("item_tin_meridian")]
 position = Vector3(1.66, 20.63, -12.691)
 rotation_degrees = Vector3(0, -29, 0)
 

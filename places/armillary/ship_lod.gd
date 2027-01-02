@@ -64,13 +64,27 @@ const NO_SHADOW := ["Exterior/Inner", "Exterior/Middle", "Exterior/Halo", "SunHa
 	"SunHallRoom/Ring/Memory/TapeA/Body/ReelB", "SunHallRoom/Ring/Memory/TapeB/Body/ReelA",
 	"SunHallRoom/Ring/Memory/TapeB/Body/ReelB", "SunHallRoom/Ring/Memory/Drum/Body/Drum",
 	"SunHallRoom/Work/Plotters/Body/Optical/Gantry", "SunHallRoom/Work/Plotters/Body/Magnetic/Gantry",
-	"SunHallRoom/Work/Recorder/Body/Recorder"]
+	"SunHallRoom/Work/Recorder/Body/Recorder",
+	"DeckRoom/Desk/Clocks", "DeckRoom/Coffee/Gramophone/Record", "LensRoom/Room/Clocks",
+	"LensRoom/Room/NavTable/Seconds1", "LensRoom/Room/NavTable/Seconds2", "LensRoom/Room/Ledge5/Needle",
+	"Helm/Room/DrumRecorder/Drum", "Helm/Room/DrumRecorder/Pen", "Helm/Room/Bob/Line"]
 func _cheapen() -> void:
 	for p: String in NO_SHADOW:
 		var n := get_parent().get_node_or_null(p)
 		if n == null: push_warning("ShipLod: no " + p); continue
 		for m in [n] + n.find_children("*", "GeometryInstance3D", true, false):
 			if m is GeometryInstance3D: m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+	# Anything drawn with a shader that reads TIME (gauges, scopes, pens) counts as moving too.
+	for m: GeometryInstance3D in get_parent().find_children("*", "GeometryInstance3D", true, false):
+		if _animated(m): m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+func _animated(g: GeometryInstance3D) -> bool:
+	var mats: Array = [g.material_override]
+	if g is MeshInstance3D and g.mesh:
+		for i in g.mesh.get_surface_count(): mats.append(g.get_active_material(i))
+	return mats.any(func(m: Material) -> bool:
+		return m is ShaderMaterial and m.shader != null and m.shader.code.contains("TIME"))
 
 func _process(_dt: float) -> void: _update()
 

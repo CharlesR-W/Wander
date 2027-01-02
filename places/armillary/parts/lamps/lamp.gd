@@ -2,6 +2,9 @@
 extends Node3D
 ## Root of each armillary lamp. Passes its settings to the Fixture child named "Light" (under `Head` in the
 ## pendant). `toggle()` / `on` work like a Fixture's, so switches can point straight at the lamp.
+const INNER := preload("res://places/armillary/parts/lamps/shade_inner.tres")
+const INNER_LIT := preload("res://places/armillary/parts/lamps/shade_inner_lit.tres")
+
 @export var on := true:
 	set(v): on = v; _apply()
 @export_range(0.0, 16.0) var energy := 1.0:
@@ -50,6 +53,9 @@ func _apply() -> void:
 	if head:
 		l.set("cord", maxf(drop - 0.05, 0.0))
 	l.set("on", on)
+	var shade := get_node_or_null("Head/Shade") as MeshInstance3D
+	if shade:
+		shade.set_surface_override_material(1, INNER_LIT if on and energy > 0.0 else INNER)
 
 func toggle() -> void:
 	on = not on

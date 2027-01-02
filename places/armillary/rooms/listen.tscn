@@ -53,7 +53,7 @@ rotation_degrees = Vector3(0, 84, 0)
 [node name="LampArrive" parent="." instance=ExtResource("pendant_green")]
 position = Vector3(-1.7, 2.17, -1.193)
 drop = 0.85
-energy = 2.8
+energy = 3.6
 light_range = 4.6
 spill = 0.01
 
@@ -78,7 +78,7 @@ spill = 0.01
 [node name="WallLampStair" parent="." instance=ExtResource("bulkhead_caged")]
 position = Vector3(-3.42, 4.0, -9.3)
 rotation_degrees = Vector3(0, -90, 0)
-energy = 0.35
+energy = 1.1
 light_range = 4.0
 
 ; ---- Terrace 3, it is written out, and slept beside (floor 4.22)
@@ -90,7 +90,7 @@ rotation_degrees = Vector3(0, -95, 0)
 [node name="LampCot" parent="." instance=ExtResource("pendant_green")]
 position = Vector3(-2.1, 8.9, -14.1)
 drop = 2.6
-energy = 0.8
+energy = 1.3
 light_range = 3.2
 spill = 0.0
 
@@ -117,7 +117,7 @@ position = Vector3(0.3, 6.59, -22.0)
 [node name="LampHorns" parent="." instance=ExtResource("pendant_green")]
 position = Vector3(0.6, 9.28, -17.49)
 drop = 0.8
-energy = 0.9
+energy = 1.5
 light_range = 3.6
 spill = 0.0
 

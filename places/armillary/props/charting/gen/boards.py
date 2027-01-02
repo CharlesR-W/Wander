@@ -91,7 +91,7 @@ def delay():
     h.text(13, 86, "fields arrive when the air does", 9.5)
     b.save("board_delay", [(90, 82, 138, 83, 5, .08)])
 def house():
-    b = B(90, 60, 11, 1300); g = b.ghost(.9, -10); g.text(20, 40, "Thursday", 18); g.math(44, 24, r"31 - 9 = 22", 8); h = b.hand(pen=.08); r = b.hand("r"); y = b.hand("y"); h.text(5, 9, "Bread, Tuesdays", 7.5); h.text(5, 17.5, "wind the long clock", 7.5); h.line((4.5, 15.6), (41, 15), .5); h.text(5, 26, "lamp oil: 4 tins", 7.5); y.text(5, 34.5, "darn the grey one", 7.5)
+    b = B(90, 60, 11, 1300); g = b.ghost(.9, -10); g.math(44, 24, r"31 - 9 = 22", 8); h = b.hand(pen=.08); r = b.hand("r"); y = b.hand("y"); h.text(5, 9, "Bread, Tuesdays", 7.5); h.text(5, 17.5, "wind the long clock", 7.5); h.line((4.5, 15.6), (41, 15), .5); h.text(5, 26, "lamp oil: 4 tins", 7.5); y.text(5, 34.5, "darn the grey one", 7.5)
     h.text(53, 9, "calm nights", 7); 
     for k in range(13):
         x = 54 + (k % 5) * 2.6 + (k // 5) * 0; 

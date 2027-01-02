@@ -19,7 +19,7 @@ def put(name, path, f, x, n, yaw=0, h=0.0, rx=0, rz=0, **kw):
 def say(s): body.append(f"; ---- {s}\n")
 def over(path, name, typ="", **kw): edit.append((path, name, kw))
 def pend(name, f, x, n, drop=.75, e=3.6, r=6.5, top=None, **kw):
-    put(name, "parts/lamps/pendant_green", f, x, n, 0, top if top is not None else TOP[f], drop=drop, energy=e, light_range=r, spill=0.0, **kw)
+    put(name, "parts/lamps/pendant_green", f, x, n, 0, top if top is not None else TOP[f], drop=drop, energy=e, light_range=r, spill=0.12, **kw)
     over(name + "/Head/Light", "Pool", light_specular=0.0)   # else each lamp is a white ball in the slot glass
 TOP = {f: 2.80 for f in range(1, 8)} | {8: 2.69}
 def sheet(k, name, f, x, n, yaw, h=0.0, lamp=None):

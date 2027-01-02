@@ -212,7 +212,7 @@ position = Vector3(-0.35, -11.8, -25)
 rotation_degrees = Vector3(0, 180, 0)
 
 [node name="Pedestal" parent="." instance=ExtResource("helm_pedestal")]
-position = Vector3(-0.35, -11.8, -26.25)
+position = Vector3(-0.35, -11.8, -26.1)
 
 [node name="Bob" parent="." instance=ExtResource("helm_bob")]
 position = Vector3(-1.5, -11.8, -25.2)
@@ -228,7 +228,7 @@ energy = 2.0
 light_range = 4.5
 
 [node name="WatchTable" parent="." instance=ExtResource("watch_table")]
-position = Vector3(0.45, -11.8, -25.35)
+position = Vector3(0.39, -11.8, -25.35)
 rotation_degrees = Vector3(0, -90, 0)
 
 [node name="VoicePipe" parent="." instance=ExtResource("voice_pipe")]

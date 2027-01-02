@@ -183,7 +183,12 @@ Furnishing only, all round the ring. Bench: `places/arm-room-deck`.
 
 ## Status in the assembled ship (2027-01-01)
 
-- **In `place.tscn`:** Sun hall, Sun hearth, Stores, Long room, Listening room. **Not yet:** Deck, Chart loft, Lens room, Helm (bare shells with plain lamps).
+- **In `place.tscn`:** every room. Chart loft, Lens room and Helm are `Room` under their drum nodes, with no transform; the Deck is `DeckRoom` at the origin, with its shell overrides copied from the bench.
+- **Passing at the bench is not enough.** The walk's 5 cm grid lands differently in the ship, and gaps that pass narrowly at the bench closed there: the survey camera, the Chart loft sink, the pilot's watch table and the pedestal each moved 6 to 15 cm. Leave 0.7 m, not the minimum.
+- Pendants: `lamp.gd` swaps in `shade_inner_lit.tres` while a pendant is on, so the lining glows. Spill is 0.03 in Lens (0.12 made the rails glare) and 0.12 in Chart.
+- `ship_lod.gd` stops anything drawn with a shader that reads `TIME` from casting shadows.
+- **`SunGlow`** (`parts/centre/sun_glow.gdshader`) is a warm veil inside the globe, seen only from outside it and faded out within 24 m. Brightness: `strength` on its material in `place.tscn`.
+- **Things that move and need no shadow** (clock hands, needles, the record, the recorder drum) are listed in `NO_SHADOW` in `ship_lod.gd`. Add new ones there, or their lamp's shadow is redrawn every frame.
 - **Sun hearth (`sun_hearth.tscn`)**, hand-written, same frame as `sun_hall.tscn`: chart table, rug, wing chair, standard lamp, revolving bookcase.
 - **Reflection probes:** `project.godot` allows 160 (was 96). Godot crashes ("Index p_index = -1") when the ship has more than the limit, so count them when adding rooms.
 - `ship_lod.gd` captures every one-shot probe while loading. Without it the first frames in a drum are pale blue.

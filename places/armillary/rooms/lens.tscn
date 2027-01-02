@@ -73,11 +73,11 @@ light_range = 3.6
 ; ---- Floor 2: the survey camera over its own glass
 
 [node name="SurveyCamera" parent="." instance=ExtResource("survey_camera")]
-position = Vector3(-0.300, 4.200, -1.753)
+position = Vector3(-0.380, 4.200, -1.753)
 rotation_degrees = Vector3(0, 180, 0)
 
 [node name="CameraGlass" parent="." instance=ExtResource("floor_glass_insert")]
-position = Vector3(-0.300, 4.200, -1.753)
+position = Vector3(-0.380, 4.200, -1.753)
 rotation_degrees = Vector3(0, 180, 0)
 
 [node name="LampCamera" parent="." instance=ExtResource("pendant_green")]
@@ -85,7 +85,7 @@ position = Vector3(0.950, 6.860, -3.273)
 energy = 2.6
 light_range = 4.6
 drop = 0.5
-spill = 0.0
+spill = 0.03
 
 [node name="Gravimeter" parent="." instance=ExtResource("gravimeter")]
 position = Vector3(2.000, 4.200, -4.773)
@@ -111,14 +111,14 @@ position = Vector3(-0.500, 9.960, -5.553)
 energy = 1.5
 light_range = 3.8
 drop = 0.35
-spill = 0.0
+spill = 0.03
 
 [node name="LampEyepiece" parent="." instance=ExtResource("pendant_green")]
 position = Vector3(0.100, 9.960, -2.753)
 energy = 1.9
 light_range = 3.6
 drop = 0.8
-spill = 0.0
+spill = 0.03
 
 ; ---- Floor 4: the darkroom. Ruby light only
 
@@ -146,14 +146,14 @@ position = Vector3(0.450, 16.160, -6.320)
 energy = 2.4
 light_range = 3.6
 drop = 1.05
-spill = 0.0
+spill = 0.03
 
 [node name="LampPrints" parent="." instance=ExtResource("pendant_green")]
 position = Vector3(-0.350, 16.160, -8.670)
 energy = 1.7
 light_range = 4.0
 drop = 0.35
-spill = 0.0
+spill = 0.03
 
 ; ---- Floor 6: a chair at the slot, for watching the rain go past
 
@@ -196,7 +196,7 @@ position = Vector3(0.200, 22.360, -9.237)
 energy = 2.3
 light_range = 3.4
 drop = 1.05
-spill = 0.0
+spill = 0.03
 
 [node name="Bedroll" parent="." instance=ExtResource("bedroll_rolled")]
 position = Vector3(-2.200, 19.700, -12.187)
@@ -257,7 +257,7 @@ position = Vector3(2.300, 19.260, -6.407)
 energy = 1.2
 light_range = 3.6
 drop = 0.3
-spill = 0.0
+spill = 0.03
 
 ; ---- Enamel plates, one per floor, on the wall over the stair you came up by
 

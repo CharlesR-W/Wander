@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; White lining of a pendant's shade while its bulb is on (lamp.gd swaps it in): the Pool spot points down and never
+; reaches the lining, so without this a lit shade looks unlit from below.
+[resource]
+albedo_color = Color(0.86, 0.84, 0.78, 1)
+roughness = 0.5
+emission_enabled = true
+emission = Color(1, 0.8, 0.58, 1)
+emission_energy_multiplier = 0.9

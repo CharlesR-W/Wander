@@ -22,55 +22,68 @@
 [ext_resource type="PackedScene" path="res://places/armillary/props/charting/books/journals_tied.tscn" id="e19"]
 [ext_resource type="PackedScene" path="res://places/armillary/props/furniture/table_reading_long.tscn" id="e20"]
 [ext_resource type="PackedScene" path="res://places/armillary/props/furniture/armchair_campaign.tscn" id="e21"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/personal/chess_table.tscn" id="e22"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/fittings/standard_lamp.tscn" id="e23"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/charting/atlas_stand.tscn" id="e24"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/bookcase_ring_outer.tscn" id="e25"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/sofa.tscn" id="e26"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/side_table.tscn" id="e27"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/lamp_standard.tscn" id="e28"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/table_reading_drum.tscn" id="e29"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/instruments/filings_frames.tscn" id="e30"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/rest/item_hand_mill.tscn" id="e31"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/rest/item_moka.tscn" id="e32"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/rest/item_cup.tscn" id="e33"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/charting/chart_rack.tscn" id="e34"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/desk_main_dressed.tscn" id="e35"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/desk_chair.tscn" id="e36"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/charting/board_two_ranges.tscn" id="e37"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/lamp_blackboard.tscn" id="e38"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/personal/clocks.tscn" id="e39"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/charting/library_steps.tscn" id="e40"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/fittings/car_rug.tscn" id="e41"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/sun/model_pedestal.tscn" id="e42"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/sun/ship_model.tscn" id="e43"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/charting/stereo_stand.tscn" id="e44"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/window_seat.tscn" id="e45"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/charting/slate_globe.tscn" id="e46"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/bed_deck_settle.tscn" id="e47"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/folding_screen.tscn" id="e48"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/personal/tie_chair.tscn" id="e49"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/rest/rest_washing_line.tscn" id="e50"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/supper_trolley.tscn" id="e51"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/personal/calendar.tscn" id="e52"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/rest/kitchen_range.tscn" id="e53"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/rest/kitchen_pans.tscn" id="e54"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/rest/kitchen_sink.tscn" id="e55"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/rest/kitchen_worktop.tscn" id="e56"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/rest/kitchen_shelves.tscn" id="e57"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/kitchen_dresser.tscn" id="e58"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/rest/kitchen_table.tscn" id="e59"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/coffee_drip.tscn" id="e60"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/settle.tscn" id="e61"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/rest/coffee_urn.tscn" id="e62"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/personal/gramophone.tscn" id="e63"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/personal/lemon_tree.tscn" id="e64"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/charting/board_house.tscn" id="e65"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/fittings/board_lamp.tscn" id="e66"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/personal/jigsaw_table.tscn" id="e67"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/rest/rest_birthday.tscn" id="e68"]
-[ext_resource type="PackedScene" path="res://places/armillary/props/charting/sheets/framed_09_horizon.tscn" id="e69"]
-[ext_resource type="PackedScene" path="res://places/armillary/parts/lamps/pendant_green.tscn" id="e70"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/rug_indigo.tscn" id="e22"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/personal/chess_table.tscn" id="e23"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/fittings/standard_lamp.tscn" id="e24"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/charting/atlas_stand.tscn" id="e25"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/bookcase_ring_outer.tscn" id="e26"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/sofa.tscn" id="e27"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/side_table.tscn" id="e28"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/lamp_standard.tscn" id="e29"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/table_reading_drum.tscn" id="e30"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/instruments/filings_frames.tscn" id="e31"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/item_hand_mill.tscn" id="e32"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/item_moka.tscn" id="e33"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/item_cup.tscn" id="e34"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/charting/chart_rack.tscn" id="e35"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/desk_main_dressed.tscn" id="e36"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/desk_chair.tscn" id="e37"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/charting/map_chest.tscn" id="e38"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/charting/rejected_maps_wall.tscn" id="e39"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/personal/clocks.tscn" id="e40"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/charting/library_steps.tscn" id="e41"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/fittings/car_rug.tscn" id="e42"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/sun/model_pedestal.tscn" id="e43"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/sun/ship_model.tscn" id="e44"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/charting/stereo_stand.tscn" id="e45"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/window_seat.tscn" id="e46"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/charting/slate_globe.tscn" id="e47"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/bed_deck_settle.tscn" id="e48"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/folding_screen.tscn" id="e49"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/personal/tie_chair.tscn" id="e50"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/rest_washing_line.tscn" id="e51"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/lamp_blackboard.tscn" id="e52"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/rug_moss.tscn" id="e53"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/supper_trolley.tscn" id="e54"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/personal/calendar.tscn" id="e55"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/kitchen_range.tscn" id="e56"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/kitchen_pans.tscn" id="e57"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/iron.tres" id="e58"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/stores/sacks.tscn" id="e59"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/stores/crate_medium.tscn" id="e60"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/fittings/landing_bench.tscn" id="e61"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/kitchen_sink.tscn" id="e62"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/kitchen_worktop.tscn" id="e63"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/kitchen_shelves.tscn" id="e64"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/kitchen_dresser.tscn" id="e65"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/kitchen_table.tscn" id="e66"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/coffee_drip.tscn" id="e67"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/settle.tscn" id="e68"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/coffee_urn.tscn" id="e69"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/personal/gramophone.tscn" id="e70"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/personal/lemon_tree.tscn" id="e71"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/charting/board_house.tscn" id="e72"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/fittings/board_lamp.tscn" id="e73"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/personal/jigsaw_table.tscn" id="e74"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/rest_birthday.tscn" id="e75"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/charting/sheets/framed_09_horizon.tscn" id="e76"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/lamps/pendant_green.tscn" id="e77"]
+
+[sub_resource type="CylinderMesh" id="collar"]
+top_radius = 0.13
+bottom_radius = 0.15
+height = 0.05
+radial_segments = 24
 
 [node name="DeckRoom" type="Node3D"]
 
@@ -352,39 +365,39 @@ rotation_degrees = Vector3(0, -44.3, 0)
 position = Vector3(27.3289, 0, 28.1029)
 rotation_degrees = Vector3(0, 146.2, 0)
 
-[node name="ChessRug" parent="Library" instance=ExtResource("e14")]
+[node name="ChessRug" parent="Library" instance=ExtResource("e22")]
 position = Vector3(31.7539, 0, 23.0706)
 rotation_degrees = Vector3(0, -36, 0)
 
-[node name="Chess" parent="Library" instance=ExtResource("e22")]
+[node name="Chess" parent="Library" instance=ExtResource("e23")]
 position = Vector3(31.9966, 0, 23.2469)
 rotation_degrees = Vector3(0, -126, 0)
 
-[node name="ChessLamp" parent="Library" instance=ExtResource("e23")]
+[node name="ChessLamp" parent="Library" instance=ExtResource("e24")]
 position = Vector3(31.6785, 0, 24.1763)
 rotation_degrees = Vector3(0, -127.35, 0)
 
-[node name="Atlas" parent="Library" instance=ExtResource("e24")]
+[node name="Atlas" parent="Library" instance=ExtResource("e25")]
 position = Vector3(34.379, 0, 19.4507)
 rotation_degrees = Vector3(0, -107.5, 0)
 
-[node name="LowA" parent="Library" instance=ExtResource("e25")]
+[node name="LowA" parent="Library" instance=ExtResource("e26")]
 position = Vector3(34.9701, 0, 20.19)
 rotation_degrees = Vector3(0, -120, 0)
 
-[node name="LowB" parent="Library" instance=ExtResource("e25")]
+[node name="LowB" parent="Library" instance=ExtResource("e26")]
 position = Vector3(36.5967, 0, 17.0653)
 rotation_degrees = Vector3(0, -115, 0)
 
-[node name="Sofa" parent="Library" instance=ExtResource("e26")]
+[node name="Sofa" parent="Library" instance=ExtResource("e27")]
 position = Vector3(32.6724, 0, 15.2354)
 rotation_degrees = Vector3(0, 65, 0)
 
-[node name="SofaTable" parent="Library" instance=ExtResource("e27")]
+[node name="SofaTable" parent="Library" instance=ExtResource("e28")]
 position = Vector3(33.1627, 0, 14.0085)
 rotation_degrees = Vector3(0, 67.1, 0)
 
-[node name="SofaLamp" parent="Library" instance=ExtResource("e28")]
+[node name="SofaLamp" parent="Library" instance=ExtResource("e29")]
 position = Vector3(32.0032, 0, 16.3768)
 rotation_degrees = Vector3(0, 62.9, 0)
 energy = 2.6
@@ -397,11 +410,11 @@ rotation_degrees = Vector3(0, -56, 0)
 position = Vector3(33.6445, 0.132, 14.2812)
 rotation_degrees = Vector3(0, -85, 0)
 
-[node name="Drum" parent="Library" instance=ExtResource("e29")]
+[node name="Drum" parent="Library" instance=ExtResource("e30")]
 position = Vector3(37.4334, 0, 11.8027)
 rotation_degrees = Vector3(0, -97.5, 0)
 
-[node name="Filings" parent="Desk" instance=ExtResource("e30")]
+[node name="Filings" parent="Desk" instance=ExtResource("e31")]
 position = Vector3(34.9902, 0, 6.1697)
 rotation_degrees = Vector3(0, 80, 0)
 
@@ -410,78 +423,82 @@ position = Vector3(34.9902, 1.98, 6.1697)
 rotation_degrees = Vector3(0, 80, 0)
 energy = 1.6
 
-[node name="LowC" parent="Desk" instance=ExtResource("e25")]
+[node name="LowC" parent="Desk" instance=ExtResource("e26")]
 position = Vector3(40.2263, 0, 3.5193)
 rotation_degrees = Vector3(0, -95, 0)
 
-[node name="LowD" parent="Desk" instance=ExtResource("e25")]
+[node name="LowD" parent="Desk" instance=ExtResource("e26")]
 position = Vector3(40.38, 0, 0)
 rotation_degrees = Vector3(0, -90, 0)
 
-[node name="Mill" parent="Desk" instance=ExtResource("e31")]
+[node name="Mill" parent="Desk" instance=ExtResource("e32")]
 position = Vector3(40.1912, 0.6, 0.8419)
 rotation_degrees = Vector3(0, 108.8, 0)
 
-[node name="Moka" parent="Desk" instance=ExtResource("e32")]
+[node name="Moka" parent="Desk" instance=ExtResource("e33")]
 position = Vector3(40.197, 0.6, 0.4911)
 rotation_degrees = Vector3(0, 149.3, 0)
 
-[node name="Cup" parent="Desk" instance=ExtResource("e33")]
+[node name="Cup" parent="Desk" instance=ExtResource("e34")]
 position = Vector3(40.1493, 0.6, 0.2453)
 rotation_degrees = Vector3(0, 149.65, 0)
 
-[node name="Rolls" parent="Desk" instance=ExtResource("e34")]
+[node name="Rolls" parent="Desk" instance=ExtResource("e35")]
 position = Vector3(35.7332, 0, -2.1855)
 rotation_degrees = Vector3(0, 93.5, 0)
 
-[node name="MainDesk" parent="Desk" instance=ExtResource("e35")]
+[node name="MainDesk" parent="Desk" instance=ExtResource("e36")]
 position = Vector3(38.1953, 0, -8.8181)
 rotation_degrees = Vector3(0, -77, 0)
 
-[node name="DeskChair" parent="Desk" instance=ExtResource("e36")]
+[node name="DeskChair" parent="Desk" instance=ExtResource("e37")]
 position = Vector3(37.4904, 0, -8.7588)
 rotation_degrees = Vector3(0, 119.15, 0)
 
-[node name="Board" parent="Desk" instance=ExtResource("e37")]
+[node name="MapChest" parent="Desk" instance=ExtResource("e38")]
+position = Vector3(34.8216, 0, -9.3304)
+rotation_degrees = Vector3(0, 105, 0)
+
+[node name="ChestLamp" parent="Desk" instance=ExtResource("e3")]
+position = Vector3(34.3193, 2.05, -9.1958)
+rotation_degrees = Vector3(0, 105, 0)
+energy = 1.6
+
+[node name="Rejected" parent="Desk" instance=ExtResource("e39")]
 position = Vector3(34.3193, 0, -9.1958)
 rotation_degrees = Vector3(0, 105, 0)
 
-[node name="BoardLamp" parent="Desk" instance=ExtResource("e38")]
-position = Vector3(34.3193, 2.24, -9.1958)
-rotation_degrees = Vector3(0, 105, 0)
-energy = 2.2
-
-[node name="Clocks" parent="Desk" instance=ExtResource("e39")]
+[node name="Clocks" parent="Desk" instance=ExtResource("e40")]
 position = Vector3(34.9902, 1.9, -6.1697)
 rotation_degrees = Vector3(0, 100, 0)
 
-[node name="Steps" parent="Desk" instance=ExtResource("e40")]
+[node name="Steps" parent="Desk" instance=ExtResource("e41")]
 position = Vector3(34.3608, 0, -10.5707)
 rotation_degrees = Vector3(0, 117.1, 0)
 
-[node name="DeskRug" parent="Desk" instance=ExtResource("e41")]
+[node name="DeskRug" parent="Desk" instance=ExtResource("e42")]
 position = Vector3(37.352, 0, -8.6921)
 rotation_degrees = Vector3(0, -76.9, 0)
 scale = Vector3(1.75, 1, 1.75)
 
-[node name="LookRug" parent="Desk" instance=ExtResource("e41")]
+[node name="LookRug" parent="Desk" instance=ExtResource("e42")]
 position = Vector3(30.7848, 0, -23.4518)
 rotation_degrees = Vector3(0, -52.7, 0)
 scale = Vector3(1.7, 1, 1.7)
 
-[node name="ModelStand" parent="Desk" instance=ExtResource("e42")]
+[node name="ModelStand" parent="Desk" instance=ExtResource("e43")]
 position = Vector3(32.189, 0, -22.372)
 rotation_degrees = Vector3(0, 124.8, 0)
 
-[node name="Model" parent="Desk" instance=ExtResource("e43")]
+[node name="Model" parent="Desk" instance=ExtResource("e44")]
 position = Vector3(32.189, 0.928, -22.372)
 rotation_degrees = Vector3(0, 144.8, 0)
 
-[node name="LowE" parent="Desk" instance=ExtResource("e25")]
+[node name="LowE" parent="Desk" instance=ExtResource("e26")]
 position = Vector3(36.5967, 0, -17.0653)
 rotation_degrees = Vector3(0, -65, 0)
 
-[node name="Stereo" parent="Desk" instance=ExtResource("e44")]
+[node name="Stereo" parent="Desk" instance=ExtResource("e45")]
 position = Vector3(30.1271, 0, -24.9233)
 rotation_degrees = Vector3(0, -70.4, 0)
 
@@ -489,27 +506,27 @@ rotation_degrees = Vector3(0, -70.4, 0)
 position = Vector3(31.6621, 0, -24.0328)
 rotation_degrees = Vector3(0, -52.8, 0)
 
-[node name="SeatA" parent="North" instance=ExtResource("e45")]
+[node name="SeatA" parent="North" instance=ExtResource("e46")]
 position = Vector3(16.8963, 0, -36.2342)
 rotation_degrees = Vector3(0, -25, 0)
 
-[node name="Globe" parent="North" instance=ExtResource("e46")]
+[node name="Globe" parent="North" instance=ExtResource("e47")]
 position = Vector3(-5.1036, 0, -38.7655)
 rotation_degrees = Vector3(0, 22.5, 0)
 
-[node name="Bed" parent="West" instance=ExtResource("e47")]
+[node name="Bed" parent="West" instance=ExtResource("e48")]
 position = Vector3(-24.0461, 0, -31.3375)
 rotation_degrees = Vector3(0, 37.5, 0)
 
-[node name="BedRug" parent="West" instance=ExtResource("e41")]
+[node name="BedRug" parent="West" instance=ExtResource("e42")]
 position = Vector3(-23.6355, 0, -30.5808)
 rotation_degrees = Vector3(0, 37.7, 0)
 
-[node name="Screen" parent="West" instance=ExtResource("e48")]
+[node name="Screen" parent="West" instance=ExtResource("e49")]
 position = Vector3(-21.4345, 0, -32.8805)
 rotation_degrees = Vector3(0, 101.1, 0)
 
-[node name="TieChair" parent="West" instance=ExtResource("e49")]
+[node name="TieChair" parent="West" instance=ExtResource("e50")]
 position = Vector3(-25.9408, 0, -30.0527)
 rotation_degrees = Vector3(0, 65.8, 0)
 
@@ -517,11 +534,11 @@ rotation_degrees = Vector3(0, 65.8, 0)
 position = Vector3(-22.8314, 0, -31.3096)
 rotation_degrees = Vector3(0, 56.1, 0)
 
-[node name="WashLine" parent="Kitchen" instance=ExtResource("e50")]
+[node name="WashLine" parent="Kitchen" instance=ExtResource("e51")]
 position = Vector3(-38.9629, 0, -1.7012)
 rotation_degrees = Vector3(0, -92.5, 0)
 
-[node name="SinkLamp" parent="Kitchen" instance=ExtResource("e38")]
+[node name="SinkLamp" parent="Kitchen" instance=ExtResource("e52")]
 position = Vector3(-32.2011, 2.24, 15.0156)
 rotation_degrees = Vector3(0, -65, 0)
 energy = 3
@@ -531,74 +548,87 @@ position = Vector3(-33.7819, 2.1, 12.2956)
 rotation_degrees = Vector3(0, -70, 0)
 energy = 1.6
 
-[node name="RangeRug" parent="Kitchen" instance=ExtResource("e41")]
+[node name="RangeRug" parent="Kitchen" instance=ExtResource("e42")]
 position = Vector3(-32.6853, 0, 17.233)
 rotation_degrees = Vector3(0, 117.8, 0)
 scale = Vector3(1.25, 1, 1.25)
 
-[node name="SupperRug" parent="Kitchen" instance=ExtResource("e14")]
-position = Vector3(-36.8115, 0, 13.1804)
-rotation_degrees = Vector3(0, -160.3, 0)
-scale = Vector3(1.25, 1, 1.25)
-
-[node name="SettleRug" parent="Kitchen" instance=ExtResource("e14")]
+[node name="SettleRug" parent="Kitchen" instance=ExtResource("e53")]
 position = Vector3(-36.0288, 0, -14.2648)
 rotation_degrees = Vector3(0, 158.4, 0)
 scale = Vector3(1.3, 1, 1.3)
 
-[node name="Trolley" parent="Kitchen" instance=ExtResource("e51")]
+[node name="Trolley" parent="Kitchen" instance=ExtResource("e54")]
 position = Vector3(-35.4253, 0, -15.3299)
 rotation_degrees = Vector3(0, 116.6, 0)
 
-[node name="Calendar" parent="Kitchen" instance=ExtResource("e52")]
+[node name="Calendar" parent="Kitchen" instance=ExtResource("e55")]
 position = Vector3(-25.1235, 1.5, 25.1235)
 rotation_degrees = Vector3(0, -45, 0)
 
-[node name="Range" parent="Kitchen" instance=ExtResource("e53")]
+[node name="Range" parent="Kitchen" instance=ExtResource("e56")]
 position = Vector3(-31.1528, 0, 17.8414)
 rotation_degrees = Vector3(0, 119.8, 0)
 
-[node name="Pans" parent="Kitchen" instance=ExtResource("e54")]
+[node name="Pans" parent="Kitchen" instance=ExtResource("e57")]
 position = Vector3(-30.2562, 0, 18.7596)
 rotation_degrees = Vector3(0, 121.8, 0)
 
-[node name="Sink" parent="Kitchen" instance=ExtResource("e55")]
+[node name="FlueCollar" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-30.85, 2.6, 18.08)
+rotation_degrees = Vector3(-24, -59.6, 0)
+mesh = SubResource("collar")
+material_override = ExtResource("e58")
+
+[node name="Sacks" parent="Kitchen" instance=ExtResource("e59")]
+position = Vector3(-35.833, 0, 2.1916)
+rotation_degrees = Vector3(0, -86.5, 0)
+
+[node name="Crate" parent="Kitchen" instance=ExtResource("e60")]
+position = Vector3(-35.8434, 0, 0.6882)
+rotation_degrees = Vector3(0, -79.9, 0)
+
+[node name="HallBench" parent="Kitchen" instance=ExtResource("e61")]
+position = Vector3(-35.0198, 0, -6.1749)
+rotation_degrees = Vector3(0, -100, 0)
+
+[node name="Sink" parent="Kitchen" instance=ExtResource("e62")]
 position = Vector3(-32.7887, 0, 14.4957)
 rotation_degrees = Vector3(0, 113.85, 0)
 
-[node name="Worktop" parent="Kitchen" instance=ExtResource("e56")]
+[node name="Worktop" parent="Kitchen" instance=ExtResource("e63")]
 position = Vector3(-32.1529, 0, 15.856)
 rotation_degrees = Vector3(0, 116.25, 0)
 
-[node name="Shelves" parent="Kitchen" instance=ExtResource("e57")]
+[node name="Shelves" parent="Kitchen" instance=ExtResource("e64")]
 position = Vector3(-31.9556, 0, 15.7587)
 rotation_degrees = Vector3(0, 116.25, 0)
 
-[node name="Dresser" parent="Kitchen" instance=ExtResource("e58")]
+[node name="Dresser" parent="Kitchen" instance=ExtResource("e65")]
 position = Vector3(-33.3873, 0, 12.152)
 rotation_degrees = Vector3(0, -70, 0)
 
-[node name="Table" parent="Kitchen" instance=ExtResource("e59")]
+[node name="Table" parent="Kitchen" instance=ExtResource("e66")]
 position = Vector3(-36.9299, 0, 13.4414)
 rotation_degrees = Vector3(0, 20, 0)
 
-[node name="Drip" parent="Kitchen" instance=ExtResource("e60")]
+[node name="Drip" parent="Kitchen" instance=ExtResource("e67")]
 position = Vector3(-35.2561, 0, 6.2166)
 rotation_degrees = Vector3(0, -80, 0)
 
-[node name="Settle" parent="Kitchen" instance=ExtResource("e61")]
+[node name="Settle" parent="Kitchen" instance=ExtResource("e68")]
 position = Vector3(-36.8556, 0, -14.8906)
 rotation_degrees = Vector3(0, 68, 0)
 
-[node name="SettleTable" parent="Kitchen" instance=ExtResource("e27")]
+[node name="SettleTable" parent="Kitchen" instance=ExtResource("e28")]
 position = Vector3(-37.2342, 0, -13.7733)
 rotation_degrees = Vector3(0, 69.7, 0)
 
-[node name="Urn" parent="Coffee" instance=ExtResource("e62")]
+[node name="Urn" parent="Coffee" instance=ExtResource("e69")]
 position = Vector3(3.1219, 0, 35.6837)
 rotation_degrees = Vector3(0, -175, 0)
 
-[node name="Gramophone" parent="Coffee" instance=ExtResource("e63")]
+[node name="Gramophone" parent="Coffee" instance=ExtResource("e70")]
 position = Vector3(1.0366, 0, 39.5864)
 rotation_degrees = Vector3(0, -168.5, 0)
 
@@ -610,50 +640,50 @@ rotation_degrees = Vector3(0, 117, 0)
 position = Vector3(0.0674, 0, 38.5999)
 rotation_degrees = Vector3(0, 110.1, 0)
 
-[node name="GramTable" parent="Coffee" instance=ExtResource("e27")]
+[node name="GramTable" parent="Coffee" instance=ExtResource("e28")]
 position = Vector3(-1.382, 0, 39.5759)
 rotation_degrees = Vector3(0, 178, 0)
 
-[node name="GramRug" parent="Coffee" instance=ExtResource("e14")]
+[node name="GramRug" parent="Coffee" instance=ExtResource("e22")]
 position = Vector3(-0.1356, 0, 38.8498)
 rotation_degrees = Vector3(0, -90.2, 0)
 scale = Vector3(1.35, 1, 1.35)
 
-[node name="JigRug" parent="Coffee" instance=ExtResource("e41")]
+[node name="JigRug" parent="Coffee" instance=ExtResource("e42")]
 position = Vector3(-20.901, 0, 32.8079)
 rotation_degrees = Vector3(0, 147.5, 0)
 scale = Vector3(1.6, 1, 1.6)
 
-[node name="SofaRug" parent="Library" instance=ExtResource("e14")]
+[node name="SofaRug" parent="Library" instance=ExtResource("e53")]
 position = Vector3(33.5334, 0, 15.6369)
 rotation_degrees = Vector3(0, -25, 0)
 scale = Vector3(1.3, 1, 1.3)
 
-[node name="Lemon" parent="Coffee" instance=ExtResource("e64")]
+[node name="Lemon" parent="Coffee" instance=ExtResource("e71")]
 position = Vector3(-19.2817, 0, 34.3595)
 rotation_degrees = Vector3(0, 150.7, 0)
 
-[node name="House" parent="Coffee" instance=ExtResource("e65")]
+[node name="House" parent="Coffee" instance=ExtResource("e72")]
 position = Vector3(-15.0156, 0, 32.2011)
 rotation_degrees = Vector3(0, -25, 0)
 
-[node name="HouseLamp" parent="Coffee" instance=ExtResource("e66")]
+[node name="HouseLamp" parent="Coffee" instance=ExtResource("e73")]
 position = Vector3(-15.0156, 2.2, 32.2011)
 rotation_degrees = Vector3(0, -25, 0)
 
-[node name="Jigsaw" parent="Coffee" instance=ExtResource("e67")]
+[node name="Jigsaw" parent="Coffee" instance=ExtResource("e74")]
 position = Vector3(-21.1427, 0, 33.1875)
 rotation_degrees = Vector3(0, 147.5, 0)
 
-[node name="JigChair" parent="Coffee" instance=ExtResource("e49")]
+[node name="JigChair" parent="Coffee" instance=ExtResource("e50")]
 position = Vector3(-20.5797, 0, 32.68)
 rotation_degrees = Vector3(0, -44.2, 0)
 
-[node name="Cake" parent="Coffee" instance=ExtResource("e68")]
+[node name="Cake" parent="Coffee" instance=ExtResource("e75")]
 position = Vector3(-22.4298, 0, 32.5139)
 rotation_degrees = Vector3(0, -34.6, 0)
 
-[node name="Wall1" parent="Coffee" instance=ExtResource("e69")]
+[node name="Wall1" parent="Coffee" instance=ExtResource("e76")]
 position = Vector3(-17.765, 0, 30.7699)
 rotation_degrees = Vector3(0, -30, 0)
 
@@ -662,7 +692,7 @@ position = Vector3(-17.765, 2.04, 30.7699)
 rotation_degrees = Vector3(0, -30, 0)
 energy = 1.5
 
-[node name="Chess" parent="Lamps" instance=ExtResource("e70")]
+[node name="Chess" parent="Lamps" instance=ExtResource("e77")]
 position = Vector3(31.5112, 2.86, 22.8942)
 rotation_degrees = Vector3(0, -126, 0)
 drop = 0.61
@@ -671,7 +701,7 @@ light_range = 5
 shadows = true
 spill = 0.05
 
-[node name="Wing" parent="Lamps" instance=ExtResource("e70")]
+[node name="Wing" parent="Lamps" instance=ExtResource("e77")]
 position = Vector3(22.9109, 2.86, 31.1894)
 rotation_degrees = Vector3(0, -143.7, 0)
 drop = 0.61
@@ -680,7 +710,7 @@ light_range = 5
 shadows = true
 spill = 0.05
 
-[node name="Atlas" parent="Lamps" instance=ExtResource("e70")]
+[node name="Atlas" parent="Lamps" instance=ExtResource("e77")]
 position = Vector3(34.0107, 2.86, 19.0859)
 rotation_degrees = Vector3(0, -119.3, 0)
 drop = 0.61
@@ -689,7 +719,7 @@ light_range = 5
 shadows = false
 spill = 0.05
 
-[node name="Model" parent="Lamps" instance=ExtResource("e70")]
+[node name="Model" parent="Lamps" instance=ExtResource("e77")]
 position = Vector3(31.7831, 2.86, -22.2548)
 rotation_degrees = Vector3(0, -55, 0)
 drop = 0.76
@@ -698,7 +728,7 @@ light_range = 5
 shadows = true
 spill = 0.05
 
-[node name="Stereo" parent="Lamps" instance=ExtResource("e70")]
+[node name="Stereo" parent="Lamps" instance=ExtResource("e77")]
 position = Vector3(29.8959, 2.86, -24.7321)
 rotation_degrees = Vector3(0, -50.4, 0)
 drop = 0.66
@@ -707,7 +737,7 @@ light_range = 5
 shadows = false
 spill = 0.05
 
-[node name="Globe" parent="Lamps" instance=ExtResource("e70")]
+[node name="Globe" parent="Lamps" instance=ExtResource("e77")]
 position = Vector3(-4.6798, 2.86, -38.1138)
 rotation_degrees = Vector3(0, 7, 0)
 drop = 0.56
@@ -716,7 +746,7 @@ light_range = 5
 shadows = true
 spill = 0.05
 
-[node name="Settle" parent="Lamps" instance=ExtResource("e70")]
+[node name="Settle" parent="Lamps" instance=ExtResource("e77")]
 position = Vector3(-36.2613, 2.86, -14.3569)
 rotation_degrees = Vector3(0, 68.4, 0)
 drop = 0.61
@@ -725,7 +755,7 @@ light_range = 5
 shadows = true
 spill = 0.05
 
-[node name="KitchenTable" parent="Lamps" instance=ExtResource("e70")]
+[node name="KitchenTable" parent="Lamps" instance=ExtResource("e77")]
 position = Vector3(-36.8115, 2.86, 13.1804)
 rotation_degrees = Vector3(0, 109.7, 0)
 drop = 0.76
@@ -734,7 +764,7 @@ light_range = 5
 shadows = true
 spill = 0.05
 
-[node name="Violin" parent="Lamps" instance=ExtResource("e70")]
+[node name="Violin" parent="Lamps" instance=ExtResource("e77")]
 position = Vector3(12.9211, 2.86, 36.6914)
 rotation_degrees = Vector3(0, -160.6, 0)
 drop = 0.61
@@ -743,7 +773,7 @@ light_range = 5
 shadows = true
 spill = 0.05
 
-[node name="Drum" parent="Lamps" instance=ExtResource("e70")]
+[node name="Drum" parent="Lamps" instance=ExtResource("e77")]
 position = Vector3(36.9633, 2.86, 11.7965)
 rotation_degrees = Vector3(0, -107.7, 0)
 drop = 0.61
@@ -752,7 +782,7 @@ light_range = 5
 shadows = false
 spill = 0.05
 
-[node name="Shirts" parent="Lamps" instance=ExtResource("e70")]
+[node name="Shirts" parent="Lamps" instance=ExtResource("e77")]
 position = Vector3(-38.1767, 2.86, -1.3332)
 rotation_degrees = Vector3(0, 88, 0)
 drop = 0.46
@@ -781,7 +811,7 @@ position = Vector3(31.1336, 2.24, 17.975)
 rotation_degrees = Vector3(0, 60, 0)
 energy = 1.5
 
-[node name="Jigsaw" parent="Lamps" instance=ExtResource("e70")]
+[node name="Jigsaw" parent="Lamps" instance=ExtResource("e77")]
 position = Vector3(-21.1266, 2.86, 32.7821)
 rotation_degrees = Vector3(0, 147.2, 0)
 drop = 0.71
@@ -790,7 +820,7 @@ light_range = 5
 shadows = true
 spill = 0.05
 
-[node name="Gramophone" parent="Lamps" instance=ExtResource("e70")]
+[node name="Gramophone" parent="Lamps" instance=ExtResource("e77")]
 position = Vector3(0.2716, 2.86, 38.8991)
 rotation_degrees = Vector3(0, -179.6, 0)
 drop = 0.66
@@ -816,6 +846,9 @@ spot_angle = 62
 [node name="Glow" parent="West/Bed/Set"]
 light_energy = 0.7
 omni_range = 2.6
+
+[node name="GrowSpill" parent="Coffee/Lemon"]
+light_energy = 0.9
 
 [node name="SofaWall" type="SpotLight3D" parent="Lamps"]
 position = Vector3(34.0772, 2.75, 15.8904)
@@ -846,3 +879,5 @@ shadow_enabled = false
 [editable path="Desk/MainDesk"]
 
 [editable path="West/Bed"]
+
+[editable path="Coffee/Lemon"]

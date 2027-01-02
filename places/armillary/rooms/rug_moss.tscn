@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+; props/personal/rug re-dyed, so that the Deck does not repeat one red rug.
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/personal/mesh/rug.obj" id="mesh"]
+[ext_resource type="Texture2D" path="res://places/armillary/rooms/art/rug_moss.png" id="tex"]
+[ext_resource type="Material" path="res://places/armillary/props/personal/mats/string.tres" id="string"]
+
+[sub_resource type="StandardMaterial3D" id="edge"]
+albedo_color = Color(0.12, 0.17, 0.08, 1)
+metallic_specular = 0.4
+
+[sub_resource type="StandardMaterial3D" id="face"]
+albedo_color = Color(0.86, 0.86, 0.86, 1)
+albedo_texture = ExtResource("tex")
+roughness = 0.88
+metallic_specular = 0.25
+texture_filter = 5
+cull_mode = 2
+
+[node name="Rug" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = SubResource("edge")
+surface_material_override/1 = SubResource("face")
+surface_material_override/2 = ExtResource("string")
