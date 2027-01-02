@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+; The eighth coffee: a cold-drip tower of laboratory glass, one drop a second, used to check the chronometer
+[ext_resource type="FontFile" path="res://assets/shared/fonts/IBMPlexSansCondensed-SemiBold.ttf" id="e0"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/item_hand_mill.tscn" id="e1"]
+[ext_resource type="Script" path="res://places/armillary/props/furniture/drip.gd" id="e2"]
+[ext_resource type="FontFile" path="res://assets/shared/fonts/Caveat.ttf" id="e3"]
+[ext_resource type="Script" path="res://core/kit/note.gd" id="e4"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/furniture/mesh/coffee_drip.obj" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/oak.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/brassd.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/card.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/white.tres" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/mah.tres" id="e10"]
+[ext_resource type="Material" path="res://places/armillary/materials/glass_ware.tres" id="e11"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/water.tres" id="e12"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/clear.tres" id="e13"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/beans.tres" id="e14"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/brew.tres" id="e15"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/porcelain.tres" id="e16"]
+[ext_resource type="Material" path="res://places/armillary/materials/slate_local.tres" id="e17"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/bluering.tres" id="e18"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/stain.tres" id="e19"]
+
+[sub_resource type="SphereMesh" id="drop"]
+radius = 0.0032
+height = 0.0078
+radial_segments = 10
+rings = 5
+
+[sub_resource type="BoxShape3D" id="n0"]
+size = Vector3(0.14, 0.17, 0.06)
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(0.46, 0.6, 0.38)
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(0.3, 0.9, 0.2)
+
+[node name="CoffeeDrip" type="Node3D"]
+
+[node name="Set" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Set"]
+mesh = ExtResource("e5")
+surface_material_override/0 = ExtResource("e6")
+surface_material_override/1 = ExtResource("e7")
+surface_material_override/2 = ExtResource("e8")
+surface_material_override/3 = ExtResource("e9")
+surface_material_override/4 = ExtResource("e10")
+surface_material_override/5 = ExtResource("e11")
+surface_material_override/6 = ExtResource("e12")
+surface_material_override/7 = ExtResource("e13")
+surface_material_override/8 = ExtResource("e14")
+surface_material_override/9 = ExtResource("e15")
+surface_material_override/10 = ExtResource("e16")
+surface_material_override/11 = ExtResource("e17")
+surface_material_override/12 = ExtResource("e18")
+surface_material_override/13 = ExtResource("e19")
+
+[node name="Writing" type="Label3D" parent="Set"]
+position = Vector3(0, 0.517, 0.1613)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0002131
+shaded = true
+double_sided = false
+modulate = Color(0.16, 0.14, 0.13, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "FILTERS"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Mill" parent="Set" instance=ExtResource("e1")]
+position = Vector3(-0.08, 0.182, 0)
+rotation_degrees = Vector3(0, 25, 0)
+
+[node name="DropWater" type="MeshInstance3D" parent="Set"]
+position = Vector3(0, 1.297, -0.055)
+mesh = SubResource("drop")
+script = ExtResource("e2")
+fall = 0.058
+cast_shadow = 0
+
+[node name="DropCoffee" type="MeshInstance3D" parent="Set"]
+position = Vector3(0, 0.914, -0.055)
+mesh = SubResource("drop")
+script = ExtResource("e2")
+fall = 0.185
+cast_shadow = 0
+
+[node name="Writing2" type="Label3D" parent="Set"]
+position = Vector3(0.1485, 0.6772, 0.1126)
+rotation_degrees = Vector3(-14, -16, 0)
+pixel_size = 0.0001953
+shaded = true
+double_sided = false
+modulate = Color(0.85, 0.84, 0.78, 1)
+outline_size = 0
+font = ExtResource("e3")
+font_size = 64
+text = "drops      3 600\nchronometer\n           1 h 00 m 04 s\n\nThe coffee is right."
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Note" type="StaticBody3D" parent="Set"]
+position = Vector3(0.145, 0.68, 0.13)
+script = ExtResource("e4")
+prompt = "Read the slate"
+text = "Cold drip. One drop a second, eight hours, one flask.\n\nI started it to have coffee in the morning. Then I counted it against the chronometer, for company, and the chronometer was four seconds out.\n\nThe chronometer has been corrected."
+
+[node name="NoteShape" type="CollisionShape3D" parent="Set/Note"]
+shape = SubResource("n0")
+
+[node name="Solid" type="StaticBody3D" parent="Set"]
+
+[node name="Shape0" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.3, 0)
+shape = SubResource("s0")
+
+[node name="Shape1" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 1.05, -0.055)
+shape = SubResource("s1")
+
+

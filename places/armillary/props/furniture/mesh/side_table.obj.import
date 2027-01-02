@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bkwxvs62ymk72"
+path="res://.godot/imported/side_table.obj-774b482d5a57f37dd2a5a151e2e350bd.mesh"
+
+[deps]
+
+files=["res://.godot/imported/side_table.obj-774b482d5a57f37dd2a5a151e2e350bd.mesh"]
+
+source_file="res://places/armillary/props/furniture/mesh/side_table.obj"
+dest_files=["res://.godot/imported/side_table.obj-774b482d5a57f37dd2a5a151e2e350bd.mesh", "res://.godot/imported/side_table.obj-774b482d5a57f37dd2a5a151e2e350bd.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

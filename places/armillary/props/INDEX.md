@@ -1,10 +1,10 @@
 # Every prop, in one table
 
-225 scenes in seven folders, under `res://places/armillary/props/`; add `.tscn`. Where each goes: [ALLOCATION.md](ALLOCATION.md). Wording problems: [AUDIT.md](AUDIT.md).
+264 scenes in eight folders, under `res://places/armillary/props/`; add `.tscn`. Where each goes: [ALLOCATION.md](ALLOCATION.md). Wording problems: [AUDIT.md](AUDIT.md).
 
 **How to read it**
 - **Size** is width (x) × depth (z) × height (y) in metres, measured from the scenes themselves on 2027-01-01, chairs, lamps and cords included. Where a README gives a smaller figure, this one is right.
-- **Front** is the scene's own axis that faces the viewer. To face a wall piece into the room, turn that axis away from the wall. `rest` and `sun` face −Z; `charting`, `instruments`, `stores`, `personal` and `fittings` face +Z.
+- **Front** is the scene's own axis that faces the viewer. To face a wall piece into the room, turn that axis away from the wall. `rest` and `sun` face −Z; `charting`, `instruments`, `stores`, `personal`, `fittings` and `furniture` face +Z.
 - **Origin** is on the floor at the base centre unless the last column says otherwise.
 - **Own lights** are already in the scene. "(shadow)" means at least one casts shadows; Sun bays and `core_memory` have `lit` to turn theirs off.
 - **Triangles** are of the armillary meshes only (library models inside a scene are not counted). **Bold** is 30k or more: no more than two or three in one view.
@@ -277,3 +277,49 @@ Details, scripts and wiring: [fittings/README.md](fittings/README.md).
 | `fittings/board_lamp` | Blackboard lamp: a long green trough on two arms that lights the slate and not the reader. | 1.06 × 0.41 × 0.11 | +Z | 2 spot | 2k | Fixing point, 2.22 m up over a board. |
 | `fittings/standard_lamp` | Standard lamp: turned mahogany, parchment shade, a small table ring halfway up with a cup on it. | 0.45 × 0.45 × 1.64 | +Z | 1 omni | 8k | – |
 | `fittings/two_altimeters` | Two altimeters on one board: height over the rock, and height over the other range. | 0.58 × 0.04 × 0.30 | +Z | – | 2k | Fixing point, 1.5 m up. |
+
+## Furniture: desks, library, seating, bed, frames, lamps (39)
+
+Placement in full: [furniture/README.md](furniture/README.md).
+
+| scene | what it is | w × d × h (m) | front | own lights | triangles | placement |
+|---|---|---|---|---|---|---|
+| `furniture/sofa` | Buttoned oxblood leather sofa, worn to tan where the arms are leaned on; one end is slept at. | 2.21 × 0.89 × 0.79 | +Z | – | **31k** | Deck, library (102.5–167.5°), facing the glass. |
+| `furniture/armchair_wing` | Green leather wing chair for reading, worn arms, a pressed linen antimacassar. | 0.83 × 0.86 × 1.15 | +Z | – | 19k | Deck, library, beside `lamp_tripod` and `side_table`. |
+| `furniture/armchair_campaign` | Campaign chair: turned oak, saddle leather slings and arm straps, brass pins; takes apart. | 0.65 × 0.70 × 0.93 | +Z | – | 10k | Deck library or Helm; light enough to have been moved. |
+| `furniture/settle` | High-backed oak settle, box seat; a horizon is cut along its top rail. | 1.58 × 0.57 × 1.43 | +Z | – | 12k | Deck or a landing. |
+| `furniture/bench_plain` | Plain plank bench, through-wedged tenons, a tusked stretcher; gloves left on it. | 1.62 × 0.32 × 0.48 | +Z | – | 5k | Landings, Deck, Long. |
+| `furniture/window_seat` | Window seat for under the outer glass, three lockers, mitred ends so a run follows the ring. | 3.20 × 0.68 × 0.62 | +Z | – | 15k | Deck, under the outer glass. A run follows the ring: turn 5° per piece. |
+| `furniture/stool_drafting` | Revolving drafting stool: turned legs, brass foot ring, screw, green leather seat. | 0.36 × 0.36 × 0.68 | +Z | – | 6k | Chart loft, blackboards. |
+| `furniture/car_seat` | Fixed seat for the small glazed car: bolted pedestal, channelled leather, lap strap. | 0.67 × 0.67 × 0.88 | +Z | – | 12k | The glazed cars. Bolted down; faces +Z. |
+| `furniture/footstool` | Buttoned footstool, two heel-worn places, slippers in front. | 0.57 × 0.70 × 0.37 | +Z | – | 9k | With `armchair_wing` or the sofa. |
+| `furniture/desk_chair` | Captain's swivel chair for the main desk, green leather, arms rubbed bare. | 0.71 × 0.59 × 0.83 | +Z | – | 11k | Main desk, on its +Z side, turned 180°. |
+| `furniture/lamp_desk_partners` | Two-shade brass and green desk lamp for a desk worked from both sides, by one person. | 0.58 × 0.32 × 0.48 | +Z | 1 omni, 2 spot | 3k | Any large desk. Origin under the base: place at desk-top height. |
+| `furniture/lamp_picture` | Brass picture lamp on two thin arms; hangs over a frame and lights down it. | 0.48 × 0.25 × 0.24 | +Z | 1 omni, 1 spot | 2k | Over framed sheets. Wall piece, back at z = 0. Put it at the height of the frame's top, about 2.05 m. |
+| `furniture/lamp_blackboard` | Long shaded strip on two brass arms, clamped to a blackboard's top edge. | 1.60 × 0.49 × 0.79 | +Z | 1 omni, 2 spot | 4k | Over any blackboard, wall or easel. Clamps to the board's top edge: same x, z and yaw as the board, y = its top (2.13 m for `board_skin`). |
+| `furniture/lamp_standard` | Standard lamp: mahogany column, fringed parchment shade, a tag for the day its bulb was changed. | 0.58 × 0.51 × 1.75 | +Z | 1 omni, 1 spot (shadow) | 4k | Deck library, beside the sofa. |
+| `furniture/lamp_tripod` | Reading lamp made from a spare theodolite tripod; its plumb bob still hangs where the instrument stood. | 0.59 × 0.96 × 1.67 | +Z | 1 omni, 1 spot (shadow) | 6k | Beside the wing chair. |
+| `furniture/desk_main` | The main desk: partner's desk in oak with a return; a drawer for each month, one for NOT YET; a brass metre let into the front edge. | 2.43 × 2.19 × 1.00 | +Z | – | **31k** | Deck, main desk (45–100°). Sitter at +Z; the return is on their right. Use this or the dressed one. |
+| `furniture/desk_main_dressed` | The main desk in use: the sheet being drawn held under a spline by lead ducks, coffee, spectacles, the day book, waste paper. | 2.43 × 2.19 × 1.00 | +Z | – | **40k** | [E] Deck, main desk (45–100°). **Once in the ship.** Contains `desk_main`: about 40k in all. |
+| `furniture/table_reading_long` | Oak refectory table, its stretcher held by wedges; butterfly keys across a board that moved; a book trough down the middle. | 2.60 × 1.02 × 0.98 | +Z | two desk lamps | 8k | Deck, library, along the ring. Includes two `desk_brass` lamps. |
+| `furniture/table_reading_drum` | Octagonal mahogany drum table, ox-blood leather; a drawer for each compass point, books in the niches between. | 1.25 × 1.25 × 0.84 | +Z | – | 17k | Deck, library, or a drum's widest terrace. Stand clear on all sides. |
+| `furniture/bookcase_ring_inner` | Bookcase for one 5-degree facet of a ring's inner wall: cupboards, a ledge to read at, four shelves with brass bars against the tilt. | 3.02 × 0.62 × 2.26 | +Z | – | 17k | Deck, inner wall, r 35.5. Back at z = 0, against the wall. One per 5° facet, centred between ribs; neighbours meet. |
+| `furniture/bookcase_ring_outer` | Low case for a facet of the outer wall, under the glass: books, flat sheets by quadrant, a top to lean on. | 3.36 × 0.38 × 0.60 | +Z | – | 7k | Deck, outer wall, r 40.4, under the glass. Back at z = 0, against the wall. One per 5° facet. |
+| `furniture/bookcase_ring_post` | Pilaster that closes the wedge over a rib between two inner bookcases; the loans list hangs on it. | 0.17 × 0.48 × 2.26 | +Z | – | 1k | Between two `bookcase_ring_inner`, on the rib. Back at z = 0, against the wall. |
+| `furniture/bookcase_revolving` | Revolving bookcase, left part-turned; leather top, slatted corners, a novel face down. | 0.72 × 0.72 × 0.98 | +Z | – | 8k | By an armchair. |
+| `furniture/lectern` | Lectern: the audience reads a brass plate, the speaker has a lamp, a glass of water, a watch and the minutes. | 0.60 × 0.56 × 1.43 | +Z | 1 omni, 1 spot | 8k | Long room, before the one chair. Audience at +Z, speaker at −Z. |
+| `furniture/display_frame` | Empty frame for sheets up to 3.1 m wide; one clip still holds the corner of whatever was taken down in a hurry. | 3.22 × 0.80 × 2.13 | +Z | – | 6k | Anywhere a wide sheet is wanted off the wall. Hang a wall piece at the same position and yaw. |
+| `furniture/display_frame_maps` | The three hanging sheets on wheels: the wall map that can be walked round. | 3.22 × 0.80 × 2.15 | +Z | – | 5k | Deck or Chart loft. Contains `charting/hanging_maps`; don't place both. |
+| `furniture/display_frame_rejected` | Cork-faced frame carrying the nine rejected sheets; the back is labelled as well. | 3.22 × 0.80 × 2.43 | +Z | – | 4k | Chart loft or Deck. Contains `charting/rejected_maps_wall`; don't place both. |
+| `furniture/display_frame_drying` | The drying line on wheels, an enamel drip tray under the prints. | 3.22 × 0.80 × 2.11 | +Z | – | 5k | Deck kitchen or Chart loft. Contains `instruments/drying_line`; don't place both. |
+| `furniture/easel_wide` | Two oak trestles and a stretcher: feet for the 2.9 m blackboard. | 2.33 × 0.82 × 2.33 | +Z | – | 3k | Under `charting/board_two_ranges`. Same position and yaw as the board. |
+| `furniture/easel_mid` | A-frame easel with a pegged ledge, for the 1.6 m blackboard. | 1.53 × 0.90 × 2.25 | +Z | – | 3k | Under `charting/board_skin`. Same position and yaw as the board; the third leg needs 0.8 m behind. |
+| `furniture/easel_small` | Crank-up studio easel in mahogany, for the small blackboards. | 1.04 × 0.72 × 2.16 | +Z | – | 4k | Under `board_wiped` or `board_house`. Same position and yaw as the board. Made for `board_wiped`; raise `board_house` by 0.07 m so that it sits on the ledge. |
+| `furniture/coat_rail` | Coat rail for the way out: greatcoat, hat, scarf, boots, and six labelled hooks for one wearer. | 1.54 × 0.36 × 1.93 | +Z | – | 21k | Helm, terrace 1. Back at z = 0, against the wall. |
+| `furniture/kitchen_dresser` | Painted kitchen dresser: blue-ringed plates in a rack with one gap, cups on hooks, a loaf, the open knife drawer. | 1.54 × 0.59 × 2.08 | +Z | – | 26k | Deck, kitchen (222.5–302.5°). Back at z = 0, against the wall. |
+| `furniture/bed_deck_settle` | Bed for the ring room: a canvas bedroll on an oak spindle settle, telescope at the foot, lamp, swing shelf and tonight's stars. | 2.79 × 1.31 × 1.55 | +Z | 1 omni, 1 spot (shadow) | 24k | [E] Deck, under the glass, back to the outer wall. **Once in the ship.** Contains `personal/telescope`, which aims −Z. |
+| `furniture/coffee_drip` | The eighth coffee: a cold-drip tower of laboratory glass, one drop a second, used to check the chronometer. | 0.48 × 0.40 × 1.57 | +Z | – | 13k | [E] Long room or Deck kitchen. The drops fall by script, one a second. |
+| `furniture/side_table` | Piecrust tilt-top table for the arm of a chair, two books and a cup. | 0.51 × 0.54 × 0.72 | +Z | – | 6k | By any chair. |
+| `furniture/folding_screen` | Three-leaf screen papered with superseded charts, a necktie over the last leaf. | 1.67 × 0.37 × 1.76 | +Z | – | 2k | Deck, by the bed. |
+| `furniture/umbrella_stand` | Stand for two ranging poles, a stick, a roll of chart, and an umbrella last used on day 1. | 0.38 × 0.29 × 1.62 | +Z | – | 4k | By a landing door or the coat rail. |
+| `furniture/supper_trolley` | Two-tier supper trolley: one plate under a cover, one glass, a napkin in its ring, a card about dress. | 0.86 × 0.45 × 0.90 | +Z | – | 8k | Deck, between the kitchen and the library. |

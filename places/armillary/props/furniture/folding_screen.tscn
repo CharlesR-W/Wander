@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+; Three-leaf screen papered with superseded charts, a necktie over the last leaf
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/furniture/mesh/folding_screen.obj" id="e0"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/mah.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/w_moss.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_linen.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/map_03_difference.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_aged.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/brassd.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/map_06_needle.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/map_09_horizon.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_tie.tres" id="e9"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(0.62, 1.76, 0.03)
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(0.62, 1.76, 0.03)
+
+[sub_resource type="BoxShape3D" id="s2"]
+size = Vector3(0.62, 1.76, 0.03)
+
+[node name="FoldingScreen" type="Node3D"]
+
+[node name="Set" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Set"]
+mesh = ExtResource("e0")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+surface_material_override/3 = ExtResource("e4")
+surface_material_override/4 = ExtResource("e5")
+surface_material_override/5 = ExtResource("e6")
+surface_material_override/6 = ExtResource("e7")
+surface_material_override/7 = ExtResource("e8")
+surface_material_override/8 = ExtResource("e9")
+
+[node name="Solid" type="StaticBody3D" parent="Set"]
+
+[node name="Shape0" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(-0.5663, 0.88, -0.2455)
+rotation_degrees = Vector3(0, 28, 0)
+shape = SubResource("s0")
+
+[node name="Shape1" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(-0.0041, 0.88, -0.2678)
+rotation_degrees = Vector3(0, -24, 0)
+shape = SubResource("s1")
+
+[node name="Shape2" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0.5531, 0.88, -0.2943)
+rotation_degrees = Vector3(0, 30, 0)
+shape = SubResource("s2")
+
+

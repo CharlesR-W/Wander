@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+; Brass picture lamp on two thin arms; hangs over a frame and lights down it
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="e0"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/furniture/mesh/lamp_picture.obj" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/brassd.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/parts/lamps/shade_inner.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/tube_lit.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/rubber.tres" id="e6"]
+[ext_resource type="Script" path="res://places/armillary/parts/lamps/lamp.gd" id="e7"]
+
+[node name="LampPicture" type="Node3D"]
+script = ExtResource("e7")
+energy = 0.55
+light_range = 2.6
+spill = 0.12
+shadows = false
+
+[node name="Set" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Set"]
+mesh = ExtResource("e1")
+cast_shadow = 0
+surface_material_override/0 = ExtResource("e2")
+surface_material_override/1 = ExtResource("e3")
+surface_material_override/2 = ExtResource("e4")
+surface_material_override/3 = ExtResource("e5")
+surface_material_override/4 = ExtResource("e6")
+
+
+[node name="Light" type="Node3D" parent="."]
+position = Vector3(0, 0.095, 0.212)
+script = ExtResource("e0")
+kind = "bulb"
+cord = 0.0
+source_glow = 1.6
+power_children = true
+scale = Vector3(0.2, 0.2, 0.2)
+
+[node name="Pool" type="SpotLight3D" parent="Light"]
+position = Vector3(0, -0.0092, -0.0039)
+rotation_degrees = Vector3(-67.2176, 0, 0)
+light_color = Color(1, 0.85, 0.69, 1)
+light_size = 0.05
+shadow_enabled = false
+shadow_bias = 0.05
+shadow_blur = 1.2
+spot_range = 7.0
+spot_attenuation = 0.8
+spot_angle = 62
+spot_angle_attenuation = 0.8
+

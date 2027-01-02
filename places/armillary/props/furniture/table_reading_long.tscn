@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+; Oak refectory table, its stretcher held by wedges; butterfly keys across a board that moved; a book trough down the middle
+[ext_resource type="PackedScene" path="res://places/armillary/parts/lamps/desk_brass.tscn" id="e0"]
+[ext_resource type="Script" path="res://core/kit/book_prop.gd" id="e1"]
+[ext_resource type="Texture2D" path="res://places/armillary/props/rest/tex/pages_whistler.jpg" id="e2"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/furniture/mesh/table_reading_long.obj" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/oak.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/oakend.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/mah.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/parchb.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_local.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/gilt.tres" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/navy.tres" id="e10"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/lgreen.tres" id="e11"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/ogreen.tres" id="e12"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/lox.tres" id="e13"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/ltan.tres" id="e14"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/card.tres" id="e15"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/pg_log.tres" id="e16"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/redwood.tres" id="e17"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/deal.tres" id="e18"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/iron.tres" id="e19"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(2.6, 0.1, 1)
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(0.12, 0.72, 0.84)
+
+[sub_resource type="BoxShape3D" id="s2"]
+size = Vector3(0.12, 0.72, 0.84)
+
+[sub_resource type="BoxShape3D" id="s3"]
+size = Vector3(1.8, 0.14, 0.07)
+
+[node name="TableReadingLong" type="Node3D"]
+
+[node name="Set" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Set"]
+mesh = ExtResource("e3")
+surface_material_override/0 = ExtResource("e4")
+surface_material_override/1 = ExtResource("e5")
+surface_material_override/2 = ExtResource("e6")
+surface_material_override/3 = ExtResource("e7")
+surface_material_override/4 = ExtResource("e8")
+surface_material_override/5 = ExtResource("e9")
+surface_material_override/6 = ExtResource("e10")
+surface_material_override/7 = ExtResource("e11")
+surface_material_override/8 = ExtResource("e12")
+surface_material_override/9 = ExtResource("e13")
+surface_material_override/10 = ExtResource("e14")
+surface_material_override/11 = ExtResource("e15")
+surface_material_override/12 = ExtResource("e16")
+surface_material_override/13 = ExtResource("e17")
+surface_material_override/14 = ExtResource("e18")
+surface_material_override/15 = ExtResource("e19")
+
+[node name="Lamp" parent="Set" instance=ExtResource("e0")]
+position = Vector3(-0.86, 0.751, -0.06)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Lamp2" parent="Set" instance=ExtResource("e0")]
+position = Vector3(0.86, 0.751, 0.06)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Book" type="MeshInstance3D" parent="Set"]
+position = Vector3(-0.74, 0.751, 0.27)
+rotation_degrees = Vector3(0, 6, 0)
+script = ExtResource("e1")
+pose = "open"
+seed = 9
+size = Vector3(0.17, 0.034, 0.25)
+split = 0.45
+pages_texture = ExtResource("e2")
+
+[node name="Book2" type="MeshInstance3D" parent="Set"]
+position = Vector3(0.44, 0.751, 0.33)
+rotation_degrees = Vector3(0, -22, 0)
+script = ExtResource("e1")
+pose = "closed"
+seed = 21
+size = Vector3(0.15, 0.03, 0.22)
+
+[node name="Solid" type="StaticBody3D" parent="Set"]
+
+[node name="Shape0" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.71, 0)
+shape = SubResource("s0")
+
+[node name="Shape1" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(-0.93, 0.36, 0)
+shape = SubResource("s1")
+
+[node name="Shape2" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0.93, 0.36, 0)
+shape = SubResource("s2")
+
+[node name="Shape3" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.35, 0)
+shape = SubResource("s3")
+
+

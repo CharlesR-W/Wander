@@ -1,0 +1,142 @@
+[gd_scene format=3]
+
+; The main desk in use: the sheet being drawn held under a spline by lead ducks, coffee, spectacles, the day book, waste paper
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/desk_main.tscn" id="e0"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/lamp_desk_partners.tscn" id="e1"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/personal/letter_rack.tscn" id="e2"]
+[ext_resource type="Script" path="res://core/kit/book_prop.gd" id="e3"]
+[ext_resource type="Texture2D" path="res://places/armillary/props/rest/tex/pages_log.jpg" id="e4"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/item_cup.tscn" id="e5"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/personal/find_stones.tscn" id="e6"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/item_tin_night.tscn" id="e7"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/personal/find_coffee_rings.tscn" id="e8"]
+[ext_resource type="Script" path="res://core/kit/note.gd" id="e9"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/furniture/mesh/desk_main_dressed.obj" id="e10"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/map_02_felt.tres" id="e11"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/map_01_seen.tres" id="e12"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/rej_3_sign.tres" id="e13"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/oak.tres" id="e14"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/lead.tres" id="e15"]
+[ext_resource type="Material" path="res://places/armillary/materials/felt_green_local.tres" id="e16"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/brassd.tres" id="e17"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright.tres" id="e18"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/redwood.tres" id="e19"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/deal.tres" id="e20"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/iron.tres" id="e21"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="e22"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_cush_rust.tres" id="e23"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_aged.tres" id="e24"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/mah.tres" id="e25"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/clear.tres" id="e26"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/porcelain.tres" id="e27"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/stain.tres" id="e28"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/navy.tres" id="e29"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/red.tres" id="e30"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/bluering.tres" id="e31"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_local.tres" id="e32"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/letter.tres" id="e33"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_sack.tres" id="e34"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/rope.tres" id="e35"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/card.tres" id="e36"]
+
+[sub_resource type="BoxShape3D" id="n0"]
+size = Vector3(0.34, 0.06, 0.26)
+
+[node name="DeskMainDressed" type="Node3D"]
+
+[node name="Set" type="Node3D" parent="."]
+position = Vector3(0, 0, -0.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Set"]
+mesh = ExtResource("e10")
+surface_material_override/0 = ExtResource("e11")
+surface_material_override/1 = ExtResource("e12")
+surface_material_override/2 = ExtResource("e13")
+surface_material_override/3 = ExtResource("e14")
+surface_material_override/4 = ExtResource("e15")
+surface_material_override/5 = ExtResource("e16")
+surface_material_override/6 = ExtResource("e17")
+surface_material_override/7 = ExtResource("e18")
+surface_material_override/8 = ExtResource("e19")
+surface_material_override/9 = ExtResource("e20")
+surface_material_override/10 = ExtResource("e21")
+surface_material_override/11 = ExtResource("e22")
+surface_material_override/12 = ExtResource("e23")
+surface_material_override/13 = ExtResource("e24")
+surface_material_override/14 = ExtResource("e25")
+surface_material_override/15 = ExtResource("e26")
+surface_material_override/16 = ExtResource("e27")
+surface_material_override/17 = ExtResource("e28")
+surface_material_override/18 = ExtResource("e29")
+surface_material_override/19 = ExtResource("e30")
+surface_material_override/20 = ExtResource("e31")
+surface_material_override/21 = ExtResource("e32")
+surface_material_override/22 = ExtResource("e33")
+surface_material_override/23 = ExtResource("e34")
+surface_material_override/24 = ExtResource("e35")
+surface_material_override/25 = ExtResource("e36")
+
+[node name="Desk" parent="Set" instance=ExtResource("e0")]
+position = Vector3(0, 0, 0.5)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Lamp" parent="Set" instance=ExtResource("e1")]
+position = Vector3(-0.02, 0.76, -0.17)
+rotation_degrees = Vector3(0, 4, 0)
+
+[node name="LetterRack" parent="Set" instance=ExtResource("e2")]
+position = Vector3(-1, 0.997, -0.42)
+rotation_degrees = Vector3(0, 9, 0)
+
+[node name="Book" type="MeshInstance3D" parent="Set"]
+position = Vector3(-0.84, 0.7612, 0.27)
+rotation_degrees = Vector3(0, 9, 0)
+script = ExtResource("e3")
+pose = "open"
+seed = 6
+size = Vector3(0.135, 0.018, 0.2)
+split = 0.66
+pages_texture = ExtResource("e4")
+
+[node name="Cup" parent="Set" instance=ExtResource("e5")]
+position = Vector3(0.8, 0.7647, 0.3)
+rotation_degrees = Vector3(0, 150, 0)
+
+[node name="Stones" parent="Set" instance=ExtResource("e6")]
+position = Vector3(-0.72, 0.9975, -0.42)
+rotation_degrees = Vector3(0, -4, 0)
+
+[node name="Tin" parent="Set" instance=ExtResource("e7")]
+position = Vector3(-0.36, 0.9975, -0.43)
+rotation_degrees = Vector3(0, 30, 0)
+
+[node name="Book2" type="MeshInstance3D" parent="Set"]
+position = Vector3(0.95, 0.6906, 1.38)
+rotation_degrees = Vector3(0, 78, 0)
+script = ExtResource("e3")
+pose = "closed"
+seed = 17
+size = Vector3(0.17, 0.038, 0.24)
+
+[node name="Book3" type="MeshInstance3D" parent="Set"]
+position = Vector3(0.945, 0.729, 1.375)
+rotation_degrees = Vector3(0, 96, 0)
+script = ExtResource("e3")
+pose = "closed"
+seed = 31
+size = Vector3(0.15, 0.026, 0.21)
+
+[node name="Watch" parent="Set" instance=ExtResource("e8")]
+position = Vector3(0.95, 0.6906, 1.14)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Note" type="StaticBody3D" parent="Set"]
+position = Vector3(-0.84, 0.7912, 0.27)
+script = ExtResource("e9")
+prompt = "Read the day book"
+text = "31 December, day 117.\n\nFlattened the December sheets. Nothing in them is wrong, which is a pity, as something is wrong in January's and it must have begun somewhere.\n\nAsk the desk for a drawer after NOT YET."
+
+[node name="NoteShape" type="CollisionShape3D" parent="Set/Note"]
+shape = SubResource("n0")
+
+

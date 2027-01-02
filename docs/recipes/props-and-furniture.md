@@ -147,3 +147,17 @@ all inherited from the modules. What fixed them, for reuse:
 - **Hung coats:** cloth folds need a low `normal_scale` (about 0.2). At 0.7 oilskin looks like hammered leather.
 - **Pieces against a wall:** if the origin is the footprint centre, say how far out it stands. The sink's taps
   vanished inside the wall until that was written down.
+
+## Large furniture: local wear, ring bookcases, strip lamps (2027-01-01; bench `places/arm-props-furniture/`)
+
+Sofa, wing chair, desks, bookcases, dresser, frames and easels: `places/armillary/props/furniture/README.md`.
+
+- **Wear where hands go, without a texture per piece.** Godot's OBJ importer reads vertex colours (`v x y z r g b`).
+  `furniture/materials/leather_worn.gdshader` and `wood_worn.gdshader` blend to a pale, smoother surface where red is
+  below 1. `fkit.py`'s `m.wear(centre, radii, strength)` paints it. A plain box has no vertices to paint, so give it a
+  finely cut front edge (`nosing()`).
+- **Straight bookcases on a curved wall.** Build one case per wall facet and turn its sides by half the facet angle;
+  neighbours then meet without a wedge-shaped gap. A narrow pilaster covers the rib.
+- **A bulb inside a slim shade.** `Fixture(kind=bulb)` has a full-size globe that pokes through a strip lamp. Scale the
+  node to 0.2 and put the real light in a `SpotLight3D` child.
+- **Stands share the origin of what they carry.** An easel then needs the board's own position and yaw, nothing measured.

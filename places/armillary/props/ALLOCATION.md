@@ -179,20 +179,20 @@ Of the 20 map sheets only one is placed. Sheets 7 and 8 as a pair suit Chart lof
 ## Gaps
 
 **Thin spaces**
-- **Deck**, by far: a 240 m ring with seven beats and no large furniture.
+- ~~**Deck**, by far: a 240 m ring with seven beats and no large furniture.~~ The furniture now exists in `furniture/`; it still has to be placed.
 - ~~**Lens floor 2** and **Helm terrace 3**~~: now `fittings/eyepiece_station` and `fittings/forty_dials`.
 - ~~**Landings and cars**~~: now `fittings/landing_*`, `plate_*`, `car_*` and `call_lever`.
 
 **Asked for in the brief or design, and not built**, most useful first
-1. Large main desk and library reading tables (Deck).
-2. Sofa, armchairs, settles and benches; seats for the cars.
-3. A made-up bed for the Deck: an unrolled bedroll on a settle by the telescope.
+1. ~~Large main desk and library reading tables (Deck).~~ Made: `furniture/desk_main`, `desk_main_dressed`, `table_reading_long`, `table_reading_drum`, and `bookcase_ring_*` for the curved walls.
+2. ~~Sofa, armchairs, settles and benches; seats for the cars.~~ Made: `furniture/sofa`, `armchair_wing`, `armchair_campaign`, `settle`, `bench_plain`, `window_seat`, `car_seat`, `footstool`, `stool_drafting`, `desk_chair`.
+3. ~~A made-up bed for the Deck: an unrolled bedroll on a settle by the telescope.~~ Made: `furniture/bed_deck_settle`.
 4. ~~Floor glass in Lens floor 1. Without it the survey camera looks at boards.~~ Made: `fittings/floor_glass`, or `floor_glass_insert` and `floor_glass_rail` with the survey camera.
 5. ~~The engineer's panel of forty dials (Helm terrace 3).~~ Made: `fittings/forty_dials`.
 6. ~~An eyepiece station on the survey camera's line (Lens floor 2).~~ Made: `fittings/eyepiece_station`.
-7. ~~Freestanding frames, 3.2 m wide, for the two wide map pieces and the drying line; feet for the blackboards.~~ Made: `fittings/map_frame`, `fittings/board_feet`.
+7. ~~Freestanding frames, 3.2 m wide, for the two wide map pieces and the drying line; feet for the blackboards.~~ Made: `fittings/map_frame`, `fittings/board_feet`; also `furniture/display_frame*` and `easel_*`.
 8. ~~Engraving bench or press (Chart floor 5); sink (Chart floor 3); light table (Chart loft).~~ Made: `fittings/engraving_bench`, `proofing_press`, `sink_draining`, `light_table`.
-9. ~~Lectern (Long)~~ (made: `fittings/lectern`); coat rail (Helm terrace 1); kitchen dresser (Deck).
-10. An eighth coffee apparatus, so that Long need not borrow loose items.
+9. ~~Lectern (Long)~~ (made: `fittings/lectern`, `furniture/lectern`); ~~coat rail (Helm terrace 1); kitchen dresser (Deck)~~ (made: `furniture/coat_rail`, `kitchen_dresser`).
+10. ~~An eighth coffee apparatus, so that Long need not borrow loose items.~~ Made: `furniture/coffee_drip`, a cold-drip tower.
 11. ~~The weather door and its platform (Listening, optional in the brief).~~ Made: `fittings/weather_door`, `weather_platform`, `storm_coat`.
-12. ~~Picture, blackboard and standard lamps. Only four lamp types exist, and pendants light vertical surfaces badly.~~ Made: `fittings/picture_lamp`, `board_lamp`, `standard_lamp`.
+12. ~~Picture, blackboard and standard lamps. Only four lamp types exist, and pendants light vertical surfaces badly.~~ Made: `fittings/picture_lamp`, `board_lamp`, `standard_lamp`; also `furniture/lamp_*`.

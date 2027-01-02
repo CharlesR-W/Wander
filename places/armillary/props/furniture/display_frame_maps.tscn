@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+; The three hanging sheets on wheels: the wall map that can be walked round
+[ext_resource type="PackedScene" path="res://places/armillary/props/charting/hanging_maps.tscn" id="e0"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/furniture/mesh/display_frame_maps.obj" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/ogreen.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/brassd.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/oak.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/chartroll.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/tapered.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/card.tres" id="e8"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(0.06, 0.14, 0.82)
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(0.06, 0.14, 0.82)
+
+[sub_resource type="BoxShape3D" id="s2"]
+size = Vector3(3.21, 2.12, 0.05)
+
+[node name="DisplayFrameMaps" type="Node3D"]
+
+[node name="Set" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Set"]
+mesh = ExtResource("e1")
+surface_material_override/0 = ExtResource("e2")
+surface_material_override/1 = ExtResource("e3")
+surface_material_override/2 = ExtResource("e4")
+surface_material_override/3 = ExtResource("e5")
+surface_material_override/4 = ExtResource("e6")
+surface_material_override/5 = ExtResource("e7")
+surface_material_override/6 = ExtResource("e8")
+
+[node name="Maps" parent="Set" instance=ExtResource("e0")]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Solid" type="StaticBody3D" parent="Set"]
+
+[node name="Shape0" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(-1.585, 0.07, -0.045)
+shape = SubResource("s0")
+
+[node name="Shape1" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(1.585, 0.07, -0.045)
+shape = SubResource("s1")
+
+[node name="Shape2" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 1.06, -0.045)
+shape = SubResource("s2")
+
+

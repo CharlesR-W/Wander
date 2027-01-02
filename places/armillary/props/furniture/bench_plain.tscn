@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+; Plain plank bench, through-wedged tenons, a tusked stretcher; gloves left on it
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/furniture/mesh/bench_plain.obj" id="e0"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/oak.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/oakend.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/ltan.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_flannel.tres" id="e4"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(1.62, 0.45, 0.32)
+
+[node name="BenchPlain" type="Node3D"]
+
+[node name="Set" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Set"]
+mesh = ExtResource("e0")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+surface_material_override/3 = ExtResource("e4")
+
+[node name="Solid" type="StaticBody3D" parent="Set"]
+
+[node name="Shape0" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.225, 0)
+shape = SubResource("s0")
+
+

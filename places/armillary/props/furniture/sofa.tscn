@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+; Buttoned oxblood leather sofa, worn to tan where the arms are leaned on; one end is slept at
+[ext_resource type="Script" path="res://core/kit/book_prop.gd" id="e0"]
+[ext_resource type="Texture2D" path="res://places/armillary/props/rest/tex/pages_novel.jpg" id="e1"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/furniture/mesh/sofa.obj" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/lox.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_aged.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/mah.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/brassd.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_kilim.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_cush_rust.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_plaid.tres" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_cush_navy.tres" id="e10"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(2.12, 0.46, 0.84)
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(2.16, 0.36, 0.22)
+
+[sub_resource type="BoxShape3D" id="s2"]
+size = Vector3(0.2, 0.36, 0.86)
+
+[sub_resource type="BoxShape3D" id="s3"]
+size = Vector3(0.2, 0.36, 0.86)
+
+[node name="Sofa" type="Node3D"]
+
+[node name="Set" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Set"]
+mesh = ExtResource("e2")
+surface_material_override/0 = ExtResource("e3")
+surface_material_override/1 = ExtResource("e4")
+surface_material_override/2 = ExtResource("e5")
+surface_material_override/3 = ExtResource("e6")
+surface_material_override/4 = ExtResource("e7")
+surface_material_override/5 = ExtResource("e8")
+surface_material_override/6 = ExtResource("e9")
+surface_material_override/7 = ExtResource("e10")
+
+[node name="Book" type="MeshInstance3D" parent="Set"]
+position = Vector3(0.3, 0.462, 0.12)
+rotation_degrees = Vector3(0, 24, 0)
+script = ExtResource("e0")
+pose = "face_down"
+seed = 11
+size = Vector3(0.125, 0.022, 0.19)
+split = 0.62
+pages_texture = ExtResource("e1")
+
+[node name="Solid" type="StaticBody3D" parent="Set"]
+
+[node name="Shape0" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.23, 0.03)
+shape = SubResource("s0")
+
+[node name="Shape1" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.6, -0.35)
+shape = SubResource("s1")
+
+[node name="Shape2" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(-0.98, 0.6, 0.02)
+shape = SubResource("s2")
+
+[node name="Shape3" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0.98, 0.6, 0.02)
+shape = SubResource("s3")
+
+

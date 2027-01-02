@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+; Pilaster that closes the wedge over a rib between two inner bookcases; the loans list hangs on it
+[ext_resource type="FontFile" path="res://assets/shared/fonts/Caveat.ttf" id="e0"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/furniture/mesh/bookcase_ring_post.obj" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/oak.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/brassd.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/string.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/card.tres" id="e5"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(0.13, 2.26, 0.43)
+
+[node name="BookcaseRingPost" type="Node3D"]
+
+[node name="Set" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Set"]
+mesh = ExtResource("e1")
+surface_material_override/0 = ExtResource("e2")
+surface_material_override/1 = ExtResource("e3")
+surface_material_override/2 = ExtResource("e4")
+surface_material_override/3 = ExtResource("e5")
+
+[node name="Writing" type="Label3D" parent="Set"]
+position = Vector3(0, 1.455, 0.4395)
+rotation_degrees = Vector3(-3, 0, 2)
+pixel_size = 0.0001953
+shaded = true
+double_sided = false
+modulate = Color(0.16, 0.16, 0.24, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "OUT ON LOAN\n\nVol. 9, day 60:\nbed\nVol. 3, day 81:\nbath (drying)\nVol. 9, day 101:\nstill bed"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Solid" type="StaticBody3D" parent="Set"]
+
+[node name="Shape0" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 1.13, 0.215)
+shape = SubResource("s0")
+
+

@@ -1,0 +1,374 @@
+[gd_scene format=3]
+
+; The main desk: partner's desk in oak with a return; a drawer for each month, one for NOT YET; a brass metre let into the front edge
+[ext_resource type="FontFile" path="res://assets/shared/fonts/IBMPlexSansCondensed-SemiBold.ttf" id="e0"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/furniture/mesh/desk_main.obj" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/oak.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/ltop.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/gilt.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/brassd.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/dark_in.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/card.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/deal.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/map_04_force.tres" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/map_02_felt.tres" id="e10"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/kraft.tres" id="e11"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_local.tres" id="e12"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/chartroll.tres" id="e13"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/tapered.tres" id="e14"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/lox.tres" id="e15"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/navy.tres" id="e16"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(2.4, 0.1, 1.1)
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(0.54, 0.74, 1)
+
+[sub_resource type="BoxShape3D" id="s2"]
+size = Vector3(0.52, 0.74, 1)
+
+[sub_resource type="BoxShape3D" id="s3"]
+size = Vector3(1.3, 0.7, 0.08)
+
+[sub_resource type="BoxShape3D" id="s4"]
+size = Vector3(0.52, 0.69, 1.07)
+
+[sub_resource type="BoxShape3D" id="s5"]
+size = Vector3(2.34, 0.22, 0.24)
+
+[node name="DeskMain" type="Node3D"]
+
+[node name="Set" type="Node3D" parent="."]
+position = Vector3(0, 0, -0.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Set"]
+mesh = ExtResource("e1")
+surface_material_override/0 = ExtResource("e2")
+surface_material_override/1 = ExtResource("e3")
+surface_material_override/2 = ExtResource("e4")
+surface_material_override/3 = ExtResource("e5")
+surface_material_override/4 = ExtResource("e6")
+surface_material_override/5 = ExtResource("e7")
+surface_material_override/6 = ExtResource("e8")
+surface_material_override/7 = ExtResource("e9")
+surface_material_override/8 = ExtResource("e10")
+surface_material_override/9 = ExtResource("e11")
+surface_material_override/10 = ExtResource("e12")
+surface_material_override/11 = ExtResource("e13")
+surface_material_override/12 = ExtResource("e14")
+surface_material_override/13 = ExtResource("e15")
+surface_material_override/14 = ExtResource("e16")
+
+[node name="Writing" type="Label3D" parent="Set"]
+position = Vector3(-0.544, 0.7613, 0.5205)
+rotation_degrees = Vector3(-90, 0, 0)
+pixel_size = 0.0000859
+shaded = true
+double_sided = false
+modulate = Color(0.12, 0.1, 0.08, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "0"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing2" type="Label3D" parent="Set"]
+position = Vector3(-0.444, 0.7613, 0.5205)
+rotation_degrees = Vector3(-90, 0, 0)
+pixel_size = 0.0000859
+shaded = true
+double_sided = false
+modulate = Color(0.12, 0.1, 0.08, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "10"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing3" type="Label3D" parent="Set"]
+position = Vector3(-0.344, 0.7613, 0.5205)
+rotation_degrees = Vector3(-90, 0, 0)
+pixel_size = 0.0000859
+shaded = true
+double_sided = false
+modulate = Color(0.12, 0.1, 0.08, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "20"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing4" type="Label3D" parent="Set"]
+position = Vector3(-0.244, 0.7613, 0.5205)
+rotation_degrees = Vector3(-90, 0, 0)
+pixel_size = 0.0000859
+shaded = true
+double_sided = false
+modulate = Color(0.12, 0.1, 0.08, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "30"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing5" type="Label3D" parent="Set"]
+position = Vector3(-0.144, 0.7613, 0.5205)
+rotation_degrees = Vector3(-90, 0, 0)
+pixel_size = 0.0000859
+shaded = true
+double_sided = false
+modulate = Color(0.12, 0.1, 0.08, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "40"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing6" type="Label3D" parent="Set"]
+position = Vector3(-0.044, 0.7613, 0.5205)
+rotation_degrees = Vector3(-90, 0, 0)
+pixel_size = 0.0000859
+shaded = true
+double_sided = false
+modulate = Color(0.12, 0.1, 0.08, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "50"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing7" type="Label3D" parent="Set"]
+position = Vector3(0.056, 0.7613, 0.5205)
+rotation_degrees = Vector3(-90, 0, 0)
+pixel_size = 0.0000859
+shaded = true
+double_sided = false
+modulate = Color(0.12, 0.1, 0.08, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "60"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing8" type="Label3D" parent="Set"]
+position = Vector3(0.156, 0.7613, 0.5205)
+rotation_degrees = Vector3(-90, 0, 0)
+pixel_size = 0.0000859
+shaded = true
+double_sided = false
+modulate = Color(0.12, 0.1, 0.08, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "70"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing9" type="Label3D" parent="Set"]
+position = Vector3(0.256, 0.7613, 0.5205)
+rotation_degrees = Vector3(-90, 0, 0)
+pixel_size = 0.0000859
+shaded = true
+double_sided = false
+modulate = Color(0.12, 0.1, 0.08, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "80"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing10" type="Label3D" parent="Set"]
+position = Vector3(0.356, 0.7613, 0.5205)
+rotation_degrees = Vector3(-90, 0, 0)
+pixel_size = 0.0000859
+shaded = true
+double_sided = false
+modulate = Color(0.12, 0.1, 0.08, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "90"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing11" type="Label3D" parent="Set"]
+position = Vector3(0.456, 0.7613, 0.5205)
+rotation_degrees = Vector3(-90, 0, 0)
+pixel_size = 0.0000859
+shaded = true
+double_sided = false
+modulate = Color(0.12, 0.1, 0.08, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "100"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing12" type="Label3D" parent="Set"]
+position = Vector3(-0.87, 0.6594, 0.5013)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0002325
+shaded = true
+double_sided = false
+modulate = Color(0.16, 0.14, 0.13, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "SEPTEMBER"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing13" type="Label3D" parent="Set"]
+position = Vector3(-0.87, 0.5342, 0.5133)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0002325
+shaded = true
+double_sided = false
+modulate = Color(0.16, 0.14, 0.13, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "OCTOBER"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing14" type="Label3D" parent="Set"]
+position = Vector3(-0.87, 0.409, 0.5013)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0002325
+shaded = true
+double_sided = false
+modulate = Color(0.16, 0.14, 0.13, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "NOVEMBER"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing15" type="Label3D" parent="Set"]
+position = Vector3(-0.87, 0.2838, 0.6313)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0002325
+shaded = true
+double_sided = false
+modulate = Color(0.16, 0.14, 0.13, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "DECEMBER"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing16" type="Label3D" parent="Set"]
+position = Vector3(-0.87, 0.1586, 0.5013)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0002325
+shaded = true
+double_sided = false
+modulate = Color(0.16, 0.14, 0.13, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "NOT YET"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing17" type="Label3D" parent="Set"]
+position = Vector3(0.7086, 0.6096, 1.36)
+rotation_degrees = Vector3(0, -90, 0)
+pixel_size = 0.0002266
+shaded = true
+double_sided = false
+modulate = Color(0.16, 0.14, 0.13, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "ANSWERED"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing18" type="Label3D" parent="Set"]
+position = Vector3(0.6886, 0.4196, 1.36)
+rotation_degrees = Vector3(0, -90, 0)
+pixel_size = 0.0002266
+shaded = true
+double_sided = false
+modulate = Color(0.16, 0.14, 0.13, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "UNANSWERED"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing19" type="Label3D" parent="Set"]
+position = Vector3(0.7086, 0.2296, 1.36)
+rotation_degrees = Vector3(0, -90, 0)
+pixel_size = 0.0002266
+shaded = true
+double_sided = false
+modulate = Color(0.16, 0.14, 0.13, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "GOOD PAPER"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Solid" type="StaticBody3D" parent="Set"]
+
+[node name="Shape0" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.71, 0)
+shape = SubResource("s0")
+
+[node name="Shape1" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(-0.87, 0.37, 0)
+shape = SubResource("s1")
+
+[node name="Shape2" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0.88, 0.37, 0)
+shape = SubResource("s2")
+
+[node name="Shape3" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.4, -0.45)
+shape = SubResource("s3")
+
+[node name="Shape4" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0.94, 0.345, 1.085)
+shape = SubResource("s4")
+
+[node name="Shape5" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.87, -0.42)
+shape = SubResource("s5")
+
+

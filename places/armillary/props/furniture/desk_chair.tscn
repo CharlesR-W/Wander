@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+; Captain's swivel chair for the main desk, green leather, arms rubbed bare
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/furniture/mesh/desk_chair.obj" id="e0"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/oak.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/brassd.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/iron.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/lgreen.tres" id="e5"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(0.52, 0.5, 0.52)
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(0.56, 0.28, 0.08)
+
+[node name="DeskChair" type="Node3D"]
+
+[node name="Set" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Set"]
+mesh = ExtResource("e0")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+surface_material_override/3 = ExtResource("e4")
+surface_material_override/4 = ExtResource("e5")
+
+[node name="Solid" type="StaticBody3D" parent="Set"]
+
+[node name="Shape0" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.25, 0)
+shape = SubResource("s0")
+
+[node name="Shape1" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.7, -0.28)
+shape = SubResource("s1")
+
+

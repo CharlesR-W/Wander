@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+; Campaign chair: turned oak, saddle leather slings and arm straps, brass pins; takes apart
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/furniture/mesh/armchair_campaign.obj" id="e0"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/oak.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/brassd.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/ltan.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/w_moss.tres" id="e4"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(0.64, 0.44, 0.6)
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(0.6, 0.52, 0.1)
+
+[node name="ArmchairCampaign" type="Node3D"]
+
+[node name="Set" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Set"]
+mesh = ExtResource("e0")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+surface_material_override/3 = ExtResource("e4")
+
+[node name="Solid" type="StaticBody3D" parent="Set"]
+
+[node name="Shape0" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.22, 0.01)
+shape = SubResource("s0")
+
+[node name="Shape1" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.68, -0.37)
+rotation_degrees = Vector3(-17, 0, 0)
+shape = SubResource("s1")
+
+

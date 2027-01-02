@@ -1,0 +1,112 @@
+[gd_scene format=3]
+
+; Lectern: the audience reads a brass plate, the speaker has a lamp, a glass of water, a watch and the minutes
+[ext_resource type="FontFile" path="res://assets/shared/fonts/IBMPlexSansCondensed-SemiBold.ttf" id="e0"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="e1"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/furniture/mesh/lectern.obj" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/oak.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/dark_in.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/parchb.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_local.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/gilt.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/ogreen.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/chartroll.tres" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/tapered.tres" id="e10"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_local.tres" id="e11"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/ltop.tres" id="e12"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/brassd.tres" id="e13"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/pg_log.tres" id="e14"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/redwood.tres" id="e15"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/deal.tres" id="e16"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/iron.tres" id="e17"]
+[ext_resource type="Material" path="res://places/armillary/materials/glass_ware.tres" id="e18"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/water.tres" id="e19"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_aged.tres" id="e20"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/porcelain.tres" id="e21"]
+[ext_resource type="Material" path="res://places/armillary/parts/lamps/shade_inner.tres" id="e22"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/tube_lit.tres" id="e23"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/card.tres" id="e24"]
+[ext_resource type="Script" path="res://places/armillary/parts/lamps/lamp.gd" id="e25"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(0.58, 1.2, 0.46)
+
+[node name="Lectern" type="Node3D"]
+script = ExtResource("e25")
+energy = 0.6
+light_range = 2.4
+spill = 0.1
+shadows = false
+
+[node name="Set" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Set"]
+mesh = ExtResource("e2")
+cast_shadow = 0
+surface_material_override/0 = ExtResource("e3")
+surface_material_override/1 = ExtResource("e4")
+surface_material_override/2 = ExtResource("e5")
+surface_material_override/3 = ExtResource("e6")
+surface_material_override/4 = ExtResource("e7")
+surface_material_override/5 = ExtResource("e8")
+surface_material_override/6 = ExtResource("e9")
+surface_material_override/7 = ExtResource("e10")
+surface_material_override/8 = ExtResource("e11")
+surface_material_override/9 = ExtResource("e12")
+surface_material_override/10 = ExtResource("e13")
+surface_material_override/11 = ExtResource("e14")
+surface_material_override/12 = ExtResource("e15")
+surface_material_override/13 = ExtResource("e16")
+surface_material_override/14 = ExtResource("e17")
+surface_material_override/15 = ExtResource("e18")
+surface_material_override/16 = ExtResource("e19")
+surface_material_override/17 = ExtResource("e20")
+surface_material_override/18 = ExtResource("e21")
+surface_material_override/19 = ExtResource("e22")
+surface_material_override/20 = ExtResource("e23")
+surface_material_override/21 = ExtResource("e24")
+
+[node name="Writing" type="Label3D" parent="Set"]
+position = Vector3(0, 1.1, 0.2098)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0003294
+shaded = true
+double_sided = false
+modulate = Color(0.16, 0.14, 0.13, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "SPEAK UP"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Solid" type="StaticBody3D" parent="Set"]
+
+[node name="Shape0" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.6, 0)
+shape = SubResource("s0")
+
+[node name="Light" type="Node3D" parent="."]
+position = Vector3(0, 1.391, 0.112)
+script = ExtResource("e1")
+kind = "bulb"
+cord = 0.0
+source_glow = 1.6
+power_children = true
+scale = Vector3(0.18, 0.18, 0.18)
+
+[node name="Pool" type="SpotLight3D" parent="Light"]
+position = Vector3(0, -0.0092, -0.0039)
+rotation_degrees = Vector3(-67.2176, 0, 0)
+light_color = Color(1, 0.85, 0.69, 1)
+light_size = 0.05
+shadow_enabled = false
+shadow_bias = 0.05
+shadow_blur = 1.2
+spot_range = 7.0
+spot_attenuation = 0.8
+spot_angle = 62
+spot_angle_attenuation = 0.8
+

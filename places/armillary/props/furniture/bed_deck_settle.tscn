@@ -1,0 +1,140 @@
+[gd_scene format=3]
+
+; Bed for the ring room: a canvas bedroll on an oak spindle settle, telescope at the foot, lamp, swing shelf and tonight's stars
+[ext_resource type="Script" path="res://core/kit/book_prop.gd" id="e0"]
+[ext_resource type="Texture2D" path="res://places/armillary/props/rest/tex/pages_novel.jpg" id="e1"]
+[ext_resource type="FontFile" path="res://assets/shared/fonts/Caveat.ttf" id="e2"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/personal/telescope.tscn" id="e3"]
+[ext_resource type="Script" path="res://core/kit/note.gd" id="e4"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/furniture/mesh/bed_deck_settle.obj" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/oak.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/deal.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_canvas.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_tick.tres" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_linen.tres" id="e10"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_madder.tres" id="e11"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_cush_navy.tres" id="e12"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/ltan.tres" id="e13"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/brassd.tres" id="e14"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/white.tres" id="e15"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/rim.tres" id="e16"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/coffee.tres" id="e17"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/stain.tres" id="e18"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_aged.tres" id="e19"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/redwood.tres" id="e20"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/iron.tres" id="e21"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/lox.tres" id="e22"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/card.tres" id="e23"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e24"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_local.tres" id="e25"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/bulb.tres" id="e26"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/rubber.tres" id="e27"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_local.tres" id="e28"]
+
+[sub_resource type="BoxShape3D" id="n0"]
+size = Vector3(0.06, 0.3, 0.24)
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(1.98, 0.54, 0.8)
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(0.5, 1, 0.5)
+
+[node name="BedDeckSettle" type="Node3D"]
+
+[node name="Set" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Set"]
+mesh = ExtResource("e5")
+surface_material_override/0 = ExtResource("e6")
+surface_material_override/1 = ExtResource("e7")
+surface_material_override/2 = ExtResource("e8")
+surface_material_override/3 = ExtResource("e9")
+surface_material_override/4 = ExtResource("e10")
+surface_material_override/5 = ExtResource("e11")
+surface_material_override/6 = ExtResource("e12")
+surface_material_override/7 = ExtResource("e13")
+surface_material_override/8 = ExtResource("e14")
+surface_material_override/9 = ExtResource("e15")
+surface_material_override/10 = ExtResource("e16")
+surface_material_override/11 = ExtResource("e17")
+surface_material_override/12 = ExtResource("e18")
+surface_material_override/13 = ExtResource("e19")
+surface_material_override/14 = ExtResource("e20")
+surface_material_override/15 = ExtResource("e21")
+surface_material_override/16 = ExtResource("e22")
+surface_material_override/17 = ExtResource("e23")
+surface_material_override/18 = ExtResource("e24")
+surface_material_override/19 = ExtResource("e25")
+surface_material_override/20 = ExtResource("e26")
+surface_material_override/21 = ExtResource("e27")
+surface_material_override/22 = ExtResource("e28")
+
+[node name="Book" type="MeshInstance3D" parent="Set"]
+position = Vector3(-0.28, 0.514, 0.16)
+rotation_degrees = Vector3(-2, -28, 1)
+script = ExtResource("e0")
+pose = "face_down"
+seed = 33
+size = Vector3(0.13, 0.025, 0.195)
+split = 0.55
+pages_texture = ExtResource("e1")
+
+[node name="Writing" type="Label3D" parent="Set"]
+position = Vector3(-1.4178, 1.305, 0.29)
+rotation_degrees = Vector3(0, 90, 0)
+pixel_size = 0.0002734
+shaded = true
+double_sided = false
+modulate = Color(0.14, 0.14, 0.22, 1)
+outline_size = 0
+font = ExtResource("e2")
+font_size = 64
+text = "TONIGHT, IF IT CLEARS\n\nCapella      21.40\nAldebaran    22.15\nthe Pole     any time\n\nIf it does not clear:\nch. 9"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="LampBeam" type="SpotLight3D" parent="Set"]
+position = Vector3(-1.2435, 1.171, 0.2354)
+rotation_degrees = Vector3(-40.7434, -71.7915, 0)
+light_color = Color(1, 0.8, 0.55, 1)
+light_energy = 1.5
+spot_range = 2.4
+spot_angle = 50
+spot_angle_attenuation = 0.6
+shadow_enabled = true
+light_size = 0.02
+
+[node name="Glow" type="OmniLight3D" parent="Set"]
+position = Vector3(-1.2255, 1.1547, 0.2295)
+light_color = Color(1, 0.78, 0.5, 1)
+light_energy = 0.1
+omni_range = 1.3
+shadow_enabled = false
+
+[node name="Telescope" parent="Set" instance=ExtResource("e3")]
+position = Vector3(1.06, 0, 0.02)
+rotation_degrees = Vector3(0, -8, 0)
+
+[node name="Note" type="StaticBody3D" parent="Set"]
+position = Vector3(-1.41, 1.305, 0.29)
+script = ExtResource("e4")
+prompt = "Read the star list"
+text = "Lie on the left side and the eyepiece can be reached without getting up. Lie on the right and it cannot, but that is the side one sleeps on."
+
+[node name="NoteShape" type="CollisionShape3D" parent="Set/Note"]
+shape = SubResource("n0")
+
+[node name="Solid" type="StaticBody3D" parent="Set"]
+
+[node name="Shape0" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(-0.38, 0.27, 0)
+shape = SubResource("s0")
+
+[node name="Shape1" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(1.06, 0.5, 0.02)
+shape = SubResource("s1")
+
+

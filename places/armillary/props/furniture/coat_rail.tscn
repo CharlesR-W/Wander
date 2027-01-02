@@ -1,0 +1,154 @@
+[gd_scene format=3]
+
+; Coat rail for the way out: greatcoat, hat, scarf, boots, and six labelled hooks for one wearer
+[ext_resource type="FontFile" path="res://assets/shared/fonts/IBMPlexSansCondensed-SemiBold.ttf" id="e0"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/furniture/mesh/coat_rail.obj" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/oak.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/brassd.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/card.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/w_coat.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/w_lining.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/w_hat.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/dark_in.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/w_scarf.tres" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/rubber.tres" id="e10"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/ltan.tres" id="e11"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_local.tres" id="e12"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/w_moss.tres" id="e13"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/mah.tres" id="e14"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(1.5, 1.9, 0.06)
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(1.5, 0.4, 0.36)
+
+[sub_resource type="BoxShape3D" id="s2"]
+size = Vector3(0.5, 1.1, 0.2)
+
+[node name="CoatRail" type="Node3D"]
+
+[node name="Set" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Set"]
+mesh = ExtResource("e1")
+surface_material_override/0 = ExtResource("e2")
+surface_material_override/1 = ExtResource("e3")
+surface_material_override/2 = ExtResource("e4")
+surface_material_override/3 = ExtResource("e5")
+surface_material_override/4 = ExtResource("e6")
+surface_material_override/5 = ExtResource("e7")
+surface_material_override/6 = ExtResource("e8")
+surface_material_override/7 = ExtResource("e9")
+surface_material_override/8 = ExtResource("e10")
+surface_material_override/9 = ExtResource("e11")
+surface_material_override/10 = ExtResource("e12")
+surface_material_override/11 = ExtResource("e13")
+surface_material_override/12 = ExtResource("e14")
+
+[node name="Writing" type="Label3D" parent="Set"]
+position = Vector3(-0.575, 1.868, 0.0238)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0002131
+shaded = true
+double_sided = false
+modulate = Color(0.16, 0.14, 0.13, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "WET"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing2" type="Label3D" parent="Set"]
+position = Vector3(-0.345, 1.868, 0.0238)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0002131
+shaded = true
+double_sided = false
+modulate = Color(0.16, 0.14, 0.13, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "DRY"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing3" type="Label3D" parent="Set"]
+position = Vector3(-0.115, 1.868, 0.0238)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0002131
+shaded = true
+double_sided = false
+modulate = Color(0.16, 0.14, 0.13, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "WARM"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing4" type="Label3D" parent="Set"]
+position = Vector3(0.115, 1.868, 0.0238)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0002131
+shaded = true
+double_sided = false
+modulate = Color(0.16, 0.14, 0.13, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "HAT"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing5" type="Label3D" parent="Set"]
+position = Vector3(0.345, 1.868, 0.0238)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0002131
+shaded = true
+double_sided = false
+modulate = Color(0.16, 0.14, 0.13, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "BEST"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing6" type="Label3D" parent="Set"]
+position = Vector3(0.575, 1.868, 0.0238)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0002131
+shaded = true
+double_sided = false
+modulate = Color(0.16, 0.14, 0.13, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "SPARE"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Solid" type="StaticBody3D" parent="Set"]
+
+[node name="Shape0" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.95, 0.03)
+shape = SubResource("s0")
+
+[node name="Shape1" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.2, 0.19)
+shape = SubResource("s1")
+
+[node name="Shape2" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(-0.345, 1.2, 0.15)
+shape = SubResource("s2")
+
+

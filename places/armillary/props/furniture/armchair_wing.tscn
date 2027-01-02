@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+; Green leather wing chair for reading, worn arms, a pressed linen antimacassar
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/furniture/mesh/armchair_wing.obj" id="e0"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/mah.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/brassd.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/lgreen.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_aged.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/w_linen.tres" id="e5"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(0.72, 0.48, 0.72)
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(0.66, 0.75, 0.2)
+
+[sub_resource type="BoxShape3D" id="s2"]
+size = Vector3(0.13, 0.5, 0.66)
+
+[sub_resource type="BoxShape3D" id="s3"]
+size = Vector3(0.13, 0.5, 0.66)
+
+[node name="ArmchairWing" type="Node3D"]
+
+[node name="Set" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Set"]
+mesh = ExtResource("e0")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+surface_material_override/3 = ExtResource("e4")
+surface_material_override/4 = ExtResource("e5")
+
+[node name="Solid" type="StaticBody3D" parent="Set"]
+
+[node name="Shape0" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.24, 0)
+shape = SubResource("s0")
+
+[node name="Shape1" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.75, -0.38)
+rotation_degrees = Vector3(-13, 0, 0)
+shape = SubResource("s1")
+
+[node name="Shape2" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(-0.345, 0.42, 0)
+shape = SubResource("s2")
+
+[node name="Shape3" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0.345, 0.42, 0)
+shape = SubResource("s3")
+
+

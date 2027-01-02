@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+; A-frame easel with a pegged ledge, for the 1.6 m blackboard
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/furniture/mesh/easel_mid.obj" id="e0"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/oak.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/dark_in.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/rubber.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/brassd.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/string.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/oakend.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_cush_ochre.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/chartroll.tres" id="e8"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(1.1, 1.4, 0.08)
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(0.06, 0.5, 0.4)
+
+[node name="EaselMid" type="Node3D"]
+
+[node name="Set" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Set"]
+mesh = ExtResource("e0")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+surface_material_override/3 = ExtResource("e4")
+surface_material_override/4 = ExtResource("e5")
+surface_material_override/5 = ExtResource("e6")
+surface_material_override/6 = ExtResource("e7")
+surface_material_override/7 = ExtResource("e8")
+
+[node name="Solid" type="StaticBody3D" parent="Set"]
+
+[node name="Shape0" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.7, -0.05)
+shape = SubResource("s0")
+
+[node name="Shape1" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.25, -0.6)
+shape = SubResource("s1")
+
+

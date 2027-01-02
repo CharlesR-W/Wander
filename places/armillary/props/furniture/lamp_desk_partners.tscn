@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+; Two-shade brass and green desk lamp for a desk worked from both sides, by one person
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="e0"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/furniture/mesh/lamp_desk_partners.obj" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/brassd.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/felt_green_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_local.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/parts/lamps/shade_inner.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/tube_lit.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/rubber.tres" id="e7"]
+[ext_resource type="Script" path="res://places/armillary/parts/lamps/lamp.gd" id="e8"]
+
+[node name="LampDeskPartners" type="Node3D"]
+script = ExtResource("e8")
+energy = 0.5
+light_range = 3.2
+spill = 0.18
+shadows = false
+
+[node name="Set" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Set"]
+mesh = ExtResource("e1")
+cast_shadow = 0
+surface_material_override/0 = ExtResource("e2")
+surface_material_override/1 = ExtResource("e3")
+surface_material_override/2 = ExtResource("e4")
+surface_material_override/3 = ExtResource("e5")
+surface_material_override/4 = ExtResource("e6")
+surface_material_override/5 = ExtResource("e7")
+
+[node name="LampBeam" type="SpotLight3D" parent="Set"]
+position = Vector3(0.17, 0.39, 0)
+rotation_degrees = Vector3(-85.6013, -180, 0)
+light_color = Color(1, 0.85, 0.69, 1)
+light_energy = 0.5
+spot_range = 3.2
+spot_angle = 68
+spot_angle_attenuation = 0.6
+shadow_enabled = false
+light_size = 0.02
+
+[node name="Light" type="Node3D" parent="."]
+position = Vector3(-0.17, 0.385, 0)
+script = ExtResource("e0")
+kind = "bulb"
+cord = 0.0
+source_glow = 1.6
+power_children = true
+scale = Vector3(0.2, 0.2, 0.2)
+
+[node name="Pool" type="SpotLight3D" parent="Light"]
+position = Vector3(0, -0.01, 0.0008)
+rotation_degrees = Vector3(-85.4261, -180, 0)
+light_color = Color(1, 0.85, 0.69, 1)
+light_size = 0.05
+shadow_enabled = false
+shadow_bias = 0.05
+shadow_blur = 1.2
+spot_range = 7.0
+spot_attenuation = 0.8
+spot_angle = 68
+spot_angle_attenuation = 0.8
+

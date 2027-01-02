@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+; Crank-up studio easel in mahogany, for the small blackboards
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/furniture/mesh/easel_small.obj" id="e0"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/mah.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/brassd.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/props/furniture/materials/chartroll.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_cush_rust.tres" id="e4"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(0.66, 0.14, 0.72)
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(0.14, 2.1, 0.06)
+
+[node name="EaselSmall" type="Node3D"]
+
+[node name="Set" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Set"]
+mesh = ExtResource("e0")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+surface_material_override/3 = ExtResource("e4")
+
+[node name="Solid" type="StaticBody3D" parent="Set"]
+
+[node name="Shape0" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.07, -0.06)
+shape = SubResource("s0")
+
+[node name="Shape1" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 1.1, -0.04)
+shape = SubResource("s1")
+
+

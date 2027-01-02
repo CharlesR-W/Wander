@@ -1,0 +1,392 @@
+{
+"sofa": [
+"Buttoned oxblood leather sofa, worn to tan where the arms are leaned on; one end is slept at",
+[
+2.21,
+0.89,
+0.79
+],
+31492,
+8
+],
+"armchair_wing": [
+"Green leather wing chair for reading, worn arms, a pressed linen antimacassar",
+[
+0.83,
+0.86,
+1.15
+],
+19456,
+5
+],
+"armchair_campaign": [
+"Campaign chair: turned oak, saddle leather slings and arm straps, brass pins; takes apart",
+[
+0.65,
+0.7,
+0.93
+],
+9800,
+4
+],
+"settle": [
+"High-backed oak settle, box seat; a horizon is cut along its top rail",
+[
+1.58,
+0.57,
+1.43
+],
+12232,
+6
+],
+"bench_plain": [
+"Plain plank bench, through-wedged tenons, a tusked stretcher; gloves left on it",
+[
+1.62,
+0.32,
+0.48
+],
+4552,
+4
+],
+"window_seat": [
+"Window seat for under the outer glass, three lockers, mitred ends so a run follows the ring",
+[
+3.2,
+0.68,
+0.62
+],
+15402,
+11
+],
+"stool_drafting": [
+"Revolving drafting stool: turned legs, brass foot ring, screw, green leather seat",
+[
+0.36,
+0.36,
+0.68
+],
+5590,
+5
+],
+"car_seat": [
+"Fixed seat for the small glazed car: bolted pedestal, channelled leather, lap strap",
+[
+0.67,
+0.67,
+0.88
+],
+12138,
+8
+],
+"footstool": [
+"Buttoned footstool, two heel-worn places, slippers in front",
+[
+0.57,
+0.7,
+0.37
+],
+8640,
+7
+],
+"desk_chair": [
+"Captain's swivel chair for the main desk, green leather, arms rubbed bare",
+[
+0.71,
+0.59,
+0.83
+],
+10624,
+5
+],
+"lamp_desk_partners": [
+"Two-shade brass and green desk lamp for a desk worked from both sides, by one person",
+[
+0.58,
+0.32,
+0.48
+],
+3288,
+6
+],
+"lamp_picture": [
+"Brass picture lamp on two thin arms; hangs over a frame and lights down it",
+[
+0.48,
+0.25,
+0.24
+],
+1536,
+5
+],
+"lamp_blackboard": [
+"Long shaded strip on two brass arms, clamped to a blackboard's top edge",
+[
+1.6,
+0.49,
+0.79
+],
+3816,
+9
+],
+"lamp_standard": [
+"Standard lamp: mahogany column, fringed parchment shade, a tag for the day its bulb was changed",
+[
+0.58,
+0.51,
+1.75
+],
+3730,
+6
+],
+"lamp_tripod": [
+"Reading lamp made from a spare theodolite tripod; its plumb bob still hangs where the instrument stood",
+[
+0.59,
+0.96,
+1.67
+],
+5900,
+6
+],
+"desk_main": [
+"The main desk: partner's desk in oak with a return; a drawer for each month, one for NOT YET; a brass metre let into the front edge",
+[
+2.43,
+2.19,
+1.0
+],
+30590,
+15
+],
+"desk_main_dressed": [
+"The main desk in use: the sheet being drawn held under a spline by lead ducks, coffee, spectacles, the day book, waste paper",
+[
+2.23,
+1.3,
+0.95
+],
+9630,
+26
+],
+"table_reading_long": [
+"Oak refectory table, its stretcher held by wedges; butterfly keys across a board that moved; a book trough down the middle",
+[
+2.6,
+1.02,
+0.98
+],
+8206,
+16
+],
+"table_reading_drum": [
+"Octagonal mahogany drum table, ox-blood leather; a drawer for each compass point, books in the niches between",
+[
+1.25,
+1.25,
+0.84
+],
+16706,
+17
+],
+"bookcase_ring_inner": [
+"Bookcase for one 5-degree facet of a ring's inner wall: cupboards, a ledge to read at, four shelves with brass bars against the tilt",
+[
+3.02,
+0.62,
+2.26
+],
+16590,
+13
+],
+"bookcase_ring_outer": [
+"Low case for a facet of the outer wall, under the glass: books, flat sheets by quadrant, a top to lean on",
+[
+3.36,
+0.38,
+0.6
+],
+6532,
+16
+],
+"bookcase_ring_post": [
+"Pilaster that closes the wedge over a rib between two inner bookcases; the loans list hangs on it",
+[
+0.17,
+0.48,
+2.26
+],
+1134,
+4
+],
+"bookcase_revolving": [
+"Revolving bookcase, left part-turned; leather top, slatted corners, a novel face down",
+[
+0.72,
+0.72,
+0.98
+],
+8370,
+12
+],
+"lectern": [
+"Lectern: the audience reads a brass plate, the speaker has a lamp, a glass of water, a watch and the minutes",
+[
+0.6,
+0.56,
+1.43
+],
+7536,
+22
+],
+"display_frame": [
+"Empty frame for sheets up to 3.1 m wide; one clip still holds the corner of whatever was taken down in a hurry",
+[
+3.22,
+0.8,
+2.13
+],
+5556,
+5
+],
+"display_frame_maps": [
+"The three hanging sheets on wheels: the wall map that can be walked round",
+[
+3.22,
+0.8,
+2.15
+],
+5028,
+7
+],
+"display_frame_rejected": [
+"Cork-faced frame carrying the nine rejected sheets; the back is labelled as well",
+[
+3.22,
+0.8,
+2.43
+],
+4436,
+7
+],
+"display_frame_drying": [
+"The drying line on wheels, an enamel drip tray under the prints",
+[
+3.22,
+0.8,
+2.11
+],
+4696,
+6
+],
+"easel_wide": [
+"Two oak trestles and a stretcher: feet for the 2.9 m blackboard",
+[
+2.33,
+0.82,
+2.33
+],
+3432,
+5
+],
+"easel_mid": [
+"A-frame easel with a pegged ledge, for the 1.6 m blackboard",
+[
+1.53,
+0.9,
+2.25
+],
+3344,
+8
+],
+"easel_small": [
+"Crank-up studio easel in mahogany, for the small blackboards",
+[
+1.04,
+0.72,
+2.16
+],
+3908,
+4
+],
+"coat_rail": [
+"Coat rail for the way out: greatcoat, hat, scarf, boots, and six labelled hooks for one wearer",
+[
+1.54,
+0.36,
+1.93
+],
+20696,
+13
+],
+"kitchen_dresser": [
+"Painted kitchen dresser: blue-ringed plates in a rack with one gap, cups on hooks, a loaf, the open knife drawer",
+[
+1.54,
+0.59,
+2.08
+],
+25664,
+16
+],
+"bed_deck_settle": [
+"Bed for the ring room: a canvas bedroll on an oak spindle settle, telescope at the foot, lamp, swing shelf and tonight's stars",
+[
+2.79,
+1.31,
+1.55
+],
+23708,
+23
+],
+"coffee_drip": [
+"The eighth coffee: a cold-drip tower of laboratory glass, one drop a second, used to check the chronometer",
+[
+0.48,
+0.4,
+1.57
+],
+12986,
+14
+],
+"side_table": [
+"Piecrust tilt-top table for the arm of a chair, two books and a cup",
+[
+0.51,
+0.54,
+0.72
+],
+5766,
+7
+],
+"folding_screen": [
+"Three-leaf screen papered with superseded charts, a necktie over the last leaf",
+[
+1.67,
+0.37,
+1.76
+],
+2332,
+9
+],
+"umbrella_stand": [
+"Stand for two ranging poles, a stick, a roll of chart, and an umbrella last used on day 1",
+[
+0.38,
+0.29,
+1.62
+],
+3970,
+11
+],
+"supper_trolley": [
+"Two-tier supper trolley: one plate under a cover, one glass, a napkin in its ring, a card about dress",
+[
+0.86,
+0.45,
+0.9
+],
+8466,
+16
+]
+}

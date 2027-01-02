@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://places/armillary/props/furniture/materials/leather_worn.gdshader" id="s"]
+[ext_resource type="Texture2D" path="res://places/armillary/props/furniture/tex/grain.jpg" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/shared/materials/furniture_leather_nor.jpg" id="t1"]
+
+[resource]
+shader = ExtResource("s")
+shader_parameter/grain = ExtResource("t0")
+shader_parameter/bump = ExtResource("t1")
+shader_parameter/dye = Color(0.1, 0.175, 0.14, 1)
+shader_parameter/hide = Color(0.33, 0.31, 0.21, 1)
+shader_parameter/rough = 0.5
+shader_parameter/depth = 0.4
+shader_parameter/tile = 0.17

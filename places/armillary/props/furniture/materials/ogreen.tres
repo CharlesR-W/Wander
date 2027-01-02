@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://places/armillary/props/furniture/materials/wood_worn.gdshader" id="s"]
+[ext_resource type="Texture2D" path="res://places/armillary/materials/tex/joinery_h_diff.jpg" id="t0"]
+[ext_resource type="Texture2D" path="res://places/armillary/materials/tex/joinery_h_nor.jpg" id="t1"]
+[ext_resource type="Texture2D" path="res://places/armillary/materials/tex/joinery_h_rough.jpg" id="t2"]
+
+[resource]
+shader = ExtResource("s")
+shader_parameter/albedo = ExtResource("t0")
+shader_parameter/bump = ExtResource("t1")
+shader_parameter/rough_tex = ExtResource("t2")
+shader_parameter/scale = Vector2(0.77, 0.77)
+shader_parameter/tint = Color(0.34, 0.41, 0.36, 1)
+shader_parameter/pale = Color(0.52, 0.42, 0.3, 1)
+shader_parameter/keep = 1.0
+shader_parameter/rough = 0.72
+shader_parameter/depth = 0.3

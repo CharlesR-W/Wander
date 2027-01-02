@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+texture_filter = 5
+albedo_color = Color(0.7, 0.65, 0.54, 1)
+roughness = 0.95
+metallic = 0.0
+metallic_specular = 0.2
+cull_mode = 2
