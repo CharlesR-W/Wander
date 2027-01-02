@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/lamp_change.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/canvas.tres" id="m_canvas"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/kraft.tres" id="m_kraft"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/labels.tres" id="m_labels"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/rope.tres" id="m_rope"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/glass.tres" id="m_glass"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+
+
+[node name="LampChange" type="StaticBody3D"]
+metadata/summary = "Dust sheet, a carton of lamps and two bulbs, one of them a dud. 2.16 x 1.62 x 0.22 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_canvas")
+surface_material_override/1 = ExtResource("m_kraft")
+surface_material_override/2 = ExtResource("m_labels")
+surface_material_override/3 = ExtResource("m_rope")
+surface_material_override/4 = ExtResource("m_glass")
+surface_material_override/5 = ExtResource("m_brass")

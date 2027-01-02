@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/curtain.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/iron.tres" id="m_iron"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/canvas.tres" id="m_canvas"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(1.25, 2.3, 0.12)
+
+[node name="Curtain" type="StaticBody3D"]
+metadata/summary = "Canvas curtain on a brass rail, half drawn. 2.01 x 0.19 x 2.66 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_brass")
+surface_material_override/1 = ExtResource("m_iron")
+surface_material_override/2 = ExtResource("m_canvas")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.15, 0)
+shape = SubResource("b0")

@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/rack_jars.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/iron.tres" id="m_iron"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/stoneware.tres" id="m_stoneware"]
+[ext_resource type="Material" path="res://places/armillary/materials/cork_local.tres" id="m_cork"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/labels.tres" id="m_labels"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/plum.tres" id="m_plum"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/glass.tres" id="m_glass"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/tinplate.tres" id="m_tinplate"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/beet.tres" id="m_beet"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/gherkin.tres" id="m_gherkin"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/apricot.tres" id="m_apricot"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/honey.tres" id="m_honey"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/lentil.tres" id="m_lentil"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/rice.tres" id="m_rice"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/bottle_green.tres" id="m_bottle_green"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/herb.tres" id="m_herb"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(1.36, 2.02, 0.42)
+
+[node name="RackJars" type="StaticBody3D"]
+metadata/summary = "Open oak rack of preserves, crocks and bottles, labelled in one hand; one jar's label came off. 1.34 x 0.41 x 2.05 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_oak_uv")
+surface_material_override/1 = ExtResource("m_brass")
+surface_material_override/2 = ExtResource("m_iron")
+surface_material_override/3 = ExtResource("m_stoneware")
+surface_material_override/4 = ExtResource("m_cork")
+surface_material_override/5 = ExtResource("m_labels")
+surface_material_override/6 = ExtResource("m_plum")
+surface_material_override/7 = ExtResource("m_glass")
+surface_material_override/8 = ExtResource("m_tinplate")
+surface_material_override/9 = ExtResource("m_beet")
+surface_material_override/10 = ExtResource("m_gherkin")
+surface_material_override/11 = ExtResource("m_apricot")
+surface_material_override/12 = ExtResource("m_honey")
+surface_material_override/13 = ExtResource("m_lentil")
+surface_material_override/14 = ExtResource("m_rice")
+surface_material_override/15 = ExtResource("m_bottle_green")
+surface_material_override/16 = ExtResource("m_herb")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.01, 0)
+shape = SubResource("b0")

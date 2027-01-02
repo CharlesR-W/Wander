@@ -1,0 +1,9 @@
+newmtl brass
+Kd .8 .8 .8
+
+newmtl iron
+Kd .8 .8 .8
+
+newmtl canvas
+Kd .8 .8 .8
+

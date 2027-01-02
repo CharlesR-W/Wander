@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/shelf_low.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/stoneware.tres" id="m_stoneware"]
+[ext_resource type="Material" path="res://places/armillary/materials/cork_local.tres" id="m_cork"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/labels.tres" id="m_labels"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/kraft.tres" id="m_kraft"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/paper_art.tres" id="m_paper_art"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/tinplate.tres" id="m_tinplate"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/honey.tres" id="m_honey"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/glass.tres" id="m_glass"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/apricot.tres" id="m_apricot"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/gherkin.tres" id="m_gherkin"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(1.76, 0.8, 0.38)
+
+[node name="ShelfLow" type="StaticBody3D"]
+metadata/summary = "Waist-high oak shelf for the window side. 1.74 x 0.36 x 0.83 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_oak_uv")
+surface_material_override/1 = ExtResource("m_brass")
+surface_material_override/2 = ExtResource("m_stoneware")
+surface_material_override/3 = ExtResource("m_cork")
+surface_material_override/4 = ExtResource("m_labels")
+surface_material_override/5 = ExtResource("m_kraft")
+surface_material_override/6 = ExtResource("m_paper_art")
+surface_material_override/7 = ExtResource("m_tinplate")
+surface_material_override/8 = ExtResource("m_honey")
+surface_material_override/9 = ExtResource("m_glass")
+surface_material_override/10 = ExtResource("m_apricot")
+surface_material_override/11 = ExtResource("m_gherkin")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.4, 0)
+shape = SubResource("b0")

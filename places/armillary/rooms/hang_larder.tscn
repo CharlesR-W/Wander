@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/hang_larder.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="m_steel_bright"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/iron.tres" id="m_iron"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/straw.tres" id="m_straw"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/onion.tres" id="m_onion"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/garlic.tres" id="m_garlic"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/ham.tres" id="m_ham"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/rope.tres" id="m_rope"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/herb.tres" id="m_herb"]
+
+
+[node name="HangLarder" type="StaticBody3D"]
+metadata/summary = "Rail of onions, garlic, two hams and drying herbs, to hang under a tie beam. 1.70 x 0.20 x 0.68 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_steel_bright")
+surface_material_override/1 = ExtResource("m_iron")
+surface_material_override/2 = ExtResource("m_straw")
+surface_material_override/3 = ExtResource("m_onion")
+surface_material_override/4 = ExtResource("m_garlic")
+surface_material_override/5 = ExtResource("m_ham")
+surface_material_override/6 = ExtResource("m_rope")
+surface_material_override/7 = ExtResource("m_herb")

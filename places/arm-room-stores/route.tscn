@@ -1,0 +1,280 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+
+; markers in the drum's frame (aim_at too)
+[node name="Route" type="Node3D"]
+
+[node name="A_Axis" type="Marker3D" parent="."]
+position = Vector3(0.3, 0.7, -0.9)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0, 2.2, -14)
+
+[node name="B_Desk" type="Marker3D" parent="."]
+position = Vector3(-1.9, 0.7, -2)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-3, 0.1, -1.7)
+
+[node name="C_TinsWide" type="Marker3D" parent="."]
+position = Vector3(1.1, 0.7, -4.2)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-2.9, 0.1, -4.9)
+
+[node name="D_TinsClose" type="Marker3D" parent="."]
+position = Vector3(-1.5, 0.7, -4.9)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-2.9, 0.3, -5.1)
+
+[node name="E_LarderNook" type="Marker3D" parent="."]
+position = Vector3(0.2, 0.7, -6.6)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-1.6, -0.4, -9.2)
+
+[node name="F_Sundries" type="Marker3D" parent="."]
+position = Vector3(-0.5, 0.7, -7.9)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.55, -0.5, -9.4)
+
+[node name="G_StairUp" type="Marker3D" parent="."]
+position = Vector3(1.6, 2.43, -10.2)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.9, 1.7, -15)
+
+[node name="H_Coffee" type="Marker3D" parent="."]
+position = Vector3(-1, 2.43, -11)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-3.1, 1.6, -11.6)
+
+[node name="I_Roaster" type="Marker3D" parent="."]
+position = Vector3(1.2, 2.43, -12.6)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.3, 1.5, -15)
+
+[node name="J_Cistern" type="Marker3D" parent="."]
+position = Vector3(-0.9, 2.43, -14.3)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-2.7, 1.9, -15.1)
+
+[node name="K_Riser" type="Marker3D" parent="."]
+position = Vector3(0.3, 2.43, -16.4)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0.9, 1.3, -19.6)
+
+[node name="L_Spares" type="Marker3D" parent="."]
+position = Vector3(-1.6, 4.16, -20)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-1.3, 3.6, -26)
+
+[node name="M_Drawers" type="Marker3D" parent="."]
+position = Vector3(-1.2, 4.16, -22.6)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-3, 3.4, -23.5)
+
+[node name="N_Ladder" type="Marker3D" parent="."]
+position = Vector3(-1, 4.16, -22.6)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0.6, 3.7, -25)
+
+[node name="O_Bed" type="Marker3D" parent="."]
+position = Vector3(-0.9, 4.16, -26.2)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0.9, 3.1, -28.8)
+
+[node name="P_BedClose" type="Marker3D" parent="."]
+position = Vector3(0.4, 4.16, -27.2)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0.6, 3.1, -28.7)
+
+[node name="Q_LookBack" type="Marker3D" parent="."]
+position = Vector3(0.1, 4.16, -26.9)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.3, 1.6, -13)
+
+[node name="R_LookBack2" type="Marker3D" parent="."]
+position = Vector3(-1.2, 2.43, -16.2)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0.4, 0.9, -9)
+
+[node name="S_Slot" type="Marker3D" parent="."]
+position = Vector3(0.6, 0.7, -3.2)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(3.4, 0.5, -4.8)
+
+[node name="W01_Desk" type="Marker3D" parent="."]
+position = Vector3(-1.9, -0.92, -1.9)
+script = ExtResource("marker")
+kind = "waypoint"
+aim = true
+aim_at = Vector3(-1.9, -0.92, -2.9)
+order = 1
+
+[node name="W02_Tins" type="Marker3D" parent="."]
+position = Vector3(-1.5, -0.92, -4.7)
+script = ExtResource("marker")
+kind = "waypoint"
+aim = true
+aim_at = Vector3(-1.5, -0.92, -5.7)
+order = 2
+
+[node name="W03_Nook" type="Marker3D" parent="."]
+position = Vector3(-0.6, -0.92, -8.1)
+script = ExtResource("marker")
+kind = "waypoint"
+aim = true
+aim_at = Vector3(-0.6, -0.92, -9.1)
+order = 3
+
+[node name="W04_Foot1" type="Marker3D" parent="."]
+position = Vector3(1.6, -0.92, -6.3)
+script = ExtResource("marker")
+kind = "waypoint"
+aim = true
+aim_at = Vector3(1.6, -0.92, -7.3)
+order = 4
+
+[node name="W05_Head1" type="Marker3D" parent="."]
+position = Vector3(1.6, 0.81, -10.6)
+script = ExtResource("marker")
+kind = "waypoint"
+aim = true
+aim_at = Vector3(1.6, 0.81, -11.6)
+order = 5
+
+[node name="W06_Coffee" type="Marker3D" parent="."]
+position = Vector3(-1.9, 0.81, -11.5)
+script = ExtResource("marker")
+kind = "waypoint"
+aim = true
+aim_at = Vector3(-1.9, 0.81, -12.5)
+order = 6
+
+[node name="W07_RoasterFront" type="Marker3D" parent="."]
+position = Vector3(0.6, 0.81, -13)
+script = ExtResource("marker")
+kind = "waypoint"
+aim = true
+aim_at = Vector3(0.6, 0.81, -14)
+order = 7
+
+[node name="W08_Cistern" type="Marker3D" parent="."]
+position = Vector3(-1.3, 0.81, -15.1)
+script = ExtResource("marker")
+kind = "waypoint"
+aim = true
+aim_at = Vector3(-1.3, 0.81, -16.1)
+order = 8
+
+[node name="W09_Drums" type="Marker3D" parent="."]
+position = Vector3(1.5, 0.81, -18)
+script = ExtResource("marker")
+kind = "waypoint"
+aim = true
+aim_at = Vector3(1.5, 0.81, -19)
+order = 9
+
+[node name="W10_Foot2" type="Marker3D" parent="."]
+position = Vector3(-1.6, 0.81, -16.2)
+script = ExtResource("marker")
+kind = "waypoint"
+aim = true
+aim_at = Vector3(-1.6, 0.81, -17.2)
+order = 10
+
+[node name="W11_Head2" type="Marker3D" parent="."]
+position = Vector3(-1.6, 2.54, -20.5)
+script = ExtResource("marker")
+kind = "waypoint"
+aim = true
+aim_at = Vector3(-1.6, 2.54, -21.5)
+order = 11
+
+[node name="W12_Drawers" type="Marker3D" parent="."]
+position = Vector3(-1.8, 2.54, -23.2)
+script = ExtResource("marker")
+kind = "waypoint"
+aim = true
+aim_at = Vector3(-1.8, 2.54, -24.2)
+order = 12
+
+[node name="W13_Ladder" type="Marker3D" parent="."]
+position = Vector3(-0.6, 2.54, -24.8)
+script = ExtResource("marker")
+kind = "waypoint"
+aim = true
+aim_at = Vector3(-0.6, 2.54, -25.8)
+order = 13
+
+[node name="W14_Bed" type="Marker3D" parent="."]
+position = Vector3(0.3, 2.54, -27.2)
+script = ExtResource("marker")
+kind = "waypoint"
+aim = true
+aim_at = Vector3(0.3, 2.54, -28.2)
+order = 14
+
+[node name="W15_DoorWest" type="Marker3D" parent="."]
+position = Vector3(-2.9, 2.54, -27.13)
+script = ExtResource("marker")
+kind = "waypoint"
+aim = true
+aim_at = Vector3(-2.9, 2.54, -28.13)
+order = 15
+
+[node name="C2_Week" type="Marker3D" parent="."]
+position = Vector3(0.9, 0.75, -2.3)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0.4, -0.15, -3.5)
+
+[node name="H2_Tasting" type="Marker3D" parent="."]
+position = Vector3(0.5, 2.2, -11.3)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.35, 1.45, -12.3)
+
+[node name="N2_Bulbs" type="Marker3D" parent="."]
+position = Vector3(-0.5, 4.1, -23.6)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0.4, 2.6, -24.8)

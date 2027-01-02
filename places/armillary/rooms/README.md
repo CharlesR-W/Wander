@@ -69,3 +69,21 @@ energy = 1.5
 [node name="Under7" parent="<shell>/Lamps"]
 energy = 1.5
 ```
+
+## Stores (`stores.tscn`)
+
+Furnishing only, in the drum's own frame: origin at the centre of the start disc, +X the window slot, −Z onward. Bench: `places/arm-room-stores`.
+
+- **Instance it** either as a child of the `drum_stores.tscn` node with no transform, or as a sibling at `position = Vector3(9.79, 7.09, -39.18)`, `rotation_degrees = Vector3(0, -14.036, 0)`. (The drum scene carries that yaw itself; the room does not.)
+- **Brings** lamps, reflection probes, `Indoors`, `StormShelter`, storm bed and one creak. It does not bring the storm; set `cloud_steps = 40` on that.
+- **Hand-edit the scene.** Only the stock (racks, low shelf, hangings, curtain, week table, tasting table, dust sheet) is generated: `uv run --with numpy --with pillow python places/armillary/rooms/gen/stock.py` from the repo root. The racks read from both sides and can be reused in other rooms.
+- **Landing:** `IndoorsLanding` and `ShelterLanding` cover the west gondola landing. Drop them if the assembler covers it.
+
+### Lessons for the other drums
+
+- **Tilt the `Indoors` boxes with the drum** (rotation x = its lean) and make them cover the whole circle, 7.6 × 7.6 m, overlapping 0.4 m, `probe_blend = 0.05`. Level boxes miss the vault and fade at the floor, and the storm's blue then gets in: teal floors, white ribs, seams across props. The box corners stick out of the hull, so check nearby exterior surfaces in the assembled ship.
+- **Reflection probes stay level**, one per terrace, `ambient_mode = 0`, `reflections = false` on the `Indoors`.
+- **Pools need little fill:** `base_ambient_energy` 0.085 and pendant `spill` 0.025. At 0.16 and 0.05 the cream wall was evenly beige and the room looked ambient-lit.
+- **Break the axis with things that stand out from the wall**: racks across the drum, a table in the middle of the floor, something hung under a tie beam. Pieces along the walls only leave a tunnel of ribs over a bare floor.
+- **One used thing in the middle of each terrace, under a lamp**, did more than more stock along the walls.
+- Wall pieces on the left sit at yaw about 84 (+Z props) or −95.5 (−Z props); the wall line at a level is x = √(12.25 − ((level − 0.1756·run)·0.985)²).
