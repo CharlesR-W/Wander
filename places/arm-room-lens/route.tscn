@@ -1,0 +1,254 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+
+; written by rooms/gen/lens_layout.py
+[node name="Route" type="Node3D"]
+
+[node name="01_floor_glass" type="Marker3D" parent="."]
+position = Vector3(1.250, 2.720, 0.850)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.100, 1.100, -0.200)
+fov = 70.0
+
+[node name="02_survey_camera" type="Marker3D" parent="."]
+position = Vector3(1.200, 5.820, -4.973)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.300, 5.200, -1.573)
+fov = 65.0
+
+[node name="03_eyepiece" type="Marker3D" parent="."]
+position = Vector3(1.200, 8.920, -4.153)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.400, 8.100, -1.853)
+fov = 65.0
+
+[node name="04_plates" type="Marker3D" parent="."]
+position = Vector3(0.700, 8.920, -4.153)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.600, 8.500, -6.653)
+fov = 65.0
+
+[node name="05_darkroom" type="Marker3D" parent="."]
+position = Vector3(-0.700, 12.020, -4.432)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0.500, 11.500, -7.832)
+fov = 65.0
+
+[node name="06_comparator" type="Marker3D" parent="."]
+position = Vector3(-0.900, 15.120, -4.420)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0.100, 14.500, -8.320)
+fov = 70.0
+
+[node name="07_slot_chair" type="Marker3D" parent="."]
+position = Vector3(1.200, 18.220, -6.907)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.600, 17.600, -10.707)
+fov = 65.0
+
+[node name="08_navigator" type="Marker3D" parent="."]
+position = Vector3(0.900, 21.320, -12.287)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(0.000, 20.500, -8.787)
+fov = 65.0
+
+[node name="09_bedroll" type="Marker3D" parent="."]
+position = Vector3(-0.600, 21.200, -11.087)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-2.300, 20.100, -12.287)
+fov = 60.0
+
+[node name="10_board" type="Marker3D" parent="."]
+position = Vector3(0.500, 24.420, -13.170)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-0.400, 24.200, -9.670)
+fov = 65.0
+
+[node name="11_flask_stones" type="Marker3D" parent="."]
+position = Vector3(-0.600, 24.420, -11.870)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(1.300, 23.300, -13.970)
+fov = 65.0
+
+[node name="20_well_down" type="Marker3D" parent="."]
+position = Vector3(2.100, 15.120, -4.470)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(2.000, 10.700, -6.432)
+fov = 75.0
+
+[node name="21_well_up" type="Marker3D" parent="."]
+position = Vector3(-1.200, 2.500, 1.500)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(-2.300, 6.600, -3.973)
+fov = 75.0
+
+[node name="23_arrive_7" type="Marker3D" parent="."]
+position = Vector3(1.000, 21.320, -11.687)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(1.700, 20.700, -12.987)
+fov = 65.0
+
+[node name="24_arrive_2" type="Marker3D" parent="."]
+position = Vector3(-1.400, 5.820, -3.673)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(1.000, 5.100, -5.373)
+fov = 70.0
+
+[node name="22_arrival_plate" type="Marker3D" parent="."]
+position = Vector3(1.200, 15.120, -6.220)
+script = ExtResource("marker")
+kind = "shot"
+aim = true
+aim_at = Vector3(3.300, 15.100, -7.820)
+fov = 70.0
+
+[node name="W01" type="Marker3D" parent="."]
+position = Vector3(2.500, 1.100, 1.150)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="W02" type="Marker3D" parent="."]
+position = Vector3(-0.300, 1.100, 1.300)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="W03" type="Marker3D" parent="."]
+position = Vector3(-2.100, 1.100, 1.350)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="W04" type="Marker3D" parent="."]
+position = Vector3(-2.000, 4.200, -4.673)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="W05" type="Marker3D" parent="."]
+position = Vector3(1.250, 4.200, -3.273)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="W06" type="Marker3D" parent="."]
+position = Vector3(2.100, 4.200, -0.223)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="W07" type="Marker3D" parent="."]
+position = Vector3(2.000, 7.300, -6.153)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="W08" type="Marker3D" parent="."]
+position = Vector3(-1.250, 7.300, -3.653)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="W09" type="Marker3D" parent="."]
+position = Vector3(-2.100, 7.300, -1.703)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="W10" type="Marker3D" parent="."]
+position = Vector3(-2.000, 10.400, -7.632)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="W11" type="Marker3D" parent="."]
+position = Vector3(1.250, 10.400, -5.132)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="W12" type="Marker3D" parent="."]
+position = Vector3(2.100, 10.400, -3.182)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="W13" type="Marker3D" parent="."]
+position = Vector3(2.000, 13.500, -9.120)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="W14" type="Marker3D" parent="."]
+position = Vector3(-1.250, 13.500, -6.620)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="W15" type="Marker3D" parent="."]
+position = Vector3(-2.100, 13.500, -4.670)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="W16" type="Marker3D" parent="."]
+position = Vector3(-2.000, 16.600, -10.607)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="W17" type="Marker3D" parent="."]
+position = Vector3(1.250, 16.600, -8.107)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="W18" type="Marker3D" parent="."]
+position = Vector3(2.100, 16.600, -6.157)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="W19" type="Marker3D" parent="."]
+position = Vector3(2.000, 19.700, -12.087)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="W20" type="Marker3D" parent="."]
+position = Vector3(-1.250, 19.700, -9.587)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="W21" type="Marker3D" parent="."]
+position = Vector3(-2.100, 19.700, -7.637)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="W22" type="Marker3D" parent="."]
+position = Vector3(-2.000, 22.800, -13.570)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="W23" type="Marker3D" parent="."]
+position = Vector3(1.250, 22.800, -11.070)
+script = ExtResource("marker")
+kind = "waypoint"
+
+[node name="W24" type="Marker3D" parent="."]
+position = Vector3(2.500, 22.800, -11.570)
+script = ExtResource("marker")
+kind = "waypoint"

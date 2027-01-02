@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/chart_bin.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_greygreen_local.tres" id="m_steel_greygreen"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_local.tres" id="m_paper"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(0.3, 0.4, 0.3)
+
+[node name="ChartBin" type="StaticBody3D"]
+metadata/summary = "Wire basket of spoiled sheets, three of which missed. 0.82 x 0.55 x 0.49 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_steel_greygreen")
+surface_material_override/1 = ExtResource("m_paper")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.2, 0)
+shape = SubResource("b0")

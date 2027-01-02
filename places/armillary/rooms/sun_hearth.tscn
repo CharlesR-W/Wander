@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+; The lived-in middle of the Sun hall: drawing table and reading corner, each under its own lamp.
+; Hand-written. Origin: hall centre, floor of the gallery (the hall floor is at y = -4), same frame as sun_hall.tscn.
+
+[ext_resource type="PackedScene" path="res://places/armillary/props/charting/chart_table.tscn" id="table"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/personal/rug.tscn" id="rug"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/armchair_wing.tscn" id="chair"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/footstool.tscn" id="foot"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/lamp_standard.tscn" id="lamp"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/side_table.tscn" id="side"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/bookcase_revolving.tscn" id="books"]
+
+[node name="SunHearth" type="Node3D"]
+
+[node name="ChartTable" parent="." instance=ExtResource("table")]
+position = Vector3(3.9, -4, 0.9)
+rotation_degrees = Vector3(0, -78, 0)
+
+[node name="Rug" parent="." instance=ExtResource("rug")]
+position = Vector3(2.0, -3.995, 4.1)
+rotation_degrees = Vector3(0, 20, 0)
+scale = Vector3(1.7, 1, 1.5)
+
+[node name="Chair" parent="." instance=ExtResource("chair")]
+position = Vector3(2.35, -4, 4.85)
+rotation_degrees = Vector3(0, -155, 0)
+
+[node name="Foot" parent="." instance=ExtResource("foot")]
+position = Vector3(1.95, -4, 3.95)
+rotation_degrees = Vector3(0, -150, 0)
+
+[node name="Lamp" parent="." instance=ExtResource("lamp")]
+position = Vector3(3.1, -4, 4.45)
+rotation_degrees = Vector3(0, -140, 0)
+energy = 4.0
+light_range = 7.0
+
+[node name="Side" parent="." instance=ExtResource("side")]
+position = Vector3(1.6, -4, 5.2)
+rotation_degrees = Vector3(0, 20, 0)
+
+[node name="Books" parent="." instance=ExtResource("books")]
+position = Vector3(3.45, -4, 5.3)
+rotation_degrees = Vector3(0, -110, 0)

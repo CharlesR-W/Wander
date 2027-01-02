@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/helm_bob_rose.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+
+
+[node name="HelmBobRose" type="StaticBody3D"]
+metadata/summary = "Ceiling rose of helm_bob. 0.18 x 0.18 x 0.04 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_brass")

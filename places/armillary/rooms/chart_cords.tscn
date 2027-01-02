@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/chart_cords.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/rope.tres" id="m_rope"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+
+
+[node name="ChartCords" type="StaticBody3D"]
+metadata/summary = "Two cords with rings for hanging a map rail from a beam. 2.64 x 0.04 x 0.77 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_rope")
+surface_material_override/1 = ExtResource("m_brass")

@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/chart_stand.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(1.18, 1.95, 0.1)
+
+[node name="ChartStand" type="StaticBody3D"]
+metadata/summary = "Oak stand for one framed sheet; put the sheet at the same position. 1.18 x 0.56 x 1.99 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_oak_uv")
+surface_material_override/1 = ExtResource("m_brass")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1, -0.04)
+shape = SubResource("b0")

@@ -115,3 +115,37 @@ Furnishing only, in the drum's own frame: origin at the centre of the start disc
 - **Lamps:** the chair and cot lamps are overridden through `[editable path]` at the end of the scene. Keep the answer key lamp's `spill` at 0: its spill light shows in the end glass as a white moon.
 - **Sound (dB):** storm bed −23, creak −21, sferics at the receivers −17, chorus at the horns −16, tape loop call −11, whistler from the horns −7.
 - **Hand-edit the scene.** The sign, tape loop, rolls, baffle, flex, answer key and aerial feeders are generated: `uv run --with numpy --with pillow python places/armillary/rooms/gen/listen_bits.py` from the repo root. The flex and feeders are in the drum's frame and fit only this drum.
+
+## Helm (`helm.tscn`)
+
+Furnishing only, in the drum's own frame: origin at the centre of the start disc, −X the window slot, −Z onward and down to the glass. Bench: `places/arm-room-helm`.
+
+- **Instance it** as a child of the `drum_helm.tscn` node with no transform, or as a sibling at `position = Vector3(105.96, -46.19, 18.13)`, `rotation_degrees = Vector3(0, -99.708, 0)`.
+- **Set `bilge_energy = 0.5` on the drum instance**, as for the Listening room; `cloud_steps = 40` on the storm.
+- **Brings** lamps, three reflection probes, five `Indoors`, `ShelterDrum`, the storm bed and a creak. `IndoorsLanding` and `ShelterLanding` cover the gondola landing at the entry door: drop them if the assembler covers it.
+- **Lamps:** the chart desk's own lamp is raised to 1.0 through `[editable path="ChartDesk"]` at the end of the scene. The other levels are set on the instances. Keep the glass end dimmer than the terraces above it, or the storm disappears behind reflections.
+- **Flight controls** are `helm_pedestal` (three loop-current levers, two trim wheels, heading card 072), not the wheel in `props/stores/helm_controls`. Place only one of the two in the ship.
+- **Berth:** the shell's sleeping berth (`berths`, edge 1) is behind the forty dials. Closing it in the shell would be cleaner.
+- **Passages that are only just wide enough:** behind the pilot's chair (`LampWatch` to `WatchTable`) and round the armchair on terrace 4. Run `walk` after moving anything there.
+- **Ribs cross the plain wall every 2 m and slant.** Hang things midway between two: run × 0.9189 − level × 0.3946 = 8, 10, 18, 20.
+- **Hand-edit the scene.** The pedestal, tilt bob, stair lockers and conduits are generated: `uv run --with numpy --with pillow python places/armillary/rooms/gen/helm_bits.py` from the repo root. The lockers fit this drum's stairs, the bob's line (4.65 m) fits its place by the chair, and the conduits are in the drum's frame.
+
+## Lens room (`lens.tscn`)
+
+Furnishing only, for the steep drum: eight floors climbed by stairs. Bench: `places/arm-room-lens`. Floors, from the ground door up: floor glass, survey camera, eyepiece and plates, darkroom, comparator, chair at the slot, navigator's table, wiped board.
+
+- **Instance it** as a child of the `drum_lens.tscn` node with no transform, or as a sibling at `position = Vector3(-38.26, -98.33, -27.36)`, `rotation_degrees = Vector3(0, -125.569, 0)`. (The drum scene carries that yaw itself; the room does not.)
+- **Set `bilge_energy = 0.35` on the drum instance.** At its default of 2.2 the lowest floor is washed orange and the floor glass no longer reads.
+- **Brings** lamps, eight reflection probes, four tilted `Indoors`, `ShelterDrum`, storm bed and one creak. It does not bring the storm; set `cloud_steps = 40` on that.
+- **Landings:** `IndoorsLandingLow/High` and `ShelterLandingLow/High` cover the landings outside the floor 1 and floor 8 doors. Drop them if the assembler covers those.
+- **Lamps:** overridden through `[editable path]`. Keep `spill = 0` and `light_specular = 0` on the pendants' `Pool`: otherwise each shows in the slot glass, from several floors away, as a white ball.
+- **Don't hand-edit the scene.** The layout is generated: edit `gen/lens_floors.py` (contents) or `gen/lens_layout.py` (frame, lamps, probes, markers), then run `python3 places/armillary/rooms/gen/lens_layout.py` from the repo root. It also writes the bench's `route.tscn`. The floor plates and the knock card come from `uv run --with pillow python places/armillary/rooms/gen/lens_bits.py`.
+
+### What a tower needs that a gallery does not
+
+- **Work per floor, not along an axis.** The generator places things as (x, metres north of the floor's centre, height above it), since each floor's centre shifts with the lean.
+- **The stairs own the plan.** They arrive at the north on one side and leave from the south on the other, swapping sides each floor, so the route crosses every floor diagonally. Put the ensemble beside that diagonal and keep the last stair tread and the next stair foot clear. Run `walk` after every move; most first placements blocked it.
+- **Arrivals have no floor to furnish.** On odd floors the stair comes up against the north-east wall. A small lamp and one object on the wainscot ledge (top at 0.92 m) give the climber something to see.
+- **Light leaks between floors** through the stair wells and the slot, so use fewer, lower pendants than in a gallery: one pool per floor, plus the ledge lamp.
+- **One probe per floor, level; `Indoors` tilted** along the drum's axis, each box covering about two floors.
+- **Number the floors.** They look alike from the stairs, so each has an enamel plate on the arrival side.

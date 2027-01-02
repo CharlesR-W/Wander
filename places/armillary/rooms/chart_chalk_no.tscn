@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/chart_chalk_no.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/chart_chalk.tres" id="m_chart_chalk"]
+
+
+[node name="ChartChalkNo" type="StaticBody3D"]
+metadata/summary = "Chalk on the floor; read from +Z. 0.62 x 0.62 x 0.00 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_chart_chalk")

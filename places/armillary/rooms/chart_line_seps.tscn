@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/chart_line_seps.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/rope.tres" id="m_rope"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/chart_seps.tres" id="m_chart_seps"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/deal_uv.tres" id="m_deal_uv"]
+
+
+[node name="ChartLineSeps" type="StaticBody3D"]
+metadata/summary = "Three separations of one map drying on a cord, one ink each. Origin at the cord's ends; hangs 0.7 m. 3.23 x 0.11 x 0.67 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_rope")
+surface_material_override/1 = ExtResource("m_brass")
+surface_material_override/2 = ExtResource("m_chart_seps")
+surface_material_override/3 = ExtResource("m_deal_uv")

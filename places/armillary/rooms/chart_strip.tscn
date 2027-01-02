@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/chart_strip.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/chart_strip.tres" id="m_chart_strip"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_local.tres" id="m_paper"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/rope.tres" id="m_rope"]
+
+
+[node name="ChartStrip" type="StaticBody3D"]
+metadata/summary = "The whole flight on one strip, 117 days drawn upward, the rest of the roll blank. Origin at the roller; hangs down 6.5 m. 0.72 x 0.11 x 7.22 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_chart_strip")
+surface_material_override/1 = ExtResource("m_paper")
+surface_material_override/2 = ExtResource("m_oak_uv")
+surface_material_override/3 = ExtResource("m_brass")
+surface_material_override/4 = ExtResource("m_rope")

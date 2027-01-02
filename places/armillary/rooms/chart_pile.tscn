@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/chart_pile.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_local.tres" id="m_paper"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/chart_seps.tres" id="m_chart_seps"]
+[ext_resource type="Material" path="res://places/armillary/materials/slate_local.tres" id="m_slate"]
+
+
+[node name="ChartPile" type="StaticBody3D"]
+metadata/summary = "Pile of flat proofs with two stones on it. 1.04 x 0.86 x 0.08 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_paper")
+surface_material_override/1 = ExtResource("m_chart_seps")
+surface_material_override/2 = ExtResource("m_slate")

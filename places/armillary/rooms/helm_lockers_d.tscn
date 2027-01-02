@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/rooms/mesh/helm_lockers_d.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_local.tres" id="m_enamel_green"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+[ext_resource type="Material" path="res://places/armillary/rooms/materials/helm_paper.tres" id="m_helm_paper"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(1.68, 1.478, 0.04)
+
+[node name="HelmLockersD" type="StaticBody3D"]
+metadata/summary = "The same for the last, taller flight, falling to -X: lamps. Front +Z. 3.36 x 0.07 x 2.53 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_oak_uv")
+surface_material_override/1 = ExtResource("m_enamel_green")
+surface_material_override/2 = ExtResource("m_brass")
+surface_material_override/3 = ExtResource("m_helm_paper")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(-0.84, 0.739, 0.02)
+shape = SubResource("b0")

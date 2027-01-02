@@ -1,0 +1,572 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://places/armillary/props/fittings/floor_glass.tscn" id="floor_glass"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/lamps/bulkhead_caged.tscn" id="bulkhead_caged"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/instruments/survey_camera.tscn" id="survey_camera"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/fittings/floor_glass_insert.tscn" id="floor_glass_insert"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/lamps/pendant_green.tscn" id="pendant_green"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/instruments/gravimeter.tscn" id="gravimeter"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/fittings/eyepiece_station.tscn" id="eyepiece_station"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/instruments/plate_rack.tscn" id="plate_rack"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/lamps/desk_brass.tscn" id="desk_brass"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/instruments/darkroom_corner.tscn" id="darkroom_corner"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/personal/tie_chair.tscn" id="tie_chair"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/lens_card_knock.tscn" id="lens_card_knock"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/instruments/stereo_comparator.tscn" id="stereo_comparator"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/display_frame_drying.tscn" id="display_frame_drying"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/personal/rug.tscn" id="rug"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/armchair_wing.tscn" id="armchair_wing"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/side_table.tscn" id="side_table"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/lamp_tripod.tscn" id="lamp_tripod"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/footstool.tscn" id="footstool"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/instruments/filings_frames.tscn" id="filings_frames"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/instruments/navigators_table.tscn" id="navigators_table"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/stool_drafting.tscn" id="stool_drafting"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/bedroll_rolled.tscn" id="bedroll_rolled"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/stores/crate_small.tscn" id="crate_small"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/charting/board_wiped.tscn" id="board_wiped"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/easel_small.tscn" id="easel_small"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/lamp_blackboard.tscn" id="lamp_blackboard"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/bench_plain.tscn" id="bench_plain"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/personal/find_stones.tscn" id="find_stones"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/coffee_flask.tscn" id="coffee_flask"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/lamp_standard.tscn" id="lamp_standard"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/umbrella_stand.tscn" id="umbrella_stand"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/personal/clocks.tscn" id="clocks"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/lens_plate_1.tscn" id="lens_plate_1"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/lens_plate_2.tscn" id="lens_plate_2"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/lens_plate_3.tscn" id="lens_plate_3"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/lens_plate_4.tscn" id="lens_plate_4"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/lens_plate_5.tscn" id="lens_plate_5"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/lens_plate_6.tscn" id="lens_plate_6"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/lens_plate_7.tscn" id="lens_plate_7"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/lens_plate_8.tscn" id="lens_plate_8"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/fittings/standard_lamp.tscn" id="standard_lamp"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/instruments/barograph.tscn" id="barograph"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/instruments/dip_circle.tscn" id="dip_circle"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/personal/find_coffee_rings.tscn" id="find_coffee_rings"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/furniture/coat_rail.tscn" id="coat_rail"]
+[ext_resource type="Script" path="res://places/armillary/parts/storm/storm_shelter.gd" id="storm_shelter_s"]
+[ext_resource type="Script" path="res://core/kit/indoors.gd" id="indoors_s"]
+[ext_resource type="Script" path="res://core/kit/ambient_zone.gd" id="ambient_zone_s"]
+[ext_resource type="AudioStream" path="res://places/armillary/parts/storm/audio/inside_windward.ogg" id="inside_windward"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/out_creak_mast.ogg" id="out_creak_mast"]
+
+[sub_resource type="CylinderShape3D" id="zone"]
+height = 31.0
+radius = 3.9
+
+; Furnishing of the Lens room drum, in the drum's own frame: point = (across, level, -run). Written by rooms/gen/lens_layout.py.
+[node name="LensRoom" type="Node3D"]
+
+; ---- Floor 1: the floor glass, alone, and the ground under it
+
+[node name="FloorGlass" parent="." instance=ExtResource("floor_glass")]
+position = Vector3(0.000, 1.100, -0.080)
+
+[node name="LampGlass" parent="." instance=ExtResource("bulkhead_caged")]
+position = Vector3(3.300, 2.850, -0.750)
+rotation_degrees = Vector3(0, 90, 0)
+energy = 0.22
+light_range = 3.6
+
+; ---- Floor 2: the survey camera over its own glass
+
+[node name="SurveyCamera" parent="." instance=ExtResource("survey_camera")]
+position = Vector3(-0.300, 4.200, -1.753)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CameraGlass" parent="." instance=ExtResource("floor_glass_insert")]
+position = Vector3(-0.300, 4.200, -1.753)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="LampCamera" parent="." instance=ExtResource("pendant_green")]
+position = Vector3(0.950, 6.860, -3.273)
+energy = 2.6
+light_range = 4.6
+drop = 0.5
+spill = 0.0
+
+[node name="Gravimeter" parent="." instance=ExtResource("gravimeter")]
+position = Vector3(2.000, 4.200, -4.773)
+rotation_degrees = Vector3(0, -40, 0)
+
+; ---- Floor 3: the camera's eyepiece, and the plates it has taken
+
+[node name="Eyepiece" parent="." instance=ExtResource("eyepiece_station")]
+position = Vector3(0.250, 7.300, -1.953)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="PlateRack" parent="." instance=ExtResource("plate_rack")]
+position = Vector3(-0.550, 7.300, -6.603)
+
+[node name="LampNegative" parent="." instance=ExtResource("desk_brass")]
+position = Vector3(-0.300, 8.600, -6.753)
+energy = 1.6
+light_range = 2.5
+spill = 0.0
+
+[node name="LampPlates" parent="." instance=ExtResource("pendant_green")]
+position = Vector3(-0.500, 9.960, -5.553)
+energy = 1.5
+light_range = 3.8
+drop = 0.35
+spill = 0.0
+
+[node name="LampEyepiece" parent="." instance=ExtResource("pendant_green")]
+position = Vector3(0.100, 9.960, -2.753)
+energy = 1.9
+light_range = 3.6
+drop = 0.8
+spill = 0.0
+
+; ---- Floor 4: the darkroom. Ruby light only
+
+[node name="Darkroom" parent="." instance=ExtResource("darkroom_corner")]
+position = Vector3(0.550, 10.400, -7.682)
+
+[node name="TieChair" parent="." instance=ExtResource("tie_chair")]
+position = Vector3(-1.000, 10.400, -4.832)
+rotation_degrees = Vector3(0, 150, 0)
+
+[node name="Knock" parent="." instance=ExtResource("lens_card_knock")]
+position = Vector3(0.980, 11.400, -6.932)
+
+; ---- Floor 5: the stereo comparator, and the prints drying behind it
+
+[node name="Comparator" parent="." instance=ExtResource("stereo_comparator")]
+position = Vector3(0.350, 13.500, -5.920)
+
+[node name="DryingFrame" parent="." instance=ExtResource("display_frame_drying")]
+position = Vector3(-0.600, 13.500, -9.220)
+rotation_degrees = Vector3(0, 14, 0)
+
+[node name="LampComparator" parent="." instance=ExtResource("pendant_green")]
+position = Vector3(0.450, 16.160, -6.320)
+energy = 2.4
+light_range = 3.6
+drop = 1.05
+spill = 0.0
+
+[node name="LampPrints" parent="." instance=ExtResource("pendant_green")]
+position = Vector3(-0.350, 16.160, -8.670)
+energy = 1.7
+light_range = 4.0
+drop = 0.35
+spill = 0.0
+
+; ---- Floor 6: a chair at the slot, for watching the rain go past
+
+[node name="Rug" parent="." instance=ExtResource("rug")]
+position = Vector3(-0.550, 16.600, -10.007)
+rotation_degrees = Vector3(0, 20, 0)
+
+[node name="Chair" parent="." instance=ExtResource("armchair_wing")]
+position = Vector3(-0.150, 16.600, -9.507)
+rotation_degrees = Vector3(0, 205, 0)
+
+[node name="SideTable" parent="." instance=ExtResource("side_table")]
+position = Vector3(0.750, 16.600, -9.857)
+rotation_degrees = Vector3(0, 200, 0)
+
+[node name="LampTripod" parent="." instance=ExtResource("lamp_tripod")]
+position = Vector3(0.750, 16.600, -9.057)
+rotation_degrees = Vector3(0, 243, 0)
+energy = 2.6
+
+[node name="Footstool" parent="." instance=ExtResource("footstool")]
+position = Vector3(-0.600, 16.600, -10.557)
+rotation_degrees = Vector3(0, 25, 0)
+
+[node name="Filings" parent="." instance=ExtResource("filings_frames")]
+position = Vector3(3.300, 16.600, -8.107)
+rotation_degrees = Vector3(0, -90, 0)
+
+; ---- Floor 7: the navigator's table, and a bedroll under the stair
+
+[node name="NavTable" parent="." instance=ExtResource("navigators_table")]
+position = Vector3(0.200, 19.700, -9.087)
+
+[node name="NavStool" parent="." instance=ExtResource("stool_drafting")]
+position = Vector3(0.100, 19.700, -10.037)
+rotation_degrees = Vector3(0, 30, 0)
+
+[node name="LampNav" parent="." instance=ExtResource("pendant_green")]
+position = Vector3(0.200, 22.360, -9.237)
+energy = 2.3
+light_range = 3.4
+drop = 1.05
+spill = 0.0
+
+[node name="Bedroll" parent="." instance=ExtResource("bedroll_rolled")]
+position = Vector3(-2.200, 19.700, -12.187)
+rotation_degrees = Vector3(0, 80, 0)
+
+[node name="BedrollCrate" parent="." instance=ExtResource("crate_small")]
+position = Vector3(-1.550, 19.700, -12.537)
+rotation_degrees = Vector3(0, 15, 0)
+
+[node name="LampBedroll" parent="." instance=ExtResource("desk_brass")]
+position = Vector3(-1.550, 19.980, -12.537)
+rotation_degrees = Vector3(0, 35, 0)
+energy = 1.2
+light_range = 2.8
+spill = 0.0
+
+; ---- Floor 8: the wiped board; then flask and stones by the door to the Inner car
+
+[node name="Board" parent="." instance=ExtResource("board_wiped")]
+position = Vector3(-0.300, 22.800, -9.870)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Easel" parent="." instance=ExtResource("easel_small")]
+position = Vector3(-0.300, 22.800, -9.870)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="LampBoard" parent="." instance=ExtResource("lamp_blackboard")]
+position = Vector3(-0.300, 24.860, -9.870)
+rotation_degrees = Vector3(0, 180, 0)
+energy = 1.3
+spill = 0.05
+
+[node name="Bench" parent="." instance=ExtResource("bench_plain")]
+position = Vector3(1.250, 22.800, -13.720)
+rotation_degrees = Vector3(0, -15, 0)
+
+[node name="Stones" parent="." instance=ExtResource("find_stones")]
+position = Vector3(1.600, 23.270, -13.650)
+rotation_degrees = Vector3(0, -15, 0)
+
+[node name="Flask" parent="." instance=ExtResource("coffee_flask")]
+position = Vector3(0.100, 22.800, -13.770)
+rotation_degrees = Vector3(0, 10, 0)
+
+[node name="LampStandard" parent="." instance=ExtResource("lamp_standard")]
+position = Vector3(2.300, 22.800, -13.720)
+energy = 1.2
+
+[node name="Umbrellas" parent="." instance=ExtResource("umbrella_stand")]
+position = Vector3(2.750, 22.800, -10.520)
+
+[node name="Clocks" parent="." instance=ExtResource("clocks")]
+position = Vector3(3.360, 21.450, -9.437)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="LampFilings" parent="." instance=ExtResource("pendant_green")]
+position = Vector3(2.300, 19.260, -6.407)
+energy = 1.2
+light_range = 3.6
+drop = 0.3
+spill = 0.0
+
+; ---- Enamel plates, one per floor, on the wall over the stair you came up by
+
+[node name="Plate1" parent="." instance=ExtResource("lens_plate_1")]
+position = Vector3(-3.300, 2.850, -0.550)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Plate2" parent="." instance=ExtResource("lens_plate_2")]
+position = Vector3(-3.380, 5.950, -3.173)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Plate3" parent="." instance=ExtResource("lens_plate_3")]
+position = Vector3(3.380, 9.050, -4.653)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Plate4" parent="." instance=ExtResource("lens_plate_4")]
+position = Vector3(-3.380, 12.150, -6.132)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Plate5" parent="." instance=ExtResource("lens_plate_5")]
+position = Vector3(3.380, 15.250, -7.620)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Plate6" parent="." instance=ExtResource("lens_plate_6")]
+position = Vector3(-3.380, 18.350, -9.107)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Plate7" parent="." instance=ExtResource("lens_plate_7")]
+position = Vector3(3.380, 21.450, -10.587)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Plate8" parent="." instance=ExtResource("lens_plate_8")]
+position = Vector3(-3.380, 24.550, -12.070)
+rotation_degrees = Vector3(0, 90, 0)
+
+; ---- Entrance: a lamp and a stool at the glass
+
+[node name="LampEntrance" parent="." instance=ExtResource("standard_lamp")]
+position = Vector3(2.150, 1.100, -0.720)
+rotation_degrees = Vector3(0, 200, 0)
+
+[node name="StoolGlass" parent="." instance=ExtResource("stool_drafting")]
+position = Vector3(1.450, 1.100, -0.720)
+rotation_degrees = Vector3(0, 20, 0)
+
+; ---- Something lit on the ledge at the top of each stair that comes up on the blind side
+
+[node name="Ledge3" parent="." instance=ExtResource("barograph")]
+position = Vector3(1.500, 8.220, -7.213)
+rotation_degrees = Vector3(0, -29, 0)
+
+[node name="LampArrive3" parent="." instance=ExtResource("desk_brass")]
+position = Vector3(1.950, 8.220, -6.953)
+rotation_degrees = Vector3(0, -29, 0)
+energy = 0.9
+light_range = 2.4
+spill = 0.0
+
+[node name="Ledge5" parent="." instance=ExtResource("dip_circle")]
+position = Vector3(1.500, 14.420, -10.180)
+rotation_degrees = Vector3(0, -29, 0)
+
+[node name="LampArrive5" parent="." instance=ExtResource("desk_brass")]
+position = Vector3(1.950, 14.420, -9.920)
+rotation_degrees = Vector3(0, -29, 0)
+energy = 0.9
+light_range = 2.4
+spill = 0.0
+
+[node name="Ledge7" parent="." instance=ExtResource("find_coffee_rings")]
+position = Vector3(1.500, 20.620, -13.147)
+rotation_degrees = Vector3(0, -29, 0)
+
+[node name="LampArrive7" parent="." instance=ExtResource("desk_brass")]
+position = Vector3(1.950, 20.620, -12.887)
+rotation_degrees = Vector3(0, -29, 0)
+energy = 0.9
+light_range = 2.4
+spill = 0.0
+
+[node name="Coat" parent="." instance=ExtResource("coat_rail")]
+position = Vector3(0.300, 4.200, -5.473)
+
+[node name="ShelterLandingLow" type="Node3D" parent="."]
+position = Vector3(5.2, 2.55, 0)
+script = ExtResource("storm_shelter_s")
+size = Vector3(2.9, 2.9, 1.9)
+
+[node name="IndoorsLandingLow" type="Node3D" parent="."]
+position = Vector3(5.2, 1.1, 0)
+script = ExtResource("indoors_s")
+size = Vector3(2.9, 2.9, 1.9)
+daylight = 0.2
+base_ambient = Color(0.62, 0.6, 0.6, 1)
+base_ambient_energy = 0.085
+storm_cast = 0.1
+exposure = 1.15
+saturation = 0.95
+reflections = false
+probe_blend = 0.05
+
+[node name="ShelterLandingHigh" type="Node3D" parent="."]
+position = Vector3(5.3, 24.25, -11.5)
+script = ExtResource("storm_shelter_s")
+size = Vector3(3.1, 2.9, 1.9)
+
+[node name="IndoorsLandingHigh" type="Node3D" parent="."]
+position = Vector3(5.3, 22.8, -11.5)
+script = ExtResource("indoors_s")
+size = Vector3(3.1, 2.9, 1.9)
+daylight = 0.2
+base_ambient = Color(0.62, 0.6, 0.6, 1)
+base_ambient_energy = 0.085
+storm_cast = 0.1
+exposure = 1.15
+saturation = 0.95
+reflections = false
+probe_blend = 0.05
+
+[node name="ShelterDrum" type="Node3D" parent="."]
+position = Vector3(0, 13.350, -6.388)
+rotation_degrees = Vector3(-25.57, 0, 0)
+script = ExtResource("storm_shelter_s")
+shape = 1
+size = Vector3(7.5, 31, 7.5)
+
+[node name="Indoors1" type="Node3D" parent="."]
+position = Vector3(0, 1.449, -4.906)
+rotation_degrees = Vector3(64.43, 0, 0)
+script = ExtResource("indoors_s")
+size = Vector3(7.6, 7.6, 8.05)
+daylight = 0.2
+base_ambient = Color(0.62, 0.6, 0.6, 1)
+base_ambient_energy = 0.085
+storm_cast = 0.1
+exposure = 1.15
+saturation = 0.95
+reflections = false
+probe_blend = 0.05
+
+[node name="Indoors2" type="Node3D" parent="."]
+position = Vector3(0, 8.350, -8.208)
+rotation_degrees = Vector3(64.43, 0, 0)
+script = ExtResource("indoors_s")
+size = Vector3(7.6, 7.6, 8.05)
+daylight = 0.2
+base_ambient = Color(0.62, 0.6, 0.6, 1)
+base_ambient_energy = 0.085
+storm_cast = 0.1
+exposure = 1.15
+saturation = 0.95
+reflections = false
+probe_blend = 0.05
+
+[node name="Indoors3" type="Node3D" parent="."]
+position = Vector3(0, 15.251, -11.510)
+rotation_degrees = Vector3(64.43, 0, 0)
+script = ExtResource("indoors_s")
+size = Vector3(7.6, 7.6, 8.05)
+daylight = 0.2
+base_ambient = Color(0.62, 0.6, 0.6, 1)
+base_ambient_energy = 0.085
+storm_cast = 0.1
+exposure = 1.15
+saturation = 0.95
+reflections = false
+probe_blend = 0.05
+
+[node name="Indoors4" type="Node3D" parent="."]
+position = Vector3(0, 22.152, -14.812)
+rotation_degrees = Vector3(64.43, 0, 0)
+script = ExtResource("indoors_s")
+size = Vector3(7.6, 7.6, 8.05)
+daylight = 0.2
+base_ambient = Color(0.62, 0.6, 0.6, 1)
+base_ambient_energy = 0.085
+storm_cast = 0.1
+exposure = 1.15
+saturation = 0.95
+reflections = false
+probe_blend = 0.05
+
+[node name="Probe1" type="ReflectionProbe" parent="."]
+position = Vector3(0.000, 2.550, -0.000)
+size = Vector3(7.4, 3.1999999999999997, 8.2)
+origin_offset = Vector3(0.1, 0.15, 0.6)
+box_projection = true
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="Probe2" type="ReflectionProbe" parent="."]
+position = Vector3(0.000, 5.650, -2.373)
+size = Vector3(7.4, 3.1999999999999997, 8.2)
+origin_offset = Vector3(0.1, 0.15, 0.6)
+box_projection = true
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="Probe3" type="ReflectionProbe" parent="."]
+position = Vector3(0.000, 8.750, -3.853)
+size = Vector3(7.4, 3.1999999999999997, 8.2)
+origin_offset = Vector3(0.1, 0.15, 0.6)
+box_projection = true
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="Probe4" type="ReflectionProbe" parent="."]
+position = Vector3(0.000, 11.850, -5.332)
+size = Vector3(7.4, 3.1999999999999997, 8.2)
+origin_offset = Vector3(0.1, 0.15, 0.6)
+box_projection = true
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="Probe5" type="ReflectionProbe" parent="."]
+position = Vector3(0.000, 14.950, -6.820)
+size = Vector3(7.4, 3.1999999999999997, 8.2)
+origin_offset = Vector3(0.1, 0.15, 0.6)
+box_projection = true
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="Probe6" type="ReflectionProbe" parent="."]
+position = Vector3(0.000, 18.050, -8.307)
+size = Vector3(7.4, 3.1999999999999997, 8.2)
+origin_offset = Vector3(0.1, 0.15, 0.6)
+box_projection = true
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="Probe7" type="ReflectionProbe" parent="."]
+position = Vector3(0.000, 21.150, -9.787)
+size = Vector3(7.4, 3.1999999999999997, 8.2)
+origin_offset = Vector3(0.1, 0.15, 0.6)
+box_projection = true
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="Probe8" type="ReflectionProbe" parent="."]
+position = Vector3(0.000, 25.050, -11.270)
+size = Vector3(7.4, 4.8, 8.2)
+origin_offset = Vector3(0.1, 0.15, 0.6)
+box_projection = true
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="StormBed" type="Area3D" parent="."]
+position = Vector3(0, 13.350, -6.388)
+rotation_degrees = Vector3(-25.57, 0, 0)
+script = ExtResource("ambient_zone_s")
+stream = ExtResource("inside_windward")
+volume_db = -21.0
+
+[node name="Shape" type="CollisionShape3D" parent="StormBed"]
+shape = SubResource("zone")
+
+[node name="Creak" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(2.600, 12.600, -4.332)
+stream = ExtResource("out_creak_mast")
+volume_db = -20.0
+unit_size = 2.0
+max_distance = 9.0
+autoplay = true
+
+[node name="Pool" parent="LampPlates/Head/Light"]
+light_specular = 0.0
+
+[node name="Pool" parent="LampEyepiece/Head/Light"]
+light_specular = 0.0
+
+[node name="Pool" parent="LampPrints/Head/Light"]
+light_specular = 0.0
+
+[node name="Pool" parent="LampComparator/Head/Light"]
+light_specular = 0.0
+
+[node name="Pool" parent="LampNav/Head/Light"]
+light_specular = 0.0
+
+[node name="Pool" parent="LampNegative/Light"]
+light_specular = 0.0
+
+[node name="Pool" parent="LampBedroll/Light"]
+light_specular = 0.0
+
+[node name="Pool" parent="LampArrive3/Light"]
+light_specular = 0.0
+
+[node name="Pool" parent="LampArrive5/Light"]
+light_specular = 0.0
+
+[node name="Pool" parent="LampArrive7/Light"]
+light_specular = 0.0
+
+[editable path="LampPlates"]
+[editable path="LampEyepiece"]
+[editable path="LampPrints"]
+[editable path="LampComparator"]
+[editable path="LampNav"]
+[editable path="LampNegative"]
+[editable path="LampBedroll"]
+[editable path="LampArrive3"]
+[editable path="LampArrive5"]
+[editable path="LampArrive7"]

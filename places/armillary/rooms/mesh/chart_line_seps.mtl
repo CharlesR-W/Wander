@@ -1,0 +1,12 @@
+newmtl rope
+Kd .8 .8 .8
+
+newmtl brass
+Kd .8 .8 .8
+
+newmtl chart_seps
+Kd .8 .8 .8
+
+newmtl deal_uv
+Kd .8 .8 .8
+

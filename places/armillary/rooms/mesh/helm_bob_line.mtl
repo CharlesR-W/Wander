@@ -1,0 +1,12 @@
+newmtl cotton
+Kd .8 .8 .8
+
+newmtl brass
+Kd .8 .8 .8
+
+newmtl steel_bright
+Kd .8 .8 .8
+
+newmtl helm_paper
+Kd .8 .8 .8
+
