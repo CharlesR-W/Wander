@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/drum/drum_helm.tscn" id="drum"]
+[ext_resource type="PackedScene" path="res://places/armillary/rooms/helm.tscn" id="room"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/storm/storm.tscn" id="storm"]
+[ext_resource type="PackedScene" path="res://places/arm-room-helm/route.tscn" id="route"]
+
+; The Helm at its real place and heading in the ship, so slot and glass see the same storm as they will there.
+[node name="ArmRoomHelm" type="Node3D"]
+script = ExtResource("place")
+title = "Helm bench"
+metadata/nav_cell = 0.05
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(108.62, -48.78, 21.12)
+rotation_degrees = Vector3(0, -49.7, 0)
+script = ExtResource("marker")
+kind = "spawn"
+
+[node name="Drum" parent="." instance=ExtResource("drum")]
+bilge_energy = 0.5
+position = Vector3(105.96, -46.19, 18.13)
+
+[node name="Room" parent="." instance=ExtResource("room")]
+position = Vector3(105.96, -46.19, 18.13)
+rotation_degrees = Vector3(0, -99.708, 0)
+
+[node name="Route" parent="." instance=ExtResource("route")]
+position = Vector3(105.96, -46.19, 18.13)
+rotation_degrees = Vector3(0, -99.708, 0)
+
+[node name="Storm" parent="." instance=ExtResource("storm")]
+cloud_steps = 40

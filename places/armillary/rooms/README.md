@@ -149,3 +149,22 @@ Furnishing only, for the steep drum: eight floors climbed by stairs. Bench: `pla
 - **Light leaks between floors** through the stair wells and the slot, so use fewer, lower pendants than in a gallery: one pool per floor, plus the ledge lamp.
 - **One probe per floor, level; `Indoors` tilted** along the drum's axis, each box covering about two floors.
 - **Number the floors.** They look alike from the stairs, so each has an enamel plate on the arrival side.
+
+## Chart loft (`chart.tscn`)
+
+Furnishing only, in the drum's own frame: a point is (across, level, −run). Bench: `places/arm-room-chart`. Eight floors, one job each: index, map chest, print shop, mathematics, rest, glass relief, looking out, chart table.
+
+- **Instance it** as a child of the `drum_chart.tscn` node with no transform, or as a sibling at `position = Vector3(27.73, 71.26, 19.83)`, `rotation_degrees = Vector3(0, -125.569, 0)`.
+- **Brings** lamps, reflection probes, `Indoors`, a shelter, storm bed and one creak. It does not bring the storm; set `cloud_steps = 40` on that. No shell lamps need turning down.
+- **Landings:** `IndoorsLandingLow/High` and `ShelterLandingLow/High` cover the landings outside the floor 1 (south) and floor 8 (east) doors. Drop them if the assembler covers those.
+- **Lamp overrides:** the bed's `Set/LampBeam` and `Set/Glow` are raised, and every pendant's `Pool` has `light_specular = 0` (with `spill = 0`), through editable children; without that each pendant is a white ball in the slot glass. Everything else uses the lamps' own properties.
+- **Generated, so don't hand-edit:** change `gen/chart_plan.py` (one `put(name, prop, floor, x, metres north, yaw, height)` per piece, plus shots and waypoints), then `python3 places/armillary/rooms/gen/chart_layout.py`. It writes `chart.tscn` and the bench.
+- **Small pieces** (`chart_strip`, `chart_line_seps`, `chart_line_high`, `chart_stand`, `chart_stand_pair`, `chart_cords`, `chart_hoist`, `chart_chalk_yes`, `chart_chalk_no`, `chart_bin`, `chart_pile`) come from `uv run --with numpy --with pillow python places/armillary/rooms/gen/chart_bits.py`.
+
+### What the first tower needed that the galleries did not
+
+- **Lay out by floor, not by run.** Every floor has the same plan, mirrored: stairhead on one side, next stair's foot on the other. Hence the generator.
+- **You arrive facing the glass and turn round.** So each floor has two pictures: something low by the window, and the floor's main piece against the south wall.
+- **Keep 0.7 m or more between the stairhead rail corner and whatever stands by the window.** Less than that closes the floor; it was the only thing that broke the walk.
+- **Walls lean and carry a rail at 1.05 m.** Flat pieces go on feet, on cords from a beam, or beside the stairs where the lining is near vertical. Wall brackets end up hanging in the air.
+- **The well is only the stair holes.** Long vertical things (flight strip, hoist) go beside a stair, where you pass them twice.

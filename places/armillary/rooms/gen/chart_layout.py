@@ -16,7 +16,8 @@ def put(name, path, f, x, n, yaw=0, h=0.0, rx=0, rz=0, **kw):
 def say(s): body.append(f"; ---- {s}\n")
 def over(path, name, typ="", **kw): edit.append((path, name, kw))
 def pend(name, f, x, n, drop=.75, e=3.6, r=6.5, top=None, **kw):
-    put(name, "parts/lamps/pendant_green", f, x, n, 0, top if top is not None else TOP[f], drop=drop, energy=e, light_range=r, spill=.025, **kw)
+    put(name, "parts/lamps/pendant_green", f, x, n, 0, top if top is not None else TOP[f], drop=drop, energy=e, light_range=r, spill=0.0, **kw)
+    over(name + "/Head/Light", "Pool", light_specular=0.0)   # else each lamp is a white ball in the slot glass
 TOP = {f: 2.80 for f in range(1, 8)} | {8: 2.69}
 def sheet(k, name, f, x, n, yaw, h=0.0, lamp=None):
     put(name, f"props/charting/sheets/framed_{k}", f, x, n, yaw, h)
@@ -42,6 +43,10 @@ for f in range(8, 0, -1):
     t = 2.95 if f < 8 else 6.5
     raw(f"Probe{f}", "ReflectionProbe", P(f, 0, .2 if f < 8 else .8, t / 2), size=v3((7.4, t + .1, 8.2)), origin_offset=v3((.25, .1 if f < 8 else -1.2, .3)), box_projection="true", interior="true", ambient_mode=0, intensity=.8)
 raw("ShelterDrum", "Node3D", (0, 15 * math.sin(a), -15 * math.cos(a)), (LEAN - 90, 0, 0), A + "parts/storm/storm_shelter.gd", shape=1, size="Vector3(8.2, 30.4, 8.2)")
+
+for w, c, z in (("Low", (1.65, 1.1, 4.6), "Vector3(1.9, 2.9, 2.9)"), ("High", (5.3, 22.8, -11.5), "Vector3(3.1, 2.9, 1.9)")):
+    raw("IndoorsLanding" + w, "Node3D", c, None, "res://core/kit/indoors.gd", size=z, **IN)
+    raw("ShelterLanding" + w, "Node3D", (c[0], c[1] + 1.45, c[2]), None, A + "parts/storm/storm_shelter.gd", size=z)
 
 o = ["[gd_scene format=3]\n"] + [f'[ext_resource type="{t}" path="{p}" id="{k}"]' for p, (k, t) in ext.items()] + [""] + sub
 o += ["; Furnishing of the Chart loft, in the drum's own frame: point = (across, level, -run). Written by gen/chart_layout.py from gen/chart_plan.py; see README.md.\n[node name=\"ChartRoom\" type=\"Node3D\"]\n"] + body

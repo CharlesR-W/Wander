@@ -345,7 +345,7 @@ position = Vector3(22.2279, 0.264, 31.8629)
 rotation_degrees = Vector3(0, -114.1, 0)
 
 [node name="LongTable" parent="Library" instance=ExtResource("e20")]
-position = Vector3(27.912, 0, 27.2382)
+position = Vector3(27.8404, 0, 27.1684)
 rotation_degrees = Vector3(0, -44.3, 0)
 
 [node name="LongChair" parent="Library" instance=ExtResource("e21")]

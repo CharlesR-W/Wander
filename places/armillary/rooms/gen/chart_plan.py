@@ -31,10 +31,10 @@ put("Hoist", M + "chart_hoist", 4, 3.02, .9, 20, 5.9)
 
 put("Bin4", M + "chart_bin", 4, -1.22, -1.75, 200); put("Journals4", C + "books/journals_tied", 4, .75, .85, 30); put("Books4", C + "books/books_science_2", 4, 1.0, .45, 200, .0)
 say("5, rest")
-put("Bed", R + "bed_map_chest", 5, .4, -1.95, 0); put("Coffee", R + "coffee_cloth", 5, .95, 2.95, 180)
+put("Bed", R + "bed_map_chest", 5, .4, -1.95, 0); put("Coffee", R + "coffee_cloth", 5, .5, 2.95, 180)
 put("Rug", Q + "rug", 5, .1, .35, 78); put("Wing", U + "armchair_wing", 5, -.55, .75, -150); put("LampWing", U + "lamp_tripod", 5, -1.25, .3, 118, energy=2.4, light_range=4.5)
 over("Bed/Set", "LampBeam", light_energy=2.8); over("Bed/Set", "Glow", light_energy=.28, omni_range=2.0); pend("LampBed", 5, .1, -1.15, .85, 2.0, 5)
-pend("LampCoffee", 5, .95, 2.5, .7, 1.6, 5)
+pend("LampCoffee", 5, .5, 2.5, .7, 1.6, 5)
 put("Side5", U + "side_table", 5, -1.2, 1.5, 20); put("Footstool", U + "footstool", 5, -.95, 1.75, -150)
 
 say("6, two ranges under glass")
@@ -45,8 +45,8 @@ put("Stereo", C + "stereo_stand", 6, -.9, -2.35, 165); put("Bench6", U + "bench_
 
 say("7, looking out")
 put("HangMaps", C + "hanging_maps", 7, .1, -2.25, 180); put("HangCords", M + "chart_cords", 7, .1, -2.25, 180, 2.79); pend("LampMaps", 7, .1, -.7, .6, 3.2)
-put("Desk7", C + "reading_desk", 7, .45, 2.6, 0); put("Bottle", Q + "find_mountain_bottle", 7, -.05, 2.75, 10, .75)
-put("Chair7", U + "armchair_campaign", 7, -.35, .55, 190); put("Lamp7", U + "lamp_standard", 7, -1.05, 1.0, 180); put("Darning", Q + "find_darning", 7, .3, .95, 20); put("Books7", C + "books/journals_tied", 7, .3, .45, 70); put("Dip", "props/instruments/dip_circle", 7, 1.0, 2.7, -12, .75)
+put("Desk7", C + "reading_desk", 7, .15, 2.6, 0); put("Bottle", Q + "find_mountain_bottle", 7, -.35, 2.75, 10, .75)
+put("Chair7", U + "armchair_campaign", 7, -.35, .55, 190); put("Lamp7", U + "lamp_standard", 7, -1.05, 1.0, 180); put("Darning", Q + "find_darning", 7, .3, .95, 20); put("Books7", C + "books/journals_tied", 7, .3, .45, 70); put("Dip", "props/instruments/dip_circle", 7, .7, 2.7, -12, .75)
 
 say("8, the chart table and what it has cost")
 put("Rejected", U + "display_frame_rejected", 8, .1, -1.95, 180); put("ChartTable", C + "chart_table", 8, .2, -.15, 180)
@@ -68,7 +68,7 @@ E_ = 1.62
 SHOTS = [("T_Stair1", P(1, -2.15, .2, 1.0 + E_), P(1, -3.0, 2.2, 2.9)), ("U_Stair4", P(4, 2.15, -.6, .5 + E_), P(4, 3.2, 1.2, 2.4)), ("A_Enter", P(1, 1.65, -2.5, E_), P(1, .3, 1.5, 1.2)), ("B_Index", P(1, -.9, -.6, E_), P(1, 1.6, 2.0, 1.1)),
  ("C_SameGround", P(2, -1.0, 2.5, E_), P(2, 0, -2.0, .95)), ("D_LightTable", P(2, -.3, .4, E_), P(2, .8, 2.7, .8)),
  ("E_Print", P(3, 1.5, 2.6, E_), P(3, -.3, -1.0, 1.1)), ("F_Graver", P(3, -.9, -1.4, E_), P(3, 1.4, -1.6, 1.1)),
- ("G_Maths", P(4, -1.1, 2.6, E_), P(4, .1, -2.0, 1.3)), ("H_Globe", P(4, -.6, -.9, E_), P(4, 1.2, 2.6, 1.0)),
+ ("G_Maths", P(4, -1.1, 2.6, E_), P(4, .1, -2.0, 1.3)), ("H_Globe", P(4, -.9, .2, E_), P(4, 1.1, 2.6, .9)),
  ("I_Rest", P(5, 1.3, 2.3, E_), P(5, -.2, -1.6, .8)), ("J_Wing", P(5, 1.0, -.6, E_), P(5, -.8, 1.8, .9)),
  ("K_Glass", P(6, -1.3, 2.4, E_), P(6, .2, -.6, .9)), ("L_Out", P(7, .9, -.9, E_), P(7, -.3, 3.0, 1.0)), ("M_Maps", P(7, 1.1, 2.0, E_), P(7, -.1, -2.0, 1.3)),
  ("N_Chart", P(8, -1.2, 2.8, E_), P(8, .3, -1.2, 1.3)), ("O_Strip", P(8, -1.3, -1.5, E_), P(8, -3.0, .4, 1.6)), ("P_Back", P(8, 2.2, -1.2, E_), P(8, -.4, 2.6, 2.1)),
