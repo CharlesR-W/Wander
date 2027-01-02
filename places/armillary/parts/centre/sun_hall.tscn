@@ -1,0 +1,265 @@
+[gd_scene format=3]
+
+; Written by make_scenes.py (polar placement); edit there, or here if you stop using it.
+[ext_resource type="Script" path="res://places/armillary/parts/centre/sun_hall.gd" id="e1"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/lamps/pendant_green.tscn" id="e2"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/lamps/bulkhead_caged.tscn" id="e3"]
+[ext_resource type="Script" path="res://core/kit/indoors.gd" id="e4"]
+[ext_resource type="Script" path="res://places/armillary/parts/storm/storm_shelter.gd" id="e5"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_plant_thrum.ogg" id="e6"]
+[ext_resource type="Script" path="res://core/kit/ambient_zone.gd" id="e7"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_hvac_large.ogg" id="e8"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(24, 14, 24)
+
+[sub_resource type="BoxShape3D" id="b1"]
+size = Vector3(24, 14, 24)
+
+[node name="SunHall" type="Node3D"]
+script = ExtResource("e1")
+
+[node name="Lamps" type="Node3D" parent="."]
+
+[node name="Corona" type="OmniLight3D" parent="Lamps"]
+position = Vector3(0, 2.9, 0)
+light_color = Color(1, 0.85, 0.69, 1)
+light_energy = 9
+light_size = 0.25
+omni_range = 19
+omni_attenuation = 1.15
+shadow_enabled = true
+shadow_bias = 0.06
+shadow_blur = 1.5
+
+[node name="CoronaGlobe0" type="OmniLight3D" parent="Lamps"]
+position = Vector3(1.85, 3, -3.2043)
+light_color = Color(1, 0.85, 0.69, 1)
+light_energy = 1.1
+omni_range = 9
+omni_attenuation = 1.4
+shadow_enabled = false
+
+[node name="CoronaGlobe1" type="OmniLight3D" parent="Lamps"]
+position = Vector3(3.7, 3, -0)
+light_color = Color(1, 0.85, 0.69, 1)
+light_energy = 1.1
+omni_range = 9
+omni_attenuation = 1.4
+shadow_enabled = false
+
+[node name="CoronaGlobe2" type="OmniLight3D" parent="Lamps"]
+position = Vector3(1.85, 3, 3.2043)
+light_color = Color(1, 0.85, 0.69, 1)
+light_energy = 1.1
+omni_range = 9
+omni_attenuation = 1.4
+shadow_enabled = false
+
+[node name="CoronaGlobe3" type="OmniLight3D" parent="Lamps"]
+position = Vector3(-1.85, 3, 3.2043)
+light_color = Color(1, 0.85, 0.69, 1)
+light_energy = 1.1
+omni_range = 9
+omni_attenuation = 1.4
+shadow_enabled = false
+
+[node name="CoronaGlobe4" type="OmniLight3D" parent="Lamps"]
+position = Vector3(-3.7, 3, 0)
+light_color = Color(1, 0.85, 0.69, 1)
+light_energy = 1.1
+omni_range = 9
+omni_attenuation = 1.4
+shadow_enabled = false
+
+[node name="CoronaGlobe5" type="OmniLight3D" parent="Lamps"]
+position = Vector3(-1.85, 3, -3.2043)
+light_color = Color(1, 0.85, 0.69, 1)
+light_energy = 1.1
+omni_range = 9
+omni_attenuation = 1.4
+shadow_enabled = false
+
+[node name="Under0" parent="Lamps" instance=ExtResource("e2")]
+position = Vector3(5.45, -0.13, -9.4397)
+drop = 0.75
+energy = 2.4
+light_range = 6.5
+shadows = true
+
+[node name="Under1" parent="Lamps" instance=ExtResource("e2")]
+position = Vector3(10.529, -0.13, -2.8211)
+drop = 0.75
+energy = 2.4
+light_range = 6.5
+shadows = false
+
+[node name="Under2" parent="Lamps" instance=ExtResource("e2")]
+position = Vector3(9.4397, -0.13, 5.45)
+drop = 0.75
+energy = 2.4
+light_range = 6.5
+shadows = true
+
+[node name="Under3" parent="Lamps" instance=ExtResource("e2")]
+position = Vector3(2.8211, -0.13, 10.529)
+drop = 0.75
+energy = 2.4
+light_range = 6.5
+shadows = false
+
+[node name="Under4" parent="Lamps" instance=ExtResource("e2")]
+position = Vector3(-5.45, -0.13, 9.4397)
+drop = 0.75
+energy = 2.4
+light_range = 6.5
+shadows = true
+
+[node name="Under5" parent="Lamps" instance=ExtResource("e2")]
+position = Vector3(-10.529, -0.13, 2.8211)
+drop = 0.75
+energy = 2.4
+light_range = 6.5
+shadows = false
+
+[node name="Under6" parent="Lamps" instance=ExtResource("e2")]
+position = Vector3(-9.4397, -0.13, -5.45)
+drop = 0.75
+energy = 2.4
+light_range = 6.5
+shadows = true
+
+[node name="Under7" parent="Lamps" instance=ExtResource("e2")]
+position = Vector3(-2.8211, -0.13, -10.529)
+drop = 0.75
+energy = 2.4
+light_range = 6.5
+shadows = false
+
+[node name="Gallery0" parent="Lamps" instance=ExtResource("e3")]
+position = Vector3(4.7835, 1.95, -11.549)
+rotation_degrees = Vector3(0, 157.5, 0)
+energy = 1
+light_range = 5.5
+shadows = false
+
+[node name="Gallery1" parent="Lamps" instance=ExtResource("e3")]
+position = Vector3(11.549, 1.95, -4.7835)
+rotation_degrees = Vector3(0, 112.5, 0)
+energy = 1
+light_range = 5.5
+shadows = false
+
+[node name="Gallery2" parent="Lamps" instance=ExtResource("e3")]
+position = Vector3(11.549, 1.95, 4.7835)
+rotation_degrees = Vector3(0, 67.5, 0)
+energy = 1
+light_range = 5.5
+shadows = false
+
+[node name="Gallery3" parent="Lamps" instance=ExtResource("e3")]
+position = Vector3(1.6316, 1.95, 12.393)
+rotation_degrees = Vector3(0, 7.5, 0)
+energy = 1
+light_range = 5.5
+shadows = false
+
+[node name="Gallery4" parent="Lamps" instance=ExtResource("e3")]
+position = Vector3(-7.6095, 1.95, 9.9169)
+rotation_degrees = Vector3(0, -37.5, 0)
+energy = 1
+light_range = 5.5
+shadows = false
+
+[node name="Gallery5" parent="Lamps" instance=ExtResource("e3")]
+position = Vector3(-12.393, 1.95, 1.6316)
+rotation_degrees = Vector3(0, -82.5, 0)
+energy = 1
+light_range = 5.5
+shadows = false
+
+[node name="Gallery6" parent="Lamps" instance=ExtResource("e3")]
+position = Vector3(-9.9169, 1.95, -7.6095)
+rotation_degrees = Vector3(0, -127.5, 0)
+energy = 1
+light_range = 5.5
+shadows = false
+
+[node name="Gallery7" parent="Lamps" instance=ExtResource("e3")]
+position = Vector3(-4.7835, 1.95, -11.549)
+rotation_degrees = Vector3(0, -157.5, 0)
+energy = 1
+light_range = 5.5
+shadows = false
+
+[node name="Keel0" type="OmniLight3D" parent="Lamps"]
+position = Vector3(0, -7.4, -6)
+light_color = Color(1, 0.85, 0.69, 1)
+light_energy = 3.5
+omni_range = 9.5
+shadow_enabled = false
+
+[node name="Keel1" type="OmniLight3D" parent="Lamps"]
+position = Vector3(5.7063, -7.4, -1.8541)
+light_color = Color(1, 0.85, 0.69, 1)
+light_energy = 3.5
+omni_range = 9.5
+shadow_enabled = false
+
+[node name="Keel2" type="OmniLight3D" parent="Lamps"]
+position = Vector3(3.5267, -7.4, 4.8541)
+light_color = Color(1, 0.85, 0.69, 1)
+light_energy = 3.5
+omni_range = 9.5
+shadow_enabled = false
+
+[node name="Keel3" type="OmniLight3D" parent="Lamps"]
+position = Vector3(-3.5267, -7.4, 4.8541)
+light_color = Color(1, 0.85, 0.69, 1)
+light_energy = 3.5
+omni_range = 9.5
+shadow_enabled = false
+
+[node name="Keel4" type="OmniLight3D" parent="Lamps"]
+position = Vector3(-5.7063, -7.4, -1.8541)
+light_color = Color(1, 0.85, 0.69, 1)
+light_energy = 3.5
+omni_range = 9.5
+shadow_enabled = false
+
+[node name="Indoors" type="Node3D" parent="."]
+position = Vector3(0, -13.4, 0)
+script = ExtResource("e4")
+size = Vector3(27, 26.8, 27)
+daylight = 0.5
+base_ambient = Color(0.66, 0.6, 0.52, 1)
+base_ambient_energy = 0.13
+clear_fog = false
+storm_cast = 0.1
+
+[node name="Shelter" type="Node3D" parent="."]
+script = ExtResource("e5")
+shape = 2
+size = Vector3(25.9, 25.9, 25.9)
+
+[node name="Hum" type="Area3D" parent="."]
+script = ExtResource("e7")
+stream = ExtResource("e6")
+volume_db = -19
+fade_time = 2
+
+[node name="Box0" type="CollisionShape3D" parent="Hum"]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+shape = SubResource("b0")
+
+[node name="Air" type="Area3D" parent="."]
+script = ExtResource("e7")
+stream = ExtResource("e8")
+volume_db = -22
+fade_time = 2
+
+[node name="Box0" type="CollisionShape3D" parent="Air"]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+shape = SubResource("b1")

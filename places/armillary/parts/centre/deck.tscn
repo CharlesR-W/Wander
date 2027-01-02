@@ -1,0 +1,979 @@
+[gd_scene format=3]
+
+; Written by make_scenes.py (polar placement); edit there, or here if you stop using it.
+[ext_resource type="Script" path="res://places/armillary/parts/centre/deck_ring.gd" id="e1"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/lamps/bulkhead_caged.tscn" id="e2"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/lamps/pendant_green.tscn" id="e3"]
+[ext_resource type="Script" path="res://core/kit/indoors.gd" id="e4"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_room_quiet.ogg" id="e5"]
+[ext_resource type="Script" path="res://core/kit/ambient_zone.gd" id="e6"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/room_tone.ogg" id="e7"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_wind_muffled.ogg" id="e8"]
+[ext_resource type="AudioStream" path="res://assets/shared/audio/ambience/arctic_hvac_soft.ogg" id="e9"]
+[ext_resource type="Script" path="res://places/armillary/parts/storm/storm_shelter.gd" id="e10"]
+[ext_resource type="Script" path="res://places/armillary/parts/centre/passage.gd" id="e11"]
+[ext_resource type="Script" path="res://places/armillary/parts/centre/landing.gd" id="e12"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(15.88, 4.3, 7)
+
+[sub_resource type="BoxShape3D" id="b1"]
+size = Vector3(15.88, 4.3, 7)
+
+[sub_resource type="BoxShape3D" id="b2"]
+size = Vector3(15.88, 4.3, 7)
+
+[sub_resource type="BoxShape3D" id="b3"]
+size = Vector3(14.64, 4.3, 7)
+
+[sub_resource type="BoxShape3D" id="b4"]
+size = Vector3(14.64, 4.3, 7)
+
+[sub_resource type="BoxShape3D" id="b5"]
+size = Vector3(14.64, 4.3, 7)
+
+[sub_resource type="BoxShape3D" id="b6"]
+size = Vector3(15.88, 4.3, 7)
+
+[sub_resource type="BoxShape3D" id="b7"]
+size = Vector3(15.88, 4.3, 7)
+
+[sub_resource type="BoxShape3D" id="b8"]
+size = Vector3(15.88, 4.3, 7)
+
+[sub_resource type="BoxShape3D" id="b9"]
+size = Vector3(12.77, 4.3, 7)
+
+[sub_resource type="BoxShape3D" id="b10"]
+size = Vector3(12.77, 4.3, 7)
+
+[sub_resource type="BoxShape3D" id="b11"]
+size = Vector3(14.64, 4.3, 7)
+
+[sub_resource type="BoxShape3D" id="b12"]
+size = Vector3(14.64, 4.3, 7)
+
+[sub_resource type="BoxShape3D" id="b13"]
+size = Vector3(14.64, 4.3, 7)
+
+[sub_resource type="BoxShape3D" id="b14"]
+size = Vector3(14.64, 4.3, 7)
+
+[sub_resource type="BoxShape3D" id="b15"]
+size = Vector3(13.39, 4.3, 7)
+
+[sub_resource type="BoxShape3D" id="b16"]
+size = Vector3(13.39, 4.3, 7)
+
+[sub_resource type="BoxShape3D" id="b17"]
+size = Vector3(13.39, 4.3, 7)
+
+[sub_resource type="BoxShape3D" id="b18"]
+size = Vector3(2, 2.6, 22)
+
+[sub_resource type="BoxShape3D" id="b19"]
+size = Vector3(2, 2.6, 22)
+
+[sub_resource type="BoxShape3D" id="b20"]
+size = Vector3(4.1199, 5.8, 7.1)
+
+[sub_resource type="BoxShape3D" id="b21"]
+size = Vector3(1.8, 5.2, 4.2)
+
+[sub_resource type="BoxShape3D" id="b22"]
+size = Vector3(3.9649, 6.9, 9.3)
+
+[sub_resource type="BoxShape3D" id="b23"]
+size = Vector3(1.8, 4.8, 11.3)
+
+[node name="Deck" type="Node3D"]
+script = ExtResource("e1")
+rooms = [{"name": "library", "from": 102.5, "to": 167.5, "inner": "ooooooooodwoo", "outer": "SGGGGGGGGGGGS", "floor": "boards"}, {"name": "desk", "from": 42.5, "to": 102.5, "inner": "ccccccooccco", "outer": "SGGGGGGGGGGG", "floor": "cork"}, {"name": "north", "from": -22.5, "to": 42.5, "inner": "ggggggdgggggg", "outer": "GGGGGGGGGGGGG", "floor": "lane", "gallery": true}, {"name": "west", "from": 302.5, "to": 337.5, "inner": "ggggggg", "outer": "GGGGGGG", "floor": "lane", "gallery": true}, {"name": "kitchen", "from": 222.5, "to": 302.5, "inner": "sccssscccccwdwss", "outer": "SGGSHHHHHHHGGGGS", "floor": "lino"}, {"name": "coffee", "from": 167.5, "to": 222.5, "inner": "oowwdwwoooo", "outer": "GGGGGGGGGGS", "floor": "cork"}]
+partitions = [{"at": 42.5, "kind": "steel", "r": 37.75, "w": 2}, {"at": 102.5, "kind": "oak", "r": 37.7, "w": 2.4}, {"at": 167.5, "kind": "oak", "r": 37.7, "w": 2.4}, {"at": 222.5, "kind": "oak", "r": 37.8, "w": 2.2}, {"at": 302.5, "kind": "steel", "r": 37.75, "w": 2}, {"at": 337.5, "kind": "steel", "r": 37.75, "w": 2}]
+stair_wells = PackedFloat32Array(190)
+door_widths = {10: 1.3, 190: 1.3}
+
+[node name="Library" type="Node3D" parent="."]
+
+[node name="EndLamp" parent="Library" instance=ExtResource("e2")]
+position = Vector3(36.354, 3, 9.4018)
+rotation_degrees = Vector3(-90, -102.5, 0)
+energy = 0.9
+light_range = 5
+shadows = false
+
+[node name="Pendant0" parent="Library" instance=ExtResource("e3")]
+position = Vector3(35.285, 3.02, 12.843)
+rotation_degrees = Vector3(0, -110, 0)
+drop = 0.55
+energy = 2.7
+light_range = 7.5
+spill = 0.8
+
+[node name="Pendant1" parent="Library" instance=ExtResource("e3")]
+position = Vector3(32.519, 3.02, 18.775)
+rotation_degrees = Vector3(0, -120, 0)
+drop = 0.55
+energy = 2.7
+light_range = 7.5
+spill = 0.8
+
+[node name="Pendant2" parent="Library" instance=ExtResource("e3")]
+position = Vector3(28.765, 3.02, 24.137)
+rotation_degrees = Vector3(0, -130, 0)
+drop = 0.55
+energy = 2.7
+light_range = 7.5
+spill = 0.8
+
+[node name="Pendant3" parent="Library" instance=ExtResource("e3")]
+position = Vector3(24.137, 3.02, 28.765)
+rotation_degrees = Vector3(0, -140, 0)
+drop = 0.55
+energy = 2.7
+light_range = 7.5
+spill = 0.8
+
+[node name="Pendant4" parent="Library" instance=ExtResource("e3")]
+position = Vector3(18.775, 3.02, 32.519)
+rotation_degrees = Vector3(0, -150, 0)
+drop = 0.55
+energy = 2.7
+light_range = 7.5
+spill = 0.8
+
+[node name="Pendant5" parent="Library" instance=ExtResource("e3")]
+position = Vector3(12.843, 3.02, 35.285)
+rotation_degrees = Vector3(0, -160, 0)
+drop = 0.55
+energy = 2.7
+light_range = 7.5
+spill = 0.8
+
+[node name="Indoors0" type="Node3D" parent="Library"]
+position = Vector3(34.8, -0.6, 15.011)
+rotation_degrees = Vector3(0, -113.33, 0)
+script = ExtResource("e4")
+size = Vector3(15.88, 4.3, 7)
+daylight = 0.5
+base_ambient = Color(0.64, 0.6, 0.54, 1)
+base_ambient_energy = 0.08
+storm_cast = 0.12
+
+[node name="Indoors1" type="Node3D" parent="Library"]
+position = Vector3(26.799, -0.6, 26.799)
+rotation_degrees = Vector3(0, -135, 0)
+script = ExtResource("e4")
+size = Vector3(15.88, 4.3, 7)
+daylight = 0.5
+base_ambient = Color(0.64, 0.6, 0.54, 1)
+base_ambient_energy = 0.08
+storm_cast = 0.12
+
+[node name="Indoors2" type="Node3D" parent="Library"]
+position = Vector3(15.011, -0.6, 34.8)
+rotation_degrees = Vector3(0, -156.67, 0)
+script = ExtResource("e4")
+size = Vector3(15.88, 4.3, 7)
+daylight = 0.5
+base_ambient = Color(0.64, 0.6, 0.54, 1)
+base_ambient_energy = 0.08
+storm_cast = 0.12
+
+[node name="Tone" type="Area3D" parent="Library"]
+script = ExtResource("e6")
+stream = ExtResource("e5")
+volume_db = -17
+fade_time = 2
+
+[node name="Box0" type="CollisionShape3D" parent="Library/Tone"]
+position = Vector3(34.8, 1.5, 15.011)
+rotation_degrees = Vector3(0, -113.33, 0)
+shape = SubResource("b0")
+
+[node name="Box1" type="CollisionShape3D" parent="Library/Tone"]
+position = Vector3(26.799, 1.5, 26.799)
+rotation_degrees = Vector3(0, -135, 0)
+shape = SubResource("b1")
+
+[node name="Box2" type="CollisionShape3D" parent="Library/Tone"]
+position = Vector3(15.011, 1.5, 34.8)
+rotation_degrees = Vector3(0, -156.67, 0)
+shape = SubResource("b2")
+
+[node name="Desk" type="Node3D" parent="."]
+
+[node name="EndLamp" parent="Desk" instance=ExtResource("e2")]
+position = Vector3(26.319, 3, -26.783)
+rotation_degrees = Vector3(-90, -42.5, 0)
+energy = 0.9
+light_range = 5
+shadows = false
+
+[node name="Pendant0" parent="Desk" instance=ExtResource("e3")]
+position = Vector3(28.765, 3.02, -24.137)
+rotation_degrees = Vector3(0, -50, 0)
+drop = 0.55
+energy = 2.7
+light_range = 7.5
+spill = 0.8
+
+[node name="Pendant1" parent="Desk" instance=ExtResource("e3")]
+position = Vector3(32.519, 3.02, -18.775)
+rotation_degrees = Vector3(0, -60, 0)
+drop = 0.55
+energy = 2.7
+light_range = 7.5
+spill = 0.8
+
+[node name="Pendant2" parent="Desk" instance=ExtResource("e3")]
+position = Vector3(35.285, 3.02, -12.843)
+rotation_degrees = Vector3(0, -70, 0)
+drop = 0.55
+energy = 2.7
+light_range = 7.5
+spill = 0.8
+
+[node name="Pendant3" parent="Desk" instance=ExtResource("e3")]
+position = Vector3(36.98, 3.02, -6.5205)
+rotation_degrees = Vector3(0, -80, 0)
+drop = 0.55
+energy = 2.7
+light_range = 7.5
+spill = 0.8
+
+[node name="Pendant4" parent="Desk" instance=ExtResource("e3")]
+position = Vector3(37.55, 3.02, -0)
+rotation_degrees = Vector3(0, -90, 0)
+drop = 0.55
+energy = 2.7
+light_range = 7.5
+spill = 0.8
+
+[node name="Pendant5" parent="Desk" instance=ExtResource("e3")]
+position = Vector3(36.98, 3.02, 6.5205)
+rotation_degrees = Vector3(0, -100, 0)
+drop = 0.55
+energy = 2.7
+light_range = 7.5
+spill = 0.8
+
+[node name="Indoors0" type="Node3D" parent="Desk"]
+position = Vector3(30.068, -0.6, -23.072)
+rotation_degrees = Vector3(0, -52.5, 0)
+script = ExtResource("e4")
+size = Vector3(14.64, 4.3, 7)
+daylight = 0.5
+base_ambient = Color(0.64, 0.6, 0.54, 1)
+base_ambient_energy = 0.065
+storm_cast = 0.12
+
+[node name="Indoors1" type="Node3D" parent="Desk"]
+position = Vector3(36.146, -0.6, -11.397)
+rotation_degrees = Vector3(0, -72.5, 0)
+script = ExtResource("e4")
+size = Vector3(14.64, 4.3, 7)
+daylight = 0.5
+base_ambient = Color(0.64, 0.6, 0.54, 1)
+base_ambient_energy = 0.065
+storm_cast = 0.12
+
+[node name="Indoors2" type="Node3D" parent="Desk"]
+position = Vector3(37.864, -0.6, 1.6532)
+rotation_degrees = Vector3(0, -92.5, 0)
+script = ExtResource("e4")
+size = Vector3(14.64, 4.3, 7)
+daylight = 0.5
+base_ambient = Color(0.64, 0.6, 0.54, 1)
+base_ambient_energy = 0.065
+storm_cast = 0.12
+
+[node name="Tone" type="Area3D" parent="Desk"]
+script = ExtResource("e6")
+stream = ExtResource("e7")
+volume_db = -18
+fade_time = 2
+
+[node name="Box0" type="CollisionShape3D" parent="Desk/Tone"]
+position = Vector3(30.068, 1.5, -23.072)
+rotation_degrees = Vector3(0, -52.5, 0)
+shape = SubResource("b3")
+
+[node name="Box1" type="CollisionShape3D" parent="Desk/Tone"]
+position = Vector3(36.146, 1.5, -11.397)
+rotation_degrees = Vector3(0, -72.5, 0)
+shape = SubResource("b4")
+
+[node name="Box2" type="CollisionShape3D" parent="Desk/Tone"]
+position = Vector3(37.864, 1.5, 1.6532)
+rotation_degrees = Vector3(0, -92.5, 0)
+shape = SubResource("b5")
+
+[node name="North" type="Node3D" parent="."]
+
+[node name="Low0" parent="North" instance=ExtResource("e2")]
+position = Vector3(-9.1777, 0.36, -34.252)
+rotation_degrees = Vector3(0, 15, 0)
+energy = 1.1
+light_range = 5.5
+shadows = false
+
+[node name="Low1" parent="North" instance=ExtResource("e2")]
+position = Vector3(-3.0905, 0.36, -35.325)
+rotation_degrees = Vector3(0, 5, 0)
+energy = 1.1
+light_range = 5.5
+shadows = false
+
+[node name="Low2" parent="North" instance=ExtResource("e2")]
+position = Vector3(3.0905, 0.36, -35.325)
+rotation_degrees = Vector3(0, -5, 0)
+energy = 1.1
+light_range = 5.5
+shadows = false
+
+[node name="Low3" parent="North" instance=ExtResource("e2")]
+position = Vector3(9.1777, 0.36, -34.252)
+rotation_degrees = Vector3(0, -15, 0)
+energy = 1.1
+light_range = 5.5
+shadows = false
+
+[node name="Low4" parent="North" instance=ExtResource("e2")]
+position = Vector3(14.986, 0.36, -32.138)
+rotation_degrees = Vector3(0, -25, 0)
+energy = 1.1
+light_range = 5.5
+shadows = false
+
+[node name="Low5" parent="North" instance=ExtResource("e2")]
+position = Vector3(20.339, 0.36, -29.047)
+rotation_degrees = Vector3(0, -35, 0)
+energy = 1.1
+light_range = 5.5
+shadows = false
+
+[node name="OverDoor" parent="North" instance=ExtResource("e2")]
+position = Vector3(6.2427, 2.49, -35.404)
+rotation_degrees = Vector3(-90, -10, 0)
+energy = 0.9
+light_range = 5
+shadows = false
+
+[node name="Indoors0" type="Node3D" parent="North"]
+position = Vector3(-7.664, -0.6, -37.117)
+rotation_degrees = Vector3(0, 11.667, 0)
+script = ExtResource("e4")
+size = Vector3(15.88, 4.3, 7)
+daylight = 0.5
+base_ambient = Color(0.64, 0.6, 0.54, 1)
+base_ambient_energy = 0.065
+storm_cast = 0.12
+
+[node name="Indoors1" type="Node3D" parent="North"]
+position = Vector3(6.5813, -0.6, -37.324)
+rotation_degrees = Vector3(0, -10, 0)
+script = ExtResource("e4")
+size = Vector3(15.88, 4.3, 7)
+daylight = 0.5
+base_ambient = Color(0.64, 0.6, 0.54, 1)
+base_ambient_energy = 0.065
+storm_cast = 0.12
+
+[node name="Indoors2" type="Node3D" parent="North"]
+position = Vector3(19.897, -0.6, -32.257)
+rotation_degrees = Vector3(0, -31.667, 0)
+script = ExtResource("e4")
+size = Vector3(15.88, 4.3, 7)
+daylight = 0.5
+base_ambient = Color(0.64, 0.6, 0.54, 1)
+base_ambient_energy = 0.065
+storm_cast = 0.12
+
+[node name="Tone" type="Area3D" parent="North"]
+script = ExtResource("e6")
+stream = ExtResource("e8")
+volume_db = -16
+fade_time = 2
+
+[node name="Box0" type="CollisionShape3D" parent="North/Tone"]
+position = Vector3(-7.664, 1.5, -37.117)
+rotation_degrees = Vector3(0, 11.667, 0)
+shape = SubResource("b6")
+
+[node name="Box1" type="CollisionShape3D" parent="North/Tone"]
+position = Vector3(6.5813, 1.5, -37.324)
+rotation_degrees = Vector3(0, -10, 0)
+shape = SubResource("b7")
+
+[node name="Box2" type="CollisionShape3D" parent="North/Tone"]
+position = Vector3(19.897, 1.5, -32.257)
+rotation_degrees = Vector3(0, -31.667, 0)
+shape = SubResource("b8")
+
+[node name="West" type="Node3D" parent="."]
+
+[node name="Low0" parent="West" instance=ExtResource("e2")]
+position = Vector3(-26.144, 0.36, -23.956)
+rotation_degrees = Vector3(0, -312.5, 0)
+energy = 1.1
+light_range = 5.5
+shadows = false
+
+[node name="Low1" parent="West" instance=ExtResource("e2")]
+position = Vector3(-21.587, 0.36, -28.132)
+rotation_degrees = Vector3(0, -322.5, 0)
+energy = 1.1
+light_range = 5.5
+shadows = false
+
+[node name="Low2" parent="West" instance=ExtResource("e2")]
+position = Vector3(-16.374, 0.36, -31.453)
+rotation_degrees = Vector3(0, -332.5, 0)
+energy = 1.1
+light_range = 5.5
+shadows = false
+
+[node name="Indoors0" type="Node3D" parent="West"]
+position = Vector3(-28.495, -0.6, -24.989)
+rotation_degrees = Vector3(0, -311.25, 0)
+script = ExtResource("e4")
+size = Vector3(12.77, 4.3, 7)
+daylight = 0.5
+base_ambient = Color(0.64, 0.6, 0.54, 1)
+base_ambient_energy = 0.065
+storm_cast = 0.12
+
+[node name="Indoors1" type="Node3D" parent="West"]
+position = Vector3(-19.662, -0.6, -32.401)
+rotation_degrees = Vector3(0, -328.75, 0)
+script = ExtResource("e4")
+size = Vector3(12.77, 4.3, 7)
+daylight = 0.5
+base_ambient = Color(0.64, 0.6, 0.54, 1)
+base_ambient_energy = 0.065
+storm_cast = 0.12
+
+[node name="Tone" type="Area3D" parent="West"]
+script = ExtResource("e6")
+stream = ExtResource("e8")
+volume_db = -18
+fade_time = 2
+
+[node name="Box0" type="CollisionShape3D" parent="West/Tone"]
+position = Vector3(-28.495, 1.5, -24.989)
+rotation_degrees = Vector3(0, -311.25, 0)
+shape = SubResource("b9")
+
+[node name="Box1" type="CollisionShape3D" parent="West/Tone"]
+position = Vector3(-19.662, 1.5, -32.401)
+rotation_degrees = Vector3(0, -328.75, 0)
+shape = SubResource("b10")
+
+[node name="Kitchen" type="Node3D" parent="."]
+
+[node name="EndLamp" parent="Kitchen" instance=ExtResource("e2")]
+position = Vector3(-26.319, 3, 26.783)
+rotation_degrees = Vector3(-90, -222.5, 0)
+energy = 0.9
+light_range = 5
+shadows = false
+
+[node name="Pendant0" parent="Kitchen" instance=ExtResource("e3")]
+position = Vector3(-28.765, 3.02, 24.137)
+rotation_degrees = Vector3(0, -230, 0)
+drop = 0.55
+energy = 2.7
+light_range = 7.5
+spill = 0.8
+
+[node name="Pendant1" parent="Kitchen" instance=ExtResource("e3")]
+position = Vector3(-32.519, 3.02, 18.775)
+rotation_degrees = Vector3(0, -240, 0)
+drop = 0.55
+energy = 2.7
+light_range = 7.5
+spill = 0.8
+
+[node name="Pendant2" parent="Kitchen" instance=ExtResource("e3")]
+position = Vector3(-35.285, 3.02, 12.843)
+rotation_degrees = Vector3(0, -250, 0)
+drop = 0.55
+energy = 2.7
+light_range = 7.5
+spill = 0.8
+
+[node name="Pendant3" parent="Kitchen" instance=ExtResource("e3")]
+position = Vector3(-36.98, 3.02, 6.5205)
+rotation_degrees = Vector3(0, -260, 0)
+drop = 0.55
+energy = 2.7
+light_range = 7.5
+spill = 0.8
+
+[node name="Pendant4" parent="Kitchen" instance=ExtResource("e3")]
+position = Vector3(-37.55, 3.02, 0)
+rotation_degrees = Vector3(0, -270, 0)
+drop = 0.55
+energy = 2.7
+light_range = 7.5
+spill = 0.8
+
+[node name="Pendant5" parent="Kitchen" instance=ExtResource("e3")]
+position = Vector3(-36.98, 3.02, -6.5205)
+rotation_degrees = Vector3(0, -280, 0)
+drop = 0.55
+energy = 2.7
+light_range = 7.5
+spill = 0.8
+
+[node name="Pendant6" parent="Kitchen" instance=ExtResource("e3")]
+position = Vector3(-35.285, 3.02, -12.843)
+rotation_degrees = Vector3(0, -290, 0)
+drop = 0.55
+energy = 2.7
+light_range = 7.5
+spill = 0.8
+
+[node name="Pendant7" parent="Kitchen" instance=ExtResource("e3")]
+position = Vector3(-32.519, 3.02, -18.775)
+rotation_degrees = Vector3(0, -300, 0)
+drop = 0.55
+energy = 2.7
+light_range = 7.5
+spill = 0.8
+
+[node name="Indoors0" type="Node3D" parent="Kitchen"]
+position = Vector3(-30.068, -0.6, 23.072)
+rotation_degrees = Vector3(0, -232.5, 0)
+script = ExtResource("e4")
+size = Vector3(14.64, 4.3, 7)
+daylight = 0.5
+base_ambient = Color(0.64, 0.6, 0.54, 1)
+base_ambient_energy = 0.1
+storm_cast = 0.12
+
+[node name="Indoors1" type="Node3D" parent="Kitchen"]
+position = Vector3(-36.146, -0.6, 11.397)
+rotation_degrees = Vector3(0, -252.5, 0)
+script = ExtResource("e4")
+size = Vector3(14.64, 4.3, 7)
+daylight = 0.5
+base_ambient = Color(0.64, 0.6, 0.54, 1)
+base_ambient_energy = 0.1
+storm_cast = 0.12
+
+[node name="Indoors2" type="Node3D" parent="Kitchen"]
+position = Vector3(-37.864, -0.6, -1.6532)
+rotation_degrees = Vector3(0, -272.5, 0)
+script = ExtResource("e4")
+size = Vector3(14.64, 4.3, 7)
+daylight = 0.5
+base_ambient = Color(0.64, 0.6, 0.54, 1)
+base_ambient_energy = 0.1
+storm_cast = 0.12
+
+[node name="Indoors3" type="Node3D" parent="Kitchen"]
+position = Vector3(-35.015, -0.6, -14.504)
+rotation_degrees = Vector3(0, -292.5, 0)
+script = ExtResource("e4")
+size = Vector3(14.64, 4.3, 7)
+daylight = 0.5
+base_ambient = Color(0.64, 0.6, 0.54, 1)
+base_ambient_energy = 0.1
+storm_cast = 0.12
+
+[node name="Tone" type="Area3D" parent="Kitchen"]
+script = ExtResource("e6")
+stream = ExtResource("e9")
+volume_db = -19
+fade_time = 2
+
+[node name="Box0" type="CollisionShape3D" parent="Kitchen/Tone"]
+position = Vector3(-30.068, 1.5, 23.072)
+rotation_degrees = Vector3(0, -232.5, 0)
+shape = SubResource("b11")
+
+[node name="Box1" type="CollisionShape3D" parent="Kitchen/Tone"]
+position = Vector3(-36.146, 1.5, 11.397)
+rotation_degrees = Vector3(0, -252.5, 0)
+shape = SubResource("b12")
+
+[node name="Box2" type="CollisionShape3D" parent="Kitchen/Tone"]
+position = Vector3(-37.864, 1.5, -1.6532)
+rotation_degrees = Vector3(0, -272.5, 0)
+shape = SubResource("b13")
+
+[node name="Box3" type="CollisionShape3D" parent="Kitchen/Tone"]
+position = Vector3(-35.015, 1.5, -14.504)
+rotation_degrees = Vector3(0, -292.5, 0)
+shape = SubResource("b14")
+
+[node name="Coffee" type="Node3D" parent="."]
+
+[node name="EndLamp" parent="Coffee" instance=ExtResource("e2")]
+position = Vector3(6.8429, 3, 36.921)
+rotation_degrees = Vector3(-90, -167.5, 0)
+energy = 0.9
+light_range = 5
+shadows = false
+
+[node name="Pendant0" parent="Coffee" instance=ExtResource("e3")]
+position = Vector3(3.2727, 3.02, 37.407)
+rotation_degrees = Vector3(0, -175, 0)
+drop = 0.55
+energy = 2.7
+light_range = 7.5
+spill = 0.8
+
+[node name="Pendant1" parent="Coffee" instance=ExtResource("e3")]
+position = Vector3(-3.2727, 3.02, 37.407)
+rotation_degrees = Vector3(0, -185, 0)
+drop = 0.55
+energy = 2.7
+light_range = 7.5
+spill = 0.8
+
+[node name="Pendant2" parent="Coffee" instance=ExtResource("e3")]
+position = Vector3(-9.7187, 3.02, 36.27)
+rotation_degrees = Vector3(0, -195, 0)
+drop = 0.55
+energy = 2.7
+light_range = 7.5
+spill = 0.8
+
+[node name="Pendant3" parent="Coffee" instance=ExtResource("e3")]
+position = Vector3(-15.869, 3.02, 34.032)
+rotation_degrees = Vector3(0, -205, 0)
+drop = 0.55
+energy = 2.7
+light_range = 7.5
+spill = 0.8
+
+[node name="Pendant4" parent="Coffee" instance=ExtResource("e3")]
+position = Vector3(-21.538, 3.02, 30.759)
+rotation_degrees = Vector3(0, -215, 0)
+drop = 0.55
+energy = 2.7
+light_range = 7.5
+spill = 0.8
+
+[node name="Indoors0" type="Node3D" parent="Coffee"]
+position = Vector3(2.2037, -0.6, 37.836)
+rotation_degrees = Vector3(0, -176.67, 0)
+script = ExtResource("e4")
+size = Vector3(13.39, 4.3, 7)
+daylight = 0.5
+base_ambient = Color(0.64, 0.6, 0.54, 1)
+base_ambient_energy = 0.075
+storm_cast = 0.12
+
+[node name="Indoors1" type="Node3D" parent="Coffee"]
+position = Vector3(-9.8092, -0.6, 36.609)
+rotation_degrees = Vector3(0, -195, 0)
+script = ExtResource("e4")
+size = Vector3(13.39, 4.3, 7)
+daylight = 0.5
+base_ambient = Color(0.64, 0.6, 0.54, 1)
+base_ambient_energy = 0.075
+storm_cast = 0.12
+
+[node name="Indoors2" type="Node3D" parent="Coffee"]
+position = Vector3(-20.826, -0.6, 31.665)
+rotation_degrees = Vector3(0, -213.33, 0)
+script = ExtResource("e4")
+size = Vector3(13.39, 4.3, 7)
+daylight = 0.5
+base_ambient = Color(0.64, 0.6, 0.54, 1)
+base_ambient_energy = 0.075
+storm_cast = 0.12
+
+[node name="Tone" type="Area3D" parent="Coffee"]
+script = ExtResource("e6")
+stream = ExtResource("e5")
+volume_db = -19
+fade_time = 2
+
+[node name="Box0" type="CollisionShape3D" parent="Coffee/Tone"]
+position = Vector3(2.2037, 1.5, 37.836)
+rotation_degrees = Vector3(0, -176.67, 0)
+shape = SubResource("b15")
+
+[node name="Box1" type="CollisionShape3D" parent="Coffee/Tone"]
+position = Vector3(-9.8092, 1.5, 36.609)
+rotation_degrees = Vector3(0, -195, 0)
+shape = SubResource("b16")
+
+[node name="Box2" type="CollisionShape3D" parent="Coffee/Tone"]
+position = Vector3(-20.826, 1.5, 31.665)
+rotation_degrees = Vector3(0, -213.33, 0)
+shape = SubResource("b17")
+
+[node name="Shelter" type="Node3D" parent="."]
+position = Vector3(0, 1, 0)
+script = ExtResource("e10")
+shape = 3
+size = Vector3(76, 4, 5.3)
+
+[node name="GangwayLibrary" type="Node3D" parent="."]
+script = ExtResource("e11")
+from = Vector3(6.55, 0, 11.345)
+to = Vector3(17.64, 0, 30.553)
+width = 2
+height = 2.5
+bay = 1.85
+
+[node name="Lamp0" parent="GangwayLibrary" instance=ExtResource("e2")]
+position = Vector3(8.45, 2.47, 14.636)
+rotation_degrees = Vector3(-90, -150, 0)
+energy = 1.1
+light_range = 6
+shadows = false
+
+[node name="Lamp1" parent="GangwayLibrary" instance=ExtResource("e2")]
+position = Vector3(12.1, 2.47, 20.958)
+rotation_degrees = Vector3(-90, -150, 0)
+energy = 1.1
+light_range = 6
+shadows = true
+
+[node name="Lamp2" parent="GangwayLibrary" instance=ExtResource("e2")]
+position = Vector3(15.8, 2.47, 27.366)
+rotation_degrees = Vector3(-90, -150, 0)
+energy = 1.1
+light_range = 6
+shadows = false
+
+[node name="Indoors" type="Node3D" parent="GangwayLibrary"]
+position = Vector3(12.1, -0.5, 20.958)
+rotation_degrees = Vector3(0, -150, 0)
+script = ExtResource("e4")
+size = Vector3(3.2, 3.8, 22.8)
+daylight = 0.6
+base_ambient_energy = 0.04
+storm_cast = 0.15
+
+[node name="Wind" type="Area3D" parent="GangwayLibrary"]
+script = ExtResource("e6")
+stream = ExtResource("e8")
+volume_db = -15
+fade_time = 2
+
+[node name="Box0" type="CollisionShape3D" parent="GangwayLibrary/Wind"]
+position = Vector3(12.1, 1.3, 20.958)
+rotation_degrees = Vector3(0, -150, 0)
+shape = SubResource("b18")
+
+[node name="GangwayKitchen" type="Node3D" parent="."]
+script = ExtResource("e11")
+from = Vector3(-12.654, 0, -3.3905)
+to = Vector3(-34.078, 0, -9.1311)
+width = 2
+height = 2.5
+bay = 1.85
+
+[node name="Lamp0" parent="GangwayKitchen" instance=ExtResource("e2")]
+position = Vector3(-16.324, 2.47, -4.374)
+rotation_degrees = Vector3(-90, -285, 0)
+energy = 1.1
+light_range = 6
+shadows = false
+
+[node name="Lamp1" parent="GangwayKitchen" instance=ExtResource("e2")]
+position = Vector3(-23.375, 2.47, -6.2634)
+rotation_degrees = Vector3(-90, -285, 0)
+energy = 1.1
+light_range = 6
+shadows = true
+
+[node name="Lamp2" parent="GangwayKitchen" instance=ExtResource("e2")]
+position = Vector3(-30.523, 2.47, -8.1787)
+rotation_degrees = Vector3(-90, -285, 0)
+energy = 1.1
+light_range = 6
+shadows = false
+
+[node name="Indoors" type="Node3D" parent="GangwayKitchen"]
+position = Vector3(-23.375, -0.5, -6.2634)
+rotation_degrees = Vector3(0, -285, 0)
+script = ExtResource("e4")
+size = Vector3(3.2, 3.8, 22.8)
+daylight = 0.6
+base_ambient_energy = 0.04
+storm_cast = 0.15
+
+[node name="Wind" type="Area3D" parent="GangwayKitchen"]
+script = ExtResource("e6")
+stream = ExtResource("e8")
+volume_db = -15
+fade_time = 2
+
+[node name="Box0" type="CollisionShape3D" parent="GangwayKitchen/Wind"]
+position = Vector3(-23.375, 1.3, -6.2634)
+rotation_degrees = Vector3(0, -285, 0)
+shape = SubResource("b19")
+
+[node name="StairStores" type="Node3D" parent="."]
+
+[node name="LegA" type="Node3D" parent="StairStores"]
+script = ExtResource("e11")
+from = Vector3(6.1263, 0, -34.744)
+to = Vector3(5.2268, 3.3, -29.643)
+
+[node name="LegB" type="Node3D" parent="StairStores"]
+script = ExtResource("e11")
+from = Vector3(7.3002, 3.3, -29.201)
+to = Vector3(8.4643, 3.3, -33.858)
+
+[node name="LegC" type="Node3D" parent="StairStores"]
+script = ExtResource("e11")
+from = Vector3(8.4643, 3.3, -33.858)
+to = Vector3(9.546, 6.09, -38.185)
+top_flat = 0.48
+top_lift = 0.35
+
+[node name="Landing" type="Node3D" parent="StairStores"]
+position = Vector3(6.0862, 3.3, -28.589)
+rotation_degrees = Vector3(0, 167.98, 0)
+script = ExtResource("e12")
+size = Vector3(4.02, 2.35, 1.7)
+legs = [-1.05993, 1.05993]
+
+[node name="LampLanding" parent="StairStores" instance=ExtResource("e2")]
+position = Vector3(6.0862, 5.63, -28.589)
+rotation_degrees = Vector3(-90, -12.018, 0)
+energy = 1.2
+light_range = 6
+
+[node name="IndoorsA" type="Node3D" parent="StairStores"]
+position = Vector3(6.6422, -0.5, -31.201)
+rotation_degrees = Vector3(0, -12.018, 0)
+script = ExtResource("e4")
+size = Vector3(5.12, 6.9, 7.7)
+daylight = 0.6
+base_ambient_energy = 0.05
+storm_cast = 0.15
+
+[node name="LampA" parent="StairStores" instance=ExtResource("e2")]
+position = Vector3(5.6957, 3.92, -32.302)
+rotation_degrees = Vector3(-60, -10, 0)
+energy = 1
+light_range = 5
+shadows = false
+
+[node name="LampC" parent="StairStores" instance=ExtResource("e2")]
+position = Vector3(8.8039, 6.5, -35.216)
+rotation_degrees = Vector3(-90, -14.036, 0)
+energy = 1.1
+light_range = 5.5
+shadows = false
+
+[node name="IndoorsC" type="Node3D" parent="StairStores"]
+position = Vector3(9.0949, 2.9, -36.38)
+rotation_degrees = Vector3(0, -14.036, 0)
+script = ExtResource("e4")
+size = Vector3(2.6, 6.2, 5.6)
+daylight = 0.6
+base_ambient_energy = 0.05
+storm_cast = 0.15
+
+[node name="Wind" type="Area3D" parent="StairStores"]
+script = ExtResource("e6")
+stream = ExtResource("e8")
+volume_db = -13
+fade_time = 2
+
+[node name="Box0" type="CollisionShape3D" parent="StairStores/Wind"]
+position = Vector3(6.6422, 2.85, -31.201)
+rotation_degrees = Vector3(0, -12.018, 0)
+shape = SubResource("b20")
+
+[node name="Box1" type="CollisionShape3D" parent="StairStores/Wind"]
+position = Vector3(9.0586, 5.9, -36.235)
+rotation_degrees = Vector3(0, -14.036, 0)
+shape = SubResource("b21")
+
+[node name="StairLong" type="Node3D" parent="."]
+
+[node name="LegA" type="Node3D" parent="StairLong"]
+script = ExtResource("e11")
+from = Vector3(-6.1263, 0, 34.744)
+to = Vector3(-4.8448, -4.4, 27.476)
+
+[node name="LegB" type="Node3D" parent="StairLong"]
+script = ExtResource("e11")
+from = Vector3(-6.7666, -4.4, 27.067)
+to = Vector3(-8.6099, -9.09, 34.44)
+
+[node name="LegC" type="Node3D" parent="StairLong"]
+script = ExtResource("e11")
+from = Vector3(-8.6099, -9.09, 34.44)
+to = Vector3(-9.5072, -9.09, 38.03)
+
+[node name="Landing" type="Node3D" parent="StairLong"]
+position = Vector3(-5.6282, -4.4, 26.438)
+rotation_degrees = Vector3(0, -12.018, 0)
+script = ExtResource("e12")
+size = Vector3(3.86, 2.35, 1.7)
+legs = [-0.982456, 0.982456]
+
+[node name="LampLanding" parent="StairLong" instance=ExtResource("e2")]
+position = Vector3(-5.6282, -2.07, 26.438)
+rotation_degrees = Vector3(-90, -192.02, 0)
+energy = 1.2
+light_range = 6
+
+[node name="IndoorsA" type="Node3D" parent="StairLong"]
+position = Vector3(-6.4131, -4.9, 30.125)
+rotation_degrees = Vector3(0, -192.02, 0)
+script = ExtResource("e4")
+size = Vector3(4.96, 8, 9.9)
+daylight = 0.6
+base_ambient_energy = 0.05
+storm_cast = 0.15
+
+[node name="LampA" parent="StairLong" instance=ExtResource("e2")]
+position = Vector3(-5.5915, 0.43, 31.711)
+rotation_degrees = Vector3(-90, -190, 0)
+energy = 1
+light_range = 5
+shadows = false
+
+[node name="LampB" parent="StairLong" instance=ExtResource("e2")]
+position = Vector3(-7.761, -4.67, 31.045)
+rotation_degrees = Vector3(-90, -194.04, 0)
+energy = 1
+light_range = 5
+shadows = false
+
+[node name="LampC" parent="StairLong" instance=ExtResource("e2")]
+position = Vector3(-9.0707, -6.77, 36.283)
+rotation_degrees = Vector3(-90, -194.04, 0)
+energy = 1.1
+light_range = 5
+shadows = false
+
+[node name="IndoorsB" type="Node3D" parent="StairLong"]
+position = Vector3(-8.1976, -9.7, 32.791)
+rotation_degrees = Vector3(0, -194.04, 0)
+script = ExtResource("e4")
+size = Vector3(2.6, 8.4, 12.8)
+daylight = 0.6
+base_ambient_energy = 0.05
+storm_cast = 0.15
+
+[node name="Wind" type="Area3D" parent="StairLong"]
+script = ExtResource("e6")
+stream = ExtResource("e8")
+volume_db = -13
+fade_time = 2
+
+[node name="Box0" type="CollisionShape3D" parent="StairLong/Wind"]
+position = Vector3(-6.4131, -1, 30.125)
+rotation_degrees = Vector3(0, -192.02, 0)
+shape = SubResource("b22")
+
+[node name="Box1" type="CollisionShape3D" parent="StairLong/Wind"]
+position = Vector3(-8.1369, -6.8, 32.548)
+rotation_degrees = Vector3(0, -194.04, 0)
+shape = SubResource("b23")
