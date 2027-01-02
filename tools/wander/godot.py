@@ -34,42 +34,55 @@ def _flock(name: str | Path, block: bool = True):
 
 
 # Several agents share this checkout, so each render takes a lane (a flock file) and waits while
-# all are busy. Measured 2026-12-06 on night-office (8 shots, 1280x720, medium):
-#   - Presenting costs more than rendering and nobody sees it: the NVIDIA card drew a frame in
-#     10 ms but took 33 ms with presentation; Intel wasted time on a swapchain that never worked
-#     (see the frame-time note below).
-#     Off-screen jobs therefore set job["offscreen"]: the harness switches the render loop off and
-#     draws without swapping, at a fixed 30 fps time step (so a render no longer depends on machine
-#     load). WANDER_PRESENT=1 restores the presenting loop.
-#   - The NVIDIA Quadro P620 works inside headless cage only through X11 (cage's private
-#     Xwayland). Under Wayland it has no present queue, because cage's pixman renderer offers no
-#     dmabuf ("Can't create the Wayland display server"). The lane hides the Intel Vulkan driver
-#     with VK_DRIVER_FILES rather than trusting --gpu-index order. Pictures match Intel's to
-#     within 0.5/255 mean difference.
-#   - The Intel UHD 630 is GPU-bound (about 30 ms/frame against 10 ms), so more Intel lanes add
-#     waiting, not throughput. A second NVIDIA lane gained nothing either (12 concurrent shots:
-#     109 s with two lanes, 116-158 s with one, under heavy load from other agents).
-#   - Six concurrent shots took 223-244 s before these changes (two Intel lanes, presenting, an
-#     8 s import before every run) and 41-46 s after, with one lane per GPU.
-# Lanes are tried in order, NVIDIA first. If an NVIDIA run leaves no usable report, the job is run
-# again on an Intel lane and NVIDIA lanes rest for NVIDIA_REST seconds.
-# Frame-time measurements (perf, sweep, floor, bake) stand for the Intel GPU the player uses: they
-# take every lane plus the import lock and always use Godot's default GPU (Intel).
-#   - Measured 2026-12-07: presenting on the Intel lane never worked under cage's pixman renderer
-#     (no dmabuf): Godot logged "Couldn't get Vulkan surface capabilities" (VK_ERROR_SURFACE_LOST_KHR)
-#     every frame and the presenting loop read 10-22 ms/frame slower than the work itself. So
-#     perf/sweep/floor now measure off-screen like shots (harness-drawn frames, no swapchain): the
-#     figure to budget against (night-office 32-35 ms). Presenting Intel runs (`perf --present`,
-#     bake) now get a GLES2 cage renderer on Intel's render node (_intel_present_env), which
-#     presents properly and agrees with off-screen (night-office 33-37 ms).
-#   - They still take every lane: off-screen they would fit on the Intel lane alone, but a concurrent
-#     NVIDIA-lane job adds CPU and driver contention (a perf row under load 4.4 read ~2 ms slow), and
-#     perf numbers are only useful when comparable.
+# all are busy. Lanes are handed out in arrival order through .godot-queue.lock.
+#
+# This machine (since 2026-12-31): one GPU, an Intel Arc Pro B390 (iGPU), 16 threads, 32 GB RAM.
+#   - Three Intel lanes. Measured 2027-01-01 on night-office (8 views), wall seconds for a batch
+#     started at once, two runs each, imports excluded:
+#         lanes                         1          2          3         4         6
+#         6 full shots (1280x720)   15.1-16.0   9.4-10.3   8.3-9.1   8.9-9.1   7.6-8.7
+#         12 drafts (640x360)       17.0-17.9  10.5-12.3   7.7-8.9   7.3-8.6   6.2-7.4
+#     A full run holds its lane 2.2 s alone, 3.3-4.0 s with three lanes, 4.7 s with four, about 6 s with
+#     six: past three the GPU is full and only the single run gets slower. 640 pictures taken with
+#     1, 2, 3, 4 and 6 lanes were identical to the single-lane ones, bit for bit.
+#   - Memory is the other limit, because the iGPU uses system RAM: three arctic-station renders at
+#     once took about 7 GB and left 1 GB with other agents running. A lane beside a busy one is
+#     therefore taken only when memory allows (_room_for_extra_lane); the same test then kept 2.9 GB.
+#   - About one run in twenty hangs at exit after writing its report (normal exit: 0.15-0.35 s).
+#     The lane waits EXIT_GRACE for it, then kills it. It used to wait 6 s, longer than the render.
+#   - WANDER_LANES=n sets the lane count for one process, for measuring.
+#
+# Off-screen jobs do not present: the harness switches the render loop off (job["offscreen"]) and
+# draws without swapping, at a fixed 30 fps time step, so a render does not depend on machine load
+# and no time goes into a swapchain nobody sees. WANDER_PRESENT=1 restores the presenting loop.
+#
+# Frame-time measurements (perf, sweep, floor, bake) take every lane plus the import lock and use
+# Godot's default GPU, the one the player uses: numbers are only comparable without other renders.
+# perf/sweep/floor are off-screen too. Presenting under cage's pixman renderer loses the Vulkan
+# surface every frame (no dmabuf), so presenting runs (`perf --present`, bake) get a GLES2 cage
+# renderer (_intel_present_env). On this machine that loop is held to V-Sync (16 ms), so
+# `perf --present` checks that presenting works and says nothing about cost.
+#
+# Where an NVIDIA driver is installed (the old laptop: Quadro P620 + Intel UHD 630) there is one
+# lane per GPU, NVIDIA first; that card was 3-4x faster than the UHD 630 and a second lane on either
+# gained nothing (2026-12-06). If an NVIDIA run leaves no usable report, the job is run again on
+# Intel and the NVIDIA lane rests for NVIDIA_REST seconds. That lane works inside cage only through
+# X11 (cage's Xwayland): under Wayland the card has no present queue there. It hides the Intel
+# driver with VK_DRIVER_FILES rather than trusting --gpu-index order.
 NVIDIA_ICD = Path("/usr/share/vulkan/icd.d/nvidia_icd.json")
 NVIDIA_FAILED = ROOT / ".godot" / "wander-nvidia-failed"
 NVIDIA_REST = 600
 NVIDIA_WAIT = 4  # seconds a job holds out for the NVIDIA lane (about half a run there) before taking an Intel lane, which is 3-4x slower
-LANES = [(".godot-lane-nv0.lock", "nvidia"), (".godot-lane0.lock", None)]
+MAX_INTEL_LANES = 6
+INTEL_LANES = 1 if NVIDIA_ICD.exists() else 3
+with contextlib.suppress(KeyError, ValueError):   # WANDER_LANES=n overrides, to measure a new machine
+    INTEL_LANES = min(MAX_INTEL_LANES, max(1, int(os.environ["WANDER_LANES"])))
+LANES = ([(".godot-lane-nv0.lock", "nvidia")] if NVIDIA_ICD.exists() else []) + [
+    (f".godot-lane{i}.lock", None) for i in range(INTEL_LANES)]
+# What an exclusive job takes: every lane any process may use, whatever its WANDER_LANES.
+ALL_LOCKS = [".godot-lane-nv0.lock"] + [f".godot-lane{i}.lock" for i in range(MAX_INTEL_LANES)]
+JOB_MB, JOB_LOAD_S, MEM_FLOOR_MB = 2500, 10, 1000  # see _room_for_extra_lane
+EXIT_GRACE = 2.0  # seconds Godot gets to exit after writing its report (normally 0.15-0.35)
 
 
 def _nvidia_usable() -> bool:
@@ -79,6 +92,27 @@ def _nvidia_usable() -> bool:
         return time.time() - NVIDIA_FAILED.stat().st_mtime > NVIDIA_REST
     except OSError:
         return True
+
+
+def _room_for_extra_lane(name: str) -> bool:
+    """Whether memory allows one more render beside those running (always true for the first lane).
+
+    The iGPU's memory is system memory: a heavy place takes about 2.5 GB in all. Lanes taken in the
+    last JOB_LOAD_S seconds count in full, because their memory does not show in MemAvailable yet."""
+    others = [n for n, gpu in LANES if gpu is None and n != name]
+    loading = busy = 0
+    for other in others:
+        with _flock(other, block=False) as free:
+            if not free:
+                busy += 1
+                loading += time.time() - (ROOT / other).stat().st_mtime < JOB_LOAD_S
+    if not busy:
+        return True
+    try:
+        avail = int(re.search(r"MemAvailable:\s+(\d+)", Path("/proc/meminfo").read_text())[1]) // 1024
+    except (OSError, TypeError):
+        return True
+    return avail > MEM_FLOOR_MB + JOB_MB * (1 + loading)
 
 
 @contextlib.contextmanager
@@ -95,7 +129,7 @@ def render_lane(exclusive: bool, nvidia: bool = True):
             with contextlib.ExitStack() as st:
                 # Fixed order: import first, then lanes in list order.
                 st.enter_context(_flock(".godot-import.lock"))
-                for name, _ in LANES:
+                for name in ALL_LOCKS:
                     st.enter_context(_flock(name))
                 turn.close()
                 yield "nvidia" if nvidia and forced in ("1", "nvidia") and NVIDIA_ICD.exists() else None
@@ -109,7 +143,8 @@ def render_lane(exclusive: bool, nvidia: bool = True):
                     continue
                 with _flock(name, block=False) as got:
                     # Checked again under the lock: the lane's last user may just have marked it failed.
-                    if got and (gpu != "nvidia" or _nvidia_usable()):
+                    if got and (_nvidia_usable() if gpu == "nvidia" else _room_for_extra_lane(name)):
+                        os.utime(ROOT / name)   # when the lane was taken
                         turn.close()
                         yield gpu
                         return
@@ -121,10 +156,9 @@ INTEL_ICD = Path("/usr/share/vulkan/icd.d/intel_icd.json")
 
 def _intel_present_env() -> dict:
     """Presenting on Intel inside cage: cage's default pixman renderer offers no dmabuf, so Mesa's
-    Wayland swapchain loses its surface every frame (VK_ERROR_SURFACE_LOST_KHR) and frames read
-    10-22 ms slow. A GLES2 renderer on Intel's render node gives a working swapchain (night-office
-    33-37 ms presenting = 32-35 ms off-screen, 2026-12-07). With a working surface Godot would pick
-    the NVIDIA card, so the Intel Vulkan driver is forced too."""
+    Wayland swapchain loses its surface every frame (VK_ERROR_SURFACE_LOST_KHR). A GLES2 renderer on
+    Intel's render node gives a working swapchain. The Intel Vulkan driver is forced too: with a
+    working surface Godot would pick an NVIDIA card where there is one."""
     node = None
     for n in sorted(Path("/sys/class/drm").glob("renderD*")):
         try:
@@ -339,7 +373,7 @@ def _run_watched(cmd: list[str], env: dict, timeout: int, done_file: Path | None
             while proc.poll() is None and cancelled is None:
                 if done_file and done_file.exists():
                     done_at = done_at or time.monotonic()
-                    if time.monotonic() - done_at > 6:
+                    if time.monotonic() - done_at > EXIT_GRACE:
                         break  # Intel driver sometimes hangs after writing the report.
                 if fatal.is_set():
                     lines.append("\nERROR: fatal script error or no Vulkan; harness aborted\n")

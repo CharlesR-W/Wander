@@ -61,7 +61,7 @@ render budget, batched looking. Everything else here applies to full builds.
 | `plan <slug>` | top-down height-coded plan: walls light, floors dark, 1 m grid, markers |
 | `walk <slug>` | drives the real player controller from Spawn to each waypoint in order; reports stuck/fell/no-path; walkthrough frames + route on the plan |
 | `teleports <slug>` | jumps the player to each `teleport` marker as the pause menu does; reports floor/fall/overlap per destination, shots of each landing and the Go to list |
-| `perf <slug> [--only A,B] [--view …] [--sweep] [--profile] [--draws groups] [--present]` | Intel frame time per view, measured off-screen. `--sweep` costs each effect; `--profile` gives per-pass GPU ms; `--draws Path,Path/*` counts the draws each node group adds (untimed); `--present` uses the presenting loop instead. `--view` adds to the markers: without `--only` every marker is timed too (arctic-station: 10+ min) |
+| `perf <slug> [--only A,B] [--view …] [--sweep] [--profile] [--draws groups] [--present]` | frame time per view, measured off-screen. `--sweep` costs each effect; `--profile` gives per-pass GPU ms; `--draws Path,Path/*` counts the draws each node group adds (untimed); `--present` only checks that presenting works (V-Sync holds it at 16 ms). `--view` adds to the markers: without `--only` every marker is timed too (arctic-station: 10+ min) |
 | `bake <slug>` | bakes `VoxelGI` nodes (optional; see Lighting) |
 | `voice <slug> <id> "<text>" [--voice bm_george]` | Kokoro TTS line → `audio/voice/<id>.ogg` |
 | `check [slug]` | import + load; script/scene errors. Run after every hand edit of a `.tscn` or `.gd` |
@@ -71,7 +71,7 @@ render budget, batched looking. Everything else here applies to full builds.
 Renders happen off-screen in a headless compositor (`cage`), so they never touch the user's desktop.
 Each run is saved under `places/<slug>/_shots/<timestamp>-<task>/`, with symlinks `shots` and
 `shots-prev` (likewise `walk`, `plan`; drafts use `shots-draft`). A full shots run takes about
-10 s on the NVIDIA lane and 20–40 s on the Intel lane; a `--draft` takes about 5 s. Use drafts
+10 s and a `--draft` about 6 s for night-office; big places take longer to load. Use drafts
 while moving things around, and judge the picture on a full run.
 
 Old runs are deleted automatically: each place keeps, per task, the linked runs, the newest three,
@@ -79,8 +79,8 @@ and anything under two hours old. Before citing a run's path in a brief, note or
 `touch <run>/.keep` so it is never pruned, or copy what you need into a named folder such as
 `_shots/compare/`.
 
-All agents share two render lanes, so a run may wait its turn. `perf` (all its modes except
-`--draws`) and `bake` take every lane for as long as they run (a minute or more) and stop everyone else's renders
+All agents share three render lanes, so a run may wait its turn (also when memory is short). `perf` (all its modes except
+`--draws`) and `bake` take every lane for as long as they run (10–60 s) and stop everyone else's renders
 meanwhile: run them at milestones, not after each change.
 
 ## Workflow
@@ -190,21 +190,33 @@ consistent. Texture scale comes from the asset's physical size. If bricks look g
 
 ### Lighting and the frame-time budget
 
-The laptop has an Intel UHD 630 and a Quadro P620. Both are weak. On the Intel GPU at 1600×900,
-medium, night-office measures 32–35 ms/frame (off-screen `perf`, the figure to budget against;
-before 2026-12-07 `perf` presented through a broken swapchain and read 10–22 ms slower). The
-default render scale is 0.6 (FSR upscaling). The game has quality levels (`low`, `medium` default,
-`high`, `ultra`; F2 cycles in game, `--quality` in the CLI). Author for **medium**: SSAO, glow,
-volumetric fog, no SSIL. The player also sees the place at medium, so `shots` matches play.
+The laptop (since 2026-12-31) has one GPU, an Intel Arc Pro B390, about 16 times faster on
+night-office than the old machine's UHD 630; "35 ms" budgets in older docs are from that one. **Budget: 10 ms median in the
+heaviest view at `--quality ultra --res 1920x1200`** (the panel's resolution), which leaves room under
+16.7 ms (60 fps) for battery power and heat. Measured 2027-01-01, median ms per view, plugged in:
 
-- Budget roughly 6–10 shadowed lights visible at once, and set `shadows = false` on fills.
-  `perf --sweep` shows what is expensive, `perf --profile` which pass it is in.
-- The frame is GPU-bound, and per-pixel lighting is the biggest cost: every light whose range
-  covers a pixel is evaluated there, shadowed or not. Measured in arctic-station: the library's
-  own lights cost 11.5 ms of a 45 ms view; shadows, probes, decals and snow particles cost 0–2.5 ms
-  each. Fewer lights with longer ranges beat many small ones (docs/recipes/lighting-and-frame-time.md "Frame time").
-- Fake bounce light with a few dim unshadowed `OmniLight3D`s of the surface's colour rather than
-  relying on SSIL.
+| place | medium, 1600×900 | ultra, 1600×900 | ultra, 1920×1200 |
+|---|---|---|---|
+| night-office | 2.0 | 3.2 | 4.4–4.9 |
+| adv-caldera | 1.7–2.5 | 2.5–4.0 | 4.0–6.3 |
+| arctic-station (5 views) | 8.5–12.3 | 7.5–10.4 | 9.3–11.6 |
+
+The game and `shots` still default to `medium` (render scale 0.6 with FSR, SSAO, glow, volumetric fog,
+no SSIL), so `shots` matches play. `high` is scale 0.77 and `ultra` 1.0, both with SSIL if the look
+enables it. F2 cycles levels in game. Judge at medium, and check hero views at `--quality ultra` too.
+
+- **Lights:** about 20 shadowed lights may cover one view. At ultra, 1920×1200, each light whose range
+  covers the whole view costs about 0.25 ms shadowed and 0.12 ms unshadowed (0.08 and 0.04 at
+  medium, 1600×900), on a 4.4 ms base. These were still lights with still casters; moving ones cost more.
+  Keep `shadows = false` on fills: it halves their cost.
+- **Scripts can cost more than the picture.** arctic-station's GPU work is 2–7 ms; its per-frame
+  scripts and physics add about 6 ms (11.2 → 4.8 ms with processing off). Compare `rgpu` with the
+  frame median in `perf`, and find the cause with `--floor-steps off:<node>`. Turn off `_process`
+  on things far from the player.
+- **Effects** at ultra, 1920×1200: native render scale instead of half 3 ms; SSIL, SSAO, glow and
+  volumetric fog up to 1.5 ms each. `perf --sweep` lists them for a view, `--profile` by pass.
+- SSIL is affordable, but medium doesn't run it. Until the default changes, fake bounce light with a
+  few dim unshadowed `OmniLight3D`s of the surface's colour.
 - `VoxelGI` + `wander bake` gives real bounce for a small interior. Test the cost with `perf`.
   Godot's LightmapGI can't bake from a script, and CSG can't receive lightmaps, so don't use it.
 - Volumetric fog makes light shafts. Use `Fixture(kind=window)` from outside a window opening.
@@ -254,20 +266,18 @@ space matters more than music. If no CC0 loop fits, ask the user, or synthesize 
 - `tools/wander/godot.py`: runs Godot inside headless `cage`
   (`~/.local/opt/cage-root`, extracted without root). It kills Godot on fatal script errors and
   if it hangs at exit. Its header comment records the measurements behind what follows.
-  - Lanes: one on the NVIDIA Quadro P620 and one on the Intel UHD 630, handed out in arrival
-    order through `.godot-queue.lock`. The NVIDIA lane runs Godot with `--display-driver x11`
-    (cage's own Xwayland; under Wayland the card has no present queue there) and
-    `VK_DRIVER_FILES` set to the NVIDIA ICD. If an NVIDIA run leaves no usable report, the job is
-    run again on Intel, the failed log is kept as `godot.nvidia.log`, and the lane rests for
-    10 minutes. Pictures from the two GPUs differ by less than 0.5/255 on average.
+  - Lanes: three on the Arc GPU, handed out in arrival order through `.godot-queue.lock`. More
+    lanes gain nothing, and pictures are bit-identical whatever runs beside them. The GPU uses
+    system RAM (up to 2.5 GB per heavy place), so the second and third lanes wait while memory is
+    short. Where an NVIDIA driver is installed (the old laptop) there is one lane per GPU instead,
+    and a failed NVIDIA run is repeated on Intel.
   - Off-screen jobs (everything except `bake` and `perf --present`) do not present: the harness
     turns the render loop off and draws each frame itself, and Godot runs with `--fixed-fps 30`,
     so 60 settle frames are always 2 s of scene time whatever the machine load. `perf` (and
-    `--sweep`, `--floor`, `--profile`) always uses the Intel GPU (the one the player uses) and takes
-    every lane plus the import lock, so no other job's CPU or driver load skews it.
+    `--sweep`, `--floor`, `--profile`) takes every lane plus the import lock, so no other
+    render skews it; other agents' CPU work still can, and `perf` warns when it is high.
   - Presenting on Intel inside cage needs cage's GLES2 renderer: under its default pixman renderer
-    the Vulkan surface is lost every frame (VK_ERROR_SURFACE_LOST_KHR) and frames read 10–22 ms
-    slow. `bake` and `perf --present` get the GLES2 renderer (`godot.py` `_intel_present_env`).
+    the Vulkan surface is lost every frame (VK_ERROR_SURFACE_LOST_KHR). `bake` and `perf --present` get the GLES2 renderer (`godot.py` `_intel_present_env`).
   - The harness seeds Godot's global random generator (job `seed`, default 1), so Weather's gusts and
     fixture flicker repeat exactly: two runs of the same views give identical storm shots.
   - The first shot or perf view of a run first captures every ReflectionProbe in view
@@ -276,7 +286,6 @@ space matters more than music. If no CC0 loop fits, ask the user, or synthesize 
   - The asset import before each run is skipped while a fingerprint of the tree matches the last
     clean import (`.godot/wander-import-stamp`). Editing an existing `.tscn` or `.tres` needs no
     import; a new or changed asset or script does (about 8 s, twice for a new asset).
-  - Overrides: `WANDER_GPU=intel` or `nvidia` (one run alone on that GPU), `WANDER_PRESENT=1`
+  - Overrides: `WANDER_LANES=n` (lane count), `WANDER_GPU=intel` (one run alone), `WANDER_PRESENT=1`
     (old presenting loop), `WANDER_IMPORT=always` (force the import).
 - Godot binary: `~/.local/opt/godot/Godot_v4.7.2-stable_linux.x86_64` (override with `WANDER_GODOT`).
-  For `play`, `WANDER_GPU=1` passes `--gpu-index 1` (the NVIDIA card on the desktop).
