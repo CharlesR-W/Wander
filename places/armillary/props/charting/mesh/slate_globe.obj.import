@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://clgia1tchic2h"
+path="res://.godot/imported/slate_globe.obj-320ce47f539bf29d1b08c594dd38fdd1.mesh"
+
+[deps]
+
+files=["res://.godot/imported/slate_globe.obj-320ce47f539bf29d1b08c594dd38fdd1.mesh"]
+
+source_file="res://places/armillary/props/charting/mesh/slate_globe.obj"
+dest_files=["res://.godot/imported/slate_globe.obj-320ce47f539bf29d1b08c594dd38fdd1.mesh", "res://.godot/imported/slate_globe.obj-320ce47f539bf29d1b08c594dd38fdd1.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

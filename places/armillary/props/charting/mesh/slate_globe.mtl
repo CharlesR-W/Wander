@@ -1,0 +1,21 @@
+newmtl tex:globe
+Kd 0.8 0.8 0.8
+
+newmtl brass
+Kd 0.8 0.8 0.8
+
+newmtl dark
+Kd 0.8 0.8 0.8
+
+newmtl oak_joinery_h
+Kd 0.8 0.8 0.8
+
+newmtl oak_joinery_v
+Kd 0.8 0.8 0.8
+
+newmtl chalk_y
+Kd 0.8 0.8 0.8
+
+newmtl chalk_w
+Kd 0.8 0.8 0.8
+

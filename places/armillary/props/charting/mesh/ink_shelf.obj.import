@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://fv71t7b14ocm"
+path="res://.godot/imported/ink_shelf.obj-70e2712ed9e5c8a68a24479d1cd49f10.mesh"
+
+[deps]
+
+files=["res://.godot/imported/ink_shelf.obj-70e2712ed9e5c8a68a24479d1cd49f10.mesh"]
+
+source_file="res://places/armillary/props/charting/mesh/ink_shelf.obj"
+dest_files=["res://.godot/imported/ink_shelf.obj-70e2712ed9e5c8a68a24479d1cd49f10.mesh", "res://.godot/imported/ink_shelf.obj-70e2712ed9e5c8a68a24479d1cd49f10.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

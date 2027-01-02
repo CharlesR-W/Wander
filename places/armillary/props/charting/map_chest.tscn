@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/charting/mesh/map_chest.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h_local.tres" id="m0"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_v_local.tres" id="m1"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_boards_x_local.tres" id="m2"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/labels.tres" id="m3"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m4"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/dark.tres" id="m5"]
+
+[sub_resource type="BoxShape3D" id="shape_1p2_0p96_0p82"]
+size = Vector3(1.2, 0.96, 0.82)
+
+[node name="MapChest" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m0")
+surface_material_override/1 = ExtResource("m1")
+surface_material_override/2 = ExtResource("m2")
+surface_material_override/3 = ExtResource("m3")
+surface_material_override/4 = ExtResource("m4")
+surface_material_override/5 = ExtResource("m5")
+
+[node name="Solid" type="StaticBody3D" parent="."]
+
+[node name="S0" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0, 0.48, 0.01)
+shape = SubResource("shape_1p2_0p96_0p82")

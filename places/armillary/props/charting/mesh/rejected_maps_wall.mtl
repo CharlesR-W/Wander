@@ -1,0 +1,57 @@
+newmtl oak_joinery_h
+Kd 0.8 0.8 0.8
+
+newmtl oak_joinery_v
+Kd 0.8 0.8 0.8
+
+newmtl cork
+Kd 0.8 0.8 0.8
+
+newmtl tex:rej_3_sign
+Kd 0.8 0.8 0.8
+
+newmtl brass
+Kd 0.8 0.8 0.8
+
+newmtl tex:map_05_crossings
+Kd 0.8 0.8 0.8
+
+newmtl red
+Kd 0.8 0.8 0.8
+
+newmtl tex:rej_2_shallow
+Kd 0.8 0.8 0.8
+
+newmtl tex:rej_4_stripes
+Kd 0.8 0.8 0.8
+
+newmtl tex:rej_5_shift
+Kd 0.8 0.8 0.8
+
+newmtl tex:rej_7_mean
+Kd 0.8 0.8 0.8
+
+newmtl tex:rej_6_unfinished
+Kd 0.8 0.8 0.8
+
+newmtl tex:map_03_difference
+Kd 0.8 0.8 0.8
+
+newmtl tex:rej_1_deep
+Kd 0.8 0.8 0.8
+
+newmtl tex:labels
+Kd 0.8 0.8 0.8
+
+newmtl string_red
+Kd 0.8 0.8 0.8
+
+newmtl wood
+Kd 0.8 0.8 0.8
+
+newmtl navy
+Kd 0.8 0.8 0.8
+
+newmtl lead
+Kd 0.8 0.8 0.8
+

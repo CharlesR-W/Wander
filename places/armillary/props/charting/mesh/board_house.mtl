@@ -1,0 +1,33 @@
+newmtl oak_joinery_h
+Kd 0.8 0.8 0.8
+
+newmtl oak_joinery_v
+Kd 0.8 0.8 0.8
+
+newmtl slate
+Kd 0.8 0.8 0.8
+
+newmtl tex:board_house
+Kd 0.8 0.8 0.8
+
+newmtl chalk_w
+Kd 0.8 0.8 0.8
+
+newmtl chalk_r
+Kd 0.8 0.8 0.8
+
+newmtl chalk_y
+Kd 0.8 0.8 0.8
+
+newmtl felt_green
+Kd 0.8 0.8 0.8
+
+newmtl brass
+Kd 0.8 0.8 0.8
+
+newmtl dark
+Kd 0.8 0.8 0.8
+
+newmtl string
+Kd 0.8 0.8 0.8
+

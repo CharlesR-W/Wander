@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bkhs21e87snpi"
+path="res://.godot/imported/shelf_oak.obj-3cea6f505c088fa8e0916018e96d75ee.mesh"
+
+[deps]
+
+files=["res://.godot/imported/shelf_oak.obj-3cea6f505c088fa8e0916018e96d75ee.mesh"]
+
+source_file="res://places/armillary/props/charting/mesh/shelf_oak.obj"
+dest_files=["res://.godot/imported/shelf_oak.obj-3cea6f505c088fa8e0916018e96d75ee.mesh", "res://.godot/imported/shelf_oak.obj-3cea6f505c088fa8e0916018e96d75ee.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,33 @@
+newmtl oak_joinery_h
+Kd 0.8 0.8 0.8
+
+newmtl steel_greygreen
+Kd 0.8 0.8 0.8
+
+newmtl bakelite
+Kd 0.8 0.8 0.8
+
+newmtl tex:photo_l
+Kd 0.8 0.8 0.8
+
+newmtl steel_bright
+Kd 0.8 0.8 0.8
+
+newmtl tex:photo_r
+Kd 0.8 0.8 0.8
+
+newmtl steel_rib
+Kd 0.8 0.8 0.8
+
+newmtl brass
+Kd 0.8 0.8 0.8
+
+newmtl red
+Kd 0.8 0.8 0.8
+
+newmtl wood
+Kd 0.8 0.8 0.8
+
+newmtl lens
+Kd 0.8 0.8 0.8
+

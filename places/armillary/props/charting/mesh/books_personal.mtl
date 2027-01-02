@@ -1,0 +1,12 @@
+newmtl tex:print
+Kd 0.8 0.8 0.8
+
+newmtl enamel_cream
+Kd 0.8 0.8 0.8
+
+newmtl navy
+Kd 0.8 0.8 0.8
+
+newmtl coffee
+Kd 0.8 0.8 0.8
+

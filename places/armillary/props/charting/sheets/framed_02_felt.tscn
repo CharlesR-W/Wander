@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/charting/mesh/framed_02_felt.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h_local.tres" id="m0"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_v_local.tres" id="m1"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/dark.tres" id="m2"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/map_02_felt.tres" id="m3"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/glass_plate.tres" id="m4"]
+
+
+[node name="Framed02Felt" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m0")
+surface_material_override/1 = ExtResource("m1")
+surface_material_override/2 = ExtResource("m2")
+surface_material_override/3 = ExtResource("m3")
+surface_material_override/4 = ExtResource("m4")

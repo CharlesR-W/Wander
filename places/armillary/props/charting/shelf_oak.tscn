@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/charting/mesh/shelf_oak.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_v_local.tres" id="m0"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h_local.tres" id="m1"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_boards_x_local.tres" id="m2"]
+
+[sub_resource type="BoxShape3D" id="shape_1_2p28_0p28"]
+size = Vector3(1, 2.28, 0.28)
+
+[node name="ShelfOak" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m0")
+surface_material_override/1 = ExtResource("m1")
+surface_material_override/2 = ExtResource("m2")
+
+[node name="Solid" type="StaticBody3D" parent="."]
+
+[node name="S0" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0, 1.14, 0.14)
+shape = SubResource("shape_1_2p28_0p28")

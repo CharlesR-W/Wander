@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/charting/mesh/rejected_maps_wall.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h_local.tres" id="m0"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_v_local.tres" id="m1"]
+[ext_resource type="Material" path="res://places/armillary/materials/cork_local.tres" id="m2"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/rej_3_sign.tres" id="m3"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m4"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/map_05_crossings.tres" id="m5"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/red.tres" id="m6"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/rej_2_shallow.tres" id="m7"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/rej_4_stripes.tres" id="m8"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/rej_5_shift.tres" id="m9"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/rej_7_mean.tres" id="m10"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/rej_6_unfinished.tres" id="m11"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/map_03_difference.tres" id="m12"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/rej_1_deep.tres" id="m13"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/labels.tres" id="m14"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/string_red.tres" id="m15"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/wood.tres" id="m16"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/navy.tres" id="m17"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/lead.tres" id="m18"]
+
+
+[node name="RejectedMapsWall" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m0")
+surface_material_override/1 = ExtResource("m1")
+surface_material_override/2 = ExtResource("m2")
+surface_material_override/3 = ExtResource("m3")
+surface_material_override/4 = ExtResource("m4")
+surface_material_override/5 = ExtResource("m5")
+surface_material_override/6 = ExtResource("m6")
+surface_material_override/7 = ExtResource("m7")
+surface_material_override/8 = ExtResource("m8")
+surface_material_override/9 = ExtResource("m9")
+surface_material_override/10 = ExtResource("m10")
+surface_material_override/11 = ExtResource("m11")
+surface_material_override/12 = ExtResource("m12")
+surface_material_override/13 = ExtResource("m13")
+surface_material_override/14 = ExtResource("m14")
+surface_material_override/15 = ExtResource("m15")
+surface_material_override/16 = ExtResource("m16")
+surface_material_override/17 = ExtResource("m17")
+surface_material_override/18 = ExtResource("m18")

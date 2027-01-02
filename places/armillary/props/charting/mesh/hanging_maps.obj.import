@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dwht4hh2ebft6"
+path="res://.godot/imported/hanging_maps.obj-6e787405ef6c882be2e6bd03ca1101d0.mesh"
+
+[deps]
+
+files=["res://.godot/imported/hanging_maps.obj-6e787405ef6c882be2e6bd03ca1101d0.mesh"]
+
+source_file="res://places/armillary/props/charting/mesh/hanging_maps.obj"
+dest_files=["res://.godot/imported/hanging_maps.obj-6e787405ef6c882be2e6bd03ca1101d0.mesh", "res://.godot/imported/hanging_maps.obj-6e787405ef6c882be2e6bd03ca1101d0.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

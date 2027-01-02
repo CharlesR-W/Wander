@@ -1,0 +1,24 @@
+newmtl oak_joinery_v
+Kd 0.8 0.8 0.8
+
+newmtl oak_joinery_h
+Kd 0.8 0.8 0.8
+
+newmtl tex:print
+Kd 0.8 0.8 0.8
+
+newmtl oak_boards_x
+Kd 0.8 0.8 0.8
+
+newmtl leather
+Kd 0.8 0.8 0.8
+
+newmtl paper
+Kd 0.8 0.8 0.8
+
+newmtl tex:atlas_spread
+Kd 0.8 0.8 0.8
+
+newmtl string_red
+Kd 0.8 0.8 0.8
+

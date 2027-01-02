@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/charting/mesh/pinned_03_difference.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/map_03_difference.tres" id="m0"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m1"]
+
+
+[node name="Pinned03Difference" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m0")
+surface_material_override/1 = ExtResource("m1")

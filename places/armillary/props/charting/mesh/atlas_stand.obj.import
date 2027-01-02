@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bpctxnjaf5au5"
+path="res://.godot/imported/atlas_stand.obj-1261f8d1d0ce0b5caddb5477143bf8ff.mesh"
+
+[deps]
+
+files=["res://.godot/imported/atlas_stand.obj-1261f8d1d0ce0b5caddb5477143bf8ff.mesh"]
+
+source_file="res://places/armillary/props/charting/mesh/atlas_stand.obj"
+dest_files=["res://.godot/imported/atlas_stand.obj-1261f8d1d0ce0b5caddb5477143bf8ff.mesh", "res://.godot/imported/atlas_stand.obj-1261f8d1d0ce0b5caddb5477143bf8ff.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

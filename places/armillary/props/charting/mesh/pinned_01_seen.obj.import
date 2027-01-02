@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://breqg072isv88"
+path="res://.godot/imported/pinned_01_seen.obj-b282c79988d9c0ae0f05e0f1b1436495.mesh"
+
+[deps]
+
+files=["res://.godot/imported/pinned_01_seen.obj-b282c79988d9c0ae0f05e0f1b1436495.mesh"]
+
+source_file="res://places/armillary/props/charting/mesh/pinned_01_seen.obj"
+dest_files=["res://.godot/imported/pinned_01_seen.obj-b282c79988d9c0ae0f05e0f1b1436495.mesh", "res://.godot/imported/pinned_01_seen.obj-b282c79988d9c0ae0f05e0f1b1436495.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

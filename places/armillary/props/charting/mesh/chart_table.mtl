@@ -1,0 +1,102 @@
+newmtl oak_boards_x
+Kd 0.8 0.8 0.8
+
+newmtl oak_joinery_v
+Kd 0.8 0.8 0.8
+
+newmtl oak_joinery_h
+Kd 0.8 0.8 0.8
+
+newmtl tex:map_01_seen
+Kd 0.8 0.8 0.8
+
+newmtl brass
+Kd 0.8 0.8 0.8
+
+newmtl dark
+Kd 0.8 0.8 0.8
+
+newmtl tex:map_02_felt
+Kd 0.8 0.8 0.8
+
+newmtl wood
+Kd 0.8 0.8 0.8
+
+newmtl steel_greygreen
+Kd 0.8 0.8 0.8
+
+newmtl felt_green
+Kd 0.8 0.8 0.8
+
+newmtl steel_bright
+Kd 0.8 0.8 0.8
+
+newmtl bakelite
+Kd 0.8 0.8 0.8
+
+newmtl ink_violet
+Kd 0.8 0.8 0.8
+
+newmtl tex:labels
+Kd 0.8 0.8 0.8
+
+newmtl red
+Kd 0.8 0.8 0.8
+
+newmtl navy
+Kd 0.8 0.8 0.8
+
+newmtl lead
+Kd 0.8 0.8 0.8
+
+newmtl yellow
+Kd 0.8 0.8 0.8
+
+newmtl rubber
+Kd 0.8 0.8 0.8
+
+newmtl steel_rib
+Kd 0.8 0.8 0.8
+
+newmtl ink_black
+Kd 0.8 0.8 0.8
+
+newmtl cork
+Kd 0.8 0.8 0.8
+
+newmtl ink_pink
+Kd 0.8 0.8 0.8
+
+newmtl ink_clear
+Kd 0.8 0.8 0.8
+
+newmtl enamel_cream
+Kd 0.8 0.8 0.8
+
+newmtl coffee
+Kd 0.8 0.8 0.8
+
+newmtl paper_chart
+Kd 0.8 0.8 0.8
+
+newmtl paper
+Kd 0.8 0.8 0.8
+
+newmtl enamel_green
+Kd 0.8 0.8 0.8
+
+newmtl lamp:shade_inner
+Kd 0.8 0.8 0.8
+
+newmtl glass_plate
+Kd 0.8 0.8 0.8
+
+newmtl glass_edge
+Kd 0.8 0.8 0.8
+
+newmtl lens
+Kd 0.8 0.8 0.8
+
+newmtl glass_bottle
+Kd 0.8 0.8 0.8
+

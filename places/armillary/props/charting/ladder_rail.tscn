@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/charting/mesh/ladder_rail.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m0"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/charting/library_ladder.tscn" id="p0"]
+
+
+[node name="LadderRail" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m0")
+
+[node name="Ladder" parent="." instance=ExtResource("p0")]
+position = Vector3(-0.55, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)

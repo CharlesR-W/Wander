@@ -1,0 +1,24 @@
+newmtl oak_joinery_h
+Kd 0.8 0.8 0.8
+
+newmtl brass
+Kd 0.8 0.8 0.8
+
+newmtl dark
+Kd 0.8 0.8 0.8
+
+newmtl tex:map_04_force
+Kd 0.8 0.8 0.8
+
+newmtl oak_joinery_v
+Kd 0.8 0.8 0.8
+
+newmtl steel_bright
+Kd 0.8 0.8 0.8
+
+newmtl tex:map_09_horizon
+Kd 0.8 0.8 0.8
+
+newmtl tex:map_07_wall
+Kd 0.8 0.8 0.8
+

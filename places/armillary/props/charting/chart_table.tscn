@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/charting/mesh/chart_table.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_boards_x_local.tres" id="m0"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_v_local.tres" id="m1"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h_local.tres" id="m2"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/map_01_seen.tres" id="m3"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m4"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/dark.tres" id="m5"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/map_02_felt.tres" id="m6"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/wood.tres" id="m7"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_greygreen_local.tres" id="m8"]
+[ext_resource type="Material" path="res://places/armillary/materials/felt_green_local.tres" id="m9"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="m10"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="m11"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/ink_violet.tres" id="m12"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/labels.tres" id="m13"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/red.tres" id="m14"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/navy.tres" id="m15"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/lead.tres" id="m16"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/yellow.tres" id="m17"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/rubber.tres" id="m18"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_rib_local.tres" id="m19"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/ink_black.tres" id="m20"]
+[ext_resource type="Material" path="res://places/armillary/materials/cork_local.tres" id="m21"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/ink_pink.tres" id="m22"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/ink_clear.tres" id="m23"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_cream_local.tres" id="m24"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/coffee.tres" id="m25"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_chart_local.tres" id="m26"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_local.tres" id="m27"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_local.tres" id="m28"]
+[ext_resource type="Material" path="res://places/armillary/parts/lamps/shade_inner.tres" id="m29"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/glass_plate.tres" id="m30"]
+[ext_resource type="Material" path="res://places/armillary/materials/glass_edge.tres" id="m31"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/lens.tres" id="m32"]
+[ext_resource type="Material" path="res://places/armillary/props/charting/mat/glass_bottle.tres" id="m33"]
+[ext_resource type="Script" path="res://places/armillary/parts/lamps/lamp.gd" id="lampgd"]
+[ext_resource type="Script" path="res://core/kit/fixture.gd" id="fix"]
+
+[sub_resource type="BoxShape3D" id="shape_2p54_1p16_1p32"]
+size = Vector3(2.54, 1.16, 1.32)
+
+[node name="ChartTable" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m0")
+surface_material_override/1 = ExtResource("m1")
+surface_material_override/2 = ExtResource("m2")
+surface_material_override/3 = ExtResource("m3")
+surface_material_override/4 = ExtResource("m4")
+surface_material_override/5 = ExtResource("m5")
+surface_material_override/6 = ExtResource("m6")
+surface_material_override/7 = ExtResource("m7")
+surface_material_override/8 = ExtResource("m8")
+surface_material_override/9 = ExtResource("m9")
+surface_material_override/10 = ExtResource("m10")
+surface_material_override/11 = ExtResource("m11")
+surface_material_override/12 = ExtResource("m12")
+surface_material_override/13 = ExtResource("m13")
+surface_material_override/14 = ExtResource("m14")
+surface_material_override/15 = ExtResource("m15")
+surface_material_override/16 = ExtResource("m16")
+surface_material_override/17 = ExtResource("m17")
+surface_material_override/18 = ExtResource("m18")
+surface_material_override/19 = ExtResource("m19")
+surface_material_override/20 = ExtResource("m20")
+surface_material_override/21 = ExtResource("m21")
+surface_material_override/22 = ExtResource("m22")
+surface_material_override/23 = ExtResource("m23")
+surface_material_override/24 = ExtResource("m24")
+surface_material_override/25 = ExtResource("m25")
+surface_material_override/26 = ExtResource("m26")
+surface_material_override/27 = ExtResource("m27")
+surface_material_override/28 = ExtResource("m28")
+surface_material_override/29 = ExtResource("m29")
+surface_material_override/30 = ExtResource("m30")
+surface_material_override/31 = ExtResource("m31")
+surface_material_override/32 = ExtResource("m32")
+surface_material_override/33 = ExtResource("m33")
+
+[node name="Solid" type="StaticBody3D" parent="."]
+
+[node name="S0" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0, 0.58, -0.02)
+shape = SubResource("shape_2p54_1p16_1p32")
+
+[node name="Lamp0" type="Node3D" parent="."]
+position = Vector3(0, 1.5736, -0.0646)
+rotation_degrees = Vector3(8, 0, 0)
+script = ExtResource("lampgd")
+energy = 0.62
+light_range = 4
+
+[node name="Light" type="Node3D" parent="Lamp0"]
+script = ExtResource("fix")
+kind = "bulb"
+cord = 0.0
+source_glow = 1.6
+power_children = true
+
+[node name="Pool" type="SpotLight3D" parent="Lamp0/Light"]
+position = Vector3(0, -0.01, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+light_color = Color(1, 0.85, 0.69, 1)
+light_size = 0.05
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_blur = 1.2
+spot_range = 7.0
+spot_attenuation = 0.8
+spot_angle = 68
+spot_angle_attenuation = 0.8

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dsn4knj1b1ll7"
+path="res://.godot/imported/books_science_2.obj-1e383c839872e9a57bac86910652a988.mesh"
+
+[deps]
+
+files=["res://.godot/imported/books_science_2.obj-1e383c839872e9a57bac86910652a988.mesh"]
+
+source_file="res://places/armillary/props/charting/mesh/books_science_2.obj"
+dest_files=["res://.godot/imported/books_science_2.obj-1e383c839872e9a57bac86910652a988.mesh", "res://.godot/imported/books_science_2.obj-1e383c839872e9a57bac86910652a988.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
