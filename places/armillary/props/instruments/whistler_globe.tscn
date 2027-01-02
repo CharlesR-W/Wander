@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/instruments/mesh/whistler_globe_mesh.obj" id="e0"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/mahog.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/art_whistler_globe.tres" id="e3"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/instruments/mesh/whistler_globe_wires.obj" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/red.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/nickel.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/cotton.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_local.tres" id="e8"]
+
+
+[node name="WhistlerGlobe" type="Node3D"]
+metadata/summary = "Globe on a mahogany stand with brass wires bent along the Earth's field: each joins a lightning stroke in the south (red pin) to where its whistler comes down. Paper tags give the travel time. The arcs are true dipole lines. Table-top, 0.9 m across the wires. 0.43 x 0.55 x 0.53 m (w x d x h), front faces +Z"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e0")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+
+[node name="Wires" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.258819, 0, 0.965926, 0, 1, 0, -0.965926, 0, 0.258819, 0, 0.36, 0)
+mesh = ExtResource("e4")
+surface_material_override/0 = ExtResource("e2")
+surface_material_override/1 = ExtResource("e5")
+surface_material_override/2 = ExtResource("e6")
+surface_material_override/3 = ExtResource("e7")
+surface_material_override/4 = ExtResource("e3")
+surface_material_override/5 = ExtResource("e8")
+cast_shadow = 0
+

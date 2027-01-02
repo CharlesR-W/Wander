@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+; recording tape
+
+
+[resource]
+albedo_color = Color(0.085, 0.05, 0.036, 1)
+roughness = 0.35
+metallic_specular = 0.4

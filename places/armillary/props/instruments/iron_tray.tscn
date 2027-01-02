@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/instruments/mesh/iron_tray_mesh.obj" id="e0"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h_local.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_v_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/felt_green_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/nickel.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/mahog.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_local.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/art_iron_tray.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/glass.tres" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e10"]
+
+[sub_resource type="BoxShape3D" id="c0"]
+size = Vector3(0.380, 0.980, 0.280)
+
+[node name="IronTray" type="StaticBody3D"]
+metadata/summary = "Where the pockets are emptied before the magnetometer: an oak stand and green baize tray with keys, penknife, tie clip, spectacles, a stopped watch, and one teaspoon nobody can explain. 0.38 x 0.30 x 0.99 m (w x d x h), front faces +Z"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e0")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+surface_material_override/3 = ExtResource("e4")
+surface_material_override/4 = ExtResource("e5")
+surface_material_override/5 = ExtResource("e6")
+surface_material_override/6 = ExtResource("e7")
+surface_material_override/7 = ExtResource("e8")
+surface_material_override/8 = ExtResource("e9")
+surface_material_override/9 = ExtResource("e10")
+
+[node name="Col0" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, 0)
+shape = SubResource("c0")
+

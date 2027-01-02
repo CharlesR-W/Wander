@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/note.gd" id="e0"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/lamps/desk_brass.tscn" id="e1"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/instruments/mesh/listening_chair_mesh.obj" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/cloth.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/art_listening_chair.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/materials/wool_oat_local.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/mahogv.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_local.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/materials/wool_navy_local.tres" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/mahog.tres" id="e10"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_cream_local.tres" id="e11"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_lattice_local.tres" id="e12"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/nickel.tres" id="e13"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="e14"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/rubber.tres" id="e15"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_local.tres" id="e16"]
+
+[sub_resource type="BoxShape3D" id="n0"]
+size = Vector3(0.15, 0.05, 0.2)
+
+[sub_resource type="BoxShape3D" id="c0"]
+size = Vector3(0.460, 0.560, 0.460)
+
+[sub_resource type="BoxShape3D" id="c1"]
+size = Vector3(0.940, 0.620, 0.860)
+
+[node name="ListeningChair" type="StaticBody3D"]
+metadata/summary = "The one chair: a deep leather club chair on a worn red rug, navy throw over the arm, a side table with coffee, headphones, a notebook and one lamp, slippers under the edge. Faces +Z: turn it to the glass. 2.34 x 1.72 x 0.96 m (w x d x h), front faces +Z"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e2")
+surface_material_override/0 = ExtResource("e3")
+surface_material_override/1 = ExtResource("e4")
+surface_material_override/2 = ExtResource("e5")
+surface_material_override/3 = ExtResource("e6")
+surface_material_override/4 = ExtResource("e7")
+surface_material_override/5 = ExtResource("e8")
+surface_material_override/6 = ExtResource("e9")
+surface_material_override/7 = ExtResource("e10")
+surface_material_override/8 = ExtResource("e11")
+surface_material_override/9 = ExtResource("e12")
+surface_material_override/10 = ExtResource("e13")
+surface_material_override/11 = ExtResource("e14")
+surface_material_override/12 = ExtResource("e15")
+surface_material_override/13 = ExtResource("e16")
+
+[node name="Col0" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.76, 0.289, 0.1)
+shape = SubResource("c0")
+
+[node name="Col1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0)
+shape = SubResource("c1")
+
+[node name="Book" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.63, 0.574, 0.04)
+script = ExtResource("e0")
+prompt = "Read"
+text = "They all end on E flat. 620 cycles, near enough.
+All of them. Every night.
+
+It is only the filter.
+It is only the filter."
+
+[node name="Shape" type="CollisionShape3D" parent="Book"]
+shape = SubResource("n0")
+
+[node name="Lamp" parent="." instance=ExtResource("e1")]
+transform = Transform3D(-0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, -0.866025, 0.85, 0.554, 0)

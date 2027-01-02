@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/instruments/mesh/magnetometer_pier_mesh.obj" id="e0"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/stone.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/art_magnetometer_pier.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/mahog.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/mahogv.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/glass.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/lens.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="e9"]
+[ext_resource type="Script" path="res://places/armillary/props/instruments/sway.gd" id="e10"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/instruments/mesh/magnetometer_pier_magnet.obj" id="e11"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/cotton.tres" id="e12"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/mirror.tres" id="e13"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/instruments/mesh/magnetometer_pier_floorline.obj" id="e14"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_cream_local.tres" id="e15"]
+
+[sub_resource type="BoxShape3D" id="c0"]
+size = Vector3(0.460, 1.300, 0.460)
+
+[node name="MagnetometerPier" type="StaticBody3D"]
+metadata/summary = "Unifilar magnetometer (Kew pattern) on a sandstone pier: suspended magnet in a glazed box, silk fibre in a glass tube, divided circle, telescope, deflection bar. A painted line on the floor: no iron inside. 2.44 x 2.44 x 1.52 m (w x d x h), front faces +Z"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e0")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+surface_material_override/3 = ExtResource("e4")
+surface_material_override/4 = ExtResource("e5")
+surface_material_override/5 = ExtResource("e6")
+surface_material_override/6 = ExtResource("e7")
+surface_material_override/7 = ExtResource("e8")
+surface_material_override/8 = ExtResource("e9")
+
+[node name="Magnet" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.992546, 0, -0.121869, 0, 1, 0, 0.121869, 0, 0.992546, 0, 1.2, 0)
+script = ExtResource("e10")
+mesh = ExtResource("e11")
+surface_material_override/0 = ExtResource("e9")
+surface_material_override/1 = ExtResource("e3")
+surface_material_override/2 = ExtResource("e12")
+surface_material_override/3 = ExtResource("e13")
+axis = Vector3(0, 1, 0)
+degrees = 0.9
+period = 5.2
+
+[node name="FloorLine" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("e14")
+surface_material_override/0 = ExtResource("e15")
+cast_shadow = 0
+
+[node name="Col0" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+shape = SubResource("c0")
+

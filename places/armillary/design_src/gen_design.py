@@ -2,6 +2,16 @@ import sys, math
 sys.path.insert(0,'/home/crw/Programming/Wander/tools')
 from wander import design_shells as shl, design_shapes as shp
 A1,A2,A3=(0.351,0.902,0.251),(0.906,-0.395,0.155),(0.239,0.173,-0.956)
+# ---- the v8 form (brief.md "Form", "Loops at the drums"; model form-v8.html)
+R_IN,R_MID,R_HALO=77.4,115.4,144            # loop radii, to the middle of each ribbon
+S_IN,S_MID,S_HALO=[1.2,4.5],[1.2,5],[6,1.2] # ribbon sections: radial, along the axis
+DRUM_IN,DRUM_TOWER,DRUM_OUT=(41,71),(79,109),(117,147)   # Stores and Long room; Chart loft and Lens room; Helm and Listening room
+COLLAR=4.9                                  # Halo's collar round the outer end of the Helm and Listening room, to its middle
+# ---- the gondola as built (parts/gondola: gondola_ring.gd, gondola_station.gd, README.md)
+CLEAR,CAR_Y,CAB_FACE=3.12,1.25,1.28         # ribbon face to cabin centre; floor to cabin centre; cabin centre to its door
+LAND_HW,LAND_D=1.3,1.8                      # landing: half width, depth
+DOOR_SIDE=-1                                # one side of each loop for every landing: against the loop's axis
+QUARTER_OLD,DOORS,ARC_OLD=38,5,(70-.6-3.12)*math.pi/2   # measured: 38 s moving + 5 s of doors for a quarter of the old 70 m loop
 O=[]; route=[]
 def v(x):
     if isinstance(x,bool): return 'true' if x else 'false'
@@ -67,12 +77,12 @@ blk('north','Bench',[5,.5,.45],polar=[355,39.9]); blk('north','Bench',[5,.5,.45]
 
 # ---------------- shells
 H("THE SIX DRUMS: one shell, 8 x 30 m, on the three gimbal axes; slot = the way its long window faces")
-shell('stores','Stores',mul(A3,40.5),mul(A3,70.5),[.95,-.21,.235],'to')
-shell('long','Long room',mul(A3,-40.5),mul(A3,-70.5),[.95,-.21,.235],'to')
-shell('chart','Chart loft',mul(A1,69),mul(A1,99),[.927,-.372,.041],'to')
-shell('lens','Lens room',mul(A1,-99),mul(A1,-69),[.927,-.372,.041],'from')
-shell('helm','Helm',mul(A2,98),mul(A2,128),[-.19,-.21,-.96],'to')
-shell('listen','Listening room',mul(A2,-98),mul(A2,-128),[-.19,-.21,-.96],'to')
+shell('stores','Stores',mul(A3,DRUM_IN[0]),mul(A3,DRUM_IN[1]),[.95,-.21,.235],'to')
+shell('long','Long room',mul(A3,-DRUM_IN[0]),mul(A3,-DRUM_IN[1]),[.95,-.21,.235],'to')
+shell('chart','Chart loft',mul(A1,DRUM_TOWER[0]),mul(A1,DRUM_TOWER[1]),[.927,-.372,.041],'to')
+shell('lens','Lens room',mul(A1,-DRUM_TOWER[1]),mul(A1,-DRUM_TOWER[0]),[.927,-.372,.041],'from')
+shell('helm','Helm',mul(A2,DRUM_OUT[0]),mul(A2,DRUM_OUT[1]),[-.19,-.21,-.96],'to')
+shell('listen','Listening room',mul(A2,-DRUM_OUT[0]),mul(A2,-DRUM_OUT[1]),[-.19,-.21,-.96],'to')
 
 # ---------------- terraced drums
 LV={}; RUN={}; VIA={}
@@ -95,12 +105,12 @@ def terraces(sid,n,depth,w,acr,info,rows):
 sh_label={'stores':'Stores','long':'Long room','helm':'Helm','listen':'Listening room'}
 info_at={'stores':0,'long':1,'helm':4,'listen':3}
 H("Stores: three long terraces climbing 10 degrees")
-terraces('stores',3,1.7,1.3,-1.6,{'art':'concept/form-v7/drums-a.png'},[
+terraces('stores',3,1.79,1.3,-1.6,{'art':'concept/form-v7/drums-a.png'},[
  ('larder',"Jars, tins and sacks down both sides of a central aisle.",["shelves both sides","flour and coffee sacks","scales"],["three pendant bulbs"],[('Shelves',[.5,5,2],4,-2.3),('Shelves',[.5,3.4,2],3.2,2.3)]),
  ('coffee roastery',"The roaster, and the smell of it.",["small drum roaster","sack trolley","stool at the slot"],["roaster glow","one pendant"],[('Roaster',[1.3,1.2,1.7],15.5,1.9),('Sacks',[.9,2.4,.9],12,-2.1)]),
  ('spares',"Valves, belts and wire in labelled drawers, then the glass end with the Inner Loop passing it.",["drawer wall","workbench","bedroll by the glass"],["bench lamp"],[('Drawers',[.5,3.6,2],22.3,2.2),('Bench',[1.9,.7,.9],27.9,1)])])
 H("Long room: the same drum, the other way down")
-terraces('long',3,1.3,1.3,1.6,{'art':'concept/form-v7/drums-a.png'},[
+terraces('long',3,1.21,1.3,1.6,{'art':'concept/form-v7/drums-a.png'},[
  ('blackboards',"Twelve metres of slate, worked over for months.",["slate boards down one side","chalk rail","lectern"],["long board lights"],[('Blackboards',[.15,7,2.2],5,2.6),('Lectern',[.6,.6,1.1],5.5,-1.9)]),
  ('exercise',"Rings, rowing machine, a mat, the slot beside you.",["rowing machine","wall bars","mat and weights"],["two caged lamps"],[('Rowing machine',[.7,2.3,.5],17.4,-1.7),('Mat',[1.4,2.2,.1],14,1.7)]),
  ('bedroll corner',"The best place to sleep: glass end, loops going by.",["bedroll and quilts on a low platform","books in a crate","coffee flask"],["one reading lamp"],[('Platform',[2,2.2,.35],27.4,-1.1),('Crate',[.6,.5,.5],27.9,.9)])])
@@ -190,40 +200,111 @@ def deckstair(pre,deckroom,b,y1,y2,r_in,r_flat,r_end,room):
     for a,c in zip(seq,seq[1:]): link(a,c)
     return seq
 up=deckstair('up','north',14.04,3.3,LV['stores',0],29.9,0,39.95,'the Stores')
-dn=deckstair('down','coffee',194.04,-4.4,LV['long',0],27.9,0,39.5,'the Long room')
+dn=deckstair('down','coffee',194.04,-4.4,LV['long',0],27.9,0,39.99,'the Long room')
 link(up[-1],'stores1',width=1.2); link(dn[-1],'long1',width=1.2)
 
 # ---------------- stations
-H("THE TWO GONDOLAS: one level car per loop, drawn at all four of its stops")
-CAB={}
-def station(name,sid,k,side,u,lab):
-    sh=SH[sid]; lv=LV[sid,k]; hd=sh['heading']
-    if side in 'EW': sg=1 if side=='E' else -1; p=shl.place(sh,u,sg*(shl.half_width(sh,lv,u)+.35)); b=hd+90*sg
-    else: p=shl.place(sh,u-.35,0); b=hd+180
-    f=shp.bearing_vec(b); c=lambda r:[p[0]+f[0]*r,p[1]+f[1]*r]
-    sp(name+'_land',label=f'{lab}: landing',kind='corridor',centre=c(.8),heading=b%360,size=[1.7,1.6,2.3],level=lv,walls='glass',figure=False)
-    sp(name+'_car',label=f'{lab}: car',kind='corridor',centre=c(1.7+1.5),heading=b%360,size=[3,3,2.4],level=lv,walls='glass',figure=False,**({'purpose':"Bench, lamp, coffee hook; stays level while the loop turns under it.",'lights':["one lamp"]} if name in('in1','mid1') else {}))
-    link(f'{sid}{k+1}',name+'_land',width=1.1); link(name+'_land',name+'_car',width=1.1); CAB[name]=c(3.2)
-def S0(sid,k): 
-    sh=SH[sid]; return shl.floor(sh,LV[sid,k])['run'][0]
-station('in1','stores',2,'W',24.4,'Inner car at Stores'); station('in2','chart',0,'S',S0('chart',0),'Inner car at Chart loft')
-station('in3','lens',7,'S',S0('lens',7),'Inner car at Lens room'); station('in4','long',2,'E',24.4,'Inner car at Long room')
-station('mid1','chart',7,'E',uc_c(7)+.6,'Middle car at Chart loft'); station('mid2','listen',0,'W',3.6,'Middle car at Listening room')
-station('mid3','helm',0,'E',3.6,'Middle car at Helm'); station('mid4','lens',0,'E',uc_l(0)-.55,'Middle car at Lens room')
-def car(a,b,t,l,**k): T('link',kind='car',between=[a+'_car',b+'_car'],spots=[r2(CAB[a]),r2(CAB[b])],time=t,label=l,around=[0,0,0],**k)
-car('in1','in2',28,'Inner car, a quarter turn'); car('in3','in4',28,'Inner car, a quarter turn')
-car('mid1','mid2',38,'Middle car, a quarter turn'); car('mid2','mid3',77,'Middle car, half a turn over the top',over=r2([CAB['mid1'][0],LV['chart',7],CAB['mid1'][1]])); car('mid3','mid4',38,'Middle car, a quarter turn')
+H("THE TWO GONDOLAS: one level car per loop, inside the ribbon, drawn at all four of its stops. Landings face along the loop's axis")
+unit=lambda a:[x/math.sqrt(sum(y*y for y in a)) for x in a]
+dot=lambda a,b:sum(x*y for x,y in zip(a,b))
+CAB={}; SEQ={}; DIRS={}; W=1.3
+class Stop:
+    """A station on loop `ring`, `deg` round from the drum's axis `a` toward `toward`. Plan frame at the car: L = metres out
+    through the door (along the loop's axis), T = metres to the right of that (along the loop)."""
+    def __init__(s,ring,a,toward,deg):
+        R,n=(R_IN,A2) if ring=='inner' else (R_MID,A3); s.rc=R-.6-CLEAR; n=unit(n)
+        a=unit([x-dot(a,n)*y for x,y in zip(a,n)]); w=[x-dot(toward,n)*y for x,y in zip(toward,n)]; w=unit([x-dot(w,a)*y for x,y in zip(w,a)])
+        k=math.radians(deg); s.dir=[x*math.cos(k)+y*math.sin(k) for x,y in zip(a,w)]
+        c=[x*s.rc for x in s.dir]; s.c=(c[0],c[2]); s.y=c[1]-CAR_Y
+        f=math.hypot(n[0],n[2]); s.o=(DOOR_SIDE*n[0]/f,DOOR_SIDE*n[2]/f); s.t=(-s.o[1],s.o[0]); s.b=shp.bearing_of(*s.o)
+        s.l0=CAB_FACE+2.7*abs(n[1]/f)+.2; s.l1=s.l0+LAND_D      # the landing, from and to
+    def P(s,L,T): return [s.c[i]+s.o[i]*L+s.t[i]*T for i in(0,1)]
+    def LT(s,p): d=(p[0]-s.c[0],p[1]-s.c[1]); return dot(d,s.o),dot(d,s.t)
+def solve(f,lo=0,hi=14):
+    """First zero of f between lo and hi."""
+    q=[lo+(hi-lo)*k/1400 for k in range(1401)]
+    for a,b in zip(q,q[1:]):
+        if f(a)*f(b)<=0:
+            for _ in range(40):
+                m=(a+b)/2
+                if f(a)*f(m)<=0: b=m
+                else: a=m
+            return a
+    raise SystemExit(f'no station angle: {f(lo):.2f} .. {f(hi):.2f}')
+def pas(id,label,p,q,lv,top=None,w=W,**k):
+    """A glazed passage from p to q (plan points, middle of each end), or a stair when `top` is given: lv at p, top at q."""
+    d=math.dist(p,q); up=top is None or top>lv
+    sp(id,label=label,kind='corridor' if top is None else 'stair',centre=[(a+b)/2 for a,b in zip(p,q)],heading=shp.bearing_of(q[0]-p[0],q[1]-p[1]),size=[w,d,2.4],
+       level=lv if up else top,walls='glass',figure=False,**({} if top is None else dict(top=top if up else lv,rise='N' if up else 'S')),**k)
+def boards(name,lab,S,lv,rest):
+    """Car, gangway and landing, as built."""
+    c=lambda L:S.P(L,0); CAB[name]=S.c; DIRS[name]=S.dir
+    sp(name+'_car',label=f'{lab}: car',kind='corridor',centre=S.c,heading=S.b,size=[2.5,2*CAB_FACE,2.5],level=lv,walls='glass',figure=False,**({'purpose':"Bench, lamp, coffee hook; stays level while it rides round inside the loop.",'lights':["one lamp"]} if name in('in1','mid1') else {}))
+    pas(name+'_gang',f'{lab}: gangway',c(CAB_FACE+.05),c(S.l0-.05),lv,w=1.14)
+    sp(name+'_land',label=f'{lab}: landing',kind='corridor',centre=c((S.l0+S.l1)/2),heading=S.b,size=[2*LAND_HW,LAND_D,2.4],level=lv,walls='glass',figure=False)
+    SEQ[name]=[name+x for x in ('_car','_gang','_land')]+rest
+    link(name+'_car',name+'_gang',width=1.1); link(name+'_gang',name+'_land',width=1.1)
+def level_stop(name,lab,ring,sid,k,side,u,a,far):
+    """Stores, Long room, Helm, Listening room: the stop is moved a degree or two round the loop until the cabin floor meets
+    the terrace, then a level passage runs along the loop between the landing and a door in the drum's side."""
+    sh=SH[sid]; lv=LV[sid,k]; sg=1 if side=='E' else -1
+    S=Stop(ring,a,A1,solve(lambda d:Stop(ring,a,A1,d).y-lv,-4,4))
+    L,T=S.LT(shl.place(sh,u,sg*shl.half_width(sh,lv,u))); e=1 if T>0 else -1; i=name+'_pass'
+    Lc=max(L+.2,S.l1+.08 if far else 0)+W/2
+    pas(i,f'{lab}: passage'+(' past the loop' if ring=='middle' else ''),S.P(Lc,-e*.75 if far else e*(LAND_HW+.12)),S.P(Lc,T+e*.75),lv)
+    boards(name,lab,S,lv,[i]); link(name+'_land',i,width=.9); link(i,f'{sid}{k+1}',width=1.1)
+def tower_stop(name,lab,ring,sid,k,side,u,x,a,toward,least):
+    """Chart loft, Lens room: the car stops well above or below the drum's end, so the stop is moved round the loop by just
+    enough for one straight covered stair (at least `least` metres out from the car) between the landing and the drum."""
+    sh=SH[sid]; lv=LV[sid,k]; h=shp.bearing_vec(sh['heading'])
+    if side=='S': D=shl.place(sh,shl.floor(sh,lv)['run'][0],x); v=(-h[0],-h[1])
+    else: D=shl.place(sh,u,shl.half_width(sh,lv,u)); v=(-h[1],h[0])
+    D=[D[i]+v[i]*.2 for i in(0,1)]
+    def plan(deg):
+        S=Stop(ring,a,toward,deg); L,T=S.LT(D); vo,vt=dot(v,S.o),dot(v,S.t); run=math.ceil(abs(lv-S.y)/.178)*.28
+        e=-1 if S.LT(SH_MID(sid,lv))[1]>0 else 1          # which way from the drum back to the landing
+        if abs(vo)>.7:                                    # the door faces out: lobby outwards, stair against its side
+            Ls=max(least,L+.8,S.l1+.12)+W/2; m=(Ls-L)/vo; tan=abs(vt/vo)
+            end=m+W/2/abs(vo)+W/2*tan; Tq=T+vt*m+e*((W/2+.06)/abs(vo)+W/2*tan)
+        else:                                             # the door faces along the loop: stair straight on from a short lobby
+            end=max(1,(least+W/2-L)/vo); Ls=L+vo*end; Tq=T+vt*end+e*(.12+W/2*abs(vo)/abs(vt))
+        return S,Ls,Tq,end,e,run
+    def miss(deg):
+        S,Ls,Tq,end,e,run=plan(deg); return Tq*e+abs(lv-S.y)/.178*.28+.14+.8
+    deg=solve(miss); S,Ls,Tq,end,e,run=plan(deg); foot=-e*.8; run=abs(Tq-foot)
+    pas(name+'_turn',f'{lab}: foot of the stair' if lv>S.y else f'{lab}: head of the stair',S.P(S.l1+.12,0),S.P(Ls+W/2,0),round(S.y,2),w=1.4)
+    pas(name+'_stair',f'{lab}: stair past the loop' if ring=='inner' else f'{lab}: stair',S.P(Ls,foot),S.P(Ls,Tq),round(S.y,2),top=lv)
+    pas(name+'_pass',f'{lab}: lobby',[D[i]+v[i]*end for i in(0,1)],D,lv)
+    boards(name,lab,S,round(S.y,2),[name+x for x in('_turn','_stair','_pass')])
+    link(name+'_land',name+'_turn',width=1.1); link(name+'_turn',name+'_stair'); link(name+'_stair',name+'_pass'); link(name+'_pass',f'{sid}{k+1}',width=1.1)
+def SH_MID(sid,lv): sh=SH[sid]; return shl.place(sh,(lv-sh['from'][1])*sh['cos']/sh['sin'],0)
+neg=lambda a:[-x for x in a]
+level_stop('in1','Inner car at Stores','inner','stores',2,'W',27.2,A3,False); level_stop('in4','Inner car at Long room','inner','long',2,'E',27.2,neg(A3),True)
+level_stop('mid2','Middle car at Listening room','middle','listen',0,'W',3.2,neg(A2),True); level_stop('mid3','Middle car at Helm','middle','helm',0,'E',3.2,A2,True)
+tower_stop('in2','Inner car at Chart loft','inner','chart',0,'S',0,1.65,A1,A3,4.6)
+tower_stop('in3','Inner car at Lens room','inner','lens',7,'E',uc_l(7)+.6,0,neg(A1),neg(A3),5.0)
+tower_stop('mid1','Middle car at Chart loft','middle','chart',7,'E',uc_c(7)+.6,0,A1,A2,4.3)
+tower_stop('mid4','Middle car at Lens room','middle','lens',0,'E',uc_l(0)-.55,0,neg(A1),neg(A2),3.8)
+def car(a,b,l,**k):
+    th=math.degrees(math.acos(dot(DIRS[a],DIRS[b]))) if not k else sum(math.degrees(math.acos(dot(DIRS[x],DIRS['mid1']))) for x in(a,b))
+    arc=math.radians(th)*((R_IN if a[:2]=='in' else R_MID)-.6-CLEAR); t=round(QUARTER_OLD*arc/ARC_OLD+DOORS); RIDE[a,b]=(th,arc,t)
+    T('link',kind='car',between=[a+'_car',b+'_car'],spots=[r2(CAB[a]),r2(CAB[b])],time=t,label=l,around=[0,-CAR_Y,0],**k)
+RIDE={}
+car('in1','in2','Inner car, a quarter turn'); car('in3','in4','Inner car, a quarter turn')
+car('mid1','mid2','Middle car, a quarter turn'); car('mid2','mid3','Middle car, half a turn over the top',over=r2([x*(R_MID-.6-CLEAR)-(CAR_Y if i==1 else 0) for i,x in enumerate(DIRS['mid1'])])); car('mid3','mid4','Middle car, a quarter turn')
 
 # ---------------- loops
-H("THE THREE LOOPS: seen, not walked. Each parts round the drums it meets (gaps, 10 m)")
+H("THE THREE LOOPS: seen, not walked. None is cut by a room: only the Halo parts, where it joins the collar that turns on the drum")
 pm=lambda a,r:[mul(a,r),mul(a,-r)]
-T('structure',id='inner',label='Inner Loop',shape='ring',centre=[0,0,0],radius=70,normal=A2,section=[1.2,4.5],gaps=pm(A1,70)+pm(A3,70),gap=10)
-T('structure',id='middle',label='Middle Loop',shape='ring',centre=[0,0,0],radius=98,normal=A3,section=[1.2,5],gaps=pm(A1,98)+pm(A2,98),gap=10)
-T('structure',id='halo',label='The Halo',shape='ring',centre=[0,0,0],radius=128,normal=A1,section=[6,1.2],gaps=pm(A2,128),gap=10)
+T('structure',id='inner',label='Inner Loop',shape='ring',centre=[0,0,0],radius=R_IN,normal=A2,section=S_IN)
+T('structure',id='middle',label='Middle Loop',shape='ring',centre=[0,0,0],radius=R_MID,normal=A3,section=S_MID)
+T('structure',id='halo',label='The Halo',shape='ring',centre=[0,0,0],radius=R_HALO,normal=A1,section=S_HALO,gaps=pm(A2,R_HALO),gap=2*COLLAR)
+for i,l,g in(('collar_helm','Halo collar at the Helm',1),('collar_listen','Halo collar at the Listening room',-1)):
+    T('structure',id=i,label=l,shape='ring',centre=mul(A2,g*R_HALO),radius=COLLAR,normal=A2,section=[1,6])
 
 H("drawings, moments and cameras")
 for n,b,l in [('A',14.04,'Long room, Sun and Stores (axis 3)'),('B',99.7,'Listening room, Sun and Helm (axis 2)'),('C',125.6,'Chart loft, Sun and Lens room (axis 1)')]:
-    T('section',name=n,label=l,**{'from':at(b,-134),'to':at(b,134)})
+    T('section',name=n,label=l,**{'from':at(b,-152),'to':at(b,152)})
 def view(name,label,sid,k,u,x,lu,lx,ly=None,eye=1.62):
     sh=SH[sid]; lv=LV[sid,k] if (sid,k) in LV else k
     p=shl.place(sh,u,x); q=shl.place(sh,lu,lx); T('view',name=name,label=label,at=[p[0],lv+eye,p[1]],look=[q[0],ly if ly is not None else lv+1.3,q[1]])
@@ -244,12 +325,10 @@ _s=SH['helm'];
 for n,l,sid,k,u,sg in [('slot_stores','Stores: out of the slot','stores',1,16.5,1)]:
     sh=SH[sid]; hw=shl.half_width(sh,LV[sid,k],u); p=shl.place(sh,u,-sg*hw*.3); d=[a for a in sh['e1']]
     T('view',name=n,label=l,at=[p[0],LV[sid,k]+1.62,p[1]],look=[p[0]+d[0]*20,LV[sid,k]+1.62+d[1]*14,p[1]+d[2]*20])
-T('view',name='slot_helm',label='Helm: along the slot, the Halo outside',at=[97.44,-41.88,14.5],look=[83.3,-38.35,.36])
-def mid(a,b,la,lb,f=.5):
-    p,q=[CAB[a][0],la,CAB[a][1]],[CAB[b][0],lb,CAB[b][1]]; w=[x*(1-f)+y*f for x,y in zip(p,q)]; k=(math.hypot(*p)*(1-f)+math.hypot(*q)*f)/math.hypot(*w); return [x*k for x in w]
-for n,l,a,b,la,lb in [('ride_inner','Inner car, half way: the ship from the loop','in1','in2',LV['stores',2],LV['chart',0]),('ride_middle','Middle car, half way: the ship from the loop','mid1','mid2',LV['chart',7],LV['listen',0])]:
-    m=mid(a,b,la,lb); T('view',name=n,label=l,at=[m[0],m[1]+1.62,m[2]],look=[0,0,0])
-T('view',name='outside',label='From outside, off the wind',at=[190,70,150],look=[0,0,0])
+T('view',name='slot_helm',label='Helm: along the slot, the Halo outside',at=[97.44+19*A2[0],-41.88+19*A2[1],14.5+19*A2[2]],look=[83.3+19*A2[0],-38.35+19*A2[1],.36+19*A2[2]])
+for n,l,a,b in [('ride_inner','Inner car, half way: the ship from the loop','in1','in2'),('ride_middle','Middle car, half way: the ship from the loop','mid1','mid2')]:
+    m=[x*((R_IN if a=='in1' else R_MID)-.6-CLEAR) for x in unit([(x+y)/2 for x,y in zip(DIRS[a],DIRS[b])])]; T('view',name=n,label=l,at=[m[0],m[1]-CAR_Y+1.62,m[2]],look=[0,0,0])
+T('view',name='outside',label='From outside, off the wind',at=[215,80,170],look=[0,0,0])
 T('view',name='outside_near',label='From outside, near the Deck',at=[62,26,52],look=[0,0,0])
 beats=[('sungal',"Out of the machine: gallery, glass, the Deck's ring of light"),('library',"First room of home, with the Sun behind the books"),('north',"Dark gallery: first full view of the loops"),('stores3',"Glass end: the Inner Loop passes"),('in2_car',"First ride, hanging over the whole ship"),('chart8',"Top of the climb"),('listen4',"Sit. Strike, then the whistlers"),('mid3_car',"Half a turn over the top: the longest look at the ship"),('helm5',"The storm head on"),('lens1',"Lowest point: mountains through the floor"),('long1',"Chalk and warmth again"),('kitchen',"Coffee. The round is done")]
 for s,t in beats: T('beat',space=s,text=t)
@@ -268,11 +347,12 @@ def deadend(sid,n,u,x):
     return chain(sid,list(range(1,n+1)),r2(shl.place(SH[sid],u,x)))+chain(sid,list(range(n,0,-1)))[1:]
 gv=lambda s:[r2(shl.place(SH['sun'],u,x)) for u,x in ((3.2,0),(5.2,s*2.5),(5.2,s*7))]
 hs=r2(shl.place(SH['sun'],-5.7,-1.9))
-R=[{'space':'hall','via':[hs,r2(shl.place(SH['sun'],-4.6,0))]} ,'sunstair',{'space':'sungal','via':gv(-1)},'gang_a','library','desk','north',*up,*chain('stores',[1,2,3]),'in1_land','in1_car','in2_car','in2_land',*chart_steps(),'mid1_land','mid1_car','mid2_car','mid2_land',
- *deadend('listen',5,24.6,0),'mid2_land','mid2_car','mid3_car','mid3_land',*deadend('helm',5,25.5,.7),'mid3_land','mid3_car','mid4_car','mid4_land',*lens_steps(),'in3_land','in3_car','in4_car','in4_land',*chain('long',[3,2,1]),*dn[::-1],'coffee','kitchen','gang_b',{'space':'sungal','via':gv(1)[::-1]},'sunstair',{'space':'hall','via':[r2(shl.place(SH['sun'],-4.6,0))],'stop':hs}]
+on=lambda n:SEQ[n]; off=lambda n:SEQ[n][::-1]      # off: from the room to the car
+R=[{'space':'hall','via':[hs,r2(shl.place(SH['sun'],-4.6,0))]} ,'sunstair',{'space':'sungal','via':gv(-1)},'gang_a','library','desk','north',*up,*chain('stores',[1,2,3]),*off('in1'),*on('in2'),*chart_steps(),*off('mid1'),*on('mid2'),
+ *deadend('listen',5,24.6,0),*off('mid2'),*on('mid3'),*deadend('helm',5,25.5,.7),*off('mid3'),*on('mid4'),*lens_steps(),*off('in3'),*on('in4'),*chain('long',[3,2,1]),*dn[::-1],'coffee','kitchen','gang_b',{'space':'sungal','via':gv(1)[::-1]},'sunstair',{'space':'hall','via':[r2(shl.place(SH['sun'],-4.6,0))],'stop':hs}]
 def rv(x): return v(x) if isinstance(x,str) else '{ '+', '.join(f'{a} = {v(b)}' for a,b in x.items())+' }'
 head=f'''# The Armillary, block-out. Metres, origin at the Sun's centre: x east = into the wind, z south, y up.
-# Bearings are degrees clockwise from north. Form: brief.md and form-v7.html. Keys: docs/DESIGN_FILE.md.
+# Bearings are degrees clockwise from north. Form: brief.md and form-v8.html. Keys: docs/DESIGN_FILE.md.
 #   axis 1 = (0.351, 0.902, 0.251)   Chart loft (+), Lens room (-)       64 degrees from level
 #   axis 2 = (0.906, -0.395, 0.155)  Helm (+), Listening room (-)        23 degrees
 #   axis 3 = (0.239, 0.173, -0.956)  Stores (+), Long room (-)           10 degrees
@@ -291,3 +371,5 @@ head+=line.rstrip()+'\n]\n'
 open('/home/crw/Programming/Wander/places/armillary/design.toml','w').write(head+'\n'.join(O)+'\n')
 if '-v' in sys.argv:
     for s,n in (('stores',3),('long',3),('helm',5),('listen',5)): print(s,[[round(x,1) for x in shl.floor(SH[s],LV[s,k],RUN[s,k])['run']]+[LV[s,k]] for k in range(n)])
+    for n in sorted(DIRS): print(n,'station_dir',[round(x,4) for x in DIRS[n]],'floor',round(DIRS[n][1]*((R_IN if n[:2]=='in' else R_MID)-.6-CLEAR)-CAR_Y,2),SEQ[n][2:])
+    for k,(th,arc,t) in RIDE.items(): print(*k,f'{th:.1f} deg {arc:.0f} m {t} s')

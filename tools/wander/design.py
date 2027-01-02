@@ -1502,6 +1502,8 @@ def resolve(path: Path, slug: str) -> dict:
     said_b = set()
     for k in range(1, len(pts)):
         a, b = pts[k - 1], pts[k]
+        if "ride" in b:
+            continue   # carried, along an arc that this straight line does not follow
         for bl in blocks:
             if (b["step"], bl["group"]) in said_b or (abs(a["y"] - bl["y0"]) > 0.6 and abs(b["y"] - bl["y0"]) > 0.6):
                 continue   # already said, or on another floor

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://ibmqgp5j3qyh"
+path="res://.godot/imported/galvanometer_bench_mesh.obj-2043de80a22d679e295299fed158ff73.mesh"
+
+[deps]
+
+files=["res://.godot/imported/galvanometer_bench_mesh.obj-2043de80a22d679e295299fed158ff73.mesh"]
+
+source_file="res://places/armillary/props/instruments/mesh/galvanometer_bench_mesh.obj"
+dest_files=["res://.godot/imported/galvanometer_bench_mesh.obj-2043de80a22d679e295299fed158ff73.mesh", "res://.godot/imported/galvanometer_bench_mesh.obj-2043de80a22d679e295299fed158ff73.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

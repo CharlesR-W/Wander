@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/instruments/mesh/cabinet_speaker_mesh.obj" id="e0"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_lattice_local.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_v_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/cloth.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/art_cabinet_speaker.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_cream_local.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_local.tres" id="e7"]
+
+[sub_resource type="BoxShape3D" id="c0"]
+size = Vector3(0.740, 1.120, 0.460)
+
+[node name="CabinetSpeaker" type="StaticBody3D"]
+metadata/summary = "Corner-rounded oak loudspeaker cabinet with a woven grille; a saucer has lived on top of it. For the near field. 0.75 x 0.48 x 1.14 m (w x d x h), front faces +Z"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e0")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+surface_material_override/3 = ExtResource("e4")
+surface_material_override/4 = ExtResource("e5")
+surface_material_override/5 = ExtResource("e6")
+surface_material_override/6 = ExtResource("e7")
+
+[node name="Col0" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+shape = SubResource("c0")
+

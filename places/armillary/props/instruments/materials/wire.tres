@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3]
+; silk-covered winding; UV in metres, 8 turns per 12 mm across v
+
+[ext_resource type="Texture2D" path="res://places/armillary/props/instruments/materials/wire.png" id="x0"]
+
+[resource]
+albedo_texture = ExtResource("x0")
+roughness = 0.55
+metallic_specular = 0.4
+uv1_scale = Vector3(83.3, 83.3, 1)
+texture_filter = 5

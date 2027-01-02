@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/note.gd" id="e0"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/instruments/mesh/stereo_comparator_mesh.obj" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_v_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_local.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_cream_local.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/lit_stereo_comparator.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/glass.tres" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/nickel.tres" id="e10"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/rubber.tres" id="e11"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/lens.tres" id="e12"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/art_stereo_comparator.tres" id="e13"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/amber.tres" id="e14"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/red.tres" id="e15"]
+[ext_resource type="Material" path="res://places/armillary/materials/slate_local.tres" id="e16"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_local.tres" id="e17"]
+
+[sub_resource type="BoxShape3D" id="n0"]
+size = Vector3(0.16, 0.05, 0.18)
+
+[sub_resource type="BoxShape3D" id="c0"]
+size = Vector3(1.620, 1.000, 0.780)
+
+[sub_resource type="BoxShape3D" id="c1"]
+size = Vector3(0.360, 0.500, 0.360)
+
+[node name="StereoComparator" type="StaticBody3D"]
+metadata/summary = "Stereo comparator: a pair of back-lit plates of the same ice taken a mile apart, merged in a binocular microscope, heights read off a parallax drum. Beside it the contour sheet they are becoming, half drawn. With stool. 1.62 x 1.31 x 1.13 m (w x d x h), front faces +Z"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e1")
+surface_material_override/0 = ExtResource("e2")
+surface_material_override/1 = ExtResource("e3")
+surface_material_override/2 = ExtResource("e4")
+surface_material_override/3 = ExtResource("e5")
+surface_material_override/4 = ExtResource("e6")
+surface_material_override/5 = ExtResource("e7")
+surface_material_override/6 = ExtResource("e8")
+surface_material_override/7 = ExtResource("e9")
+surface_material_override/8 = ExtResource("e10")
+surface_material_override/9 = ExtResource("e11")
+surface_material_override/10 = ExtResource("e12")
+surface_material_override/11 = ExtResource("e13")
+surface_material_override/12 = ExtResource("e14")
+surface_material_override/13 = ExtResource("e15")
+surface_material_override/14 = ExtResource("e16")
+surface_material_override/15 = ExtResource("e17")
+
+[node name="Col0" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("c0")
+
+[node name="Col1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.25, 0.72)
+shape = SubResource("c1")
+
+[node name="PlateGlow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 1.12, 0.02)
+light_color = Color(1, 0.95, 0.82, 1)
+light_energy = 0.12
+omni_range = 0.8
+shadow_enabled = false
+
+[node name="Notes" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0.72, 0.285)
+script = ExtResource("e0")
+prompt = "Read"
+text = "4402 / 4403, ground: fuses. Heights good to 4 m.
+
+4418 / 4419, sky: two clean plates fuse to one clean sky.
+Parallax nil, because there is nothing to have any."
+
+[node name="Shape" type="CollisionShape3D" parent="Notes"]
+shape = SubResource("n0")

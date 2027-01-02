@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/note.gd" id="e0"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/instruments/mesh/gravimeter_mesh.obj" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_v_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_local.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_lattice_local.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_cream_local.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/nickel.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/lens.tres" id="e10"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/art_gravimeter.tres" id="e11"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/glass.tres" id="e12"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/amber.tres" id="e13"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_local.tres" id="e14"]
+[ext_resource type="Material" path="res://places/armillary/materials/wool_navy_local.tres" id="e15"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_local.tres" id="e16"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/void.tres" id="e17"]
+
+[sub_resource type="BoxShape3D" id="n0"]
+size = Vector3(0.32, 0.05, 0.22)
+
+[sub_resource type="BoxShape3D" id="c0"]
+size = Vector3(0.800, 0.820, 0.420)
+
+[sub_resource type="BoxShape3D" id="c1"]
+size = Vector3(0.360, 0.420, 0.340)
+
+[node name="Gravimeter" type="StaticBody3D"]
+metadata/summary = "Spring gravimeter on its levelling dish, on a stool beside its open padded case, with a field book that admits the ship's own speed drowns the reading. 1.37 x 0.68 x 0.98 m (w x d x h), front faces +Z"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e1")
+surface_material_override/0 = ExtResource("e2")
+surface_material_override/1 = ExtResource("e3")
+surface_material_override/2 = ExtResource("e4")
+surface_material_override/3 = ExtResource("e5")
+surface_material_override/4 = ExtResource("e6")
+surface_material_override/5 = ExtResource("e7")
+surface_material_override/6 = ExtResource("e8")
+surface_material_override/7 = ExtResource("e9")
+surface_material_override/8 = ExtResource("e10")
+surface_material_override/9 = ExtResource("e11")
+surface_material_override/10 = ExtResource("e12")
+surface_material_override/11 = ExtResource("e13")
+surface_material_override/12 = ExtResource("e14")
+surface_material_override/13 = ExtResource("e15")
+surface_material_override/14 = ExtResource("e16")
+surface_material_override/15 = ExtResource("e17")
+
+[node name="Col0" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0)
+shape = SubResource("c0")
+
+[node name="Col1" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.961262, 0, -0.275637, 0, 1, 0, 0.275637, 0, 0.961262, 0.68, 0.21, 0.02)
+shape = SubResource("c1")
+
+[node name="Book" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.54, 0.03)
+script = ExtResource("e0")
+prompt = "Read"
+text = "78° N, heading 090, 80 m/s.
+Eötvös correction +342 mGal.
+Ghost range, expected: 0.0.  Noise (rain, me walking): 9.
+
+It weighs my speed and nothing else.
+A mountain with no weight. Good."
+
+[node name="Shape" type="CollisionShape3D" parent="Book"]
+shape = SubResource("n0")

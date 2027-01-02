@@ -1131,7 +1131,8 @@ function buildWalk() {
         B(-hw + 0.003, hw - 0.003, l.y0 + 0.003, l.y0 + 0.04, v0, v1, frameCol);
       }
       if (adj && l.g.gap > 0.205) {   // close the cavity between the two walls round the opening
-        const a = sp[l.a], b = sp[l.b], top = Math.min(a.level + a.h, b.level + b.h), col = wallCol[a.id], e0 = 0.1, e1 = l.g.gap - 0.1;
+        const a = sp[l.a], b = sp[l.b], head = (s) => Math.max(s.level, l.base) + s.h;   // at the top of a stair, count from there
+        const top = Math.min(head(a), head(b)), col = wallCol[a.id], e0 = 0.1, e1 = l.g.gap - 0.1;
         B(-hw - 0.1, -hw, l.base, top, e0, e1, col); B(hw, hw + 0.1, l.base, top, e0, e1, col);
         if (l.kind !== 'open') B(-hw, hw, l.y1, top, e0, e1, col);
         if (l.kind === 'window') B(-hw, hw, l.base, l.y0, e0, e1, col);

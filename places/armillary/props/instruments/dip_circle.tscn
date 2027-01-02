@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/instruments/mesh/dip_circle_mesh.obj" id="e0"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/art_dip_circle.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/glass.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/nickel.tres" id="e4"]
+[ext_resource type="Script" path="res://places/armillary/props/instruments/sway.gd" id="e5"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/instruments/mesh/dip_circle_needle.obj" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="e7"]
+
+
+[node name="DipCircle" type="Node3D"]
+metadata/summary = "Dip circle: a needle free to point straight into the Earth, in a glazed brass drum over a divided circle. This far north it stands almost upright. Table-top. 0.25 x 0.22 x 0.36 m (w x d x h), front faces +Z"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e0")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+surface_material_override/3 = ExtResource("e4")
+
+[node name="Needle" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.997564, -0.0697565, 0, 0.0697565, 0.997564, 0, 0, 0, 1, 0, 0.205, 0.002)
+script = ExtResource("e5")
+mesh = ExtResource("e6")
+surface_material_override/0 = ExtResource("e7")
+axis = Vector3(0, 0, 1)
+degrees = 0.7
+period = 3.4
+

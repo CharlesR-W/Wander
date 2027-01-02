@@ -1,5 +1,5 @@
 # The Armillary, block-out. Metres, origin at the Sun's centre: x east = into the wind, z south, y up.
-# Bearings are degrees clockwise from north. Form: brief.md and form-v7.html. Keys: docs/DESIGN_FILE.md.
+# Bearings are degrees clockwise from north. Form: brief.md and form-v8.html. Keys: docs/DESIGN_FILE.md.
 #   axis 1 = (0.351, 0.902, 0.251)   Chart loft (+), Lens room (-)       64 degrees from level
 #   axis 2 = (0.906, -0.395, 0.155)  Helm (+), Listening room (-)        23 degrees
 #   axis 3 = (0.239, 0.173, -0.956)  Stores (+), Long room (-)           10 degrees
@@ -10,46 +10,49 @@ walk_speed = 2.4
 route = [
   { space = "hall", via = [[4.98, -3.37], [2.8, -3.65]] }, "sunstair",
   { space = "sungal", via = [[-1.95, 2.54], [-1.18, 5.65], [2.39, 8.39]] }, "gang_a", "library", "desk", "north",
-  "up_a", "up_turn", "up_b", "up_c", { space = "stores1", via = [[12.86, -44.83]] }, "stores_st1",
-  { space = "stores2", via = [[13.71, -48.23], [12.14, -55.17]] }, "stores_st2",
-  { space = "stores3", via = [[12.99, -58.57]] }, "in1_land", "in1_car", "in2_car", "in2_land",
-  { space = "chart1", via = [[24.33, 15.06]] }, "chart_st1",
-  { space = "chart2", via = [[29.25, 18.46], [28.64, 19.31], [24.98, 16.7], [23.32, 19.02]] }, "chart_st2",
-  { space = "chart3", via = [[28.13, 22.58], [28.74, 21.72], [25.08, 19.11], [26.74, 16.79]] }, "chart_st3",
-  { space = "chart4", via = [[31.67, 20.19], [31.06, 21.04], [27.4, 18.42], [25.74, 20.74]] }, "chart_st4",
-  { space = "chart5", via = [[30.55, 24.3], [31.16, 23.45], [27.5, 20.83], [29.15, 18.51]] }, "chart_st5",
-  { space = "chart6", via = [[34.08, 21.91], [33.47, 22.77], [29.81, 20.15], [28.15, 22.47]] }, "chart_st6",
-  { space = "chart7", via = [[32.96, 26.03], [33.57, 25.17], [29.91, 22.56], [31.57, 20.24]] }, "chart_st7",
-  { space = "chart8", via = [[36.49, 23.64], [35.88, 24.49]] }, "mid1_land", "mid1_car", "mid2_car", "mid2_land",
-  { space = "listen1", via = [[-89.73, -17.08]] }, "listen_st1",
-  { space = "listen2", via = [[-94.28, -17.85], [-95.74, -14.65]] }, "listen_st2",
-  { space = "listen3", via = [[-100.29, -15.43], [-100.6, -18.94]] }, "listen_st3",
-  { space = "listen4", via = [[-105.15, -19.71], [-106.61, -16.51]] }, "listen_st4",
-  { space = "listen5", via = [[-111.16, -17.29]], stop = [-113.04, -19.34] }, "listen_st4",
-  { space = "listen4", via = [[-106.61, -16.51], [-105.15, -19.71]] }, "listen_st3",
-  { space = "listen3", via = [[-100.6, -18.94], [-100.29, -15.43]] }, "listen_st2",
-  { space = "listen2", via = [[-95.74, -14.65], [-94.28, -17.85]] }, "listen_st1",
-  { space = "listen1", via = [[-89.73, -17.08]] }, "mid2_land", "mid2_car", "mid3_car", "mid3_land",
-  { space = "helm1", via = [[93.76, 14.32]] }, "helm_st1",
-  { space = "helm2", via = [[98.03, 15.05], [98.21, 18.53]] }, "helm_st2",
-  { space = "helm3", via = [[102.49, 19.26], [103.81, 16.04]] }, "helm_st3",
-  { space = "helm4", via = [[108.09, 16.77], [108.26, 20.25]] }, "helm_st4",
-  { space = "helm5", via = [[113.09, 21.07]], stop = [113.8, 20.18] }, "helm_st4",
-  { space = "helm4", via = [[108.26, 20.25], [108.09, 16.77]] }, "helm_st3",
-  { space = "helm3", via = [[103.81, 16.04], [102.49, 19.26]] }, "helm_st2",
-  { space = "helm2", via = [[98.21, 18.53], [98.03, 15.05]] }, "helm_st1",
-  { space = "helm1", via = [[93.76, 14.32]] }, "mid3_land", "mid3_car", "mid4_car", "mid4_land",
-  { space = "lens1", via = [[-35.8, -24.37], [-34.64, -27.11]] }, "lens_st1",
-  { space = "lens2", via = [[-29.71, -23.71], [-30.33, -22.85], [-33.99, -25.47], [-35.64, -23.15]] }, "lens_st2",
-  { space = "lens3", via = [[-30.83, -19.59], [-30.22, -20.45], [-33.88, -23.06], [-32.23, -25.38]] }, "lens_st3",
-  { space = "lens4", via = [[-27.3, -21.98], [-27.91, -21.13], [-31.57, -23.75], [-33.23, -21.43]] }, "lens_st4",
-  { space = "lens5", via = [[-28.42, -17.87], [-27.81, -18.72], [-31.47, -21.34], [-29.81, -23.66]] }, "lens_st5",
-  { space = "lens6", via = [[-24.89, -20.26], [-25.5, -19.4], [-29.16, -22.02], [-30.82, -19.7]] }, "lens_st6",
-  { space = "lens7", via = [[-26.01, -16.14], [-25.4, -16.99], [-29.06, -19.61], [-27.4, -21.93]] }, "lens_st7",
-  { space = "lens8", via = [[-22.48, -18.53], [-23.09, -17.68], [-26.75, -20.3]] }, "in3_land", "in3_car", "in4_car",
-  "in4_land", { space = "long3", via = [[-16.78, 60.51]] }, "long_st2",
-  { space = "long2", via = [[-15.93, 57.11], [-11.28, 51.72]] }, "long_st1",
-  { space = "long1", via = [[-10.43, 48.33]] }, "down_c", "down_b", "down_turn", "down_a", "coffee", "kitchen",
+  "up_a", "up_turn", "up_b", "up_c", { space = "stores1", via = [[12.98, -45.31]] }, "stores_st1",
+  { space = "stores2", via = [[13.83, -48.71], [12.26, -55.65]] }, "stores_st2",
+  { space = "stores3", via = [[13.11, -59.04]] }, "in1_pass", "in1_land", "in1_gang", "in1_car", "in2_car",
+  "in2_gang", "in2_land", "in2_turn", "in2_stair", "in2_pass", { space = "chart1", via = [[27.84, 17.57]] },
+  "chart_st1", { space = "chart2", via = [[32.76, 20.97], [32.15, 21.82], [28.49, 19.21], [26.83, 21.53]] },
+  "chart_st2", { space = "chart3", via = [[31.64, 25.09], [32.25, 24.23], [28.59, 21.62], [30.25, 19.3]] },
+  "chart_st3", { space = "chart4", via = [[35.18, 22.7], [34.57, 23.55], [30.91, 20.93], [29.25, 23.25]] },
+  "chart_st4", { space = "chart5", via = [[34.06, 26.81], [34.67, 25.96], [31.01, 23.34], [32.66, 21.02]] },
+  "chart_st5", { space = "chart6", via = [[37.59, 24.42], [36.98, 25.28], [33.32, 22.66], [31.66, 24.98]] },
+  "chart_st6", { space = "chart7", via = [[36.47, 28.54], [37.08, 27.68], [33.42, 25.07], [35.08, 22.75]] },
+  "chart_st7", { space = "chart8", via = [[40, 26.15], [39.39, 27]] }, "mid1_pass", "mid1_stair", "mid1_turn",
+  "mid1_land", "mid1_gang", "mid1_car", "mid2_car", "mid2_gang", "mid2_land", "mid2_pass",
+  { space = "listen1", via = [[-106.94, -20.02]] }, "listen_st1",
+  { space = "listen2", via = [[-111.5, -20.8], [-112.95, -17.6]] }, "listen_st2",
+  { space = "listen3", via = [[-117.51, -18.38], [-117.81, -21.88]] }, "listen_st3",
+  { space = "listen4", via = [[-122.37, -22.66], [-123.82, -19.46]] }, "listen_st4",
+  { space = "listen5", via = [[-128.38, -20.24]], stop = [-130.25, -22.28] }, "listen_st4",
+  { space = "listen4", via = [[-123.82, -19.46], [-122.37, -22.66]] }, "listen_st3",
+  { space = "listen3", via = [[-117.81, -21.88], [-117.51, -18.38]] }, "listen_st2",
+  { space = "listen2", via = [[-112.95, -17.6], [-111.5, -20.8]] }, "listen_st1",
+  { space = "listen1", via = [[-106.94, -20.02]] }, "mid2_pass", "mid2_land", "mid2_gang", "mid2_car", "mid3_car",
+  "mid3_gang", "mid3_land", "mid3_pass", { space = "helm1", via = [[110.97, 17.26]] }, "helm_st1",
+  { space = "helm2", via = [[115.25, 17.99], [115.42, 21.47]] }, "helm_st2",
+  { space = "helm3", via = [[119.7, 22.2], [121.02, 18.98]] }, "helm_st3",
+  { space = "helm4", via = [[125.3, 19.71], [125.48, 23.19]] }, "helm_st4",
+  { space = "helm5", via = [[130.31, 24.02]], stop = [131.02, 23.13] }, "helm_st4",
+  { space = "helm4", via = [[125.48, 23.19], [125.3, 19.71]] }, "helm_st3",
+  { space = "helm3", via = [[121.02, 18.98], [119.7, 22.2]] }, "helm_st2",
+  { space = "helm2", via = [[115.42, 21.47], [115.25, 17.99]] }, "helm_st1",
+  { space = "helm1", via = [[110.97, 17.26]] }, "mid3_pass", "mid3_land", "mid3_gang", "mid3_car", "mid4_car",
+  "mid4_gang", "mid4_land", "mid4_turn", "mid4_stair", "mid4_pass",
+  { space = "lens1", via = [[-39.31, -26.88], [-38.15, -29.62]] }, "lens_st1",
+  { space = "lens2", via = [[-33.22, -26.22], [-33.84, -25.36], [-37.5, -27.98], [-39.15, -25.66]] }, "lens_st2",
+  { space = "lens3", via = [[-34.34, -22.1], [-33.73, -22.96], [-37.39, -25.57], [-35.74, -27.89]] }, "lens_st3",
+  { space = "lens4", via = [[-30.81, -24.49], [-31.42, -23.64], [-35.08, -26.26], [-36.74, -23.94]] }, "lens_st4",
+  { space = "lens5", via = [[-31.93, -20.38], [-31.32, -21.23], [-34.98, -23.85], [-33.32, -26.17]] }, "lens_st5",
+  { space = "lens6", via = [[-28.4, -22.77], [-29.01, -21.91], [-32.67, -24.53], [-34.33, -22.21]] }, "lens_st6",
+  { space = "lens7", via = [[-29.52, -18.65], [-28.91, -19.5], [-32.57, -22.12], [-30.91, -24.44]] }, "lens_st7",
+  { space = "lens8", via = [[-25.99, -21.04], [-26.6, -20.19], [-30.26, -22.81]] }, "in3_pass", "in3_stair",
+  "in3_turn", "in3_land", "in3_gang", "in3_car", "in4_car", "in4_gang", "in4_land", "in4_pass",
+  { space = "long3", via = [[-16.9, 60.98]] }, "long_st2",
+  { space = "long2", via = [[-16.05, 57.59], [-11.4, 52.2]] }, "long_st1",
+  { space = "long1", via = [[-10.55, 48.8]] }, "down_c", "down_b", "down_turn", "down_a", "coffee", "kitchen",
   "gang_b", { space = "sungal", via = [[-8.72, -0.14], [-5.15, 2.6], [-1.95, 2.54]] }, "sunstair",
   { space = "hall", via = [[2.8, -3.65]], stop = [4.98, -3.37] },
 ]
@@ -572,8 +575,8 @@ polar = [312, 39.6]
 [[shell]]
 id = "stores"
 label = "Stores"
-from = [9.68, 7.01, -38.72]
-to = [16.85, 12.2, -67.4]
+from = [9.8, 7.09, -39.2]
+to = [16.97, 12.28, -67.88]
 radius = 4
 slot = [0.95, -0.21, 0.23]
 glass = "to"
@@ -581,8 +584,8 @@ glass = "to"
 [[shell]]
 id = "long"
 label = "Long room"
-from = [-9.68, -7.01, 38.72]
-to = [-16.85, -12.2, 67.4]
+from = [-9.8, -7.09, 39.2]
+to = [-16.97, -12.28, 67.88]
 radius = 4
 slot = [0.95, -0.21, 0.23]
 glass = "to"
@@ -590,8 +593,8 @@ glass = "to"
 [[shell]]
 id = "chart"
 label = "Chart loft"
-from = [24.22, 62.24, 17.32]
-to = [34.75, 89.3, 24.85]
+from = [27.73, 71.26, 19.83]
+to = [38.26, 98.32, 27.36]
 radius = 4
 slot = [0.93, -0.37, 0.04]
 glass = "to"
@@ -599,8 +602,8 @@ glass = "to"
 [[shell]]
 id = "lens"
 label = "Lens room"
-from = [-34.75, -89.3, -24.85]
-to = [-24.22, -62.24, -17.32]
+from = [-38.26, -98.32, -27.36]
+to = [-27.73, -71.26, -19.83]
 radius = 4
 slot = [0.93, -0.37, 0.04]
 glass = "from"
@@ -608,8 +611,8 @@ glass = "from"
 [[shell]]
 id = "helm"
 label = "Helm"
-from = [88.79, -38.71, 15.19]
-to = [115.97, -50.56, 19.84]
+from = [106, -46.22, 18.14]
+to = [133.18, -58.06, 22.79]
 radius = 4
 slot = [-0.19, -0.21, -0.96]
 glass = "to"
@@ -617,8 +620,8 @@ glass = "to"
 [[shell]]
 id = "listen"
 label = "Listening room"
-from = [-88.79, 38.71, -15.19]
-to = [-115.97, 50.56, -19.84]
+from = [-106, 46.22, -18.14]
+to = [-133.18, 58.06, -22.79]
 radius = 4
 slot = [-0.19, -0.21, -0.96]
 glass = "to"
@@ -853,7 +856,7 @@ local = [27.9, 0.9]
 id = "helm1"
 label = "Helm: coats"
 shell = "helm"
-level = -41.31
+level = -48.81
 run = [-3, 5.1]
 height = 3
 purpose = "Oilskins and a coffee urn; arrive from the Middle car."
@@ -864,7 +867,7 @@ lights = ["one bulb"]
 id = "helm2"
 label = "Helm: weather desk"
 shell = "helm"
-level = -43.5
+level = -51
 run = [5.1, 10.2]
 height = 3
 purpose = "Barographs and paper recorders."
@@ -875,7 +878,7 @@ lights = ["desk lamp"]
 id = "helm3"
 label = "Helm: engineer"
 shell = "helm"
-level = -45.69
+level = -53.19
 run = [10.2, 15.3]
 height = 3
 purpose = "Loop currents on forty dials."
@@ -886,7 +889,7 @@ lights = ["dial lamps"]
 id = "helm4"
 label = "Helm: chart table"
 shell = "helm"
-level = -47.88
+level = -55.39
 run = [15.3, 20.4]
 height = 3
 purpose = "The course, drawn by hand."
@@ -897,7 +900,7 @@ lights = ["lamp on an arm"]
 id = "helm5"
 label = "Helm: pilot"
 shell = "helm"
-level = -50.52
+level = -58.02
 run = [20.4, 33]
 height = 3
 purpose = "One chair at the glass, the whole storm coming at it."
@@ -913,8 +916,8 @@ shell = "helm"
 run = [5.1, 8.74]
 across = -1.7
 width = 1
-level = -41.31
-top = -43.5
+level = -48.81
+top = -51
 figure = false
 
 [[link]]
@@ -933,8 +936,8 @@ shell = "helm"
 run = [10.2, 13.84]
 across = 1.7
 width = 1
-level = -43.5
-top = -45.69
+level = -51
+top = -53.19
 figure = false
 
 [[link]]
@@ -953,8 +956,8 @@ shell = "helm"
 run = [15.3, 18.94]
 across = -1.7
 width = 1
-level = -45.69
-top = -47.88
+level = -53.19
+top = -55.39
 figure = false
 
 [[link]]
@@ -973,8 +976,8 @@ shell = "helm"
 run = [20.4, 24.6]
 across = 1.7
 width = 1
-level = -47.88
-top = -50.52
+level = -55.39
+top = -58.02
 figure = false
 
 [[link]]
@@ -1027,7 +1030,7 @@ local = [25.5, -0.6]
 id = "listen1"
 label = "Listening room: horns"
 shell = "listen"
-level = 38.2
+level = 45.7
 run = [-3, 5.51]
 height = 3
 purpose = "Two horn loudspeakers taller than you, facing up the room."
@@ -1038,7 +1041,7 @@ lights = ["valve glow"]
 id = "listen2"
 label = "Listening room: receivers"
 shell = "listen"
-level = 40.56
+level = 48.07
 run = [5.51, 11.03]
 height = 3
 purpose = "One receiver per loop."
@@ -1049,7 +1052,7 @@ lights = ["dial lamps"]
 id = "listen3"
 label = "Listening room: tape"
 shell = "listen"
-level = 42.94
+level = 50.44
 run = [11.03, 16.54]
 height = 3
 purpose = "Every strike for a year, on reels."
@@ -1060,7 +1063,7 @@ lights = ["bench lamp"]
 id = "listen4"
 label = "Listening room: armchair"
 shell = "listen"
-level = 45.3
+level = 52.81
 run = [16.54, 22.06]
 height = 3
 purpose = "The seat everything points at: whistlers after each strike."
@@ -1072,7 +1075,7 @@ art = "concept/form-v7/drums-a.png"
 id = "listen5"
 label = "Listening room: aft glass"
 shell = "listen"
-level = 47.67
+level = 55.18
 run = [22.06, 33]
 height = 3
 purpose = "The wake: loops closing behind the ship."
@@ -1087,8 +1090,8 @@ shell = "listen"
 run = [1.59, 5.51]
 across = 1.7
 width = 1
-level = 38.2
-top = 40.56
+level = 45.7
+top = 48.07
 figure = false
 
 [[link]]
@@ -1107,8 +1110,8 @@ shell = "listen"
 run = [7.11, 11.03]
 across = -1.7
 width = 1
-level = 40.56
-top = 42.94
+level = 48.07
+top = 50.44
 figure = false
 
 [[link]]
@@ -1127,8 +1130,8 @@ shell = "listen"
 run = [12.62, 16.54]
 across = 1.7
 width = 1
-level = 42.94
-top = 45.3
+level = 50.44
+top = 52.81
 figure = false
 
 [[link]]
@@ -1147,8 +1150,8 @@ shell = "listen"
 run = [18.14, 22.06]
 across = -1.7
 width = 1
-level = 45.3
-top = 47.67
+level = 52.81
+top = 55.18
 figure = false
 
 [[link]]
@@ -1195,7 +1198,7 @@ local = [26, 0]
 id = "chart1"
 label = "Chart loft 1: coats and car"
 shell = "chart"
-level = 63.34
+level = 72.36
 height = 2.8
 purpose = "Arrive from the Inner car; the tower leans away above."
 furniture = ["coat hooks", "bench", "dumb waiter"]
@@ -1211,7 +1214,7 @@ local = [2.53, 0]
 id = "chart2"
 label = "Chart loft 2: paper store"
 shell = "chart"
-level = 66.44
+level = 75.46
 height = 2.8
 notch = ["W", 0.71, 4.23, 1.6]
 purpose = "Linen-backed sheets in flat drawers."
@@ -1228,7 +1231,7 @@ local = [2.61, 0.75]
 id = "chart3"
 label = "Chart loft 3: inks"
 shell = "chart"
-level = 69.54
+level = 78.56
 height = 2.8
 notch = ["E", 2.19, 5.71, 1.6]
 purpose = "Bottles, pens, a sink."
@@ -1245,7 +1248,7 @@ local = [4.09, -0.75]
 id = "chart4"
 label = "Chart loft 4: drawing board"
 shell = "chart"
-level = 72.64
+level = 81.66
 height = 2.8
 notch = ["W", 3.68, 7.2, 1.6]
 purpose = "The big sloping board, under the slot."
@@ -1263,7 +1266,7 @@ local = [5.58, 0.75]
 id = "chart5"
 label = "Chart loft 5: engraving"
 shell = "chart"
-level = 75.74
+level = 84.76
 height = 2.8
 notch = ["E", 5.16, 8.68, 1.6]
 purpose = "Plates cut by hand."
@@ -1280,7 +1283,7 @@ local = [7.06, -0.75]
 id = "chart6"
 label = "Chart loft 6: reference"
 shell = "chart"
-level = 78.84
+level = 87.86
 height = 2.8
 notch = ["W", 6.64, 10.16, 1.6]
 purpose = "Atlases of the optical range."
@@ -1297,7 +1300,7 @@ local = [8.54, 0.75]
 id = "chart7"
 label = "Chart loft 7: finished maps"
 shell = "chart"
-level = 81.94
+level = 90.96
 height = 2.8
 notch = ["E", 8.12, 11.64, 1.6]
 purpose = "The ghost range, sheet by sheet, hung to dry."
@@ -1314,7 +1317,7 @@ local = [10.02, -0.75]
 id = "chart8"
 label = "Chart loft 8: crown"
 shell = "chart"
-level = 85.04
+level = 94.06
 height = 3.6
 notch = ["W", 9.61, 13.13, 1.6]
 purpose = "Glass overhead: the Middle Loop going past, and the next car."
@@ -1335,8 +1338,8 @@ shell = "chart"
 run = [-0.67, 4.23]
 across = -2.15
 width = 0.9
-level = 63.34
-top = 66.44
+level = 72.36
+top = 75.46
 figure = false
 
 [[link]]
@@ -1355,8 +1358,8 @@ shell = "chart"
 run = [0.81, 5.71]
 across = 2.15
 width = 0.9
-level = 66.44
-top = 69.54
+level = 75.46
+top = 78.56
 figure = false
 
 [[link]]
@@ -1375,8 +1378,8 @@ shell = "chart"
 run = [2.29, 7.2]
 across = -2.15
 width = 0.9
-level = 69.54
-top = 72.64
+level = 78.56
+top = 81.66
 figure = false
 
 [[link]]
@@ -1395,8 +1398,8 @@ shell = "chart"
 run = [3.78, 8.68]
 across = 2.15
 width = 0.9
-level = 72.64
-top = 75.74
+level = 81.66
+top = 84.76
 figure = false
 
 [[link]]
@@ -1415,8 +1418,8 @@ shell = "chart"
 run = [5.26, 10.16]
 across = -2.15
 width = 0.9
-level = 75.74
-top = 78.84
+level = 84.76
+top = 87.86
 figure = false
 
 [[link]]
@@ -1435,8 +1438,8 @@ shell = "chart"
 run = [6.74, 11.64]
 across = 2.15
 width = 0.9
-level = 78.84
-top = 81.94
+level = 87.86
+top = 90.96
 figure = false
 
 [[link]]
@@ -1455,8 +1458,8 @@ shell = "chart"
 run = [8.22, 13.13]
 across = -2.15
 width = 0.9
-level = 81.94
-top = 85.04
+level = 90.96
+top = 94.06
 figure = false
 
 [[link]]
@@ -1473,7 +1476,7 @@ kind = "open"
 id = "lens1"
 label = "Lens room 1: the glass"
 shell = "lens"
-level = -88.2
+level = -97.22
 run = [-9, 1.13]
 height = 2.8
 purpose = "The lowest room on the ship: a glass floor-end, mountains under it, the downward instrument."
@@ -1491,7 +1494,7 @@ local = [0.63, -0.85]
 id = "lens2"
 label = "Lens room 2: eyepiece"
 shell = "lens"
-level = -85.1
+level = -94.12
 height = 2.8
 notch = ["W", 0.71, 4.23, 1.6]
 purpose = "Look down the instrument without going to the glass."
@@ -1508,7 +1511,7 @@ local = [2.61, 0.75]
 id = "lens3"
 label = "Lens room 3: plates"
 shell = "lens"
-level = -82
+level = -91.02
 height = 2.8
 notch = ["E", 2.19, 5.71, 1.6]
 purpose = "Glass negatives, dated."
@@ -1525,7 +1528,7 @@ local = [4.09, -0.75]
 id = "lens4"
 label = "Lens room 4: darkroom"
 shell = "lens"
-level = -78.9
+level = -87.92
 height = 2.8
 notch = ["W", 3.68, 7.2, 1.6]
 purpose = "Trays and a line of wet prints."
@@ -1542,7 +1545,7 @@ local = [5.58, 0.75]
 id = "lens5"
 label = "Lens room 5: light table"
 shell = "lens"
-level = -75.8
+level = -84.82
 height = 2.8
 notch = ["E", 5.16, 8.68, 1.6]
 purpose = "Overlay field on optical."
@@ -1559,7 +1562,7 @@ local = [7.06, -0.75]
 id = "lens6"
 label = "Lens room 6: clocks"
 shell = "lens"
-level = -72.7
+level = -81.72
 height = 2.8
 notch = ["W", 6.64, 10.16, 1.6]
 purpose = "Three chronometers; everything is timed."
@@ -1576,7 +1579,7 @@ local = [8.54, 0.75]
 id = "lens7"
 label = "Lens room 7: blackboard"
 shell = "lens"
-level = -69.6
+level = -78.62
 height = 2.8
 notch = ["E", 8.12, 11.64, 1.6]
 purpose = "Corrections, in chalk."
@@ -1593,7 +1596,7 @@ local = [10.02, -0.75]
 id = "lens8"
 label = "Lens room 8: hatch room"
 shell = "lens"
-level = -66.5
+level = -75.52
 height = 3.6
 notch = ["W", 9.61, 13.13, 1.6]
 purpose = "Warm and dry again; the Inner car."
@@ -1614,8 +1617,8 @@ shell = "lens"
 run = [-0.67, 4.23]
 across = -2.15
 width = 0.9
-level = -88.2
-top = -85.1
+level = -97.22
+top = -94.12
 figure = false
 
 [[link]]
@@ -1634,8 +1637,8 @@ shell = "lens"
 run = [0.81, 5.71]
 across = 2.15
 width = 0.9
-level = -85.1
-top = -82
+level = -94.12
+top = -91.02
 figure = false
 
 [[link]]
@@ -1654,8 +1657,8 @@ shell = "lens"
 run = [2.29, 7.2]
 across = -2.15
 width = 0.9
-level = -82
-top = -78.9
+level = -91.02
+top = -87.92
 figure = false
 
 [[link]]
@@ -1674,8 +1677,8 @@ shell = "lens"
 run = [3.78, 8.68]
 across = 2.15
 width = 0.9
-level = -78.9
-top = -75.8
+level = -87.92
+top = -84.82
 figure = false
 
 [[link]]
@@ -1694,8 +1697,8 @@ shell = "lens"
 run = [5.26, 10.16]
 across = -2.15
 width = 0.9
-level = -75.8
-top = -72.7
+level = -84.82
+top = -81.72
 figure = false
 
 [[link]]
@@ -1714,8 +1717,8 @@ shell = "lens"
 run = [6.74, 11.64]
 across = 2.15
 width = 0.9
-level = -72.7
-top = -69.6
+level = -81.72
+top = -78.62
 figure = false
 
 [[link]]
@@ -1734,8 +1737,8 @@ shell = "lens"
 run = [8.22, 13.13]
 across = -2.15
 width = 0.9
-level = -69.6
-top = -66.5
+level = -78.62
+top = -75.52
 figure = false
 
 [[link]]
@@ -1854,9 +1857,9 @@ rise = "S"
 id = "down_c"
 label = "Bridge under the Deck"
 kind = "corridor"
-centre = [-10.03, 36.18]
+centre = [-10.09, 36.42]
 heading = 194.04
-size = [1.5, 3.94, 2.4]
+size = [1.5, 4.43, 2.4]
 walls = "glass"
 figure = false
 level = -9.17
@@ -1888,15 +1891,15 @@ between = ["down_c", "long1"]
 kind = "open"
 width = 1.2
 
-# ======== THE TWO GONDOLAS: one level car per loop, drawn at all four of its stops
+# ======== THE TWO GONDOLAS: one level car per loop, inside the ribbon, drawn at all four of its stops. Landings face along the loop's axis
 
 [[space]]
-id = "in1_land"
-label = "Inner car at Stores: landing"
+id = "in1_pass"
+label = "Inner car at Stores: passage"
 kind = "corridor"
-centre = [11.26, -63.47]
-heading = 284.04
-size = [1.7, 1.6, 2.3]
+centre = [12.92, -67.89]
+heading = 189.71
+size = [1.3, 4.42, 2.4]
 level = 9.63
 walls = "glass"
 figure = false
@@ -1905,96 +1908,64 @@ figure = false
 id = "in1_car"
 label = "Inner car at Stores: car"
 kind = "corridor"
-centre = [8.93, -64.06]
-heading = 284.04
-size = [3, 3, 2.4]
+centre = [16.87, -70.89]
+heading = 279.71
+size = [2.5, 2.56, 2.5]
 level = 9.63
 walls = "glass"
 figure = false
-purpose = "Bench, lamp, coffee hook; stays level while the loop turns under it."
+purpose = "Bench, lamp, coffee hook; stays level while it rides round inside the loop."
 lights = ["one lamp"]
 
-[[link]]
-between = ["stores3", "in1_land"]
-kind = "open"
-width = 1.1
-
-[[link]]
-between = ["in1_land", "in1_car"]
-kind = "open"
-width = 1.1
-
 [[space]]
-id = "in2_land"
-label = "Inner car at Chart loft: landing"
+id = "in1_gang"
+label = "Inner car at Stores: gangway"
 kind = "corridor"
-centre = [21.69, 15.51]
-heading = 305.57
-size = [1.7, 1.6, 2.3]
-level = 63.34
+centre = [14.94, -71.22]
+heading = 279.71
+size = [1.14, 1.26, 2.4]
+level = 9.63
 walls = "glass"
 figure = false
 
 [[space]]
-id = "in2_car"
-label = "Inner car at Chart loft: car"
+id = "in1_land"
+label = "Inner car at Stores: landing"
 kind = "corridor"
-centre = [19.74, 14.12]
-heading = 305.57
-size = [3, 3, 2.4]
-level = 63.34
+centre = [13.38, -71.49]
+heading = 279.71
+size = [2.6, 1.8, 2.4]
+level = 9.63
 walls = "glass"
 figure = false
 
 [[link]]
-between = ["chart1", "in2_land"]
+between = ["in1_car", "in1_gang"]
 kind = "open"
 width = 1.1
 
 [[link]]
-between = ["in2_land", "in2_car"]
-kind = "open"
-width = 1.1
-
-[[space]]
-id = "in3_land"
-label = "Inner car at Lens room: landing"
-kind = "corridor"
-centre = [-29.35, -20.99]
-heading = 305.57
-size = [1.7, 1.6, 2.3]
-level = -66.5
-walls = "glass"
-figure = false
-
-[[space]]
-id = "in3_car"
-label = "Inner car at Lens room: car"
-kind = "corridor"
-centre = [-31.3, -22.38]
-heading = 305.57
-size = [3, 3, 2.4]
-level = -66.5
-walls = "glass"
-figure = false
-
-[[link]]
-between = ["lens8", "in3_land"]
+between = ["in1_gang", "in1_land"]
 kind = "open"
 width = 1.1
 
 [[link]]
-between = ["in3_land", "in3_car"]
+between = ["in1_land", "in1_pass"]
+kind = "open"
+width = 0.9
+
+[[link]]
+between = ["in1_pass", "stores3"]
 kind = "open"
 width = 1.1
 
 [[space]]
-id = "in4_land"
-label = "Inner car at Long room: landing"
+id = "in4_pass"
+label = "Inner car at Long room: passage"
 kind = "corridor"
-centre = [-20.07, 61.27]
-heading = 284.04
-size = [1.7, 1.6, 2.3]
+centre = [-21.7, 67.19]
+heading = 9.71
+size = [1.3, 6.99, 2.4]
 level = -12.63
 walls = "glass"
 figure = false
@@ -2003,65 +1974,63 @@ figure = false
 id = "in4_car"
 label = "Inner car at Long room: car"
 kind = "corridor"
-centre = [-22.39, 60.69]
-heading = 284.04
-size = [3, 3, 2.4]
+centre = [-17.07, 70.77]
+heading = 279.71
+size = [2.5, 2.56, 2.5]
+level = -12.63
+walls = "glass"
+figure = false
+
+[[space]]
+id = "in4_gang"
+label = "Inner car at Long room: gangway"
+kind = "corridor"
+centre = [-19, 70.44]
+heading = 279.71
+size = [1.14, 1.26, 2.4]
+level = -12.63
+walls = "glass"
+figure = false
+
+[[space]]
+id = "in4_land"
+label = "Inner car at Long room: landing"
+kind = "corridor"
+centre = [-20.56, 70.17]
+heading = 279.71
+size = [2.6, 1.8, 2.4]
 level = -12.63
 walls = "glass"
 figure = false
 
 [[link]]
-between = ["long3", "in4_land"]
+between = ["in4_car", "in4_gang"]
 kind = "open"
 width = 1.1
 
 [[link]]
-between = ["in4_land", "in4_car"]
-kind = "open"
-width = 1.1
-
-[[space]]
-id = "mid1_land"
-label = "Middle car at Chart loft: landing"
-kind = "corridor"
-centre = [30.78, 27.93]
-heading = 215.57
-size = [1.7, 1.6, 2.3]
-level = 85.04
-walls = "glass"
-figure = false
-
-[[space]]
-id = "mid1_car"
-label = "Middle car at Chart loft: car"
-kind = "corridor"
-centre = [29.39, 29.88]
-heading = 215.57
-size = [3, 3, 2.4]
-level = 85.04
-walls = "glass"
-figure = false
-purpose = "Bench, lamp, coffee hook; stays level while the loop turns under it."
-lights = ["one lamp"]
-
-[[link]]
-between = ["chart8", "mid1_land"]
+between = ["in4_gang", "in4_land"]
 kind = "open"
 width = 1.1
 
 [[link]]
-between = ["mid1_land", "mid1_car"]
+between = ["in4_land", "in4_pass"]
+kind = "open"
+width = 0.9
+
+[[link]]
+between = ["in4_pass", "long3"]
 kind = "open"
 width = 1.1
 
 [[space]]
-id = "mid2_land"
-label = "Middle car at Listening room: landing"
+id = "mid2_pass"
+label = "Middle car at Listening room: passage past the loop"
 kind = "corridor"
-centre = [-93.07, -11.53]
-heading = 189.71
-size = [1.7, 1.6, 2.3]
-level = 38.2
+centre = [-105.52, -13.26]
+heading = 284.04
+size = [1.3, 10.68, 2.4]
+level = 45.7
 walls = "glass"
 figure = false
 
@@ -2069,31 +2038,63 @@ figure = false
 id = "mid2_car"
 label = "Middle car at Listening room: car"
 kind = "corridor"
-centre = [-93.47, -9.16]
-heading = 189.71
-size = [3, 3, 2.4]
-level = 38.2
+centre = [-99.98, -16.5]
+heading = 194.04
+size = [2.5, 2.56, 2.5]
+level = 45.7
+walls = "glass"
+figure = false
+
+[[space]]
+id = "mid2_gang"
+label = "Middle car at Listening room: gangway"
+kind = "corridor"
+centre = [-100.37, -14.93]
+heading = 194.04
+size = [1.14, 0.57, 2.4]
+level = 45.7
+walls = "glass"
+figure = false
+
+[[space]]
+id = "mid2_land"
+label = "Middle car at Listening room: landing"
+kind = "corridor"
+centre = [-100.67, -13.73]
+heading = 194.04
+size = [2.6, 1.8, 2.4]
+level = 45.7
 walls = "glass"
 figure = false
 
 [[link]]
-between = ["listen1", "mid2_land"]
+between = ["mid2_car", "mid2_gang"]
 kind = "open"
 width = 1.1
 
 [[link]]
-between = ["mid2_land", "mid2_car"]
+between = ["mid2_gang", "mid2_land"]
+kind = "open"
+width = 1.1
+
+[[link]]
+between = ["mid2_land", "mid2_pass"]
+kind = "open"
+width = 0.9
+
+[[link]]
+between = ["mid2_pass", "listen1"]
 kind = "open"
 width = 1.1
 
 [[space]]
-id = "mid3_land"
-label = "Middle car at Helm: landing"
+id = "mid3_pass"
+label = "Middle car at Helm: passage past the loop"
 kind = "corridor"
-centre = [91.54, 20.45]
-heading = 189.71
-size = [1.7, 1.6, 2.3]
-level = -41.31
+centre = [103.48, 21.89]
+heading = 104.04
+size = [1.3, 11.49, 2.4]
+level = -48.81
 walls = "glass"
 figure = false
 
@@ -2101,31 +2102,377 @@ figure = false
 id = "mid3_car"
 label = "Middle car at Helm: car"
 kind = "corridor"
-centre = [91.14, 22.82]
-heading = 189.71
-size = [3, 3, 2.4]
-level = -41.31
+centre = [99.72, 16.32]
+heading = 194.04
+size = [2.5, 2.56, 2.5]
+level = -48.81
+walls = "glass"
+figure = false
+
+[[space]]
+id = "mid3_gang"
+label = "Middle car at Helm: gangway"
+kind = "corridor"
+centre = [99.33, 17.89]
+heading = 194.04
+size = [1.14, 0.57, 2.4]
+level = -48.81
+walls = "glass"
+figure = false
+
+[[space]]
+id = "mid3_land"
+label = "Middle car at Helm: landing"
+kind = "corridor"
+centre = [99.03, 19.09]
+heading = 194.04
+size = [2.6, 1.8, 2.4]
+level = -48.81
 walls = "glass"
 figure = false
 
 [[link]]
-between = ["helm1", "mid3_land"]
+between = ["mid3_car", "mid3_gang"]
 kind = "open"
 width = 1.1
 
 [[link]]
-between = ["mid3_land", "mid3_car"]
+between = ["mid3_gang", "mid3_land"]
+kind = "open"
+width = 1.1
+
+[[link]]
+between = ["mid3_land", "mid3_pass"]
+kind = "open"
+width = 0.9
+
+[[link]]
+between = ["mid3_pass", "helm1"]
 kind = "open"
 width = 1.1
 
 [[space]]
-id = "mid4_land"
-label = "Middle car at Lens room: landing"
+id = "in2_turn"
+label = "Inner car at Chart loft: foot of the stair"
 kind = "corridor"
-centre = [-37.46, -21.1]
-heading = 215.57
-size = [1.7, 1.6, 2.3]
-level = -88.2
+centre = [23.17, 5.99]
+heading = 279.71
+size = [1.4, 1.34, 2.4]
+level = 66.42
+walls = "glass"
+figure = false
+
+[[space]]
+id = "in2_stair"
+label = "Inner car at Chart loft: stair past the loop"
+kind = "stair"
+centre = [22.22, 11.45]
+heading = 189.71
+size = [1.3, 9.49, 2.4]
+level = 66.42
+walls = "glass"
+figure = false
+top = 72.36
+rise = "N"
+
+[[space]]
+id = "in2_pass"
+label = "Inner car at Chart loft: lobby"
+kind = "corridor"
+centre = [22.7, 18.26]
+heading = 125.57
+size = [1.3, 5.69, 2.4]
+level = 72.36
+walls = "glass"
+figure = false
+
+[[space]]
+id = "in2_car"
+label = "Inner car at Chart loft: car"
+kind = "corridor"
+centre = [28.33, 6.87]
+heading = 279.71
+size = [2.5, 2.56, 2.5]
+level = 66.42
+walls = "glass"
+figure = false
+
+[[space]]
+id = "in2_gang"
+label = "Inner car at Chart loft: gangway"
+kind = "corridor"
+centre = [26.4, 6.54]
+heading = 279.71
+size = [1.14, 1.26, 2.4]
+level = 66.42
+walls = "glass"
+figure = false
+
+[[space]]
+id = "in2_land"
+label = "Inner car at Chart loft: landing"
+kind = "corridor"
+centre = [24.84, 6.27]
+heading = 279.71
+size = [2.6, 1.8, 2.4]
+level = 66.42
+walls = "glass"
+figure = false
+
+[[link]]
+between = ["in2_car", "in2_gang"]
+kind = "open"
+width = 1.1
+
+[[link]]
+between = ["in2_gang", "in2_land"]
+kind = "open"
+width = 1.1
+
+[[link]]
+between = ["in2_land", "in2_turn"]
+kind = "open"
+width = 1.1
+
+[[link]]
+between = ["in2_turn", "in2_stair"]
+kind = "open"
+
+[[link]]
+between = ["in2_stair", "in2_pass"]
+kind = "open"
+
+[[link]]
+between = ["in2_pass", "chart1"]
+kind = "open"
+width = 1.1
+
+[[space]]
+id = "in3_turn"
+label = "Inner car at Lens room: head of the stair"
+kind = "corridor"
+centre = [-34.35, -3.89]
+heading = 279.71
+size = [1.4, 1.74, 2.4]
+level = -68.92
+walls = "glass"
+figure = false
+
+[[space]]
+id = "in3_stair"
+label = "Inner car at Lens room: stair past the loop"
+kind = "stair"
+centre = [-33.54, -9.9]
+heading = 9.71
+size = [1.3, 10.52, 2.4]
+level = -75.52
+walls = "glass"
+figure = false
+top = -68.92
+rise = "S"
+
+[[space]]
+id = "in3_pass"
+label = "Inner car at Lens room: lobby"
+kind = "corridor"
+centre = [-31.86, -16.52]
+heading = 35.57
+size = [1.3, 2.47, 2.4]
+level = -75.52
+walls = "glass"
+figure = false
+
+[[space]]
+id = "in3_car"
+label = "Inner car at Lens room: car"
+kind = "corridor"
+centre = [-28.99, -2.98]
+heading = 279.71
+size = [2.5, 2.56, 2.5]
+level = -68.92
+walls = "glass"
+figure = false
+
+[[space]]
+id = "in3_gang"
+label = "Inner car at Lens room: gangway"
+kind = "corridor"
+centre = [-30.93, -3.31]
+heading = 279.71
+size = [1.14, 1.26, 2.4]
+level = -68.92
+walls = "glass"
+figure = false
+
+[[space]]
+id = "in3_land"
+label = "Inner car at Lens room: landing"
+kind = "corridor"
+centre = [-32.48, -3.57]
+heading = 279.71
+size = [2.6, 1.8, 2.4]
+level = -68.92
+walls = "glass"
+figure = false
+
+[[link]]
+between = ["in3_car", "in3_gang"]
+kind = "open"
+width = 1.1
+
+[[link]]
+between = ["in3_gang", "in3_land"]
+kind = "open"
+width = 1.1
+
+[[link]]
+between = ["in3_land", "in3_turn"]
+kind = "open"
+width = 1.1
+
+[[link]]
+between = ["in3_turn", "in3_stair"]
+kind = "open"
+
+[[link]]
+between = ["in3_stair", "in3_pass"]
+kind = "open"
+
+[[link]]
+between = ["in3_pass", "lens8"]
+kind = "open"
+width = 1.1
+
+[[space]]
+id = "mid1_turn"
+label = "Middle car at Chart loft: head of the stair"
+kind = "corridor"
+centre = [41.45, 33.2]
+heading = 194.04
+size = [1.4, 1.73, 2.4]
+level = 97.95
+walls = "glass"
+figure = false
+
+[[space]]
+id = "mid1_stair"
+label = "Middle car at Chart loft: stair"
+kind = "stair"
+centre = [37.59, 32.45]
+heading = 284.04
+size = [1.3, 6.25, 2.4]
+level = 94.06
+walls = "glass"
+figure = false
+top = 97.95
+rise = "S"
+
+[[space]]
+id = "mid1_pass"
+label = "Middle car at Chart loft: lobby"
+kind = "corridor"
+centre = [33.93, 30.94]
+heading = 35.57
+size = [1.3, 3.15, 2.4]
+level = 94.06
+walls = "glass"
+figure = false
+
+[[space]]
+id = "mid1_car"
+label = "Middle car at Chart loft: car"
+kind = "corridor"
+centre = [42.6, 28.6]
+heading = 194.04
+size = [2.5, 2.56, 2.5]
+level = 97.95
+walls = "glass"
+figure = false
+purpose = "Bench, lamp, coffee hook; stays level while it rides round inside the loop."
+lights = ["one lamp"]
+
+[[space]]
+id = "mid1_gang"
+label = "Middle car at Chart loft: gangway"
+kind = "corridor"
+centre = [42.21, 30.17]
+heading = 194.04
+size = [1.14, 0.57, 2.4]
+level = 97.95
+walls = "glass"
+figure = false
+
+[[space]]
+id = "mid1_land"
+label = "Middle car at Chart loft: landing"
+kind = "corridor"
+centre = [41.91, 31.37]
+heading = 194.04
+size = [2.6, 1.8, 2.4]
+level = 97.95
+walls = "glass"
+figure = false
+
+[[link]]
+between = ["mid1_car", "mid1_gang"]
+kind = "open"
+width = 1.1
+
+[[link]]
+between = ["mid1_gang", "mid1_land"]
+kind = "open"
+width = 1.1
+
+[[link]]
+between = ["mid1_land", "mid1_turn"]
+kind = "open"
+width = 1.1
+
+[[link]]
+between = ["mid1_turn", "mid1_stair"]
+kind = "open"
+
+[[link]]
+between = ["mid1_stair", "mid1_pass"]
+kind = "open"
+
+[[link]]
+between = ["mid1_pass", "chart8"]
+kind = "open"
+width = 1.1
+
+[[space]]
+id = "mid4_turn"
+label = "Middle car at Lens room: foot of the stair"
+kind = "corridor"
+centre = [-46.23, -24.48]
+heading = 194.04
+size = [1.4, 1.57, 2.4]
+level = -99.21
+walls = "glass"
+figure = false
+
+[[space]]
+id = "mid4_stair"
+label = "Middle car at Lens room: stair"
+kind = "stair"
+centre = [-43.9, -23.76]
+heading = 104.04
+size = [1.3, 3.28, 2.4]
+level = -99.21
+walls = "glass"
+figure = false
+top = -97.22
+rise = "N"
+
+[[space]]
+id = "mid4_pass"
+label = "Middle car at Lens room: lobby"
+kind = "corridor"
+centre = [-41.15, -23.36]
+heading = 35.57
+size = [1.3, 2.51, 2.4]
+level = -97.22
 walls = "glass"
 figure = false
 
@@ -2133,118 +2480,172 @@ figure = false
 id = "mid4_car"
 label = "Middle car at Lens room: car"
 kind = "corridor"
-centre = [-38.85, -19.15]
-heading = 215.57
-size = [3, 3, 2.4]
-level = -88.2
+centre = [-45.1, -29]
+heading = 194.04
+size = [2.5, 2.56, 2.5]
+level = -99.21
+walls = "glass"
+figure = false
+
+[[space]]
+id = "mid4_gang"
+label = "Middle car at Lens room: gangway"
+kind = "corridor"
+centre = [-45.5, -27.43]
+heading = 194.04
+size = [1.14, 0.57, 2.4]
+level = -99.21
+walls = "glass"
+figure = false
+
+[[space]]
+id = "mid4_land"
+label = "Middle car at Lens room: landing"
+kind = "corridor"
+centre = [-45.8, -26.23]
+heading = 194.04
+size = [2.6, 1.8, 2.4]
+level = -99.21
 walls = "glass"
 figure = false
 
 [[link]]
-between = ["lens1", "mid4_land"]
+between = ["mid4_car", "mid4_gang"]
 kind = "open"
 width = 1.1
 
 [[link]]
-between = ["mid4_land", "mid4_car"]
+between = ["mid4_gang", "mid4_land"]
+kind = "open"
+width = 1.1
+
+[[link]]
+between = ["mid4_land", "mid4_turn"]
+kind = "open"
+width = 1.1
+
+[[link]]
+between = ["mid4_turn", "mid4_stair"]
+kind = "open"
+
+[[link]]
+between = ["mid4_stair", "mid4_pass"]
+kind = "open"
+
+[[link]]
+between = ["mid4_pass", "lens1"]
 kind = "open"
 width = 1.1
 
 [[link]]
 kind = "car"
 between = ["in1_car", "in2_car"]
-spots = [[8.93, -64.06], [19.74, 14.12]]
-time = 28
+spots = [[16.87, -70.89], [28.33, 6.87]]
+time = 44
 label = "Inner car, a quarter turn"
-around = [0, 0, 0]
+around = [0, -1.25, 0]
 
 [[link]]
 kind = "car"
 between = ["in3_car", "in4_car"]
-spots = [[-31.3, -22.38], [-22.39, 60.69]]
-time = 28
+spots = [[-28.99, -2.98], [-17.07, 70.77]]
+time = 42
 label = "Inner car, a quarter turn"
-around = [0, 0, 0]
+around = [0, -1.25, 0]
 
 [[link]]
 kind = "car"
 between = ["mid1_car", "mid2_car"]
-spots = [[29.39, 29.88], [-93.47, -9.16]]
-time = 38
+spots = [[42.6, 28.6], [-99.98, -16.5]]
+time = 69
 label = "Middle car, a quarter turn"
-around = [0, 0, 0]
+around = [0, -1.25, 0]
 
 [[link]]
 kind = "car"
 between = ["mid2_car", "mid3_car"]
-spots = [[-93.47, -9.16], [91.14, 22.82]]
-time = 77
+spots = [[-99.98, -16.5], [99.72, 16.32]]
+time = 133
 label = "Middle car, half a turn over the top"
-around = [0, 0, 0]
-over = [29.39, 85.04, 29.88]
+around = [0, -1.25, 0]
+over = [42.6, 97.95, 28.6]
 
 [[link]]
 kind = "car"
 between = ["mid3_car", "mid4_car"]
-spots = [[91.14, 22.82], [-38.85, -19.15]]
-time = 38
+spots = [[99.72, 16.32], [-45.1, -29]]
+time = 70
 label = "Middle car, a quarter turn"
-around = [0, 0, 0]
+around = [0, -1.25, 0]
 
-# ======== THE THREE LOOPS: seen, not walked. Each parts round the drums it meets (gaps, 10 m)
+# ======== THE THREE LOOPS: seen, not walked. None is cut by a room: only the Halo parts, where it joins the collar that turns on the drum
 
 [[structure]]
 id = "inner"
 label = "Inner Loop"
 shape = "ring"
 centre = [0, 0, 0]
-radius = 70
+radius = 77.4
 normal = [0.91, -0.4, 0.15]
 section = [1.2, 4.5]
-gaps = [[24.57, 63.14, 17.57], [-24.57, -63.14, -17.57], [16.73, 12.11, -66.92], [-16.73, -12.11, 66.92]]
-gap = 10
 
 [[structure]]
 id = "middle"
 label = "Middle Loop"
 shape = "ring"
 centre = [0, 0, 0]
-radius = 98
+radius = 115.4
 normal = [0.24, 0.17, -0.96]
 section = [1.2, 5]
-gaps = [[34.4, 88.4, 24.6], [-34.4, -88.4, -24.6], [88.79, -38.71, 15.19], [-88.79, 38.71, -15.19]]
-gap = 10
 
 [[structure]]
 id = "halo"
 label = "The Halo"
 shape = "ring"
 centre = [0, 0, 0]
-radius = 128
+radius = 144
 normal = [0.35, 0.9, 0.25]
 section = [6, 1.2]
-gaps = [[115.97, -50.56, 19.84], [-115.97, 50.56, -19.84]]
-gap = 10
+gaps = [[130.46, -56.88, 22.32], [-130.46, 56.88, -22.32]]
+gap = 9.8
+
+[[structure]]
+id = "collar_helm"
+label = "Halo collar at the Helm"
+shape = "ring"
+centre = [130.46, -56.88, 22.32]
+radius = 4.9
+normal = [0.91, -0.4, 0.15]
+section = [1, 6]
+
+[[structure]]
+id = "collar_listen"
+label = "Halo collar at the Listening room"
+shape = "ring"
+centre = [-130.46, 56.88, -22.32]
+radius = 4.9
+normal = [0.91, -0.4, 0.15]
+section = [1, 6]
 
 # ======== drawings, moments and cameras
 
 [[section]]
 name = "A"
 label = "Long room, Sun and Stores (axis 3)"
-from = [-32.51, 130]
-to = [32.51, -130]
+from = [-36.88, 147.46]
+to = [36.88, -147.46]
 
 [[section]]
 name = "B"
 label = "Listening room, Sun and Helm (axis 2)"
-from = [-132.08, -22.58]
-to = [132.08, 22.58]
+from = [-149.83, -25.61]
+to = [149.83, 25.61]
 
 [[section]]
 name = "C"
 label = "Chart loft, Sun and Lens room (axis 1)"
-from = [-108.96, -78]
-to = [108.96, 78]
+from = [-123.59, -88.48]
+to = [123.59, 88.48]
 
 [[view]]
 name = "sun_arrival"
@@ -2279,79 +2680,79 @@ look = [-37.58, 1.2, 1.31]
 [[view]]
 name = "stores"
 label = "Stores: up the three terraces"
-at = [10.16, 7.79, -39.83]
-look = [14.04, 9.2, -56.18]
+at = [10.28, 7.79, -40.31]
+look = [14.16, 9.2, -56.66]
 
 [[view]]
 name = "long"
 label = "Long room: down the terraces to the glass"
-at = [-9.56, -7.55, 40.29]
-look = [-15.98, -11.63, 63.94]
+at = [-9.68, -7.55, 40.77]
+look = [-16.1, -11.63, 64.42]
 
 [[view]]
 name = "helm_top"
 label = "Helm: down five terraces into the wind"
-at = [92.68, -39.69, 15.55]
-look = [113.43, -49.12, 19.41]
+at = [109.9, -47.19, 18.5]
+look = [130.64, -56.62, 22.35]
 
 [[view]]
 name = "helm_glass"
 label = "Helm: the pilot's chair"
-at = [111.99, -48.9, 17.74]
-look = [118.19, -51.02, 21.23]
+at = [129.2, -56.4, 20.68]
+look = [135.4, -58.52, 24.18]
 
 [[view]]
 name = "listening"
 label = "Listening room: up from the horns"
-at = [-91.06, 39.82, -14.36]
-look = [-110.47, 46.8, -18.9]
+at = [-108.27, 47.32, -17.31]
+look = [-127.69, 54.31, -21.84]
 
 [[view]]
 name = "chart4"
 label = "Chart loft: the drawing board"
-at = [25.8, 74.26, 19.19]
-look = [31.29, 73.94, 21.14]
+at = [29.31, 83.28, 21.7]
+look = [34.8, 82.96, 23.65]
 
 [[view]]
 name = "chart_top"
 label = "Chart loft: crown, looking out"
-at = [31.46, 86.66, 22.5]
-look = [41.69, 82.04, 32.27]
+at = [34.97, 95.68, 25.01]
+look = [45.2, 91.06, 34.78]
 
 [[view]]
 name = "lens_glass"
 label = "Lens room: over the glass"
-at = [-34.35, -86.58, -24.07]
-look = [-32.78, -90.7, -23.44]
+at = [-37.86, -95.6, -26.58]
+look = [-36.29, -99.72, -25.95]
 
 [[view]]
 name = "slot_stores"
 label = "Stores: out of the slot"
-at = [12.77, 9.52, -54.95]
-look = [31.93, 6.66, -50.9]
+at = [12.91, 9.52, -55.43]
+look = [32.06, 6.66, -51.38]
 
 [[view]]
 name = "slot_helm"
 label = "Helm: along the slot, the Halo outside"
-at = [97.44, -41.88, 14.5]
-look = [83.3, -38.35, 0.36]
+at = [114.65, -49.39, 17.45]
+look = [100.51, -45.86, 3.3]
 
 [[view]]
 name = "ride_inner"
 label = "Inner car, half way: the ship from the loop"
-at = [20.55, 53.91, -35.78]
+at = [30.01, 52.53, -42.51]
 look = [0, 0, 0]
 
 [[view]]
 name = "ride_middle"
 label = "Middle car, half way: the ship from the loop"
-at = [-44.76, 87.7, 14.47]
+at = [-40.69, 104.02, 8.58]
 look = [0, 0, 0]
 
 [[view]]
 name = "outside"
 label = "From outside, off the wind"
-at = [190, 70, 150]
+at = [215, 80, 170]
 look = [0, 0, 0]
 
 [[view]]

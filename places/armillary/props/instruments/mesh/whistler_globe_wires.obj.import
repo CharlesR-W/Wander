@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cra71dkn4k6wu"
+path="res://.godot/imported/whistler_globe_wires.obj-86fd79028efe9f060c7ee76fdc8ba300.mesh"
+
+[deps]
+
+files=["res://.godot/imported/whistler_globe_wires.obj-86fd79028efe9f060c7ee76fdc8ba300.mesh"]
+
+source_file="res://places/armillary/props/instruments/mesh/whistler_globe_wires.obj"
+dest_files=["res://.godot/imported/whistler_globe_wires.obj-86fd79028efe9f060c7ee76fdc8ba300.mesh", "res://.godot/imported/whistler_globe_wires.obj-86fd79028efe9f060c7ee76fdc8ba300.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

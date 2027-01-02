@@ -1,0 +1,181 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/note.gd" id="e0"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/instruments/mesh/survey_camera_mesh.obj" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/nickel.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/rubber.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/art_survey_camera.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/lens.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_cream_local.tres" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e10"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/mahog.tres" id="e11"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/void.tres" id="e12"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/glass.tres" id="e13"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_cream_local.tres" id="e14"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/red.tres" id="e15"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/amber.tres" id="e16"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h_local.tres" id="e17"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_v_local.tres" id="e18"]
+[ext_resource type="Material" path="res://places/armillary/materials/wool_navy_local.tres" id="e19"]
+
+[sub_resource type="BoxShape3D" id="n0"]
+size = Vector3(0.06, 0.26, 0.2)
+
+[sub_resource type="BoxShape3D" id="c0"]
+size = Vector3(0.240, 1.700, 0.600)
+
+[sub_resource type="BoxShape3D" id="c1"]
+size = Vector3(0.240, 1.700, 0.600)
+
+[sub_resource type="BoxShape3D" id="c2"]
+size = Vector3(0.300, 0.190, 0.520)
+
+[sub_resource type="BoxShape3D" id="c3"]
+size = Vector3(0.300, 0.190, 0.520)
+
+[sub_resource type="BoxShape3D" id="c4"]
+size = Vector3(0.300, 0.190, 0.520)
+
+[sub_resource type="BoxShape3D" id="c5"]
+size = Vector3(0.300, 0.190, 0.520)
+
+[sub_resource type="BoxShape3D" id="c6"]
+size = Vector3(0.300, 0.190, 0.520)
+
+[sub_resource type="BoxShape3D" id="c7"]
+size = Vector3(0.300, 0.190, 0.520)
+
+[sub_resource type="BoxShape3D" id="c8"]
+size = Vector3(0.300, 0.190, 0.520)
+
+[sub_resource type="BoxShape3D" id="c9"]
+size = Vector3(0.300, 0.190, 0.520)
+
+[sub_resource type="BoxShape3D" id="c10"]
+size = Vector3(0.300, 0.190, 0.520)
+
+[sub_resource type="BoxShape3D" id="c11"]
+size = Vector3(0.300, 0.190, 0.520)
+
+[sub_resource type="BoxShape3D" id="c12"]
+size = Vector3(0.300, 0.190, 0.520)
+
+[sub_resource type="BoxShape3D" id="c13"]
+size = Vector3(0.300, 0.190, 0.520)
+
+[sub_resource type="BoxShape3D" id="c14"]
+size = Vector3(0.700, 2.100, 1.100)
+
+[sub_resource type="BoxShape3D" id="c15"]
+size = Vector3(0.740, 0.200, 0.360)
+
+[node name="SurveyCamera" type="StaticBody3D"]
+metadata/summary = "The Lens room's great instrument: a downward plate camera on a fork over the floor glass, guide telescope with an elbow eyepiece at eye height, engraved depression arc and azimuth ring, step, kneeling pad at the rim. The ring is open: set the room's floor glass inside it (r 0.80). 2.23 x 2.67 x 2.54 m (w x d x h), front faces +Z"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e1")
+surface_material_override/0 = ExtResource("e2")
+surface_material_override/1 = ExtResource("e3")
+surface_material_override/2 = ExtResource("e4")
+surface_material_override/3 = ExtResource("e5")
+surface_material_override/4 = ExtResource("e6")
+surface_material_override/5 = ExtResource("e7")
+surface_material_override/6 = ExtResource("e8")
+surface_material_override/7 = ExtResource("e9")
+surface_material_override/8 = ExtResource("e10")
+surface_material_override/9 = ExtResource("e11")
+surface_material_override/10 = ExtResource("e12")
+surface_material_override/11 = ExtResource("e13")
+surface_material_override/12 = ExtResource("e14")
+surface_material_override/13 = ExtResource("e15")
+surface_material_override/14 = ExtResource("e16")
+surface_material_override/15 = ExtResource("e17")
+surface_material_override/16 = ExtResource("e18")
+surface_material_override/17 = ExtResource("e19")
+
+[node name="Col0" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.89, 0.85, 0)
+shape = SubResource("c0")
+
+[node name="Col1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.89, 0.85, 0)
+shape = SubResource("c1")
+
+[node name="Col2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, 0.095, 0)
+shape = SubResource("c2")
+
+[node name="Col3" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866025, 0.831384, 0.095, 0.48)
+shape = SubResource("c3")
+
+[node name="Col4" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, 0.5, 0.48, 0.095, 0.831384)
+shape = SubResource("c4")
+
+[node name="Col5" type="CollisionShape3D" parent="."]
+transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, 5.8783e-17, 0.095, 0.96)
+shape = SubResource("c5")
+
+[node name="Col6" type="CollisionShape3D" parent="."]
+transform = Transform3D(-0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, -0.5, -0.48, 0.095, 0.831384)
+shape = SubResource("c6")
+
+[node name="Col7" type="CollisionShape3D" parent="."]
+transform = Transform3D(-0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, -0.866025, -0.831384, 0.095, 0.48)
+shape = SubResource("c7")
+
+[node name="Col8" type="CollisionShape3D" parent="."]
+transform = Transform3D(-1, 0, -1.22465e-16, 0, 1, 0, 1.22465e-16, 0, -1, -0.96, 0.095, 1.17566e-16)
+shape = SubResource("c8")
+
+[node name="Col9" type="CollisionShape3D" parent="."]
+transform = Transform3D(-0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, -0.866025, -0.831384, 0.095, -0.48)
+shape = SubResource("c9")
+
+[node name="Col10" type="CollisionShape3D" parent="."]
+transform = Transform3D(-0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, -0.5, -0.48, 0.095, -0.831384)
+shape = SubResource("c10")
+
+[node name="Col11" type="CollisionShape3D" parent="."]
+transform = Transform3D(-1.83697e-16, 0, 1, 0, 1, 0, -1, 0, -1.83697e-16, -1.76349e-16, 0.095, -0.96)
+shape = SubResource("c11")
+
+[node name="Col12" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, 0.48, 0.095, -0.831384)
+shape = SubResource("c12")
+
+[node name="Col13" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 0.831384, 0.095, -0.48)
+shape = SubResource("c13")
+
+[node name="Col14" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -0.2)
+shape = SubResource("c14")
+
+[node name="Col15" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 1.38)
+shape = SubResource("c15")
+
+[node name="ExposureCard" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.62, 0)
+script = ExtResource("e0")
+prompt = "Read"
+text = "Plate 4416: range, north flank.
+Plate 4417: sky.  4418: sky.  4419: sky, 31 xii.
+
+Found the col by the coil at 11:52. Opened on it 20 s.
+Sky. No fog on the plate."
+
+[node name="Shape" type="CollisionShape3D" parent="ExposureCard"]
+shape = SubResource("n0")
+
+[node name="DialGlow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.25, 0.5)
+light_color = Color(1, 0.85, 0.69, 1)
+light_energy = 0.06
+omni_range = 0.8
+shadow_enabled = false

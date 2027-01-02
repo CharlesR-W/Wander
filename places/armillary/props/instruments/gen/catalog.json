@@ -1,0 +1,277 @@
+{
+ "earth_inductor": {
+  "name": "earth_inductor",
+  "size": [
+   0.84,
+   1.51,
+   0.56
+  ],
+  "tris": 15346,
+  "summary": "Earth inductor (Delezenne's circle, c. 1868): a silk-wound coil in a mahogany hoop, turning in a hinged mahogany frame on a base; crank, belt, split-ring commutator, silvered quadrant. Under glass on a mahogany stand.",
+  "fit": "Lens room or Sun"
+ },
+ "strip_recorder": {
+  "name": "strip_recorder",
+  "size": [
+   0.63,
+   1.37,
+   0.81
+  ],
+  "tris": 10438,
+  "summary": "Three-pen strip-chart recorder for the three loops' currents, running: ink starts under the nibs, paper falls into an oak tray. Floor console, green and cream enamel.",
+  "fit": "Sun, Listening room, Lens room"
+ },
+ "galvanometer_bench": {
+  "name": "galvanometer_bench",
+  "size": [
+   1.56,
+   1.18,
+   0.55
+  ],
+  "tris": 12594,
+  "summary": "Reflecting galvanometer on a slate slab, with its lamp and a translucent half-metre scale across the bench: the line of light drifts, kicks and settles.",
+  "fit": "Sun, Lens room"
+ },
+ "drum_recorder": {
+  "name": "drum_recorder",
+  "size": [
+   0.76,
+   1.19,
+   0.5
+  ],
+  "tris": 4626,
+  "summary": "Slow drum recorder under glass: one turn an hour, a day to a sheet; tonight's strikes ring down round the cylinder. On an oak cabinet of past sheets.",
+  "fit": "Lens room, Long room, Sun"
+ },
+ "barograph": {
+  "name": "barograph",
+  "size": [
+   0.36,
+   0.21,
+   0.22
+  ],
+  "tris": 3276,
+  "summary": "Barograph in a bevelled oak and glass case: stacked aneroid capsules, a long pen arm, a week on the drum, and the fall that has not stopped since Thursday. Table-top.",
+  "fit": "anywhere: Helm, Deck, Lens room"
+ },
+ "magnetometer_pier": {
+  "name": "magnetometer_pier",
+  "size": [
+   2.44,
+   1.52,
+   2.44
+  ],
+  "tris": 9016,
+  "summary": "Unifilar magnetometer (Kew pattern) on a sandstone pier: suspended magnet in a glazed box, silk fibre in a glass tube, divided circle, telescope, deflection bar. A painted line on the floor: no iron inside.",
+  "fit": "Sun, Lens room"
+ },
+ "iron_tray": {
+  "name": "iron_tray",
+  "size": [
+   0.38,
+   0.99,
+   0.3
+  ],
+  "tris": 12534,
+  "summary": "Where the pockets are emptied before the magnetometer: an oak stand and green baize tray with keys, penknife, tie clip, spectacles, a stopped watch, and one teaspoon nobody can explain.",
+  "fit": "beside magnetometer_pier, or at the Sun's inner door"
+ },
+ "gravimeter": {
+  "name": "gravimeter",
+  "size": [
+   1.37,
+   0.98,
+   0.68
+  ],
+  "tris": 8656,
+  "summary": "Spring gravimeter on its levelling dish, on a stool beside its open padded case, with a field book that admits the ship's own speed drowns the reading.",
+  "fit": "Lens room"
+ },
+ "navigators_table": {
+  "name": "navigators_table",
+  "size": [
+   1.15,
+   0.89,
+   0.86
+  ],
+  "tris": 7236,
+  "summary": "Two chronometers in gimbals (one keeps the far side of the world's time), a sextant in its fitted box, three slide rules worn to different degrees, a sight form.",
+  "fit": "Helm, Deck desk, Chart loft"
+ },
+ "dip_circle": {
+  "name": "dip_circle",
+  "size": [
+   0.25,
+   0.36,
+   0.22
+  ],
+  "tris": 5374,
+  "summary": "Dip circle: a needle free to point straight into the Earth, in a glazed brass drum over a divided circle. This far north it stands almost upright. Table-top.",
+  "fit": "Sun, Chart loft, Lens room"
+ },
+ "filings_frames": {
+  "name": "filings_frames",
+  "size": [
+   1.62,
+   0.46,
+   0.02
+  ],
+  "tris": 1520,
+  "summary": "Four framed sheets of iron filings fixed in lacquer, hung in order: one magnet, two, a ring, and one marked only with a question mark: a range that is not there. Wall piece, back at z=0, hung from 1.15 to 1.85 m.",
+  "fit": "Sun, Lens room, Deck"
+ },
+ "survey_camera": {
+  "name": "survey_camera",
+  "size": [
+   2.23,
+   2.54,
+   2.68
+  ],
+  "tris": 29736,
+  "summary": "The Lens room's great instrument: a downward plate camera on a fork over the floor glass, guide telescope with an elbow eyepiece at eye height, engraved depression arc and azimuth ring, step, kneeling pad at the rim. The ring is open: set the room's floor glass inside it (r 0.80).",
+  "fit": "Lens room, glass end"
+ },
+ "plate_rack": {
+  "name": "plate_rack",
+  "size": [
+   1.18,
+   1.68,
+   0.53
+  ],
+  "tris": 5282,
+  "summary": "Oak rack of numbered dark slides, one drawn half out; most of the newer spines say only 'sky'. On top, a glass negative leaned to the light.",
+  "fit": "Lens room"
+ },
+ "stereo_comparator": {
+  "name": "stereo_comparator",
+  "size": [
+   1.62,
+   1.13,
+   1.31
+  ],
+  "tris": 14820,
+  "summary": "Stereo comparator: a pair of back-lit plates of the same ice taken a mile apart, merged in a binocular microscope, heights read off a parallax drum. Beside it the contour sheet they are becoming, half drawn. With stool.",
+  "fit": "Lens room, a flat terrace"
+ },
+ "darkroom_corner": {
+  "name": "darkroom_corner",
+  "size": [
+   1.94,
+   2.1,
+   1.34
+  ],
+  "tris": 33718,
+  "summary": "Darkroom corner under a ruby lamp: enlarger, three enamel trays with a summit coming up in the first, tongs, bottles, a clock, a blackout curtain on a rail. Turn the nearby white lamps down.",
+  "fit": "Lens room, upper landing or a corner"
+ },
+ "drying_line": {
+  "name": "drying_line",
+  "size": [
+   2.55,
+   0.33,
+   0.25
+  ],
+  "tris": 21380,
+  "summary": "A line of drying summit prints, pegged and curling. On each clean sky the same missing summit has been drawn in red wax pencil, from wherever the camera stood. Hangs from two brackets, wall at z=0; prints at 1.5 to 1.75 m.",
+  "fit": "Lens room, along a landing"
+ },
+ "receiver_bank": {
+  "name": "receiver_bank",
+  "size": [
+   2.06,
+   1.92,
+   0.82
+  ],
+  "tris": 58092,
+  "summary": "Three big receivers, one for each loop, with half-metre lit tuning arcs, magic eyes, a patch panel with its cords in, a log desk, and headphones on a hook. Dials glow; eyes flutter.",
+  "fit": "Listening room, second terrace"
+ },
+ "horn_speaker": {
+  "name": "horn_speaker",
+  "size": [
+   1.35,
+   2.2,
+   1.27
+  ],
+  "tris": 22030,
+  "summary": "Great exponential horn on an oak bass cabinet, 2.2 m tall: the driver pot behind, the mouth 1.3 m across. Stand two side by side.",
+  "fit": "Listening room, top terrace"
+ },
+ "cabinet_speaker": {
+  "name": "cabinet_speaker",
+  "size": [
+   0.75,
+   1.14,
+   0.48
+  ],
+  "tris": 2250,
+  "summary": "Corner-rounded oak loudspeaker cabinet with a woven grille; a saucer has lived on top of it. For the near field.",
+  "fit": "Listening room, by the chair; Stores"
+ },
+ "tape_machine": {
+  "name": "tape_machine",
+  "size": [
+   0.78,
+   1.34,
+   0.67
+  ],
+  "tris": 16074,
+  "summary": "Studio tape machine, running: ten-and-a-half-inch reels turning on a raked deck, two level meters, an edit block with a china marker, razor and a curl of off-cut tape.",
+  "fit": "Listening room, third terrace"
+ },
+ "reel_shelves": {
+  "name": "reel_shelves",
+  "size": [
+   1.69,
+   2.01,
+   0.38
+  ],
+  "tris": 14292,
+  "summary": "A year of strikes on tape: some 230 labelled boxes by month, thin in summer and crowding by December; one drawn out, one shelf kept for 'the good ones'.",
+  "fit": "Listening room, third terrace"
+ },
+ "spectrograph": {
+  "name": "spectrograph",
+  "size": [
+   0.98,
+   1.2,
+   0.63
+  ],
+  "tris": 6200,
+  "summary": "Sound spectrograph, drawing: every whistler in the loudspeaker falls as a curve under the stylus (roll and audio/whistlers.ogg are in step). Raked writing deck, take-up roll, level meter.",
+  "fit": "Listening room, second terrace"
+ },
+ "listening_chair": {
+  "name": "listening_chair",
+  "size": [
+   2.34,
+   0.96,
+   1.72
+  ],
+  "tris": 27408,
+  "summary": "The one chair: a deep leather club chair on a worn red rug, navy throw over the arm, a side table with coffee, headphones, a notebook and one lamp, slippers under the edge. Faces +Z: turn it to the glass.",
+  "fit": "Listening room, fourth terrace"
+ },
+ "whistler_score": {
+  "name": "whistler_score",
+  "size": [
+   1.85,
+   2.26,
+   1.09
+  ],
+  "tris": 13462,
+  "summary": "Looking for the tune: spectrograph rolls marked up like music, the same whistlers set on staves in pencil, a melody made from the pitch one second after each stroke, and a harmonium with its lid up to try it on. One roll runs off the desk and across the floor. The notation is computed from audio/whistlers.ogg's own strokes.",
+  "fit": "Listening room, against a wall"
+ },
+ "whistler_globe": {
+  "name": "whistler_globe",
+  "size": [
+   0.43,
+   0.53,
+   0.55
+  ],
+  "tris": 11552,
+  "summary": "Globe on a mahogany stand with brass wires bent along the Earth's field: each joins a lightning stroke in the south (red pin) to where its whistler comes down. Paper tags give the travel time. The arcs are true dipole lines. Table-top, 0.9 m across the wires.",
+  "fit": "Listening room, Chart loft"
+ }
+}

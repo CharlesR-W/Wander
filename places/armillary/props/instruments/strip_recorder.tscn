@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/note.gd" id="e0"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/instruments/mesh/strip_recorder_mesh.obj" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_lattice_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/nickel.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/void.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_cream_local.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/art_strip_recorder.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/glass.tres" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_cream_local.tres" id="e10"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e11"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/amber.tres" id="e12"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="e13"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_local.tres" id="e14"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h_local.tres" id="e15"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/instruments/mesh/strip_recorder_pen0.obj" id="e16"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/pen0.tres" id="e17"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/instruments/mesh/strip_recorder_pen1.obj" id="e18"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/pen1.tres" id="e19"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/instruments/mesh/strip_recorder_pen2.obj" id="e20"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/pen2.tres" id="e21"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/instruments/mesh/strip_recorder_paper.obj" id="e22"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/strip.tres" id="e23"]
+
+[sub_resource type="BoxShape3D" id="n0"]
+size = Vector3(0.14, 0.03, 0.1)
+
+[sub_resource type="BoxShape3D" id="c0"]
+size = Vector3(0.620, 1.370, 0.520)
+
+[sub_resource type="BoxShape3D" id="c1"]
+size = Vector3(0.380, 0.100, 0.260)
+
+[node name="StripRecorder" type="StaticBody3D"]
+metadata/summary = "Three-pen strip-chart recorder for the three loops' currents, running: ink starts under the nibs, paper falls into an oak tray. Floor console, green and cream enamel. 0.63 x 0.81 x 1.37 m (w x d x h), front faces +Z"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e1")
+surface_material_override/0 = ExtResource("e2")
+surface_material_override/1 = ExtResource("e3")
+surface_material_override/2 = ExtResource("e4")
+surface_material_override/3 = ExtResource("e5")
+surface_material_override/4 = ExtResource("e6")
+surface_material_override/5 = ExtResource("e7")
+surface_material_override/6 = ExtResource("e8")
+surface_material_override/7 = ExtResource("e9")
+surface_material_override/8 = ExtResource("e10")
+surface_material_override/9 = ExtResource("e11")
+surface_material_override/10 = ExtResource("e12")
+surface_material_override/11 = ExtResource("e13")
+surface_material_override/12 = ExtResource("e14")
+surface_material_override/13 = ExtResource("e15")
+
+[node name="Pen0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.987688, 0.156434, 0, -0.156434, 0.987688, -0.1, 1.08003, 0.167786)
+mesh = ExtResource("e16")
+surface_material_override/0 = ExtResource("e17")
+
+[node name="Pen1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.987688, 0.156434, 0, -0.156434, 0.987688, 0, 1.08003, 0.167786)
+mesh = ExtResource("e18")
+surface_material_override/0 = ExtResource("e19")
+
+[node name="Pen2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.987688, 0.156434, 0, -0.156434, 0.987688, 0.1, 1.08003, 0.167786)
+mesh = ExtResource("e20")
+surface_material_override/0 = ExtResource("e21")
+
+[node name="Paper" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("e22")
+surface_material_override/0 = ExtResource("e23")
+cast_shadow = 0
+
+[node name="Col0" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.685, 0.02)
+shape = SubResource("c0")
+
+[node name="Col1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29, 0.42)
+shape = SubResource("c1")
+
+[node name="Note" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 1.37, -0.03)
+script = ExtResource("e0")
+prompt = "Read"
+text = "Strikes show on all three at once.
+Anything that shows on ONE is mine: kettle, lamp, left shoe."
+
+[node name="Shape" type="CollisionShape3D" parent="Note"]
+shape = SubResource("n0")
+
+[node name="DialGlow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.36)
+light_color = Color(1, 0.85, 0.69, 1)
+light_energy = 0.1
+omni_range = 0.9
+shadow_enabled = false

@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="AudioStream" path="res://places/armillary/props/instruments/audio/whistlers.ogg" id="e0"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/instruments/mesh/spectrograph_mesh.obj" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_lattice_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/nickel.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_cream_local.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/materials/slate_local.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_local.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/art_spectrograph.tres" id="e10"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_cream_local.tres" id="e11"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h_local.tres" id="e12"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/glass.tres" id="e13"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/cloth.tres" id="e14"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/amber.tres" id="e15"]
+[ext_resource type="Script" path="res://places/armillary/props/instruments/spectro.gd" id="e16"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/instruments/mesh/spectrograph_roll.obj" id="e17"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/spectro.tres" id="e18"]
+[ext_resource type="Script" path="res://places/armillary/props/instruments/sway.gd" id="e19"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/instruments/mesh/spectrograph_stylus.obj" id="e20"]
+
+[sub_resource type="BoxShape3D" id="c0"]
+size = Vector3(0.980, 0.900, 0.620)
+
+[sub_resource type="BoxShape3D" id="c1"]
+size = Vector3(0.980, 0.300, 0.140)
+
+[node name="Spectrograph" type="StaticBody3D"]
+metadata/summary = "Sound spectrograph, drawing: every whistler in the loudspeaker falls as a curve under the stylus (roll and audio/whistlers.ogg are in step). Raked writing deck, take-up roll, level meter. 0.98 x 0.63 x 1.20 m (w x d x h), front faces +Z"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e1")
+surface_material_override/0 = ExtResource("e2")
+surface_material_override/1 = ExtResource("e3")
+surface_material_override/2 = ExtResource("e4")
+surface_material_override/3 = ExtResource("e5")
+surface_material_override/4 = ExtResource("e6")
+surface_material_override/5 = ExtResource("e7")
+surface_material_override/6 = ExtResource("e8")
+surface_material_override/7 = ExtResource("e9")
+surface_material_override/8 = ExtResource("e10")
+surface_material_override/9 = ExtResource("e11")
+surface_material_override/10 = ExtResource("e12")
+surface_material_override/11 = ExtResource("e13")
+surface_material_override/12 = ExtResource("e14")
+surface_material_override/13 = ExtResource("e15")
+
+[node name="Roll" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.922519, -0.385952, 0, 0.385952, 0.922519, 0, 0.906617, 0.0648754)
+script = ExtResource("e16")
+mesh = ExtResource("e17")
+surface_material_override/0 = ExtResource("e18")
+player = NodePath("../Player")
+cast_shadow = 0
+
+[node name="Stylus" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.922519, -0.385952, 0, 0.385952, 0.922519, 0.244, 0.917164, 0.0909676)
+script = ExtResource("e19")
+mesh = ExtResource("e20")
+surface_material_override/0 = ExtResource("e6")
+surface_material_override/1 = ExtResource("e4")
+axis = Vector3(1, 0, 0)
+degrees = 3
+period = 0.7
+
+[node name="Col0" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("c0")
+
+[node name="Col1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -0.24)
+shape = SubResource("c1")
+
+[node name="Player" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 1.1, -0.1)
+stream = ExtResource("e0")
+autoplay = true
+unit_size = 2.5
+max_distance = 14
+volume_db = -3
+
+[node name="DeckGlow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 1.12, 0.1)
+light_color = Color(1, 0.85, 0.69, 1)
+light_energy = 0.12
+omni_range = 0.7
+shadow_enabled = false

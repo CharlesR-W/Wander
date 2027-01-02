@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/instruments/mesh/filings_frames_mesh.obj" id="e0"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_v_local.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/art_filings_frames.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/glass.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/cotton.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e6"]
+
+
+[node name="FilingsFrames" type="Node3D"]
+metadata/summary = "Four framed sheets of iron filings fixed in lacquer, hung in order: one magnet, two, a ring, and one marked only with a question mark: a range that is not there. Wall piece, back at z=0, hung from 1.15 to 1.85 m. 1.62 x 0.02 x 0.46 m (w x d x h), front faces +Z"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e0")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+surface_material_override/3 = ExtResource("e4")
+surface_material_override/4 = ExtResource("e5")
+surface_material_override/5 = ExtResource("e6")
+

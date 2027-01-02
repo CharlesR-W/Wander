@@ -1,0 +1,124 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/note.gd" id="e0"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/instruments/mesh/receiver_bank_mesh.obj" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_lattice_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_cream_local.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/nickel.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/lit_receiver_bank.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/red.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/glass.tres" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_cream_local.tres" id="e10"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/art_receiver_bank.tres" id="e11"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/amber.tres" id="e12"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/void.tres" id="e13"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/mahog.tres" id="e14"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/rubber.tres" id="e15"]
+[ext_resource type="Material" path="res://places/armillary/materials/wool_oat_local.tres" id="e16"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h_local.tres" id="e17"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_local.tres" id="e18"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e19"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/cotton.tres" id="e20"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/instruments/mesh/receiver_bank_eye0.obj" id="e21"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/eye.tres" id="e22"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/instruments/mesh/receiver_bank_eye1.obj" id="e23"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/instruments/mesh/receiver_bank_eye2.obj" id="e24"]
+
+[sub_resource type="BoxShape3D" id="n0"]
+size = Vector3(0.22, 0.04, 0.28)
+
+[sub_resource type="BoxShape3D" id="c0"]
+size = Vector3(1.980, 1.920, 0.460)
+
+[sub_resource type="BoxShape3D" id="c1"]
+size = Vector3(1.980, 0.220, 0.380)
+
+[node name="ReceiverBank" type="StaticBody3D"]
+metadata/summary = "Three big receivers, one for each loop, with half-metre lit tuning arcs, magic eyes, a patch panel with its cords in, a log desk, and headphones on a hook. Dials glow; eyes flutter. 2.06 x 0.82 x 1.92 m (w x d x h), front faces +Z"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e1")
+surface_material_override/0 = ExtResource("e2")
+surface_material_override/1 = ExtResource("e3")
+surface_material_override/2 = ExtResource("e4")
+surface_material_override/3 = ExtResource("e5")
+surface_material_override/4 = ExtResource("e6")
+surface_material_override/5 = ExtResource("e7")
+surface_material_override/6 = ExtResource("e8")
+surface_material_override/7 = ExtResource("e9")
+surface_material_override/8 = ExtResource("e10")
+surface_material_override/9 = ExtResource("e11")
+surface_material_override/10 = ExtResource("e12")
+surface_material_override/11 = ExtResource("e13")
+surface_material_override/12 = ExtResource("e14")
+surface_material_override/13 = ExtResource("e15")
+surface_material_override/14 = ExtResource("e16")
+surface_material_override/15 = ExtResource("e17")
+surface_material_override/16 = ExtResource("e18")
+surface_material_override/17 = ExtResource("e19")
+surface_material_override/18 = ExtResource("e20")
+
+[node name="Eye0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46, 1.37, 0.2505)
+mesh = ExtResource("e21")
+surface_material_override/0 = ExtResource("e22")
+cast_shadow = 0
+
+[node name="Eye1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 1.37, 0.2505)
+mesh = ExtResource("e23")
+surface_material_override/0 = ExtResource("e22")
+cast_shadow = 0
+
+[node name="Eye2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.86, 1.37, 0.2505)
+mesh = ExtResource("e24")
+surface_material_override/0 = ExtResource("e22")
+cast_shadow = 0
+
+[node name="Col0" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
+shape = SubResource("c0")
+
+[node name="Col1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0.4)
+shape = SubResource("c1")
+
+[node name="Log" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.78, 0.43)
+script = ExtResource("e0")
+prompt = "Read"
+text = "23:52  8 kc  one, long, clean
+23:58  5 kc  faint, two hops
+00:07  —     kettle
+00:21  6 kc  a pair. lovely.
+00:40  3 kc  chorus, like starlings
+01:15  6 kc  one. then nothing.
+02:03  —     asleep, I think
+02:50  6 kc  came back for me"
+
+[node name="Shape" type="CollisionShape3D" parent="Log"]
+shape = SubResource("n0")
+
+[node name="DialGlow0" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, 1.66, 0.51)
+light_color = Color(1, 0.82, 0.58, 1)
+light_energy = 0.09
+omni_range = 1
+shadow_enabled = false
+
+[node name="DialGlow1" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.66, 0.51)
+light_color = Color(1, 0.82, 0.58, 1)
+light_energy = 0.09
+omni_range = 1
+shadow_enabled = false
+
+[node name="DialGlow2" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.66, 1.66, 0.51)
+light_color = Color(1, 0.82, 0.58, 1)
+light_energy = 0.09
+omni_range = 1
+shadow_enabled = false

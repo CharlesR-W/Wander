@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/instruments/mesh/earth_inductor_mesh.obj" id="e0"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/mahog.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/mahogv.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/felt_green_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/glass.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/wire.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_lattice_local.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/art_earth_inductor.tres" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/cotton.tres" id="e10"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/warm.tres" id="e11"]
+
+[sub_resource type="BoxShape3D" id="c0"]
+size = Vector3(0.860, 1.500, 0.580)
+
+[node name="EarthInductor" type="StaticBody3D"]
+metadata/summary = "Earth inductor (Delezenne's circle, c. 1868): a silk-wound coil in a mahogany hoop, turning in a hinged mahogany frame on a base; crank, belt, split-ring commutator, silvered quadrant. Under glass on a mahogany stand. 0.84 x 0.56 x 1.51 m (w x d x h), front faces +Z"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e0")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+surface_material_override/3 = ExtResource("e4")
+surface_material_override/4 = ExtResource("e5")
+surface_material_override/5 = ExtResource("e6")
+surface_material_override/6 = ExtResource("e7")
+surface_material_override/7 = ExtResource("e8")
+surface_material_override/8 = ExtResource("e9")
+surface_material_override/9 = ExtResource("e10")
+surface_material_override/10 = ExtResource("e11")
+
+[node name="Col0" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("c0")
+
+[node name="CaseLight" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.438371, 0.898794, 0, -0.898794, 0.438371, 0, 1.48, 0.17)
+light_color = Color(1, 0.86, 0.68, 1)
+light_energy = 1.1
+spot_range = 1.3
+spot_angle = 62
+spot_attenuation = 0.6

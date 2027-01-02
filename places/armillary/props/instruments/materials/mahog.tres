@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+; French-polished mahogany, local triplanar
+
+[ext_resource type="Texture2D" path="res://places/armillary/props/instruments/materials/mahog_h.jpg" id="x0"]
+
+[resource]
+albedo_texture = ExtResource("x0")
+roughness = 0.32
+metallic_specular = 0.5
+uv1_triplanar = true
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+texture_filter = 5

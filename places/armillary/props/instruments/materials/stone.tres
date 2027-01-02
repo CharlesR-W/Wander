@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+; pale non-magnetic sandstone
+
+[ext_resource type="Texture2D" path="res://places/armillary/props/instruments/materials/stone.jpg" id="x0"]
+
+[resource]
+albedo_texture = ExtResource("x0")
+roughness = 0.9
+metallic_specular = 0.2
+uv1_triplanar = true
+uv1_scale = Vector3(1, 1, 1)
+texture_filter = 5

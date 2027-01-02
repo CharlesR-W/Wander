@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/instruments/mesh/drying_line_mesh.obj" id="e0"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_local.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/cotton.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/art_drying_line.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_local.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_v_local.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="e7"]
+
+
+[node name="DryingLine" type="Node3D"]
+metadata/summary = "A line of drying summit prints, pegged and curling. On each clean sky the same missing summit has been drawn in red wax pencil, from wherever the camera stood. Hangs from two brackets, wall at z=0; prints at 1.5 to 1.75 m. 2.55 x 0.25 x 0.33 m (w x d x h), front faces +Z"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e0")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+surface_material_override/3 = ExtResource("e4")
+surface_material_override/4 = ExtResource("e5")
+surface_material_override/5 = ExtResource("e6")
+surface_material_override/6 = ExtResource("e7")
+
