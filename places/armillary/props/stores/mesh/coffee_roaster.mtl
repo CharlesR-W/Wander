@@ -1,0 +1,27 @@
+newmtl iron
+Kd .8 .8 .8
+
+newmtl steel_greygreen
+Kd .8 .8 .8
+
+newmtl brass
+Kd .8 .8 .8
+
+newmtl glow
+Kd .8 .8 .8
+
+newmtl beans
+Kd .8 .8 .8
+
+newmtl oak_uv
+Kd .8 .8 .8
+
+newmtl copper
+Kd .8 .8 .8
+
+newmtl green_beans
+Kd .8 .8 .8
+
+newmtl paper_art
+Kd .8 .8 .8
+

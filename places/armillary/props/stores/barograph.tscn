@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/stores/mesh/barograph.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/paper_art.tres" id="m_paper_art"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="m_steel_bright"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/glass.tres" id="m_glass"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(0.38, 0.28, 0.24)
+
+[node name="Barograph" type="StaticBody3D"]
+metadata/summary = "Barograph under glass, pen on the week's sheet: a hard drop at the end of Wednesday, and up since. Table piece, origin at its base. 0.38 x 0.24 x 0.30 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_oak_uv")
+surface_material_override/1 = ExtResource("m_brass")
+surface_material_override/2 = ExtResource("m_paper_art")
+surface_material_override/3 = ExtResource("m_steel_bright")
+surface_material_override/4 = ExtResource("m_glass")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.14, 0)
+shape = SubResource("b0")

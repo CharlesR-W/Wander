@@ -1,0 +1,27 @@
+newmtl deal_uv
+Kd .8 .8 .8
+
+newmtl iron
+Kd .8 .8 .8
+
+newmtl rope
+Kd .8 .8 .8
+
+newmtl ink
+Kd .8 .8 .8
+
+newmtl woodwool
+Kd .8 .8 .8
+
+newmtl steel_bright
+Kd .8 .8 .8
+
+newmtl brass
+Kd .8 .8 .8
+
+newmtl glass
+Kd .8 .8 .8
+
+newmtl paper_art
+Kd .8 .8 .8
+

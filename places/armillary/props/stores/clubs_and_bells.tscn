@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/stores/mesh/clubs_and_bells.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_pale_uv.tres" id="m_oak_pale_uv"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/stripe.tres" id="m_stripe"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/paper_art.tres" id="m_paper_art"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_local.tres" id="m_leather"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/iron.tres" id="m_iron"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="m_steel_bright"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/ink.tres" id="m_ink"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/tinplate.tres" id="m_tinplate"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/cotton.tres" id="m_cotton"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(1.16, 1.1, 0.4)
+
+[node name="ClubsAndBells" type="StaticBody3D"]
+metadata/summary = "Oak rack: six Indian clubs with a navy band (one laid down), globe dumbbells in 5, 8 and 12 kg, a tin of chalk. 1.18 x 0.80 x 1.32 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_oak_uv")
+surface_material_override/1 = ExtResource("m_oak_pale_uv")
+surface_material_override/2 = ExtResource("m_stripe")
+surface_material_override/3 = ExtResource("m_paper_art")
+surface_material_override/4 = ExtResource("m_leather")
+surface_material_override/5 = ExtResource("m_iron")
+surface_material_override/6 = ExtResource("m_steel_bright")
+surface_material_override/7 = ExtResource("m_ink")
+surface_material_override/8 = ExtResource("m_tinplate")
+surface_material_override/9 = ExtResource("m_cotton")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.55, 0)
+shape = SubResource("b0")

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dnvq1jhxaio5m"
+path="res://.godot/imported/stepladder.obj-6b0998af3a9d7d9f5949df0050c8638e.mesh"
+
+[deps]
+
+files=["res://.godot/imported/stepladder.obj-6b0998af3a9d7d9f5949df0050c8638e.mesh"]
+
+source_file="res://places/armillary/props/stores/mesh/stepladder.obj"
+dest_files=["res://.godot/imported/stepladder.obj-6b0998af3a9d7d9f5949df0050c8638e.mesh", "res://.godot/imported/stepladder.obj-6b0998af3a9d7d9f5949df0050c8638e.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

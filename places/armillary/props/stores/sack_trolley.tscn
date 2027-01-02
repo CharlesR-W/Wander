@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/stores/mesh/sack_trolley.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_greygreen_local.tres" id="m_steel_greygreen"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_local.tres" id="m_leather"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/iron.tres" id="m_iron"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/rubber.tres" id="m_rubber"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/canvas.tres" id="m_canvas"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/rope.tres" id="m_rope"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/ink.tres" id="m_ink"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(0.56, 1.1, 0.6)
+
+[node name="SackTrolley" type="StaticBody3D"]
+metadata/summary = "Sack trolley with a flour sack strapped on, leather-wrapped grips, leaning on its own wheels. 0.56 x 0.75 x 1.22 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_steel_greygreen")
+surface_material_override/1 = ExtResource("m_leather")
+surface_material_override/2 = ExtResource("m_oak_uv")
+surface_material_override/3 = ExtResource("m_iron")
+surface_material_override/4 = ExtResource("m_rubber")
+surface_material_override/5 = ExtResource("m_canvas")
+surface_material_override/6 = ExtResource("m_rope")
+surface_material_override/7 = ExtResource("m_ink")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("b0")

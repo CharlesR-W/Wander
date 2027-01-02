@@ -1,0 +1,21 @@
+newmtl leather
+Kd .8 .8 .8
+
+newmtl shoe
+Kd .8 .8 .8
+
+newmtl brass
+Kd .8 .8 .8
+
+newmtl oak_uv
+Kd .8 .8 .8
+
+newmtl steel_bright
+Kd .8 .8 .8
+
+newmtl iron
+Kd .8 .8 .8
+
+newmtl rubber
+Kd .8 .8 .8
+

@@ -1,0 +1,42 @@
+newmtl deal_uv
+Kd .8 .8 .8
+
+newmtl iron
+Kd .8 .8 .8
+
+newmtl rope
+Kd .8 .8 .8
+
+newmtl ink
+Kd .8 .8 .8
+
+newmtl straw
+Kd .8 .8 .8
+
+newmtl bottle_green
+Kd .8 .8 .8
+
+newmtl foil
+Kd .8 .8 .8
+
+newmtl chocolate
+Kd .8 .8 .8
+
+newmtl paper_art
+Kd .8 .8 .8
+
+newmtl paper
+Kd .8 .8 .8
+
+newmtl bakelite
+Kd .8 .8 .8
+
+newmtl cork
+Kd .8 .8 .8
+
+newmtl glass
+Kd .8 .8 .8
+
+newmtl whisky
+Kd .8 .8 .8
+

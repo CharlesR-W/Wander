@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/stores/mesh/tins_wall.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/paper_art.tres" id="m_paper_art"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/tinplate.tres" id="m_tinplate"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/red_lead.tres" id="m_red_lead"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(2.82, 2, 0.38)
+
+[node name="TinsWall" type="StaticBody3D"]
+metadata/summary = "A wall of tins that is also a graph: each shelf one food, each bay thirty days, and a red plumb line slid along to today. Bare to the left and full to the right would be on schedule; the peaches are far ahead of it, the condensed milk has never been touched. 2.87 x 0.41 x 2.12 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_oak_uv")
+surface_material_override/1 = ExtResource("m_paper_art")
+surface_material_override/2 = ExtResource("m_tinplate")
+surface_material_override/3 = ExtResource("m_brass")
+surface_material_override/4 = ExtResource("m_red_lead")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1, 0)
+shape = SubResource("b0")

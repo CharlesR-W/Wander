@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/stores/mesh/crate_medium.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/deal_uv.tres" id="m_deal_uv"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/iron.tres" id="m_iron"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/rope.tres" id="m_rope"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/ink.tres" id="m_ink"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(0.64, 0.414, 0.47)
+
+[node name="CrateMedium" type="StaticBody3D"]
+metadata/summary = "Medium crate: BOOKS, HEAVY. 0.69 x 0.47 x 0.41 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_deal_uv")
+surface_material_override/1 = ExtResource("m_iron")
+surface_material_override/2 = ExtResource("m_rope")
+surface_material_override/3 = ExtResource("m_ink")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.2, 0)
+shape = SubResource("b0")

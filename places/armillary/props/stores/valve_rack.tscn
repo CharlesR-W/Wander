@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/stores/mesh/valve_rack.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/materials/felt_green_local.tres" id="m_felt_green"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="m_bakelite"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/anode.tres" id="m_anode"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/mica.tres" id="m_mica"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="m_steel_bright"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/getter.tres" id="m_getter"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/glass.tres" id="m_glass"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/iron.tres" id="m_iron"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/paper_art.tres" id="m_paper_art"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/cotton.tres" id="m_cotton"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/tinplate.tres" id="m_tinplate"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/rubber.tres" id="m_rubber"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(1.255, 1.3, 0.29)
+
+[node name="ValveRack" type="StaticBody3D"]
+metadata/summary = "Spare valves laid down like wine, sixty in felt-lined cells, silvered domes outward. The gaps say where they went: one tag reads 'into the Sun, day 109', another only 'spent'. 1.25 x 0.29 x 1.41 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_oak_uv")
+surface_material_override/1 = ExtResource("m_felt_green")
+surface_material_override/2 = ExtResource("m_bakelite")
+surface_material_override/3 = ExtResource("m_brass")
+surface_material_override/4 = ExtResource("m_anode")
+surface_material_override/5 = ExtResource("m_mica")
+surface_material_override/6 = ExtResource("m_steel_bright")
+surface_material_override/7 = ExtResource("m_getter")
+surface_material_override/8 = ExtResource("m_glass")
+surface_material_override/9 = ExtResource("m_iron")
+surface_material_override/10 = ExtResource("m_paper_art")
+surface_material_override/11 = ExtResource("m_cotton")
+surface_material_override/12 = ExtResource("m_tinplate")
+surface_material_override/13 = ExtResource("m_rubber")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.64, 0)
+shape = SubResource("b0")

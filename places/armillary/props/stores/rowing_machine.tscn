@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/stores/mesh/rowing_machine.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="m_steel_bright"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/rubber.tres" id="m_rubber"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_local.tres" id="m_leather"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/iron.tres" id="m_iron"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_pale_uv.tres" id="m_oak_pale_uv"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/paper_art.tres" id="m_paper_art"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(0.5, 0.42, 2)
+
+[sub_resource type="BoxShape3D" id="b1"]
+size = Vector3(0.22, 1, 0.64)
+
+[node name="RowingMachine" type="StaticBody3D"]
+metadata/summary = "Oak rowing machine: sliding leather seat, strapped foot boards, and an iron flywheel whose oak vanes brake on the air. The stroke counter stands at 620. 0.56 x 2.17 x 1.03 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_oak_uv")
+surface_material_override/1 = ExtResource("m_steel_bright")
+surface_material_override/2 = ExtResource("m_rubber")
+surface_material_override/3 = ExtResource("m_leather")
+surface_material_override/4 = ExtResource("m_brass")
+surface_material_override/5 = ExtResource("m_iron")
+surface_material_override/6 = ExtResource("m_oak_pale_uv")
+surface_material_override/7 = ExtResource("m_paper_art")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.2, 0.15)
+shape = SubResource("b0")
+
+[node name="Collision1" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.5, -0.74)
+shape = SubResource("b1")

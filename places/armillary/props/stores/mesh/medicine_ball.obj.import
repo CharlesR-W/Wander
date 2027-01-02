@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cuk3ymos31byk"
+path="res://.godot/imported/medicine_ball.obj-d181b5c304c581daf00185f634c285af.mesh"
+
+[deps]
+
+files=["res://.godot/imported/medicine_ball.obj-d181b5c304c581daf00185f634c285af.mesh"]
+
+source_file="res://places/armillary/props/stores/mesh/medicine_ball.obj"
+dest_files=["res://.godot/imported/medicine_ball.obj-d181b5c304c581daf00185f634c285af.mesh", "res://.godot/imported/medicine_ball.obj-d181b5c304c581daf00185f634c285af.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

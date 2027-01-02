@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/stores/mesh/coir_mat.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/coir.tres" id="m_coir"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/canvas.tres" id="m_canvas"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_local.tres" id="m_leather"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/rope.tres" id="m_rope"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(1.9, 0.054, 1)
+
+[node name="CoirMat" type="StaticBody3D"]
+metadata/summary = "Coir tumbling mat, canvas-bound, leather corners, rope handles. Low enough to step onto. 2.01 x 1.04 x 0.06 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_coir")
+surface_material_override/1 = ExtResource("m_canvas")
+surface_material_override/2 = ExtResource("m_leather")
+surface_material_override/3 = ExtResource("m_rope")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.027, 0)
+shape = SubResource("b0")

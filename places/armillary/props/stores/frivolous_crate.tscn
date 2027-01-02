@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/stores/mesh/frivolous_crate.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/deal_uv.tres" id="m_deal_uv"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/iron.tres" id="m_iron"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/rope.tres" id="m_rope"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/ink.tres" id="m_ink"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/straw.tres" id="m_straw"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/bottle_green.tres" id="m_bottle_green"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/foil.tres" id="m_foil"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/chocolate.tres" id="m_chocolate"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/paper_art.tres" id="m_paper_art"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_local.tres" id="m_paper"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="m_bakelite"]
+[ext_resource type="Material" path="res://places/armillary/materials/cork_local.tres" id="m_cork"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/glass.tres" id="m_glass"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/whisky.tres" id="m_whisky"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(0.9, 0.76, 0.6)
+
+[node name="FrivolousCrate" type="StaticBody3D"]
+metadata/summary = "The frivolous crate. Stencilled SUNDRIES, NOT BEFORE MIDWINTER; chalked underneath, 'opened day 61. sorry.' Whisky in straw sleeves, chocolate, and thirteen records: organ fugues, a dance band, bird song. 0.99 x 0.82 x 0.89 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_deal_uv")
+surface_material_override/1 = ExtResource("m_iron")
+surface_material_override/2 = ExtResource("m_rope")
+surface_material_override/3 = ExtResource("m_ink")
+surface_material_override/4 = ExtResource("m_straw")
+surface_material_override/5 = ExtResource("m_bottle_green")
+surface_material_override/6 = ExtResource("m_foil")
+surface_material_override/7 = ExtResource("m_chocolate")
+surface_material_override/8 = ExtResource("m_paper_art")
+surface_material_override/9 = ExtResource("m_paper")
+surface_material_override/10 = ExtResource("m_bakelite")
+surface_material_override/11 = ExtResource("m_cork")
+surface_material_override/12 = ExtResource("m_glass")
+surface_material_override/13 = ExtResource("m_whisky")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.38, 0)
+shape = SubResource("b0")

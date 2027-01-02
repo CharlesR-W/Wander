@@ -1,0 +1,15 @@
+newmtl oak_uv
+Kd .8 .8 .8
+
+newmtl paper_art
+Kd .8 .8 .8
+
+newmtl tinplate
+Kd .8 .8 .8
+
+newmtl brass
+Kd .8 .8 .8
+
+newmtl red_lead
+Kd .8 .8 .8
+

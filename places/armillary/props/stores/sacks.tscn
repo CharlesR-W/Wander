@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/stores/mesh/sacks.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/jute.tres" id="m_jute"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/rope.tres" id="m_rope"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/ink.tres" id="m_ink"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/green_beans.tres" id="m_green_beans"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/tinplate.tres" id="m_tinplate"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/canvas.tres" id="m_canvas"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(0.95, 0.66, 0.42)
+
+[sub_resource type="BoxShape3D" id="b1"]
+size = Vector3(0.72, 0.5, 0.44)
+
+[node name="Sacks" type="StaticBody3D"]
+metadata/summary = "Green coffee in jute and strong flour in canvas. The open sack has a scoop standing in the beans and a few spilt on the floor. 1.65 x 0.60 x 0.75 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_jute")
+surface_material_override/1 = ExtResource("m_rope")
+surface_material_override/2 = ExtResource("m_ink")
+surface_material_override/3 = ExtResource("m_green_beans")
+surface_material_override/4 = ExtResource("m_tinplate")
+surface_material_override/5 = ExtResource("m_oak_uv")
+surface_material_override/6 = ExtResource("m_canvas")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(-0.28, 0.33, 0)
+shape = SubResource("b0")
+
+[node name="Collision1" type="CollisionShape3D" parent="."]
+position = Vector3(0.56, 0.24, -0.04)
+shape = SubResource("b1")

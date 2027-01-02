@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/stores/mesh/watch_table.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_local.tres" id="m_enamel_green"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="m_steel_bright"]
+[ext_resource type="Material" path="res://places/armillary/materials/cork_local.tres" id="m_cork"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/beans.tres" id="m_beans"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_local.tres" id="m_paper"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_pale_uv.tres" id="m_oak_pale_uv"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/chocolate.tres" id="m_chocolate"]
+[ext_resource type="PackedScene" path="res://assets/library/models/binoculars/binoculars.gltf" id="k0"]
+[ext_resource type="PackedScene" path="res://assets/shared/props/book_face_down.tscn" id="k1"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(0.46, 0.56, 0.46)
+
+[node name="WatchTable" type="StaticBody3D"]
+metadata/summary = "What a long watch needs, within reach of the chair: flask and its cup, binoculars, a novel face down, three squares of something. 0.50 x 0.50 x 0.83 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_oak_uv")
+surface_material_override/1 = ExtResource("m_enamel_green")
+surface_material_override/2 = ExtResource("m_steel_bright")
+surface_material_override/3 = ExtResource("m_cork")
+surface_material_override/4 = ExtResource("m_beans")
+surface_material_override/5 = ExtResource("m_paper")
+surface_material_override/6 = ExtResource("m_oak_pale_uv")
+surface_material_override/7 = ExtResource("m_chocolate")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.28, 0)
+shape = SubResource("b0")
+
+[node name="Binoculars" parent="." instance=ExtResource("k0")]
+position = Vector3(0.12, 0.57, -0.03)
+rotation_degrees = Vector3(0, 30, 0)
+
+[node name="Novel" parent="." instance=ExtResource("k1")]
+position = Vector3(0.05, 0.56, 0.13)
+rotation_degrees = Vector3(0, -62, 0)
+scale = Vector3(0.62, 0.62, 0.62)

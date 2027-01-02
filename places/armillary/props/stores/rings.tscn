@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/stores/mesh/rings.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_rib_local.tres" id="m_steel_rib"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="m_steel_bright"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_local.tres" id="m_leather"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_pale_uv.tres" id="m_oak_pale_uv"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/cotton.tres" id="m_cotton"]
+
+
+[node name="Rings" type="StaticBody3D"]
+metadata/summary = "Gymnastic rings on leather straps with brass buckles, taped where the hands go. Hangs from 2.9 m above the origin: raise or lower the node to meet the rib. No collision. 0.72 x 0.11 x 1.19 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_steel_rib")
+surface_material_override/1 = ExtResource("m_steel_bright")
+surface_material_override/2 = ExtResource("m_leather")
+surface_material_override/3 = ExtResource("m_brass")
+surface_material_override/4 = ExtResource("m_oak_pale_uv")
+surface_material_override/5 = ExtResource("m_cotton")

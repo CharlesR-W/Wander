@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/stores/mesh/stepladder.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_pale_uv.tres" id="m_oak_pale_uv"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/rope.tres" id="m_rope"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_cream_local.tres" id="m_enamel_cream"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/beans.tres" id="m_beans"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/paper_art.tres" id="m_paper_art"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(0.54, 1.6, 0.9)
+
+[node name="Stepladder" type="StaticBody3D"]
+metadata/summary = "Oak stepladder on rope stays. Stock-taking has stopped for coffee: a mug and the clipboard sit on the top tread. 0.57 x 0.94 x 1.74 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_oak_pale_uv")
+surface_material_override/1 = ExtResource("m_rope")
+surface_material_override/2 = ExtResource("m_brass")
+surface_material_override/3 = ExtResource("m_enamel_cream")
+surface_material_override/4 = ExtResource("m_beans")
+surface_material_override/5 = ExtResource("m_oak_uv")
+surface_material_override/6 = ExtResource("m_paper_art")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.8, 0)
+shape = SubResource("b0")

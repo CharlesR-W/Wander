@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/stores/mesh/coffee_roaster.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/iron.tres" id="m_iron"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_greygreen_local.tres" id="m_steel_greygreen"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/glow.tres" id="m_glow"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/beans.tres" id="m_beans"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/copper.tres" id="m_copper"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/green_beans.tres" id="m_green_beans"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/paper_art.tres" id="m_paper_art"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(0.6, 1.35, 0.48)
+
+[sub_resource type="BoxShape3D" id="b1"]
+size = Vector3(0.48, 0.7, 0.48)
+
+[node name="CoffeeRoaster" type="StaticBody3D"]
+metadata/summary = "A small drum roaster, flywheel and copper hopper, with the last batch cooling in the tray. The card gives three times: light, medium, and right. 0.75 x 1.05 x 1.53 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_iron")
+surface_material_override/1 = ExtResource("m_steel_greygreen")
+surface_material_override/2 = ExtResource("m_brass")
+surface_material_override/3 = ExtResource("m_glow")
+surface_material_override/4 = ExtResource("m_beans")
+surface_material_override/5 = ExtResource("m_oak_uv")
+surface_material_override/6 = ExtResource("m_copper")
+surface_material_override/7 = ExtResource("m_green_beans")
+surface_material_override/8 = ExtResource("m_paper_art")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.7, -0.02)
+shape = SubResource("b0")
+
+[node name="Collision1" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.35, 0.46)
+shape = SubResource("b1")

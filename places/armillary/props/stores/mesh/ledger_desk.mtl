@@ -1,0 +1,33 @@
+newmtl oak_uv
+Kd .8 .8 .8
+
+newmtl brass
+Kd .8 .8 .8
+
+newmtl leather
+Kd .8 .8 .8
+
+newmtl paper
+Kd .8 .8 .8
+
+newmtl paper_art
+Kd .8 .8 .8
+
+newmtl red_lead
+Kd .8 .8 .8
+
+newmtl deal_uv
+Kd .8 .8 .8
+
+newmtl wool_navy
+Kd .8 .8 .8
+
+newmtl glass
+Kd .8 .8 .8
+
+newmtl iron
+Kd .8 .8 .8
+
+newmtl steel_greygreen
+Kd .8 .8 .8
+

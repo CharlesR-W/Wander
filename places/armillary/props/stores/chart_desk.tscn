@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/stores/mesh/chart_desk.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_pale_uv.tres" id="m_oak_pale_uv"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/paper_art.tres" id="m_paper_art"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="m_steel_bright"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/red_lead.tres" id="m_red_lead"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/deal_uv.tres" id="m_deal_uv"]
+[ext_resource type="Material" path="res://places/armillary/materials/wool_navy_local.tres" id="m_wool_navy"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_local.tres" id="m_paper"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="m_bakelite"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_cream_local.tres" id="m_enamel_cream"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/beans.tres" id="m_beans"]
+[ext_resource type="Script" path="res://core/kit/note.gd" id="note"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/lamps/desk_brass.tscn" id="k0"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(1.55, 0.78, 0.88)
+
+[sub_resource type="BoxShape3D" id="n0"]
+size = Vector3(0.6, 0.12, 0.24)
+
+[node name="ChartDesk" type="StaticBody3D"]
+metadata/summary = "Chart desk: the flight log open at yesterday (21.45, 'Still watching.') and today ('Rain, but a better sort.'), a parallel rule lying along the course, dividers, a brass-weighted chart whose free edge still curls. Log readable on [E]. 1.55 x 0.88 x 0.87 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_oak_uv")
+surface_material_override/1 = ExtResource("m_oak_pale_uv")
+surface_material_override/2 = ExtResource("m_brass")
+surface_material_override/3 = ExtResource("m_paper_art")
+surface_material_override/4 = ExtResource("m_steel_bright")
+surface_material_override/5 = ExtResource("m_red_lead")
+surface_material_override/6 = ExtResource("m_deal_uv")
+surface_material_override/7 = ExtResource("m_wool_navy")
+surface_material_override/8 = ExtResource("m_paper")
+surface_material_override/9 = ExtResource("m_bakelite")
+surface_material_override/10 = ExtResource("m_enamel_cream")
+surface_material_override/11 = ExtResource("m_beans")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.39, 0)
+shape = SubResource("b0")
+
+[node name="Read0" type="StaticBody3D" parent="."]
+position = Vector3(-0.43, 0.84, 0.17)
+script = ExtResource("note")
+text = "FLIGHT LOG, day 116.\n\n02.14   Strike on the Middle. Lamps dipped.\n04.00   Ghost range to port. Not there.\n08.00   Coffee. Nothing to do; did it thoroughly.\n17.20   Second summit, higher than yesterday's.\n20.00   Supper here. Sat and watched.\n21.45   Still watching.\n\nDay 117.\n\n00.00   Rain.\n04.00   Rain.\n07.30   Rain, but a better sort."
+
+[node name="Shape" type="CollisionShape3D" parent="Read0"]
+shape = SubResource("n0")
+
+[node name="Lamp" parent="." instance=ExtResource("k0")]
+position = Vector3(-0.44, 0.78, -0.28)
+rotation_degrees = Vector3(0, 25, 0)

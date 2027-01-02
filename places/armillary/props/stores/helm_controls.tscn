@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/stores/mesh/helm_controls.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/materials/felt_green_local.tres" id="m_felt_green"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="m_bakelite"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/paper_art.tres" id="m_paper_art"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/dial_lit.tres" id="m_dial_lit"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/iron.tres" id="m_iron"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="m_steel_bright"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/red_lead.tres" id="m_red_lead"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(1.62, 0.79, 0.42)
+
+[sub_resource type="BoxShape3D" id="b1"]
+size = Vector3(0.76, 0.76, 0.1)
+
+[node name="HelmControls" type="StaticBody3D"]
+metadata/summary = "Everything there is to fly with: a big wheel that turns the outer loop, its bearing on a lit dial, and three levers (DRIVE, TRIM, HOLD). All of it under the sightline of someone seated. The card says 'She steers herself. Do not help.' Operator stands or sits at +Z. 1.62 x 0.62 x 1.16 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_oak_uv")
+surface_material_override/1 = ExtResource("m_felt_green")
+surface_material_override/2 = ExtResource("m_brass")
+surface_material_override/3 = ExtResource("m_bakelite")
+surface_material_override/4 = ExtResource("m_paper_art")
+surface_material_override/5 = ExtResource("m_dial_lit")
+surface_material_override/6 = ExtResource("m_iron")
+surface_material_override/7 = ExtResource("m_steel_bright")
+surface_material_override/8 = ExtResource("m_red_lead")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.39, 0)
+shape = SubResource("b0")
+
+[node name="Collision1" type="CollisionShape3D" parent="."]
+position = Vector3(-0.43, 0.54, 0.3)
+shape = SubResource("b1")
+
+[node name="DialGlow" type="OmniLight3D" parent="."]
+position = Vector3(-0.43, 0.98, 0.12)
+rotation_degrees = Vector3(0, 0, 0)
+light_color = Color(1, 0.84, 0.62, 1)
+light_energy = 0.12
+omni_range = 0.7

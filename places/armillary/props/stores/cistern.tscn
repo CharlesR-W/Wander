@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/stores/mesh/cistern.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_cream_local.tres" id="m_steel_cream"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_greygreen_local.tres" id="m_steel_greygreen"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/water.tres" id="m_water"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/glass.tres" id="m_glass"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/red_lead.tres" id="m_red_lead"]
+[ext_resource type="Material" path="res://places/armillary/materials/slate_local.tres" id="m_slate"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/ink.tres" id="m_ink"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/paper_art.tres" id="m_paper_art"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="m_steel_bright"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_cream_local.tres" id="m_enamel_cream"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(0.84, 1.9, 0.84)
+
+[sub_resource type="BoxShape3D" id="b1"]
+size = Vector3(0.22, 0.06, 0.2)
+
+[node name="Cistern" type="StaticBody3D"]
+metadata/summary = "Riveted drinking-water cistern: a brass sight glass with a red float, and a slate beside it where the level is chalked. Mug on a chain under the tap. 0.86 x 0.97 x 2.09 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_oak_uv")
+surface_material_override/1 = ExtResource("m_steel_cream")
+surface_material_override/2 = ExtResource("m_brass")
+surface_material_override/3 = ExtResource("m_steel_greygreen")
+surface_material_override/4 = ExtResource("m_water")
+surface_material_override/5 = ExtResource("m_glass")
+surface_material_override/6 = ExtResource("m_red_lead")
+surface_material_override/7 = ExtResource("m_slate")
+surface_material_override/8 = ExtResource("m_ink")
+surface_material_override/9 = ExtResource("m_paper_art")
+surface_material_override/10 = ExtResource("m_steel_bright")
+surface_material_override/11 = ExtResource("m_enamel_cream")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.95, 0)
+shape = SubResource("b0")
+
+[node name="Collision1" type="CollisionShape3D" parent="."]
+position = Vector3(-0.2, 0.46, 0.46)
+shape = SubResource("b1")

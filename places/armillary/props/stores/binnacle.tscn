@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/stores/mesh/binnacle.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/dial_lit.tres" id="m_dial_lit"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/iron.tres" id="m_iron"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/glass.tres" id="m_glass"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/red_lead.tres" id="m_red_lead"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_local.tres" id="m_enamel_green"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/glow.tres" id="m_glow"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/paper_art.tres" id="m_paper_art"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(0.46, 1.3, 0.44)
+
+[node name="Binnacle" type="StaticBody3D"]
+metadata/summary = "Octagonal oak binnacle, brass half-hood, compass card lit from inside under a glass dome, red and green iron spheres at the sides. Steering 031. Read it from +Z. 0.68 x 0.50 x 1.37 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_oak_uv")
+surface_material_override/1 = ExtResource("m_brass")
+surface_material_override/2 = ExtResource("m_dial_lit")
+surface_material_override/3 = ExtResource("m_iron")
+surface_material_override/4 = ExtResource("m_glass")
+surface_material_override/5 = ExtResource("m_red_lead")
+surface_material_override/6 = ExtResource("m_enamel_green")
+surface_material_override/7 = ExtResource("m_glow")
+surface_material_override/8 = ExtResource("m_paper_art")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.65, 0)
+shape = SubResource("b0")
+
+[node name="Lamp" type="OmniLight3D" parent="."]
+position = Vector3(0, 1.27, -0.03)
+rotation_degrees = Vector3(0, 0, 0)
+light_color = Color(1, 0.82, 0.58, 1)
+light_energy = 0.35
+omni_range = 0.8

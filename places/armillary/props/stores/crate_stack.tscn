@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/stores/mesh/crate_stack.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/deal_uv.tres" id="m_deal_uv"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/iron.tres" id="m_iron"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/rope.tres" id="m_rope"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/ink.tres" id="m_ink"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(1, 0.53, 0.68)
+
+[sub_resource type="BoxShape3D" id="b1"]
+size = Vector3(0.78, 0.8, 0.56)
+
+[sub_resource type="BoxShape3D" id="b2"]
+size = Vector3(1, 0.72, 0.5)
+
+[node name="CrateStack" type="StaticBody3D"]
+metadata/summary = "Seven crates stacked by someone who reads the labels: BOOKS, HEAVY under BOOKS, ALSO HEAVY; counts in chalk, the crowbar left on top where it was last wanted. 1.84 x 0.66 x 1.22 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_deal_uv")
+surface_material_override/1 = ExtResource("m_iron")
+surface_material_override/2 = ExtResource("m_rope")
+surface_material_override/3 = ExtResource("m_ink")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(-0.33, 0.26, 0)
+shape = SubResource("b0")
+
+[node name="Collision1" type="CollisionShape3D" parent="."]
+position = Vector3(0.62, 0.4, 0)
+shape = SubResource("b1")
+
+[node name="Collision2" type="CollisionShape3D" parent="."]
+position = Vector3(-0.3, 0.85, 0)
+shape = SubResource("b2")

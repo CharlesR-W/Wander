@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/stores/mesh/instrument_board.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/dial_lit.tres" id="m_dial_lit"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/iron.tres" id="m_iron"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="m_steel_bright"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/red_lead.tres" id="m_red_lead"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_local.tres" id="m_enamel_green"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(1.56, 1.38, 0.12)
+
+[node name="InstrumentBoard" type="StaticBody3D"]
+metadata/summary = "Six lit dials round a clinometer as long as a forearm. Its scale is bolted to the drum and so lies over at 23 degrees; its plumb bob hangs true and points to 23, NOSE DOWN. Set it on a level terrace, facing the chair. 1.58 x 0.38 x 1.45 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_oak_uv")
+surface_material_override/1 = ExtResource("m_brass")
+surface_material_override/2 = ExtResource("m_dial_lit")
+surface_material_override/3 = ExtResource("m_iron")
+surface_material_override/4 = ExtResource("m_steel_bright")
+surface_material_override/5 = ExtResource("m_red_lead")
+surface_material_override/6 = ExtResource("m_enamel_green")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.62, -0.01)
+shape = SubResource("b0")
+
+[node name="Glow" type="OmniLight3D" parent="."]
+position = Vector3(0, 1.05, 0.45)
+rotation_degrees = Vector3(0, 0, 0)
+light_color = Color(1, 0.84, 0.62, 1)
+light_specular = 0.0
+light_energy = 0.2
+omni_range = 1.3

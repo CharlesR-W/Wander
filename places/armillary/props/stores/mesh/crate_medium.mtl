@@ -1,0 +1,12 @@
+newmtl deal_uv
+Kd .8 .8 .8
+
+newmtl iron
+Kd .8 .8 .8
+
+newmtl rope
+Kd .8 .8 .8
+
+newmtl ink
+Kd .8 .8 .8
+

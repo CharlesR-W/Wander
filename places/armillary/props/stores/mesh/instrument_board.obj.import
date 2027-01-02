@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bpq4vi6qye3qa"
+path="res://.godot/imported/instrument_board.obj-9ca05e59b44f656c49e70c1dfb3331ba.mesh"
+
+[deps]
+
+files=["res://.godot/imported/instrument_board.obj-9ca05e59b44f656c49e70c1dfb3331ba.mesh"]
+
+source_file="res://places/armillary/props/stores/mesh/instrument_board.obj"
+dest_files=["res://.godot/imported/instrument_board.obj-9ca05e59b44f656c49e70c1dfb3331ba.mesh", "res://.godot/imported/instrument_board.obj-9ca05e59b44f656c49e70c1dfb3331ba.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/stores/mesh/cable_rack.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/rubber.tres" id="m_rubber"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/cotton.tres" id="m_cotton"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/paper_art.tres" id="m_paper_art"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/rope.tres" id="m_rope"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/red_lead.tres" id="m_red_lead"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_greygreen_local.tres" id="m_steel_greygreen"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/deal_uv.tres" id="m_deal_uv"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/iron.tres" id="m_iron"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="m_bakelite"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/ink.tres" id="m_ink"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(1.5, 1.96, 0.14)
+
+[sub_resource type="BoxShape3D" id="b1"]
+size = Vector3(0.35, 0.48, 0.48)
+
+[sub_resource type="BoxShape3D" id="b2"]
+size = Vector3(0.44, 0.25, 0.34)
+
+[node name="CableRack" type="StaticBody3D"]
+metadata/summary = "Hanks of cable and manila on oak pegs, each tagged with its core and length, over a half-used cable drum. Back to the wall. 1.50 x 0.48 x 1.96 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_oak_uv")
+surface_material_override/1 = ExtResource("m_rubber")
+surface_material_override/2 = ExtResource("m_cotton")
+surface_material_override/3 = ExtResource("m_paper_art")
+surface_material_override/4 = ExtResource("m_rope")
+surface_material_override/5 = ExtResource("m_red_lead")
+surface_material_override/6 = ExtResource("m_steel_greygreen")
+surface_material_override/7 = ExtResource("m_deal_uv")
+surface_material_override/8 = ExtResource("m_iron")
+surface_material_override/9 = ExtResource("m_bakelite")
+surface_material_override/10 = ExtResource("m_ink")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.98, -0.05)
+shape = SubResource("b0")
+
+[node name="Collision1" type="CollisionShape3D" parent="."]
+position = Vector3(-0.28, 0.24, 0.02)
+shape = SubResource("b1")
+
+[node name="Collision2" type="CollisionShape3D" parent="."]
+position = Vector3(0.35, 0.12, 0.02)
+shape = SubResource("b2")

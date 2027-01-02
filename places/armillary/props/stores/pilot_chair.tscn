@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/stores/mesh/pilot_chair.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_greygreen_local.tres" id="m_steel_greygreen"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="m_steel_bright"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/iron.tres" id="m_iron"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="m_bakelite"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/oak_uv.tres" id="m_oak_uv"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_local.tres" id="m_leather"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/rubber.tres" id="m_rubber"]
+[ext_resource type="Material" path="res://places/armillary/materials/wool_oat_local.tres" id="m_wool_oat"]
+[ext_resource type="Material" path="res://places/armillary/materials/wool_navy_local.tres" id="m_wool_navy"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(0.66, 0.6, 0.6)
+
+[sub_resource type="BoxShape3D" id="b1"]
+size = Vector3(0.58, 0.7, 0.16)
+
+[sub_resource type="BoxShape3D" id="b2"]
+size = Vector3(0.74, 0.15, 0.56)
+
+[node name="PilotChair" type="StaticBody3D"]
+metadata/summary = "The one chair: oak and leather on a turning pedestal, foot rail, an oat blanket with navy bands left over the right arm and a flask in a leather holster on the left. The sitter faces +Z. 0.90 x 0.89 x 1.25 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_steel_greygreen")
+surface_material_override/1 = ExtResource("m_steel_bright")
+surface_material_override/2 = ExtResource("m_iron")
+surface_material_override/3 = ExtResource("m_brass")
+surface_material_override/4 = ExtResource("m_bakelite")
+surface_material_override/5 = ExtResource("m_oak_uv")
+surface_material_override/6 = ExtResource("m_leather")
+surface_material_override/7 = ExtResource("m_rubber")
+surface_material_override/8 = ExtResource("m_wool_oat")
+surface_material_override/9 = ExtResource("m_wool_navy")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.3, 0)
+shape = SubResource("b0")
+
+[node name="Collision1" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.9, -0.3)
+shape = SubResource("b1")
+
+[node name="Collision2" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.7, 0)
+shape = SubResource("b2")

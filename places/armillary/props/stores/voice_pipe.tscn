@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/stores/mesh/voice_pipe.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_greygreen_local.tres" id="m_steel_greygreen"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="m_brass"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="m_bakelite"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/iron.tres" id="m_iron"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/paper_art.tres" id="m_paper_art"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/cotton.tres" id="m_cotton"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(0.14, 1.36, 0.16)
+
+[node name="VoicePipe" type="StaticBody3D"]
+metadata/summary = "Brass voice pipe to the centre. Its whistle has been pulled and left hanging; the tag says why: 'leave open: kettle'. 0.20 x 0.28 x 1.41 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_steel_greygreen")
+surface_material_override/1 = ExtResource("m_brass")
+surface_material_override/2 = ExtResource("m_bakelite")
+surface_material_override/3 = ExtResource("m_iron")
+surface_material_override/4 = ExtResource("m_paper_art")
+surface_material_override/5 = ExtResource("m_cotton")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.68, 0)
+shape = SubResource("b0")

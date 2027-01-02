@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/stores/mesh/medicine_ball.obj" id="mesh"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_local.tres" id="m_leather"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/shoe.tres" id="m_shoe"]
+[ext_resource type="Material" path="res://places/armillary/props/stores/materials/rope.tres" id="m_rope"]
+
+[sub_resource type="BoxShape3D" id="b0"]
+size = Vector3(0.3, 0.34, 0.3)
+
+[node name="MedicineBall" type="StaticBody3D"]
+metadata/summary = "Medicine ball, eight leather panels and a laced mouth, parked in a rope ring so that it stays put when the ship does not. 0.35 x 0.34 x 0.35 m (w x d x h)"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+surface_material_override/0 = ExtResource("m_leather")
+surface_material_override/1 = ExtResource("m_shoe")
+surface_material_override/2 = ExtResource("m_rope")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.17, 0)
+shape = SubResource("b0")
