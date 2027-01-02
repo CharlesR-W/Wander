@@ -100,3 +100,18 @@ Bench: `places/arm-room-long`. Exercise room and long gallery on three terraces.
 - **Hammock:** its own reading beam reaches the pillow from behind the canvas, so `LampBed` lights the pillow. `LampBeam` and `Glow` are raised here through editable children.
 - **Small pieces** (`voyage_desk`, `handle_board`, `pace_line`, `pace_counter`, `walks_bench`, `lectern_spot`, `reading_stool`, `reserved_card`, `board_back`, `board_feet`, `coffee_table`, `dinner_card`) come from `uv run --with numpy --with pillow python places/armillary/rooms/gen/long_bits.py`. `long.tscn` is edited by hand.
 - **Numbers that must agree:** day 117, 585 km rowed at 5 km a day, 2 340 km home (arriving day 468), 67 turns of the line to 1 km.
+
+## Listening room (`listen.tscn`)
+
+Furnishing only, in the drum's own frame: origin at the centre of the start disc, +X the window slot, −Z onward. Bench: `places/arm-room-listen`.
+
+- **Instance it** either as a child of the `drum_listen.tscn` node with no transform, or as a sibling at `position = Vector3(-105.96, 46.19, -18.13)`, `rotation_degrees = Vector3(0, 80.292, 0)`. (The drum scene carries that yaw itself; the room does not.)
+- **Set `bilge_energy = 0.5` on the drum instance.** At its default of 2.2 the lamps hidden under the floors turn the slot side and the window ribs evenly orange, and the room stops being dark.
+- **Brings** lamps, three reflection probes, five `Indoors`, `ShelterDrum`, storm bed and point sounds. It does not bring the storm; set `cloud_steps = 40` on that.
+- **Landing:** `IndoorsLanding` and `ShelterLanding` cover the gondola landing at the entry door. Drop them if the assembler covers it.
+- **Weather door:** `WeatherDoorSpot` (Marker3D) at (0, 8.96, −28.2), floor centre of the far end wall. The way to it from the last stair is clear.
+- **Berth:** the sleeping berth under the top terrace (`berths`, edge 3) is hidden by `Baffle`, the felt screen behind the horns. Closing the berth in the shell would be cleaner.
+- **Lightning:** `StormAnswer` listens to the storm's `strike`. Two pendants and the sign flutter, then a whistler falls from the horns 1.6 to 3 s later, at most once in 14 s.
+- **Lamps:** the chair and cot lamps are overridden through `[editable path]` at the end of the scene. Keep the answer key lamp's `spill` at 0: its spill light shows in the end glass as a white moon.
+- **Sound (dB):** storm bed −23, creak −21, sferics at the receivers −17, chorus at the horns −16, tape loop call −11, whistler from the horns −7.
+- **Hand-edit the scene.** The sign, tape loop, rolls, baffle, flex, answer key and aerial feeders are generated: `uv run --with numpy --with pillow python places/armillary/rooms/gen/listen_bits.py` from the repo root. The flex and feeders are in the drum's frame and fit only this drum.
