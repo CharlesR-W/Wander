@@ -129,6 +129,8 @@ func go_to(i: int) -> void:
 	_target = i
 	_from = angle
 	_delta = wrapf(_ring.station_angle(i) - angle, -180.0, 180.0)
+	# Opposite stations are as near either way: go over the top, where the view is, not underneath.
+	if absf(_delta) > 170.0 and cos(deg_to_rad(angle + _delta * 0.5)) < -0.05: _delta -= signf(_delta) * 360.0
 	_ride_len = duration if duration > 0.0 else maxf(12.0, quarter_time * absf(_delta) / 90.0)
 	_ride_t = 0.0
 	progress = 1.0 if dock_b else 0.0

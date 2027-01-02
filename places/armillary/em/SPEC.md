@@ -14,9 +14,10 @@ Units: metres, seconds. World: x = direction of flight, y = up (as in `../form-v
 - **The three loops hold the field at the centre (the Sun) at zero.** A loop that cancels a field
   is pushed away from the field's source, which is below: that is the lift. The cancelling
   currents are the measurement.
-- **Halo** (r 128, nearly level): lifts; its axis follows the ghost field line (it turns about the
-  Helm axis n2, slowly, like a dip needle). **Middle loop** (r 98): reads the sideways error
-  that steers the Halo. **Inner loop** (r 70, faces the wind): reads the field component along the track.
+- **Halo** (r 144, nearly level): lifts; its axis follows the ghost field line (it turns about the
+  Helm axis n2, slowly, like a dip needle). **Middle loop** (r 115.4): reads the sideways error
+  that steers the Halo. **Inner loop** (r 77.4, faces the wind): reads the field component along the track.
+  (These are the ship's radii. `prototype.html` still draws the earlier 70 / 98 / 128.)
 - **Colours:** red = negative surface charge (beaded, twinkling: negative corona), violet =
   positive surface charge (smooth glow: positive corona). Alternative mapping on key M: red =
   electric (|charge|), violet = magnetic (|current|).
@@ -26,8 +27,8 @@ Units: metres, seconds. World: x = direction of flight, y = up (as in `../form-v
 ## 2. Surface simulation (per loop, a 2D sheet: along the loop x across the wide face)
 
 Grid `Ns = 512` along (periodic), `Nw = 12` across. `ds = 2*pi*R/Ns`, `dw = W/Nw`.
-Wide face: Inner (R 70) and Middle (R 98) loops are bands, W = 4.5 and 5.0 along the loop's axis,
-face normal = radial. Halo (R 128) is a flat washer, W = 6 radial, face normal = its axis.
+Wide face: Inner (R 77.4) and Middle (R 115.4) loops are bands, W = 4.5 and 5.0 along the loop's axis,
+face normal = radial. Halo (R 144) is a flat washer, W = 6 radial, face normal = its axis.
 
 Fields (staggered C-grid): `q[i][j]` charge at cell centres; `u[i][j]` current along, on the face
 between cells i and i+1; `v[i][j]`, j = 0..Nw, current across, on the face between j-1 and j;
@@ -100,6 +101,8 @@ follow its turned frame.
   relief about 0 to 900 m, built from integer wavenumbers so it tiles; ridges striking about 60 deg
   to the flight direction.
 - Ghost `G(x,z) = H(x-1100, z+700)` plus one extra peak where H has a valley.
+  The Chart loft's maps are authoritative: there the shift grows eastward, from nothing in the west to
+  1,900 m by easting 420. This single fixed shift is a simplification and will not match them.
 - Field at flight level from G (2D FFT, write a small radix-2 FFT):
   `F[b_up] = M * |k| * exp(-|k| h0) * F[G]`, h0 = 1200 m; horizontal parts
   `F[b_x] = -i (kx/|k|) F[b_up]`, `F[b_z] = -i (kz/|k|) F[b_up]`. Scale so max |b| is about 0.35.

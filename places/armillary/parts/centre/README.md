@@ -57,8 +57,8 @@ r 40.4 at 0.9 m, 40.0 at 1.8 m, 39.8 at 2.1 m. Panelled outer bays (S) stop at r
 
 | to | floor point in the doorway | facing out | floor y |
 |---|---|---|---|
-| Stores drum, door 0 | (9.552, 6.09, -38.208), r 39.38 | bearing 14.036 | 6.09 |
-| Long room drum, door 0 | (-9.514, -9.09, 38.055), r 39.23 | bearing 194.036 | -9.09 |
+| Stores drum, door 0 | (9.661, 6.17, -38.646), r 39.835 | bearing 14.036 | 6.17 |
+| Long room drum, door 0 | (-9.622, -9.17, 38.490), r 39.675 | bearing 194.036 | -9.17 |
 
 Measured from the drum scenes with the drums at (9.68, 7.01, -38.72) and (-9.68, -7.01, 38.72). If their floors or
 doors move, change the `stair(...)` calls in `make_scenes.py` and run `walk`. The drum's sill collider reaches 0.4 m

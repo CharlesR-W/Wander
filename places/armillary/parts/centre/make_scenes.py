@@ -170,17 +170,17 @@ def deck():
         s.node("IndoorsA", "Node3D", nm, script="res://core/kit/indoors.gd", position=P(c, (turn - 1.7 + 35.4) / 2, lo - 0.5), rotation=(0, -c, 0), size=(round(2 * off + 3, 2), hi - lo + 3.6, 35.4 - turn + 2.4), daylight=0.6, base_ambient_energy=0.05, storm_cast=0.15)
         boxes = [(P(c, (turn - 1.7 + 35.4) / 2, (lo + hi) / 2 + 1.2), -c, (2 * off + 2, hi - lo + 2.5, 35.4 - turn + 1.8))]
         return boxes
-    bx = stair("StairStores", 10.0, 14.036, 30.1, 3.3, 39.36, 6.09, (34.9, 3.3))
+    bx = stair("StairStores", 10.0, 14.036, 30.1, 3.3, 39.835, 6.17, (34.9, 3.3))
     lamp("LampA", "bulkhead_caged", "StairStores", P(10, 32.8, 1.62 + 2.3), (-60, -10, 0), energy=1.0, light_range=5.0, shadows=False)
-    lamp("LampC", "bulkhead_caged", "StairStores", P(14.036, 36.3, 6.5), (-90, -14.036, 0), energy=1.1, light_range=5.5, shadows=False)
-    s.node("IndoorsC", "Node3D", "StairStores", script="res://core/kit/indoors.gd", position=P(14.036, 37.5, 2.9), rotation=(0, -14.036, 0), size=(2.6, 6.2, 5.6), daylight=0.6, base_ambient_energy=0.05, storm_cast=0.15)
-    s.zone("Wind", "StairStores", AMB + "arctic_wind_muffled.ogg", -13.0, bx + [(P(14.036, 37.35, 5.9), -14.036, (1.8, 5.2, 4.2))])
-    bx = stair("StairLong", 190.0, 194.036, 27.9, -4.4, 39.2, -9.09, (35.5, -9.09))
+    lamp("LampC", "bulkhead_caged", "StairStores", P(14.036, 36.5, 6.55), (-90, -14.036, 0), energy=1.1, light_range=5.5, shadows=False)
+    s.node("IndoorsC", "Node3D", "StairStores", script="res://core/kit/indoors.gd", position=P(14.036, 37.75, 2.9), rotation=(0, -14.036, 0), size=(2.6, 6.3, 6.1), daylight=0.6, base_ambient_energy=0.05, storm_cast=0.15)
+    s.zone("Wind", "StairStores", AMB + "arctic_wind_muffled.ogg", -13.0, bx + [(P(14.036, 37.6, 5.95), -14.036, (1.8, 5.2, 4.7))])
+    bx = stair("StairLong", 190.0, 194.036, 27.9, -4.4, 39.675, -9.17, (35.5, -9.17))
     lamp("LampA", "bulkhead_caged", "StairLong", P(190, 32.2, -1.87 + 2.3), (-90, -190, 0), energy=1.0, light_range=5.0, shadows=False)
     lamp("LampB", "bulkhead_caged", "StairLong", P(194.036, 32.0, -6.97 + 2.3), (-90, -194.036, 0), energy=1.0, light_range=5.0, shadows=False)
-    lamp("LampC", "bulkhead_caged", "StairLong", P(194.036, 37.4, -9.09 + 2.32), (-90, -194.036, 0), energy=1.1, light_range=5.0, shadows=False)
-    s.node("IndoorsB", "Node3D", "StairLong", script="res://core/kit/indoors.gd", position=P(194.036, 33.8, -9.7), rotation=(0, -194.036, 0), size=(2.6, 8.4, 12.8), daylight=0.6, base_ambient_energy=0.05, storm_cast=0.15)
-    s.zone("Wind", "StairLong", AMB + "arctic_wind_muffled.ogg", -13.0, bx + [(P(194.036, 33.55, -6.8), -194.036, (1.8, 4.8, 11.3))])
+    lamp("LampC", "bulkhead_caged", "StairLong", P(194.036, 37.6, -9.17 + 2.32), (-90, -194.036, 0), energy=1.1, light_range=5.0, shadows=False)
+    s.node("IndoorsB", "Node3D", "StairLong", script="res://core/kit/indoors.gd", position=P(194.036, 34.05, -9.78), rotation=(0, -194.036, 0), size=(2.6, 8.5, 13.3), daylight=0.6, base_ambient_energy=0.05, storm_cast=0.15)
+    s.zone("Wind", "StairLong", AMB + "arctic_wind_muffled.ogg", -13.0, bx + [(P(194.036, 33.8, -6.85), -194.036, (1.8, 4.9, 11.8))])
     s.write(HERE / "deck.tscn")
 
 
@@ -193,16 +193,16 @@ def bench():
     s.node("Storm", scene=ARM + "parts/storm/storm.tscn", groups=["nav_skip"], ship_every="Vector2(0, 0)")
     s.node("Sun", scene=CEN + "sun_hall.tscn")
     s.node("Deck", scene=CEN + "deck.tscn")
-    s.node("Stores", scene=ARM + "parts/drum/drum_stores.tscn", position=(9.68, 7.01, -38.72), doors=[{"floor": 0, "side": "S", "at": 0, "leaf": False}, {"floor": 2, "side": "W", "at": 24.4}])
-    s.node("Long", scene=ARM + "parts/drum/drum_long.tscn", position=(-9.68, -7.01, 38.72), doors=[{"floor": 0, "side": "S", "at": 0, "leaf": False}, {"floor": 2, "side": "E", "at": 24.4}])
+    s.node("Stores", scene=ARM + "parts/drum/drum_stores.tscn", position=(9.79, 7.09, -39.18), doors=[{"floor": 0, "side": "S", "at": 0, "leaf": False}, {"floor": 2, "side": "W", "at": 27.13, "leaf": False}])
+    s.node("Long", scene=ARM + "parts/drum/drum_long.tscn", position=(-9.79, -7.09, 39.18), doors=[{"floor": 0, "side": "S", "at": 0, "leaf": False}, {"floor": 2, "side": "E", "at": 27.3, "leaf": False}])
     for nm, p in (("LampStores", P(14.036, 41.6, 8.2)), ("LampLong", P(194.036, 41.6, -7.1))):
         s.node(nm, "OmniLight3D", position=p, light_color="Color(1, 0.85, 0.69, 1)", light_energy=1.5, omni_range=7.0)
     s.node("StandIns", "Node3D")
     for i, b in enumerate((20, 75, 130, 185, 335)):      # the computer, only to judge the hall's scale
         s.node(f"Rank{i}", None, "StandIns", ARM + "props/sun/rank_of_nine.tscn", position=P(b, 8.81, -4), rotation=(0, 180 - b, 0))
     wps = [("Hall", P(210, 3.0, -4)), ("StairFoot", P(292, 8.5, -4)), ("StairHead", P(237, 8.5)), ("GalleryEast", P(60, 11.0)), ("GangwayLib", P(150, 24)),
-           ("Library", P(130, 38)), ("Desk", P(75, 38)), ("NorthEast", P(30, 38)), ("StoresLanding", P(12, 29.3, 3.3)), ("StoresDoor", P(14.036, 39.3, 6.09)),
-           ("NorthBack", P(5, 38)), ("West", P(320, 38)), ("Kitchen", P(265, 38)), ("Coffee", P(205, 38)), ("LongLanding", P(192, 27.1, -4.4)), ("LongDoor", P(194.036, 39.1, -9.09)),
+           ("Library", P(130, 38)), ("Desk", P(75, 38)), ("NorthEast", P(30, 38)), ("StoresLanding", P(12, 29.3, 3.3)), ("StoresDoor", P(14.036, 39.8, 6.17)),
+           ("NorthBack", P(5, 38)), ("West", P(320, 38)), ("Kitchen", P(265, 38)), ("Coffee", P(205, 38)), ("LongLanding", P(192, 27.1, -4.4)), ("LongDoor", P(194.036, 39.6, -9.17)),
            ("CoffeeBack", P(180, 38)), ("LibraryEnd", P(155, 38)), ("RingClosed", P(145, 38)), ("KitchenAgain", P(283, 38)), ("GangwayKit", P(285, 24)), ("HallAgain", P(0, 0.9, -4))]
     for i, (n, p) in enumerate(wps):
         s.node("Wp" + n, "Marker3D", position=p, script=mk, kind="waypoint", order=i + 1)

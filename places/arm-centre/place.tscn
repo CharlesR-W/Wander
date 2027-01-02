@@ -25,12 +25,12 @@ ship_every = Vector2(0, 0)
 [node name="Deck" parent="." instance=ExtResource("e4")]
 
 [node name="Stores" parent="." instance=ExtResource("e5")]
-position = Vector3(9.68, 7.01, -38.72)
-doors = [{"floor": 0, "side": "S", "at": 0, "leaf": false}, {"floor": 2, "side": "W", "at": 24.4}]
+position = Vector3(9.79, 7.09, -39.18)
+doors = [{"floor": 0, "side": "S", "at": 0, "leaf": false}, {"floor": 2, "side": "W", "at": 27.13, "leaf": false}]
 
 [node name="Long" parent="." instance=ExtResource("e6")]
-position = Vector3(-9.68, -7.01, 38.72)
-doors = [{"floor": 0, "side": "S", "at": 0, "leaf": false}, {"floor": 2, "side": "E", "at": 24.4}]
+position = Vector3(-9.79, -7.09, 39.18)
+doors = [{"floor": 0, "side": "S", "at": 0, "leaf": false}, {"floor": 2, "side": "E", "at": 27.3, "leaf": false}]
 
 [node name="LampStores" type="OmniLight3D" parent="."]
 position = Vector3(10.089, 8.2, -40.358)
@@ -121,7 +121,7 @@ kind = "waypoint"
 order = 9
 
 [node name="WpStoresDoor" type="Marker3D" parent="."]
-position = Vector3(9.5315, 6.09, -38.127)
+position = Vector3(9.6528, 6.17, -38.612)
 script = ExtResource("e8")
 kind = "waypoint"
 order = 10
@@ -157,7 +157,7 @@ kind = "waypoint"
 order = 15
 
 [node name="WpLongDoor" type="Marker3D" parent="."]
-position = Vector3(-9.483, -9.09, 37.933)
+position = Vector3(-9.6042, -9.17, 38.418)
 script = ExtResource("e8")
 kind = "waypoint"
 order = 16

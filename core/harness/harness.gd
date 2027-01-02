@@ -328,10 +328,13 @@ func _bake_walk_region(region: NavigationRegion3D) -> void:
 		else:
 			poses[door] = [door.transform]
 			door.rotation_degrees.y = door._base_y + door.open_angle
+	# A place that hides far rooms to save frame time (group `walk_show_all`, func show_all(bool)) shows them for the parse.
+	get_tree().call_group("walk_show_all", "show_all", true)
 	var src := NavigationMeshSourceGeometryData3D.new()
 	var unparsed := _nav_parse_exclude()
 	NavigationServer3D.parse_source_geometry_data(nm, src, _scene)
 	_nav_parse_restore(unparsed)
+	get_tree().call_group("walk_show_all", "show_all", false)
 	var tiles := _walk_bake_tiles(nm, src)
 	for node: Node3D in poses:
 		node.transform = poses[node][0]
@@ -359,8 +362,10 @@ func _bake_walk_region(region: NavigationRegion3D) -> void:
 		t.filter_baking_aabb = tiles[i]
 		if tiles.size() > 1:
 			# Bake a border beyond the tile so its cut edges aren't eroded by the agent radius; the map
-			# then joins neighbouring tiles' edges (edge connection margin).
+			# then joins neighbouring tiles' edges (edge connection margin). Godot takes the border from
+			# inside the box, so grow the box by it, or a 2 m gap is left along every seam.
 			t.border_size = 1.0
+			t.filter_baking_aabb = AABB(tiles[i].position - Vector3(1, 0, 1), tiles[i].size + Vector3(2, 0, 2))
 		NavigationServer3D.bake_from_source_geometry_data(t, src)
 		NavigationServer3D.region_set_use_async_iterations(r.get_rid(), false)
 		r.navigation_mesh = t
@@ -417,6 +422,18 @@ func _walk_bake_tiles(nm: NavigationMesh, src: NavigationMeshSourceGeometryData3
 	# big area is split into z strips instead, each baked on its own, on the same voxel grid.
 	var nt := int(ceilf(columns / WALK_MAX_COLUMNS))
 	var tiles: Array[AABB] = []
+	# metadata/nav_tile = 40 on the place root: square tiles of that many metres, only those within the margin
+	# of a waypoint. For rooms stacked and spread in the air, where a whole strip can bake empty.
+	var side := float(_scene.get_meta("nav_tile", 0.0))
+	if side > 0.0:
+		var step := roundf(side / nm.cell_size) * nm.cell_size
+		for ix in int(ceilf((hi.x - lo.x) / step)):
+			for iz in int(ceilf((hi.z - lo.z) / step)):
+				var r := Rect2(lo.x + ix * step, lo.z + iz * step, minf(step, hi.x - lo.x - ix * step), minf(step, hi.z - lo.z - iz * step))
+				var near := r.grow(WALK_BAKE_MARGIN * 0.6)
+				if pts.any(func(p: Vector3) -> bool: return near.has_point(Vector2(p.x, p.z))):
+					tiles.append(AABB(Vector3(r.position.x, lo.y, r.position.y), Vector3(r.size.x, hi.y - lo.y, r.size.y)))
+		return tiles
 	if nt <= 1:
 		tiles.append(AABB(lo, hi - lo) if (hi.x > lo.x and hi.z > lo.z and hi.y > lo.y) else AABB())
 		return tiles
@@ -430,7 +447,7 @@ func _walk_bake_tiles(nm: NavigationMesh, src: NavigationMeshSourceGeometryData3
 
 # A boarding waypoint opts into a physical crossing. The real controller stays active
 # throughout; once the landing opens the new floor/door positions need a fresh bake.
-func _ride_car(car: Node3D, player: CharacterBody3D, route: Array, leg: Dictionary) -> void:
+func _ride_car(car: Node3D, player: CharacterBody3D, route: Array, leg: Dictionary, to := -1) -> void:
 	var saved_duration: float = car.duration
 	car.duration = maxf(3.0, job.get("walk_ride_duration", 8.0))
 	for i in 12:
@@ -446,7 +463,8 @@ func _ride_car(car: Node3D, player: CharacterBody3D, route: Array, leg: Dictiona
 	var timed_out := false
 	var direction := 1.0 if local_start.z < 0.0 else -1.0
 	player.face(player.global_position + car.global_basis.z * direction)
-	car.get_node("Control").interact(player)
+	if to >= 0: car._press(to, player)     # that station's button on the console
+	else: car.get_node("Control").interact(player)
 	while car.cycling:
 		await get_tree().physics_frame
 		var dt := get_physics_process_delta_time()
@@ -477,6 +495,20 @@ func _ride_car(car: Node3D, player: CharacterBody3D, route: Array, leg: Dictiona
 	if timed_out or car.dock_b == start_dock or off_floor > 0 or worst_idle_step > 0.06 or moved_in_cabin < 0.2:
 		leg["status"] = "ride_failed"
 		leg["events"].append(str(leg["ride"]))
+
+# `call_car` on a waypoint: press the call button of that landing and wait for its car to open its door.
+func _call_car(landing: Node3D, leg: Dictionary) -> void:
+	var car: Node3D = landing._ring.car
+	var saved_duration: float = car.duration
+	car.duration = maxf(3.0, job.get("walk_ride_duration", 8.0))
+	landing._press()
+	var elapsed := 0.0
+	while not car.is_docked_at(landing.index) and elapsed < 25.0:
+		await get_tree().physics_frame
+		elapsed += get_physics_process_delta_time()
+	car.duration = saved_duration
+	leg["events"].append("called the car (%.0f s)" % elapsed)
+	if not car.is_docked_at(landing.index): leg["status"] = "ride_failed"
 
 # Use the same eye ray and interaction entry point as pressing E. Approach
 # sliding leaves closely enough to clear the previous threshold before waiting.
@@ -659,11 +691,14 @@ func _task_walk() -> void:
 		if leg["status"] == "ok" and wp.has_meta("ride_car"):
 			var car: Node3D = wp.get_node_or_null(wp.get_meta("ride_car"))
 			if car and car.has_method("start_crossing"):
-				await _ride_car(car, player, route, leg)
+				await _ride_car(car, player, route, leg, int(wp.get_meta("ride_to", -1)))
 				await _bake_walk_region(region)
 			else:
 				leg["status"] = "ride_failed"
 				leg["events"].append("ride_car must point to a rail car")
+		if leg["status"] == "ok" and wp.has_meta("call_car"):
+			await _call_car(wp.get_node_or_null(wp.get_meta("call_car")), leg)
+			await _bake_walk_region(region)
 		leg["seconds_at_walk_speed"] = leg["walked_m"] / player.walk_speed
 		legs.append(leg)
 		if leg["status"] != "ok":

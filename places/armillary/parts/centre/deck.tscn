@@ -78,13 +78,13 @@ size = Vector3(2, 2.6, 22)
 size = Vector3(4.1199, 5.8, 7.1)
 
 [sub_resource type="BoxShape3D" id="b21"]
-size = Vector3(1.8, 5.2, 4.2)
+size = Vector3(1.8, 5.2, 4.7)
 
 [sub_resource type="BoxShape3D" id="b22"]
 size = Vector3(3.9649, 6.9, 9.3)
 
 [sub_resource type="BoxShape3D" id="b23"]
-size = Vector3(1.8, 4.8, 11.3)
+size = Vector3(1.8, 4.9, 11.8)
 
 [node name="Deck" type="Node3D"]
 script = ExtResource("e1")
@@ -828,7 +828,7 @@ to = Vector3(8.4643, 3.3, -33.858)
 [node name="LegC" type="Node3D" parent="StairStores"]
 script = ExtResource("e11")
 from = Vector3(8.4643, 3.3, -33.858)
-to = Vector3(9.546, 6.09, -38.185)
+to = Vector3(9.6612, 6.17, -38.646)
 top_flat = 0.48
 top_lift = 0.35
 
@@ -862,17 +862,17 @@ light_range = 5
 shadows = false
 
 [node name="LampC" parent="StairStores" instance=ExtResource("e2")]
-position = Vector3(8.8039, 6.5, -35.216)
+position = Vector3(8.8524, 6.55, -35.41)
 rotation_degrees = Vector3(-90, -14.036, 0)
 energy = 1.1
 light_range = 5.5
 shadows = false
 
 [node name="IndoorsC" type="Node3D" parent="StairStores"]
-position = Vector3(9.0949, 2.9, -36.38)
+position = Vector3(9.1556, 2.9, -36.623)
 rotation_degrees = Vector3(0, -14.036, 0)
 script = ExtResource("e4")
-size = Vector3(2.6, 6.2, 5.6)
+size = Vector3(2.6, 6.3, 6.1)
 daylight = 0.6
 base_ambient_energy = 0.05
 storm_cast = 0.15
@@ -889,7 +889,7 @@ rotation_degrees = Vector3(0, -12.018, 0)
 shape = SubResource("b20")
 
 [node name="Box1" type="CollisionShape3D" parent="StairStores/Wind"]
-position = Vector3(9.0586, 5.9, -36.235)
+position = Vector3(9.1192, 5.95, -36.477)
 rotation_degrees = Vector3(0, -14.036, 0)
 shape = SubResource("b21")
 
@@ -903,12 +903,12 @@ to = Vector3(-4.8448, -4.4, 27.476)
 [node name="LegB" type="Node3D" parent="StairLong"]
 script = ExtResource("e11")
 from = Vector3(-6.7666, -4.4, 27.067)
-to = Vector3(-8.6099, -9.09, 34.44)
+to = Vector3(-8.6099, -9.17, 34.44)
 
 [node name="LegC" type="Node3D" parent="StairLong"]
 script = ExtResource("e11")
-from = Vector3(-8.6099, -9.09, 34.44)
-to = Vector3(-9.5072, -9.09, 38.03)
+from = Vector3(-8.6099, -9.17, 34.44)
+to = Vector3(-9.6224, -9.17, 38.49)
 
 [node name="Landing" type="Node3D" parent="StairLong"]
 position = Vector3(-5.6282, -4.4, 26.438)
@@ -947,17 +947,17 @@ light_range = 5
 shadows = false
 
 [node name="LampC" parent="StairLong" instance=ExtResource("e2")]
-position = Vector3(-9.0707, -6.77, 36.283)
+position = Vector3(-9.1192, -6.85, 36.477)
 rotation_degrees = Vector3(-90, -194.04, 0)
 energy = 1.1
 light_range = 5
 shadows = false
 
 [node name="IndoorsB" type="Node3D" parent="StairLong"]
-position = Vector3(-8.1976, -9.7, 32.791)
+position = Vector3(-8.2582, -9.78, 33.033)
 rotation_degrees = Vector3(0, -194.04, 0)
 script = ExtResource("e4")
-size = Vector3(2.6, 8.4, 12.8)
+size = Vector3(2.6, 8.5, 13.3)
 daylight = 0.6
 base_ambient_energy = 0.05
 storm_cast = 0.15
@@ -974,6 +974,6 @@ rotation_degrees = Vector3(0, -192.02, 0)
 shape = SubResource("b22")
 
 [node name="Box1" type="CollisionShape3D" parent="StairLong/Wind"]
-position = Vector3(-8.1369, -6.8, 32.548)
+position = Vector3(-8.1976, -6.85, 32.791)
 rotation_degrees = Vector3(0, -194.04, 0)
 shape = SubResource("b23")
