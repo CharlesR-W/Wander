@@ -1,0 +1,832 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="place"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="marker"]
+[ext_resource type="Environment" path="res://places/arm-drum/look.tres" id="look"]
+[ext_resource type="Material" path="res://places/armillary/materials/ferrite_plain.tres" id="deck"]
+[ext_resource type="Material" path="res://places/armillary/materials/ferrite.tres" id="loop"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/drum/drum_stores.tscn" id="d_stores"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/drum/drum_helm.tscn" id="d_helm"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/drum/drum_chart.tscn" id="d_chart"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/lamps/pendant_green.tscn" id="pendant"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/gondola/gondola_station.tscn" id="station"]
+[ext_resource type="PackedScene" path="res://assets/library/models/wooden_crate_02/wooden_crate_02.gltf" id="crate"]
+[ext_resource type="PackedScene" path="res://assets/library/models/ArmChair_01/ArmChair_01.gltf" id="arm"]
+[ext_resource type="PackedScene" path="res://assets/library/models/SchoolChair_01/SchoolChair_01.gltf" id="chair"]
+
+[node name="ArmDrum" type="Node3D"]
+script = ExtResource("place")
+title = "Drum bench"
+metadata/nav_cell = 0.05
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("look")
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-34, 130, 0)
+light_color = Color(0.62, 0.74, 0.95, 1)
+light_energy = 0.15
+shadow_enabled = false
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(0, 0, 4.6)
+script = ExtResource("marker")
+kind = "spawn"
+
+[node name="Stores" parent="." instance=ExtResource("d_stores")]
+position = Vector3(0, 0.92, 0)
+rotation_degrees = Vector3(0, 0, 0)
+doors = [{"floor": 0, "side": "S", "at": 0, "leaf": false}, {"floor": 2, "side": "W", "at": 27.13, "leaf": false}]
+
+[node name="LampStores00" parent="." instance=ExtResource("pendant")]
+position = Vector3(0, 2.69, -2.15)
+drop = 0.6
+energy = 2.6
+light_range = 8.0
+
+[node name="LampStores01" parent="." instance=ExtResource("pendant")]
+position = Vector3(0, 2.69, -5.62)
+drop = 0.6
+energy = 2.6
+light_range = 8.0
+
+[node name="ProbeStores0" type="ReflectionProbe" parent="."]
+position = Vector3(0, 1.5, -5.135)
+size = Vector3(7.6, 4.6, 9.63)
+origin_offset = Vector3(0, 0, 0)
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="LampStores10" parent="." instance=ExtResource("pendant")]
+position = Vector3(0, 4.42, -11.69)
+drop = 0.6
+energy = 2.6
+light_range = 8.0
+
+[node name="LampStores11" parent="." instance=ExtResource("pendant")]
+position = Vector3(0, 4.42, -15.37)
+drop = 0.6
+energy = 2.6
+light_range = 8.0
+
+[node name="ProbeStores1" type="ReflectionProbe" parent="."]
+position = Vector3(0, 3.23, -14.78)
+size = Vector3(7.6, 4.6, 10.06)
+origin_offset = Vector3(0, 0, 0)
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="LampStores20" parent="." instance=ExtResource("pendant")]
+position = Vector3(0, 6.15, -21.32)
+drop = 0.6
+energy = 2.6
+light_range = 8.0
+
+[node name="LampStores21" parent="." instance=ExtResource("pendant")]
+position = Vector3(0, 6.15, -24.53)
+drop = 0.6
+energy = 2.6
+light_range = 8.0
+
+[node name="LampStores22" parent="." instance=ExtResource("pendant")]
+position = Vector3(0, 6.15, -27.74)
+drop = 0.6
+energy = 2.6
+light_range = 8.0
+
+[node name="ProbeStores2" type="ReflectionProbe" parent="."]
+position = Vector3(0, 4.96, -24.495)
+size = Vector3(7.6, 4.6, 9.77)
+origin_offset = Vector3(0, 0, 0)
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="Helm" parent="." instance=ExtResource("d_helm")]
+position = Vector3(30, 2.6, 0)
+rotation_degrees = Vector3(0, 0, 0)
+doors = [{"floor": 0, "side": "E", "at": 3.13, "leaf": false}]
+
+[node name="LampHelm00" parent="." instance=ExtResource("pendant")]
+position = Vector3(30, 2.7, -1.13)
+drop = 0.6
+energy = 2.6
+light_range = 8.0
+
+[node name="LampHelm01" parent="." instance=ExtResource("pendant")]
+position = Vector3(30, 2.7, -3.78)
+drop = 0.6
+energy = 2.6
+light_range = 8.0
+
+[node name="ProbeHelm0" type="ReflectionProbe" parent="."]
+position = Vector3(30, 1.51, -2.53)
+size = Vector3(7.6, 4.6, 5.34)
+origin_offset = Vector3(0, 0, 0)
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="LampHelm10" parent="." instance=ExtResource("pendant")]
+position = Vector3(30, 0.51, -9.32)
+drop = 0.6
+energy = 2.6
+light_range = 8.0
+
+[node name="ProbeHelm1" type="ReflectionProbe" parent="."]
+position = Vector3(30, -0.68, -7.65)
+size = Vector3(7.6, 4.6, 5.3)
+origin_offset = Vector3(0, 0, 0)
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="LampHelm20" parent="." instance=ExtResource("pendant")]
+position = Vector3(30, -1.68, -14.42)
+drop = 0.6
+energy = 2.6
+light_range = 8.0
+
+[node name="ProbeHelm2" type="ReflectionProbe" parent="."]
+position = Vector3(30, -2.87, -12.75)
+size = Vector3(7.6, 4.6, 5.3)
+origin_offset = Vector3(0, 0, 0)
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="LampHelm30" parent="." instance=ExtResource("pendant")]
+position = Vector3(30, -3.88, -19.52)
+drop = 0.6
+energy = 2.6
+light_range = 8.0
+
+[node name="ProbeHelm3" type="ReflectionProbe" parent="."]
+position = Vector3(30, -5.07, -17.85)
+size = Vector3(7.6, 4.6, 5.3)
+origin_offset = Vector3(0, 0, 0)
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="LampHelm40" parent="." instance=ExtResource("pendant")]
+position = Vector3(30, -6.51, -25.73)
+drop = 0.6
+energy = 2.6
+light_range = 8.0
+
+[node name="ProbeHelm4" type="ReflectionProbe" parent="."]
+position = Vector3(30, -7.7, -23.775)
+size = Vector3(7.6, 4.6, 6.95)
+origin_offset = Vector3(0, 0, 0)
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="Chart" parent="." instance=ExtResource("d_chart")]
+position = Vector3(-30, 4.84, 0)
+rotation_degrees = Vector3(0, 0, 0)
+doors = [{"floor": 0, "side": "S", "at": 1.65, "leaf": false}, {"floor": 7, "side": "E", "at": 11.51, "leaf": false}]
+
+[node name="LampChart00" parent="." instance=ExtResource("pendant")]
+position = Vector3(-30, 8.74, -1.28)
+drop = 0.45
+energy = 3.0
+light_range = 8.0
+
+[node name="ProbeChart0" type="ReflectionProbe" parent="."]
+position = Vector3(-30, 7.44, -1.28)
+size = Vector3(7.6, 3.2, 6.18)
+origin_offset = Vector3(0, 0, 0)
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="LampChart10" parent="." instance=ExtResource("pendant")]
+position = Vector3(-30, 11.84, -2.37)
+drop = 0.45
+energy = 3.0
+light_range = 8.0
+
+[node name="ProbeChart1" type="ReflectionProbe" parent="."]
+position = Vector3(-30, 10.54, -2.45)
+size = Vector3(7.6, 3.2, 6.8)
+origin_offset = Vector3(0, 0, 0)
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="LampChart20" parent="." instance=ExtResource("pendant")]
+position = Vector3(-30, 14.94, -3.85)
+drop = 0.45
+energy = 3.0
+light_range = 8.0
+
+[node name="ProbeChart2" type="ReflectionProbe" parent="."]
+position = Vector3(-30, 13.64, -3.935)
+size = Vector3(7.6, 3.2, 6.81)
+origin_offset = Vector3(0, 0, 0)
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="LampChart30" parent="." instance=ExtResource("pendant")]
+position = Vector3(-30, 18.04, -5.33)
+drop = 0.45
+energy = 3.0
+light_range = 8.0
+
+[node name="ProbeChart3" type="ReflectionProbe" parent="."]
+position = Vector3(-30, 16.74, -5.415)
+size = Vector3(7.6, 3.2, 6.79)
+origin_offset = Vector3(0, 0, 0)
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="LampChart40" parent="." instance=ExtResource("pendant")]
+position = Vector3(-30, 21.14, -6.82)
+drop = 0.45
+energy = 3.0
+light_range = 8.0
+
+[node name="ProbeChart4" type="ReflectionProbe" parent="."]
+position = Vector3(-30, 19.84, -6.905)
+size = Vector3(7.6, 3.2, 6.79)
+origin_offset = Vector3(0, 0, 0)
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="LampChart50" parent="." instance=ExtResource("pendant")]
+position = Vector3(-30, 24.24, -8.31)
+drop = 0.45
+energy = 3.0
+light_range = 8.0
+
+[node name="ProbeChart5" type="ReflectionProbe" parent="."]
+position = Vector3(-30, 22.94, -8.385)
+size = Vector3(7.6, 3.2, 6.81)
+origin_offset = Vector3(0, 0, 0)
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="LampChart60" parent="." instance=ExtResource("pendant")]
+position = Vector3(-30, 27.34, -9.79)
+drop = 0.45
+energy = 3.0
+light_range = 8.0
+
+[node name="ProbeChart6" type="ReflectionProbe" parent="."]
+position = Vector3(-30, 26.04, -9.875)
+size = Vector3(7.6, 3.2, 6.81)
+origin_offset = Vector3(0, 0, 0)
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="LampChart70" parent="." instance=ExtResource("pendant")]
+position = Vector3(-30, 30.33, -9.58)
+drop = 0.45
+energy = 3.0
+light_range = 8.0
+
+[node name="LampChart71" parent="." instance=ExtResource("pendant")]
+position = Vector3(-30, 30.33, -12.96)
+drop = 0.45
+energy = 3.0
+light_range = 8.0
+
+[node name="ProbeChart7" type="ReflectionProbe" parent="."]
+position = Vector3(-30, 29.14, -11.35)
+size = Vector3(7.6, 4.6, 6.8)
+origin_offset = Vector3(0, 0, 0)
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="StationStoresInner" parent="." instance=ExtResource("station")]
+position = Vector3(-3.461, 3.46, -32.262)
+rotation_degrees = Vector3(0, -85.676, 0)
+
+[node name="StationChartMiddle" parent="." instance=ExtResource("station")]
+position = Vector3(-29.699, 31.53, -17.917)
+rotation_degrees = Vector3(0, 111.531, 0)
+
+[node name="Loopstores_inner0" type="CSGBox3D" parent="."]
+transform = Transform3D(0.9161, -0.07294, 0.39416, -0.3948, 0.0059, 0.91873, -0.0693, -0.99735, -0.02339, -5.647562120880606, -5.714979183634296, -36.81045602979707)
+size = Vector3(4.5, 1.2, 12.1)
+material = ExtResource("loop")
+
+[node name="Loopstores_inner1" type="CSGBox3D" parent="."]
+transform = Transform3D(0.9161, -0.0112, 0.4007, -0.3948, 0.1477, 0.9068, -0.0693, -0.989, 0.1309, -0.8688, 5.2602, -36.1641)
+size = Vector3(4.5, 1.2, 12.1)
+material = ExtResource("loop")
+
+[node name="Loopstores_inner2" type="CSGBox3D" parent="."]
+transform = Transform3D(0.9161, 0.05081, 0.39762, -0.3948, 0.28596, 0.87312, -0.0693, -0.95692, 0.28205, 3.9307576249148415, 15.961138474182803, -33.68142669432259)
+size = Vector3(4.5, 1.2, 12.1)
+material = ExtResource("loop")
+
+[node name="Loopchart_inner0" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.4007, -0.28565, 0.87053, -0.3948, 0.91123, 0.11722, -0.8268, -0.29675, -0.47796, -52.110070479463275, 4.104888728993997, 11.124937906967794)
+size = Vector3(4.5, 1.2, 12.1)
+material = ExtResource("loop")
+
+[node name="Loopchart_inner1" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.4007, -0.1478, 0.9042, -0.3948, 0.9184, -0.0249, -0.8268, -0.367, -0.4264, -41.4403, 4.6598999999999995, 5.6879)
+size = Vector3(4.5, 1.2, 12.1)
+material = ExtResource("loop")
+
+[node name="Loopchart_inner2" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.4007, -0.0064, 0.91618, -0.3948, 0.90354, -0.16642, -0.8268, -0.42844, -0.36461, -30.496103136942075, 3.509679940198623, 0.9322861984397735)
+size = Vector3(4.5, 1.2, 12.1)
+material = ExtResource("loop")
+
+[node name="Loopchart_middle0" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.9162, 0.02804, -0.39975, 0.1729, 0.92758, -0.33111, 0.3615, -0.3725, -0.85468, -26.760178999214414, 40.619837111152, -8.89579351322521)
+size = Vector3(5, 1.2, 12.1)
+material = ExtResource("loop")
+
+[node name="Loopchart_middle1" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.9162, -0.0136, -0.4005, 0.1729, 0.8882, -0.4256, 0.3615, -0.4592, -0.8114, -31.566, 36.0755, -18.9013)
+size = Vector3(5, 1.2, 12.1)
+material = ExtResource("loop")
+
+[node name="Loopchart_middle2" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.9162, -0.0551, -0.39692, 0.1729, 0.83923, -0.5155, 0.3615, -0.54094, -0.75935, -36.3548657500459, 30.42383541039325, -28.334317432387934)
+size = Vector3(5, 1.2, 12.1)
+material = ExtResource("loop")
+
+[node name="Loophelm_middle0" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.9821, 0.01306, -0.18776, 0.1729, -0.33142, -0.92751, -0.0743, -0.94345, 0.32322, 31.50318611065168, 10.55369093624512, -1.3751234315306888)
+size = Vector3(5, 1.2, 12.1)
+material = ExtResource("loop")
+
+[node name="Loophelm_middle1" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.9821, -0.0065, -0.1881, 0.1729, -0.4259, -0.8881, -0.0743, -0.9048, 0.4194, 29.246, -0.3498000000000001, 3.0846)
+size = Vector3(5, 1.2, 12.1)
+material = ExtResource("loop")
+
+[node name="Loophelm_middle2" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.9821, -0.02599, -0.18641, 0.1729, -0.51578, -0.83909, -0.0743, -0.85638, 0.51105, 26.996917501834194, -10.722317311978205, 8.672346289564747)
+size = Vector3(5, 1.2, 12.1)
+material = ExtResource("loop")
+
+[node name="Quay" type="CSGBox3D" parent="."]
+position = Vector3(-1, -0.11, 5.2)
+size = Vector3(64, 0.2, 3)
+use_collision = true
+material = ExtResource("deck")
+
+[node name="QuayStores" type="CSGBox3D" parent="."]
+position = Vector3(0, -0.11, 2.2)
+size = Vector3(1.6, 0.2, 3.3)
+use_collision = true
+material = ExtResource("deck")
+
+[node name="QuayHelm" type="CSGBox3D" parent="."]
+position = Vector3(31.3, -0.11, 6.55)
+size = Vector3(3.7, 0.2, 2.7)
+use_collision = true
+material = ExtResource("deck")
+
+[node name="QuayChart" type="CSGBox3D" parent="."]
+position = Vector3(-37.3, -0.11, 6.6)
+size = Vector3(9.8, 0.2, 3)
+use_collision = true
+material = ExtResource("deck")
+
+[node name="QuayChartGangway" type="CSGBox3D" parent="."]
+position = Vector3(-40.243, -0.11, 8.393)
+rotation_degrees = Vector3(0, 25.86, 0)
+size = Vector3(1.1, 0.2, 2.4)
+use_collision = true
+material = ExtResource("deck")
+
+[node name="QuayChartLanding" type="CSGBox3D" parent="."]
+position = Vector3(-39.314, -0.11, 10.31)
+rotation_degrees = Vector3(0, 25.86, 0)
+size = Vector3(2.6, 0.2, 2)
+use_collision = true
+material = ExtResource("deck")
+
+[node name="CrateA" parent="." instance=ExtResource("crate")]
+position = Vector3(-2.4, 0, -3.6)
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="CrateB" parent="." instance=ExtResource("crate")]
+position = Vector3(-2.5, 0, -5.1)
+rotation_degrees = Vector3(0, -4, 0)
+
+[node name="ChairA" parent="." instance=ExtResource("arm")]
+position = Vector3(1.6, 1.73, -14.3)
+rotation_degrees = Vector3(0, 100, 0)
+
+[node name="ChairH" parent="." instance=ExtResource("arm")]
+position = Vector3(28.6, -9.21, -23.6)
+rotation_degrees = Vector3(0, 30, 0)
+
+[node name="ChairH2" parent="." instance=ExtResource("chair")]
+position = Vector3(31.4, -2.19, -7.5)
+rotation_degrees = Vector3(0, 200, 0)
+
+[node name="ChairC" parent="." instance=ExtResource("arm")]
+position = Vector3(-30.4, 12.14, -2.6)
+rotation_degrees = Vector3(0, 60, 0)
+
+[node name="ChairC8" parent="." instance=ExtResource("chair")]
+position = Vector3(-28.8, 27.64, -12.6)
+rotation_degrees = Vector3(0, 20, 0)
+
+[node name="StoresEntry" type="Marker3D" parent="."]
+position = Vector3(0.3, 1.72, -0.9)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0.6, 2.52, -14)
+fov = 60.0
+
+[node name="StoresSlot" type="Marker3D" parent="."]
+position = Vector3(-1.5, 3.35, -10.6)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(3.2, 2.82, -17)
+fov = 60.0
+
+[node name="StoresSeat" type="Marker3D" parent="."]
+position = Vector3(1.4, 2.93, -14.3)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(6, 1.92, -15.5)
+fov = 60.0
+
+[node name="StoresGlass" type="Marker3D" parent="."]
+position = Vector3(-1.2, 5.08, -20.4)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0.3, 4.82, -30)
+fov = 60.0
+
+[node name="StoresBack" type="Marker3D" parent="."]
+position = Vector3(0.8, 5.08, -27.5)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-0.8, 2.12, -8)
+fov = 60.0
+
+[node name="StoresRiser" type="Marker3D" parent="."]
+position = Vector3(0.8, 1.7, -5.2)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-0.6, 1.12, -9.9)
+fov = 60.0
+
+[node name="HelmEntry" type="Marker3D" parent="."]
+position = Vector3(28.4, 1.62, -0.7)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(30.4, -2.9, -12)
+fov = 60.0
+
+[node name="HelmSlot" type="Marker3D" parent="."]
+position = Vector3(31.3, -2.76, -14.4)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(26, -4.8, -12.5)
+fov = 60.0
+
+[node name="HelmEdge" type="Marker3D" parent="."]
+position = Vector3(29.2, -2.76, -14.7)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(28, -9.4, -24)
+fov = 60.0
+
+[node name="HelmGlass" type="Marker3D" parent="."]
+position = Vector3(31, -7.59, -21.3)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(29.4, -9, -29)
+fov = 60.0
+
+[node name="HelmBack" type="Marker3D" parent="."]
+position = Vector3(28.5, -7.59, -26)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(30.8, -3.4, -12)
+fov = 60.0
+
+[node name="HelmSeat" type="Marker3D" parent="."]
+position = Vector3(29.1, -5.37, -19.6)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(25, -6.6, -19.6)
+fov = 60.0
+
+[node name="ChartEntry" type="Marker3D" parent="."]
+position = Vector3(-28.8, 7.56, 1.2)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-31.2, 7.24, -4)
+fov = 60.0
+
+[node name="ChartSlot" type="Marker3D" parent="."]
+position = Vector3(-28.6, 13.76, -5.9)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-31.6, 12.74, -1.2)
+fov = 60.0
+
+[node name="ChartClimb" type="Marker3D" parent="."]
+position = Vector3(-32.15, 14.14, -3.2)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-31.6, 14.64, -7.5)
+fov = 60.0
+
+[node name="ChartTop" type="Marker3D" parent="."]
+position = Vector3(-29, 29.26, -8.7)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-30.6, 30.04, -14)
+fov = 60.0
+
+[node name="ChartDown" type="Marker3D" parent="."]
+position = Vector3(-31.1, 29.26, -13.9)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-32.6, 25.44, -9.6)
+fov = 60.0
+
+[node name="ChartMid" type="Marker3D" parent="."]
+position = Vector3(-28, 19.96, -9.7)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-31.6, 19.14, -4.6)
+fov = 60.0
+
+[node name="OutStores" type="Marker3D" parent="."]
+position = Vector3(34, 6, -14)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(0, 3.5, -15)
+fov = 50.0
+
+[node name="OutHelm" type="Marker3D" parent="."]
+position = Vector3(-8, -12, -22)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(30, -4, -14)
+fov = 50.0
+
+[node name="OutChart" type="Marker3D" parent="."]
+position = Vector3(-58, 3, 12)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-31, 19, -7)
+fov = 60.0
+
+[node name="StoresLobby" type="Marker3D" parent="."]
+position = Vector3(-6.25, 5.08, -27.1)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-5.9, 4.66, -32.5)
+fov = 60.0
+
+[node name="HelmPassage" type="Marker3D" parent="."]
+position = Vector3(35.3, 1.62, 5.6)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(35.2, 1.1, -3.5)
+fov = 60.0
+
+[node name="HelmIn" type="Marker3D" parent="."]
+position = Vector3(35.6, 1.62, -3)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(30, 1.2, -3.4)
+fov = 60.0
+
+[node name="FootStairUp" type="Marker3D" parent="."]
+position = Vector3(-38.558, 1.62, 11.754)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-31.904, 5.658, 8.529)
+fov = 70.0
+
+[node name="FootStairDown" type="Marker3D" parent="."]
+position = Vector3(-28.892, 7.56, 7.069)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-34.467, 3.576, 9.771)
+fov = 70.0
+
+[node name="FootStairSide" type="Marker3D" parent="."]
+position = Vector3(-33.743, 4.59, 9.087)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-30.518, 4.809, 12.302)
+fov = 60.0
+
+[node name="CrownStairUp" type="Marker3D" parent="."]
+position = Vector3(-24.049, 29.26, -11.756)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-25.931, 31.863, -16.527)
+fov = 70.0
+
+[node name="CrownStairDown" type="Marker3D" parent="."]
+position = Vector3(-26.802, 33.15, -18.737)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-25.242, 30.396, -14.781)
+fov = 70.0
+
+[node name="CrownStairSide" type="Marker3D" parent="."]
+position = Vector3(-25.751, 31.205, -15.253)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-22.301, 31.418, -18.226)
+fov = 60.0
+
+[node name="FootLobby" type="Marker3D" parent="."]
+position = Vector3(-28.566, 7.56, 6.911)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-28.5, 7.14, -1)
+fov = 60.0
+
+[node name="OutStoresEnd" type="Marker3D" parent="."]
+position = Vector3(-15, 7, -44)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-3, 4.4, -29)
+fov = 55.0
+
+[node name="OutChartFoot" type="Marker3D" parent="."]
+position = Vector3(-22, 5, 22)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-34, 4, 6)
+fov = 60.0
+
+[node name="OutChartCrown" type="Marker3D" parent="."]
+position = Vector3(-14, 32, -6)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(-28, 29, -14)
+fov = 60.0
+
+[node name="OutHelmFoot" type="Marker3D" parent="."]
+position = Vector3(44, 4, 11)
+script = ExtResource("marker")
+aim = true
+aim_at = Vector3(32, 1.5, 0)
+fov = 60.0
+
+[node name="WpS1" type="Marker3D" parent="."]
+position = Vector3(0, 0, -2)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 1
+
+[node name="WpS2" type="Marker3D" parent="."]
+position = Vector3(0, 1.73, -12)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 2
+
+[node name="WpS3" type="Marker3D" parent="."]
+position = Vector3(0, 3.46, -28.4)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 3
+
+[node name="WpSLobby" type="Marker3D" parent="."]
+position = Vector3(-6.1, 3.46, -29.5)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 4
+
+[node name="WpSStation" type="Marker3D" parent="."]
+position = Vector3(-4.4, 3.46, -32.3)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 5
+
+[node name="WpS0" type="Marker3D" parent="."]
+position = Vector3(0, 0, -1.2)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 6
+
+[node name="WpHPassage" type="Marker3D" parent="."]
+position = Vector3(35.2, 0, 2)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 7
+
+[node name="WpH1" type="Marker3D" parent="."]
+position = Vector3(30, 0, -1.2)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 8
+
+[node name="WpH2" type="Marker3D" parent="."]
+position = Vector3(30, -2.19, -8.6)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 9
+
+[node name="WpH3" type="Marker3D" parent="."]
+position = Vector3(30, -4.38, -12.6)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 10
+
+[node name="WpH4" type="Marker3D" parent="."]
+position = Vector3(30, -6.57, -19)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 11
+
+[node name="WpH5" type="Marker3D" parent="."]
+position = Vector3(30, -9.21, -26)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 12
+
+[node name="WpH0" type="Marker3D" parent="."]
+position = Vector3(35, 0, -3)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 13
+
+[node name="WpC1" type="Marker3D" parent="."]
+position = Vector3(-30, 5.94, -1)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 14
+
+[node name="WpC2" type="Marker3D" parent="."]
+position = Vector3(-30, 9.04, -4.9)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 15
+
+[node name="WpC3" type="Marker3D" parent="."]
+position = Vector3(-30, 12.14, -2)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 16
+
+[node name="WpC4" type="Marker3D" parent="."]
+position = Vector3(-30, 15.24, -7.8)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 17
+
+[node name="WpC5" type="Marker3D" parent="."]
+position = Vector3(-30, 18.34, -6)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 18
+
+[node name="WpC6" type="Marker3D" parent="."]
+position = Vector3(-30, 21.44, -10.6)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 19
+
+[node name="WpC7" type="Marker3D" parent="."]
+position = Vector3(-30, 24.54, -9)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 20
+
+[node name="WpC8" type="Marker3D" parent="."]
+position = Vector3(-30, 27.64, -13.6)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 21
+
+[node name="WpCStation" type="Marker3D" parent="."]
+position = Vector3(-28.862, 31.53, -18.247)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 22
+
+[node name="WpC0" type="Marker3D" parent="."]
+position = Vector3(-29.6, 5.94, -1)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 23
+
+[node name="WpCFoot" type="Marker3D" parent="."]
+position = Vector3(-39.348, 0, 10.238)
+script = ExtResource("marker")
+kind = "waypoint"
+order = 24

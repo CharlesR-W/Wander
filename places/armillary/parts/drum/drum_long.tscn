@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+; Written by from_design.py. Put it at (-9.79, -7.09, 39.18) in the ship; the turn is already in it.
+[ext_resource type="Script" path="res://places/armillary/parts/drum/drum.gd" id="d"]
+[ext_resource type="Script" path="res://places/armillary/parts/drum/drum_link.gd" id="l"]
+
+[node name="DrumLong" type="Node3D"]
+rotation_degrees = Vector3(0, 165.964, 0)
+script = ExtResource("d")
+lean = -9.96
+length = 30.01
+slot_angle = -168.0
+slot_width = 60.0
+glass_end = "end"
+floors = [{"level": -2.08, "finish": "boards", "run": [-3, 9.85]}, {"level": -3.81, "finish": "cork", "run": [9.85, 19.71]}, {"level": -5.54, "finish": "cork", "run": [19.71, 33]}]
+stairs = [{"run": [9.85, 12.65], "level": -2.08, "top": -3.81, "across": -1.6, "width": 1.3, "open": false}, {"run": [19.71, 22.51], "level": -3.81, "top": -5.54, "across": 1.6, "width": 1.3, "open": false}]
+doors = [{"floor": 0, "side": "S", "at": 0}, {"floor": 2, "side": "E", "at": 27.3, "leaf": false}]
+berths = [{"edge": 1, "across": [-1.9, 0.1]}]
+collar_start = true
+collar_end = true
+
+[node name="ToInnerCar" type="Node3D" parent="."]
+script = ExtResource("l")
+rooms = [{"p": [[3.925, 33.392], [4.024, 32.076], [4.62, 32.076], [5.9, 32.076], [5.9, 33.392]], "level": -5.54, "glass": [3, 4]}, {"p": [[4.62, 32.076], [5.9, 32.076], [5.9, 28.0], [4.62, 28.0]], "level": -5.54, "glass": [1]}, {"p": [[4.17, 28.0], [5.9, 28.0], [5.9, 26.6], [4.17, 26.6]], "finish": "lino", "level": -5.54, "glass": [1, 2]}]
+openings = [{"a": [4.012, 32.236], "b": [3.937, 33.233], "level": -5.54, "trim": true}, {"a": [4.65, 32.076], "b": [5.87, 32.076], "level": -5.54, "h": 2.35}, {"a": [4.65, 28.0], "b": [5.87, 28.0], "level": -5.54, "h": 2.35}, {"a": [4.17, 26.8], "b": [4.17, 27.8], "level": -5.54}]

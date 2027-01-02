@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+; Written by from_design.py. Put it at (27.73, 71.26, 19.83) in the ship; the turn is already in it.
+[ext_resource type="Script" path="res://places/armillary/parts/drum/drum.gd" id="d"]
+[ext_resource type="Script" path="res://places/armillary/parts/drum/drum_link.gd" id="l"]
+
+[node name="DrumChart" type="Node3D"]
+rotation_degrees = Vector3(0, -125.569, 0)
+script = ExtResource("d")
+lean = 64.43
+length = 30.00
+slot_angle = -120.5
+slot_width = 60.0
+glass_end = "end"
+floors = [{"level": 1.1, "finish": "boards"}, {"level": 4.2, "finish": "cork", "notch": ["W", 0.26, 4.23, 1.6]}, {"level": 7.3, "finish": "boards", "notch": ["E", 1.74, 5.71, 1.6]}, {"level": 10.4, "finish": "cork", "notch": ["W", 3.23, 7.2, 1.6]}, {"level": 13.5, "finish": "boards", "notch": ["E", 4.71, 8.68, 1.6]}, {"level": 16.6, "finish": "cork", "notch": ["W", 6.19, 10.16, 1.6]}, {"level": 19.7, "finish": "boards", "notch": ["E", 7.67, 11.64, 1.6]}, {"level": 22.8, "finish": "cork", "notch": ["W", 9.16, 13.13, 1.6]}]
+stairs = [{"run": [-0.67, 4.23], "level": 1.1, "top": 4.2, "across": -2.15, "width": 1.0, "open": true}, {"run": [0.81, 5.71], "level": 4.2, "top": 7.3, "across": 2.15, "width": 1.0, "open": true}, {"run": [2.29, 7.2], "level": 7.3, "top": 10.4, "across": -2.15, "width": 1.0, "open": true}, {"run": [3.78, 8.68], "level": 10.4, "top": 13.5, "across": 2.15, "width": 1.0, "open": true}, {"run": [5.26, 10.16], "level": 13.5, "top": 16.6, "across": -2.15, "width": 1.0, "open": true}, {"run": [6.74, 11.64], "level": 16.6, "top": 19.7, "across": 2.15, "width": 1.0, "open": true}, {"run": [8.22, 13.13], "level": 19.7, "top": 22.8, "across": -2.15, "width": 1.0, "open": true}]
+doors = [{"floor": 0, "side": "S", "at": 1.65, "leaf": false}, {"floor": 7, "side": "E", "at": 11.51, "leaf": false}]
+berths = []
+collar_start = true
+collar_end = true
+
+[node name="ToInnerCar" type="Node3D" parent="."]
+script = ExtResource("l")
+flights = [{"a": [-7.883, -11.427], "b": [0.658, -7.287], "w": 1.3, "level": -4.84, "top": 1.1}]
+rooms = [{"p": [[-9.521, -11.488], [-8.171, -10.834], [-7.6, -12.012], [-8.95, -12.666]], "level": -4.84, "finish": "lino", "glass": [2, 3]}, {"p": [[1.0, -3.4], [2.3, -3.4], [2.3, -7.85], [1.0, -7.85]], "level": 1.1, "glass": [1, 2]}, {"p": [[0.375, -6.702], [0.942, -7.872], [1.0, -7.844], [1.0, -6.399]], "level": 1.1, "glass": []}]
+openings = [{"a": [-9.341, -11.401], "b": [-8.441, -10.965], "level": -4.84, "trim": true}, {"a": [-8.154, -10.869], "b": [-7.613, -11.985], "level": -4.84, "h": 2.35}, {"a": [0.388, -6.729], "b": [0.929, -7.845], "level": 1.1, "h": 2.35}, {"a": [1.0, -6.429], "b": [1.0, -7.814], "level": 1.1, "h": 2.35}, {"a": [1.15, -3.4], "b": [2.15, -3.4], "level": 1.1}]
+
+[node name="ToMiddleCar" type="Node3D" parent="."]
+script = ExtResource("l")
+flights = [{"a": [5.676, 12.454], "b": [3.381, 18.272], "w": 1.3, "level": 22.8, "top": 26.69}]
+rooms = [{"p": [[1.859, 19.283], [2.409, 17.888], [3.986, 18.51], [3.436, 19.906]], "level": 26.69, "finish": "lino", "glass": [2, 3]}, {"p": [[4.18, 10.86], [4.18, 12.16], [7.006, 12.16], [7.006, 10.86]], "level": 22.8, "glass": [2, 3]}, {"p": [[5.072, 12.216], [6.281, 12.693], [6.491, 12.16], [5.094, 12.16]], "level": 22.8, "glass": []}]
+openings = [{"a": [2.299, 18.167], "b": [1.932, 19.097], "level": 26.69, "trim": true}, {"a": [2.805, 18.044], "b": [3.958, 18.499], "level": 26.69, "h": 2.35}, {"a": [5.1, 12.227], "b": [6.253, 12.682], "level": 22.8, "h": 2.35}, {"a": [5.124, 12.16], "b": [6.461, 12.16], "level": 22.8, "h": 2.35}, {"a": [4.18, 11.01], "b": [4.18, 12.01], "level": 22.8}]
