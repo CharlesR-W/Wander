@@ -70,7 +70,13 @@ function inQuad(q, x, z, tol) {
 const inShape = (r, x, z, tol = 0.001) => (r.quad ? inQuad(r.quad, x, z, tol) : inRect(r, x, z, tol) && (!r.quads || r.quads.some((q) => inQuad(q, x, z, tol))));
 const areaOf = (s) => s.area ?? s.w * s.d;
 const outline = (s) => (!s.quads ? [[s.x0, s.z0], [s.x1, s.z0], [s.x1, s.z1], [s.x0, s.z1]] : s.arc
-  ? [s.quads[0][0], ...s.quads.map((q) => q[1]), ...[...s.quads].reverse().map((q) => q[2]), s.quads[0][3]] : s.quads[0]);
+  ? [s.quads[0][0], ...s.quads.map((q) => q[1]), ...[...s.quads].reverse().map((q) => q[2]), s.quads[0][3]] : s.quads.length > 1 ? [...s.quads.flatMap((q) => [q[3], q[0]]), ...[...s.quads].reverse().flatMap((q) => [q[1], q[2]])] : s.quads[0]);
+// A shell's silhouette on a plane: the hull of its two end circles (or of a globe's outline). proj: [x, y, z] -> [a, b]
+function hull(pts) {
+  const P = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]), cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const half = (L) => L.reduce((h, p) => { while (h.length > 1 && cr(h[h.length - 2], h[h.length - 1], p) <= 0) h.pop(); h.push(p); return h; }, []).slice(0, -1);
+  return [...half(P), ...half(P.reverse())];
+}
 const gatePt = (g, u, v) => [g.p[0] + g.t[0] * u + g.n[0] * v, g.p[1] + g.t[1] * u + g.n[1] * v];
 const lerp2 = (a, b, f) => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
 const compass = (dx, dz) => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(((Math.atan2(dx, -dz) * 180 / Math.PI + 360) % 360) / 45) % 8];
@@ -286,6 +292,12 @@ function renderPlan() {
       o += `<path d="${D(path)}Z ${st.hole ? D(hole) + 'Z' : ''}" fill="${LANDMARK}" fill-opacity=".1" fill-rule="evenodd" stroke="${LANDMARK}" stroke-opacity=".5" stroke-dasharray="6 3"><title>${esc(st.label)}</title></path>`;
     } else o += `<path d="${D(path)}" stroke="${LANDMARK}" stroke-width="${Math.max(2, st.thickness * k)}" stroke-opacity=".28" fill="none" stroke-linejoin="round"><title>${esc(st.label)}</title></path><path d="${D(path)}" stroke="${LANDMARK}" stroke-width=".8" stroke-opacity=".7" stroke-dasharray="6 3" fill="none"/>`;
   }
+  for (const sh of m.shells || []) {
+    const t = `<title>${esc(sh.label)}</title>`;
+    if (sh.shape === 'globe') { o += `<circle cx="${X(sh.centre[0])}" cy="${Z(sh.centre[2])}" r="${sh.radius * k}" fill="${GLASS}" fill-opacity=".12" stroke="${INK2}" stroke-width="1.2">${t}</circle>`; continue; }
+    o += `<path d="${D(hull(sh.rims.flat().map((p) => [p[0], p[2]])))}Z" fill="#fff" fill-opacity=".55" stroke="${INK2}" stroke-width="1.4">${t}</path>`;
+    if (sh.slot) o += `<path d="${D(sh.slot.map((p) => [p[0], p[2]]))}Z" fill="${GLASS}" fill-opacity=".3" stroke="${GLASS}" stroke-width=".8"/>`;
+  }
   // spaces
   const order = [...m.spaces].sort((a, b) => (a.kind === 'outdoor' ? 0 : 1) - (b.kind === 'outdoor' ? 0 : 1) || a.level - b.level || depth(a, sp) - depth(b, sp));
   for (const s of order) {
@@ -327,6 +339,7 @@ function renderPlan() {
   }
   // walls (cut at 1.2 m above each floor), rails
   for (const w of m.walls) {
+    if (w.skin) continue;
     const s = sp[w.space], vis = visibleAt(s);
     const base = isStair(s) ? Math.min(s.level, s.top) : s.level, cut = base + (w.rail ? 0.5 : 1.2);
     if (w.a) {
@@ -351,6 +364,7 @@ function renderPlan() {
   }
   // blocks: solid masses standing in spaces (drawn whole, as a filled outline)
   for (const b of m.blocks || []) {
+    if (b.quad) { o += `<path d="${D(b.quad)}Z" fill="${BLOCKC}" stroke="${BLOCKS}" stroke-width="1" opacity="${visibleAt(sp[b.space]) ? 0.92 : 0.15}"><title>${esc(b.label || b.id)}: ${f1(b.w)} × ${f1(b.d)} m, ${f2(b.h)} m high</title></path>`; continue; }
     const s = sp[b.space], vis = visibleAt(s), x = X(b.x0), y = Z(b.z0), w = (b.x1 - b.x0) * k, h = (b.z1 - b.z0) * k;
     o += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${BLOCKC}" stroke="${BLOCKS}" stroke-width="1" opacity="${vis ? 0.92 : 0.15}"><title>${esc(b.label || b.id)}: ${f1(b.x1 - b.x0)} × ${f1(b.z1 - b.z0)} m, ${f2(b.h)} m high</title></rect>`;
   }
@@ -404,7 +418,7 @@ function renderPlan() {
   const P = m.route.pts.map((p) => [X(p.x), Z(p.z)]), ride = m.route.pts.map((p) => p.ride !== undefined);
   for (const c of m.cars) {   // car links, ridden on the route or not
     const [a, b] = c.spots.map((v) => [X(v[0]), Z(v[2])]);
-    o += `<g><title>${esc(c.label)}: ${esc(sp[c.a].label)} ↔ ${esc(sp[c.b].label)}, ${secs(c.time)}</title><path d="M${a[0]} ${a[1]} L${b[0]} ${b[1]}" stroke="${ROUTE}" stroke-width="2" stroke-dasharray="1.5 5" stroke-linecap="round"/>${[a, b].map((v) => `<circle cx="${v[0]}" cy="${v[1]}" r="4" fill="#fff" stroke="${ROUTE}" stroke-width="1.6"/>`).join('')}</g>`;
+    o += `<g><title>${esc(c.label)}: ${esc(sp[c.a].label)} ↔ ${esc(sp[c.b].label)}, ${secs(c.time)}</title><path d="${D(Array.from({ length: c.around ? 25 : 2 }, (_, i, n = c.around ? 24 : 1) => { const r = rideAt(c, ...c.spots, i / n); return [r[0], r[2]]; }))}" fill="none" stroke="${ROUTE}" stroke-width="2" stroke-dasharray="1.5 5" stroke-linecap="round"/>${[a, b].map((v) => `<circle cx="${v[0]}" cy="${v[1]}" r="4" fill="#fff" stroke="${ROUTE}" stroke-width="1.6"/>`).join('')}</g>`;
   }
   o += `<path d="${P.map((p, i) => `${i && !ride[i] ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ')}" stroke="#fff" stroke-width="5" fill="none" stroke-linejoin="round" opacity=".7"/>`;
   o += `<path d="${P.map((p, i) => `${i && !ride[i] ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ')}" stroke="${ROUTE}" stroke-width="2.4" fill="none" stroke-linejoin="round"/>`;
@@ -679,6 +693,9 @@ function renderSections() {
       const us = seen.map((p) => p[0]), a = Math.min(...us), b = Math.max(...us);
       far.push({ S, d: Math.max(...seen.map((p) => p[1])), poly: [[a, lo], [b, lo], [b, hi], [a, hi]] });
     }
+    const shells = (m.shells || []).filter((sh) => sh.shape !== 'globe').map((sh) => { const c = sh.rims.flat().map((p) => [...proj(p[0], p[2]), p[1]]); return { sh, near: Math.min(...c.map((p) => p[1])), d: Math.max(...c.map((p) => p[1])), poly: hull(c.map((p) => [p[0], p[2]])) }; })
+      .filter((f) => f.d > 0).sort((a, b) => b.d - a.d);
+    shells.forEach((f) => f.poly.forEach(([, y]) => { ymin = Math.min(ymin, y); ymax = Math.max(ymax, y); }));
     far.sort((a, b) => b.d - a.d);
     far.forEach((f) => f.poly.forEach(([, y]) => { ymin = Math.min(ymin, y); ymax = Math.max(ymax, y); }));
     m.structures.forEach((st) => st.path.forEach((p) => { ymin = Math.min(ymin, p[1] - st.thickness / 2); ymax = Math.max(ymax, p[1] + st.thickness / 2); }));
@@ -697,6 +714,9 @@ function renderSections() {
       o += `<path d="M${padL} ${Y(m.ground)} H${X(L)}" stroke="#93a9b8" stroke-width="1.5" stroke-dasharray="7 4"/>`;
       o += `<text x="${X(L) - 4}" y="${Y(m.ground) - 5}" font-size="11" text-anchor="end" fill="#6f8797">snow ${lvl(m.ground)}</text>`;
     }
+    const shellPath = ({ sh, poly, near }, fill, op) => `<path d="${poly.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join(' ')}Z" fill="${fill}" stroke="${INK2}" stroke-width="${near <= 0 ? 1.6 : 0.8}" opacity="${op}"><title>${esc(sh.label)}</title></path>`;
+    for (const f of shells) o += shellPath(f, '#fff', f.near <= 0 ? 0.9 : 0.5);
+    for (const sh of m.shells || []) if (sh.shape === 'globe') { const [u, beyond] = proj(sh.centre[0], sh.centre[2]), r2 = sh.radius ** 2 - (beyond < 0 ? beyond ** 2 : 0); if (r2 > 0) o += `<circle cx="${X(u)}" cy="${Y(sh.centre[1])}" r="${Math.sqrt(r2) * s}" fill="${GLASS}" fill-opacity=".1" stroke="${INK2}" stroke-width="1.2"/>`; }
     for (const { S, poly } of far) o += `<path d="${poly.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join(' ')}Z" fill="${mix(fillOf(S), PAPER, 0.45)}" stroke="${FAINT}" stroke-width=".8"><title>${esc(S.label)} (beyond the cut)</title></path>`;
     const stLabels = [];
     for (const st of m.structures) {
@@ -738,8 +758,11 @@ function renderSections() {
         const [ya, yb] = [u0, u1].map((u) => floorAtS(S, ax + ux * u, az + uz * u)), band = (e0, e1, fill, op) => `<path d="M${x0} ${Y(ya + e0)} L${x1} ${Y(yb + e0)} L${x1} ${Y(yb + e1)} L${x0} ${Y(ya + e1)}Z" fill="${fill}" opacity="${op}"/>`;
         o += band(0, S.h, fillOf(S), S.walls === 'full' ? 0.85 : 0.35) + band(-0.3, 0, INK2, 1) + (S.walls === 'full' ? band(S.h, S.h + 0.14, INK2, 1) : '');
       } else {
+        const globe = S.shell && (m.shells || []).find((sh) => sh.id === S.shell && sh.shape === 'globe');   // the air of a room in a globe stops at the glass
+        if (globe) { const [u, b] = proj(globe.centre[0], globe.centre[2]), cid = `globe-${si}-${S.id}`; o += `<clipPath id="${cid}"><circle cx="${X(u)}" cy="${Y(globe.centre[1])}" r="${Math.sqrt(Math.max(0, globe.radius ** 2 - b * b)) * s}"/></clipPath>`; o += `<g clip-path="url(#${cid})">`; }
         o += `<rect x="${x0}" y="${Y(top)}" width="${x1 - x0}" height="${(top - Math.min(S.level, S.top ?? S.level)) * s}" fill="${fillOf(S)}" opacity="${depth(S, sp) ? 0.55 : 0.85}"/>`;
-        if (S.walls === 'full') o += `<rect x="${x0}" y="${Y(top) - 0.14 * s}" width="${x1 - x0}" height="${0.14 * s}" fill="${INK2}"/>`;
+        if (globe) o += '</g>';
+        if (S.walls === 'full' && !globe) o += `<rect x="${x0}" y="${Y(top) - 0.14 * s}" width="${x1 - x0}" height="${0.14 * s}" fill="${INK2}"/>`;
       }
       if (S.slope) { /* drawn above */ } else if (isStair(S)) {
         const n = 24, pts = [];
@@ -782,13 +805,13 @@ function renderSections() {
       }
       if (!isStair(S) && u1 - u0 > 2.2 && (S.kind !== 'corridor' || u1 - u0 > 6)) {
         const fx = X(u0 + 0.8);
-        const inBlock = (m.blocks || []).some((b) => { const c = clipSeg(ax, az, bx, bz, b); return c && fx + 8 > X(c[0] * L) && fx - 8 < X(c[1] * L) && b.y1 > S.level && b.y0 < S.level + 1.75; });
+        const inBlock = (m.blocks || []).some((b) => { const c = b.quad ? clipSpace(ax, az, bx, bz, { quads: [b.quad] })[0] : clipSeg(ax, az, bx, bz, b); return c && fx + 8 > X(c[0] * L) && fx - 8 < X(c[1] * L) && b.y1 > S.level && b.y0 < S.level + 1.75; });
         if (!inBlock && !labelBoxes.some((q) => fx + 10 > q[0] && fx - 10 < q[2] && Y(S.level + 1.75) < q[3] && Y(S.level) > q[1])) o += figureSVG(fx, Y(S.level), s);
       }
     }
     // blocks the cut passes through
     for (const b of m.blocks || []) {
-      const c = clipSeg(ax, az, bx, bz, b);
+      const c = b.quad ? clipSpace(ax, az, bx, bz, { quads: [b.quad] })[0] : clipSeg(ax, az, bx, bz, b);
       if (!c) continue;
       const bx0 = X(c[0] * L), bx1 = X(c[1] * L);
       o += `<rect x="${bx0}" y="${Y(b.y1)}" width="${Math.max(1.5, bx1 - bx0)}" height="${(b.y1 - b.y0) * s}" fill="${BLOCKC}" stroke="${BLOCKS}" stroke-width=".8"><title>${esc(b.label || b.id)} ${f1(b.x1 - b.x0)} × ${f1(b.z1 - b.z0)} × ${f2(b.h)} m</title></rect>`;
@@ -798,6 +821,7 @@ function renderSections() {
     o += stLabels.join('');
     // car lines between spots near this cut
     for (const c of m.cars) {
+      if (c.around) { const d = Array.from({ length: 25 }, (_, i) => { const r = rideAt(c, ...c.spots, i / 24), e = proj(r[0], r[2]); return `${i ? 'L' : 'M'}${X(e[0]).toFixed(1)} ${Y(r[1] + 1).toFixed(1)}`; }).join(' '); o += `<path d="${d}" fill="none" stroke="${ROUTE}" stroke-width="1.6" stroke-dasharray="1.5 5" stroke-linecap="round" opacity=".75"><title>${esc(c.label)}, ${secs(c.time)}</title></path>`; continue; }
       const [a, b] = c.spots.map((p) => [...proj(p[0], p[2]), p[1]]);
       if (Math.abs(a[1]) > 8 || Math.abs(b[1]) > 8) continue;
       o += `<g><title>${esc(c.label)}, ${secs(c.time)}</title><path d="M${X(a[0])} ${Y(a[2] + 1)} L${X(b[0])} ${Y(b[2] + 1)}" stroke="${ROUTE}" stroke-width="2" stroke-dasharray="1.5 5" stroke-linecap="round"/></g>`;
@@ -918,6 +942,14 @@ function structureGeo(geo, st, col) {
     sweep(Math.max(1, Math.round(L / 2)), 12, (u, v) => add(st.from, [u * L, Dv], [r * Math.cos(v * TAU), A], [r * Math.sin(v * TAU), b]));
     return;
   }
+  if (st.shape === 'ring' && st.section) {   // a flat band: four faces
+    const [hr, ha] = st.section.map((v) => v / 2), h = st.heading * Math.PI / 180, tl = st.tilt * Math.PI / 180, e1 = [Math.sin(h), 0, -Math.cos(h)], e2 = [Math.cos(tl) * Math.cos(h), Math.sin(tl), Math.cos(tl) * Math.sin(h)];
+    const e3 = new THREE.Vector3(...e1).cross(new THREE.Vector3(...e2)).toArray(), [a0, sw] = (st.arc || [0, 360]).map((v) => v * Math.PI / 180), nu = clamp(Math.round(st.radius * sw / 2), 8, 300);
+    const at = (u, [a, b]) => add(st.centre, [(st.radius + a) * Math.cos(a0 + u * sw), e1], [(st.radius + a) * Math.sin(a0 + u * sw), e2], [b, e3]), K = [[-hr, -ha], [hr, -ha], [hr, ha], [-hr, ha]];
+    for (let i = 0; i < nu; i++) for (let j = 0; j < 4; j++) { const q = [at(i / nu, K[j]), at((i + 1) / nu, K[j]), at((i + 1) / nu, K[(j + 1) % 4]), at(i / nu, K[(j + 1) % 4])]; geo.quad(...q, col); geo.e.push(...q[0], ...q[1]); }
+    if (st.arc) for (const u of [0, 1]) geo.quad(...K.map((k) => at(u, k)), col, true);
+    return;
+  }
   if (st.shape === 'sphere') {
     const nu = clamp(Math.round(st.radius * 4), 24, 72);
     sweep(nu, nu / 2 | 0, (u, v) => add(st.centre, [st.radius * Math.sin(v * Math.PI) * Math.cos(u * TAU), [1, 0, 0]], [st.radius * Math.cos(v * Math.PI), [0, 1, 0]], [st.radius * Math.sin(v * Math.PI) * Math.sin(u * TAU), [0, 0, 1]]));
@@ -936,9 +968,51 @@ function structureGeo(geo, st, col) {
   }
 }
 
+// The skin of a [[shell]]: a cylinder with its glazed slot and glass end, or a glazed lattice globe. Left open where a
+// doorway or a neighbouring space comes through it.
+function shellGeo(solid, glass, sh) {
+  const m = M(), sp = byId(), out = C('#d9d6cc'), rib = C('#565d66'), TAU = 2 * Math.PI;
+  const mine = (id) => id && sp[id].shell === sh.id, doors = m.links.filter((l) => l.g && l.kind !== 'window' && l.b && mine(l.a) !== mine(l.b));
+  const through = doors.map((l) => sp[mine(l.a) ? l.b : l.a]);
+  const open = (p) => doors.some((l) => { const r = [p[0] - l.g.p[0], p[2] - l.g.p[1]], u = r[0] * l.g.t[0] + r[1] * l.g.t[1], v = r[0] * l.g.n[0] + r[1] * l.g.n[1]; return Math.abs(u) < l.w / 2 && Math.abs(v) < 1.6 && p[1] > l.base - 0.1 && p[1] < l.base + 2.2; })
+    || through.some((s) => { if (!inShape(s, p[0], p[2], 0.05)) return false; const f = floorAtS(s, p[0], p[2]); return p[1] > f - 0.1 && p[1] < f + s.h; });
+  const skin = (q, pane) => { if (!open([0, 1, 2].map((i) => q.reduce((t, p) => t + p[i], 0) / 4))) (pane ? glass : solid).quad(...q, pane ? C('#ffffff') : out); };
+  const bar = (a, b, w, d) => { const n = new THREE.Vector3(...d).normalize().multiplyScalar(w), t = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).cross(n).normalize().multiplyScalar(w / 2); if (open(a) || open(b)) return;
+    const o = (p, i, j) => [p[0] + t.x * i - n.x * j, p[1] + t.y * i - n.y * j, p[2] + t.z * i - n.z * j]; solid.quad(o(a, 1, 0), o(b, 1, 0), o(b, -1, 0), o(a, -1, 0), rib); solid.quad(o(a, 0, 0), o(b, 0, 0), o(b, 0, 1), o(a, 0, 1), rib); };
+  if (sh.shape === 'globe') {
+    const nu = 32, nv = 16, c = sh.centre, at = (i, j) => { const a = i / nu * TAU, b = j / nv * Math.PI; return [c[0] + sh.radius * Math.sin(b) * Math.cos(a), c[1] + sh.radius * Math.cos(b), c[2] + sh.radius * Math.sin(b) * Math.sin(a)]; };
+    for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
+      const q = [at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1)], d = q[0].map((v, k) => v - c[k]);
+      skin(q, true); if (j) bar(q[0], q[1], 0.12, d); if (j > 0 && j < nv - 1) bar(...((i + j) % 2 ? [q[0], q[2]] : [q[1], q[3]]), 0.12, d); if (i % 2 === 0) bar(q[0], q[3], 0.16, d);
+    }
+    return;
+  }
+  const at = (s, r, t) => sh.from.map((v, i) => v + sh.axis[i] * s + r * (sh.e1[i] * Math.cos(t) + sh.e2[i] * Math.sin(t)));
+  const ns = Math.round(sh.len / 0.4), nt = 72, hs = sh.slot ? sh.slot_width / 360 * Math.PI : -1, turn = (j) => ((j / nt + 0.5) % 1 - 0.5) * TAU;
+  for (let i = 0; i < ns; i++) for (let j = 0; j < nt; j++) {
+    const s0 = i / ns * sh.len, s1 = (i + 1) / ns * sh.len, a = turn(j), b = a + TAU / nt, mid = (a + b) / 2, sm = (s0 + s1) / 2;
+    skin([at(s0, sh.radius, a), at(s1, sh.radius, a), at(s1, sh.radius, b), at(s0, sh.radius, b)], Math.abs(mid) < hs && sm > sh.slot_from && sm < sh.slot_to);
+  }
+  if (sh.slot) {   // glazing bars, slanted like the lattice
+    const step = 2;
+    for (let s = sh.slot_from; s < sh.slot_to - 0.1; s += step) for (let k = 0; k < 4; k++) {
+      const a = (k / 4 * 2 - 1) * hs, b = ((k + 1) / 4 * 2 - 1) * hs, e = Math.min(step, sh.slot_to - s), d = at(0, 1, (a + b) / 2).map((v, i) => v - sh.from[i]);
+      bar(at(s, sh.radius, a), at(s, sh.radius, b), 0.14, d); bar(at(s + (k % 2 ? e : 0), sh.radius, a), at(s + (k % 2 ? 0 : e), sh.radius, b), 0.09, d);
+    }
+    for (const a of [-hs, 0, hs]) for (let s = sh.slot_from; s < sh.slot_to - 0.1; s += 2) bar(at(s, sh.radius, a), at(Math.min(s + 2, sh.slot_to), sh.radius, a), 0.14, at(0, 1, a).map((v, i) => v - sh.from[i]));
+  }
+  for (const end of ['from', 'to']) {
+    const s = end === 'from' ? 0 : sh.len, pane = sh.glass === end, R = sh.radius, nr = 10;
+    for (let j = 0; j < nt; j += 2) for (let i = 0; i < nr; i++) { const r0 = R * i / nr, r1 = R * (i + 1) / nr, a = j / nt * TAU, b = (j + 2) / nt * TAU; skin([at(s, r0, a), at(s, r1, a), at(s, r1, b), at(s, r0, b)], pane && i < nr - 1); }
+    if (pane) for (let j = 0; j < 12; j++) { const a = j / 12 * TAU, b = (j + 1) / 12 * TAU; bar(at(s, R * 0.9, a), at(s, R * 0.45, a), 0.14, sh.axis); bar(at(s, R * 0.45, a), at(s, R * 0.45, b), 0.14, sh.axis); bar(at(s, R * 0.45, a), at(s, R * 0.9, b), 0.1, sh.axis); }
+  }
+}
+
 function buildWalk() {
   const m = M(), sp = byId();
   if (walk.built) { scene.remove(walk.built); walk.built.traverse((o) => o.geometry && o.geometry.dispose()); }
+  const reach = Math.max(53, ...m.structures.map((st) => st.radius || 0));   // a very large place needs thinner haze
+  scene.fog.near = Math.max(60, reach * 1.2); scene.fog.far = reach * 6; camera.far = Math.max(900, reach * 8); camera.updateProjectionMatrix();
   const root = new THREE.Group(), solid = new Geo(), ceil = new Geo(), glass = new Geo(), ground = new Geo();
   const wallCol = {}, floorCol = {};
   for (const s of m.spaces) {
@@ -960,9 +1034,9 @@ function buildWalk() {
           const a = lerp2(p, q, i / n), b = lerp2(p, q, (i + 1) / n), h = Math.max(floorAtS(s, ...a), floorAtS(s, ...b));
           solid.prism([[a[0] - vx, a[1] - vz], [a[0] + vx, a[1] + vz], [b[0] + vx, b[1] + vz], [b[0] - vx, b[1] - vz]], h - 0.3, h, i % 2 ? fc : C(mix('#' + fc.getHexString(), '#ffffff', 0.12)));
         }
-      } else for (const q of s.quads) solid.prism(q, s.level - (s.kind === 'deck' ? 0.25 : 0.12), s.level, fc, s.arc ? 'rim' : 'all', true);
-      if (s.walls === 'full' && hasCeiling(s)) for (const q of s.slope ? [] : s.quads) ceil.prism(q, s.level + s.h, s.level + s.h + 0.1, C('#f6f4f0'), s.arc ? 'rim' : 'all');
-      if (s.walls === 'full' && s.slope) {
+      } else for (const q of s.quads) solid.prism(s.shell ? [q[1], q[2], q[3], q[0]] : q, s.level - (s.kind === 'deck' ? 0.25 : 0.12), s.level, fc, s.arc || s.shell ? 'rim' : 'all', true);
+      if ((s.walls === 'full' || s.walls === 'glass') && hasCeiling(s) && !s.shell) for (const q of s.slope ? [] : s.quads) ceil.prism(q, s.level + s.h, s.level + s.h + 0.1, C('#f6f4f0'), s.arc ? 'rim' : 'all');
+      if ((s.walls === 'full' || s.walls === 'glass') && s.slope) {
         const q = s.quads[0].map((p) => [p[0], floorAtS(s, ...p) + s.h, p[1]]);
         ceil.quad(...q, C('#f6f4f0'), true);
       }
@@ -994,9 +1068,11 @@ function buildWalk() {
     }
   }
   for (const c of m.connectors) if (c.quad) solid.prism(c.quad, c.y - 0.12, c.y, C('#bdb6aa')); else solid.box(c.x0, c.y - 0.12, c.z0, c.x1, c.y, c.z1, C('#bdb6aa'));
+  for (const sh of m.shells || []) shellGeo(solid, glass, sh);
   // walls from the resolved pieces
   const railCol = C('#59606a');
   for (const w of m.walls) {
+    if (w.skin) continue;
     const s = sp[w.space], col = wallCol[s.id], t = w.t;
     if (w.a) {
       const at = (u, off = 0) => { const c = lerp2(w.a, w.b, u / w.hi); return [c[0] + w.n[0] * off, c[1] + w.n[1] * off]; };
@@ -1006,6 +1082,11 @@ function buildWalk() {
           const ya = s.slope ? floorAtS(s, ...a) : p[2], yb = s.slope ? floorAtS(s, ...b) : p[2], h = s.slope ? 1 : p[3] - p[2];
           glass.quad([a[0], ya, a[1]], [b[0], yb, b[1]], [b[0], yb + h, b[1]], [a[0], ya + h, a[1]], C('#ffffff'));
           solid.quad([a[0], ya + h - 0.05, a[1]], [b[0], yb + h - 0.05, b[1]], [b[0], yb + h, b[1]], [a[0], ya + h, a[1]], railCol);
+        } else if (w.glass) {   // glazed: panes, a sill rail and a post at each end
+          const ya = s.slope ? floorAtS(s, ...a) : p[2], yb = s.slope ? floorAtS(s, ...b) : p[2], h = p[3] - p[2], H = s.slope ? s.h : h;
+          glass.quad([a[0], ya, a[1]], [b[0], yb, b[1]], [b[0], yb + H, b[1]], [a[0], ya + H, a[1]], C('#ffffff'));
+          for (const [e0, e1] of [[0, 0.1], [0.9, 0.96], [H - 0.1, H]]) if (e1 <= H) solid.quad([a[0], ya + e0, a[1]], [b[0], yb + e0, b[1]], [b[0], yb + e1, b[1]], [a[0], ya + e1, a[1]], railCol);
+          for (const [c, y] of [[a, ya], [b, yb]]) solid.prism([[c[0] - 0.04, c[1] - 0.04], [c[0] + 0.04, c[1] - 0.04], [c[0] + 0.04, c[1] + 0.04], [c[0] - 0.04, c[1] + 0.04]], y, y + H, railCol, 'none');
         } else solid.prism([a, b, at(p[1], t), at(p[0], t)], p[2], p[3], col, s.arc && (w.side === 'inner' || w.side === 'outer') ? 'rim' : 'all');
       }
       continue;
@@ -1085,8 +1166,8 @@ function buildWalk() {
   }
   // blocks: plain boxes in a neutral tone, edged like the walls
   const blockCol = C(BLOCKC);
-  for (const b of m.blocks || []) solid.box(b.x0, b.y0, b.z0, b.x1, b.y1, b.z1, blockCol);
-  for (const st of m.structures) structureGeo(solid, st, C('#8d959e'));
+  for (const b of m.blocks || []) if (b.quad) solid.prism(b.quad, b.y0, b.y1, blockCol); else solid.box(b.x0, b.y0, b.z0, b.x1, b.y1, b.z1, blockCol);
+  for (const st of m.structures) structureGeo(solid, st, C(st.section ? '#4a4d55' : '#8d959e'));
   // car stops: a disc on the floor
   for (const c of m.cars) for (const [x, y, z] of c.spots) {
     const d = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 0.03, 32), new THREE.MeshLambertMaterial({ color: ROUTE }));
@@ -1176,13 +1257,28 @@ function pathAt(t, from = t) {
   const P = M().route.pts;
   if (t <= 0) return P[0];
   for (let i = 1; i < P.length; i++) {
-    if (P[i].ride !== undefined && P[i].t > from && P[i - 1].t <= t) return { ...P[i - 1], ride: P[i] };
+    if (P[i].ride !== undefined && P[i].t > from && P[i - 1].t <= t) {
+      const a = P[i - 1], b = P[i], f = (t - a.t) / (b.t - a.t || 1);
+      if (!b.around || from !== t) return { ...a, ride: b };
+      const e = f * f * (3 - 2 * f), [x, y, z] = rideAt(b, [a.x, a.y, a.z], [b.x, b.y, b.z], e);
+      return { ...a, x, y, z, ride: b, riding: true };
+    }
     if (P[i].t >= t) {
       const a = P[i - 1], b = P[i], f = b.t === a.t ? 0 : (t - a.t) / (b.t - a.t);
       return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, z: a.z + (b.z - a.z) * f, step: b.step };
     }
   }
   return P[P.length - 1];
+}
+// A point of a ride, f of the way from p to q: a straight line, or round the point `around` (a car that follows a loop),
+// by way of `over` when half a turn could go either way.
+function rideAt(r0, p, q, f) {
+  const c = r0.around;
+  if (c && r0.over) return f < 0.5 ? rideAt({ around: c }, p, r0.over, f * 2) : rideAt({ around: c }, r0.over, q, f * 2 - 1);
+  if (!c) return p.map((v, i) => v + (q[i] - v) * f);
+  const a = p.map((v, i) => v - c[i]), b = q.map((v, i) => v - c[i]), ra = Math.hypot(...a), rb = Math.hypot(...b);
+  const w = Math.acos(clamp(a.reduce((t, v, i) => t + v * b[i], 0) / ra / rb, -1, 1)), s = Math.sin(w) || 1, r = ra + (rb - ra) * f;
+  return a.map((v, i) => c[i] + r * (Math.sin((1 - f) * w) * v / ra + Math.sin(f * w) * b[i] / rb) / s);
 }
 // The car stop the walker stands on, as { car, to: the far stop, name: where it goes }.
 function carHere() {

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1190" viewBox="0 0 1000 1190" font-family="DejaVu Sans, sans-serif">
+<rect width="1000" height="1190" fill="#10141a"/>
+<defs>
+  <marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#7fb4e6"/></marker>
+</defs>
+<g fill="#dfe6ee" font-size="15">
+<text x="30" y="34" font-size="21" font-weight="bold">Armillary, layout sketch v1: where the living space sits in the instrument</text>
+<text x="30" y="58" fill="#9aa7b5">To scale, 3 px = 1 m. Overall about 245 m long and 110 m tall.</text>
+<rect x="640" y="76" width="26" height="10" fill="#f0b35a"/><text x="674" y="86">lived-in space, inside</text>
+<rect x="640" y="98" width="26" height="10" fill="#8a95a3"/><text x="674" y="108">structure, no rooms</text>
+<line x1="640" y1="125" x2="666" y2="125" stroke="#8a95a3" stroke-width="2" stroke-dasharray="5 4"/><text x="674" y="130">part that turns</text>
+<rect x="640" y="142" width="26" height="10" fill="#5d7fa3"/><text x="674" y="152">machinery</text>
+</g>
+
+<!-- ================= PLAN ================= -->
+<text x="420" y="100" fill="#dfe6ee" font-size="18" font-weight="bold">Seen from above</text>
+<!-- spine -->
+<line x1="95" y1="330" x2="830" y2="330" stroke="#f0b35a" stroke-width="9"/>
+<!-- horizon ring -->
+<circle cx="380" cy="330" r="139.5" fill="none" stroke="#f0b35a" stroke-width="21"/>
+<!-- rete -->
+<circle cx="380" cy="330" r="118" fill="none" stroke="#8a95a3" stroke-width="2" stroke-dasharray="6 5"/>
+<g stroke="#8a95a3" stroke-width="1.5" stroke-dasharray="6 5" fill="none">
+<path d="M380 212 Q430 300 498 330 Q430 360 380 448 Q330 360 262 330 Q330 300 380 212"/>
+<circle cx="405" cy="300" r="62"/>
+</g>
+<!-- hub -->
+<circle cx="380" cy="330" r="24" fill="#f0b35a"/>
+<!-- meridian edge-on -->
+<rect x="500" y="321" width="330" height="18" fill="none" stroke="#8a95a3" stroke-width="3"/>
+<rect x="651" y="316" width="28" height="28" fill="#f0b35a"/>
+<!-- helm -->
+<path d="M822 314 L850 330 L822 346 z" fill="#f0b35a"/>
+<!-- engines -->
+<rect x="70" y="312" width="44" height="36" fill="#5d7fa3"/>
+<!-- far ring + catwalk -->
+<ellipse cx="200" cy="105" rx="54" ry="20" fill="none" stroke="#8a95a3" stroke-width="5"/>
+<circle cx="200" cy="105" r="11" fill="#f0b35a"/>
+<line x1="287" y1="213" x2="212" y2="118" stroke="#dfe6ee" stroke-width="2" stroke-dasharray="3 4"/>
+<g fill="#dfe6ee" font-size="14">
+<text x="255" y="88">far ring: the study</text>
+<text x="100" y="180">the one outside</text><text x="100" y="197">catwalk, 40 m</text>
+<line x1="205" y1="188" x2="245" y2="165" stroke="#9aa7b5"/>
+<text x="318" y="170" fill="#10141a" font-weight="bold" transform="rotate(-18 318 170)"></text>
+<text x="300" y="150">port arc: exercise, bath, workshop</text>
+<line x1="372" y1="156" x2="372" y2="186" stroke="#9aa7b5"/>
+<text x="285" y="505">starboard arc: the library, a curved wall of books</text>
+<line x1="380" y1="490" x2="380" y2="474" stroke="#9aa7b5"/>
+<text x="30" y="265">lee arc: galley,</text><text x="30" y="282">stores, table,</text><text x="30" y="299">conservatory</text>
+<line x1="140" y1="290" x2="232" y2="318" stroke="#9aa7b5"/>
+<text x="30" y="375">engine hall</text>
+<text x="410" y="312" fill="#dfe6ee">hub: charts</text>
+<text x="290" y="395" fill="#9aa7b5">rete turns above</text>
+<text x="545" y="300">great ring, edge-on</text>
+<text x="600" y="368">sky room above, lens room below</text>
+<text x="800" y="300">helm</text>
+<text x="540" y="345" fill="#9aa7b5" font-size="12"></text>
+<text x="440" y="322" font-size="12" fill="#10141a"></text>
+<text x="545" y="430" fill="#9aa7b5">spine passage inside the boom</text>
+<line x1="600" y1="417" x2="580" y2="338" stroke="#9aa7b5"/>
+</g>
+<g stroke="#7fb4e6" stroke-width="2.5" marker-end="url(#a)">
+<line x1="975" y1="250" x2="900" y2="250"/><line x1="975" y1="330" x2="900" y2="330"/><line x1="975" y1="410" x2="900" y2="410"/>
+</g>
+<text x="893" y="228" fill="#7fb4e6" font-size="14">wind, rain</text>
+<text x="700" y="210" fill="#9aa7b5" font-size="14">direction of flight →</text>
+
+<line x1="30" y1="560" x2="970" y2="560" stroke="#2a323c"/>
+
+<!-- ================= ELEVATION ================= -->
+<text x="30" y="596" fill="#dfe6ee" font-size="18" font-weight="bold">Seen from the side</text>
+<!-- meridian -->
+<circle cx="665" cy="820" r="165" fill="none" stroke="#8a95a3" stroke-width="15"/>
+<!-- zenith / nadir rooms -->
+<path d="M637 662 A165 165 0 0 1 693 662" fill="none" stroke="#f0b35a" stroke-width="17"/>
+<path d="M637 978 A165 165 0 0 0 693 978" fill="none" stroke="#f0b35a" stroke-width="17"/>
+<!-- car -->
+<circle cx="782" cy="703" r="7" fill="#f0b35a"/>
+<!-- spine -->
+<line x1="95" y1="820" x2="830" y2="820" stroke="#f0b35a" stroke-width="9"/>
+<!-- horizon ring edge-on -->
+<rect x="230" y="813" width="300" height="14" fill="#f0b35a"/>
+<!-- rete -->
+<line x1="262" y1="803" x2="498" y2="803" stroke="#8a95a3" stroke-width="2" stroke-dasharray="6 5"/>
+<!-- hub -->
+<rect x="366" y="800" width="28" height="40" fill="#f0b35a"/>
+<!-- helm, engines -->
+<path d="M822 806 L850 820 L822 834 z" fill="#f0b35a"/>
+<rect x="70" y="802" width="44" height="36" fill="#5d7fa3"/>
+<!-- far ring -->
+<ellipse cx="200" cy="772" rx="18" ry="54" fill="none" stroke="#8a95a3" stroke-width="5" transform="rotate(23 200 772)"/>
+<circle cx="200" cy="772" r="9" fill="#f0b35a"/>
+<line x1="200" y1="790" x2="250" y2="814" stroke="#8a95a3" stroke-width="3"/>
+<g fill="#dfe6ee" font-size="14">
+<text x="700" y="640">sky room: glass overhead, rain</text>
+<text x="705" y="1010">lens room: glass floor,</text><text x="705" y="1027">the instrument looks straight down</text>
+<text x="800" y="695">car rides inside</text><text x="800" y="712">the great ring</text>
+<text x="862" y="825">helm</text>
+<text x="30" y="870">engine hall</text>
+<text x="255" y="860">level ring: the main home, 310 m round</text>
+<text x="300" y="790" fill="#9aa7b5">rete</text>
+<text x="130" y="705">far ring</text>
+<text x="420" y="760">great ring, 110 m across</text>
+</g>
+<!-- scale bar -->
+<line x1="60" y1="1010" x2="210" y2="1010" stroke="#dfe6ee" stroke-width="2"/><line x1="60" y1="1004" x2="60" y2="1016" stroke="#dfe6ee" stroke-width="2"/><line x1="210" y1="1004" x2="210" y2="1016" stroke="#dfe6ee" stroke-width="2"/>
+<text x="112" y="1000" fill="#dfe6ee" font-size="14">50 m</text>
+<!-- mountains -->
+<path d="M0 1190 L0 1140 L90 1095 L160 1128 L260 1078 L340 1120 L450 1092 L540 1135 L640 1100 L740 1140 L850 1088 L930 1125 L1000 1105 L1000 1190 z" fill="#1d2630"/>
+<text x="30" y="1178" fill="#6c7a89" font-size="13">mountains, about 2 km below (not to scale)</text>
+</svg>

@@ -1,0 +1,140 @@
+# Armillary
+
+Form and tone agreed with the user 2027-01-01 (form v7, "gimbal"). Items marked (open) are not yet
+agreed. To-scale model: `form-v7.html`.
+
+## Intent
+One person's home, lived in for months at a time, built into an enormous flying survey instrument
+that drives fast through a polar night storm. The owner is a "spectral cartographer" (after
+Pynchon) and is the user. Grandeur and solitude: the machine is vast and black, and lit only where
+its one occupant lives. It is **not a refuge** and has no crew or guests (refuge is an anti-theme).
+
+The user on how it should feel: "alien in the way that I am alien to other people, and yet still
+recognizably something with a purpose and inner logic like myself"; it should look **designed**,
+and cool to someone who knows none of that. Not busy, not whacky, not rustpunk, not sleek sci-fi.
+
+No walking-time target ("big and cool and awesome"). Voiced log entries and music are to be tried.
+
+## Form (agreed)
+A gimbal with the home at its heart. Everything is centred on the Sun; nothing has a fore-and-aft axis.
+
+| part | size | what it is |
+|---|---|---|
+| **The Sun** | glazed lattice globe, 26 m across | thick glass in a heavy steel lattice, glowing warm gold. A computer hall: the machine that resolves the survey, with its instruments and controls (later interactive). Its valves are the glow. |
+| **The Deck** | level ring, 76 m across, about 5 m wide inside | the main home: kitchen, library, main desk. Two gangways to the Sun. |
+| **Inner Loop** | 140 m across, upright, faces the wind | antenna loop: a thin black ribbon |
+| **Middle Loop** | 196 m across, upright, along the flight | antenna loop |
+| **The Halo** | 256 m across, nearly level | antenna loop; the only one that turns (on the Helm axis), to aim the instrument |
+| **Six drums** | each 8 m across, 30 m long | the rooms. One identical shape, lying along the three gimbal axes between one loop and the next: each is the bearing its loop turns on. The same space is laid out differently at each angle. |
+
+The three axes are at right angles and none is level or upright. In metres, x toward the wind, y up:
+axis 1 = (0.351, 0.902, 0.251), axis 2 = (0.906, −0.395, 0.155), axis 3 = (0.239, 0.173, −0.956).
+
+| drum | axis, from → to (radius from the Sun) | attitude | use |
+|---|---|---|---|
+| Stores | +3, Deck 41 → Inner Loop 70 | 10° from level | food, coffee, spares |
+| Long room | −3, 41 → 70 | 10° | exercise, bedroll, blackboards |
+| Chart loft | +1, Inner 70 → Middle 98 | leaning tower, 64° | charts, drawing, the finished maps |
+| Lens room | −1, 70 → 98 | the same tower hung below; the lowest room | the downward instrument, glass end |
+| Helm | +2, Middle 98 → Halo 128 | sloping 23° down into the wind | pilot's room, glass end to the weather |
+| Listening room | −2, 98 → 128 | sloping 23° up and aft | the loops made audible: receivers, horn loudspeakers, tape, an armchair (whistlers after each strike) |
+
+Drum windows: **one long glazed slot** along each drum and **one glass end**; no scattered lights.
+From outside each drum shows a single line of warm light.
+
+Getting about: from inside. Sun ↔ Deck by two gangways; Deck ↔ Stores and Long room by short
+stairs; between drums along the two upright loops by a **gondola on each loop** (Inner and Middle),
+which stays level like a Ferris-wheel car and stops at the four drums on its loop (open: not yet
+shown to the user). No straight centreline: the home is fractured but traversable.
+
+Loops are **antennae, the instrument itself**, never structure: the structure accommodates them.
+Material: **matte black sintered ferrite** with hair-fine silver inlay (imagine wound coil inside).
+No stays, no pods, no ruled numbers, no truss-work on show.
+
+## Mood & references
+- Deep polar night, heavy rain driven almost level by the ship's own speed, torn cloud, glaciated
+  mountains far below, lightning now and then.
+- **Outside**: `concept/v7-exterior.png`, `concept/v6-d-ferrite.png`. Black loops, charge moving on
+  them in red and pale violet, the gold Sun, one line of light per drum.
+- **Inside: warm, timeless, "not where the money went".** A well-funded expedition of the 1950s or
+  earlier, where one "still wears a dress shirt": warm tungsten, oak, cream and grey-green painted
+  steel, cork and linoleum, wool, bulky enamelled instruments, paper recorders, physical books,
+  slate blackboards with mathematics, coffee everywhere, **thick slanted glass in heavy steel
+  lattice**. Not steampunk, not sci-fi, and not as orange as the first concept set.
+  References: `concept/v7-tunnel.png`, `concept/v3-sun-hall.png`, `concept/v3-horizon-gallery.png`,
+  and for room layout `concept/air-6-chartroom.png` (long room about 7 m wide, ribbed curved
+  ceiling, slanted windows, glass floor panel).
+- Wanted in the rooms: library, exercise room, stores of food, coffee everywhere, books and
+  blackboards with mathematics, bedrolls in cosy corners (**no bedroom anywhere**), a pilot's room,
+  an instrument room.
+
+## The survey and the loops (in design: `em/`)
+The cartographer is charting a second, "ghost" range that is not optically there. The loops are
+induction loops: flying through a changing magnetic field drives charge and current over their
+surfaces, seen as **red and pale violet light that dances along and across the ribbons**, visible
+from any window, beautiful but ignorable. Lightning passing through causes a great surge. The loops
+keep the centre magnetically quiet, hold the ship up, and are the measurement; "mostly-real
+physics", with the invented part named. The Sun's computer resolves the field into a map, shown
+**side by side with the optical map**. The Halo turns to aim the instrument. A separate design
+(`em/index.html`, `em/prototype.html`) works this out.
+
+## Visual beats
+The user (2027-01-01): every space should have "at least a handful of individual visual beats to
+appreciate, either things that tell a story or ensembles that look cool, or things that make the
+place feel warm and lived-in. Enough to get one to look around and reward paying attention to more
+than mere impression of a space... not like a generic sea of props." Examples they gave: the
+bedrolls, "a different reading setup in each", "a non-generic charting table or other tools or
+instruments". Make more than needed so there is a pick. The agent was invited to add its own.
+
+Beats planned (agent's list; none yet shown to the user):
+- **The still point** (Sun, dead centre): one magnetised needle on a fibre under a bell jar, which
+  never moves while everything outside dances. It is what the whole ship exists to keep still.
+- **The ship in miniature** (main desk): a desk-sized brass and black model of the gimbal whose
+  Halo turns with the real one.
+- **Six bedrolls**, one per drum or nook, each with its own reading setup (lamp, chair or ledge,
+  the book being read, a cup) and each plainly slept in.
+- **Coffee in every space**, a different apparatus each time (percolator, vacuum pot, moka pot,
+  hand mill and pour-over, an urn, a flask in a crate), with one used cup.
+- **The chart table** (Chart loft): a purpose-built table for drawing a range that is not there:
+  twin sheets side by side, a drafting arm, a stereo viewer; and a **wall of rejected maps** with
+  corrections pinned over corrections.
+- **The whistler score** (Listening room): spectrograph rolls annotated like music, half
+  transcribed to staves, beside a small harmonium or upright piano.
+- **Correspondence chess** (Deck): a game in progress against someone far away, with the stack of
+  radiograms carrying the moves. The only trace of another person aboard.
+- **The earth inductor** (Lens room or Sun): the brass nineteenth-century instrument this ship is
+  a giant version of, kept in a case like an ancestor's portrait.
+- **A lemon tree and herbs under a lamp** (Deck or Long room): the one living thing aboard.
+- **Blackboards that are really worked on**: the ship's own physics (flux, the loop equations,
+  turning a field into a map), with erasures and a second colour of chalk.
+- **One door to the weather** (Listening room's far end, optional): a single small platform
+  outside, in the rain, where the charge on the Halo passes close by.
+- Stores that say months alone: labelled crates and tins with tallies chalked on them, a sack
+  trolley, spare valves racked like wine.
+
+## Route
+Blocked out 2027-01-01 (`design.toml`, page `design/index.html`, generator
+`design_src/gen_design.py`); not yet walked by the user. 8:50 in all: 5:21 on foot (770 m) and
+3:29 in the gondolas. Sun hall and gallery, gangway, Deck (library, main desk, north gallery),
+Stores, Inner gondola 28 s, Chart loft (climb), Middle gondola 38 s, Listening room, Middle
+gondola 77 s over the top, Helm, Middle gondola 38 s, Lens room (climb), Inner gondola 28 s,
+Long room, Deck (coffee, kitchen), gangway, Sun hall.
+
+Levels found by the block-out: the Sun hall floor is 4 m below the Deck and its gallery level
+with it; Stores is 6.2 m up from the Deck and the Long room 9.2 m down (stairs, not short);
+Stores has 3 terraces, Helm and Listening room 5 each, Chart loft and Lens room 8 floors each
+(about 22 m of climb). Walkable floor about 3,380 m2.
+
+**Loops at the drums (agent's decision, not yet shown to the user):** a loop never runs through a
+room and is never cut. Where it meets a drum's end the ribbon forks into a black yoke ring round
+the drum (the gimbal pivot) and rejoins on the far side, so the loop stays one closed conductor
+and the drum's glass end stays clear, framed by the yoke.
+
+## Sound
+(open) Wind and rain everywhere, louder on the windward side; the loops hum. In the Listening
+room the loops' signals are heard directly. Voiced log entries and music to be auditioned.
+
+## Status log
+- 2026-12-31: idea, form and look mockups; first layout sketch and concept images.
+- 2027-01-01: forms v2 to v7 with the user. Agreed: gimbal of three black ferrite loops round the Sun and Deck, six identical drum rooms on the pivot axes, Halo turns, Sun is the computer hall, no engine room. First charge test in `form-v7.html`; EM system design and block-out under way.
+- 2027-01-01 (night): block-out done (8:50 route, 3,380 m2). Overnight builders running: EM design, palette, gondola, storm, harness lanes; props next.

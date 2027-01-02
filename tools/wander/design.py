@@ -28,6 +28,7 @@ import tomllib
 from pathlib import Path
 
 from . import design_shapes as shp
+from . import design_shells as shl
 from .paths import ROOT, place_dir
 
 TOOL = ROOT / "tools" / "design"
@@ -243,7 +244,8 @@ def r2(v):
 
 SPACE_KEYS = {"id", "label", "kind", "size", "at", "centre", "center", "join", "inside", "along", "align", "gap",
               "level", "top", "rise", "walls", "purpose", "art", "furniture", "read", "lights", "notes", "stop", "figure",
-              "arc", "radius", "width", "height", "facet", "heading", "bearing", "to"}   # arc rooms and turned rooms
+              "arc", "radius", "width", "height", "facet", "heading", "bearing", "to",
+              "shell", "run", "across", "notch"}   # arc rooms and turned rooms
 
 
 def resolve_spaces(raw: list, top: dict, where0: str) -> dict:
@@ -288,6 +290,11 @@ def resolve_spaces(raw: list, top: dict, where0: str) -> dict:
 
 def _place(s: dict, where: str, placed: dict, top: dict, idx: int) -> dict:
     kind = _str(s, "kind", where, "room", choices=KINDS)
+    if "shell" in s:
+        return _place_in_shell(s, where, kind, top, idx)
+    for k in ("run", "across", "notch"):
+        if k in s:
+            raise DesignError(f"{where}: `{k}` is for spaces in a [[shell]], which also need `shell = \"<id>\"`")
     if "arc" in s:
         return _place_arc(s, where, kind, top, idx)
     if "to" in s:
@@ -441,6 +448,37 @@ def _place_turned(s, where, kind, placed, top, idx):
     return sp
 
 
+def _place_in_shell(s, where, kind, top, idx):
+    """A level floor cut to the inside of a [[shell]], or a straight stair in one (design_shells.py)."""
+    for k in ("size", "at", "centre", "center", "join", "inside", "along", "align", "gap", "heading", "bearing", "arc", "radius", "facet", "rise"):
+        if k in s:
+            raise DesignError(f"{where}: `{k}` does not apply in a shell (it takes level, run, height, notch; a stair takes run, across, width, top)")
+    sid = _str(s, "shell", where)
+    if sid not in top["shells"]:
+        raise DesignError(f"{where}: unknown shell '{sid}' (have: {', '.join(top['shells']) or 'none'})")
+    sh, run, h = top["shells"][sid], _vec(s, "run", where), _num(s, "height", where, 2.6)
+    if run and run[0] >= run[1]:
+        raise DesignError(f"{where}: `run` must be [near, far] in metres along the shell's heading, near < far")
+    if kind in ("stair", "ramp"):
+        if not run:
+            raise DesignError(f"{where}: a {kind} in a shell needs `run = [near, far]`")
+        level, top_l, w = (_num(s, k, where, req=True) for k in ("level", "top", "width"))
+        cx, cz = shl.place(sh, (run[0] + run[1]) / 2, _num(s, "across", where, 0.0))
+        d = run[1] - run[0]
+        # N is the far end; `level` is always the near end and `top` the far one, so a stair may go down along the run
+        sp = _finish({**s, "rise": "N"}, where, kind, (w, d, h), {**shp.turned(cx, cz, w, d, sh["heading"]), "shell": sid}, None, idx, level, None)
+        sp["slope"] = {"p": sp["mids"]["S"], "q": sp["mids"]["N"]}
+        sp["walls"] = _str(s, "walls", where, "rail")
+        return sp
+    n = s.get("notch")
+    if n is not None and not (isinstance(n, list) and len(n) == 4 and n[0] in ("E", "W") and all(_isnum(v) for v in n[1:]) and n[1] < n[2]):
+        raise DesignError(f"{where}: `notch` is [\"E\" or \"W\", run from, run to, across]: that side is open beyond `across`")
+    g = shl.floor(sh, _num(s, "level", where, req=True), run, n)
+    if not g:
+        raise DesignError(f"{where}: no standing room in '{sid}' at level {s['level']:g}" + (f" for run {run}" if run else ""))
+    return _finish(s, where, kind, (g["across"], g["run"][1] - g["run"][0], h), g, None, idx, 0.0, None)
+
+
 def _place_span(s, where, placed, top, idx):
     """A passage from one arc room to another (`join` + `to`): position, heading, length and both levels follow from them."""
     for k in ("size", "at", "centre", "center", "inside", "along", "align", "heading", "level", "top", "rise", "radius", "facet"):
@@ -512,7 +550,9 @@ def _finish(s, where, kind, size, geom, parent, idx, level_default, joined) -> d
         sp.update(level=_num(s, "level", where, level_default), top=None, rise=None)
     nested = parent is not None
     default_walls = "none" if kind == "outdoor" else "rail" if (kind == "deck" or (nested and kind in ("stair", "ramp"))) else "full"
-    sp["walls"] = _str(s, "walls", where, default_walls, choices=("full", "rail", "none"))
+    sp["walls"] = _str(s, "walls", where, default_walls, choices=("full", "rail", "none", "glass"))
+    if sp["walls"] == "glass" and "quads" not in geom:
+        raise DesignError(f"{where}: `walls = \"glass\"` is for arc, turned and shell spaces")
     if not isinstance(sp["figure"], bool):
         raise DesignError(f"{where}: `figure` must be true or false")
     return sp
@@ -569,7 +609,7 @@ def check_spaces(spaces: dict, warnings: list):
             ox = min(a["x1"], b["x1"]) - max(a["x0"], b["x0"])
             oz = min(a["z1"], b["z1"]) - max(a["z0"], b["z0"])
             deep = shp.overlap(a, b) if shaped(a) or shaped(b) else min(ox, oz)
-            if deep > EPS:
+            if deep > EPS and not (a.get("shell") and a.get("shell") == b.get("shell")):   # a shell's floors and stairs interlock
                 if shaped(a) or shaped(b):
                     ox = oz = deep
                 va, vb = vrange(a), vrange(b)
@@ -584,6 +624,25 @@ def check_spaces(spaces: dict, warnings: list):
 
 LINK_KEYS = {"between", "space", "side", "kind", "width", "along", "at", "height", "sill", "head", "label",
              "bearing", "spots", "time"}
+
+
+def _shell_stair_gate(a, b):
+    """The gate at the end of a stair that meets a floor of the same shell, or None: its foot stands on the floor, its
+    head comes up to an edge of it."""
+    if not a.get("shell") or a["shell"] != b.get("shell") or bool(a.get("slope")) == bool(b.get("slope")):
+        return None
+    st, fl = (a, b) if a.get("slope") else (b, a)
+    side = next((n for n, y in (("S", st["level"]), ("N", st["top"])) if abs(y - fl["level"]) < 0.05), None)
+    if side is None:
+        return None
+    g, edge = shp.seg_gate(next(x for x in st["segs"] if x["side"] == side)), None
+    if fl["level"] > min(st["level"], st["top"]) + 0.05:
+        edge = next((x["side"] for x in fl["segs"] if x["side"] in ("N", "S", "hatch") and shp.gate_cut(g, x["a"], x["b"])), None)
+        if edge is None:
+            return None
+    if st is b:
+        g = {**g, "n": (-g["n"][0], -g["n"][1]), "t": (-g["t"][0], -g["t"][1])}
+    return (g, side, edge) if st is a else (g, edge, side)
 
 
 def _shaped_link(L, where, a, b, kind, side, width, height, sill, head) -> dict:
@@ -618,7 +677,7 @@ def _shaped_link(L, where, a, b, kind, side, width, height, sill, head) -> dict:
             raise DesignError(f"{where}: `bearing` is for openings to the outside; use `along`")
         if a["parent"] == b["id"] or b["parent"] == a["id"]:
             raise DesignError(f"{where}: a space inside an arc or turned one is not supported")
-        found = shp.find_gate(a, b, MAX_GAP, side)
+        found = _shell_stair_gate(a, b) or shp.find_gate(a, b, MAX_GAP, side)
         if not found:
             raise DesignError(f"{where}: '{a['id']}' and '{b['id']}' do not share a wall" + (f" on the {side} side of '{a['id']}'" if side else "")
                               + f" (a link needs facing walls at most {MAX_GAP} m apart)")
@@ -638,7 +697,7 @@ def _shaped_link(L, where, a, b, kind, side, width, height, sill, head) -> dict:
     y0, y1 = {"door": (base, base + height), "window": (base + sill, base + head)}.get(kind, (base, 1e4))
     return {"kind": kind, "a": a["id"], "b": b["id"] if b else None, "mode": mode, "side": side, "g": g, "w": width,
             "n": list(g["n"]), "y0": y0, "y1": y1, "base": base,
-            "cuts": [(a["id"], side)] + ([(b["id"], side_b)] if b else []), "label": _str(L, "label", where, "")}
+            "cuts": [(a["id"], side)] + ([(b["id"], side_b)] if b and side_b else []), "label": _str(L, "label", where, "")}
 
 
 def resolve_cars(raw: list, spaces: dict) -> list:
@@ -648,7 +707,7 @@ def resolve_cars(raw: list, spaces: dict) -> list:
         if not isinstance(L, dict) or L.get("kind") != "car":
             continue
         where = f"link {i + 1} (car)"
-        _check_keys(L, {"between", "kind", "spots", "time", "label"}, where)
+        _check_keys(L, {"between", "kind", "spots", "time", "label", "around", "over"}, where)
         bt = L.get("between")
         if not (isinstance(bt, list) and len(bt) == 2 and bt[0] != bt[1] and all(x in spaces for x in bt)):
             raise DesignError(f"{where}: `between` must be two different space ids, got {bt!r} (have: {', '.join(spaces)})")
@@ -662,6 +721,7 @@ def resolve_cars(raw: list, spaces: dict) -> list:
         if time < 0:
             raise DesignError(f"{where}: `time` is in seconds and cannot be negative")
         out.append({"i": i, "a": bt[0], "b": bt[1], "time": time, "label": _str(L, "label", where, "car"),
+                    "around": _vec(L, "around", where, (3,)), "over": _vec(L, "over", where, (3,)),
                     "spots": [[p[0], floor_at(spaces[sid], *p), p[1]] for p, sid in zip(spots, bt)]})
     return out
 
@@ -842,12 +902,23 @@ def opening_inner(o, sid):
 
 # ------------------------------------------------------------------ walls and solids
 
-def shaped_walls(s: dict, links: list) -> list:
+def shaped_walls(s: dict, links: list, spaces: dict) -> list:
     """Walls of an arc or turned space: one per face, `pieces` measured along a -> b."""
     out, rail = [], s["walls"] == "rail"
-    up = 1.0 if rail else s["h"]
+    up, extra = 1.0 if rail else s["h"], {"glass": True} if s["walls"] == "glass" else {}
     for S in s["segs"]:
         L = S["len"]
+        if s.get("shell") and not s.get("slope"):   # the shell's skin is drawn by the page; here it only stops the walker
+            skin = S["side"] in ("E", "W") or (S["side"] in ("N", "S") and s["ends"][S["side"] == "N"])
+            rail, up = not skin, min(s["h"], 2.2) if skin else 1.0
+            extra = {"skin": True} if skin else {}
+            steps = [o["level"] for o in spaces.values() if o.get("shell") == s["shell"] and not o.get("slope") and o is not s
+                     and S["side"] in ("N", "S") and abs(o["run"][S["side"] == "S"] - s["run"][S["side"] == "N"]) < 0.1]
+            if not skin and steps and max(steps) > s["level"]:
+                continue                     # the riser of the terrace above
+            if not skin and steps:
+                out.append({"space": s["id"], "side": "riser", "a": S["a"], "b": S["b"], "n": S["n"], "lo": 0.0, "hi": L, "t": 0.1,
+                            "rail": False, "pieces": [[0.0, L, max(steps), s["level"] - 0.01]]})
         if s.get("slope"):                   # the wall climbs with the floor, in short level steps
             n = max(1, round(L / 1.0)) if S["side"] not in (s["rise"], OPP[s["rise"]]) else 1
             at = lambda u: floor_at(s, S["a"][0] + (S["b"][0] - S["a"][0]) * u / L, S["a"][1] + (S["b"][1] - S["a"][1]) * u / L)
@@ -864,7 +935,7 @@ def shaped_walls(s: dict, links: list) -> list:
                 if c:
                     pieces = subtract(pieces, (c[0], c[1], o["y0"], o["y1"]))
         out.append({"space": s["id"], "side": S["side"], "a": S["a"], "b": S["b"], "n": S["n"], "lo": 0.0, "hi": L,
-                    "t": 0.1, "rail": rail, "pieces": [list(p) for p in pieces]})
+                    "t": 0.1, "rail": rail, "pieces": [list(p) for p in pieces], **extra})
     return out
 
 
@@ -880,7 +951,7 @@ def build_walls(spaces: dict, links: list):
         if s["walls"] == "none":
             continue
         if shaped(s):
-            for w in shaped_walls(s, links):
+            for w in shaped_walls(s, links, spaces):
                 walls.append(w)
                 solids += [{"a": along_seg(w["a"], w["b"], p[0]), "b": along_seg(w["a"], w["b"], p[1]), "y0": p[2], "y1": p[3],
                             "what": f"{s['id']} {w['side']} wall"} for p in w["pieces"]]
@@ -996,9 +1067,33 @@ def blocked(p3, q3, solids, band=BODY, skip_windows=False, skip_what=()):
 # ------------------------------------------------------------------ blocks
 
 BLOCK_KEYS = {"id", "label", "space", "size", "at", "centre", "center", "side", "along", "align", "inset",
-              "count", "spacing", "dir", "gaps"}
+              "count", "spacing", "dir", "gaps", "local", "polar", "turn"}
 DOOR_CLEAR = 0.4    # a block keeps this far from the mouth of a door or open link
 ROUTE_CLEAR = 0.25  # and the route line keeps about a body's radius from a block
+
+
+def _turned_block(B, where, bid, s, top) -> dict:
+    """A block in a shell (`local = [run, across]`) or an arc room (`polar = [bearing, distance from the ring's centre]`)."""
+    key = "local" if s.get("shell") else "polar" if s.get("arc") else None
+    if key is None:
+        raise DesignError(f"{where}: blocks do not work in a turned room ('{s['id']}') so far")
+    bad = set(B) - {"id", "label", "space", "size", "turn", key}
+    if bad or key not in B:
+        raise DesignError(f"{where}: in '{s['id']}' a block takes `size`, `{key}` and `turn`" + (f", not {', '.join(sorted(bad))}" if bad else ""))
+    (w, d, h), (p, q), turn = _vec(B, "size", where, (3,), req=True), _vec(B, key, where), _num(B, "turn", where, 0.0)
+    if min(w, d, h) <= 0:
+        raise DesignError(f"{where}: `size` must be positive [w, d, h], got {[w, d, h]}")
+    if key == "local":
+        (x, z), heading = shl.place(top["shells"][s["shell"]], p, q), s["heading"] + turn
+    else:
+        v = shp.bearing_vec(p)
+        x, z, heading = s["arc"]["cx"] + v[0] * q, s["arc"]["cz"] + v[1] * q, p + turn
+    g = shp.turned(x, z, w, d, heading)
+    out = [c for c in g["quads"][0] if not contains(s, *c, 0.15)]
+    if out:
+        raise DesignError(f"{where}: sticks out of '{s['id']}' at ({out[0][0]:.1f}, {out[0][1]:.1f})")
+    return {"id": bid, "group": bid, "label": _str(B, "label", where, ""), "space": s["id"], "quad": g["quads"][0], "w": w, "d": d,
+            **{k: g[k] for k in ("x0", "x1", "z0", "z1")}, "y0": s["level"], "y1": s["level"] + h, "h": h}
 
 
 def resolve_blocks(raw: list, spaces: dict, links: list, top: dict) -> list:
@@ -1019,7 +1114,8 @@ def resolve_blocks(raw: list, spaces: dict, links: list, top: dict) -> list:
         if s["kind"] in ("stair", "ramp"):
             raise DesignError(f"{where}: blocks cannot stand on a {s['kind']} ('{sid}')")
         if shaped(s):
-            raise DesignError(f"{where}: blocks only work in plain rooms so far, and '{sid}' is an arc or turned one")
+            out.append(_turned_block(B, where, bid, s, top))
+            continue
         w, d, h = _vec(B, "size", where, (3,), req=True)
         if min(w, d, h) <= 0:
             raise DesignError(f"{where}: `size` must be positive [w, d, h], got {[w, d, h]}")
@@ -1097,7 +1193,7 @@ def block_solids(blocks: list) -> list:
     """Each block's four faces as wall-like solids (for the walker and sightlines)."""
     out = []
     for b in blocks:
-        cs = [(b["x0"], b["z0"]), (b["x1"], b["z0"]), (b["x1"], b["z1"]), (b["x0"], b["z1"])]
+        cs = b.get("quad") or [(b["x0"], b["z0"]), (b["x1"], b["z0"]), (b["x1"], b["z1"]), (b["x0"], b["z1"])]
         for k in range(4):
             out.append({"a": cs[k], "b": cs[(k + 1) % 4], "y0": b["y0"], "y1": b["y1"], "what": f"block {b['id']}", "block": True})
     return out
@@ -1193,7 +1289,7 @@ def resolve_route(raw, spaces, links, cars, speed):
         cx, cz = middle(s)
         if entry and "spots" in entry:
             x, y, z = entry["spots"][0 if entry["a"] == sid else 1]
-            pts.append({"x": x, "z": z, "y": y, "step": i, "ride": entry["time"], "label": entry["label"]})
+            pts.append({"x": x, "z": z, "y": y, "step": i, "ride": entry["time"], "label": entry["label"], "around": entry["around"], "over": entry["over"]})
         elif entry:
             mx, mz = opening_mid(entry)
             add(mx, mz, i, y=entry["base"])
@@ -1201,6 +1297,8 @@ def resolve_route(raw, spaces, links, cars, speed):
         else:
             if st["stop"] and not st["via"]:
                 add(*st["stop"], i, sid)
+            elif st["dead_stop"] and exit_ and shaped(s):
+                add(*st["dead_stop"], i, sid)
             elif exit_ and ("spots" in exit_ or shaped(s)):
                 add(cx, cz, i, sid)
             elif exit_:
@@ -1279,7 +1377,40 @@ def nearest_on_path(pts, x, z):
 # ------------------------------------------------------------------ the whole file
 
 TOP_KEYS = {"title", "variant", "walk_speed", "eye", "ground", "wall", "space", "link", "route", "beat",
-            "sightline", "landmark", "section", "view", "block", "structure"}
+            "sightline", "landmark", "section", "view", "block", "structure", "shell"}
+
+
+def resolve_shells(raw: list) -> dict:
+    """[[shell]]: a cylinder (`from`, `to`, `radius`) or a globe (`centre`, `radius`, `heading`) that holds level floors."""
+    out = {}
+    for i, T in enumerate(raw):
+        where = f"shell {i + 1}" + (f" '{T.get('id')}'" if isinstance(T, dict) and T.get("id") else "")
+        _check_keys(T, {"id", "label", "radius", "from", "to", "slot", "slot_width", "slot_length", "glass", "centre", "heading"}, where)
+        sid, radius = _str(T, "id", where, req=True), _num(T, "radius", where, req=True)
+        if sid in out:
+            raise DesignError(f"{where}: duplicate id '{sid}'")
+        if "centre" in T:
+            c = _vec(T, "centre", where, (3,))
+            sh = {"shape": "globe", "centre": c, "radius": radius, "heading": _num(T, "heading", where, 0.0)}
+        else:
+            a, b = _vec(T, "from", where, (3,), req=True), _vec(T, "to", where, (3,), req=True)
+            if math.dist(a, b) < 1:
+                raise DesignError(f"{where}: `from` and `to` are less than 1 m apart")
+            L = math.dist(a, b)
+            sh = shl.cylinder(a, b, radius, _vec(T, "slot", where, (3,)), _num(T, "slot_width", where, 52.0), _num(T, "slot_length", where, L * 0.8))
+            sh["glass"] = _str(T, "glass", where, "", choices=("", "from", "to"))
+        out[sid] = {"id": sid, "label": _str(T, "label", where, sid.capitalize()), **sh}
+    return out
+
+
+def _ring_pieces(st, gaps, gap) -> list:
+    """A ring with an opening `gap` metres wide at each of the points `gaps`, as part rings."""
+    f, r = shp.bearing_vec(st["heading"]), shp.bearing_vec(st["heading"] + 90)
+    c, s, half = math.cos(math.radians(st["tilt"])), math.sin(math.radians(st["tilt"])), math.degrees(gap / 2 / st["radius"])
+    d = [[a - b for a, b in zip(g, st["centre"])] for g in gaps]
+    ang = sorted(math.degrees(math.atan2(v[0] * r[0] * c + v[1] * s + v[2] * r[1] * c, v[0] * f[0] + v[2] * f[1])) % 360 for v in d)
+    return [{**st, "id": f"{st['id']}-{k + 1}", "label": st["label"] if k == 0 else "", "arc": [a + half, (b - a) % 360 - 2 * half]}
+            for k, (a, b) in enumerate(zip(ang, ang[1:] + ang[:1]))]
 
 
 def resolve_structures(raw: list) -> list:
@@ -1290,10 +1421,14 @@ def resolve_structures(raw: list) -> list:
         shape = _str(T, "shape", where, req=True, choices=("ring", "disc", "boom", "sphere")) if isinstance(T, dict) else None
         _check_keys(T, {"id", "label", "shape", "note"} | {
             "boom": {"from", "to", "thickness"}, "sphere": {"centre", "center", "radius"},
-            "ring": {"centre", "center", "radius", "heading", "tilt", "thickness", "arc"},
+            "ring": {"centre", "center", "radius", "heading", "tilt", "thickness", "arc", "normal", "section", "gaps", "gap"},
             "disc": {"centre", "center", "radius", "heading", "tilt", "thickness", "hole"}}[shape], where)
+        sec = _vec(T, "section", where) if shape == "ring" else None   # [across the radius, along the axis]: a flat band, not a tube
         st = {"id": _str(T, "id", where, req=True), "shape": shape, "note": _str(T, "note", where, ""),
-              "thickness": 2 * _num(T, "radius", where, req=True) if shape == "sphere" else _num(T, "thickness", where, req=True)}
+              "thickness": 2 * _num(T, "radius", where, req=True) if shape == "sphere" else
+              min(sec) if sec else _num(T, "thickness", where, req=True)}
+        if sec:
+            st["section"] = sec
         st["label"] = _str(T, "label", where, st["id"].replace("_", " ").replace("-", " ").capitalize())
         if shape == "boom":
             st["from"], st["to"] = _vec(T, "from", where, (3,), req=True), _vec(T, "to", where, (3,), req=True)
@@ -1304,6 +1439,13 @@ def resolve_structures(raw: list) -> list:
             st["radius"] = _num(T, "radius", where, req=True)
             st["heading"] = _num(T, "heading", where, 0.0)
             st["tilt"] = _num(T, "tilt", where, 90.0 if shape == "ring" else 0.0)
+            nv = _vec(T, "normal", where, (3,))
+            if nv:                           # the ring's axis, instead of heading and tilt
+                L = math.hypot(*nv)
+                nx, ny, nz = (v / L * (1 if nv[1] >= 0 else -1) for v in nv)
+                flat = math.hypot(nx, nz)
+                st["tilt"] = math.degrees(math.atan2(flat, ny))
+                st["heading"] = (shp.bearing_of(-nx, -nz) - 90) % 360 if flat > 1e-6 else 0.0
             st["hole"] = _num(T, "hole", where, 0.0)
             st["arc"] = _vec(T, "arc", where)
             if st["arc"]:
@@ -1315,8 +1457,9 @@ def resolve_structures(raw: list) -> list:
                 raise DesignError(f"{where}: needs `radius` > `hole` >= 0")
         if st["thickness"] <= 0:
             raise DesignError(f"{where}: `thickness` must be positive")
-        st["path"] = shp.structure_path(st)
-        out.append(st)
+        for p in _ring_pieces(st, T["gaps"], _num(T, "gap", where, req=True)) if "gaps" in T else [st]:
+            p["path"] = shp.structure_path(p)
+            out.append(p)
     return out
 
 
@@ -1332,6 +1475,7 @@ def resolve(path: Path, slug: str) -> dict:
            "wall": _num(raw, "wall", "top level", 0.2)}
     if top["speed"] <= 0:
         raise DesignError("`walk_speed` must be positive")
+    top["shells"] = resolve_shells(raw.get("shell", []))
     spaces = resolve_spaces(raw.get("space"), top, path.name)
     check_spaces(spaces, warnings)
     links = resolve_links(raw.get("link", []), spaces)
@@ -1361,7 +1505,11 @@ def resolve(path: Path, slug: str) -> dict:
         for bl in blocks:
             if (b["step"], bl["group"]) in said_b or (abs(a["y"] - bl["y0"]) > 0.6 and abs(b["y"] - bl["y0"]) > 0.6):
                 continue   # already said, or on another floor
-            hit = seg_rect((a["x"], a["z"]), (b["x"], b["z"]), bl["x0"] - ROUTE_CLEAR, bl["z0"] - ROUTE_CLEAR, bl["x1"] + ROUTE_CLEAR, bl["z1"] + ROUTE_CLEAR)
+            if bl.get("quad"):
+                hit = blocked((a["x"], bl["y0"], a["z"]), (b["x"], bl["y0"], b["z"]), block_solids([bl]), band=(0.0, 0.1))
+                hit = hit and (a["x"] + (b["x"] - a["x"]) * hit[0], a["z"] + (b["z"] - a["z"]) * hit[0])
+            else:
+                hit = seg_rect((a["x"], a["z"]), (b["x"], b["z"]), bl["x0"] - ROUTE_CLEAR, bl["z0"] - ROUTE_CLEAR, bl["x1"] + ROUTE_CLEAR, bl["z1"] + ROUTE_CLEAR)
             if hit:
                 said_b.add((b["step"], bl["group"]))
                 warnings.append(f"route step {b['step'] + 1} ('{steps[b['step']]['space']}') runs into block '{bl['id']}' near "
@@ -1627,7 +1775,7 @@ def resolve(path: Path, slug: str) -> dict:
         "spaces": list(spaces.values()), "links": links, "walls": walls, "solids": solids, "blocks": blocks, "connectors": conns,
         "route": {"steps": steps, "pts": pts, "time": pts[-1]["t"], "length": pts[-1]["d"],
                   "rides": [{"t0": a["t"], "t1": b["t"], "label": b["label"]} for a, b in zip(pts, pts[1:]) if "ride" in b]},
-        "cars": cars, "structures": structures,
+        "cars": cars, "structures": structures, "shells": list(top["shells"].values()),
         "beats": beats, "sightlines": sightlines, "landmarks": landmarks, "sections": sections, "views": views,
         "figures": figures, "levels": levels, "bounds": bounds,
         "stats": {"spaces": len(spaces), "rooms": len(inner), "area": area},

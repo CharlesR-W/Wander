@@ -135,7 +135,7 @@ def find_gate(a, b, max_gap, side=None):
     best = None
     for ref, oth, flip in ((a, b, False), (b, a, True)):
         for R in box_segs(ref):
-            if R["side"] in ("inner", "outer"):
+            if R["side"] in ("inner", "outer") or (ref.get("shell") and not ref.get("slope") and R["side"] in "EW"):
                 continue                     # a facet: the other space's flat side is the better reference
             n, t = R["n"], right_of(R["n"])
             lo_r, hi_r = sorted((R["a"][0] * t[0] + R["a"][1] * t[1], R["b"][0] * t[0] + R["b"][1] * t[1]))

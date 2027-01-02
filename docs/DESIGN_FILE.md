@@ -217,11 +217,52 @@ tilt = 90                        # from level: 90 upright (ring default), 0 flat
 # arc = [0, 90]                  # part of a ring: degrees from the `heading` side up over the top (0..90 = a quarter circle)
 # hole = 3                       # disc only: radius of the hole
 # shape = "boom" takes from = [x, y, z], to = [x, y, z] and thickness
+# normal = [x, y, z]             # ring: tilt it by the direction its axis points, instead of heading and tilt
+# section = [1.2, 4.5]           # ring: a flat band, [radial, axial] metres, instead of a tube
+# gaps = [[x, y, z], ...]        # ring: part it round these points, `gap` metres wide each
+# gap = 10
 ```
 
 A `[[section]]` can take `height = [lowest, highest]` to crop a very tall one. Structure and arc or turned rooms beyond a cut
-are drawn pale; structure in front of it is left out. Structure is hollowed out where it would come through a room. Blocks,
-`inside`, `align` and `at` do not work in arc and turned spaces.
+are drawn pale; structure in front of it is left out. Structure is hollowed out where it would come through a room.
+`inside`, `align` and `at` do not work in arc and turned spaces. Blocks in them are placed with `local = [run, across]`
+(turned boxes and shell floors: metres along the heading, then to its right) or `polar = [bearing, radius]` (arc rooms; the
+block turns with the ring), plus an optional `turn` in degrees.
+
+A car travels straight by default. `around = [x, y, z]` curves it about that centre (a ride along a loop); add
+`over = [x, y, z]`, a point it passes, when the ends are opposite each other or it should go the long way round.
+
+## Shells: floors inside a tilted cylinder or a globe
+
+```toml
+[[shell]]                        # the skin: drawn in plan, sections and Walk, not walked. A CYLINDER:
+id = "helm"
+label = "Helm"
+from = [90, -38, 15]             # centres of its two ends
+to = [117, -50, 20]
+radius = 4
+slot = [0, -0.2, -1]             # direction a glazed slot faces (leave out: none), slot_width in degrees, slot_length in m
+slot_width = 70
+slot_length = 24
+glass = "to"                     # which end is glass: from | to
+
+[[shell]]                        # or a GLOBE, a glazed lattice
+id = "sun"
+centre = [0, 0, 0]
+radius = 13
+heading = 0                      # which way `run` is measured
+
+[[space]]                        # a level floor cut to the shell's inside; it stops where a 1.8 m person would touch it
+id = "pilot"
+shell = "helm"
+level = -50.5
+run = [20, 27]                   # from, to, in metres along the plan heading (cylinder: from its `from` end; globe: its middle)
+# across = [-2, 2]               # only this strip, metres to the right of the heading
+# notch = ["E", 20, 23, 2.2]     # leave the strip beyond 2.2 m on that side open over this run (a stair comes up there)
+```
+
+N is then the floor's far end, S its near end, E right, W left. Openings in the skin appear where a link joins a space
+inside to one outside. `walls = "glass"` on any space draws its walls as glazing.
 
 ## Blocks, the grid and edges
 
@@ -246,7 +287,8 @@ Add `&frame=1&w=1600&h=900` for the 3D view alone at that size, which is what `-
 - `places/b-commons/design.toml` (+ `design-b.toml`): a one-level wing of joined rooms, doors at given
   positions, windows, an outdoor approach, a landmark, two sections, three blocks (galley run, fridge, sofa;
   `design-b.toml` has none).
-- `places/armillary/design.toml`: a test of the ring keys (three rings at three heights, sloping passages, a car, each structure).
+- `places/armillary/design.toml`: six tilted drums and a globe (`[[shell]]`), a level ring of arc rooms, flat-band loops that part at the
+  drums, and cars that ride round the loops.
 - `places/b-library/design.toml`: levels, nested galleries and landings, stairs, a 49 m tunnel, a 2 min
   14 s route with via points, sightlines and three sections; shelf rows with gaps at the pauses as `gaps` blocks,
   a sofa and a kitchen island.
