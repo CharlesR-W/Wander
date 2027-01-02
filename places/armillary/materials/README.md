@@ -2,6 +2,8 @@
 
 **Match this:** `sheet/contact.jpg` (room views) and `sheet/swatches.png` (every material), from
 `places/arm-mat/_shots/20270101-211745-shots/`. Bench scene: `places/arm-mat/place.tscn`, which shows each part in use.
+For the second set (below): `sheet/contact_more.jpg` and `sheet/swatches_more.png`, from
+`places/arm-mat/_shots/20270101-215054-shots/`.
 
 ## Three rules
 
@@ -11,7 +13,8 @@
 2. **Brass and `steel_bright` need a `ReflectionProbe`** in the room, or they go dark.
 3. **Change colours in `make_palette.py`, not in the `.tres`**: it overwrites them, for everyone. For a one-off tint, copy
    the `.tres` into your own folder. Run from the repo root:
-   `uv run --with numpy --with pillow places/armillary/materials/make_palette.py [--no-tex]`
+   `uv run --with numpy --with pillow places/armillary/materials/make_palette.py [--no-tex | --more-tex]`
+   (`--no-tex`: only the `.tres`; `--more-tex`: also redraws the second set's textures, leaving the first set's alone)
 
 Proportions that work: cream above, grey-green below, dark ribs between, oak where hands go. Brass only in small pieces.
 
@@ -48,6 +51,44 @@ Each has a `_local` copy unless marked †. "Generated" means a texture drawn by
 Ferrite settings: `pitch` .5 m between groups, `lines` 2, `line_gap` .045, `line_width` .008, `glint` .03. `glint` is a
 slight self-light on the silver so the lines can be found at night; raise it if the loops vanish. For a different `axis`
 or `pitch`, copy the `.tres`.
+
+## Second set: what the prop builders were missing
+
+Same conventions: `_local` copy unless marked †. Existing props keep their own local materials; use these for new work.
+
+| file | for | caveats |
+|---|---|---|
+| `glass_ware` † | bottles, jars, valves, beakers | bright rim, clear middle; for round shapes. Needs `glass_ware.gdshader` |
+| `glass_thin` † | case fronts, dial covers, picture glass | two-sided; nearly invisible unless it catches a lamp |
+| `glass_lens` † | lenses, magnifiers | for curved shapes; a flat pane of it vanishes |
+| `mirror` † | mirrors, silvered optics | needs a probe; see the note below |
+| `brass_aged` | brass in rooms without a probe, larger brass pieces | keeps its colour without a probe but looks matt there; with a probe, `brass` shines more |
+| `copper` | funnels, pipes, pans | the most orange thing here: small pieces only |
+| `iron_black` † | stoves, clamps, stands, castings | the blacks look alike past 2 m; tell them apart by shape |
+| `ceramic_black` † | insulators, ferrite cores | |
+| `rubber` † | hoses, feet, grommets, seals | no shine at all |
+| `tape_brown` † | recording tape on reels | nearly black except for its sheen |
+| `deal_v`, `deal_h` | pale softwood: crates, shelves, drawer insides | upright / level grain |
+| `mahogany_v`, `mahogany_h` | instrument cases, radio cabinets | upright / level grain; dark in shadow |
+| `oak_uv`, `deal_uv`, `mahogany_uv` † | pieces at any angle, grain along the length | UVs **in metres**, grain along **U**. Needs real UVs: meshes, not CSG boxes |
+| `cotton_white` | sheets, pillowcases, cloths | two-sided |
+| `canvas` | bags, covers, cots | two-sided |
+| `cloth_woven` | grey-green upholstery, curtains, webbing | two-sided |
+| `jute` | sacking, matting, twine | two-sided; coarse, so not for small things |
+| `cloth_speaker` | loudspeaker and radio grilles | |
+| `enamel_green_light` | green cases away from a lamp | rather bright right under one; use `enamel_green` there |
+| `enamel_cream_dim` | lettered panels and dials near a lamp | `enamel_cream` washes out there |
+| `enamel_white` † | mugs, basins, hubs | |
+| `paper_aged` | written sheets, labels, book pages under a lamp | two-sided; `paper` bleaches there |
+| `card_dark` | backing behind glass, mounts, case linings | neutral |
+| `leather_polished` | instrument cases, bound books | goes very dark without a probe |
+| `varnish_violin` | violins, fine small woodwork | clear coat; grain is upright |
+
+- **Flat mirrors and shiny metal on a wall can reflect the night sky instead of the room**: a `ReflectionProbe` fades out
+  near the edge of its box. Set `blend_distance` near 0 (`Indoors`: `probe_blend`), or make the box larger than the room.
+- **Draped or patterned cloth** (folded blankets, stripes): see `cloth.gdshader` in the rest props.
+- **Bench:** `places/arm-mat/bench_more.py` writes the second swatch wall, the tilted `_local` row, and a desk corner with no
+  probe. Edit the script, not that part of `place.tscn`.
 
 ## Lamps (`places/armillary/parts/lamps/`)
 
