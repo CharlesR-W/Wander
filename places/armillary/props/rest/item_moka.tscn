@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+; stove-top pot
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/rest/mesh/item_moka.obj" id="e0"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/alu.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e3"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(0.15, 0.2, 0.1)
+
+[node name="ItemMoka" type="Node3D"]
+
+[node name="Set" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Set"]
+mesh = ExtResource("e0")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+
+[node name="Solid" type="StaticBody3D" parent="Set"]
+
+[node name="Shape0" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.1, 0)
+shape = SubResource("s0")

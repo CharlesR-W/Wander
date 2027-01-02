@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+; Solid range: fiddle rails so nothing slides, socks airing, lentils on
+[ext_resource type="FontFile" path="res://assets/shared/fonts/IBMPlexSansCondensed-SemiBold.ttf" id="e0"]
+[ext_resource type="FontFile" path="res://assets/shared/fonts/Caveat.ttf" id="e1"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/rest/mesh/kitchen_range.obj" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/iron.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_cream_local.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/rubber.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/ember.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/white.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/redwood.tres" id="e10"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_local.tres" id="e11"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_towel.tres" id="e12"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_navy.tres" id="e13"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/deal.tres" id="e14"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_rib_local.tres" id="e15"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/rim.tres" id="e16"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h_local.tres" id="e17"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/s_lentil.tres" id="e18"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/copper.tres" id="e19"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/s_green.tres" id="e20"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(1.06, 0.84, 0.62)
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(0.15, 2, 0.15)
+
+[node name="KitchenRange" type="Node3D"]
+
+[node name="Set" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Set"]
+mesh = ExtResource("e2")
+surface_material_override/0 = ExtResource("e3")
+surface_material_override/1 = ExtResource("e4")
+surface_material_override/2 = ExtResource("e5")
+surface_material_override/3 = ExtResource("e6")
+surface_material_override/4 = ExtResource("e7")
+surface_material_override/5 = ExtResource("e8")
+surface_material_override/6 = ExtResource("e9")
+surface_material_override/7 = ExtResource("e10")
+surface_material_override/8 = ExtResource("e11")
+surface_material_override/9 = ExtResource("e12")
+surface_material_override/10 = ExtResource("e13")
+surface_material_override/11 = ExtResource("e14")
+surface_material_override/12 = ExtResource("e15")
+surface_material_override/13 = ExtResource("e16")
+surface_material_override/14 = ExtResource("e17")
+surface_material_override/15 = ExtResource("e18")
+surface_material_override/16 = ExtResource("e19")
+surface_material_override/17 = ExtResource("e20")
+
+[node name="Writing" type="Label3D" parent="Set"]
+position = Vector3(0.1, 0.625, 0.3075)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0001250
+shaded = true
+double_sided = false
+modulate = Color(0.13, 0.13, 0.16, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "SLOW   QUICK"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing2" type="Label3D" parent="Set"]
+position = Vector3(-0.055, 0.705, 0.305)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0002969
+shaded = true
+double_sided = false
+modulate = Color(0.13, 0.13, 0.16, 1)
+outline_size = 0
+font = ExtResource("e1")
+font_size = 64
+text = "runs hot
+back left"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Glow" type="OmniLight3D" parent="Set"]
+position = Vector3(-0.37, 0.55, 0.43)
+light_color = Color(1, 0.45, 0.2, 1)
+light_energy = 0.07
+omni_range = 0.9
+shadow_enabled = false
+
+[node name="Solid" type="StaticBody3D" parent="Set"]
+
+[node name="Shape0" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.42, 0)
+shape = SubResource("s0")
+
+[node name="Shape1" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0.36, 1.9, -0.14)
+shape = SubResource("s1")
+

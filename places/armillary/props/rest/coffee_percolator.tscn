@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+; Percolator on a spirit burner, on a stores crate
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/rest/mesh/coffee_percolator.obj" id="e0"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h_local.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_v_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/stencil.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_towel.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/white.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/flame.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/iron.tres" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_cream_local.tres" id="e10"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/rim.tres" id="e11"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/glass.tres" id="e12"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/coffee.tres" id="e13"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/stain.tres" id="e14"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/tin_coffee_b.tres" id="e15"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/tin_milk.tres" id="e16"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/kraft.tres" id="e17"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/matches.tres" id="e18"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/deal.tres" id="e19"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/beans.tres" id="e20"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(0.6, 0.48, 0.42)
+
+[node name="CoffeePercolator" type="Node3D"]
+
+[node name="Set" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Set"]
+mesh = ExtResource("e0")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+surface_material_override/3 = ExtResource("e4")
+surface_material_override/4 = ExtResource("e5")
+surface_material_override/5 = ExtResource("e6")
+surface_material_override/6 = ExtResource("e7")
+surface_material_override/7 = ExtResource("e8")
+surface_material_override/8 = ExtResource("e9")
+surface_material_override/9 = ExtResource("e10")
+surface_material_override/10 = ExtResource("e11")
+surface_material_override/11 = ExtResource("e12")
+surface_material_override/12 = ExtResource("e13")
+surface_material_override/13 = ExtResource("e14")
+surface_material_override/14 = ExtResource("e15")
+surface_material_override/15 = ExtResource("e16")
+surface_material_override/16 = ExtResource("e17")
+surface_material_override/17 = ExtResource("e18")
+surface_material_override/18 = ExtResource("e19")
+surface_material_override/19 = ExtResource("e20")
+
+[node name="Glow" type="OmniLight3D" parent="Set"]
+position = Vector3(-0.06, 0.558, 0.05)
+light_color = Color(0.5, 0.62, 1, 1)
+light_energy = 0.05
+omni_range = 0.45
+shadow_enabled = false
+
+[node name="Solid" type="StaticBody3D" parent="Set"]
+
+[node name="Shape0" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.24, 0)
+shape = SubResource("s0")

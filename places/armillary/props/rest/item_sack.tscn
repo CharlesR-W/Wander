@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+; open sack of beans
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/rest/mesh/item_sack.obj" id="e0"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_sack.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/beans.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/stencil.tres" id="e3"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(0.4, 0.46, 0.4)
+
+[node name="ItemSack" type="Node3D"]
+
+[node name="Set" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Set"]
+mesh = ExtResource("e0")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+
+[node name="Solid" type="StaticBody3D" parent="Set"]
+
+[node name="Shape0" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.23, 0)
+shape = SubResource("s0")

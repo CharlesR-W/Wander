@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://obt2sskfqvv0"
+path="res://.godot/imported/bed_stair_nest.obj-2d81829797660543188a8c2c83b5eb7d.mesh"
+
+[deps]
+
+files=["res://.godot/imported/bed_stair_nest.obj-2d81829797660543188a8c2c83b5eb7d.mesh"]
+
+source_file="res://places/armillary/props/rest/mesh/bed_stair_nest.obj"
+dest_files=["res://.godot/imported/bed_stair_nest.obj-2d81829797660543188a8c2c83b5eb7d.mesh", "res://.godot/imported/bed_stair_nest.obj-2d81829797660543188a8c2c83b5eb7d.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://chv8h6wyvkfnn"
+path="res://.godot/imported/kitchen_worktop.obj-e1a02a4ccef7f1a5021f2c5b93fb8c23.mesh"
+
+[deps]
+
+files=["res://.godot/imported/kitchen_worktop.obj-e1a02a4ccef7f1a5021f2c5b93fb8c23.mesh"]
+
+source_file="res://places/armillary/props/rest/mesh/kitchen_worktop.obj"
+dest_files=["res://.godot/imported/kitchen_worktop.obj-e1a02a4ccef7f1a5021f2c5b93fb8c23.mesh", "res://.godot/imported/kitchen_worktop.obj-e1a02a4ccef7f1a5021f2c5b93fb8c23.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

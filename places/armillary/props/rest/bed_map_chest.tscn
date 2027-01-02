@@ -1,0 +1,268 @@
+[gd_scene format=3]
+
+; Plan chest as a bed, its top drawer as the bedside table
+[ext_resource type="FontFile" path="res://assets/shared/fonts/IBMPlexSansCondensed-SemiBold.ttf" id="e0"]
+[ext_resource type="PackedScene" path="res://assets/library/models/round_spectacles/round_spectacles.gltf" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/clear.tres" id="e2"]
+[ext_resource type="PackedScene" path="res://assets/library/models/alarm_clock_01/alarm_clock_01.gltf" id="e3"]
+[ext_resource type="Script" path="res://core/kit/book_prop.gd" id="e4"]
+[ext_resource type="Texture2D" path="res://places/armillary/props/rest/tex/book_alpine.jpg" id="e5"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/rest/mesh/bed_map_chest.obj" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_v_local.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h_local.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/rubber.tres" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e10"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_local.tres" id="e11"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_chart_local.tres" id="e12"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/white.tres" id="e13"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/rim.tres" id="e14"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/coffee.tres" id="e15"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/stain.tres" id="e16"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_tick.tres" id="e17"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_linen.tres" id="e18"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_patch.tres" id="e19"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_shirt_blue.tres" id="e20"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_local.tres" id="e21"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/bulb.tres" id="e22"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(2.02, 0.9, 0.86)
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(0.42, 0.26, 0.26)
+
+[sub_resource type="BoxShape3D" id="s2"]
+size = Vector3(1.01, 0.2, 0.32)
+
+[node name="BedMapChest" type="Node3D"]
+
+[node name="Set" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Set"]
+mesh = ExtResource("e6")
+surface_material_override/0 = ExtResource("e7")
+surface_material_override/1 = ExtResource("e8")
+surface_material_override/2 = ExtResource("e9")
+surface_material_override/3 = ExtResource("e10")
+surface_material_override/4 = ExtResource("e11")
+surface_material_override/5 = ExtResource("e12")
+surface_material_override/6 = ExtResource("e13")
+surface_material_override/7 = ExtResource("e14")
+surface_material_override/8 = ExtResource("e15")
+surface_material_override/9 = ExtResource("e16")
+surface_material_override/10 = ExtResource("e17")
+surface_material_override/11 = ExtResource("e18")
+surface_material_override/12 = ExtResource("e19")
+surface_material_override/13 = ExtResource("e20")
+surface_material_override/14 = ExtResource("e21")
+surface_material_override/15 = ExtResource("e22")
+
+[node name="Writing" type="Label3D" parent="Set"]
+position = Vector3(-0.505, 0.149, 0.4387)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0001953
+shaded = true
+double_sided = false
+modulate = Color(0.13, 0.13, 0.16, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "BLANK"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing2" type="Label3D" parent="Set"]
+position = Vector3(-0.505, 0.287, 0.4387)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0001953
+shaded = true
+double_sided = false
+modulate = Color(0.13, 0.13, 0.16, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "COASTS"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing3" type="Label3D" parent="Set"]
+position = Vector3(-0.505, 0.425, 0.4387)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0001953
+shaded = true
+double_sided = false
+modulate = Color(0.13, 0.13, 0.16, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "SECOND RANGE"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing4" type="Label3D" parent="Set"]
+position = Vector3(-0.505, 0.563, 0.4387)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0001953
+shaded = true
+double_sided = false
+modulate = Color(0.13, 0.13, 0.16, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "41-80"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing5" type="Label3D" parent="Set"]
+position = Vector3(-0.505, 0.701, 0.7387)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0001953
+shaded = true
+double_sided = false
+modulate = Color(0.13, 0.13, 0.16, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "SHEETS 1-40"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing6" type="Label3D" parent="Set"]
+position = Vector3(0.505, 0.149, 0.4387)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0001953
+shaded = true
+double_sided = false
+modulate = Color(0.13, 0.13, 0.16, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "STAR SHEETS"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing7" type="Label3D" parent="Set"]
+position = Vector3(0.505, 0.287, 0.4737)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0001953
+shaded = true
+double_sided = false
+modulate = Color(0.13, 0.13, 0.16, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "ROUTES, FAILED"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing8" type="Label3D" parent="Set"]
+position = Vector3(0.505, 0.425, 0.4387)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0001953
+shaded = true
+double_sided = false
+modulate = Color(0.13, 0.13, 0.16, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "SOUNDINGS"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing9" type="Label3D" parent="Set"]
+position = Vector3(0.505, 0.563, 0.4387)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0001953
+shaded = true
+double_sided = false
+modulate = Color(0.13, 0.13, 0.16, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "TRACINGS"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing10" type="Label3D" parent="Set"]
+position = Vector3(0.505, 0.701, 0.4387)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0001953
+shaded = true
+double_sided = false
+modulate = Color(0.13, 0.13, 0.16, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "ERRATA"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Spectacles" parent="Set" instance=ExtResource("e1")]
+position = Vector3(-0.48, 0.6795, 0.64)
+rotation_degrees = Vector3(0, 24, 0)
+
+[node name="round_spectacles" parent="Set/Spectacles" index="0"]
+surface_material_override/1 = ExtResource("e2")
+
+[node name="AlarmClock" parent="Set" instance=ExtResource("e3")]
+position = Vector3(-0.25, 0.6595, 0.54)
+rotation_degrees = Vector3(0, -18, 0)
+
+[node name="alarm_clock_01" parent="Set/AlarmClock" index="0"]
+surface_material_override/1 = ExtResource("e2")
+
+[node name="Book" type="MeshInstance3D" parent="Set"]
+position = Vector3(0.17, 0.9277, -0.12)
+rotation_degrees = Vector3(0, -32, 0)
+script = ExtResource("e4")
+pose = "closed"
+seed = 5
+size = Vector3(0.15, 0.034, 0.215)
+cover_texture = ExtResource("e5")
+
+[node name="LampBeam" type="SpotLight3D" parent="Set"]
+position = Vector3(-0.8096, 1.3588, -0.2678)
+rotation_degrees = Vector3(-33.306, -126.7441, 0)
+light_color = Color(1, 0.8, 0.55, 1)
+light_energy = 1.6
+spot_range = 2.4
+spot_angle = 50
+spot_angle_attenuation = 0.6
+shadow_enabled = true
+light_size = 0.02
+
+[node name="Glow" type="OmniLight3D" parent="Set"]
+position = Vector3(-0.7928, 1.3451, -0.2553)
+light_color = Color(1, 0.78, 0.5, 1)
+light_energy = 0.1
+omni_range = 1.3
+shadow_enabled = false
+
+[node name="Solid" type="StaticBody3D" parent="Set"]
+
+[node name="Shape0" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("s0")
+
+[node name="Shape1" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0.48, 0.13, 0.73)
+shape = SubResource("s1")
+
+[node name="Shape2" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(-0.505, 0.7, 0.58)
+shape = SubResource("s2")
+
+[editable path="Set/Spectacles"]
+
+[editable path="Set/AlarmClock"]

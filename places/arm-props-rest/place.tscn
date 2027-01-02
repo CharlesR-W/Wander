@@ -1,0 +1,863 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/place.gd" id="x0"]
+[ext_resource type="Environment" path="res://places/armillary/materials/look_interior.tres" id="x1"]
+[ext_resource type="Script" path="res://core/kit/room.gd" id="x2"]
+[ext_resource type="Material" path="res://places/armillary/materials/lino.tres" id="x3"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_cream.tres" id="x4"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_rib.tres" id="x5"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_boards_x.tres" id="x6"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_greygreen.tres" id="x7"]
+[ext_resource type="Material" path="res://places/armillary/materials/glass_thick.tres" id="x8"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/lamps/pendant_green.tscn" id="x9"]
+[ext_resource type="Script" path="res://core/kit/markers.gd" id="x10"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/bed_window_ledge.tscn" id="x11"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/bed_map_chest.tscn" id="x12"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/bed_hammock.tscn" id="x13"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/bed_camp_cot.tscn" id="x14"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/bed_pilot_bench.tscn" id="x15"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/bed_stair_nest.tscn" id="x16"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/bedroll_rolled.tscn" id="x17"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/coffee_percolator.tscn" id="x18"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/coffee_vacuum.tscn" id="x19"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/coffee_moka.tscn" id="x20"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/coffee_cloth.tscn" id="x21"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/coffee_urn.tscn" id="x22"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/coffee_flask.tscn" id="x23"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/coffee_bench.tscn" id="x24"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/kitchen_range.tscn" id="x25"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/kitchen_worktop.tscn" id="x26"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/kitchen_sink.tscn" id="x27"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/kitchen_shelves.tscn" id="x28"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/kitchen_pans.tscn" id="x29"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/kitchen_table.tscn" id="x30"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/rest_ironing.tscn" id="x31"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/rest_birthday.tscn" id="x32"]
+[ext_resource type="PackedScene" path="res://places/armillary/props/rest/rest_washing_line.tscn" id="x33"]
+
+[sub_resource type="StandardMaterial3D" id="stormm"]
+shading_mode = 0
+albedo_color = Color(0.05, 0.075, 0.10, 1)
+
+[sub_resource type="QuadMesh" id="storm"]
+material = SubResource("stormm")
+size = Vector2(7, 6)
+
+[node name="ArmPropsRest" type="Node3D"]
+script = ExtResource("x0")
+title = "Rest, coffee and the kitchen: bench"
+vfog_grid = Vector2i(64, 64)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("x1")
+
+[node name="Room" type="Node3D" parent="."]
+script = ExtResource("x2")
+size = Vector3(27, 3, 7.2)
+thickness = 0.15
+footstep = "wood"
+floor_material = ExtResource("x3")
+wall_material = ExtResource("x4")
+ceiling_material = ExtResource("x4")
+trim_material = ExtResource("x5")
+openings = [{"wall": "n", "at": -11.6, "w": 2.3, "h": 1.95, "sill": 0.62, "frame": false}]
+
+[node name="OakN" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.001, -2.85)
+size = Vector3(27, 0.003, 1.5)
+material = ExtResource("x6")
+use_collision = false
+
+[node name="OakS" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.001, 2.85)
+size = Vector3(27, 0.003, 1.5)
+material = ExtResource("x6")
+use_collision = false
+
+[node name="FinN0" type="CSGBox3D" parent="."]
+position = Vector3(-10.15, 1.5, -3.225)
+size = Vector3(0.06, 3, 0.75)
+material = ExtResource("x7")
+use_collision = true
+
+[node name="FinNe0" type="CSGBox3D" parent="."]
+position = Vector3(-10.15, 1.5, -2.83)
+size = Vector3(0.1, 3, 0.04)
+material = ExtResource("x5")
+use_collision = false
+
+[node name="FinN1" type="CSGBox3D" parent="."]
+position = Vector3(-7.6, 1.5, -3.225)
+size = Vector3(0.06, 3, 0.75)
+material = ExtResource("x7")
+use_collision = true
+
+[node name="FinNe1" type="CSGBox3D" parent="."]
+position = Vector3(-7.6, 1.5, -2.83)
+size = Vector3(0.1, 3, 0.04)
+material = ExtResource("x5")
+use_collision = false
+
+[node name="FinN2" type="CSGBox3D" parent="."]
+position = Vector3(-3.45, 1.5, -3.225)
+size = Vector3(0.06, 3, 0.75)
+material = ExtResource("x7")
+use_collision = true
+
+[node name="FinNe2" type="CSGBox3D" parent="."]
+position = Vector3(-3.45, 1.5, -2.83)
+size = Vector3(0.1, 3, 0.04)
+material = ExtResource("x5")
+use_collision = false
+
+[node name="FinN3" type="CSGBox3D" parent="."]
+position = Vector3(1.05, 1.5, -3.225)
+size = Vector3(0.06, 3, 0.75)
+material = ExtResource("x7")
+use_collision = true
+
+[node name="FinNe3" type="CSGBox3D" parent="."]
+position = Vector3(1.05, 1.5, -2.83)
+size = Vector3(0.1, 3, 0.04)
+material = ExtResource("x5")
+use_collision = false
+
+[node name="FinN4" type="CSGBox3D" parent="."]
+position = Vector3(4.1, 1.5, -3.225)
+size = Vector3(0.06, 3, 0.75)
+material = ExtResource("x7")
+use_collision = true
+
+[node name="FinNe4" type="CSGBox3D" parent="."]
+position = Vector3(4.1, 1.5, -2.83)
+size = Vector3(0.1, 3, 0.04)
+material = ExtResource("x5")
+use_collision = false
+
+[node name="FinN5" type="CSGBox3D" parent="."]
+position = Vector3(7.2, 1.5, -3.225)
+size = Vector3(0.06, 3, 0.75)
+material = ExtResource("x7")
+use_collision = true
+
+[node name="FinNe5" type="CSGBox3D" parent="."]
+position = Vector3(7.2, 1.5, -2.83)
+size = Vector3(0.1, 3, 0.04)
+material = ExtResource("x5")
+use_collision = false
+
+[node name="FinN6" type="CSGBox3D" parent="."]
+position = Vector3(10.2, 1.5, -3.225)
+size = Vector3(0.06, 3, 0.75)
+material = ExtResource("x7")
+use_collision = true
+
+[node name="FinNe6" type="CSGBox3D" parent="."]
+position = Vector3(10.2, 1.5, -2.83)
+size = Vector3(0.1, 3, 0.04)
+material = ExtResource("x5")
+use_collision = false
+
+[node name="Glass" type="CSGBox3D" parent="."]
+position = Vector3(-11.6, 1.55, -3.915)
+size = Vector3(2.3, 1.9, 0.03)
+material = ExtResource("x8")
+use_collision = false
+rotation_degrees = Vector3(-16, 0, 0)
+
+[node name="Mullion0" type="CSGBox3D" parent="."]
+position = Vector3(-12.73, 1.575, -3.91)
+size = Vector3(0.04, 1.95, 0.06)
+material = ExtResource("x5")
+use_collision = false
+rotation_degrees = Vector3(-16, 0, 0)
+
+[node name="Mullion1" type="CSGBox3D" parent="."]
+position = Vector3(-11.6, 1.575, -3.91)
+size = Vector3(0.04, 1.95, 0.06)
+material = ExtResource("x5")
+use_collision = false
+rotation_degrees = Vector3(-16, 0, 0)
+
+[node name="Mullion2" type="CSGBox3D" parent="."]
+position = Vector3(-10.47, 1.575, -3.91)
+size = Vector3(0.04, 1.95, 0.06)
+material = ExtResource("x5")
+use_collision = false
+rotation_degrees = Vector3(-16, 0, 0)
+
+[node name="Storm" type="MeshInstance3D" parent="."]
+position = Vector3(-11.6, 1.8, -5.2)
+mesh = SubResource("storm")
+
+[node name="Pendant0n" parent="." instance=ExtResource("x9")]
+position = Vector3(-9.1, 3, -1.15)
+
+[node name="Pendant0s" parent="." instance=ExtResource("x9")]
+position = Vector3(-9.1, 3, 1.9)
+
+[node name="Pendant1n" parent="." instance=ExtResource("x9")]
+position = Vector3(-6.7, 3, -1.15)
+
+[node name="Pendant1s" parent="." instance=ExtResource("x9")]
+position = Vector3(-6.7, 3, 1.9)
+
+[node name="Pendant2n" parent="." instance=ExtResource("x9")]
+position = Vector3(-2.2, 3, -1.15)
+
+[node name="Pendant2s" parent="." instance=ExtResource("x9")]
+position = Vector3(-2.2, 3, 1.9)
+
+[node name="Pendant3n" parent="." instance=ExtResource("x9")]
+position = Vector3(1.9, 3, -1.15)
+
+[node name="Pendant3s" parent="." instance=ExtResource("x9")]
+position = Vector3(1.9, 3, 1.9)
+
+[node name="Pendant4n" parent="." instance=ExtResource("x9")]
+position = Vector3(5.7, 3, -1.15)
+
+[node name="Pendant4s" parent="." instance=ExtResource("x9")]
+position = Vector3(5.7, 3, 1.9)
+
+[node name="Pendant5n" parent="." instance=ExtResource("x9")]
+position = Vector3(9.6, 3, -1.15)
+
+[node name="Pendant5s" parent="." instance=ExtResource("x9")]
+position = Vector3(9.6, 3, 1.9)
+
+[node name="Probe0" type="ReflectionProbe" parent="."]
+position = Vector3(-10.1, 1.5, 0)
+size = Vector3(6.8, 3.1, 7.4)
+origin_offset = Vector3(0, 0.1, 0)
+box_projection = true
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="Probe1" type="ReflectionProbe" parent="."]
+position = Vector3(-3.4, 1.5, 0)
+size = Vector3(6.8, 3.1, 7.4)
+origin_offset = Vector3(0, 0.1, 0)
+box_projection = true
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="Probe2" type="ReflectionProbe" parent="."]
+position = Vector3(3.4, 1.5, 0)
+size = Vector3(6.8, 3.1, 7.4)
+origin_offset = Vector3(0, 0.1, 0)
+box_projection = true
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="Probe3" type="ReflectionProbe" parent="."]
+position = Vector3(10.1, 1.5, 0)
+size = Vector3(6.8, 3.1, 7.4)
+origin_offset = Vector3(0, 0.1, 0)
+box_projection = true
+interior = true
+ambient_mode = 0
+intensity = 0.8
+
+[node name="Spawn" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(0, 0, 0)
+kind = "spawn"
+aim = true
+aim_at = Vector3(-8, 1.4, -1)
+
+[node name="ShotRoomWest" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(1, 1.62, 0.9)
+kind = "shot"
+aim = true
+aim_at = Vector3(-9, 0.9, -1.2)
+fov = 60.0
+
+[node name="ShotRoomEast" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(-1, 1.62, -0.9)
+kind = "shot"
+aim = true
+aim_at = Vector3(9, 0.9, 1.2)
+fov = 60.0
+
+[node name="Wp0" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(-12, 0, 0)
+kind = "waypoint"
+
+[node name="Wp1" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(-6, 0, 0)
+kind = "waypoint"
+
+[node name="Wp2" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(0, 0, 0)
+kind = "waypoint"
+
+[node name="Wp3" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(6, 0, 0)
+kind = "waypoint"
+
+[node name="Wp4" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(12, 0, 0)
+kind = "waypoint"
+
+[node name="WindowLedge" parent="." instance=ExtResource("x11")]
+position = Vector3(-11.6, 0, -3.15)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="ShotWindowLedgeWide" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(-11.1, 1.55, -1.15)
+kind = "shot"
+aim = true
+aim_at = Vector3(-11.65, 0.62, -3.25)
+fov = 60.0
+
+[node name="ShotWindowLedgeClose" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(-11.5, 1.35, -2.1)
+kind = "shot"
+aim = true
+aim_at = Vector3(-11.7, 0.62, -3.25)
+fov = 46.0
+
+[node name="MapChest" parent="." instance=ExtResource("x12")]
+position = Vector3(-8.87, 0, -3.14)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="ShotMapChestWide" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(-8.37, 1.6, -0.89)
+kind = "shot"
+aim = true
+aim_at = Vector3(-8.97, 0.68, -3.14)
+fov = 60.0
+
+[node name="ShotMapChestClose" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(-9.12, 1.5, -1.99)
+kind = "shot"
+aim = true
+aim_at = Vector3(-9.32, 0.76, -2.94)
+fov = 46.0
+
+[node name="Hammock" parent="." instance=ExtResource("x13")]
+position = Vector3(-5.5, 0, -2.6)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="ShotHammockWide" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(-4.8, 1.55, -0.1)
+kind = "shot"
+aim = true
+aim_at = Vector3(-5.5, 1, -2.6)
+fov = 60.0
+
+[node name="ShotHammockClose" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(-5.3, 1.35, -1.5)
+kind = "shot"
+aim = true
+aim_at = Vector3(-5.85, 1.32, -2.6)
+fov = 46.0
+
+[node name="CampCot" parent="." instance=ExtResource("x14")]
+position = Vector3(-0.9, 0, -3.1)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="ShotCampCotWide" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(-0.6, 1.55, -0.9)
+kind = "shot"
+aim = true
+aim_at = Vector3(-1.3, 0.55, -3.1)
+fov = 60.0
+
+[node name="ShotCampCotClose" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(-1.45, 1.35, -2)
+kind = "shot"
+aim = true
+aim_at = Vector3(-1.9, 0.62, -3.1)
+fov = 46.0
+
+[node name="PilotBench" parent="." instance=ExtResource("x15")]
+position = Vector3(2.6, 0, -3.1)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="ShotPilotBenchWide" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(2.9, 1.55, -0.7)
+kind = "shot"
+aim = true
+aim_at = Vector3(2.65, 0.95, -3.1)
+fov = 60.0
+
+[node name="ShotPilotBenchClose" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(2.45, 1.4, -2)
+kind = "shot"
+aim = true
+aim_at = Vector3(2.25, 0.68, -3.2)
+fov = 46.0
+
+[node name="StairNest" parent="." instance=ExtResource("x16")]
+position = Vector3(5.65, 0, -2.82)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="ShotStairNestWide" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(5.95, 1.5, -0.72)
+kind = "shot"
+aim = true
+aim_at = Vector3(5.65, 0.35, -2.82)
+fov = 60.0
+
+[node name="ShotStairNestClose" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(5.95, 1.25, -1.67)
+kind = "shot"
+aim = true
+aim_at = Vector3(5.8, 0.28, -2.82)
+fov = 46.0
+
+[node name="BedrollRolled" parent="." instance=ExtResource("x17")]
+position = Vector3(8, 0, -3.25)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="ShotBedrollRolledWide" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(8.2, 1.1, -1.95)
+kind = "shot"
+aim = true
+aim_at = Vector3(8, 0.15, -3.25)
+fov = 60.0
+
+[node name="ShotBedrollRolledClose" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(8.1, 0.7, -2.55)
+kind = "shot"
+aim = true
+aim_at = Vector3(8, 0.15, -3.25)
+fov = 46.0
+
+[node name="Tread0" type="CSGBox3D" parent="."]
+position = Vector3(4.3, 0.997, -3.025)
+size = Vector3(0.32, 0.035, 1.15)
+material = ExtResource("x6")
+use_collision = true
+
+[node name="Tread1" type="CSGBox3D" parent="."]
+position = Vector3(4.6, 1.183, -3.025)
+size = Vector3(0.32, 0.035, 1.15)
+material = ExtResource("x6")
+use_collision = true
+
+[node name="Tread2" type="CSGBox3D" parent="."]
+position = Vector3(4.9, 1.367, -3.025)
+size = Vector3(0.32, 0.035, 1.15)
+material = ExtResource("x6")
+use_collision = true
+
+[node name="Tread3" type="CSGBox3D" parent="."]
+position = Vector3(5.2, 1.552, -3.025)
+size = Vector3(0.32, 0.035, 1.15)
+material = ExtResource("x6")
+use_collision = true
+
+[node name="Tread4" type="CSGBox3D" parent="."]
+position = Vector3(5.5, 1.737, -3.025)
+size = Vector3(0.32, 0.035, 1.15)
+material = ExtResource("x6")
+use_collision = true
+
+[node name="Tread5" type="CSGBox3D" parent="."]
+position = Vector3(5.8, 1.922, -3.025)
+size = Vector3(0.32, 0.035, 1.15)
+material = ExtResource("x6")
+use_collision = true
+
+[node name="Tread6" type="CSGBox3D" parent="."]
+position = Vector3(6.1, 2.107, -3.025)
+size = Vector3(0.32, 0.035, 1.15)
+material = ExtResource("x6")
+use_collision = true
+
+[node name="Tread7" type="CSGBox3D" parent="."]
+position = Vector3(6.4, 2.292, -3.025)
+size = Vector3(0.32, 0.035, 1.15)
+material = ExtResource("x6")
+use_collision = true
+
+[node name="Tread8" type="CSGBox3D" parent="."]
+position = Vector3(6.7, 2.478, -3.025)
+size = Vector3(0.32, 0.035, 1.15)
+material = ExtResource("x6")
+use_collision = true
+
+[node name="Tread9" type="CSGBox3D" parent="."]
+position = Vector3(7, 2.662, -3.025)
+size = Vector3(0.32, 0.035, 1.15)
+material = ExtResource("x6")
+use_collision = true
+
+[node name="Stringer" type="CSGBox3D" parent="."]
+position = Vector3(5.64, 1.83, -2.46)
+size = Vector3(3.5, 0.22, 0.04)
+material = ExtResource("x5")
+use_collision = false
+rotation_degrees = Vector3(0, 0, 31.6)
+
+[node name="Percolator" parent="." instance=ExtResource("x18")]
+position = Vector3(12.5, 0, 3.3)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="ShotPercolatorWide" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(12.25, 1.55, 1.6)
+kind = "shot"
+aim = true
+aim_at = Vector3(12.5, 0.48, 3.3)
+fov = 60.0
+
+[node name="ShotPercolatorClose" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(12.38, 1.1, 2.55)
+kind = "shot"
+aim = true
+aim_at = Vector3(12.5, 0.6, 3.3)
+fov = 42.0
+
+[node name="Vacuum" parent="." instance=ExtResource("x19")]
+position = Vector3(11.1, 0, 3.18)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="ShotVacuumWide" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(10.85, 1.55, 1.48)
+kind = "shot"
+aim = true
+aim_at = Vector3(11.1, 0.76, 3.18)
+fov = 60.0
+
+[node name="ShotVacuumClose" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(10.98, 1.38, 2.43)
+kind = "shot"
+aim = true
+aim_at = Vector3(11.1, 0.88, 3.18)
+fov = 42.0
+
+[node name="Moka" parent="." instance=ExtResource("x20")]
+position = Vector3(9.9, 0, 3.3)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="ShotMokaWide" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(9.65, 1.55, 1.6)
+kind = "shot"
+aim = true
+aim_at = Vector3(9.9, 0.72, 3.3)
+fov = 60.0
+
+[node name="ShotMokaClose" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(9.78, 1.34, 2.55)
+kind = "shot"
+aim = true
+aim_at = Vector3(9.9, 0.84, 3.3)
+fov = 42.0
+
+[node name="Cloth" parent="." instance=ExtResource("x21")]
+position = Vector3(8.6, 0, 3.34)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="ShotClothWide" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(8.35, 1.55, 1.64)
+kind = "shot"
+aim = true
+aim_at = Vector3(8.6, 0.86, 3.34)
+fov = 60.0
+
+[node name="ShotClothClose" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(8.48, 1.48, 2.59)
+kind = "shot"
+aim = true
+aim_at = Vector3(8.6, 0.98, 3.34)
+fov = 42.0
+
+[node name="Urn" parent="." instance=ExtResource("x22")]
+position = Vector3(7.2, 0, 3.35)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="ShotUrnWide" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(6.95, 1.55, 1.45)
+kind = "shot"
+aim = true
+aim_at = Vector3(7.2, 1, 3.35)
+fov = 60.0
+
+[node name="ShotUrnClose" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(7.08, 1.47, 2.4)
+kind = "shot"
+aim = true
+aim_at = Vector3(7.2, 1.12, 3.35)
+fov = 42.0
+
+[node name="Flask" parent="." instance=ExtResource("x23")]
+position = Vector3(5.95, 0, 3.24)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="ShotFlaskWide" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(5.7, 1.55, 1.74)
+kind = "shot"
+aim = true
+aim_at = Vector3(5.95, 0.12, 3.24)
+fov = 60.0
+
+[node name="ShotFlaskClose" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(5.83, 0.84, 2.59)
+kind = "shot"
+aim = true
+aim_at = Vector3(5.95, 0.24, 3.24)
+fov = 42.0
+
+[node name="Bench" parent="." instance=ExtResource("x24")]
+position = Vector3(4.5, 0, 3.29)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="ShotBenchWide" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(4.25, 1.55, 1.19)
+kind = "shot"
+aim = true
+aim_at = Vector3(4.5, 0.93, 3.29)
+fov = 60.0
+
+[node name="ShotBenchClose" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(4.38, 1.45, 2.19)
+kind = "shot"
+aim = true
+aim_at = Vector3(4.5, 1.05, 3.29)
+fov = 42.0
+
+[node name="PendantK" parent="." instance=ExtResource("x9")]
+position = Vector3(-11.9, 3, 1.9)
+
+[node name="PendantE" parent="." instance=ExtResource("x9")]
+position = Vector3(12.2, 3, 1.9)
+
+[node name="PendantX" parent="." instance=ExtResource("x9")]
+position = Vector3(12.2, 3, -1.5)
+
+[node name="KitchenRange" parent="." instance=ExtResource("x25")]
+position = Vector3(-11.55, 0, 3.29)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="ShotKitchenRangeWide" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(-11.8, 1.55, 1.29)
+kind = "shot"
+aim = true
+aim_at = Vector3(-11.45, 0.8, 3.19)
+fov = 60.0
+
+[node name="ShotKitchenRangeClose" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(-11.57, 1.37, 2.24)
+kind = "shot"
+aim = true
+aim_at = Vector3(-11.45, 0.92, 3.19)
+fov = 42.0
+
+[node name="KitchenWorktop" parent="." instance=ExtResource("x26")]
+position = Vector3(-10.3, 0, 3.29)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="ShotKitchenWorktopWide" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(-10.55, 1.55, 1.39)
+kind = "shot"
+aim = true
+aim_at = Vector3(-10.3, 0.83, 3.24)
+fov = 60.0
+
+[node name="ShotKitchenWorktopClose" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(-10.42, 1.45, 2.29)
+kind = "shot"
+aim = true
+aim_at = Vector3(-10.3, 0.95, 3.24)
+fov = 42.0
+
+[node name="KitchenSink" parent="." instance=ExtResource("x27")]
+position = Vector3(-8.85, 0, 3.29)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="ShotKitchenSinkWide" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(-9.1, 1.55, 1.19)
+kind = "shot"
+aim = true
+aim_at = Vector3(-8.85, 1.03, 3.29)
+fov = 60.0
+
+[node name="ShotKitchenSinkClose" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(-8.97, 1.5, 2.34)
+kind = "shot"
+aim = true
+aim_at = Vector3(-8.85, 1.15, 3.29)
+fov = 42.0
+
+[node name="KitchenShelves" parent="." instance=ExtResource("x28")]
+position = Vector3(-10.3, 0, 3.505)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="ShotKitchenShelvesWide" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(-10.55, 1.55, 1.605)
+kind = "shot"
+aim = true
+aim_at = Vector3(-10.3, 1.56, 3.505)
+fov = 60.0
+
+[node name="ShotKitchenShelvesClose" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(-10.42, 1.63, 2.455)
+kind = "shot"
+aim = true
+aim_at = Vector3(-10.3, 1.68, 3.505)
+fov = 42.0
+
+[node name="KitchenPans" parent="." instance=ExtResource("x29")]
+position = Vector3(-12.75, 0, 3.548)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="ShotKitchenPansWide" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(-13, 1.55, 1.848)
+kind = "shot"
+aim = true
+aim_at = Vector3(-12.75, 1.56, 3.548)
+fov = 60.0
+
+[node name="ShotKitchenPansClose" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(-12.87, 1.63, 2.548)
+kind = "shot"
+aim = true
+aim_at = Vector3(-12.75, 1.68, 3.548)
+fov = 42.0
+
+[node name="KitchenTable" parent="." instance=ExtResource("x30")]
+position = Vector3(-9.9, 0, 0.75)
+rotation_degrees = Vector3(0, 170, 0)
+
+[node name="ShotKitchenTableWide" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(-10.018, 1.55, 2.862)
+kind = "shot"
+aim = true
+aim_at = Vector3(-9.9, 0.68, 0.75)
+fov = 60.0
+
+[node name="ShotKitchenTableClose" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(-9.929, 1.35, 1.608)
+kind = "shot"
+aim = true
+aim_at = Vector3(-9.9, 0.8, 0.75)
+fov = 42.0
+
+[node name="ShotKitchen" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(-6.6, 1.62, -0.9)
+kind = "shot"
+aim = true
+aim_at = Vector3(-10.7, 1, 2.6)
+fov = 60.0
+
+[node name="ShotKitchenB" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(-13.2, 1.62, -0.6)
+kind = "shot"
+aim = true
+aim_at = Vector3(-8.8, 0.95, 2.8)
+fov = 60.0
+
+[node name="RestIroning" parent="." instance=ExtResource("x31")]
+position = Vector3(10.9, 0, -2.3)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="ShotRestIroningWide" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(11.15, 1.55, -0.2)
+kind = "shot"
+aim = true
+aim_at = Vector3(10.9, 0.76, -2.3)
+fov = 60.0
+
+[node name="ShotRestIroningClose" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(11.02, 1.38, -1.3)
+kind = "shot"
+aim = true
+aim_at = Vector3(10.9, 0.88, -2.3)
+fov = 42.0
+
+[node name="RestBirthday" parent="." instance=ExtResource("x32")]
+position = Vector3(8.8, 0, -3)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="ShotRestBirthdayWide" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(9.05, 1.55, -1.5)
+kind = "shot"
+aim = true
+aim_at = Vector3(8.8, 0.72, -3)
+fov = 60.0
+
+[node name="ShotRestBirthdayClose" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(8.92, 1.24, -2.35)
+kind = "shot"
+aim = true
+aim_at = Vector3(8.8, 0.84, -3)
+fov = 42.0
+
+[node name="RestWashingLine" parent="." instance=ExtResource("x33")]
+position = Vector3(11.8, 0, -3.1)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="ShotRestWashingLineWide" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(12.05, 1.55, -0.8)
+kind = "shot"
+aim = true
+aim_at = Vector3(11.8, 1.53, -3.1)
+fov = 60.0
+
+[node name="ShotRestWashingLineClose" type="Marker3D" parent="."]
+script = ExtResource("x10")
+position = Vector3(11.92, 1.55, -1.9)
+kind = "shot"
+aim = true
+aim_at = Vector3(11.8, 1.65, -3.1)
+fov = 42.0

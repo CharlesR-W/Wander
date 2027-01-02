@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://places/armillary/props/rest/materials/cloth.gdshader" id="s"]
+[ext_resource type="Texture2D" path="res://places/armillary/materials/tex/wool_grey.jpg" id="w"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/Fabric034/Fabric034_1K-JPG_NormalGL.jpg" id="n"]
+[ext_resource type="Texture2D" path="res://places/armillary/props/rest/tex/blanket_madder.jpg" id="p"]
+
+[resource]
+shader = ExtResource("s")
+shader_parameter/pattern = ExtResource("p")
+shader_parameter/pattern_size = Vector2(2.2, 1.7)
+shader_parameter/weave = ExtResource("w")
+shader_parameter/weave_normal = ExtResource("n")
+shader_parameter/weave_tile = 0.3
+shader_parameter/weave_depth = 0.8
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/back_tint = Color(1, 1, 1, 1)
+shader_parameter/nap = 0.25
+shader_parameter/rough = 0.95

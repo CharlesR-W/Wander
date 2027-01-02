@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+; Spare blankets rolled and strapped
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/rest/mesh/bedroll_rolled.obj" id="e0"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_oat.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_linen.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e4"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(0.62, 0.3, 0.3)
+
+[node name="BedrollRolled" type="Node3D"]
+
+[node name="Set" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Set"]
+mesh = ExtResource("e0")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+surface_material_override/3 = ExtResource("e4")
+
+[node name="Solid" type="StaticBody3D" parent="Set"]
+
+[node name="Shape0" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.15, 0)
+shape = SubResource("s0")

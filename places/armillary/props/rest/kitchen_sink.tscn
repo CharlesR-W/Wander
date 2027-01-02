@@ -1,0 +1,95 @@
+[gd_scene format=3]
+
+; Sink, drainer and plate rack, with a washing-up rota for one
+[ext_resource type="FontFile" path="res://assets/shared/fonts/Caveat.ttf" id="e0"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/rest/mesh/kitchen_sink.obj" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_greygreen_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_rib_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h_local.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/white.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_v_local.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/iron.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/copper.tres" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/rim.tres" id="e10"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/butter.tres" id="e11"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/rope.tres" id="e12"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/stain.tres" id="e13"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="e14"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/tin_milk.tres" id="e15"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/coffee.tres" id="e16"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/s_green.tres" id="e17"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/leaf.tres" id="e18"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_local.tres" id="e19"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(1.5, 0.9, 0.58)
+
+[node name="KitchenSink" type="Node3D"]
+
+[node name="Set" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Set"]
+mesh = ExtResource("e1")
+surface_material_override/0 = ExtResource("e2")
+surface_material_override/1 = ExtResource("e3")
+surface_material_override/2 = ExtResource("e4")
+surface_material_override/3 = ExtResource("e5")
+surface_material_override/4 = ExtResource("e6")
+surface_material_override/5 = ExtResource("e7")
+surface_material_override/6 = ExtResource("e8")
+surface_material_override/7 = ExtResource("e9")
+surface_material_override/8 = ExtResource("e10")
+surface_material_override/9 = ExtResource("e11")
+surface_material_override/10 = ExtResource("e12")
+surface_material_override/11 = ExtResource("e13")
+surface_material_override/12 = ExtResource("e14")
+surface_material_override/13 = ExtResource("e15")
+surface_material_override/14 = ExtResource("e16")
+surface_material_override/15 = ExtResource("e17")
+surface_material_override/16 = ExtResource("e18")
+surface_material_override/17 = ExtResource("e19")
+
+[node name="Writing" type="Label3D" parent="Set"]
+position = Vector3(-0.16, 1.77, -0.1308)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0001641
+shaded = true
+double_sided = false
+modulate = Color(0.13, 0.13, 0.16, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "pip, Nov. 3rd"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing2" type="Label3D" parent="Set"]
+position = Vector3(0.262, 1.515, -0.2832)
+rotation_degrees = Vector3(0, 0, -1.5)
+pixel_size = 0.0003672
+shaded = true
+double_sided = false
+modulate = Color(0.13, 0.13, 0.16, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "WASHING UP
+Mon    me
+Tue    me
+Wed   me
+Thu    me (2nd warning)
+Fri     me
+Sat    shirker!
+Sun   me"
+horizontal_alignment = 0
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Solid" type="StaticBody3D" parent="Set"]
+
+[node name="Shape0" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("s0")

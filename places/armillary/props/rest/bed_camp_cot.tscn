@@ -1,0 +1,102 @@
+[gd_scene format=3]
+
+; Camp cot beside the receiver, headphones left on the pillow
+[ext_resource type="Script" path="res://core/kit/book_prop.gd" id="e0"]
+[ext_resource type="Texture2D" path="res://places/armillary/props/rest/tex/pages_whistler.jpg" id="e1"]
+[ext_resource type="PackedScene" path="res://places/armillary/parts/lamps/desk_brass.tscn" id="e2"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/rest/mesh/bed_camp_cot.obj" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h_local.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_v_local.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/rubber.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_canvas.tres" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_linen.tres" id="e10"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_plaid.tres" id="e11"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_cush_navy.tres" id="e12"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="e13"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_local.tres" id="e14"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/stencil.tres" id="e15"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_greygreen_local.tres" id="e16"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_cream_local.tres" id="e17"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/dial.tres" id="e18"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/white.tres" id="e19"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/ember.tres" id="e20"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/rim.tres" id="e21"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/coffee.tres" id="e22"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/stain.tres" id="e23"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/redwood.tres" id="e24"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/deal.tres" id="e25"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/iron.tres" id="e26"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/copper.tres" id="e27"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(2, 0.5, 0.72)
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(0.55, 0.74, 0.44)
+
+[node name="BedCampCot" type="Node3D"]
+
+[node name="Set" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Set"]
+mesh = ExtResource("e3")
+surface_material_override/0 = ExtResource("e4")
+surface_material_override/1 = ExtResource("e5")
+surface_material_override/2 = ExtResource("e6")
+surface_material_override/3 = ExtResource("e7")
+surface_material_override/4 = ExtResource("e8")
+surface_material_override/5 = ExtResource("e9")
+surface_material_override/6 = ExtResource("e10")
+surface_material_override/7 = ExtResource("e11")
+surface_material_override/8 = ExtResource("e12")
+surface_material_override/9 = ExtResource("e13")
+surface_material_override/10 = ExtResource("e14")
+surface_material_override/11 = ExtResource("e15")
+surface_material_override/12 = ExtResource("e16")
+surface_material_override/13 = ExtResource("e17")
+surface_material_override/14 = ExtResource("e18")
+surface_material_override/15 = ExtResource("e19")
+surface_material_override/16 = ExtResource("e20")
+surface_material_override/17 = ExtResource("e21")
+surface_material_override/18 = ExtResource("e22")
+surface_material_override/19 = ExtResource("e23")
+surface_material_override/20 = ExtResource("e24")
+surface_material_override/21 = ExtResource("e25")
+surface_material_override/22 = ExtResource("e26")
+surface_material_override/23 = ExtResource("e27")
+
+[node name="Book" type="MeshInstance3D" parent="Set"]
+position = Vector3(0.16, 0.3953, 0.02)
+rotation_degrees = Vector3(3, -14, -3)
+script = ExtResource("e0")
+pose = "open"
+seed = 8
+size = Vector3(0.15, 0.016, 0.2)
+split = 0.5
+pages_texture = ExtResource("e1")
+
+[node name="Lamp" parent="Set" instance=ExtResource("e2")]
+position = Vector3(-1.45, 0.722, 0)
+rotation_degrees = Vector3(0, -140, 0)
+energy = 0.36
+
+[node name="DialGlow" type="OmniLight3D" parent="Set"]
+position = Vector3(-1.23, 0.62, 0.36)
+light_color = Color(1, 0.72, 0.4, 1)
+light_energy = 0.1
+omni_range = 0.9
+shadow_enabled = false
+
+[node name="Solid" type="StaticBody3D" parent="Set"]
+
+[node name="Shape0" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.25, 0)
+shape = SubResource("s0")
+
+[node name="Shape1" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(-1.28, 0.37, 0.02)
+shape = SubResource("s1")
+

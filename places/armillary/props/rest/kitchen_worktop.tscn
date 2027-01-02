@@ -1,0 +1,132 @@
+[gd_scene format=3]
+
+; Worktop: bread and knife, butter, the marmalade open, a starter under cloth
+[ext_resource type="FontFile" path="res://assets/shared/fonts/IBMPlexSansCondensed-SemiBold.ttf" id="e0"]
+[ext_resource type="PackedScene" path="res://assets/library/models/wooden_cutting_board/wooden_cutting_board.gltf" id="e1"]
+[ext_resource type="PackedScene" path="res://assets/library/models/yellow_onion/yellow_onion.gltf" id="e2"]
+[ext_resource type="PackedScene" path="res://assets/library/models/lemon/lemon.gltf" id="e3"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/rest/mesh/kitchen_worktop.obj" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h_local.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_greygreen_local.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_rib_local.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_local.tres" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/crust.tres" id="e10"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/crumb.tres" id="e11"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="e12"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/white.tres" id="e13"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/butter.tres" id="e14"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="e15"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/glass.tres" id="e16"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/jam.tres" id="e17"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/jar_labels.tres" id="e18"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/s_oat.tres" id="e19"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/c_linen.tres" id="e20"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/rope.tres" id="e21"]
+[ext_resource type="Material" path="res://places/armillary/props/rest/materials/redwood.tres" id="e22"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(1.3, 0.9, 0.58)
+
+[node name="KitchenWorktop" type="Node3D"]
+
+[node name="Set" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Set"]
+mesh = ExtResource("e4")
+surface_material_override/0 = ExtResource("e5")
+surface_material_override/1 = ExtResource("e6")
+surface_material_override/2 = ExtResource("e7")
+surface_material_override/3 = ExtResource("e8")
+surface_material_override/4 = ExtResource("e9")
+surface_material_override/5 = ExtResource("e10")
+surface_material_override/6 = ExtResource("e11")
+surface_material_override/7 = ExtResource("e12")
+surface_material_override/8 = ExtResource("e13")
+surface_material_override/9 = ExtResource("e14")
+surface_material_override/10 = ExtResource("e15")
+surface_material_override/11 = ExtResource("e16")
+surface_material_override/12 = ExtResource("e17")
+surface_material_override/13 = ExtResource("e18")
+surface_material_override/14 = ExtResource("e19")
+surface_material_override/15 = ExtResource("e20")
+surface_material_override/16 = ExtResource("e21")
+surface_material_override/17 = ExtResource("e22")
+
+[node name="Writing" type="Label3D" parent="Set"]
+position = Vector3(-0.4333, 0.812, 0.2811)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0001641
+shaded = true
+double_sided = false
+modulate = Color(0.13, 0.13, 0.16, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "KNIVES, SHARP"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing2" type="Label3D" parent="Set"]
+position = Vector3(0, 0.812, 0.2811)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0001641
+shaded = true
+double_sided = false
+modulate = Color(0.13, 0.13, 0.16, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "KNIVES, NOT"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Writing3" type="Label3D" parent="Set"]
+position = Vector3(0.4333, 0.812, 0.2811)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.0001641
+shaded = true
+double_sided = false
+modulate = Color(0.13, 0.13, 0.16, 1)
+outline_size = 0
+font = ExtResource("e0")
+font_size = 64
+text = "STRING"
+horizontal_alignment = 1
+line_spacing = 0.0
+texture_filter = 5
+
+[node name="Board" parent="Set" instance=ExtResource("e1")]
+position = Vector3(-0.22, 0.9, 0.05)
+rotation_degrees = Vector3(0, 8, 0)
+
+[node name="Onion" parent="Set" instance=ExtResource("e2")]
+position = Vector3(-0.5, 0.9, -0.02)
+rotation_degrees = Vector3(0, 20, 0)
+
+[node name="Onion2" parent="Set" instance=ExtResource("e2")]
+position = Vector3(-0.57, 0.9, 0.07)
+rotation_degrees = Vector3(0, 140, 0)
+
+[node name="Onion3" parent="Set" instance=ExtResource("e2")]
+position = Vector3(-0.48, 0.9, 0.09)
+rotation_degrees = Vector3(0, 250, 0)
+
+[node name="Lemon" parent="Set" instance=ExtResource("e3")]
+position = Vector3(0.5, 0.935, 0.15)
+rotation_degrees = Vector3(0, 20, 20)
+scale = Vector3(0.7, 0.7, 0.7)
+
+[node name="Lemon2" parent="Set" instance=ExtResource("e3")]
+position = Vector3(0.56, 0.935, 0.1)
+rotation_degrees = Vector3(0, 130, 20)
+scale = Vector3(0.7, 0.7, 0.7)
+
+[node name="Solid" type="StaticBody3D" parent="Set"]
+
+[node name="Shape0" type="CollisionShape3D" parent="Set/Solid"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("s0")
