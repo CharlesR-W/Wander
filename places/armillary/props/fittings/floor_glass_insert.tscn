@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/fittings/mesh/floor_glass_insert_mesh.obj" id="e0"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_cream_local.tres" id="e4"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/fittings/mesh/floor_glass_insert_well.obj" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/props/fittings/materials/wellbig.tres" id="e6"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/fittings/mesh/floor_glass_insert_pane.obj" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/materials/glass_thick.tres" id="e8"]
+
+
+[node name="FloorGlassInsert" type="Node3D"]
+metadata/summary = "The same glass and well without curb or rail, to lie inside the survey camera's own ring. 1.59 x 1.59 x 0.06 m (w x d x h), front faces +Z"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e0")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+surface_material_override/3 = ExtResource("e4")
+
+[node name="Well" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.031, 0)
+mesh = ExtResource("e5")
+surface_material_override/0 = ExtResource("e6")
+
+[node name="Pane" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.031, 0)
+mesh = ExtResource("e7")
+surface_material_override/0 = ExtResource("e8")
+visible = false
+

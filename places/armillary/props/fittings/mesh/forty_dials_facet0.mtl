@@ -1,0 +1,10 @@
+newmtl black
+Kd .8 .8 .8
+newmtl art
+Kd .8 .8 .8
+newmtl glass
+Kd .8 .8 .8
+newmtl needle
+Kd .8 .8 .8
+newmtl brass
+Kd .8 .8 .8

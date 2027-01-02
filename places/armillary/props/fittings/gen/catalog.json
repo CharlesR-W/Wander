@@ -1,0 +1,420 @@
+{
+ "floor_glass": {
+  "name": "floor_glass",
+  "size": [
+   2.09,
+   1.11,
+   2.36
+  ],
+  "tris": 19178,
+  "summary": "Floor glass, 1.6 m: a round port to look down through, with a rail, two engraved timing bars and a drift sight over the middle.",
+  "fit": "Lens room, floor 1, where no camera stands; the insert goes under the camera"
+ },
+ "floor_glass_insert": {
+  "name": "floor_glass_insert",
+  "size": [
+   1.59,
+   0.06,
+   1.59
+  ],
+  "tris": 5280,
+  "summary": "The same glass and well without curb or rail, to lie inside the survey camera's own ring.",
+  "fit": "under props/instruments/survey_camera, same position"
+ },
+ "floor_glass_rail": {
+  "name": "floor_glass_rail",
+  "size": [
+   2.91,
+   0.65,
+   2.66
+  ],
+  "tris": 14678,
+  "summary": "Low guard rail for the survey camera: open at the front for whoever is at the eyepiece, with a chain across.",
+  "fit": "round props/instruments/survey_camera, same position"
+ },
+ "eyepiece_station": {
+  "name": "eyepiece_station",
+  "size": [
+   1.0,
+   1.48,
+   1.19
+  ],
+  "tris": 25678,
+  "summary": "Eyepiece station: the camera's light brought up through the floor to a seat, with focusing wheels, plate holder and a lit note desk.",
+  "fit": "Lens room, floor 2, directly above the survey camera"
+ },
+ "forty_dials": {
+  "name": "forty_dials",
+  "size": [
+   2.89,
+   2.24,
+   0.94
+  ],
+  "tris": 53854,
+  "summary": "Engineer's panel: forty working dials in five groups, one loop or one question to each facet. One dial is taped over.",
+  "fit": "Helm, terrace 3, against the wall or as a half-round in the middle; the seat belongs at its focus"
+ },
+ "proofing_press": {
+  "name": "proofing_press",
+  "size": [
+   1.28,
+   1.4,
+   0.88
+  ],
+  "tris": 20002,
+  "summary": "Etching press for proofs, star-wheel driven, with a copper plate coming off the rollers and its proof half lifted.",
+  "fit": "Chart loft, floor 3, 0.7 m clear at each end of the bed"
+ },
+ "engraving_bench": {
+  "name": "engraving_bench",
+  "size": [
+   1.25,
+   1.24,
+   1.01
+  ],
+  "tris": 15010,
+  "summary": "Engraver's bench: copper plate on a sandbag, burins, and a globe of water that gathers the lamp into one bright spot.",
+  "fit": "Chart loft, floor 3, facing a wall or a window"
+ },
+ "sink_draining": {
+  "name": "sink_draining",
+  "size": [
+   1.64,
+   1.55,
+   0.55
+  ],
+  "tris": 18994,
+  "summary": "Deep sink and draining board for plates, trays and ink, with three taps: hot, cold and rain.",
+  "fit": "Chart loft, floor 3, against a wall (plumbing at the back)"
+ },
+ "light_table": {
+  "name": "light_table",
+  "size": [
+   1.36,
+   0.9,
+   0.95
+  ],
+  "tris": 8328,
+  "summary": "Light table with two sheets on register pins: the measured range and the other one, drawn over each other.",
+  "fit": "Chart loft, floor 2 or 3, clear of the brightest pendants"
+ },
+ "weather_door": {
+  "name": "weather_door",
+  "size": [
+   1.24,
+   2.28,
+   0.27
+  ],
+  "tris": 13660,
+  "summary": "Weather door: steel, six dogs on one handwheel, a thick port, and a sill to keep the rain out. Opens into the room.",
+  "fit": "Listening room, outer wall; the builder cuts a 1.00 x 2.10 m hole, sill at the floor"
+ },
+ "weather_platform": {
+  "name": "weather_platform",
+  "size": [
+   1.52,
+   2.69,
+   1.43
+  ],
+  "tris": 10888,
+  "summary": "The small platform outside the weather door: open grating, three rails, a rain gauge, a wind vane and a line to clip on to.",
+  "fit": "outside the Listening room, same position and yaw as weather_door"
+ },
+ "storm_coat": {
+  "name": "storm_coat",
+  "size": [
+   1.17,
+   2.2,
+   0.45
+  ],
+  "tris": 25416,
+  "summary": "Storm oilskin, sou'wester, harness and boots on their board, with the safety line flaked down beside them.",
+  "fit": "Listening room, on the hinge side of the weather door"
+ },
+ "car_handle": {
+  "name": "car_handle",
+  "size": [
+   0.05,
+   0.51,
+   0.08
+  ],
+  "tris": 6544,
+  "summary": "Grab handle, turned brass with a leather grip worn on one side.",
+  "fit": "car, each side of the doorway, centre 1.2 m up"
+ },
+ "map_frame": {
+  "name": "map_frame",
+  "size": [
+   3.4,
+   2.36,
+   0.74
+  ],
+  "tris": 13056,
+  "summary": "Freestanding oak frame with a brass rail and sliding hooks, for the 3.2 m maps and the drying line.",
+  "fit": "Chart loft and Lens room; hang a wall piece with its back at z = 0.03"
+ },
+ "car_shelf": {
+  "name": "car_shelf",
+  "size": [
+   0.46,
+   0.35,
+   0.25
+  ],
+  "tris": 6682,
+  "summary": "Folding shelf on brass stays, let down, with a flask, a sandwich tin and a cup that will not slide.",
+  "fit": "car side wall under the sill, shelf top 0.68 m, 0.24 m deep"
+ },
+ "board_feet": {
+  "name": "board_feet",
+  "size": [
+   1.29,
+   2.12,
+   0.56
+  ],
+  "tris": 4872,
+  "summary": "A pair of cast feet with oak posts, to stand any wall blackboard on the floor at its own height.",
+  "fit": "same position as a props/charting board; set Left.x and Right.x to 0.1 m inside the board's ends"
+ },
+ "car_lamp": {
+  "name": "car_lamp",
+  "size": [
+   0.2,
+   0.15,
+   0.27
+  ],
+  "tris": 3368,
+  "summary": "Reading lamp on a stiff neck, shade dented on the side nearest the door.",
+  "fit": "car wall beside the seat, 1.35 m up, or any wall by a chair"
+ },
+ "plate_stores": {
+  "name": "plate_stores",
+  "size": [
+   0.49,
+   0.18,
+   0.02
+  ],
+  "tris": 474,
+  "summary": "Destination plate: Stores.",
+  "fit": "landing wall, centre 1.55 m up; or beside the room's own door"
+ },
+ "plate_long_room": {
+  "name": "plate_long_room",
+  "size": [
+   0.49,
+   0.18,
+   0.02
+  ],
+  "tris": 474,
+  "summary": "Destination plate: Long Room.",
+  "fit": "landing wall, centre 1.55 m up; or beside the room's own door"
+ },
+ "plate_chart_loft": {
+  "name": "plate_chart_loft",
+  "size": [
+   0.49,
+   0.18,
+   0.02
+  ],
+  "tris": 474,
+  "summary": "Destination plate: Chart Loft.",
+  "fit": "landing wall, centre 1.55 m up; or beside the room's own door"
+ },
+ "plate_lens_room": {
+  "name": "plate_lens_room",
+  "size": [
+   0.49,
+   0.18,
+   0.02
+  ],
+  "tris": 474,
+  "summary": "Destination plate: Lens Room.",
+  "fit": "landing wall, centre 1.55 m up; or beside the room's own door"
+ },
+ "plate_helm": {
+  "name": "plate_helm",
+  "size": [
+   0.49,
+   0.18,
+   0.02
+  ],
+  "tris": 474,
+  "summary": "Destination plate: Helm.",
+  "fit": "landing wall, centre 1.55 m up; or beside the room's own door"
+ },
+ "plate_listening_room": {
+  "name": "plate_listening_room",
+  "size": [
+   0.49,
+   0.18,
+   0.02
+  ],
+  "tris": 474,
+  "summary": "Destination plate: Listening Room.",
+  "fit": "landing wall, centre 1.55 m up; or beside the room's own door"
+ },
+ "car_indicator_inner": {
+  "name": "car_indicator_inner",
+  "size": [
+   0.43,
+   0.44,
+   0.04
+  ],
+  "tris": 1498,
+  "summary": "Car indicator for the Inner loop: shows where the car is, and moves with it.",
+  "fit": "landing wall, centre 1.5 m up; set Pointer.ring to the GondolaRing"
+ },
+ "lectern": {
+  "name": "lectern",
+  "size": [
+   0.66,
+   1.16,
+   0.46
+  ],
+  "tris": 1768,
+  "summary": "Standing lectern with the big index open on it, and a shelf of finished volumes below.",
+  "fit": "Long room or Chart loft, angled to the walker"
+ },
+ "picture_lamp": {
+  "name": "picture_lamp",
+  "size": [
+   0.43,
+   0.13,
+   0.25
+  ],
+  "tris": 1420,
+  "summary": "Picture lamp: brass trough on a swan neck, 0.42 m.",
+  "fit": "over a framed sheet; origin at the wall plate, trough 0.2 m out"
+ },
+ "car_indicator_middle": {
+  "name": "car_indicator_middle",
+  "size": [
+   0.43,
+   0.44,
+   0.04
+  ],
+  "tris": 1498,
+  "summary": "Car indicator for the Middle loop: shows where the car is, and moves with it.",
+  "fit": "landing wall, centre 1.5 m up; set Pointer.ring to the GondolaRing"
+ },
+ "call_lever": {
+  "name": "call_lever",
+  "size": [
+   0.17,
+   0.4,
+   0.11
+  ],
+  "tris": 2946,
+  "summary": "Call lever with its bell: pull [E] and it rings; connect Lever.pressed to the car.",
+  "fit": "landing wall, centre 1.2 m up, in place of the built-in call box or beside it"
+ },
+ "standard_lamp": {
+  "name": "standard_lamp",
+  "size": [
+   0.45,
+   1.64,
+   0.45
+  ],
+  "tris": 7864,
+  "summary": "Standard lamp: turned mahogany, parchment shade, a small table ring halfway up with a cup on it.",
+  "fit": "beside an armchair or berth; 0.5 m across"
+ },
+ "landing_bench": {
+  "name": "landing_bench",
+  "size": [
+   1.1,
+   0.51,
+   0.36
+  ],
+  "tris": 4592,
+  "summary": "Waiting bench, 1.1 m, cushioned at one end only, with a hat box under it.",
+  "fit": "landing back wall where there is no built-in bench"
+ },
+ "board_lamp": {
+  "name": "board_lamp",
+  "size": [
+   1.06,
+   0.11,
+   0.41
+  ],
+  "tris": 2272,
+  "summary": "Blackboard lamp: a long green trough on two arms that lights the slate and not the reader.",
+  "fit": "on the wall or a board's top rail, 0.35 m above the writing"
+ },
+ "two_altimeters": {
+  "name": "two_altimeters",
+  "size": [
+   0.58,
+   0.3,
+   0.04
+  ],
+  "tris": 1986,
+  "summary": "Two altimeters on one board: height over the rock, and height over the other range.",
+  "fit": "Helm, Lens room or a stair; centre 1.5 m up"
+ },
+ "landing_hook": {
+  "name": "landing_hook",
+  "size": [
+   0.9,
+   1.07,
+   0.25
+  ],
+  "tris": 15960,
+  "summary": "Hook board with a tweed coat, a long scarf and an umbrella that is labelled for indoor use.",
+  "fit": "landing side wall, above the wainscot line; 0.30 m deep"
+ },
+ "landing_shelf": {
+  "name": "landing_shelf",
+  "size": [
+   0.52,
+   0.37,
+   0.17
+  ],
+  "tris": 9850,
+  "summary": "A shelf for a book and a cup, and the cups it has collected.",
+  "fit": "landing wall, fixed at 1.12 m"
+ },
+ "landing_timetable": {
+  "name": "landing_timetable",
+  "size": [
+   0.46,
+   0.62,
+   0.03
+  ],
+  "tris": 442,
+  "summary": "Framed timetable of a railway with one passenger.",
+  "fit": "landing wall or a stair, centre 1.55 m up"
+ },
+ "car_rug": {
+  "name": "car_rug",
+  "size": [
+   1.63,
+   0.02,
+   0.85
+  ],
+  "tris": 6324,
+  "summary": "Flat-woven rug in the colours of the charts, trodden thin where the door is.",
+  "fit": "car floor, the long way; also a landing or a berth side"
+ },
+ "car_net": {
+  "name": "car_net",
+  "size": [
+   0.78,
+   0.15,
+   0.23
+  ],
+  "tris": 7784,
+  "summary": "Luggage net with a book, gloves and an apple in it.",
+  "fit": "car, over the windows or the blind end, rail 1.95 m up; 0.24 m deep"
+ },
+ "car_strap": {
+  "name": "car_strap",
+  "size": [
+   0.65,
+   0.53,
+   0.06
+  ],
+  "tris": 5144,
+  "summary": "Two hanging straps on a brass rod, one shortened with a knot to suit a single height.",
+  "fit": "car ceiling, rod 0.10 m below it"
+ }
+}

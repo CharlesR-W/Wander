@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/fittings/mesh/map_frame_mesh.obj" id="e0"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_v_local.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/materials/iron_black.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="e5"]
+
+[sub_resource type="BoxShape3D" id="c0"]
+size = Vector3(0.100, 2.360, 0.740)
+
+[sub_resource type="BoxShape3D" id="c1"]
+size = Vector3(0.100, 2.360, 0.740)
+
+[sub_resource type="BoxShape3D" id="c2"]
+size = Vector3(3.340, 2.160, 0.070)
+
+[node name="MapFrame" type="StaticBody3D"]
+metadata/summary = "Freestanding oak frame with a brass rail and sliding hooks, for the 3.2 m maps and the drying line. 3.40 x 0.74 x 2.36 m (w x d x h), front faces +Z"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e0")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+surface_material_override/3 = ExtResource("e4")
+surface_material_override/4 = ExtResource("e5")
+
+[node name="Col0" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.63, 1.18, 0)
+shape = SubResource("c0")
+
+[node name="Col1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.63, 1.18, 0)
+shape = SubResource("c1")
+
+[node name="Col2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.28, 0)
+shape = SubResource("c2")
+

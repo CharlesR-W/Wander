@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+; black wrinkle (crackle) finish, local triplanar
+
+[ext_resource type="Texture2D" path="res://places/armillary/props/fittings/materials/crackle_n.png" id="x5"]
+
+[resource]
+albedo_color = Color(0.022, 0.022, 0.023, 1)
+roughness = 0.5
+metallic_specular = 0.5
+normal_enabled = true
+normal_scale = 0.8
+normal_texture = ExtResource("x5")
+uv1_triplanar = true
+uv1_scale = Vector3(22, 22, 22)
+texture_filter = 5

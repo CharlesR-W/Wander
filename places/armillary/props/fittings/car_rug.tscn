@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/fittings/mesh/car_rug_mesh.obj" id="e0"]
+[ext_resource type="Material" path="res://places/armillary/props/fittings/materials/art_car_rug.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/jute_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/cotton_white_local.tres" id="e3"]
+
+
+[node name="CarRug" type="Node3D"]
+metadata/summary = "Flat-woven rug in the colours of the charts, trodden thin where the door is. 1.63 x 0.85 x 0.02 m (w x d x h), front faces +Z"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e0")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+

@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://places/armillary/props/fittings/weather_door.gd" id="e0"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/fittings/mesh/weather_door_mesh.obj" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_lattice_local.tres" id="e4"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/fittings/mesh/weather_door_leaf.obj" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/rubber.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_light_local.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/materials/ceramic_black.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/props/fittings/materials/art_weather_door.tres" id="e10"]
+[ext_resource type="Material" path="res://places/armillary/materials/glass_thin.tres" id="e11"]
+[ext_resource type="Material" path="res://places/armillary/materials/iron_black.tres" id="e12"]
+[ext_resource type="Material" path="res://places/armillary/props/fittings/materials/engr_weather_door.tres" id="e13"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/fittings/mesh/weather_door_wheel.obj" id="e14"]
+[ext_resource type="Material" path="res://places/armillary/props/fittings/materials/redtag.tres" id="e15"]
+
+[sub_resource type="BoxShape3D" id="leaf"]
+size = Vector3(0.9, 1.95, 0.1)
+
+[sub_resource type="BoxShape3D" id="c0"]
+size = Vector3(0.150, 2.200, 0.160)
+
+[sub_resource type="BoxShape3D" id="c1"]
+size = Vector3(0.150, 2.200, 0.160)
+
+[sub_resource type="BoxShape3D" id="c2"]
+size = Vector3(1.200, 0.180, 0.160)
+
+[node name="WeatherDoor" type="StaticBody3D"]
+metadata/summary = "Weather door: steel, six dogs on one handwheel, a thick port, and a sill to keep the rain out. Opens into the room. 1.24 x 0.27 x 2.28 m (w x d x h), front faces +Z"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e1")
+surface_material_override/0 = ExtResource("e2")
+surface_material_override/1 = ExtResource("e3")
+surface_material_override/2 = ExtResource("e4")
+
+[node name="Hinge" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.485, 0, 0.05)
+script = ExtResource("e0")
+open_angle = -100
+duration = 2.2
+prompt = "Turn the wheel"
+wheel = NodePath("Wheel")
+
+[node name="Leaf" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.485, 0, -0.05)
+mesh = ExtResource("e5")
+surface_material_override/0 = ExtResource("e6")
+surface_material_override/1 = ExtResource("e7")
+surface_material_override/2 = ExtResource("e2")
+surface_material_override/3 = ExtResource("e8")
+surface_material_override/4 = ExtResource("e9")
+surface_material_override/5 = ExtResource("e3")
+surface_material_override/6 = ExtResource("e10")
+surface_material_override/7 = ExtResource("e11")
+surface_material_override/8 = ExtResource("e12")
+surface_material_override/9 = ExtResource("e13")
+
+[node name="Wheel" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.485, 0.96, 0.05)
+mesh = ExtResource("e14")
+surface_material_override/0 = ExtResource("e3")
+surface_material_override/1 = ExtResource("e9")
+surface_material_override/2 = ExtResource("e15")
+
+[node name="Col0" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53, 1.1, -0.04)
+shape = SubResource("c0")
+
+[node name="Col1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53, 1.1, -0.04)
+shape = SubResource("c1")
+
+[node name="Col2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.13, -0.04)
+shape = SubResource("c2")
+
+[node name="Body" type="AnimatableBody3D" parent="Hinge"]
+sync_to_physics = false
+
+[node name="Shape" type="CollisionShape3D" parent="Hinge/Body"]
+position = Vector3(0.485, 1.07, 0)
+shape = SubResource("leaf")

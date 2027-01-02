@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/fittings/mesh/car_shelf_mesh.obj" id="e0"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h_local.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/nickel.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_cream_dim_local.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_cream_local.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_lattice_local.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_local.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/props/fittings/materials/art_car_shelf.tres" id="e9"]
+
+
+[node name="CarShelf" type="Node3D"]
+metadata/summary = "Folding shelf on brass stays, let down, with a flask, a sandwich tin and a cup that will not slide. 0.46 x 0.25 x 0.35 m (w x d x h), front faces +Z"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e0")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+surface_material_override/3 = ExtResource("e4")
+surface_material_override/4 = ExtResource("e5")
+surface_material_override/5 = ExtResource("e6")
+surface_material_override/6 = ExtResource("e7")
+surface_material_override/7 = ExtResource("e8")
+surface_material_override/8 = ExtResource("e9")
+

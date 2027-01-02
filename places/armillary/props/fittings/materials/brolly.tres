@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+; black umbrella silk
+
+
+[resource]
+albedo_color = Color(0.018, 0.018, 0.022, 1)
+roughness = 0.55
+metallic_specular = 0.35
+cull_mode = 2

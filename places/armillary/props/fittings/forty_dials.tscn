@@ -1,0 +1,218 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/note.gd" id="e0"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/fittings/mesh/forty_dials_mesh.obj" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_lattice_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/void.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/nickel.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/props/fittings/materials/art_forty_dials.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h_local.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_cream_dim_local.tres" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/props/fittings/materials/crackle.tres" id="e10"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_cream_local.tres" id="e11"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/amber.tres" id="e12"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e13"]
+[ext_resource type="Material" path="res://places/armillary/props/fittings/materials/engr_forty_dials.tres" id="e14"]
+[ext_resource type="Material" path="res://places/armillary/props/fittings/materials/opal.tres" id="e15"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="e16"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/red.tres" id="e17"]
+[ext_resource type="Material" path="res://places/armillary/materials/wool_navy_local.tres" id="e18"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_local.tres" id="e19"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_cream_local.tres" id="e20"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_local.tres" id="e21"]
+[ext_resource type="Material" path="res://places/armillary/materials/glass_thin.tres" id="e22"]
+[ext_resource type="Material" path="res://places/armillary/materials/card_dark_local.tres" id="e23"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/fittings/mesh/forty_dials_facet0.obj" id="e24"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/glass.tres" id="e25"]
+[ext_resource type="Material" path="res://places/armillary/props/fittings/materials/needle.tres" id="e26"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/fittings/mesh/forty_dials_facet1.obj" id="e27"]
+[ext_resource type="Material" path="res://places/armillary/props/fittings/materials/redtag.tres" id="e28"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/cotton.tres" id="e29"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/fittings/mesh/forty_dials_facet2.obj" id="e30"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_aged_local.tres" id="e31"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/fittings/mesh/forty_dials_facet3.obj" id="e32"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/fittings/mesh/forty_dials_facet4.obj" id="e33"]
+
+[sub_resource type="BoxShape3D" id="n0"]
+size = Vector3(0.2, 0.2, 0.06)
+
+[sub_resource type="BoxShape3D" id="n1"]
+size = Vector3(0.32, 0.06, 0.24)
+
+[sub_resource type="BoxShape3D" id="c0"]
+size = Vector3(0.580, 2.200, 0.500)
+
+[sub_resource type="BoxShape3D" id="c1"]
+size = Vector3(0.580, 2.200, 0.500)
+
+[sub_resource type="BoxShape3D" id="c2"]
+size = Vector3(0.580, 2.200, 0.500)
+
+[sub_resource type="BoxShape3D" id="c3"]
+size = Vector3(0.580, 2.200, 0.500)
+
+[sub_resource type="BoxShape3D" id="c4"]
+size = Vector3(0.580, 2.200, 0.500)
+
+[node name="FortyDials" type="StaticBody3D"]
+metadata/summary = "Engineer's panel: forty working dials in five groups, one loop or one question to each facet. One dial is taped over. 2.89 x 0.94 x 2.24 m (w x d x h), front faces +Z"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e1")
+surface_material_override/0 = ExtResource("e2")
+surface_material_override/1 = ExtResource("e3")
+surface_material_override/2 = ExtResource("e4")
+surface_material_override/3 = ExtResource("e5")
+surface_material_override/4 = ExtResource("e6")
+surface_material_override/5 = ExtResource("e7")
+surface_material_override/6 = ExtResource("e8")
+surface_material_override/7 = ExtResource("e9")
+surface_material_override/8 = ExtResource("e10")
+surface_material_override/9 = ExtResource("e11")
+surface_material_override/10 = ExtResource("e12")
+surface_material_override/11 = ExtResource("e13")
+surface_material_override/12 = ExtResource("e14")
+surface_material_override/13 = ExtResource("e15")
+surface_material_override/14 = ExtResource("e16")
+surface_material_override/15 = ExtResource("e17")
+surface_material_override/16 = ExtResource("e18")
+surface_material_override/17 = ExtResource("e19")
+surface_material_override/18 = ExtResource("e20")
+surface_material_override/19 = ExtResource("e21")
+surface_material_override/20 = ExtResource("e22")
+surface_material_override/21 = ExtResource("e23")
+
+[node name="Facet0" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.848048, 0, 0.529919, 0, 1, 0, -0.529919, 0, 0.848048, -1.09347, 0, 0.313546)
+mesh = ExtResource("e24")
+surface_material_override/0 = ExtResource("e6")
+surface_material_override/1 = ExtResource("e7")
+surface_material_override/2 = ExtResource("e25")
+surface_material_override/3 = ExtResource("e26")
+surface_material_override/4 = ExtResource("e13")
+
+[node name="Facet1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.961262, 0, 0.275637, 0, 1, 0, -0.275637, 0, 0.961262, -0.568766, 0, 0.0799348)
+mesh = ExtResource("e27")
+surface_material_override/0 = ExtResource("e6")
+surface_material_override/1 = ExtResource("e7")
+surface_material_override/2 = ExtResource("e25")
+surface_material_override/3 = ExtResource("e26")
+surface_material_override/4 = ExtResource("e28")
+surface_material_override/5 = ExtResource("e29")
+
+[node name="Facet2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("e30")
+surface_material_override/0 = ExtResource("e6")
+surface_material_override/1 = ExtResource("e7")
+surface_material_override/2 = ExtResource("e25")
+surface_material_override/3 = ExtResource("e26")
+surface_material_override/4 = ExtResource("e13")
+surface_material_override/5 = ExtResource("e28")
+surface_material_override/6 = ExtResource("e29")
+surface_material_override/7 = ExtResource("e31")
+surface_material_override/8 = ExtResource("e19")
+
+[node name="Facet3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.961262, 0, -0.275637, 0, 1, 0, 0.275637, 0, 0.961262, 0.568766, 0, 0.0799348)
+mesh = ExtResource("e32")
+surface_material_override/0 = ExtResource("e6")
+surface_material_override/1 = ExtResource("e7")
+surface_material_override/2 = ExtResource("e25")
+surface_material_override/3 = ExtResource("e26")
+surface_material_override/4 = ExtResource("e28")
+
+[node name="Facet4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.848048, 0, -0.529919, 0, 1, 0, 0.529919, 0, 0.848048, 1.09347, 0, 0.313546)
+mesh = ExtResource("e33")
+surface_material_override/0 = ExtResource("e6")
+surface_material_override/1 = ExtResource("e7")
+surface_material_override/2 = ExtResource("e25")
+surface_material_override/3 = ExtResource("e26")
+
+[node name="Col0" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.848048, 0, 0.529919, 0, 1, 0, -0.529919, 0, 0.848048, -1.09347, 1.1, 0.313546)
+shape = SubResource("c0")
+
+[node name="Col1" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.961262, 0, 0.275637, 0, 1, 0, -0.275637, 0, 0.961262, -0.568766, 1.1, 0.0799348)
+shape = SubResource("c1")
+
+[node name="Col2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("c2")
+
+[node name="Col3" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.961262, 0, -0.275637, 0, 1, 0, 0.275637, 0, 0.961262, 0.568766, 1.1, 0.0799348)
+shape = SubResource("c3")
+
+[node name="Col4" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.848048, 0, -0.529919, 0, 1, 0, 0.529919, 0, 0.848048, 1.09347, 1.1, 0.313546)
+shape = SubResource("c4")
+
+[node name="Strip0" type="OmniLight3D" parent="."]
+transform = Transform3D(0.848048, 0, 0.529919, 0, 1, 0, -0.529919, 0, 0.848048, -0.955687, 2.08, 0.534039)
+light_color = Color(1, 0.85, 0.69, 1)
+light_energy = 0.3
+omni_range = 1.7
+shadow_enabled = false
+light_specular = 0.3
+
+[node name="Strip1" type="OmniLight3D" parent="."]
+transform = Transform3D(0.961262, 0, 0.275637, 0, 1, 0, -0.275637, 0, 0.961262, -0.4971, 2.08, 0.329863)
+light_color = Color(1, 0.85, 0.69, 1)
+light_energy = 0.3
+omni_range = 1.7
+shadow_enabled = false
+light_specular = 0.3
+
+[node name="Strip2" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.08, 0.26)
+light_color = Color(1, 0.85, 0.69, 1)
+light_energy = 0.3
+omni_range = 1.7
+shadow_enabled = false
+light_specular = 0.3
+
+[node name="Strip3" type="OmniLight3D" parent="."]
+transform = Transform3D(0.961262, 0, -0.275637, 0, 1, 0, 0.275637, 0, 0.961262, 0.4971, 2.08, 0.329863)
+light_color = Color(1, 0.85, 0.69, 1)
+light_energy = 0.3
+omni_range = 1.7
+shadow_enabled = false
+light_specular = 0.3
+
+[node name="Strip4" type="OmniLight3D" parent="."]
+transform = Transform3D(0.848048, 0, -0.529919, 0, 1, 0, 0.529919, 0, 0.848048, 0.955687, 2.08, 0.534039)
+light_color = Color(1, 0.85, 0.69, 1)
+light_energy = 0.3
+omni_range = 1.7
+shadow_enabled = false
+light_specular = 0.3
+
+[node name="TapedDial" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.137, 1.08, 0)
+script = ExtResource("e0")
+prompt = "Read the tape"
+text = "Over dial 24, in pencil:
+
+This one follows me round the room. Changed it twice. Changed it back. Covered 14 xi."
+
+[node name="Shape" type="CollisionShape3D" parent="TapedDial"]
+shape = SubResource("n0")
+
+[node name="HourLog" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 0.79, 0.255)
+script = ExtResource("e0")
+prompt = "Read the hour log"
+text = "MIDDLE, WINDING (kelvin), day 117
+
+It has crept from 5.1 to 6.3 since midnight. Seven is where it stops being a lift winding and becomes a heater. Pump 2 is on. More helium from Stores at the morning round.
+
+INNER has thirty millimetres of ice, all of it on the side away from the wind."
+
+[node name="Shape" type="CollisionShape3D" parent="HourLog"]
+shape = SubResource("n1")

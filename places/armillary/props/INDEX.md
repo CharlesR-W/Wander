@@ -1,10 +1,10 @@
 # Every prop, in one table
 
-187 scenes in six folders, under `res://places/armillary/props/`; add `.tscn`. Where each goes: [ALLOCATION.md](ALLOCATION.md). Wording problems: [AUDIT.md](AUDIT.md).
+225 scenes in seven folders, under `res://places/armillary/props/`; add `.tscn`. Where each goes: [ALLOCATION.md](ALLOCATION.md). Wording problems: [AUDIT.md](AUDIT.md).
 
 **How to read it**
 - **Size** is width (x) × depth (z) × height (y) in metres, measured from the scenes themselves on 2027-01-01, chairs, lamps and cords included. Where a README gives a smaller figure, this one is right.
-- **Front** is the scene's own axis that faces the viewer. To face a wall piece into the room, turn that axis away from the wall. `rest` and `sun` face −Z; `charting`, `instruments`, `stores` and `personal` face +Z.
+- **Front** is the scene's own axis that faces the viewer. To face a wall piece into the room, turn that axis away from the wall. `rest` and `sun` face −Z; `charting`, `instruments`, `stores`, `personal` and `fittings` face +Z.
 - **Origin** is on the floor at the base centre unless the last column says otherwise.
 - **Own lights** are already in the scene. "(shadow)" means at least one casts shadows; Sun bays and `core_memory` have `lit` to turn theirs off.
 - **Triangles** are of the armillary meshes only (library models inside a scene are not counted). **Bold** is 30k or more: no more than two or three in one view.
@@ -132,7 +132,7 @@
 | scene | what it is | w × d × h (m) | front | own lights | triangles | placement |
 |---|---|---|---|---|---|---|
 | `stores/barograph` | Barograph under glass, pen on the week's sheet: a hard drop at the end of Wednesday, and up since. Table piece, origin at its base. | 0.38 × 0.24 × 0.30 | +Z | – | 2k | Table-top or shelf: origin on the surface. Near-double of `instruments/barograph`: use this one. Probe. |
-| `stores/binnacle` | Octagonal oak binnacle, brass half-hood, compass card lit from inside under a glass dome, red and green iron spheres at the sides. Steering 031. Read it from +Z. | 0.68 × 0.50 × 1.37 | read from +Z | 1 omni | 4k | Probe. |
+| `stores/binnacle` | Octagonal oak binnacle, brass half-hood, compass card lit from inside under a glass dome, red and green iron spheres at the sides. Steering 072. Read it from +Z. | 0.68 × 0.50 × 1.37 | read from +Z | 1 omni | 4k | Probe. |
 | `stores/cable_rack` | Hanks of cable and manila on oak pegs, each tagged with its core and length, over a half-used cable drum. Back to the wall. | 1.50 × 0.48 × 1.96 | +Z | – | 28k | – |
 | `stores/chart_desk` | Chart desk: flight log, parallel rule on the course, dividers, a chart whose free edge curls. | 1.55 × 1.02 × 1.27 | +Z | 1 spot (shadow) | 6k | [E]. |
 | `stores/cistern` | Riveted drinking-water cistern: a brass sight glass with a red float, and a slate beside it where the level is chalked. Mug on a chain under the tap. | 0.86 × 0.97 × 2.09 | +Z | – | 8k | Probe. |
@@ -158,7 +158,7 @@
 | `stores/sacks` | Green coffee in jute and strong flour in canvas. The open sack has a scoop standing in the beans and a few spilt on the floor. | 1.65 × 0.60 × 0.75 | +Z | – | **32k** | – |
 | `stores/shirt_and_tie` | A white dress shirt, pressed, on a hanger; the tie over the next hook; polished shoes under the bench and the watch taken off. Work starts after exercise. | 0.90 × 0.34 × 1.83 | +Z | – | 11k | Against a wall: back at z = 0, stands on the floor. |
 | `stores/stepladder` | Oak stepladder on rope stays. Stock-taking has stopped for coffee: a mug and the clipboard sit on the top tread. | 0.57 × 0.94 × 1.74 | +Z | – | 1k | – |
-| `stores/tally_board` | Slate with 117 days of five-barred gates and not one missing. Underneath: rowed 5 km a day, 585 km; once round the Halo is 0.804 km; so, 727 times round. | 1.72 × 0.11 × 1.11 | +Z | – | <1k | **Wall**, placed at y = 0 on the floor line; occupies 0.94 to 2.05 m up. |
+| `stores/tally_board` | Slate with 117 days of five-barred gates and not one missing. Underneath: rowed 5 km a day, 585 km; once round the Halo is 0.905 km; so, 646 times round. | 1.72 × 0.11 × 1.11 | +Z | – | <1k | **Wall**, placed at y = 0 on the floor line; occupies 0.94 to 2.05 m up. |
 | `stores/tins_wall` | A wall of tins that is also a graph: each shelf one food, each bay thirty days, and a red plumb line slid along to today. | 2.87 × 0.41 × 2.12 | +Z | – | **38k** | – |
 | `stores/valve_rack` | Spare valves laid down like wine, sixty in felt-lined cells, silvered domes outward. The gaps say where they went. | 1.25 × 0.29 × 1.41 | +Z | – | **86k** | Probe. |
 | `stores/vaulting_horse` | Leather vaulting horse, oak legs on steel extensions, brass-nailed. | 1.45 × 0.79 × 1.17 | +Z | – | 5k | – |
@@ -232,3 +232,48 @@
 | `personal/find_pencils` | Eight pencils in the order they were used up, each dated. | 0.37 × 0.25 × 0.02 | +Z | – | <1k | Table-top or shelf: origin on the surface. |
 | `personal/find_stones` | Five stones labelled only by latitude, going south. | 0.40 × 0.15 × 0.06 | +Z | – | 3k | Table-top or shelf: origin on the surface. |
 | `personal/find_tilt_bob` | Plumb bob over a plate dotted with everywhere "down" has been. It hangs true if the floor tilts. | 0.34 × 0.35 × 0.54 | any | – | 1k | Table-top or plinth. Hangs true if the floor tilts. Probe. [E]. |
+
+## Fittings: instrument stations, weather door, landings, cars (38)
+
+Details, scripts and wiring: [fittings/README.md](fittings/README.md).
+
+| scene | what it is | w × d × h (m) | front | own lights | triangles | placement |
+|---|---|---|---|---|---|---|
+| `fittings/floor_glass` | Floor glass, 1.6 m: a round port to look down through, with a rail, two engraved timing bars and a drift sight over the middle. | 2.09 × 2.36 × 1.11 | +Z | 1 omni | 19k | Stands on the floor; no hole needed (the depth is painted by a shader). Keep pendants from hanging straight above: they mirror in the glass. [E] |
+| `fittings/floor_glass_insert` | The same glass and well without curb or rail, to lie inside the survey camera's own ring. | 1.59 × 1.59 × 0.06 | +Z | – | 5k | Same position and yaw as `instruments/survey_camera`. |
+| `fittings/floor_glass_rail` | Low guard rail for the survey camera: open at the front for whoever is at the eyepiece, with a chain across. | 2.91 × 2.66 × 0.65 | +Z | – | 15k | Same position and yaw as `instruments/survey_camera`. |
+| `fittings/eyepiece_station` | Eyepiece station: the camera's light brought up through the floor to a seat, with focusing wheels, plate holder and a lit note desk. | 1.00 × 1.19 × 1.48 | +Z | 1 omni | 26k | Put it directly above the survey camera. Over 20k triangles. |
+| `fittings/forty_dials` | Engineer's panel: forty working dials in five groups, one loop or one question to each facet. One dial is taped over. | 2.89 × 0.94 × 2.24 | +Z | 5 omni | **54k** | **Hero, 54k triangles**: one in the ship. The chair stands at the focus of the curve, about 1.5 m out. [E] |
+| `fittings/proofing_press` | Etching press for proofs, star-wheel driven, with a copper plate coming off the rollers and its proof half lifted. | 1.28 × 0.88 × 1.40 | +Z | – | 20k | Leave 0.7 m clear at each end of the bed. |
+| `fittings/engraving_bench` | Engraver's bench: copper plate on a sandbag, burins, and a globe of water that gathers the lamp into one bright spot. | 1.25 × 1.01 × 1.24 | +Z | 1 omni, 1 spot | 15k | Origin is the centre: 0.62 m out from the wall. |
+| `fittings/sink_draining` | Deep sink and draining board for plates, trays and ink, with three taps: hot, cold and rain. | 1.64 × 0.55 × 1.55 | +Z | – | 19k | Origin is the centre: put it 0.285 m out from the wall. |
+| `fittings/light_table` | Light table with two sheets on register pins: the measured range and the other one, drawn over each other. | 1.36 × 0.95 × 0.90 | +Z | 1 omni | 8k | Origin is the centre: 0.55 m out. Loses its glow under a strong pendant. |
+| `fittings/weather_door` | Weather door: steel, six dogs on one handwheel, a thick port, and a sill to keep the rain out. Opens into the room. | 1.24 × 0.27 × 2.28 | +Z | – | 14k | Back on the inner wall face. Cut the wall 1.00 × 2.10, sill at the floor. Opens into the room on [E]: wheel first, then door. Leave its swing clear. |
+| `fittings/weather_platform` | The small platform outside the weather door: open grating, three rails, a rain gauge, a wind vane and a line to clip on to. | 1.52 × 1.43 × 2.69 | +Z | – | 11k | Same position and yaw as `weather_door`. Nearly black at night without a light outside. |
+| `fittings/storm_coat` | Storm oilskin, sou'wester, harness and boots on their board, with the safety line flaked down beside them. | 1.17 × 0.45 × 2.20 | +Z | – | 25k | **Wall**, origin on the floor line, hinge side of the weather door. Over 20k triangles. |
+| `fittings/plate_stores` | Destination plate: Stores. | 0.49 × 0.02 × 0.18 | +Z | – | <1k | Fixing point, 1.55 m up. |
+| `fittings/plate_long_room` | Destination plate: Long Room. | 0.49 × 0.02 × 0.18 | +Z | – | <1k | Fixing point, 1.55 m up. |
+| `fittings/plate_chart_loft` | Destination plate: Chart Loft. | 0.49 × 0.02 × 0.18 | +Z | – | <1k | Fixing point, 1.55 m up. |
+| `fittings/plate_lens_room` | Destination plate: Lens Room. | 0.49 × 0.02 × 0.18 | +Z | – | <1k | Fixing point, 1.55 m up. |
+| `fittings/plate_helm` | Destination plate: Helm. | 0.49 × 0.02 × 0.18 | +Z | – | <1k | Fixing point, 1.55 m up. |
+| `fittings/plate_listening_room` | Destination plate: Listening Room. | 0.49 × 0.02 × 0.18 | +Z | – | <1k | Fixing point, 1.55 m up. |
+| `fittings/car_indicator_inner` | Car indicator for the Inner loop: shows where the car is, and moves with it. | 0.43 × 0.04 × 0.44 | +Z | – | 1k | Fixing point, 1.5 m up. Set `Pointer.ring` to the inner GondolaRing, or the pointer stays parked. |
+| `fittings/car_indicator_middle` | Car indicator for the Middle loop: shows where the car is, and moves with it. | 0.43 × 0.04 × 0.44 | +Z | – | 1k | Fixing point, 1.5 m up. Set `Pointer.ring` to the middle GondolaRing, or the pointer stays parked. |
+| `fittings/call_lever` | Call lever with its bell: pull [E] and it rings; connect Lever.pressed to the car. | 0.17 × 0.11 × 0.40 | +Z | – | 3k | Fixing point, 1.2 m up. Connect `Lever.pressed` to `car.go_to.bind(index)`; unconnected it only rings. [E] |
+| `fittings/landing_timetable` | Framed timetable of a railway with one passenger. | 0.46 × 0.03 × 0.62 | +Z | – | <1k | Fixing point, 1.55 m up. |
+| `fittings/landing_bench` | Waiting bench, 1.1 m, cushioned at one end only, with a hat box under it. | 1.10 × 0.36 × 0.51 | +Z | – | 5k | Origin on the floor line, back at z = 0. Its plate reads 77 SECONDS TO THE HELM, which is true only at the Listening room. |
+| `fittings/landing_hook` | Hook board with a tweed coat, a long scarf and an umbrella that is labelled for indoor use. | 0.90 × 0.25 × 1.07 | +Z | – | 16k | **Wall**, origin on the floor line. |
+| `fittings/landing_shelf` | A shelf for a book and a cup, and the cups it has collected. | 0.52 × 0.17 × 0.37 | +Z | – | 10k | **Wall**, origin on the floor line; shelf 1.12 m up. |
+| `fittings/car_handle` | Grab handle, turned brass with a leather grip worn on one side. | 0.05 × 0.08 × 0.51 | +Z | – | 7k | Fixing point, 1.2 m up. |
+| `fittings/car_shelf` | Folding shelf on brass stays, let down, with a flask, a sandwich tin and a cup that will not slide. | 0.46 × 0.25 × 0.35 | +Z | – | 7k | Fixing point = top of the shelf, 0.68 m up. The car already has a ledge with a flask: replace it, do not add. |
+| `fittings/car_lamp` | Reading lamp on a stiff neck, shade dented on the side nearest the door. | 0.20 × 0.27 × 0.15 | +Z | 1 omni, 1 spot | 3k | Fixing point, 1.35 m up. The car already has a lamp: replace it. |
+| `fittings/car_rug` | Flat-woven rug in the colours of the charts, trodden thin where the door is. | 1.63 × 0.85 × 0.02 | +Z | – | 6k | Floor. |
+| `fittings/car_net` | Luggage net with a book, gloves and an apple in it. | 0.78 × 0.23 × 0.15 | +Z | – | 8k | Fixing point = the rail, 1.55 to 1.95 m up. |
+| `fittings/car_strap` | Two hanging straps on a brass rod, one shortened with a knot to suit a single height. | 0.65 × 0.06 × 0.53 | +Z | – | 5k | Fixing point = the ceiling. |
+| `fittings/map_frame` | Freestanding oak frame with a brass rail and sliding hooks, for the 3.2 m maps and the drying line. | 3.40 × 0.74 × 2.36 | +Z | – | 13k | Hang a `charting` wall piece at the same yaw, 0.03 m in front. Blank without one. |
+| `fittings/board_feet` | A pair of cast feet with oak posts, to stand any wall blackboard on the floor at its own height. | 1.29 × 0.56 × 2.12 | +Z | – | 5k | Same position and yaw as a `charting` board. Set `Left.x` and `Right.x` to 0.1 m inside the board's ends. |
+| `fittings/lectern` | Standing lectern with the big index open on it, and a shelf of finished volumes below. | 0.66 × 0.46 × 1.16 | +Z | – | 2k | [E] |
+| `fittings/picture_lamp` | Picture lamp: brass trough on a swan neck, 0.42 m. | 0.43 × 0.25 × 0.13 | +Z | 1 spot | 1k | Fixing point, 0.34 m above the picture's centre. |
+| `fittings/board_lamp` | Blackboard lamp: a long green trough on two arms that lights the slate and not the reader. | 1.06 × 0.41 × 0.11 | +Z | 2 spot | 2k | Fixing point, 2.22 m up over a board. |
+| `fittings/standard_lamp` | Standard lamp: turned mahogany, parchment shade, a small table ring halfway up with a cup on it. | 0.45 × 0.45 × 1.64 | +Z | 1 omni | 8k | – |
+| `fittings/two_altimeters` | Two altimeters on one board: height over the rock, and height over the other range. | 0.58 × 0.04 × 0.30 | +Z | – | 2k | Fixing point, 1.5 m up. |

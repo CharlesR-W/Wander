@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="AudioStream" path="res://assets/shared/audio/sfx/ev_bell_strike.ogg" id="e0"]
+[ext_resource type="Script" path="res://places/armillary/props/fittings/use.gd" id="e1"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/fittings/mesh/call_lever_mesh.obj" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/props/fittings/materials/engr_call_lever.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/void.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/nickel.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="e8"]
+[ext_resource type="Script" path="res://places/armillary/props/fittings/spring.gd" id="e9"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/fittings/mesh/call_lever_lever.obj" id="e10"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="e11"]
+
+[sub_resource type="BoxShape3D" id="u"]
+size = Vector3(0.17, 0.4, 0.14)
+
+[node name="CallLever" type="Node3D"]
+metadata/summary = "Call lever with its bell: pull [E] and it rings; connect Lever.pressed to the car. 0.17 x 0.11 x 0.40 m (w x d x h), front faces +Z"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e2")
+surface_material_override/0 = ExtResource("e3")
+surface_material_override/1 = ExtResource("e4")
+surface_material_override/2 = ExtResource("e5")
+surface_material_override/3 = ExtResource("e6")
+surface_material_override/4 = ExtResource("e7")
+surface_material_override/5 = ExtResource("e8")
+
+[node name="Lever" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0.022)
+script = ExtResource("e9")
+mesh = ExtResource("e10")
+surface_material_override/0 = ExtResource("e8")
+surface_material_override/1 = ExtResource("e11")
+axis = Vector3(1, 0, 0)
+degrees = 75
+ring = NodePath("../Bell")
+
+[node name="Bell" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0.05)
+stream = ExtResource("e0")
+volume_db = -16
+pitch_scale = 1.6
+max_distance = 14
+unit_size = 1.5
+
+[node name="Use" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.05)
+script = ExtResource("e1")
+prompt = "Call the car"
+target = NodePath("../Lever")
+
+[node name="Shape" type="CollisionShape3D" parent="Use"]
+shape = SubResource("u")

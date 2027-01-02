@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/fittings/mesh/floor_glass_mesh.obj" id="e0"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_local.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/rubber.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_cream_local.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/props/fittings/materials/engr_floor_glass.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/materials/iron_black.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/mahog.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/props/fittings/materials/art_floor_glass.tres" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/nickel.tres" id="e10"]
+[ext_resource type="Material" path="res://places/armillary/materials/bakelite_local.tres" id="e11"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/glass.tres" id="e12"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_local.tres" id="e13"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_local.tres" id="e14"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/fittings/mesh/floor_glass_well.obj" id="e15"]
+[ext_resource type="Material" path="res://places/armillary/props/fittings/materials/well.tres" id="e16"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/fittings/mesh/floor_glass_pane.obj" id="e17"]
+[ext_resource type="Material" path="res://places/armillary/materials/glass_thick.tres" id="e18"]
+
+[sub_resource type="BoxShape3D" id="c0"]
+size = Vector3(0.580, 0.640, 0.050)
+
+[sub_resource type="BoxShape3D" id="c1"]
+size = Vector3(0.580, 0.640, 0.050)
+
+[sub_resource type="BoxShape3D" id="c2"]
+size = Vector3(0.580, 0.640, 0.050)
+
+[sub_resource type="BoxShape3D" id="c3"]
+size = Vector3(0.580, 0.640, 0.050)
+
+[sub_resource type="BoxShape3D" id="c4"]
+size = Vector3(0.580, 0.640, 0.050)
+
+[sub_resource type="BoxShape3D" id="c5"]
+size = Vector3(0.580, 0.640, 0.050)
+
+[sub_resource type="BoxShape3D" id="c6"]
+size = Vector3(0.580, 0.640, 0.050)
+
+[sub_resource type="BoxShape3D" id="c7"]
+size = Vector3(0.580, 0.640, 0.050)
+
+[sub_resource type="BoxShape3D" id="c8"]
+size = Vector3(0.580, 0.640, 0.050)
+
+[sub_resource type="BoxShape3D" id="c9"]
+size = Vector3(1.500, 0.120, 1.500)
+
+[node name="FloorGlass" type="StaticBody3D"]
+metadata/summary = "Floor glass, 1.6 m: a round port to look down through, with a rail, two engraved timing bars and a drift sight over the middle. 2.09 x 2.35 x 1.11 m (w x d x h), front faces +Z"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e0")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+surface_material_override/3 = ExtResource("e4")
+surface_material_override/4 = ExtResource("e5")
+surface_material_override/5 = ExtResource("e6")
+surface_material_override/6 = ExtResource("e7")
+surface_material_override/7 = ExtResource("e8")
+surface_material_override/8 = ExtResource("e9")
+surface_material_override/9 = ExtResource("e10")
+surface_material_override/10 = ExtResource("e11")
+surface_material_override/11 = ExtResource("e12")
+surface_material_override/12 = ExtResource("e13")
+surface_material_override/13 = ExtResource("e14")
+
+[node name="Well" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.086, 0)
+mesh = ExtResource("e15")
+surface_material_override/0 = ExtResource("e16")
+
+[node name="Pane" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.086, 0)
+mesh = ExtResource("e17")
+surface_material_override/0 = ExtResource("e18")
+visible = false
+
+[node name="Col0" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.663346, 0, 0.748313, 0, 1, 0, -0.748313, 0, 0.663346, 0.737088, 0.32, 0.653396)
+shape = SubResource("c0")
+
+[node name="Col1" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.150686, 0, 0.988582, 0, 1, 0, -0.988582, 0, 0.150686, 0.973753, 0.32, 0.148425)
+shape = SubResource("c1")
+
+[node name="Col2" type="CollisionShape3D" parent="."]
+transform = Transform3D(-0.410277, 0, 0.911961, 0, 1, 0, -0.911961, 0, -0.410277, 0.898282, 0.32, -0.404123)
+shape = SubResource("c2")
+
+[node name="Col3" type="CollisionShape3D" parent="."]
+transform = Transform3D(-0.839725, 0, 0.543012, 0, 1, 0, -0.543012, 0, -0.839725, 0.534866, 0.32, -0.827129)
+shape = SubResource("c3")
+
+[node name="Col4" type="CollisionShape3D" parent="."]
+transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, 1.20628e-16, 0.32, -0.985)
+shape = SubResource("c4")
+
+[node name="Col5" type="CollisionShape3D" parent="."]
+transform = Transform3D(-0.839725, 0, -0.543012, 0, 1, 0, 0.543012, 0, -0.839725, -0.534866, 0.32, -0.827129)
+shape = SubResource("c5")
+
+[node name="Col6" type="CollisionShape3D" parent="."]
+transform = Transform3D(-0.410277, 0, -0.911961, 0, 1, 0, 0.911961, 0, -0.410277, -0.898282, 0.32, -0.404123)
+shape = SubResource("c6")
+
+[node name="Col7" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.150686, 0, -0.988582, 0, 1, 0, 0.988582, 0, 0.150686, -0.973753, 0.32, 0.148425)
+shape = SubResource("c7")
+
+[node name="Col8" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.663346, 0, -0.748313, 0, 1, 0, 0.748313, 0, 0.663346, -0.737088, 0.32, 0.653396)
+shape = SubResource("c8")
+
+[node name="Col9" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+shape = SubResource("c9")
+
+[node name="RimGlow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+light_color = Color(1, 0.85, 0.69, 1)
+light_energy = 0.16
+omni_range = 1.5
+shadow_enabled = false

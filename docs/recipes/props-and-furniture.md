@@ -135,3 +135,15 @@ all inherited from the modules. What fixed them, for reuse:
   run, lemon tree) are in `places/armillary/props/personal/`; its README has sizes and origins.
 - Brass, glass and mirrors look black or flat without a `ReflectionProbe`. In a closed room use `interior = true`,
   `box_projection = true` and `ambient_mode = 0`.
+
+## Instrument fittings: fake floor port, many dials, a dogged door (2027-01-01; bench `places/arm-props-fittings/`)
+
+- **A hole in the floor without cutting the floor.** `places/armillary/props/fittings/floor_glass.tscn` is a flat disc
+  whose shader follows the view ray down a cylinder: wall rings first, then moving cloud far below. It shifts
+  correctly as the player walks round it. A lamp directly above still mirrors in the glass.
+- **Forty moving needles in one draw.** `forty_dials.tscn` keeps every needle in one mesh, stores each needle's pivot in
+  the vertex data, and turns it in the vertex shader. No script runs per dial.
+- **A door that unlocks before it opens.** `weather_door.gd` turns the handwheel, draws the dogs, then swings the leaf.
+- **Hung coats:** cloth folds need a low `normal_scale` (about 0.2). At 0.7 oilskin looks like hammered leather.
+- **Pieces against a wall:** if the origin is the footprint centre, say how far out it stands. The sink's taps
+  vanished inside the wall until that was written down.

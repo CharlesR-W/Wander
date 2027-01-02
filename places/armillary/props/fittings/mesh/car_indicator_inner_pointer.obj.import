@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://c15gwbt74o87g"
+path="res://.godot/imported/car_indicator_inner_pointer.obj-679b0c901b77bab7acc7f332380dafae.mesh"
+
+[deps]
+
+files=["res://.godot/imported/car_indicator_inner_pointer.obj-679b0c901b77bab7acc7f332380dafae.mesh"]
+
+source_file="res://places/armillary/props/fittings/mesh/car_indicator_inner_pointer.obj"
+dest_files=["res://.godot/imported/car_indicator_inner_pointer.obj-679b0c901b77bab7acc7f332380dafae.mesh", "res://.godot/imported/car_indicator_inner_pointer.obj-679b0c901b77bab7acc7f332380dafae.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

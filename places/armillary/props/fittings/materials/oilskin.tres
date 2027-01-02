@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+; proofed cotton, dark mustard, creased and a little wet
+
+[ext_resource type="Texture2D" path="res://places/armillary/props/fittings/materials/crease_n.png" id="x5"]
+
+[resource]
+albedo_color = Color(0.37, 0.265, 0.075, 1)
+roughness = 0.42
+metallic_specular = 0.4
+normal_enabled = true
+normal_scale = 0.22
+normal_texture = ExtResource("x5")
+uv1_triplanar = true
+uv1_scale = Vector3(2.2, 2.2, 2.2)
+cull_mode = 2
+texture_filter = 5

@@ -1,0 +1,102 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/kit/note.gd" id="e0"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/fittings/mesh/engraving_bench_mesh.obj" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_h_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_v_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_local.tres" id="e4"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_polished_local.tres" id="e5"]
+[ext_resource type="Material" path="res://places/armillary/materials/copper_local.tres" id="e6"]
+[ext_resource type="Material" path="res://places/armillary/props/fittings/materials/engr_engraving_bench.tres" id="e7"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="e8"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e9"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/mahogv.tres" id="e10"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/void.tres" id="e11"]
+[ext_resource type="Material" path="res://places/armillary/props/fittings/materials/water.tres" id="e12"]
+[ext_resource type="Material" path="res://places/armillary/materials/glass_ware.tres" id="e13"]
+[ext_resource type="Material" path="res://places/armillary/materials/cork_local.tres" id="e14"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/warm.tres" id="e15"]
+[ext_resource type="Material" path="res://places/armillary/props/fittings/materials/art_engraving_bench.tres" id="e16"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_white.tres" id="e17"]
+[ext_resource type="Material" path="res://places/armillary/materials/glass_thin.tres" id="e18"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/mahog.tres" id="e19"]
+[ext_resource type="Material" path="res://places/armillary/materials/slate_local.tres" id="e20"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/amberg.tres" id="e21"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_cream_local.tres" id="e22"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_local.tres" id="e23"]
+[ext_resource type="Material" path="res://places/armillary/materials/paper_local.tres" id="e24"]
+[ext_resource type="Material" path="res://places/armillary/materials/cotton_white_local.tres" id="e25"]
+
+[sub_resource type="BoxShape3D" id="n0"]
+size = Vector3(0.2, 0.18, 0.06)
+
+[sub_resource type="BoxShape3D" id="c0"]
+size = Vector3(1.250, 0.840, 0.620)
+
+[sub_resource type="BoxShape3D" id="c1"]
+size = Vector3(0.320, 0.500, 0.320)
+
+[node name="EngravingBench" type="StaticBody3D"]
+metadata/summary = "Engraver's bench: copper plate on a sandbag, burins, and a globe of water that gathers the lamp into one bright spot. 1.25 x 1.01 x 1.24 m (w x d x h), front faces +Z"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e1")
+surface_material_override/0 = ExtResource("e2")
+surface_material_override/1 = ExtResource("e3")
+surface_material_override/2 = ExtResource("e4")
+surface_material_override/3 = ExtResource("e5")
+surface_material_override/4 = ExtResource("e6")
+surface_material_override/5 = ExtResource("e7")
+surface_material_override/6 = ExtResource("e8")
+surface_material_override/7 = ExtResource("e9")
+surface_material_override/8 = ExtResource("e10")
+surface_material_override/9 = ExtResource("e11")
+surface_material_override/10 = ExtResource("e12")
+surface_material_override/11 = ExtResource("e13")
+surface_material_override/12 = ExtResource("e14")
+surface_material_override/13 = ExtResource("e15")
+surface_material_override/14 = ExtResource("e16")
+surface_material_override/15 = ExtResource("e17")
+surface_material_override/16 = ExtResource("e18")
+surface_material_override/17 = ExtResource("e19")
+surface_material_override/18 = ExtResource("e20")
+surface_material_override/19 = ExtResource("e21")
+surface_material_override/20 = ExtResource("e22")
+surface_material_override/21 = ExtResource("e23")
+surface_material_override/22 = ExtResource("e24")
+surface_material_override/23 = ExtResource("e25")
+
+[node name="Col0" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+shape = SubResource("c0")
+
+[node name="Col1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.52)
+shape = SubResource("c1")
+
+[node name="Globe" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43, 1.14, -0.16)
+light_color = Color(1, 0.85, 0.69, 1)
+light_energy = 0.42
+omni_range = 1.6
+shadow_enabled = false
+
+[node name="Gathered" type="SpotLight3D" parent="."]
+transform = Transform3D(-0.575493, -0.480866, 0.661495, 0, 0.808864, 0.587995, -0.817806, 0.338387, -0.465496, 0.203851, 1.0562, -0.0734504)
+light_color = Color(1, 0.9, 0.74, 1)
+light_energy = 1.5
+spot_range = 0.9
+spot_angle = 13.0
+spot_angle_attenuation = 0.6
+shadow_enabled = false
+
+[node name="PlateNote" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0.94, -0.26)
+script = ExtResource("e0")
+prompt = "Read"
+text = "Sheet 31, east half.
+
+Cut the real ridge first. The other, lighter: one stroke to three. It wants to be deeper. Don't let it."
+
+[node name="Shape" type="CollisionShape3D" parent="PlateNote"]
+shape = SubResource("n0")

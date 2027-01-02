@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://xr2n1ulh33rn"
+path="res://.godot/imported/landing_timetable_mesh.obj-fba4c95d929d4997309f6c05d84e2612.mesh"
+
+[deps]
+
+files=["res://.godot/imported/landing_timetable_mesh.obj-fba4c95d929d4997309f6c05d84e2612.mesh"]
+
+source_file="res://places/armillary/props/fittings/mesh/landing_timetable_mesh.obj"
+dest_files=["res://.godot/imported/landing_timetable_mesh.obj-fba4c95d929d4997309f6c05d84e2612.mesh", "res://.godot/imported/landing_timetable_mesh.obj-fba4c95d929d4997309f6c05d84e2612.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

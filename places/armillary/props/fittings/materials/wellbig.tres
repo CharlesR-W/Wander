@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://places/armillary/props/fittings/materials/well.gdshader" id="s"]
+
+[resource]
+shader = ExtResource("s")
+shader_parameter/radius = 0.785
+shader_parameter/depth = 0.7

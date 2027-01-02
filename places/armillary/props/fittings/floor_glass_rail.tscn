@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/fittings/mesh/floor_glass_rail_mesh.obj" id="e0"]
+[ext_resource type="Material" path="res://places/armillary/materials/iron_black.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/props/fittings/materials/engr_floor_glass_rail.tres" id="e3"]
+
+[sub_resource type="BoxShape3D" id="c0"]
+size = Vector3(0.680, 0.640, 0.050)
+
+[sub_resource type="BoxShape3D" id="c1"]
+size = Vector3(0.680, 0.640, 0.050)
+
+[sub_resource type="BoxShape3D" id="c2"]
+size = Vector3(0.680, 0.640, 0.050)
+
+[sub_resource type="BoxShape3D" id="c3"]
+size = Vector3(0.680, 0.640, 0.050)
+
+[sub_resource type="BoxShape3D" id="c4"]
+size = Vector3(0.680, 0.640, 0.050)
+
+[sub_resource type="BoxShape3D" id="c5"]
+size = Vector3(0.680, 0.640, 0.050)
+
+[sub_resource type="BoxShape3D" id="c6"]
+size = Vector3(0.680, 0.640, 0.050)
+
+[sub_resource type="BoxShape3D" id="c7"]
+size = Vector3(0.680, 0.640, 0.050)
+
+[sub_resource type="BoxShape3D" id="c8"]
+size = Vector3(0.680, 0.640, 0.050)
+
+[sub_resource type="BoxShape3D" id="c9"]
+size = Vector3(0.680, 0.640, 0.050)
+
+[sub_resource type="BoxShape3D" id="c10"]
+size = Vector3(0.680, 0.640, 0.050)
+
+[node name="FloorGlassRail" type="StaticBody3D"]
+metadata/summary = "Low guard rail for the survey camera: open at the front for whoever is at the eyepiece, with a chain across. 2.91 x 2.66 x 0.65 m (w x d x h), front faces +Z"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e0")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+
+[node name="Col0" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.512543, 0, 0.858662, 0, 1, 0, -0.858662, 0, 0.512543, 1.2193, 0.32, 0.72781)
+shape = SubResource("c0")
+
+[node name="Col1" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.116093, 0, 0.993238, 0, 1, 0, -0.993238, 0, 0.116093, 1.4104, 0.32, 0.164852)
+shape = SubResource("c1")
+
+[node name="Col2" type="CollisionShape3D" parent="."]
+transform = Transform3D(-0.300706, 0, 0.953717, 0, 1, 0, -0.953717, 0, -0.300706, 1.35428, 0.32, -0.427002)
+shape = SubResource("c2")
+
+[node name="Col3" type="CollisionShape3D" parent="."]
+transform = Transform3D(-0.664796, 0, 0.747025, 0, 1, 0, -0.747025, 0, -0.664796, 1.06078, 0.32, -0.94401)
+shape = SubResource("c3")
+
+[node name="Col4" type="CollisionShape3D" parent="."]
+transform = Transform3D(-0.912358, 0, 0.409392, 0, 1, 0, -0.409392, 0, -0.912358, 0.581337, 0.32, -1.29555)
+shape = SubResource("c4")
+
+[node name="Col5" type="CollisionShape3D" parent="."]
+transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, 1.739e-16, 0.32, -1.42)
+shape = SubResource("c5")
+
+[node name="Col6" type="CollisionShape3D" parent="."]
+transform = Transform3D(-0.912358, 0, -0.409392, 0, 1, 0, 0.409392, 0, -0.912358, -0.581337, 0.32, -1.29555)
+shape = SubResource("c6")
+
+[node name="Col7" type="CollisionShape3D" parent="."]
+transform = Transform3D(-0.664796, 0, -0.747025, 0, 1, 0, 0.747025, 0, -0.664796, -1.06078, 0.32, -0.94401)
+shape = SubResource("c7")
+
+[node name="Col8" type="CollisionShape3D" parent="."]
+transform = Transform3D(-0.300706, 0, -0.953717, 0, 1, 0, 0.953717, 0, -0.300706, -1.35428, 0.32, -0.427002)
+shape = SubResource("c8")
+
+[node name="Col9" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.116093, 0, -0.993238, 0, 1, 0, 0.993238, 0, 0.116093, -1.4104, 0.32, 0.164852)
+shape = SubResource("c9")
+
+[node name="Col10" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.512543, 0, -0.858662, 0, 1, 0, 0.858662, 0, 0.512543, -1.2193, 0.32, 0.72781)
+shape = SubResource("c10")
+

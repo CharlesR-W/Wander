@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+; still water in a glass globe
+
+
+[resource]
+transparency = 1
+albedo_color = Color(0.72, 0.82, 0.82, 0.16)
+roughness = 0.02
+metallic_specular = 0.8

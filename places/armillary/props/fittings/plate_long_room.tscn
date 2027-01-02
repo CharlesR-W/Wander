@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/fittings/mesh/plate_long_room_mesh.obj" id="e0"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/mahog.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/props/fittings/materials/engr_plate_long_room.tres" id="e3"]
+
+
+[node name="PlateLongRoom" type="Node3D"]
+metadata/summary = "Destination plate: Long Room. 0.49 x 0.02 x 0.18 m (w x d x h), front faces +Z"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e0")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+

@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3]
+; ribbed wool, oatmeal
+
+[ext_resource type="Texture2D" path="res://places/armillary/props/fittings/materials/knit.png" id="x3"]
+
+[resource]
+albedo_color = Color(0.44, 0.4, 0.33, 1)
+roughness = 1.0
+metallic_specular = 0.05
+albedo_texture = ExtResource("x3")
+uv1_triplanar = true
+uv1_scale = Vector3(14, 14, 14)
+cull_mode = 2
+texture_filter = 5

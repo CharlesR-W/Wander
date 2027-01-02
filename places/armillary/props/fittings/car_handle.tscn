@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/fittings/mesh/car_handle_mesh.obj" id="e0"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/steel_bright_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_polished_local.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/materials/leather_local.tres" id="e4"]
+
+
+[node name="CarHandle" type="Node3D"]
+metadata/summary = "Grab handle, turned brass with a leather grip worn on one side. 0.05 x 0.08 x 0.51 m (w x d x h), front faces +Z"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("e0")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+surface_material_override/3 = ExtResource("e4")
+

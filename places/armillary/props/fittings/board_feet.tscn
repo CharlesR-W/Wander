@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/fittings/mesh/board_feet_left.obj" id="e0"]
+[ext_resource type="Material" path="res://places/armillary/materials/enamel_green_local.tres" id="e1"]
+[ext_resource type="Material" path="res://places/armillary/materials/brass_local.tres" id="e2"]
+[ext_resource type="Material" path="res://places/armillary/props/instruments/materials/rubber.tres" id="e3"]
+[ext_resource type="Material" path="res://places/armillary/materials/oak_joinery_v_local.tres" id="e4"]
+[ext_resource type="ArrayMesh" path="res://places/armillary/props/fittings/mesh/board_feet_right.obj" id="e5"]
+
+[sub_resource type="BoxShape3D" id="c0"]
+size = Vector3(0.060, 0.340, 0.560)
+
+[sub_resource type="BoxShape3D" id="c1"]
+size = Vector3(0.060, 0.340, 0.560)
+
+[node name="BoardFeet" type="StaticBody3D"]
+metadata/summary = "A pair of cast feet with oak posts, to stand any wall blackboard on the floor at its own height. 1.29 x 0.56 x 2.12 m (w x d x h), front faces +Z"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+
+[node name="Left" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, 0)
+mesh = ExtResource("e0")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+surface_material_override/3 = ExtResource("e4")
+
+[node name="Right" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 0)
+mesh = ExtResource("e5")
+surface_material_override/0 = ExtResource("e1")
+surface_material_override/1 = ExtResource("e2")
+surface_material_override/2 = ExtResource("e3")
+surface_material_override/3 = ExtResource("e4")
+
+[node name="Col0" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.17, 0)
+shape = SubResource("c0")
+
+[node name="Col1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.17, 0)
+shape = SubResource("c1")
+
